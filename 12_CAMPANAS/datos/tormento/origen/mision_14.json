@@ -1,0 +1,614 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_14",
+ "titulo": "La Aguja de los Espíritus",
+ "orden": 14,
+ "de": 14,
+ "campana_id": "tormento",
+ "peticion": {
+  "tipo": "jefe",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "muy_dificil",
+  "tema": "mixto",
+  "semilla": 8014,
+  "jefe": "reina_de_los_espiritus",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 14",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "guerrero_terror",
+    "momia",
+    "reina_de_los_espiritus"
+   ],
+   "jefes": [
+    "reina_de_los_espiritus"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "mesa_hechicero"
+   ],
+   "trampas": [
+    "foso",
+    "trampa_bloque_movedizo"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 13,
+    "max": 13
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 2
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 5
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 5
+    },
+    {
+     "id": "momia",
+     "cantidad": 2
+    },
+    {
+     "id": "reina_de_los_espiritus",
+     "cantidad": 1
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "mesa_hechicero"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "guerrero_terror"
+  }
+ },
+ "quest": {
+  "id": "mision_14",
+  "title": "La Aguja de los Espíritus",
+  "rock": [
+   "A1:I1",
+   "R1:Z5",
+   "B5:E9",
+   "V6:Z9",
+   "X10:Z10",
+   "B11:I13",
+   "V11:Z14",
+   "B14:E18",
+   "S15:Z18",
+   "P19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "B3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "T11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "G5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "I19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "O8",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "A15",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "mesa",
+    "at": "G2",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "biblioteca",
+    "at": "Q3",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "L10",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "mesa",
+    "at": "G14",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "chimenea",
+    "at": "S14",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "alacena",
+    "at": "R16",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "F6",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "U6",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "U12",
+    "w": 1,
+    "h": 1
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "M3"
+   },
+   {
+    "kind": "foso",
+    "at": "N3"
+   },
+   {
+    "kind": "foso",
+    "at": "S7"
+   },
+   {
+    "kind": "foso",
+    "at": "L9"
+   },
+   {
+    "kind": "foso",
+    "at": "O9"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "D10"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "H10"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "P11"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "A13"
+   },
+   {
+    "kind": "foso",
+    "at": "Q15"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "N16"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "A17"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "G19"
+   }
+  ],
+  "blocked": [
+   "J1",
+   "Q1",
+   "A2",
+   "N6",
+   "J10",
+   "R10",
+   "W10",
+   "J19",
+   "O19",
+   "M6"
+  ],
+  "double_blocked": [
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "esqueleto",
+    "at": "A5"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "H6"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "I7"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Q7"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "H9"
+   },
+   {
+    "kind": "momia",
+    "at": "C10"
+   },
+   {
+    "kind": "reina_de_los_espiritus",
+    "at": "M12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "S12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Q13"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T13"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "F15"
+   },
+   {
+    "kind": "momia",
+    "at": "K15"
+   },
+   {
+    "kind": "abominacion",
+    "at": "R15"
+   },
+   {
+    "kind": "abominacion",
+    "at": "Q18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "H7"
+   },
+   {
+    "letter": "C",
+    "at": "M9"
+   },
+   {
+    "letter": "B",
+    "at": "T12"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "matar_jefe",
+   "descripcion": "Derrotad a la Reina de los Espíritus o liberad a Nelath de la servidumbre de Zargon.",
+   "donde": "M12"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A15",
+   "borde": "W"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "H7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "C",
+    "at": "M9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "B",
+    "at": "T12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S15"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 2
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 5
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 5
+   },
+   {
+    "id": "momia",
+    "cantidad": 2
+   },
+   {
+    "id": "reina_de_los_espiritus",
+    "cantidad": 1
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "jefe_final",
+   "puntos_mentales_en_juego",
+   "pesquisa_por_tiradas",
+   "terreno_peligroso"
+  ],
+  "momentos": [
+   {
+    "id": "m14_poder",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Poder elemental",
+    "texto": "Las cuatro reliquias vuelven translúcidos vuestros cuerpos por instantes.",
+    "mesa": "Cada héroe dispone de 3 usos: ignorar una fuente de daño; atravesar sólidos en su próximo movimiento sin acabar dentro de ellos; o tirar 2 dados extra de movimiento. Anotadlos.",
+    "imagen": "escena.tormento.poder_insustancial",
+    "efectos": []
+   },
+   {
+    "id": "m14_diario",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "H7"
+     ]
+    },
+    "repite": false,
+    "titulo": "La memoria de Nelath",
+    "texto": "Entre páginas ilegibles queda una frase: el hechizo se debilita y ella recuerda.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m14_ordenes",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "T12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Órdenes de Zargon",
+    "texto": "El cofre exige al hechicero vigilar que la Reina siga obedeciendo.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m14_reina",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "M12"
+     ]
+    },
+    "repite": false,
+    "titulo": "La Reina de los Espíritus",
+    "texto": "Tormenta, fuego y miedo giran alrededor del alma cautiva de Nelath.",
+    "mesa": "Tiene 6 de Cuerpo y domina cuatro conjuros terribles: somete la voluntad, infunde pavor, descarga energía mortal y desata llamas. Puede lanzar dos por turno.",
+    "imagen": "escena.tormento.reina_espiritus",
+    "efectos": []
+   },
+   {
+    "id": "m14_redencion",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "M9"
+     ]
+    },
+    "repite": false,
+    "titulo": "Recordadle quién fue",
+    "texto": "Bajo la furia aún queda alguien capaz de escuchar el nombre de Silvana.",
+    "mesa": "Como acción, un héroe puede apelar a Nelath y tirar 1 dado de combate. Con escudo blanco, la Reina pierde 1 de Mente. A 0 de Mente, cesa el combate y se cumple el objetivo.",
+    "imagen": "escena.tormento.reina_espiritus",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.tormento.m14",
+   "jefe": "escena.tormento.reina_espiritus",
+   "victoria": null,
+   "derrota": null
+  },
+  "fin_al_cumplir": true,
+  "jefe": {
+   "id": "reina_de_los_espiritus",
+   "figura": "reina_de_los_espiritus",
+   "at": "M12",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 7,
+    "ataque": 4,
+    "defensa": 4,
+    "cuerpo": 6,
+    "mente": 3,
+    "verificado": true,
+    "fuente": "Carta de monstruo «Reina de Espíritus» (05.2 - Cartas. Bardo y Reina de Espíritus (1).pdf, PDF solo imagen), transcrita por agy y contrastada a ojo con la carta (24/10/2026); El Tormento de la Reina de los Espíritus, p. 17 del PDF"
+   }
+  },
+  "monstruo_errante": {
+   "id": "guerrero_terror"
+  }
+ },
+ "texto": {
+  "historia": "Nelath permanece encadenada a Zargon en el centro de la aguja, convertida en Reina de los Espíritus.",
+  "pergamino": "Decidid su destino: vencédla en combate o devolvedle sus recuerdos hasta romper el hechizo.",
+  "notas": {
+   "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+  },
+  "reglas_especiales": "Las trampas de foso y roca representan cambios de fase, pero conservan sus reglas normales.",
+  "cierre": "Al caer o liberarse la Reina, la aguja pierde su dominio y la campaña concluye."
+ },
+ "avisos": [
+  "La persuasión daña Mente y constituye una victoria alternativa que el motor no mide; los jugadores realizan las acciones y marcan el objetivo al reducirla a 0.",
+  "Los tres usos de insustancialidad por héroe y la muerte por terminar dentro de un sólido se anotan y aplican en mesa.",
+  "miniaturas pendientes (sin fichero): reina_de_los_espiritus_pnj"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "tormento_m14_la_aguja_de_los_espiritus",
+  "resumen": "Confrontación final con una vía de redención.",
+  "fuente": {
+   "pdf": "El Tormento de la Reina de los Espíritus",
+   "paginas": "Página 17"
+  }
+ }
+}

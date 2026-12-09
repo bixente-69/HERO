@@ -47,7 +47,7 @@
     "tumba"
    ],
    "trampas": [
-    "trampa_bloque_movedizo"
+    "trampa_pozo_de_acido"
    ],
    "alias_narrativo": {}
   },
@@ -201,6 +201,11 @@
     "at": "Z3",
     "edge": "N",
     "type": "open"
+   },
+   {
+    "at": "A7",
+    "edge": "N",
+    "type": "secret"
    }
   ],
   "stairs": null,
@@ -266,27 +271,27 @@
   ],
   "traps": [
    {
-    "kind": "trampa_bloque_movedizo",
+    "kind": "trampa_pozo_de_acido",
     "at": "J7"
    },
    {
-    "kind": "trampa_bloque_movedizo",
+    "kind": "trampa_pozo_de_acido",
     "at": "A9"
    },
    {
-    "kind": "trampa_bloque_movedizo",
+    "kind": "trampa_pozo_de_acido",
     "at": "I10"
    },
    {
-    "kind": "trampa_bloque_movedizo",
+    "kind": "trampa_pozo_de_acido",
     "at": "A18"
    },
    {
-    "kind": "trampa_bloque_movedizo",
+    "kind": "trampa_pozo_de_acido",
     "at": "I19"
    },
    {
-    "kind": "trampa_bloque_movedizo",
+    "kind": "trampa_pozo_de_acido",
     "at": "R19"
    }
   ],
@@ -294,7 +299,6 @@
    "R1",
    "X1",
    "N2",
-   "A7",
    "B10",
    "O13",
    "L19",
@@ -664,26 +668,6 @@
     ]
    },
    {
-    "id": "m10_puerta_secreta_c",
-    "cuando": {
-     "tipo": "llegar",
-     "casillas": [
-      "A8"
-     ]
-    },
-    "repite": true,
-    "titulo": "Tras el sillar oculto",
-    "texto": "El bloque de piedra del pasillo gira sobre un eje escondido, abriendo la entrada secreta a la inmensa cámara del dragón.",
-    "mesa": null,
-    "imagen": "escena.general.mazmorra",
-    "efectos": [
-     {
-      "tipo": "teletransporte",
-      "a": "A6"
-     }
-    ]
-   },
-   {
     "id": "m10_guarida_venim",
     "cuando": {
      "tipo": "descubrir",
@@ -744,6 +728,9 @@
    "victoria": null,
    "derrota": null
   },
+  "sin_muros": [
+   "A1:L6"
+  ],
   "jefe": {
    "id": "venim",
    "figura": "venim",

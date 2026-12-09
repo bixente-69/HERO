@@ -1,0 +1,222 @@
+{
+ "formato": "deshero_campana_app",
+ "version": 1,
+ "id": "telor",
+ "titulo": "La Profecía de Telor",
+ "grupo": "oficial",
+ "descripcion": "Al entrar en el estudio de Mentor, el anciano mago os recibe con gesto grave ante el Loretome abierto. Las páginas del libro sagrado ya no muestran el porvenir con claridad: la tinta ondula como agua oscura y apenas deja leer un nombre, Melar.",
+ "relato": "Al entrar en el estudio de Mentor, el anciano mago os recibe con gesto grave ante el Loretome abierto. Las páginas del libro sagrado ya no muestran el porvenir con claridad: la tinta ondula como agua oscura y apenas deja leer un nombre, Melar. Hace tiempo recuperasteis su Talismán de la Sabiduría del laberinto olvidado, pero tras aquella reliquia se ocultaba una ambición truncada por la magia del Terror. Hoy el espíritu de Melar ha despertado dentro del colgante y busca dominar a su portador para regresar como el temido Rey Hechicero Fellmarak. Brynn, Galaden, Kehli y Syrus debéis volver al laberinto, ascender a Turekk Tor y desbaratar su retorno antes de que las huestes de Zargon cubran el Reino de tinieblas.",
+ "epilogo": "Las puertas del Gran Salón se abren entre toques de cuerno y los vítores del Consejo de Héroes reciben a Brynn, Galaden, Kehli y Syrus tras la caída de Fellmarak en Gurrok Cairn. Mentor os entrega a cada uno un Anillo de Fortaleza, labrado antaño por los Herreros del Alba enanos y elfos en gratitud por salvar el Reino. Sin embargo, mientras la asamblea celebra la victoria, la mirada del sabio se vuelve sombría hacia los ventanales: las nubes de tormenta vuelven a reunirse en el horizonte, recordando que Zargon es como una hidra y que pronto surgirán nuevas amenazas que requerirán vuestro valor.",
+ "villano": "fellmarak",
+ "heroes_sugeridos": [
+  "brynn",
+  "galaden",
+  "kehli",
+  "syrus"
+ ],
+ "dificultad": "media",
+ "imagenes": {
+  "portada": "escena.telor.portada",
+  "prologo": "escena.telor.loretome",
+  "epilogo": "escena.telor.epilogo"
+ },
+ "misiones": [
+  {
+   "orden": 1,
+   "paquete": "mision_01.json",
+   "paquete_id": "telor_mision_01",
+   "titulo": "Retorno al Laberinto de Melar",
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Laberinto de Melar",
+   "resumen": "Siglos atrás, el hechicero Melar intentó dominar las artes prohibidas del Terror convencido de poder volverlas contra Zargon, pero la oscuridad acabó consumiendo su cuerpo y encerrando su mente en el Talismán de la...",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 2,
+   "paquete": "mision_02.json",
+   "paquete_id": "telor_mision_02",
+   "titulo": "Huida del Laberinto de Melar",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Laberinto de Melar",
+   "resumen": "La intrusión en la biblioteca ha despertado las defensas del subterráneo.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 3,
+   "paquete": "mision_03.json",
+   "paquete_id": "telor_mision_03",
+   "titulo": "La Torre de Turekk Tor",
+   "rol": "climax",
+   "tipo": "huir",
+   "lugar": "Torre de Turekk Tor",
+   "resumen": "Tras superar la interminable escalera del acantilado, el grupo accede por fin a la fortaleza suspendida de Turekk Tor.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 4,
+   "paquete": "mision_04.json",
+   "paquete_id": "telor_mision_04",
+   "titulo": "Las Cámaras de Melar",
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "Cámaras privadas de Melar",
+   "resumen": "En los aposentos íntimos de Melar aún persiste el rastro de sus experimentos prohibidos para alterar criaturas vivas y muertas.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 5,
+   "paquete": "mision_05.json",
+   "paquete_id": "telor_mision_05",
+   "titulo": "Las Ruinas del Templo de Gilgarreth",
+   "rol": "climax",
+   "tipo": "huir",
+   "lugar": "Templo en ruinas de Gilgarreth",
+   "resumen": "La visión sobre la hoguera no pertenecía a Mentor sino a Melar, que intenta atraer al portador hacia una trampa para apoderarse de su mente y buscar la Corona del Hechicero dentro del santuario derruido.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 6,
+   "paquete": "mision_06.json",
+   "paquete_id": "telor_mision_06",
+   "titulo": "Los Archivos de Arborenis",
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "Archivos de Arborenis en Andunis",
+   "resumen": "Mentor ha despejado las páginas del Loretome y descubierto la antigua profecía de Telor: si Melar logra hacerse con la Corona del Hechicero, se alzará como Fellmarak junto a Zargon para sumir el Reino en la noche eterna.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 7,
+   "paquete": "mision_07.json",
+   "paquete_id": "telor_mision_07",
+   "titulo": "La Tumba de Telor",
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "Cuevas de la Tumba de Telor",
+   "resumen": "Con el plano de Arborenis en su poder, los héroes descienden a las cavernas ocultas donde reposa Telor. Mentor entrega a Syrus un frasco de cristal encargado de disipar los encantamientos y llamar al espíritu del sabio.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 8,
+   "paquete": "mision_08.json",
+   "paquete_id": "telor_mision_08",
+   "titulo": "Salones de los Grandes Magos",
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "Salones de los Grandes Magos",
+   "resumen": "Siguiendo las últimas palabras de Telor, el grupo llega a los Salones de los Grandes Magos.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 9,
+   "paquete": "mision_09.json",
+   "paquete_id": "telor_mision_09",
+   "titulo": "La Arena de Misildia",
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "La Arena de Misildia",
+   "resumen": "La guerrera y maga Misildia construyó antaño una arena de piedra Kertz capaz de anular toda magia para entrenar a los hechiceros en el combate sin sortilegios.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 10,
+   "paquete": "mision_10.json",
+   "paquete_id": "telor_mision_10",
+   "titulo": "Melar Desatado",
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "Mazmorras bajo Turekk Tor",
+   "resumen": "Expulsado del talismán, Melar se aferra al frágil cuerpo de una abominación y regresa a los calabozos ocultos bajo Turekk Tor para completar su ejército y buscar la Corona del Hechicero antes de que sus fuerzas se...",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 11,
+   "paquete": "mision_11.json",
+   "paquete_id": "telor_mision_11",
+   "titulo": "El Resurgir de Fellmarak",
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "Ruinas de Refugio de las Luces",
+   "resumen": "La Guardia Apocalíptica arrasa la ciudad élfica de Refugio de las Luces y quiebra los sellos de Mentor que ocultaban la Corona del Hechicero.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 12,
+   "paquete": "mision_12.json",
+   "paquete_id": "telor_mision_12",
+   "titulo": "La Llama de Zargon",
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "Criptas bajo Gurrok Cairn",
+   "resumen": "Pese a perder la Corona del Hechicero, Fellmarak recibe de Zargon una última bendición oscura: la Llama de Zargon, que envuelve en fuego rojo sangre a sus caballeros no muertos dentro del mausoleo de Gurrok Cairn.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [
+     "anillo_fortaleza",
+     "anillo_fortaleza",
+     "anillo_fortaleza",
+     "anillo_fortaleza"
+    ],
+    "arrastra": []
+   }
+  }
+ ]
+}

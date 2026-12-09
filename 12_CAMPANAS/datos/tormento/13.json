@@ -1,0 +1,202 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 13,
+  "ficha": "tormento_13",
+  "historia_id": "tormento_m13_la_torre_de_fuego",
+  "titulo": "La Torre de Fuego",
+  "lugar": "Torres de los Elementos",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Obtened el Anillo de Hechizos y salid hacia la Aguja de los Espíritus.",
+    "donde": "N1"
+  },
+  "jefe": {
+    "id": "gargola",
+    "figura_kind": "gargola",
+    "at": "Y7",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "K10"
+  },
+  "salida": {
+    "at": "N1",
+    "borde": "N"
+  },
+  "transporte": {
+    "pieza": "chimenea",
+    "at": "W9",
+    "cantidad": 1,
+    "dados_movimiento": 2,
+    "nombre": "el Anillo de Hechizos"
+  },
+  "cambios_mapa": [
+    {
+      "cambiar_trampa": {
+        "at": "N3",
+        "kind": "foso"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "M5",
+        "kind": "foso"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "M14",
+        "kind": "foso"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "G16",
+        "kind": "foso"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "N17",
+        "kind": "foso"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "guerrero_terror",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "La última torre es una fragua vertical custodiada por una estatua hechicera.",
+    "pergamino": "Neutralizad los hornos, tomad el anillo y abrid el camino final.",
+    "notas": {
+      "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "reglas_especiales": "Los hornos pueden desarmarse como trampas; la gárgola lanza Dormir cada ronda.",
+    "cierre": "Los cuatro artefactos hacen aparecer la pasarela espectral."
+  },
+  "resumen": "Prueba de fuego y obtención de la cuarta reliquia.",
+  "pendientes": [
+    "Desarmar hornos o la gárgola como trampas y consumir viales protectores requiere seguimiento físico; la app muestra la regla, pero no conserva esos estados."
+  ],
+  "fuente": {
+    "pdf": "El Tormento de la Reina de los Espíritus",
+    "paginas": "Página 16"
+  },
+  "imagenes": {
+    "entrada": "escena.tormento.m13",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m13_hornos",
+      "cuando": {
+        "tipo": "fin_turno_en",
+        "casillas": [
+          "W7",
+          "H8",
+          "N9",
+          "X13",
+          "H15"
+        ]
+      },
+      "repite": false,
+      "titulo": "Calor abrasador",
+      "texto": "El horno convierte la sala en una fragua mortal.",
+      "mesa": "Si el horno de esta sala no fue desarmado como trampa, tira 1 dado de combate: con calavera, pierde 1 de Cuerpo. Los monstruos son inmunes.",
+      "imagen": "escena.tormento.m13",
+      "efectos": []
+    },
+    {
+      "id": "m13_unguento",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "B8"
+        ]
+      },
+      "repite": false,
+      "titulo": "Ungüento protector",
+      "texto": "Cuatro viales esperan junto al calor.",
+      "mesa": "Hay cuatro viales. Cada uno evita los próximos 2 Puntos de Cuerpo que cause un horno.",
+      "imagen": "escena.general.tesoro",
+      "efectos": []
+    },
+    {
+      "id": "m13_gargola",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "X7"
+        ]
+      },
+      "repite": false,
+      "titulo": "La gárgola durmiente",
+      "texto": "La estatua no ataca: su gema late y extiende un sopor terrible.",
+      "mesa": "En cada ronda lanza Dormir sobre un héroe. Puede destruirse o desarmarse como una trampa.",
+      "imagen": "escena.general.jefe",
+      "efectos": []
+    },
+    {
+      "id": "m13_anillo",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "X7"
+        ]
+      },
+      "repite": false,
+      "titulo": "El último artefacto",
+      "texto": "La gema vale una fortuna. El anillo ya contiene una Bola en Llamas.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 300,
+          "repartir": false,
+          "objetos": [
+            "anillo_hechizos"
+          ]
+        },
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "N1",
+              "borde": "N"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m13_puente",
+      "cuando": {
+        "tipo": "puerta",
+        "puerta": {
+          "at": "N1",
+          "borde": "N"
+        }
+      },
+      "repite": false,
+      "titulo": "La aguja os llama",
+      "texto": "Una pasarela transparente nace sobre el vacío.",
+      "mesa": null,
+      "imagen": "escena.tormento.torres_elementos",
+      "efectos": []
+    }
+  ]
+}

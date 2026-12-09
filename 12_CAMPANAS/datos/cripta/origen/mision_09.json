@@ -44,17 +44,15 @@
     "mesa_hechicero"
    ],
    "trampas": [
-    "foso",
-    "trampa_bloque_movedizo",
-    "trampa_estalactita"
+    "foso"
    ],
    "alias_narrativo": {}
   },
   "composicion": {
    "nota": "Composición fiel a la ficha medida del libro original.",
    "trampas": {
-    "min": 8,
-    "max": 8
+    "min": 2,
+    "max": 2
    },
    "presupuesto": "libre",
    "jefe_ficha": "figura_base",
@@ -238,36 +236,12 @@
   ],
   "traps": [
    {
-    "kind": "trampa_bloque_movedizo",
-    "at": "A1"
-   },
-   {
-    "kind": "trampa_estalactita",
-    "at": "Z1"
-   },
-   {
-    "kind": "trampa_bloque_movedizo",
-    "at": "J7"
-   },
-   {
-    "kind": "trampa_bloque_movedizo",
-    "at": "Z10"
-   },
-   {
     "kind": "foso",
     "at": "F12"
    },
    {
     "kind": "foso",
     "at": "G12"
-   },
-   {
-    "kind": "trampa_bloque_movedizo",
-    "at": "A19"
-   },
-   {
-    "kind": "trampa_bloque_movedizo",
-    "at": "Z19"
    }
   ],
   "blocked": [

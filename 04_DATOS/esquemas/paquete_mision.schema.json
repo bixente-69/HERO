@@ -45,6 +45,7 @@
     "momentos": {"type": "array", "items": {"type": "object"}},
     "sin_muros": {"type": "array", "items": {"type": "string", "minLength": 2}},
     "fin_al_cumplir": {"type": "boolean"},
+    "adaptacion": {"type": "object", "required": ["pensada_para"], "properties": {"pensada_para": {"type": "integer", "minimum": 1}, "factor": {"type": "number", "minimum": 0}, "oro_fijo": {"type": "boolean"}, "desactivar": {"type": "boolean"}}},
     "imagenes": {"type": "object", "additionalProperties": {"type": ["string", "null"]}},
     "salas": {"type": "array", "items": {"type": "object", "required": ["id"], "properties": {"id": {"type": "string", "minLength": 1}, "rol": {"type": "string"}, "puertas": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/coordenada"}}}}},
     "zonas": {"type": "array", "items": {"type": "object", "required": ["letra", "at", "clase"], "properties": {"letra": {"type": "string", "minLength": 1}, "at": {"$ref": "comun.schema.json#/$defs/coordenada"}, "sala": {"type": "string"}, "clase": {"type": "string", "minLength": 1}, "contenido": {"type": "object"}}}},

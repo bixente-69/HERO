@@ -1,0 +1,251 @@
+{
+ "formato": "deshero_campana_app",
+ "version": 1,
+ "id": "tormento",
+ "titulo": "El Tormento de la Reina de los Espíritus",
+ "grupo": "oficial",
+ "descripcion": "Silvana descubre que el espíritu de su antigua aprendiz Nelath ha sido arrancado de la tumba y sometido por Zargon. Brynn, Galaden, Kehli y Syrus seguirán su rastro desde fortalezas arrasadas hasta un templo sumergido y cuatro torres elementales, donde una magia imposible amenaza al Reino.",
+ "relato": "Silvana descubre que el espíritu de su antigua aprendiz Nelath ha sido arrancado de la tumba y sometido por Zargon. Brynn, Galaden, Kehli y Syrus seguirán su rastro desde fortalezas arrasadas hasta un templo sumergido y cuatro torres elementales, donde una magia imposible amenaza al Reino.",
+ "epilogo": "Con la Reina vencida o liberada, la inquietud de los muertos cesa. Mentor oculta la Aguja de los Espíritus y Silvana agradece que Nelath pueda descansar. Los secretos robados quedan fuera del alcance de Zargon y los cuatro artefactos elementales permanecen bajo la custodia de los héroes.",
+ "villano": "reina_de_los_espiritus",
+ "heroes_sugeridos": [
+  "brynn",
+  "galaden",
+  "kehli",
+  "syrus"
+ ],
+ "dificultad": "dificil",
+ "imagenes": {
+  "portada": "escena.tormento.portada",
+  "prologo": "escena.tormento.encuentro_mentor",
+  "epilogo": "escena.tormento.epilogo"
+ },
+ "misiones": [
+  {
+   "orden": 1,
+   "paquete": "mision_01.json",
+   "paquete_id": "tormento_mision_01",
+   "titulo": "Ruinas de la Fortaleza del Wyvern",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Fortaleza del Wyvern",
+   "resumen": "La fortaleza donde cayó Nelath yace devastada y ocupada por saqueadores.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 2,
+   "paquete": "mision_02.json",
+   "paquete_id": "tormento_mision_02",
+   "titulo": "El Cuartel de los Bandidos",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Fortaleza del Wyvern",
+   "resumen": "Los bandidos sirven a Kavra y han encerrado a los muertos que ocupan el nivel.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 3,
+   "paquete": "mision_03.json",
+   "paquete_id": "tormento_mision_03",
+   "titulo": "La Tumba de Nelath",
+   "rol": "desarrollo",
+   "tipo": "matar_jefe",
+   "lugar": "Catacumbas del Wyvern",
+   "resumen": "La tumba de Nelath ha sido violada y Sigill permanece cautivo cerca de la hechicera Kavra.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 4,
+   "paquete": "mision_04.json",
+   "paquete_id": "tormento_mision_04",
+   "titulo": "Las Madrigueras de los Goblins",
+   "rol": "desarrollo",
+   "tipo": "huir",
+   "lugar": "Fortaleza del Pantano Desolado",
+   "resumen": "Los túneles del pantano hierven de goblins y laboratorios improvisados.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 5,
+   "paquete": "mision_05.json",
+   "paquete_id": "tormento_mision_05",
+   "titulo": "El Héroe Infiltrado",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Mazmorras del Pantano Desolado",
+   "resumen": "Udren se oculta entre los orcos de la fortaleza, obligada a servir para sobrevivir.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 200,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 6,
+   "paquete": "mision_06.json",
+   "paquete_id": "tormento_mision_06",
+   "titulo": "Huida Peligrosa",
+   "rol": "desarrollo",
+   "tipo": "huir",
+   "lugar": "Fortaleza del Pantano Desolado",
+   "resumen": "Toda la fortaleza persigue al grupo mientras dos guardianes de piedra custodian la llave de salida.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 300,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 7,
+   "paquete": "mision_07.json",
+   "paquete_id": "tormento_mision_07",
+   "titulo": "El Templo Ahogado",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Templo Ahogado",
+   "resumen": "Los antiguos orcos hundieron su templo para negar sus secretos a Zargon.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 200,
+    "objetos": [
+     "azote_orcos"
+    ],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 8,
+   "paquete": "mision_08.json",
+   "paquete_id": "tormento_mision_08",
+   "titulo": "Las Catacumbas Inundadas",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Catacumbas Inundadas",
+   "resumen": "La búsqueda continúa entre espíritus sumergidos y recuerdos corrosivos.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 9,
+   "paquete": "mision_09.json",
+   "paquete_id": "tormento_mision_09",
+   "titulo": "El Exilio del Sabio",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Templo Ahogado",
+   "resumen": "Un sabio orco conoce el alcance del robo de Nelath y la ubicación de su aguja.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 10,
+   "paquete": "mision_10.json",
+   "paquete_id": "tormento_mision_10",
+   "titulo": "La Torre de la Tierra",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Torres de los Elementos",
+   "resumen": "Las cuatro torres rodean una aguja imposible; la primera está hecha de piedra oscura.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 11,
+   "paquete": "mision_11.json",
+   "paquete_id": "tormento_mision_11",
+   "titulo": "La Torre del Agua",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Torres de los Elementos",
+   "resumen": "Tras el umbral azul, toda la torre yace bajo el agua.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 12,
+   "paquete": "mision_12.json",
+   "paquete_id": "tormento_mision_12",
+   "titulo": "La Torre del Aire",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Torres de los Elementos",
+   "resumen": "La torre blanca convierte el viento en pasillos, portales y gritos.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 13,
+   "paquete": "mision_13.json",
+   "paquete_id": "tormento_mision_13",
+   "titulo": "La Torre de Fuego",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Torres de los Elementos",
+   "resumen": "La última torre es una fragua vertical custodiada por una estatua hechicera.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 14,
+   "paquete": "mision_14.json",
+   "paquete_id": "tormento_mision_14",
+   "titulo": "La Aguja de los Espíritus",
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "Aguja de los Espíritus",
+   "resumen": "Nelath permanece encadenada a Zargon en el centro de la aguja, convertida en Reina de los Espíritus.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  }
+ ]
+}

@@ -254,5 +254,235 @@ export function dibujarFranjaUltimo(doc, {
   });
   cont.append(btn);
 
+  hacerFranjaMovible(doc, cont);
+
   return cont;
+}
+
+/* ==========================================================================
+   Franja del último suceso MOVIBLE (mesa de juego)
+   - Se arrastra desde el asa ⠿ (ratón, dedo o flechas del teclado); doble clic en el asa la devuelve a su sitio.
+   - La posición elegida se recuerda entre partidas.
+   - Se aparta sola cuando debajo queda lo que se está jugando (héroe en turno, casillas a las que puede ir,
+     objetivos elegibles…) y vuelve a su sitio cuando deja de estorbar.
+   Solo actúa cuando la franja flota sobre el tablero (modo mesa); en la vista normal no cambia nada.
+   ========================================================================== */
+const CLAVE_POS_FRANJA = 'hero.franjaUltimo.posicion';
+const SEL_JUEGO_DEBAJO = [
+  '[data-activa="true"]',
+  '[data-seleccionado="true"]',
+  '[data-alcanzable="true"]',
+  '[data-elegible="true"]',
+  '[data-ruta="true"]',
+  '[data-ruta-destino="true"]',
+  '[data-camino-elegido="true"]',
+  '[data-objetivo]',
+].join(', ');
+const MARGEN_FRANJA = 8;
+let posFranjaGuardada; // undefined = aún sin leer; null = en su sitio de fábrica
+let franjaViva = null;
+let vigilanciaPuesta = false;
+let comprobacionPendiente = false;
+let respetarSoltada = false; // la acaba de dejar el jugador: no se aparta hasta la próxima jugada
+
+function leerPosFranja(win) {
+  if (posFranjaGuardada !== undefined) return posFranjaGuardada;
+  posFranjaGuardada = null;
+  try {
+    const txt = win?.localStorage?.getItem(CLAVE_POS_FRANJA);
+    const p = txt ? JSON.parse(txt) : null;
+    if (p && Number.isFinite(p.x) && Number.isFinite(p.y)) posFranjaGuardada = { x: p.x, y: p.y };
+  } catch { /* sin almacenamiento: se queda en su sitio */ }
+  return posFranjaGuardada;
+}
+
+function guardarPosFranja(win, pos) {
+  posFranjaGuardada = pos;
+  try {
+    if (pos) win?.localStorage?.setItem(CLAVE_POS_FRANJA, JSON.stringify(pos));
+    else win?.localStorage?.removeItem(CLAVE_POS_FRANJA);
+  } catch { /* nada */ }
+}
+
+function franjaFlota(cont, win) {
+  if (!cont?.isConnected || typeof win?.getComputedStyle !== 'function') return false;
+  const cs = win.getComputedStyle(cont);
+  return cs.display !== 'none' && (cs.position === 'absolute' || cs.position === 'fixed');
+}
+
+function limitarFranja(p, caja, win) {
+  const ancho = win.innerWidth || 0;
+  const alto = win.innerHeight || 0;
+  return {
+    x: Math.round(Math.min(Math.max(p.x, 0), Math.max(0, ancho - caja.width))),
+    y: Math.round(Math.min(Math.max(p.y, 0), Math.max(0, alto - caja.height))),
+  };
+}
+
+function ponerFranjaEn(cont, p) {
+  if (p) {
+    cont.setAttribute('data-posicion', 'libre');
+    cont.style.left = `${p.x}px`;
+    cont.style.top = `${p.y}px`;
+  } else {
+    cont.removeAttribute('data-posicion');
+    cont.style.left = '';
+    cont.style.top = '';
+  }
+}
+
+function seSolapan(a, b) {
+  return a.left < b.right + MARGEN_FRANJA && a.right + MARGEN_FRANJA > b.left
+    && a.top < b.bottom + MARGEN_FRANJA && a.bottom + MARGEN_FRANJA > b.top;
+}
+
+/** Cuántas cosas quedarían debajo de la franja si estuviera en «caja». */
+function cosasDebajo(caja, rects) {
+  let n = 0;
+  for (const r of rects) if (seSolapan(caja, r)) n += 1;
+  return n;
+}
+
+function rectsDelJuego(doc, win) {
+  const raiz = doc.querySelector('[data-jugar="raiz"]');
+  if (!raiz) return [];
+  const marco = raiz.querySelector('.mapa-visor')?.getBoundingClientRect?.();
+  const rects = [];
+  for (const el of raiz.querySelectorAll(SEL_JUEGO_DEBAJO)) {
+    if (!el.closest?.('.mapa-visor')) continue; // solo lo que está sobre el tablero
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    // lo que está fuera de la parte visible del plano no cuenta
+    if (marco && (r.right < marco.left || r.left > marco.right || r.bottom < marco.top || r.top > marco.bottom)) continue;
+    if (r.bottom < 0 || r.top > (win.innerHeight || 0)) continue;
+    rects.push(r);
+  }
+  return rects;
+}
+
+/** Coloca la franja: en la posición del jugador (o la de fábrica) salvo que tape el juego; entonces se aparta. */
+function colocarFranja(doc, cont) {
+  const win = doc.defaultView;
+  if (!franjaFlota(cont, win)) return;
+  if (cont.getAttribute('data-moviendo') === 'true' || respetarSoltada) return;
+  ponerFranjaEn(cont, leerPosFranja(win));
+  cont.removeAttribute('data-apartada');
+  const caja = cont.getBoundingClientRect();
+  if (!caja.width) return;
+  const juego = rectsDelJuego(doc, win);
+  const tapadas = cosasDebajo(caja, juego);
+  if (tapadas === 0) return;
+
+  // Sitios de repuesto: esquinas del plano (debajo de la barra de arriba) y centro de arriba
+  const arriba = caja.top;
+  const ancho = win.innerWidth || 0;
+  const alto = win.innerHeight || 0;
+  const candidatos = [
+    { x: ancho - caja.width - MARGEN_FRANJA, y: arriba },
+    { x: MARGEN_FRANJA, y: alto - caja.height - MARGEN_FRANJA },
+    { x: ancho - caja.width - MARGEN_FRANJA, y: alto - caja.height - MARGEN_FRANJA },
+    { x: (ancho - caja.width) / 2, y: alto - caja.height - MARGEN_FRANJA },
+    { x: MARGEN_FRANJA, y: arriba },
+  ];
+  // que tampoco caiga encima de la ventana de juego (turno, acciones…), los avisos o una elección pendiente
+  const estorbos = [...doc.querySelectorAll('[data-jugar="raiz"] .ventana-juego, [data-jugar="raiz"] [data-zona="avisos"], [data-jugar="raiz"] > [data-zona="eleccion"]')]
+    .map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
+  let mejor = null;
+  let mejorPuntos = Infinity;
+  for (const c of candidatos) {
+    const p = limitarFranja(c, caja, win);
+    const r = { left: p.x, top: p.y, right: p.x + caja.width, bottom: p.y + caja.height };
+    const puntos = cosasDebajo(r, juego) * 10 + cosasDebajo(r, estorbos) * 25;
+    if (puntos < mejorPuntos) { mejor = p; mejorPuntos = puntos; }
+    if (puntos === 0) break;
+  }
+  if (mejor && mejorPuntos < tapadas * 10) {
+    ponerFranjaEn(cont, mejor);
+    cont.setAttribute('data-apartada', 'true');
+  }
+}
+
+function programarComprobacion(doc) {
+  if (comprobacionPendiente) return;
+  const win = doc.defaultView;
+  comprobacionPendiente = true;
+  const hacer = () => {
+    comprobacionPendiente = false;
+    if (franjaViva?.isConnected) colocarFranja(doc, franjaViva);
+  };
+  if (typeof win?.requestAnimationFrame === 'function') win.requestAnimationFrame(hacer);
+  else setTimeout(hacer, 0);
+}
+
+function vigilarFranja(doc) {
+  if (vigilanciaPuesta) return;
+  const win = doc.defaultView;
+  if (!win || typeof doc.addEventListener !== 'function') return;
+  vigilanciaPuesta = true;
+  const avisar = () => programarComprobacion(doc);
+  // el plano se desplaza, se acerca o se aleja sin volver a dibujarse: se comprueba de nuevo
+  doc.addEventListener('scroll', avisar, true);
+  doc.addEventListener('wheel', avisar, { passive: true, capture: true });
+  doc.addEventListener('pointerup', avisar, true);
+  doc.addEventListener('click', avisar, true);
+  win.addEventListener?.('resize', avisar);
+}
+
+function hacerFranjaMovible(doc, cont) {
+  const win = doc?.defaultView;
+  if (!win || typeof cont?.prepend !== 'function') return;
+  const asa = doc.createElement('span');
+  asa.className = 'franja-asa';
+  asa.textContent = '⠿';
+  asa.setAttribute('role', 'button');
+  asa.setAttribute('tabindex', '0');
+  asa.setAttribute('title', 'Arrastra para mover este aviso. Doble clic: devolverlo a su sitio.');
+  asa.setAttribute('aria-label', 'Mover el aviso del último suceso');
+  cont.prepend(asa);
+
+  asa.addEventListener('pointerdown', (e) => {
+    if (e?.button != null && e.button !== 0) return;
+    if (!franjaFlota(cont, win)) return;
+    const caja = cont.getBoundingClientRect();
+    const dx = e.clientX - caja.left;
+    const dy = e.clientY - caja.top;
+    cont.setAttribute('data-moviendo', 'true');
+    cont.removeAttribute('data-apartada');
+    ponerFranjaEn(cont, { x: caja.left, y: caja.top });
+    e.preventDefault?.();
+    const alMover = (ev) => ponerFranjaEn(cont, limitarFranja({ x: ev.clientX - dx, y: ev.clientY - dy }, caja, win));
+    const alSoltar = () => {
+      doc.removeEventListener('pointermove', alMover);
+      doc.removeEventListener('pointerup', alSoltar);
+      doc.removeEventListener('pointercancel', alSoltar);
+      cont.removeAttribute('data-moviendo');
+      const c = cont.getBoundingClientRect();
+      guardarPosFranja(win, { x: Math.round(c.left), y: Math.round(c.top) });
+      respetarSoltada = true;
+    };
+    doc.addEventListener('pointermove', alMover);
+    doc.addEventListener('pointerup', alSoltar);
+    doc.addEventListener('pointercancel', alSoltar);
+  });
+  asa.addEventListener('dblclick', () => {
+    guardarPosFranja(win, null);
+    respetarSoltada = false;
+    colocarFranja(doc, cont);
+  });
+  asa.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e?.key];
+    if (!d || !franjaFlota(cont, win)) return;
+    e.preventDefault?.();
+    const c = cont.getBoundingClientRect();
+    const p = limitarFranja({ x: c.left + d[0], y: c.top + d[1] }, c, win);
+    ponerFranjaEn(cont, p);
+    cont.removeAttribute('data-apartada');
+    guardarPosFranja(win, p);
+    respetarSoltada = true;
+  });
+
+  franjaViva = cont;
+  respetarSoltada = false; // franja nueva = ha pasado algo en la partida
+  vigilarFranja(doc);
+  programarComprobacion(doc); // en cuanto esté en pantalla
 }

@@ -1,0 +1,680 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_13",
+ "titulo": "La Torre de Fuego",
+ "orden": 13,
+ "de": 14,
+ "campana_id": "tormento",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8013,
+  "jefe": "gargola",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 13",
+   "enemigos": [
+    "esqueleto",
+    "gargola",
+    "goblin",
+    "guerrero_terror",
+    "orco",
+    "zombi"
+   ],
+   "jefes": [
+    "gargola"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "tumba"
+   ],
+   "trampas": [
+    "foso",
+    "trampa_bloque_movedizo"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 7,
+    "max": 7
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 2
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "goblin",
+     "cantidad": 5
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 4
+    },
+    {
+     "id": "orco",
+     "cantidad": 4
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "guerrero_terror"
+  }
+ },
+ "quest": {
+  "id": "mision_13",
+  "title": "La Torre de Fuego",
+  "rock": [
+   "A2:E4",
+   "J2:L6",
+   "O2:Q6",
+   "V2:Z5",
+   "A5:A9",
+   "Z6:Z9",
+   "J9",
+   "Q9",
+   "A10:J10",
+   "Q10:Z10",
+   "A11:A14",
+   "H11:J11",
+   "Q11",
+   "Z11:Z14",
+   "H12:I13",
+   "J14:L18",
+   "O14:R18",
+   "A15:E18",
+   "V15:Z18"
+  ],
+  "doors": [
+   {
+    "at": "G14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M8",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "N13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "N1",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F12",
+    "edge": "W",
+    "type": "open",
+    "origen": "conectividad (plantilla 0.69)"
+   },
+   {
+    "at": "F7",
+    "edge": "W",
+    "type": "open",
+    "origen": "conectividad (plantilla 0.64)"
+   }
+  ],
+  "stairs": {
+   "at": "K10",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "tumba",
+    "at": "O9",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "B9",
+    "w": 1,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "G9",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "chimenea",
+    "at": "W9",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "alacena",
+    "at": "W14",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "I15",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "chimenea",
+    "at": "W9"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "N3"
+   },
+   {
+    "kind": "foso",
+    "at": "M5"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "S7"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "T8"
+   },
+   {
+    "kind": "foso",
+    "at": "M14"
+   },
+   {
+    "kind": "foso",
+    "at": "G16"
+   },
+   {
+    "kind": "foso",
+    "at": "N17"
+   }
+  ],
+  "blocked": [
+   "A1",
+   "Z1",
+   "J8",
+   "J12",
+   "Q12",
+   "A19",
+   "Z19",
+   "Q8"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "goblin",
+    "at": "U2"
+   },
+   {
+    "kind": "goblin",
+    "at": "R3"
+   },
+   {
+    "kind": "goblin",
+    "at": "S4"
+   },
+   {
+    "kind": "orco",
+    "at": "U4"
+   },
+   {
+    "kind": "goblin",
+    "at": "S5"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "G6"
+   },
+   {
+    "kind": "goblin",
+    "at": "I6"
+   },
+   {
+    "kind": "orco",
+    "at": "H7"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "J7"
+   },
+   {
+    "kind": "zombi",
+    "at": "Q7"
+   },
+   {
+    "kind": "gargola",
+    "at": "Y7"
+   },
+   {
+    "kind": "orco",
+    "at": "F8"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "C12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "T12"
+   },
+   {
+    "kind": "orco",
+    "at": "D13"
+   },
+   {
+    "kind": "zombi",
+    "at": "J13"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q13"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "S13"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "D",
+    "at": "N1"
+   },
+   {
+    "letter": "A",
+    "at": "W7"
+   },
+   {
+    "letter": "C",
+    "at": "X7"
+   },
+   {
+    "letter": "B",
+    "at": "B8"
+   },
+   {
+    "letter": "A",
+    "at": "H8"
+   },
+   {
+    "letter": "A",
+    "at": "N9"
+   },
+   {
+    "letter": "A",
+    "at": "X13"
+   },
+   {
+    "letter": "A",
+    "at": "H15"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Obtened el Anillo de Hechizos y salid hacia la Aguja de los Espíritus.",
+   "donde": "N1",
+   "transporte": {
+    "pieza": "chimenea",
+    "cantidad": 1,
+    "destino": "escalera",
+    "dados_movimiento": 2,
+    "nombre": "el Anillo de Hechizos",
+    "gasta_accion": true
+   }
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "K10"
+  },
+  "zonas": [
+   {
+    "letra": "D",
+    "at": "N1",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    }
+   },
+   {
+    "letra": "A",
+    "at": "W7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "C",
+    "at": "X7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "B",
+    "at": "B8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S7"
+   },
+   {
+    "letra": "A",
+    "at": "H8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "A",
+    "at": "N9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "A",
+    "at": "X13",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S16"
+   },
+   {
+    "letra": "A",
+    "at": "H15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S17"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 2
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "goblin",
+    "cantidad": 5
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 4
+   },
+   {
+    "id": "orco",
+    "cantidad": 4
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "efecto_de_zona_continuo",
+   "mobiliario_hostil",
+   "estatua_que_cobra_vida",
+   "busqueda_de_reliquia"
+  ],
+  "salida": {
+   "at": "N1",
+   "borde": "N"
+  },
+  "momentos": [
+   {
+    "id": "m13_hornos",
+    "cuando": {
+     "tipo": "fin_turno_en",
+     "casillas": [
+      "W7",
+      "H8",
+      "N9",
+      "X13",
+      "H15"
+     ]
+    },
+    "repite": false,
+    "titulo": "Calor abrasador",
+    "texto": "El horno convierte la sala en una fragua mortal.",
+    "mesa": "Si el horno de esta sala no fue desarmado como trampa, tira 1 dado de combate: con calavera, pierde 1 de Cuerpo. Los monstruos son inmunes.",
+    "imagen": "escena.tormento.m13",
+    "efectos": []
+   },
+   {
+    "id": "m13_unguento",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "B8"
+     ]
+    },
+    "repite": false,
+    "titulo": "Ungüento protector",
+    "texto": "Cuatro viales esperan junto al calor.",
+    "mesa": "Hay cuatro viales. Cada uno evita los próximos 2 Puntos de Cuerpo que cause un horno.",
+    "imagen": "escena.general.tesoro",
+    "efectos": []
+   },
+   {
+    "id": "m13_gargola",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "X7"
+     ]
+    },
+    "repite": false,
+    "titulo": "La gárgola durmiente",
+    "texto": "La estatua no ataca: su gema late y extiende un sopor terrible.",
+    "mesa": "En cada ronda lanza Dormir sobre un héroe. Puede destruirse o desarmarse como una trampa.",
+    "imagen": "escena.general.jefe",
+    "efectos": []
+   },
+   {
+    "id": "m13_anillo",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "X7"
+     ]
+    },
+    "repite": false,
+    "titulo": "El último artefacto",
+    "texto": "La gema vale una fortuna. El anillo ya contiene una Bola en Llamas.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 300,
+      "repartir": false,
+      "objetos": [
+       "anillo_hechizos"
+      ]
+     },
+     {
+      "tipo": "abrir_puertas",
+      "puertas": [
+       {
+        "at": "N1",
+        "borde": "N"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m13_puente",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "N1",
+      "borde": "N"
+     }
+    },
+    "repite": false,
+    "titulo": "La aguja os llama",
+    "texto": "Una pasarela transparente nace sobre el vacío.",
+    "mesa": null,
+    "imagen": "escena.tormento.torres_elementos",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.tormento.m13",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "gargola",
+   "figura": "gargola",
+   "at": "Y7",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 6,
+    "ataque": 4,
+    "defensa": 5,
+    "cuerpo": 3,
+    "mente": 4,
+    "verificado": true,
+    "fuente": "Carta de monstruo de la caja base (JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3), leída por dos IAs y comprobada a ojo; decisión del usuario del 19/11/2026: mandan las cartas"
+   }
+  },
+  "monstruo_errante": {
+   "id": "guerrero_terror"
+  }
+ },
+ "texto": {
+  "historia": "La última torre es una fragua vertical custodiada por una estatua hechicera.",
+  "pergamino": "Neutralizad los hornos, tomad el anillo y abrid el camino final.",
+  "notas": {
+   "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+  },
+  "reglas_especiales": "Los hornos pueden desarmarse como trampas; la gárgola lanza Dormir cada ronda.",
+  "cierre": "Los cuatro artefactos hacen aparecer la pasarela espectral."
+ },
+ "avisos": [
+  "Desarmar hornos o la gárgola como trampas y consumir viales protectores requiere seguimiento físico; la app muestra la regla, pero no conserva esos estados."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "tormento_m13_la_torre_de_fuego",
+  "resumen": "Prueba de fuego y obtención de la cuarta reliquia.",
+  "fuente": {
+   "pdf": "El Tormento de la Reina de los Espíritus",
+   "paginas": "Página 16"
+  }
+ }
+}

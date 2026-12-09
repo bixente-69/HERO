@@ -1,0 +1,586 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_07",
+ "titulo": "El Templo Ahogado",
+ "orden": 7,
+ "de": 14,
+ "campana_id": "tormento",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8007,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 07",
+   "enemigos": [
+    "esqueleto",
+    "guerrero_terror",
+    "momia",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "tumba"
+   ],
+   "trampas": [],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 0,
+    "max": 0
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 6
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 2
+    },
+    {
+     "id": "momia",
+     "cantidad": 1
+    },
+    {
+     "id": "zombi",
+     "cantidad": 6
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "tumba"
+   ],
+   "recompensa_oro": 200,
+   "monstruo_errante": "zombi"
+  }
+ },
+ "quest": {
+  "id": "mision_07",
+  "title": "El Templo Ahogado",
+  "rock": [
+   "K1:Z1",
+   "J2:Z5",
+   "J6:L6",
+   "O6:Z6",
+   "R7:Z9",
+   "S10:Z10",
+   "R11:Z13",
+   "A12:A14",
+   "J14:L14",
+   "O14:Z14",
+   "A15:E18",
+   "J15:Z18",
+   "B19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "I14",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "B2",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "G2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K8",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F9",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "E11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H11",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "H12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "A4",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "O11",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "chimenea",
+    "at": "I2",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "C4",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "alacena",
+    "at": "F6",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "mesa",
+    "at": "C8",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "cofre",
+    "at": "K8"
+   },
+   {
+    "kind": "tumba",
+    "at": "M8",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "P8"
+   },
+   {
+    "kind": "cofre",
+    "at": "K12",
+    "w": 1,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "B13",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "F17",
+    "w": 3,
+    "h": 2
+   }
+  ],
+  "traps": [],
+  "blocked": [
+   "J1",
+   "R10",
+   "A11",
+   "A19",
+   "C14"
+  ],
+  "double_blocked": [
+   {
+    "at": "M6",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "zombi",
+    "at": "A2"
+   },
+   {
+    "kind": "zombi",
+    "at": "C2"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "E3"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "F3"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "G4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "E5"
+   },
+   {
+    "kind": "zombi",
+    "at": "A7"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "D7"
+   },
+   {
+    "kind": "zombi",
+    "at": "J7"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "K7"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "F11"
+   },
+   {
+    "kind": "momia",
+    "at": "I11"
+   },
+   {
+    "kind": "zombi",
+    "at": "J12"
+   },
+   {
+    "kind": "zombi",
+    "at": "G13"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "G3"
+   },
+   {
+    "letter": "B",
+    "at": "H8"
+   },
+   {
+    "letter": "D",
+    "at": "L10"
+   },
+   {
+    "letter": "B",
+    "at": "D12"
+   },
+   {
+    "letter": "C",
+    "at": "G15"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Ordenad las tres gemas, recibid la bendición del guardián y alcanzad la escalera.",
+   "donde": "O11"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A4",
+   "borde": "W"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "G3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S2"
+   },
+   {
+    "letra": "B",
+    "at": "H8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "D",
+    "at": "L10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "B",
+    "at": "D12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S12"
+   },
+   {
+    "letra": "C",
+    "at": "G15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S17"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 6
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 2
+   },
+   {
+    "id": "momia",
+    "cantidad": 1
+   },
+   {
+    "id": "zombi",
+    "cantidad": 6
+   }
+  ],
+  "recompensa": {
+   "oro": 200,
+   "objetos": [
+    "azote_orcos"
+   ],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "objeto_clave"
+  ],
+  "momentos": [
+   {
+    "id": "m07_uniformes",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Un templo que se defendió solo",
+    "texto": "Los muertos llevan uniformes de las tropas de Zargon, vencidas por los espíritus del lugar.",
+    "mesa": "Los guerreros del Terror no muertos tiran un dado menos de Defensa.",
+    "imagen": "escena.tormento.m07",
+    "efectos": []
+   },
+   {
+    "id": "m07_sorpresa",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "H8",
+      "D12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Vendajes en movimiento",
+    "texto": "Una momia surge antes de que podáis medir la sala.",
+    "mesa": "Si alguien recorrió más de 3 casillas en esta sala sin buscar trampas, la momia actúa inmediatamente.",
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m07_pergaminos",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "G3"
+     ]
+    },
+    "repite": false,
+    "titulo": "Escritorio anegado",
+    "texto": "Dos pergaminos aún conservan fuego y tempestad.",
+    "mesa": "Entrega físicamente los pergaminos de Tempestad y Fuego de la Ira.",
+    "imagen": "escena.general.tesoro",
+    "efectos": []
+   },
+   {
+    "id": "m07_ataud",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "L10"
+     ]
+    },
+    "repite": false,
+    "titulo": "El ataúd de las tres bandas",
+    "texto": "Tres huecos esperan gemas de colores bajo un sol grabado.",
+    "mesa": "Buscad los tres cofres y colocad rubí, esmeralda y amatista en orden rojo, verde, violeta. Un orden erróneo causa 2 de Cuerpo a cada héroe.",
+    "imagen": "escena.tormento.ataud_gemas",
+    "efectos": [
+     {
+      "tipo": "cumplir_objetivo"
+     }
+    ]
+   },
+   {
+    "id": "m07_bendicion",
+    "cuando": {
+     "tipo": "objetivo_cumplido"
+    },
+    "repite": false,
+    "titulo": "El guardián os juzga dignos",
+    "texto": "El espíritu concede al grupo aliento bajo el agua y ofrece el Azote de Orcos.",
+    "mesa": "Conceded el artefacto si nadie lo posee. Las tres gemas valen juntas 200 monedas.",
+    "imagen": "escena.tormento.ataud_gemas",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 200,
+      "repartir": false,
+      "objetos": [
+       "azote_orcos"
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.tormento.m07",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "zombi"
+  }
+ },
+ "texto": {
+  "historia": "Los antiguos orcos hundieron su templo para negar sus secretos a Zargon.",
+  "pergamino": "Demostrad vuestro propósito ante el guardián y descended a las galerías inundadas.",
+  "notas": {
+   "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+  },
+  "reglas_especiales": "El puzle de gemas y las sorpresas de momias se resuelven en mesa.",
+  "cierre": "La bendición permite respirar bajo el agua en la siguiente misión."
+ },
+ "avisos": [
+  "El motor no evalúa el orden elegido en el puzle ni puede conceder respiración acuática; los jugadores resuelven el enigma y marcan el objetivo al acertar."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "tormento_m07_el_templo_ahogado",
+  "resumen": "Prueba ritual entre defensores espectrales.",
+  "fuente": {
+   "pdf": "El Tormento de la Reina de los Espíritus",
+   "paginas": "Página 10"
+  }
+ }
+}

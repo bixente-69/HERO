@@ -1,0 +1,200 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 10,
+  "ficha": "tormento_10",
+  "historia_id": "tormento_m10_la_torre_de_la_tierra",
+  "titulo": "La Torre de la Tierra",
+  "lugar": "Torres de los Elementos",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Recuperad la Armadura de Borin y salid por la pasarela hacia la Torre del Agua.",
+    "donde": "A6"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "M10"
+  },
+  "salida": {
+    "at": "A6",
+    "borde": "W"
+  },
+  "transporte": {
+    "pieza": "cofre",
+    "at": "U3",
+    "cantidad": 1,
+    "dados_movimiento": 2,
+    "nombre": "la Armadura de Borin"
+  },
+  "cambios_mapa": [
+    {
+      "cambiar_trampa": {
+        "at": "M3",
+        "kind": "foso"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "N3",
+        "kind": "foso"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "R10",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "M17",
+        "kind": "foso"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "N17",
+        "kind": "foso"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "F19",
+        "kind": "trampa_bloque_movedizo"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "esqueleto",
+  "dificultad": "media",
+  "texto": {
+    "historia": "Las cuatro torres rodean una aguja imposible; la primera está hecha de piedra oscura.",
+    "pergamino": "Tomad el artefacto de tierra y cruzad a la siguiente torre.",
+    "notas": {
+      "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "reglas_especiales": "La tierra suelta y la defensa pétrea se administran en mesa.",
+    "cierre": "La Armadura de Borin revela la pasarela azul."
+  },
+  "resumen": "Primera búsqueda elemental entre estatuas animadas.",
+  "pendientes": [],
+  "fuente": {
+    "pdf": "El Tormento de la Reina de los Espíritus",
+    "paginas": "Página 13"
+  },
+  "imagenes": {
+    "entrada": "escena.tormento.m10",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m10_estatuas",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Piedra viviente",
+      "texto": "Cada enemigo parece tallado en la propia torre.",
+      "mesa": "Todos los monstruos salvo la gárgola tiran 1 dado adicional de Defensa.",
+      "imagen": "escena.tormento.m10",
+      "efectos": []
+    },
+    {
+      "id": "m10_gargola",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "H15"
+        ]
+      },
+      "repite": false,
+      "titulo": "La guardiana de tierra",
+      "texto": "La gárgola despierta y exhala una nube de pavor.",
+      "mesa": "Puede lanzar Nube del Terror una vez.",
+      "imagen": "escena.general.jefe",
+      "efectos": []
+    },
+    {
+      "id": "m10_nota",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "H15"
+        ]
+      },
+      "repite": false,
+      "titulo": "La primera llave elemental",
+      "texto": "Una nota afirma que la torre oculta un artefacto de tierra.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m10_tierra",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "P4"
+        ]
+      },
+      "repite": false,
+      "titulo": "Suelo traicionero",
+      "texto": "La tierra suelta se aferra a botas y tobillos.",
+      "mesa": "Al entrar o cruzar esta sala, si la tirada de movimiento es impar, detente en la primera casilla y pierde 1 de Cuerpo. Después tira solo 1 dado y avanza únicamente con resultado par.",
+      "imagen": "escena.general.trampa",
+      "efectos": []
+    },
+    {
+      "id": "m10_armadura",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T4"
+        ]
+      },
+      "repite": false,
+      "titulo": "Armadura de Borin",
+      "texto": "Bajo una capa de polvo brilla el artefacto de tierra; una pasarela se materializa.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 100,
+          "repartir": false,
+          "objetos": [
+            "armadura_borin"
+          ]
+        },
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "A6",
+              "borde": "W"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

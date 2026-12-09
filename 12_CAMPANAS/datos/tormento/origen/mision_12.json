@@ -1,0 +1,592 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_12",
+ "titulo": "La Torre del Aire",
+ "orden": 12,
+ "de": 14,
+ "campana_id": "tormento",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8012,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 12",
+   "enemigos": [
+    "esqueleto",
+    "gargola",
+    "goblin",
+    "guerrero_terror",
+    "momia",
+    "orco",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "cofre"
+   ],
+   "trampas": [
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 4,
+    "max": 4
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 3
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "goblin",
+     "cantidad": 3
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 3
+    },
+    {
+     "id": "momia",
+     "cantidad": 4
+    },
+    {
+     "id": "orco",
+     "cantidad": 3
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "cofre"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "momia"
+  }
+ },
+ "quest": {
+  "id": "mision_12",
+  "title": "La Torre del Aire",
+  "rock": [
+   "O2:Q6",
+   "V2:Y9",
+   "B5:I9",
+   "F11:G13",
+   "V11:Y14",
+   "J14:L18",
+   "O14:R18",
+   "B15:E18"
+  ],
+  "doors": [
+   {
+    "at": "F3",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "V16",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "B11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "H11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "N8",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "A10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R7",
+    "edge": "W",
+    "type": "open",
+    "origen": "conectividad (plantilla 0.89)"
+   },
+   {
+    "at": "S19",
+    "edge": "N",
+    "type": "open",
+    "origen": "conectividad (plantilla 0.58)"
+   }
+  ],
+  "stairs": {
+   "at": "M10",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "biblioteca",
+    "at": "B2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "R2",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "I18",
+    "w": 1,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "V18",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "I18"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "T7"
+   },
+   {
+    "kind": "lanza",
+    "at": "H12"
+   },
+   {
+    "kind": "foso",
+    "at": "B4"
+   },
+   {
+    "kind": "foso",
+    "at": "Y16"
+   }
+  ],
+  "blocked": [],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "orco",
+    "at": "L2"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "T2"
+   },
+   {
+    "kind": "momia",
+    "at": "H3"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "K3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "N4"
+   },
+   {
+    "kind": "goblin",
+    "at": "U4"
+   },
+   {
+    "kind": "orco",
+    "at": "L5"
+   },
+   {
+    "kind": "goblin",
+    "at": "R5"
+   },
+   {
+    "kind": "momia",
+    "at": "Q9"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "E10"
+   },
+   {
+    "kind": "zombi",
+    "at": "U10"
+   },
+   {
+    "kind": "goblin",
+    "at": "D11"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "C12"
+   },
+   {
+    "kind": "orco",
+    "at": "E12"
+   },
+   {
+    "kind": "momia",
+    "at": "R12"
+   },
+   {
+    "kind": "momia",
+    "at": "J13"
+   },
+   {
+    "kind": "zombi",
+    "at": "T13"
+   },
+   {
+    "kind": "gargola",
+    "at": "H18"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "N19"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "B",
+    "at": "C4"
+   },
+   {
+    "letter": "A",
+    "at": "T4"
+   },
+   {
+    "letter": "D",
+    "at": "A10"
+   },
+   {
+    "letter": "C",
+    "at": "G16"
+   },
+   {
+    "letter": "B",
+    "at": "X16"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Conseguid la Capa del Mago y cruzad la salida hacia la Torre de Fuego.",
+   "donde": "A10",
+   "transporte": {
+    "pieza": "cofre",
+    "cantidad": 1,
+    "destino": "escalera",
+    "dados_movimiento": 2,
+    "nombre": "la Capa del Mago",
+    "gasta_accion": true
+   }
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "M10"
+  },
+  "zonas": [
+   {
+    "letra": "B",
+    "at": "C4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S1"
+   },
+   {
+    "letra": "A",
+    "at": "T4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S5"
+   },
+   {
+    "letra": "D",
+    "at": "A10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    }
+   },
+   {
+    "letra": "C",
+    "at": "G16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S17"
+   },
+   {
+    "letra": "B",
+    "at": "X16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S22"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 3
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "goblin",
+    "cantidad": 3
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 3
+   },
+   {
+    "id": "momia",
+    "cantidad": 4
+   },
+   {
+    "id": "orco",
+    "cantidad": 3
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "corrientes_arrastran",
+   "trampillas_teletransporte",
+   "busqueda_de_reliquia"
+  ],
+  "salida": {
+   "at": "A10",
+   "borde": "W"
+  },
+  "momentos": [
+   {
+    "id": "m12_viento",
+    "cuando": {
+     "tipo": "fin_turno_en",
+     "casillas": [
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "E1"
+     ]
+    },
+    "repite": false,
+    "titulo": "El pasillo aúlla",
+    "texto": "Una ráfaga decide vuestro siguiente paso.",
+    "mesa": "Al terminar movimiento en cualquier pasillo, tira 1 dado de combate: escudo blanco permite 2 casillas extra; calavera desplaza 2 casillas alejándose de la meta; otro resultado no hace nada.",
+    "imagen": "escena.tormento.m12",
+    "efectos": []
+   },
+   {
+    "id": "m12_hechicero",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "T4"
+     ]
+    },
+    "repite": false,
+    "titulo": "Hechicero del Terror",
+    "texto": "El guerrero conjura miedo y fuego a la vez.",
+    "mesa": "En su primer turno puede lanzar Miedo y Bola en Llamas juntos sobre un objetivo.",
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m12_torbellino_1",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "C4"
+     ]
+    },
+    "repite": false,
+    "titulo": "Torbellino brillante",
+    "texto": "El aire se pliega y os arroja al otro extremo de la torre.",
+    "mesa": null,
+    "imagen": "escena.tormento.m12",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "X16"
+     }
+    ]
+   },
+   {
+    "id": "m12_torbellino_2",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "X16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Torbellino brillante",
+    "texto": "La espiral devuelve al viajero a la cámara gemela.",
+    "mesa": null,
+    "imagen": "escena.tormento.m12",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "C4"
+     }
+    ]
+   },
+   {
+    "id": "m12_capa",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "G16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Capa del Mago",
+    "texto": "La reliquia del aire flota sobre 240 monedas; la salida toma forma.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 240,
+      "repartir": false,
+      "objetos": [
+       "capa_archimago"
+      ]
+     },
+     {
+      "tipo": "abrir_puertas",
+      "puertas": [
+       {
+        "at": "A10",
+        "borde": "W"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.tormento.m12",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "momia"
+  }
+ },
+ "texto": {
+  "historia": "La torre blanca convierte el viento en pasillos, portales y gritos.",
+  "pergamino": "Superad al hechicero y a la gárgola para reclamar el artefacto del aire.",
+  "notas": {
+   "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+  },
+  "reglas_especiales": "Los vendavales de pasillo y de la gárgola se resuelven en mesa.",
+  "cierre": "La Capa del Mago dibuja un arco hacia la torre roja."
+ },
+ "avisos": [
+  "El soplido de la gárgola requiere una tirada por héroe en su sala y elegir desplazamientos legales; se resuelve en mesa: con calavera, alejar 4 casillas."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "tormento_m12_la_torre_del_aire",
+  "resumen": "Laberinto aéreo con torbellinos de traslado.",
+  "fuente": {
+   "pdf": "El Tormento de la Reina de los Espíritus",
+   "paginas": "Página 15"
+  }
+ }
+}

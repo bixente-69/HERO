@@ -1,0 +1,160 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 2,
+  "ficha": "telor_02",
+  "historia_id": "telor_m02_huida_del_laberinto_de_melar",
+  "titulo": "Huida del Laberinto de Melar",
+  "lugar": "Laberinto de Melar",
+  "rol": "introduccion",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Abrir paso hasta la gran escalera central antes de quedar rodeados por la horda de goblins y orcos que os persigue.",
+    "donde": "K8"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A10",
+    "borde": "W"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "orco",
+  "dificultad": "media",
+  "texto": {
+    "historia": "La intrusión en la biblioteca ha despertado las defensas del subterráneo. Sin camino por tierra hacia la torre de Melar en el acantilado de Turekk Tor, la única vía de escape y ascenso es la gran escalera escondida en el corazón del laberinto.",
+    "pergamino": "Mentor os advierte que los poderes del Terror ya han percibido vuestra presencia y reúnen tropas para cerraros el paso. Debéis cruzar las galerías a toda prisa, localizar la gran escalera que conduce al acantilado de Turekk Tor y poner pie en sus peldaños cuanto antes.",
+    "notas": {
+      "A": "Al pisar cualquiera de estos dos corredores, las puertas marcadas saltan abiertas de golpe y comienza el acoso continuo de dos goblins y un orco desde la zona exterior contigua a la entrada.",
+      "C": "Quien permanezca en la casilla de entrada queda expuesto a los ataques de las criaturas apostadas justo al otro lado del umbral.",
+      "D": "La gran escalera central pone a salvo a todo héroe que pise sus peldaños; los monstruos no pueden subir a ella.",
+      "E": "El primer registro en la sala central descubre la Vara de Telequinesis, capaz de paralizar a un enemigo una vez por misión salvo que resista con su Mente."
+    },
+    "reglas_especiales": "Sigue vigente la regla del Talismán de la Sabiduría sobre Syrus. Una vez activada la alarma, los refuerzos no dejan de llegar al inicio de cada turno de Zargon.",
+    "cierre": "Mientras los aullidos de la horda retumban a vuestra espalda, alcanzáis por fin la gran escalera y comenzáis el largo ascenso hacia la torre sobre el acantilado."
+  },
+  "resumen": "Carrera desesperada por el Laberinto de Melar bajo oleadas constantes de goblins y orcos hasta alcanzar la gran escalera central y recuperar la Vara de Telequinesis.",
+  "pendientes": [
+    "Zona exterior B junto a la entrada (A10): en tablero físico los refuerzos esperan fuera del tablero y atacan a quien ocupe A10; en la app entran por A10 con tope simultáneo de 6 goblins y 3 orcos.",
+    "Regla del Talismán de la Sabiduría: Syrus queda inconsciente a 0 PC y no puede quitárselo."
+  ],
+  "fuente": {
+    "pdf": "04.1 - La Profecía De Telor - Libro de Misiones.pdf",
+    "paginas": "5"
+  },
+  "imagenes": {
+    "entrada": "escena.telor.m02",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m02_alarma_puertas",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "G1",
+          "G19"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Os han descubierto!",
+      "texto": "Un estruendo metálico y decenas de botas retumban tras vosotros. Entre alaridos agudos de goblins y rugidos de orcos, las puertas de los corredores se abren de par en par. ¡Corred hacia la escalera!",
+      "mesa": "Desde este momento, cada turno de Zargon despliega refuerzos en la entrada oeste.",
+      "imagen": "escena.telor.m02",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "G2",
+              "borde": "N"
+            },
+            {
+              "at": "G19",
+              "borde": "N"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02_oleada_persecucion",
+      "cuando": {
+        "tipo": "turno_zargon",
+        "desde_ronda": 1,
+        "tras": "m02_alarma_puertas"
+      },
+      "repite": true,
+      "titulo": "¡Más perseguidores!",
+      "texto": "Dos goblins y un orco irrumpen en tropel desde el pasaje exterior para cortar vuestra retirada.",
+      "mesa": "En tablero físico, coloca 2 goblins y 1 orco en el área B tras la puerta de entrada; pueden atacar la casilla de entrada.",
+      "imagen": "escena.general.batalla",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "goblin",
+          "cantidad": 2,
+          "en": "A10",
+          "tope": 6
+        },
+        {
+          "tipo": "refuerzos",
+          "kind": "orco",
+          "cantidad": 1,
+          "en": "A10",
+          "tope": 3
+        }
+      ]
+    },
+    {
+      "id": "m02_vara_telequinesis",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "O10"
+        ]
+      },
+      "repite": false,
+      "titulo": "La Vara de Telequinesis",
+      "texto": "Junto al armero de la cámara central recuperáis la Vara de Telequinesis. Al alzarla, ondas azuladas de fuerza arcana pueden inmovilizar a un enemigo un turno entero.",
+      "mesa": null,
+      "imagen": "escena.telor.vara_telequinesis",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "vara_telekinesis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02_gran_escalera",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "K8",
+          "L9"
+        ]
+      },
+      "repite": false,
+      "titulo": "La gran escalera",
+      "texto": "En el centro de la sala se abre la imponente escalinata de piedra que trepa por el acantilado hacia la torre de Melar. ¡Subid antes de que la marea verde os alcance!",
+      "mesa": null,
+      "imagen": "escena.telor.gran_escalera",
+      "efectos": []
+    }
+  ]
+}

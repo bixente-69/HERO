@@ -1,0 +1,292 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 6,
+  "ficha": "telor_07",
+  "historia_id": "telor_m07_los_archivos_de_arborenis",
+  "titulo": "Los Archivos de Arborenis",
+  "lugar": "Archivos de Arborenis en Andunis",
+  "rol": "climax",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Localizar el estudio del cartógrafo al oeste para recuperar el mapa de la Tumba de Telor y sacarlo por la puerta de salida al este.",
+    "donde": "D8"
+  },
+  "jefe": {
+    "id": "hechicero",
+    "figura_kind": "hechicero",
+    "at": "M10",
+    "etiqueta": null,
+    "stats": {
+      "movimiento": 8,
+      "ataque": 4,
+      "defensa": 4,
+      "cuerpo": 3,
+      "mente": 4
+    }
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "Z10",
+    "borde": "E"
+  },
+  "salida": {
+    "at": "Z10",
+    "borde": "E"
+  },
+  "transporte": {
+    "pieza": "mapa_tumba_telor",
+    "at": "D8",
+    "cantidad": 1,
+    "dados_movimiento": 2,
+    "nombre": "el mapa de la Tumba de Telor"
+  },
+  "cambios_mapa": [
+    {
+      "poner_monstruo": {
+        "at": "M10",
+        "kind": "hechicero"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "guerrero_terror",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "Mentor ha despejado las páginas del Loretome y descubierto la antigua profecía de Telor: si Melar logra hacerse con la Corona del Hechicero, se alzará como Fellmarak junto a Zargon para sumir el Reino en la noche eterna. Antes de que eso ocurra, hay que consultar al espíritu del propio Telor.",
+    "pergamino": "Tras poner a salvo la Corona del Hechicero lejos del alcance de Zargon, Mentor os envía a los Archivos de Arborenis en Andunis. Debéis dar con el estudio del cartógrafo y recuperar el plano hacia la Tumba de Telor, sabiendo que Melar podría estar espiando vuestros pasos a través del colgante.",
+    "notas": {
+      "B": "Todas estas salas han sido saqueadas de antemano; sus puertas ya aparecen abiertas en cuanto quedan a la vista.",
+      "C": "En el pasillo meridional se distingue el contorno de una puerta tapiada imposible de franquear.",
+      "D": "En esta estancia reservada hallaréis dos Pociones de Curación de 2 Puntos de Cuerpo cada una.",
+      "E": "Al abrir cualquiera de estos cofres especiales se roba una carta de tesoro descartando todo peligro o monstruo errante.",
+      "F": "El estudio del cartógrafo guarda el mapa de la Tumba de Telor; recogedlo y escapad del recinto.",
+      "X": "Un Hechicero del Terror con movimiento 8 dirige el saqueo armado con los sortilegios Dominación, Bola en Llamas y Nube del Terror."
+    },
+    "reglas_especiales": "El portón destrozado de entrada deja rollos y legajos dispersos por los pasillos. Desde esta misión, al empezar el turno de Syrus tira 2 dados rojos (+1 por aliado en la sala o pasillo, +2 si está adyacente): si saca menos que sus Puntos de Mente actuales, pierde 1 Punto de Cuerpo. Además conoce Rayo Mortífero y Tormenta de Fuego (1 uso cada uno por misión; +1 PM al lanzarlos). Al término de la incursión podéis acudir al armero y al alquimista.",
+    "cierre": "Con el plano de la Tumba de Telor a buen recaudo, dejáis atrás las ruinas humeantes de Andunis listos para equiparos y buscar sepultura."
+  },
+  "resumen": "Incursión en los Archivos saqueados de Arborenis para enfrentar al Hechicero del Terror y rescatar el mapa de la Tumba de Telor.",
+  "pendientes": [
+    "Puerta de salida: la ficha solo marca Z10 como entrada; se habilita la misma puerta Z10 este como salida para poder extraer el mapa de la Tumba de Telor.",
+    "Regla del portador del talismán (Syrus): prueba de voluntad al inicio de su turno (2 dados rojos + bonificador de aliados frente a Puntos de Mente actuales) y hechizos Rayo Mortífero y Tormenta de Fuego se gestionan en la mesa.",
+    "Cofres marcados con E (E12, G14, E16): al buscar tesoro, los jugadores descartan cartas de peligro o monstruo errante y roban otra.",
+    "Hechicero del Terror (M10): movimiento 8 y hechizos Dominación, Bola en Llamas y Nube del Terror en tablero físico."
+  ],
+  "fuente": {
+    "pdf": "04.1 - La Profecía De Telor - Libro de Misiones.pdf",
+    "paginas": "10-11"
+  },
+  "imagenes": {
+    "entrada": "escena.telor.m06",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m06_salas_saqueadas_este",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "W10"
+        ]
+      },
+      "repite": false,
+      "titulo": "Archivos saqueados",
+      "texto": "El portón está hecho astillas y cientos de rollos alfombran la piedra. Las estancias orientales ya han sido registradas a la fuerza y sus puertas cuelgan abiertas.",
+      "mesa": null,
+      "imagen": "escena.telor.m06",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "T10",
+              "borde": "N"
+            },
+            {
+              "at": "X10",
+              "borde": "N"
+            },
+            {
+              "at": "W11",
+              "borde": "N"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_salas_saqueadas_norte_t2",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "T1"
+        ]
+      },
+      "repite": false,
+      "titulo": "Ala norte profanada",
+      "texto": "La puerta de la cámara del nordeste ya cede abierta de par en par entre estantes volcados.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "T2",
+              "borde": "N"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_salas_saqueadas_norte_o4",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "N4"
+        ]
+      },
+      "repite": false,
+      "titulo": "Paso forzado al norte",
+      "texto": "Otro acceso aparece destrozado en el ala superior, revelando que los invasores registraron este sector antes de vuestra llegada.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "O4",
+              "borde": "W"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_salas_saqueadas_sur",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "W19"
+        ]
+      },
+      "repite": false,
+      "titulo": "Galería meridional arrasada",
+      "texto": "Las salas del corredor sur muestran las mismas huellas de saqueo, con las hojas de madera desencajadas.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "W19",
+              "borde": "N"
+            },
+            {
+              "at": "P19",
+              "borde": "N"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_puerta_tapiada",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "S19",
+          "T19",
+          "U19"
+        ]
+      },
+      "repite": false,
+      "titulo": "Acceso tapiado",
+      "texto": "El dintel frente a la galería sur ha sido cegado con mampostería antigua: no hay paso posible a través de ese muro.",
+      "mesa": null,
+      "imagen": "escena.general.trampa",
+      "efectos": []
+    },
+    {
+      "id": "m06_hechicero_archivos",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "M10"
+        ]
+      },
+      "repite": false,
+      "titulo": "El caudillo del saqueo",
+      "texto": "En el salón central, un Hechicero del Terror supervisa el pillaje entre chispas carmesíes y muertos vivientes.",
+      "mesa": "El Hechicero del Terror mueve 8 casillas y domina Dominación, Bola en Llamas y Nube del Terror.",
+      "imagen": "escena.telor.m06",
+      "efectos": []
+    },
+    {
+      "id": "m06_pociones_alacena",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T17"
+        ]
+      },
+      "repite": false,
+      "titulo": "Reserva de curación",
+      "texto": "Tras las puertas ocultas del ala sur rescatáis dos Pociones de Curación intactas (2 Puntos de Cuerpo cada una).",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_curacion_telor",
+            "pocion_curacion_telor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_cofres_seguros",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "E12",
+          "G14",
+          "E16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Arcas intactas del archivo",
+      "texto": "Estos cofres resistieron el saqueo; sus cerraduras no parecen esconder trampas.",
+      "mesa": "Al buscar tesoro en estos cofres marcados con E, descarta cualquier carta de peligro o monstruo errante y roba otra.",
+      "imagen": "escena.general.tesoro",
+      "efectos": []
+    },
+    {
+      "id": "m06_mapa_tumba_telor",
+      "cuando": {
+        "tipo": "coger_pieza",
+        "pieza": "mapa_tumba_telor"
+      },
+      "repite": false,
+      "titulo": "El mapa de la Tumba de Telor",
+      "texto": "En el estudio del cartógrafo halláis el pergamino que señala las cuevas de descanso de Telor. ¡Cargad con él y regresad a la puerta de entrada al este!",
+      "mesa": null,
+      "imagen": "escena.telor.profecia",
+      "efectos": []
+    }
+  ]
+}

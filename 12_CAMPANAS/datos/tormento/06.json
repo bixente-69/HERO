@@ -1,0 +1,237 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 6,
+  "ficha": "tormento_06",
+  "historia_id": "tormento_m06_huida_peligrosa",
+  "titulo": "Huida Peligrosa",
+  "lugar": "Fortaleza del Pantano Desolado",
+  "rol": "desarrollo",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Despertad y derrotad a las dos gárgolas, reunid la llave de ónix y escapad con Udren.",
+    "donde": "A19"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "V1",
+    "borde": "N"
+  },
+  "salida": {
+    "at": "A19",
+    "borde": "W"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "poner_monstruo": {
+        "at": "J10",
+        "kind": "gargola"
+      }
+    },
+    {
+      "poner_monstruo": {
+        "at": "Q10",
+        "kind": "gargola"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "M4",
+        "kind": "lanza"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "M6",
+        "kind": "foso"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "N6",
+        "kind": "foso"
+      }
+    },
+    {
+      "quitar_trampa": "D7"
+    },
+    {
+      "poner_mueble": {
+        "kind": "cofre",
+        "at": "D7"
+      }
+    },
+    {
+      "quitar_trampa": "S8"
+    },
+    {
+      "poner_mueble": {
+        "kind": "cofre",
+        "at": "S8"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "U10",
+        "kind": "foso"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "Z10",
+        "kind": "lanza"
+      }
+    },
+    {
+      "quitar_trampa": "T12"
+    },
+    {
+      "poner_mueble": {
+        "kind": "cofre",
+        "at": "T12"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 300,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "goblin",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "Toda la fortaleza persigue al grupo mientras dos guardianes de piedra custodian la llave de salida.",
+    "pergamino": "Reunid las dos mitades de ónix y escapad con Udren antes de ser rodeados.",
+    "notas": {
+      "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "reglas_especiales": "Las gárgolas son invulnerables hasta que un héroe se aproxima a dos casillas.",
+    "cierre": "Udren se convierte en aprendiz de Silvana y el grupo recibe 300 monedas."
+  },
+  "resumen": "Carrera de escape con guardianes y oleadas.",
+  "pendientes": [
+    "El libro permite elegir tres goblins o dos orcos en cada oleada; para que la app decida sin Zargon se fija la opción simple de tres goblins. El disparo exacto por salida de habitación no existe y se aproxima al turno de Zargon."
+  ],
+  "fuente": {
+    "pdf": "El Tormento de la Reina de los Espíritus",
+    "paginas": "Página 9"
+  },
+  "imagenes": {
+    "entrada": "escena.tormento.m06",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m06_sellos",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": null,
+      "texto": "",
+      "mesa": null,
+      "imagen": null,
+      "efectos": [
+        {
+          "tipo": "sellar",
+          "puertas": [
+            {
+              "at": "A19",
+              "borde": "W"
+            }
+          ],
+          "hasta": "derrotar:Q10",
+          "motivo": "La llave de ónix aún no está completa."
+        }
+      ]
+    },
+    {
+      "id": "m06_gargola_1",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "J8",
+          "J9",
+          "J11",
+          "J12",
+          "H10",
+          "I10",
+          "K10",
+          "L10"
+        ]
+      },
+      "repite": false,
+      "titulo": "La piedra despierta",
+      "texto": "Una gárgola se agrieta y alza media llave negra.",
+      "mesa": null,
+      "imagen": "escena.tormento.llave_onix",
+      "efectos": []
+    },
+    {
+      "id": "m06_gargola_2",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Q8",
+          "Q9",
+          "Q11",
+          "Q12",
+          "O10",
+          "P10",
+          "R10",
+          "S10"
+        ]
+      },
+      "repite": false,
+      "titulo": "La segunda mitad",
+      "texto": "Otra estatua cobra vida; su llave encaja con la primera.",
+      "mesa": null,
+      "imagen": "escena.tormento.llave_onix",
+      "efectos": []
+    },
+    {
+      "id": "m06_persecucion",
+      "cuando": {
+        "tipo": "turno_zargon",
+        "desde_ronda": 1
+      },
+      "repite": false,
+      "titulo": "La fortaleza os pisa los talones",
+      "texto": "Botas y gritos se acercan desde la entrada.",
+      "mesa": "Cada vez que el grupo salga por primera vez de una habitación o active una trampa, coloca junto a la entrada tres goblins o dos orcos. Para automatizar sin elección, usa tres goblins.",
+      "imagen": "escena.general.batalla",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "goblin",
+          "cantidad": 3,
+          "en": "V1",
+          "tope": 8
+        }
+      ]
+    },
+    {
+      "id": "m06_salida",
+      "cuando": {
+        "tipo": "puerta",
+        "puerta": {
+          "at": "A19",
+          "borde": "W"
+        }
+      },
+      "repite": false,
+      "titulo": "¡La puerta de ónix cede!",
+      "texto": "Las dos mitades giran juntas. El aire libre está al otro lado.",
+      "mesa": null,
+      "imagen": "escena.general.victoria",
+      "efectos": []
+    }
+  ]
+}

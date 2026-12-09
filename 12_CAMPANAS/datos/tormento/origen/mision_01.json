@@ -1,0 +1,587 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_01",
+ "titulo": "Ruinas de la Fortaleza del Wyvern",
+ "orden": 1,
+ "de": 14,
+ "campana_id": "tormento",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "facil",
+  "tema": "mixto",
+  "semilla": 8001,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 01",
+   "enemigos": [
+    "esqueleto",
+    "goblin",
+    "guerrero_terror",
+    "momia",
+    "orco",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "trono"
+   ],
+   "trampas": [
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 2,
+    "max": 2
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 9
+    },
+    {
+     "id": "goblin",
+     "cantidad": 4
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 2
+    },
+    {
+     "id": "momia",
+     "cantidad": 1
+    },
+    {
+     "id": "orco",
+     "cantidad": 2
+    },
+    {
+     "id": "zombi",
+     "cantidad": 4
+    }
+   ],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "trono"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "esqueleto"
+  }
+ },
+ "quest": {
+  "id": "mision_01",
+  "title": "Ruinas de la Fortaleza del Wyvern",
+  "rock": [
+   "A1:K1",
+   "O1:Z1",
+   "A2:I4",
+   "R2:Z9",
+   "A5:E9",
+   "A10:A14",
+   "S10:Z10",
+   "H11:I13",
+   "V11:Z18",
+   "J14:L14",
+   "O14:R14",
+   "A15:E18",
+   "J15:R18",
+   "A19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "T15",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "M4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M1",
+    "edge": "N",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "B13",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "trono",
+    "at": "N8"
+   },
+   {
+    "kind": "cofre",
+    "at": "M14"
+   },
+   {
+    "kind": "estante_armas",
+    "at": "O2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "F9",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "T11",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "S18",
+    "w": 1,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "F5"
+   },
+   {
+    "kind": "cofre",
+    "at": "M8"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "L3"
+   },
+   {
+    "kind": "lanza",
+    "at": "J11"
+   }
+  ],
+  "blocked": [
+   "L1",
+   "N1",
+   "B10",
+   "P10",
+   "R10",
+   "P11",
+   "N14",
+   "P9"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "esqueleto",
+    "at": "K2"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "J3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "O3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q5"
+   },
+   {
+    "kind": "zombi",
+    "at": "I6"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "K6"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "O6"
+   },
+   {
+    "kind": "zombi",
+    "at": "G7"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "B11"
+   },
+   {
+    "kind": "orco",
+    "at": "D11"
+   },
+   {
+    "kind": "zombi",
+    "at": "R11"
+   },
+   {
+    "kind": "goblin",
+    "at": "C12"
+   },
+   {
+    "kind": "orco",
+    "at": "E13"
+   },
+   {
+    "kind": "goblin",
+    "at": "G14"
+   },
+   {
+    "kind": "goblin",
+    "at": "H14"
+   },
+   {
+    "kind": "zombi",
+    "at": "S14"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "G16"
+   },
+   {
+    "kind": "momia",
+    "at": "U16"
+   },
+   {
+    "kind": "goblin",
+    "at": "H17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "U18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "P3"
+   },
+   {
+    "letter": "B",
+    "at": "G6"
+   },
+   {
+    "letter": "C",
+    "at": "M10"
+   },
+   {
+    "letter": "D",
+    "at": "G12"
+   },
+   {
+    "letter": "E",
+    "at": "T16"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Explorad la planta quemada y alcanzad la escalera hacia los niveles inferiores.",
+   "donde": "B13"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "M1",
+   "borde": "N"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "P3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las armas están quebradas; los esqueletos de los defensores se levantan."
+    },
+    "sala": "S4"
+   },
+   {
+    "letra": "B",
+    "at": "G6",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Cofre vacío con aguja envenenada."
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "C",
+    "at": "M10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Cofre vacío protegido por gas."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "D",
+    "at": "G12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Los guardianes reaccionan según se hayan activado trampas."
+    },
+    "sala": "S13"
+   },
+   {
+    "letra": "E",
+    "at": "T16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El cofre guarda 220 monedas y una poción de destreza."
+    },
+    "sala": "S21"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 9
+   },
+   {
+    "id": "goblin",
+    "cantidad": 4
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 2
+   },
+   {
+    "id": "momia",
+    "cantidad": 1
+   },
+   {
+    "id": "orco",
+    "cantidad": 2
+   },
+   {
+    "id": "zombi",
+    "cantidad": 4
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "alarma_general",
+   "cofre_trampa",
+   "disfraz_y_sigilo"
+  ],
+  "momentos": [
+   {
+    "id": "m01_ruinas",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Fortaleza calcinada",
+    "texto": "Las murallas abiertas exhalan humo viejo. Algo se mueve entre el mobiliario roto.",
+    "mesa": null,
+    "imagen": "escena.tormento.m01",
+    "efectos": []
+   },
+   {
+    "id": "m01_cofre_vacio",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "M10"
+     ]
+    },
+    "repite": false,
+    "titulo": "Una trampa sin botín",
+    "texto": "El mecanismo del cofre salta, pero dentro no queda nada.",
+    "mesa": "Si la trampa de aguja de este cofre no fue desarmada, quien busca pierde 1 Punto de Cuerpo. No robes carta.",
+    "imagen": "escena.general.trampa",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m01_gas",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "G12"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Gas venenoso!",
+    "texto": "Una nube acre invade la sala; el cofre solo guardaba aire mortal.",
+    "mesa": "Si la trampa sigue activa, cada héroe de la sala pierde 1 Punto de Cuerpo. No robes carta.",
+    "imagen": "escena.general.trampa",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m01_bandidos",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "G12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Los bandidos esperaban",
+    "texto": "Acero y voces rompen el silencio junto a la escalera que baja.",
+    "mesa": "Si se activó alguna trampa, abre las dos puertas de las salas de guardianes al entrar aquí. Si no, la segunda sala ayuda tras dos turnos completos de combate.",
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m01_tesoro",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "T16"
+     ]
+    },
+    "repite": false,
+    "titulo": "El cofre superviviente",
+    "texto": "Bajo el hollín, el hierro aún protege una fortuna y un frasco.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 220,
+      "repartir": true,
+      "objetos": [
+       "pocion_destreza"
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.tormento.m01",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "esqueleto"
+  }
+ },
+ "texto": {
+  "historia": "La fortaleza donde cayó Nelath yace devastada y ocupada por saqueadores.",
+  "pergamino": "Registrad las ruinas, desconfiad de la falsa calma y hallad el descenso.",
+  "notas": {
+   "A": "Las armas están quebradas; los esqueletos de los defensores se levantan.",
+   "B": "Cofre vacío con aguja envenenada.",
+   "C": "Cofre vacío protegido por gas.",
+   "D": "Los guardianes reaccionan según se hayan activado trampas.",
+   "E": "El cofre guarda 220 monedas y una poción de destreza."
+  },
+  "reglas_especiales": "Los muebles están destrozados. Los dos cofres trampeados no permiten robar carta.",
+  "cierre": "La escalera conduce al escondite de los bandidos."
+ },
+ "avisos": [],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "tormento_m01_ruinas_de_la_fortaleza_del_wyvern_planta",
+  "resumen": "Exploración inicial entre muertos vivientes, trampas y bandidos.",
+  "fuente": {
+   "pdf": "El Tormento de la Reina de los Espíritus",
+   "paginas": "Página 4"
+  }
+ }
+}

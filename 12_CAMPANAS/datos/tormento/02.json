@@ -1,0 +1,187 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 2,
+  "ficha": "tormento_02",
+  "historia_id": "tormento_m02_el_cuartel_de_los_bandidos",
+  "titulo": "El Cuartel de los Bandidos",
+  "lugar": "Fortaleza del Wyvern",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Encontrad la llave de latón y regresad a la escalera para descender.",
+    "donde": "K11"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "K11"
+  },
+  "salida": null,
+  "transporte": {
+    "pieza": "mesa",
+    "at": "O16",
+    "cantidad": 1,
+    "dados_movimiento": 2,
+    "nombre": "la llave de latón"
+  },
+  "cambios_mapa": [
+    {
+      "cambiar_trampa": {
+        "at": "I12",
+        "kind": "foso"
+      }
+    },
+    {
+      "quitar_trampa": "H13"
+    },
+    {
+      "poner_mueble": {
+        "kind": "cofre",
+        "at": "H13"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "goblin",
+  "dificultad": "media",
+  "texto": {
+    "historia": "Los bandidos sirven a Kavra y han encerrado a los muertos que ocupan el nivel.",
+    "pergamino": "Desbaratad el cuartel, recuperad la llave del escritorio y abrid el descenso.",
+    "notas": {
+      "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "reglas_especiales": "La salida permanece cerrada hasta llevar la llave a la escalera.",
+    "cierre": "Con los informes y la llave, el grupo puede seguir bajando."
+  },
+  "resumen": "Incursión por un cuartel defendido con barrotes y magia.",
+  "pendientes": [],
+  "fuente": {
+    "pdf": "El Tormento de la Reina de los Espíritus",
+    "paginas": "Página 5"
+  },
+  "imagenes": {
+    "entrada": "escena.tormento.m02",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m02_bloqueo",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": null,
+      "texto": "",
+      "mesa": null,
+      "imagen": null,
+      "efectos": [
+        {
+          "tipo": "sellar",
+          "puertas": [
+            {
+              "at": "K7",
+              "borde": "N"
+            }
+          ],
+          "hasta": null,
+          "motivo": "Necesitáis la llave de latón."
+        }
+      ]
+    },
+    {
+      "id": "m02_barrotes",
+      "cuando": {
+        "tipo": "puerta",
+        "puerta": {
+          "at": "J3",
+          "borde": "W"
+        }
+      },
+      "repite": false,
+      "titulo": "Puerta atrancada",
+      "texto": "Los goblins clavaron una barra para contener a los muertos.",
+      "mesa": "Tira 1 dado de combate al forzarla. Se abre siempre; con calavera, termina el turno.",
+      "imagen": "escena.general.trampa",
+      "efectos": []
+    },
+    {
+      "id": "m02_oro_b",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "H3"
+        ]
+      },
+      "repite": false,
+      "titulo": "Un escondite goblin",
+      "texto": "Tras los libros aparece una bolsa bien oculta.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 100,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m02_trampa_magica",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "H12"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Fuego del Terror!",
+      "texto": "El falso tesoro responde con una llamarada sobrenatural.",
+      "mesa": "Si no fue desarmada, resuelve Bola en Llamas contra quien busca. El cofre está vacío y no se roba carta.",
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m02_llave",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "O16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Informes de Kavra",
+      "texto": "El escritorio guarda órdenes de asalto y la llave del descenso.",
+      "mesa": "Entrega también la Pluma Anti Veneno si está disponible en vuestra colección física.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 250,
+          "repartir": false,
+          "objetos": [
+            "llave_laton"
+          ]
+        }
+      ]
+    }
+  ]
+}

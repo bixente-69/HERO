@@ -114,8 +114,13 @@ function resumenTemprano(n, pensada, motivo) {
   return `Misión pensada para ${cantidad(pensada, 'héroe')}; con ${cantidad(n, 'héroe')} no cambia nada.`;
 }
 
+// Lo que la propia misión dice sobre su adaptación (`plan.app.adaptacion` del generador, `plan.adaptacion` de las campañas).
+function ajustesDeMision(paquete) {
+  return paquete.plan?.app?.adaptacion ?? paquete.plan?.adaptacion ?? null;
+}
+
 function pensadaPara(paquete, parametros) {
-  const a = paquete.plan?.app?.adaptacion?.pensada_para;
+  const a = ajustesDeMision(paquete)?.pensada_para;
   if (Number.isInteger(a) && a >= 1) return a;
   const h = paquete.peticion?.heroes;
   if (Array.isArray(h) && h.length >= 1) return h.length;
@@ -282,7 +287,11 @@ function frase(informe) {
 
 export function adaptarAlNumeroDeHeroes(paquete, n, opciones = {}) {
   const copia = structuredClone(paquete);
-  const parametros = { ...PARAMETROS_ADAPTACION, ...(opciones.parametros ?? {}) };
+  // C1 (Horror Congelado): una misión «en solitario» pide crecer despacio (factor < 1); si no, con 4 héroes saldrían el cuádruple.
+  const factorMision = ajustesDeMision(copia)?.factor;
+  const parametros = { ...PARAMETROS_ADAPTACION,
+    ...(Number.isFinite(factorMision) && factorMision >= 0 ? { factor: factorMision } : {}),
+    ...(opciones.parametros ?? {}) };
   const n0 = pensadaPara(copia, parametros);
   const temprano = (motivo) => {
     const i = baseInforme(copia, n, n0, motivo);
@@ -293,7 +302,7 @@ export function adaptarAlNumeroDeHeroes(paquete, n, opciones = {}) {
   if (!Number.isInteger(n) || n < 1) return temprano('n_invalido');
   if (copia.plan?.app?.adaptacion_aplicada) return temprano('ya_adaptada');
   if (opciones.adaptar === false) return temprano('desactivada');
-  if (copia.plan?.app?.adaptacion?.desactivar === true) return temprano('desactivada_por_mision');
+  if (ajustesDeMision(copia)?.desactivar === true) return temprano('desactivada_por_mision');
   if (n === n0) return temprano('igual');
 
   const prot = protegidos(copia, parametros), monstruos = copia.quest?.monsters ?? [];
@@ -312,7 +321,8 @@ export function adaptarAlNumeroDeHeroes(paquete, n, opciones = {}) {
   actualizarEnemigos(copia);
   adaptarJefe(copia, n, n0, parametros, informe);
   const oro = copia.plan?.recompensa?.oro;
-  if (typeof oro === 'number') {
+  // El premio del libro de una misión en solitario no se multiplica por llevar compañía.
+  if (typeof oro === 'number' && ajustesDeMision(copia)?.oro_fijo !== true) {
     const nuevo = Math.round(oro * n / n0);
     copia.plan.recompensa.oro = nuevo;
     informe.oro = { antes: oro, despues: nuevo };

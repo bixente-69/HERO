@@ -32,6 +32,18 @@
         "at": "N10",
         "kind": "bruja_del_pantano"
       }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "K1",
+        "kind": "trampa_enredaderas"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "R1",
+        "kind": "trampa_enredaderas"
+      }
     }
   ],
   "imagenes": {

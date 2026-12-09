@@ -1,0 +1,149 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 7,
+  "ficha": "tormento_07",
+  "historia_id": "tormento_m07_el_templo_ahogado",
+  "titulo": "El Templo Ahogado",
+  "lugar": "Templo Ahogado",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Ordenad las tres gemas, recibid la bendición del guardián y alcanzad la escalera.",
+    "donde": "O11"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A4",
+    "borde": "W"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "quitar_trampa": "G5"
+    }
+  ],
+  "recompensa": {
+    "oro": 200,
+    "objetos": [
+      "azote_orcos"
+    ],
+    "arrastra": []
+  },
+  "monstruo_errante": "zombi",
+  "dificultad": "media",
+  "texto": {
+    "historia": "Los antiguos orcos hundieron su templo para negar sus secretos a Zargon.",
+    "pergamino": "Demostrad vuestro propósito ante el guardián y descended a las galerías inundadas.",
+    "notas": {
+      "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "reglas_especiales": "El puzle de gemas y las sorpresas de momias se resuelven en mesa.",
+    "cierre": "La bendición permite respirar bajo el agua en la siguiente misión."
+  },
+  "resumen": "Prueba ritual entre defensores espectrales.",
+  "pendientes": [
+    "El motor no evalúa el orden elegido en el puzle ni puede conceder respiración acuática; los jugadores resuelven el enigma y marcan el objetivo al acertar."
+  ],
+  "fuente": {
+    "pdf": "El Tormento de la Reina de los Espíritus",
+    "paginas": "Página 10"
+  },
+  "imagenes": {
+    "entrada": "escena.tormento.m07",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m07_uniformes",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Un templo que se defendió solo",
+      "texto": "Los muertos llevan uniformes de las tropas de Zargon, vencidas por los espíritus del lugar.",
+      "mesa": "Los guerreros del Terror no muertos tiran un dado menos de Defensa.",
+      "imagen": "escena.tormento.m07",
+      "efectos": []
+    },
+    {
+      "id": "m07_sorpresa",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "H8",
+          "D12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Vendajes en movimiento",
+      "texto": "Una momia surge antes de que podáis medir la sala.",
+      "mesa": "Si alguien recorrió más de 3 casillas en esta sala sin buscar trampas, la momia actúa inmediatamente.",
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m07_pergaminos",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G3"
+        ]
+      },
+      "repite": false,
+      "titulo": "Escritorio anegado",
+      "texto": "Dos pergaminos aún conservan fuego y tempestad.",
+      "mesa": "Entrega físicamente los pergaminos de Tempestad y Fuego de la Ira.",
+      "imagen": "escena.general.tesoro",
+      "efectos": []
+    },
+    {
+      "id": "m07_ataud",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "L10"
+        ]
+      },
+      "repite": false,
+      "titulo": "El ataúd de las tres bandas",
+      "texto": "Tres huecos esperan gemas de colores bajo un sol grabado.",
+      "mesa": "Buscad los tres cofres y colocad rubí, esmeralda y amatista en orden rojo, verde, violeta. Un orden erróneo causa 2 de Cuerpo a cada héroe.",
+      "imagen": "escena.tormento.ataud_gemas",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    },
+    {
+      "id": "m07_bendicion",
+      "cuando": {
+        "tipo": "objetivo_cumplido"
+      },
+      "repite": false,
+      "titulo": "El guardián os juzga dignos",
+      "texto": "El espíritu concede al grupo aliento bajo el agua y ofrece el Azote de Orcos.",
+      "mesa": "Conceded el artefacto si nadie lo posee. Las tres gemas valen juntas 200 monedas.",
+      "imagen": "escena.tormento.ataud_gemas",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 200,
+          "repartir": false,
+          "objetos": [
+            "azote_orcos"
+          ]
+        }
+      ]
+    }
+  ]
+}

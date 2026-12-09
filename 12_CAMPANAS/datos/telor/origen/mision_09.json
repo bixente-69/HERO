@@ -1,0 +1,828 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_09",
+ "titulo": "La Arena de Misildia",
+ "orden": 9,
+ "de": 12,
+ "campana_id": "telor",
+ "peticion": {
+  "tipo": "jefe",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8009,
+  "jefe": "abominacion",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 09",
+   "enemigos": [
+    "abominacion",
+    "esqueleto_de_gran_mago",
+    "goblin",
+    "momia",
+    "orco"
+   ],
+   "jefes": [
+    "abominacion"
+   ],
+   "pnj": [],
+   "muebles": [
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "mesa_hechicero",
+    "trono",
+    "tumba"
+   ],
+   "trampas": [],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 0,
+    "max": 0
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 1
+    },
+    {
+     "id": "esqueleto_de_gran_mago",
+     "cantidad": 4
+    },
+    {
+     "id": "goblin",
+     "cantidad": 4
+    },
+    {
+     "id": "momia",
+     "cantidad": 2
+    },
+    {
+     "id": "orco",
+     "cantidad": 8
+    }
+   ],
+   "muebles": [
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "mesa_hechicero",
+    "trono",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "zombi"
+  }
+ },
+ "quest": {
+  "id": "mision_09",
+  "title": "La Arena de Misildia",
+  "rock": [
+   "A1:M1",
+   "A2:I4",
+   "M2:N2",
+   "A5:E9",
+   "M6:N6",
+   "J7:M7",
+   "J8:P8",
+   "K9:P11",
+   "A10:A18",
+   "F11:G13",
+   "R11:Y11",
+   "J12:Z12",
+   "J13:K13",
+   "P13:Z13",
+   "J14:L18",
+   "S14:Z14",
+   "Z15:Z18"
+  ],
+  "doors": [
+   {
+    "at": "M4",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "E11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "G19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "I11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "P19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "W19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Y10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z2",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "T19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "C15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "O4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R4",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "M13",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "chimenea",
+    "at": "J2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "trono",
+    "at": "K3"
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "H6",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "tumba",
+    "at": "B12",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "biblioteca",
+    "at": "F14",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "H15",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "O15",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "S17"
+   }
+  ],
+  "traps": [],
+  "blocked": [
+   "J9",
+   "B10",
+   "J11",
+   "Q11",
+   "Z11",
+   "L13",
+   "O13",
+   "A19",
+   "Z19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M3",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M5",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "goblin",
+    "at": "T4"
+   },
+   {
+    "kind": "orco",
+    "at": "U4"
+   },
+   {
+    "kind": "orco",
+    "at": "V4"
+   },
+   {
+    "kind": "goblin",
+    "at": "W4"
+   },
+   {
+    "kind": "orco",
+    "at": "T5"
+   },
+   {
+    "kind": "orco",
+    "at": "W5"
+   },
+   {
+    "kind": "orco",
+    "at": "T6"
+   },
+   {
+    "kind": "abominacion",
+    "at": "U6"
+   },
+   {
+    "kind": "orco",
+    "at": "W6"
+   },
+   {
+    "kind": "goblin",
+    "at": "T7"
+   },
+   {
+    "kind": "orco",
+    "at": "U7"
+   },
+   {
+    "kind": "orco",
+    "at": "V7"
+   },
+   {
+    "kind": "goblin",
+    "at": "W7"
+   },
+   {
+    "kind": "momia",
+    "at": "H12"
+   },
+   {
+    "kind": "momia",
+    "at": "I13"
+   },
+   {
+    "kind": "esqueleto_de_gran_mago",
+    "at": "H14"
+   },
+   {
+    "kind": "esqueleto_de_gran_mago",
+    "at": "P14"
+   },
+   {
+    "kind": "esqueleto_de_gran_mago",
+    "at": "Q16"
+   },
+   {
+    "kind": "esqueleto_de_gran_mago",
+    "at": "G17"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "G",
+    "at": "S3"
+   },
+   {
+    "letter": "X",
+    "at": "V3"
+   },
+   {
+    "letter": "F",
+    "at": "K5"
+   },
+   {
+    "letter": "G",
+    "at": "S5"
+   },
+   {
+    "letter": "X",
+    "at": "S6"
+   },
+   {
+    "letter": "X",
+    "at": "X6"
+   },
+   {
+    "letter": "E",
+    "at": "G7"
+   },
+   {
+    "letter": "A",
+    "at": "Y10"
+   },
+   {
+    "letter": "D",
+    "at": "H11"
+   },
+   {
+    "letter": "A",
+    "at": "G16"
+   },
+   {
+    "letter": "A",
+    "at": "Q17"
+   },
+   {
+    "letter": "C",
+    "at": "T17"
+   },
+   {
+    "letter": "B",
+    "at": "W17"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "matar_jefe",
+   "descripcion": "Hallar el Ritual del Juicio, acceder a la Arena de piedra Kertz para arrancar a Melar del talismán, abatir a su abominación anfitriona y volver a la escalera.",
+   "donde": "U6"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "M13"
+  },
+  "zonas": [
+   {
+    "letra": "G",
+    "at": "S3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La Arena es una gran estancia sin muros interiores cuyas cuatro puertas están selladas mágicamente. "
+    },
+    "sala": "S5"
+   },
+   {
+    "letra": "X",
+    "at": "V3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casillas de la Arena donde aguardan los guardianes mágicos y la abominación poseída por Melar."
+    },
+    "sala": "S6"
+   },
+   {
+    "letra": "F",
+    "at": "K5",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Cuando Syrus entra en la cámara del trono, una voz aterciopelada pregunta por qué Melar no da señales y sugiere sentarse a conversar."
+    },
+    "sala": "S3"
+   },
+   {
+    "letra": "G",
+    "at": "S5",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La Arena es una gran estancia sin muros interiores cuyas cuatro puertas están selladas mágicamente. "
+    },
+    "sala": "S5"
+   },
+   {
+    "letra": "X",
+    "at": "S6",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casillas de la Arena donde aguardan los guardianes mágicos y la abominación poseída por Melar."
+    },
+    "sala": "S9"
+   },
+   {
+    "letra": "X",
+    "at": "X6",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casillas de la Arena donde aguardan los guardianes mágicos y la abominación poseída por Melar."
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "E",
+    "at": "G7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El registro revela el Ritual del Juicio: cruzar el portal secreto y aguardar en cada puerta asignada hasta que la arena se abra."
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "A",
+    "at": "Y10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Los esqueletos de grandes magos disponen de 2 Puntos de Cuerpo cada uno."
+    }
+   },
+   {
+    "letra": "D",
+    "at": "H11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Momias empleadas antiguamente como oponentes mágicos de entrenamiento."
+    },
+    "sala": "S14"
+   },
+   {
+    "letra": "A",
+    "at": "G16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Los esqueletos de grandes magos disponen de 2 Puntos de Cuerpo cada uno."
+    },
+    "sala": "S17"
+   },
+   {
+    "letra": "A",
+    "at": "Q17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Los esqueletos de grandes magos disponen de 2 Puntos de Cuerpo cada uno."
+    },
+    "sala": "S19"
+   },
+   {
+    "letra": "C",
+    "at": "T17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El almacén del boticario resguarda dos Pociones de Curación Mayor que restauran hasta 4 Puntos de Cuerpo."
+    },
+    "sala": "S21"
+   },
+   {
+    "letra": "B",
+    "at": "W17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Antiguo cuarto del boticario; sus estantes ya fueron vaciados."
+    },
+    "sala": "S22"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 1
+   },
+   {
+    "id": "esqueleto_de_gran_mago",
+    "cantidad": 4
+   },
+   {
+    "id": "goblin",
+    "cantidad": 4
+   },
+   {
+    "id": "momia",
+    "cantidad": 2
+   },
+   {
+    "id": "orco",
+    "cantidad": 8
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "restriccion_de_heroes",
+   "jefe_invulnerable_huir"
+  ],
+  "momentos": [
+   {
+    "id": "m09_sellar_arena",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": null,
+    "texto": "",
+    "mesa": null,
+    "imagen": null,
+    "efectos": [
+     {
+      "tipo": "sellar",
+      "puertas": [
+       {
+        "at": "R2",
+        "borde": "N"
+       },
+       {
+        "at": "Z2",
+        "borde": "W"
+       },
+       {
+        "at": "Y10",
+        "borde": "N"
+       },
+       {
+        "at": "R4",
+        "borde": "W"
+       }
+      ],
+      "hasta": null,
+      "motivo": "Las puertas de la Arena están selladas mágicamente hasta que los héroes se sitúen ante los umbrales."
+     }
+    ]
+   },
+   {
+    "id": "m09_boticario_vacio",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "W17"
+     ]
+    },
+    "repite": false,
+    "titulo": "Botica saqueada",
+    "texto": "Mesas vacías y frascos quebrados llenan la antigua sala del boticario; no queda ninguna pócima utilizable aquí.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   },
+   {
+    "id": "m09_almacen_boticario",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "T17"
+     ]
+    },
+    "repite": false,
+    "titulo": "Almacén del boticario",
+    "texto": "Escondidas en la despensa intacta halláis dos Pociones de Curación Mayor (restauran hasta 4 Puntos de Cuerpo cada una), vitales para el combate sin magia que aguarda.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pocion_curacion_mayor",
+       "pocion_curacion_mayor"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m09_ritual_juicio",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "G7"
+     ]
+    },
+    "repite": false,
+    "titulo": "El Ritual del Juicio",
+    "texto": "Sobre la mesa de brujería descansan unas hojas antiguas: explican que los candidatos deben cruzar el portal secreto y situarse ante las puertas asignadas para que la Arena les franquee el paso.",
+    "mesa": null,
+    "imagen": "escena.telor.profecia",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m09_voz_zargon",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "J4",
+      "J5",
+      "J6",
+      "K4",
+      "K5",
+      "K6",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6"
+     ]
+    },
+    "repite": false,
+    "titulo": "Una voz heladora",
+    "texto": "Ante el trono sombrío, una voz suave hiela la sangre de Syrus: «¿Acaso me ocultas algo, Melar? ¿Quién te acompaña ahora? Ven, siéntate y hablemos».",
+    "mesa": null,
+    "imagen": "escena.telor.talisman",
+    "efectos": []
+   },
+   {
+    "id": "m09_apertura_arena",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "R1",
+      "Z2",
+      "Y10",
+      "Q4"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡La Arena se abre!",
+    "texto": "Las cuatro puertas ceden a la vez y una ráfaga violenta arranca a Melar del talismán entre alaridos, lanzándolo dentro de la abominación central. La piedra Kertz apaga toda magia y arma encantada. ¡Syrus es libre!",
+    "mesa": "En la arena no funcionan hechizos ni armas o armaduras mágicas (solo pociones). Syrus pierde los hechizos del Terror y recupera sus Puntos de Mente normales.",
+    "imagen": "escena.telor.m09",
+    "efectos": [
+     {
+      "tipo": "abrir_puertas",
+      "puertas": [
+       {
+        "at": "R2",
+        "borde": "N"
+       },
+       {
+        "at": "Z2",
+        "borde": "W"
+       },
+       {
+        "at": "Y10",
+        "borde": "N"
+       },
+       {
+        "at": "R4",
+        "borde": "W"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m09_expulsion_melar",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "U6"
+    },
+    "repite": false,
+    "titulo": "Melar expulsado",
+    "texto": "«¡Te maldigo, no escaparás de mí!» La bestia cae y el espíritu del Terror huye desgarrado entre sombras. Regresad a la escalera para seguir su rastro.",
+    "mesa": null,
+    "imagen": "escena.telor.melar",
+    "efectos": []
+   },
+   {
+    "id": "m09_esqueletos_grandes_magos",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "H14",
+      "G17"
+     ]
+    },
+    "repite": false,
+    "titulo": "Guardianes de la antecámara",
+    "texto": "Esqueletos de antiguos grandes magos vigilan los pasajes hacia el recinto de pruebas.",
+    "mesa": "Cada esqueleto de gran mago cuenta con 2 Puntos de Cuerpo.",
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.telor.m09",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "sin_muros": [
+   "R2:Y9"
+  ],
+  "jefe": {
+   "id": "abominacion",
+   "figura": "abominacion",
+   "at": "U6",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 6,
+    "ataque": 3,
+    "defensa": 3,
+    "cuerpo": 2,
+    "mente": 3,
+    "verificado": true,
+    "fuente": "Carta de monstruo de la caja base (JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3), leída por dos IAs y comprobada a ojo; decisión del usuario del 19/11/2026: mandan las cartas"
+   }
+  },
+  "monstruo_errante": {
+   "id": "zombi"
+  }
+ },
+ "texto": {
+  "historia": "La guerrera y maga Misildia construyó antaño una arena de piedra Kertz capaz de anular toda magia para entrenar a los hechiceros en el combate sin sortilegios. Ese campo antimagia es la única forma de expulsar a Melar del Talismán de la Sabiduría.",
+  "pergamino": "Mentor se ilumina al recordar la Arena de Misildia: labrada íntegramente en piedra Kertz, impide que exista magia entre sus muros. Si los cuatro héroes entráis al mismo tiempo por sus accesos, el colgante perderá su influjo y el espíritu del Terror quedará desprotegido.",
+  "notas": {
+   "A": "Los esqueletos de grandes magos disponen de 2 Puntos de Cuerpo cada uno.",
+   "B": "Antiguo cuarto del boticario; sus estantes ya fueron vaciados.",
+   "C": "El almacén del boticario resguarda dos Pociones de Curación Mayor que restauran hasta 4 Puntos de Cuerpo.",
+   "D": "Momias empleadas antiguamente como oponentes mágicos de entrenamiento.",
+   "E": "El registro revela el Ritual del Juicio: cruzar el portal secreto y aguardar en cada puerta asignada hasta que la arena se abra.",
+   "F": "Cuando Syrus entra en la cámara del trono, una voz aterciopelada pregunta por qué Melar no da señales y sugiere sentarse a conversar.",
+   "G": "La Arena es una gran estancia sin muros interiores cuyas cuatro puertas están selladas mágicamente. Al abrirse juntas, Melar es arrancado del talismán y posee la abominación central; en la arena no sirven hechizos ni armas o armaduras mágicas (solo pociones) y Syrus recupera su Mente normal.",
+   "X": "Casillas de la Arena donde aguardan los guardianes mágicos y la abominación poseída por Melar."
+  },
+  "reglas_especiales": "Antes de entrar en la arena sigue rigiendo la prueba de voluntad de Syrus. Dentro de la arena se anula toda magia y equipo encantado, y Melar huye derrotado en cuanto su abominación recibe daño. Al terminar la misión podéis pasar por el armero y el boticario.",
+  "cierre": "Expulsado del talismán con un alarido furioso, el espectro de Melar se desvanece maldiciendo a los héroes. Syrus vuelve a ser dueño de su mente, aunque la guerra está lejos de terminar."
+ },
+ "avisos": [
+  "Conectividad del mapa: se añaden en la app las puertas T19 norte (almacén C), C15 norte, O4 oeste (tras la puerta secreta M4) y R4 oeste (cuarto acceso de la arena).",
+  "Regla de la Arena de piedra Kertz (R2:Y9): las cuatro puertas se abren en la app en cuanto un héroe llega a cualquiera de los umbrales (en mesa deben situarse los cuatro a la vez); la anulación de hechizos y equipo mágico dentro de la arena se aplica manualmente en la mesa, y Melar huye al primer impacto en tablero físico.",
+  "Regla del portador (Syrus): rige hasta abrirse la arena; después queda liberado del talismán y pierde los hechizos del Terror."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "telor_m10_la_arena_de_misildia",
+  "resumen": "Descenso a la Arena antimagia de piedra Kertz de Misildia para liberar a Syrus del talismán y expulsar al espíritu de Melar a golpe limpio.",
+  "fuente": {
+   "pdf": "04.1 - La Profecía De Telor - Libro de Misiones.pdf",
+   "paginas": "14"
+  }
+ }
+}

@@ -1,0 +1,700 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_01",
+ "titulo": "Retorno al Laberinto de Melar",
+ "orden": 1,
+ "de": 12,
+ "campana_id": "telor",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "facil",
+  "tema": "mixto",
+  "semilla": 8001,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 01",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "gargola",
+    "goblin",
+    "momia",
+    "orco",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "cofre",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura"
+   ],
+   "trampas": [
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 3,
+    "max": 3
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 1
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 4
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "goblin",
+     "cantidad": 6
+    },
+    {
+     "id": "momia",
+     "cantidad": 1
+    },
+    {
+     "id": "orco",
+     "cantidad": 7
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "cofre",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "orco"
+  }
+ },
+ "quest": {
+  "id": "mision_01",
+  "title": "Retorno al Laberinto de Melar",
+  "rock": [
+   "K1:Z1",
+   "J2:Z6",
+   "J7:N7",
+   "R7:Z9",
+   "J8",
+   "S10:Z10",
+   "H11:I13",
+   "R11:U13",
+   "Z11:Z13",
+   "S14:U14",
+   "B15:E18",
+   "P19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "F8",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "F14",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "M18",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "G2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "B8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "P8",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "C11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "W15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "B3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "O17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S18",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z17",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "D2",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "mesa_hechicero",
+    "at": "K8",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "G11"
+   },
+   {
+    "kind": "cofre",
+    "at": "V11"
+   },
+   {
+    "kind": "biblioteca",
+    "at": "N12",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "potro_tortura",
+    "at": "G14",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "alacena",
+    "at": "L15",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "P15",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "E7",
+    "w": 1,
+    "h": 1
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "H7",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "K12",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "W18",
+    "w": 3,
+    "h": 1
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "G3"
+   },
+   {
+    "kind": "foso",
+    "at": "J12"
+   },
+   {
+    "kind": "lanza",
+    "at": "V12"
+   }
+  ],
+  "blocked": [
+   "J1",
+   "O7",
+   "G8",
+   "A9",
+   "J9",
+   "I10",
+   "R10",
+   "Z14",
+   "Z18",
+   "L19",
+   "O19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "goblin",
+    "at": "H5"
+   },
+   {
+    "kind": "goblin",
+    "at": "E6"
+   },
+   {
+    "kind": "orco",
+    "at": "G6"
+   },
+   {
+    "kind": "orco",
+    "at": "M8"
+   },
+   {
+    "kind": "goblin",
+    "at": "D9"
+   },
+   {
+    "kind": "goblin",
+    "at": "G9"
+   },
+   {
+    "kind": "abominacion",
+    "at": "M11"
+   },
+   {
+    "kind": "orco",
+    "at": "P11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "B12"
+   },
+   {
+    "kind": "momia",
+    "at": "F12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "D13"
+   },
+   {
+    "kind": "zombi",
+    "at": "G13"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C14"
+   },
+   {
+    "kind": "zombi",
+    "at": "I16"
+   },
+   {
+    "kind": "orco",
+    "at": "N16"
+   },
+   {
+    "kind": "goblin",
+    "at": "R16"
+   },
+   {
+    "kind": "orco",
+    "at": "T16"
+   },
+   {
+    "kind": "gargola",
+    "at": "X16"
+   },
+   {
+    "kind": "orco",
+    "at": "N18"
+   },
+   {
+    "kind": "goblin",
+    "at": "T18"
+   },
+   {
+    "kind": "orco",
+    "at": "C19"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "B",
+    "at": "G7"
+   },
+   {
+    "letter": "A",
+    "at": "E8"
+   },
+   {
+    "letter": "D",
+    "at": "O10"
+   },
+   {
+    "letter": "C",
+    "at": "K16"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Registrar la biblioteca central para hallar pistas sobre los experimentos de Melar y alcanzar la puerta de salida al este.",
+   "donde": "O10"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "D2"
+  },
+  "zonas": [
+   {
+    "letra": "B",
+    "at": "G7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El primer aventurero que busque tesoro halla en el cajón un apunte antiguo donde Melar confiesa su intención de estudiar la magia del Terror."
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "A",
+    "at": "E8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El pasadizo secreto entre estas dos cámaras ya permanece entreabierto; al entrar en cualquiera de ellas quedan reveladas ambas salas y sus ocupantes."
+    },
+    "sala": "S7"
+   },
+   {
+    "letra": "D",
+    "at": "O10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Detrás de los volúmenes mayores aparece el diario de Melar sobre la invocación de los muertos; un sello ígneo estalla al abrirlo y quema al buscador con 1 Punto de Cuerpo de daño."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "C",
+    "at": "K16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Syrus reconoce la estancia como si ya hubiera estado aquí; en la alacena encuentra una Poción de Curación capaz de sanar 2 Puntos de Cuerpo."
+    },
+    "sala": "S18"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 1
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 4
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "goblin",
+    "cantidad": 6
+   },
+   {
+    "id": "momia",
+    "cantidad": 1
+   },
+   {
+    "id": "orco",
+    "cantidad": 7
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "mecanismo_oculto"
+  ],
+  "salida": {
+   "at": "Z17",
+   "borde": "E"
+  },
+  "momentos": [
+   {
+    "id": "m01_pasaje_entreabierto",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "E8",
+      "F8"
+     ]
+    },
+    "repite": false,
+    "titulo": "Pasadizo entre estancias",
+    "texto": "La puerta oculta que une ambas cámaras ya estaba entreabierta. El polvo revuelto delata que alguien —o algo— ha cruzado entre los alambiques y las sombras no hace mucho.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "abrir_puertas",
+      "puertas": [
+       {
+        "at": "F8",
+        "borde": "W"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m01_nota_escritorio",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "G7"
+     ]
+    },
+    "repite": false,
+    "titulo": "Apunte en el cajón",
+    "texto": "Entre pergaminos resecos aparece una nota descolorida de Melar: asegura que solo atreviéndose a dominar la magia del Terror logrará plantar cara a Zargon y sus legiones.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m01_diario_en_llamas",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "O10"
+     ]
+    },
+    "repite": false,
+    "titulo": "El diario en llamas",
+    "texto": "Tras los tomos antiguos se esconde el diario de Melar: relata sus avances invocando a los muertos, pero una runa protectora estalla en fuego antes de dejaros leer más. ¡A la salida del este!",
+    "mesa": null,
+    "imagen": "escena.telor.m01",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     },
+     {
+      "tipo": "dano",
+      "puntos": 1,
+      "cifra": "cuerpo",
+      "a": "heroe"
+     },
+     {
+      "tipo": "cumplir_objetivo"
+     }
+    ]
+   },
+   {
+    "id": "m01_recuerdo_armario",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "K14",
+      "J15",
+      "K15",
+      "J16",
+      "K16",
+      "J17",
+      "K17",
+      "J18",
+      "K18",
+      "L18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Una extraña familiaridad",
+    "texto": "Al cruzar el umbral, Syrus siente palpitar el talismán contra su pecho. Cada estante de este cuarto le resulta inquietantemente conocido, como un recuerdo ajeno que despierta.",
+    "mesa": null,
+    "imagen": "escena.telor.talisman",
+    "efectos": []
+   },
+   {
+    "id": "m01_pocion_armario",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "K16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Frasco en la alacena",
+    "texto": "Entre decenas de frascos cubiertos de telarañas, el armario guarda una Poción de Curación intacta que devuelve hasta 2 Puntos de Cuerpo.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pocion_curacion_telor"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m01_guardian_salida",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "X16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Centinela junto a la salida",
+    "texto": "Una gárgola inmóvil cobra vida entre las sombras de la cámara oriental, cerrando el paso hacia la puerta de salida.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.telor.m01",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "orco"
+  }
+ },
+ "texto": {
+  "historia": "Siglos atrás, el hechicero Melar intentó dominar las artes prohibidas del Terror convencido de poder volverlas contra Zargon, pero la oscuridad acabó consumiendo su cuerpo y encerrando su mente en el Talismán de la Sabiduría. Ahora ese espíritu empieza a despertar al calor de quien porta la joya.",
+  "pergamino": "Mentor proyecta su voz mediante un conjuro de largo alcance mientras descendéis por los peldaños: ha pasado mucho tiempo desde que rescatasteis el talismán en estas bóvedas, y algo esencial quedó oculto en las estancias de estudio. Registrad a fondo la antigua biblioteca y los escritorios de Melar para averiguar qué invocación preparaba antes de desaparecer.",
+  "notas": {
+   "A": "El pasadizo secreto entre estas dos cámaras ya permanece entreabierto; al entrar en cualquiera de ellas quedan reveladas ambas salas y sus ocupantes.",
+   "B": "El primer aventurero que busque tesoro halla en el cajón un apunte antiguo donde Melar confiesa su intención de estudiar la magia del Terror.",
+   "C": "Syrus reconoce la estancia como si ya hubiera estado aquí; en la alacena encuentra una Poción de Curación capaz de sanar 2 Puntos de Cuerpo.",
+   "D": "Detrás de los volúmenes mayores aparece el diario de Melar sobre la invocación de los muertos; un sello ígneo estalla al abrirlo y quema al buscador con 1 Punto de Cuerpo de daño."
+  },
+  "reglas_especiales": "Syrus lleva el Talismán de la Sabiduría: no puede quitárselo (sufriría 1 Punto de Cuerpo de daño por el calor) y, si cae a 0 Puntos de Cuerpo, queda inconsciente en vez de morir; si todos los demás mueren mientras él está inconsciente, Fellmarak se alza y el grupo pierde la misión.",
+  "cierre": "Con las páginas chamuscadas del diario aún humeando entre las manos, abandonáis el viejo laberinto sabiendo que Melar buscaba levantar un ejército más allá de la muerte."
+ },
+ "avisos": [
+  "Regla del Talismán de la Sabiduría: el portador (Syrus) no puede quitárselo sin perder 1 Punto de Cuerpo y queda inconsciente a 0 PC en lugar de morir; si todos los demás héroes perecen mientras está inconsciente, la misión acaba en derrota."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "telor_m01_retorno_al_laberinto_de_melar",
+  "resumen": "Primera incursión en el Laberinto de Melar para investigar sus apuntes ocultos en la biblioteca y escapar hacia la ruta de la torre.",
+  "fuente": {
+   "pdf": "04.1 - La Profecía De Telor - Libro de Misiones.pdf",
+   "paginas": "4"
+  }
+ }
+}

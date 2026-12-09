@@ -2283,7 +2283,12 @@ export function motivoNoAlcanzable(estado, posDestino, actorId, deps = {}) {
 
   // 3. Casilla roca (descubierta) -> no hay camino
   if (celda.estado === 'roca' || vision === 'roca') {
-    const msg = 'No hay camino hasta ahí.';
+    // 09/12/2026: con «A través de la Roca» se cruza la roca, pero no se puede acabar dentro (quedaría atrapado).
+    const atraviesa = typeof m.casillasAlcanzables === 'function'
+      && (m.casillasAlcanzables(est, act, { limite: 999 })?.casillas ?? []).some((c) => c?.atraviesa_pared === true);
+    const msg = atraviesa
+      ? 'Puedes cruzar la roca, pero no acabar dentro: quedarías atrapado para siempre.'
+      : 'No hay camino hasta ahí.';
     return { tipo: 'sin_camino', mensaje: msg, texto: msg, toString() { return this.mensaje; } };
   }
 

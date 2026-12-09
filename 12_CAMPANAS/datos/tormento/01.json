@@ -1,0 +1,173 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 1,
+  "ficha": "tormento_01",
+  "historia_id": "tormento_m01_ruinas_de_la_fortaleza_del_wyvern_planta",
+  "titulo": "Ruinas de la Fortaleza del Wyvern",
+  "lugar": "Fortaleza del Wyvern",
+  "rol": "introduccion",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Explorad la planta quemada y alcanzad la escalera hacia los niveles inferiores.",
+    "donde": "B13"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "M1",
+    "borde": "N"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "quitar_trampa": "F5"
+    },
+    {
+      "poner_mueble": {
+        "kind": "cofre",
+        "at": "F5"
+      }
+    },
+    {
+      "quitar_trampa": "M8"
+    },
+    {
+      "poner_mueble": {
+        "kind": "cofre",
+        "at": "M8"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "esqueleto",
+  "dificultad": "facil",
+  "texto": {
+    "historia": "La fortaleza donde cayó Nelath yace devastada y ocupada por saqueadores.",
+    "pergamino": "Registrad las ruinas, desconfiad de la falsa calma y hallad el descenso.",
+    "notas": {
+      "A": "Las armas están quebradas; los esqueletos de los defensores se levantan.",
+      "B": "Cofre vacío con aguja envenenada.",
+      "C": "Cofre vacío protegido por gas.",
+      "D": "Los guardianes reaccionan según se hayan activado trampas.",
+      "E": "El cofre guarda 220 monedas y una poción de destreza."
+    },
+    "reglas_especiales": "Los muebles están destrozados. Los dos cofres trampeados no permiten robar carta.",
+    "cierre": "La escalera conduce al escondite de los bandidos."
+  },
+  "resumen": "Exploración inicial entre muertos vivientes, trampas y bandidos.",
+  "pendientes": [],
+  "fuente": {
+    "pdf": "El Tormento de la Reina de los Espíritus",
+    "paginas": "Página 4"
+  },
+  "imagenes": {
+    "entrada": "escena.tormento.m01",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m01_ruinas",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Fortaleza calcinada",
+      "texto": "Las murallas abiertas exhalan humo viejo. Algo se mueve entre el mobiliario roto.",
+      "mesa": null,
+      "imagen": "escena.tormento.m01",
+      "efectos": []
+    },
+    {
+      "id": "m01_cofre_vacio",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "M10"
+        ]
+      },
+      "repite": false,
+      "titulo": "Una trampa sin botín",
+      "texto": "El mecanismo del cofre salta, pero dentro no queda nada.",
+      "mesa": "Si la trampa de aguja de este cofre no fue desarmada, quien busca pierde 1 Punto de Cuerpo. No robes carta.",
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m01_gas",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G12"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Gas venenoso!",
+      "texto": "Una nube acre invade la sala; el cofre solo guardaba aire mortal.",
+      "mesa": "Si la trampa sigue activa, cada héroe de la sala pierde 1 Punto de Cuerpo. No robes carta.",
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m01_bandidos",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "G12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Los bandidos esperaban",
+      "texto": "Acero y voces rompen el silencio junto a la escalera que baja.",
+      "mesa": "Si se activó alguna trampa, abre las dos puertas de las salas de guardianes al entrar aquí. Si no, la segunda sala ayuda tras dos turnos completos de combate.",
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m01_tesoro",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T16"
+        ]
+      },
+      "repite": false,
+      "titulo": "El cofre superviviente",
+      "texto": "Bajo el hollín, el hierro aún protege una fortuna y un frasco.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 220,
+          "repartir": true,
+          "objetos": [
+            "pocion_destreza"
+          ]
+        }
+      ]
+    }
+  ]
+}

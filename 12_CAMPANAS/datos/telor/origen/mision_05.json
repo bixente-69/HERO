@@ -1,0 +1,550 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_05",
+ "titulo": "Las Ruinas del Templo de Gilgarreth",
+ "orden": 5,
+ "de": 12,
+ "campana_id": "telor",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8005,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 05",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "goblin",
+    "guerrero_terror",
+    "momia",
+    "orco",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "biblioteca",
+    "mesa_hechicero",
+    "tumba"
+   ],
+   "trampas": [
+    "trampa_bloque_movedizo"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 4,
+    "max": 4
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 2
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 3
+    },
+    {
+     "id": "goblin",
+     "cantidad": 8
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 1
+    },
+    {
+     "id": "momia",
+     "cantidad": 2
+    },
+    {
+     "id": "orco",
+     "cantidad": 6
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "biblioteca",
+    "mesa_hechicero",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "orco"
+  }
+ },
+ "quest": {
+  "id": "mision_05",
+  "title": "Las Ruinas del Templo de Gilgarreth",
+  "rock": [
+   "A1:K1",
+   "P1:Z1",
+   "A2:L4",
+   "O2:Z6",
+   "A5:E7",
+   "J5:L6",
+   "R7:Z8",
+   "B8:E9",
+   "R9:Y9",
+   "F11:I13",
+   "R11:Y13",
+   "A13:A18",
+   "O14:Y18",
+   "A19:H19"
+  ],
+  "doors": [
+   {
+    "at": "K19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "C11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "C15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "G10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K9",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "A10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "N1",
+    "edge": "N",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "tumba",
+    "at": "G6",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "L11",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "biblioteca",
+    "at": "F14",
+    "w": 3,
+    "h": 1
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "M2"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "N4"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "M6"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "M17"
+   }
+  ],
+  "blocked": [
+   "L1",
+   "O1",
+   "A8",
+   "Z9",
+   "I10",
+   "A12",
+   "K14",
+   "I19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "abominacion",
+    "at": "F5"
+   },
+   {
+    "kind": "abominacion",
+    "at": "I5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "L8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "P8"
+   },
+   {
+    "kind": "goblin",
+    "at": "A9"
+   },
+   {
+    "kind": "momia",
+    "at": "N10"
+   },
+   {
+    "kind": "goblin",
+    "at": "A11"
+   },
+   {
+    "kind": "goblin",
+    "at": "B11"
+   },
+   {
+    "kind": "goblin",
+    "at": "D11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "K11"
+   },
+   {
+    "kind": "orco",
+    "at": "C12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "C13"
+   },
+   {
+    "kind": "orco",
+    "at": "D15"
+   },
+   {
+    "kind": "goblin",
+    "at": "F15"
+   },
+   {
+    "kind": "goblin",
+    "at": "H15"
+   },
+   {
+    "kind": "orco",
+    "at": "L15"
+   },
+   {
+    "kind": "zombi",
+    "at": "M15"
+   },
+   {
+    "kind": "zombi",
+    "at": "N15"
+   },
+   {
+    "kind": "orco",
+    "at": "C16"
+   },
+   {
+    "kind": "orco",
+    "at": "K16"
+   },
+   {
+    "kind": "momia",
+    "at": "N17"
+   },
+   {
+    "kind": "goblin",
+    "at": "G18"
+   },
+   {
+    "kind": "goblin",
+    "at": "I18"
+   },
+   {
+    "kind": "orco",
+    "at": "J18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "1",
+    "at": "N6"
+   },
+   {
+    "letter": "2",
+    "at": "S10"
+   },
+   {
+    "letter": "3",
+    "at": "Z12"
+   },
+   {
+    "letter": "4",
+    "at": "X19"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Resistir el engaño mental de Melar en el templo en ruinas y abrir paso hasta la puerta de salida al oeste.",
+   "donde": "A10"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "N1",
+   "borde": "N"
+  },
+  "zonas": [
+   {
+    "letra": "1",
+    "at": "N6",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Primer punto del recorrido compulsivo de Syrus siguiendo la falsa voz que imita a Mentor."
+    }
+   },
+   {
+    "letra": "2",
+    "at": "S10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Segundo hito del trayecto hacia el este mientras la influencia del colgante arrastra los pasos del mago."
+    }
+   },
+   {
+    "letra": "3",
+    "at": "Z12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En el corredor oriental, la voz apremia a Syrus asegurando que ya está muy cerca y lo obliga a correr sin descanso."
+    }
+   },
+   {
+    "letra": "4",
+    "at": "X19",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En el tramo final del pasillo sur, Melar se descubre; Syrus tira 2 dados rojos para avanzar hacia la puerta meridional, rompe el dominio mental y suma 1 Punto de Mente."
+    }
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 2
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 3
+   },
+   {
+    "id": "goblin",
+    "cantidad": 8
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 1
+   },
+   {
+    "id": "momia",
+    "cantidad": 2
+   },
+   {
+    "id": "orco",
+    "cantidad": 6
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "aliado_hipnotizado",
+   "objeto_maldito_portado",
+   "puntos_mentales_en_juego"
+  ],
+  "salida": {
+   "at": "A10",
+   "borde": "W"
+  },
+  "momentos": [
+   {
+    "id": "m05_puerta_bruja_cerrada",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "N2",
+      "M2",
+      "M3",
+      "N3",
+      "M4",
+      "N4"
+     ]
+    },
+    "repite": false,
+    "titulo": "La Puerta Bruja se cierra",
+    "texto": "El resplandor azul de la entrada secreta se extingue tras vuestros pasos y la piedra vuelve a soldarse. Solo queda una salida: atravesar el templo hasta el portón principal del oeste.",
+    "mesa": null,
+    "imagen": "escena.telor.m05",
+    "efectos": []
+   },
+   {
+    "id": "m05_llamada_enganosa",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "M6",
+      "N6",
+      "N7"
+     ]
+    },
+    "repite": false,
+    "titulo": "Una voz que no es Mentor",
+    "texto": "Un susurro firme resuena en la cabeza de Syrus: «Por aquí». Algo en la cadencia de la orden suena demasiado frío, pero el talismán lo empuja hacia el corredor del este.",
+    "mesa": null,
+    "imagen": "escena.telor.hoguera_gilgarreth",
+    "efectos": []
+   },
+   {
+    "id": "m05_carrera_compulsiva",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "Z11",
+      "Z12",
+      "Z13"
+     ]
+    },
+    "repite": false,
+    "titulo": "Impulso irrefrenable",
+    "texto": "«Ya casi estoy allí. ¡Muévete deprisa!» El colgante arde sobre el pecho de Syrus y sus pies aceleran por la galería oriental como si otra voluntad tirase de sus riendas.",
+    "mesa": null,
+    "imagen": "escena.telor.talisman",
+    "efectos": []
+   },
+   {
+    "id": "m05_ruptura_dominio",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "X19",
+      "W19",
+      "V19",
+      "U19"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Es la voz de Melar!",
+    "texto": "«¡Ríndete, no puedes detenerme!» Al oír la carcajada cruel, el engaño cae en pedazos: no era Mentor quien os guiaba. Syrus concentra toda su voluntad, expulsa a Melar de sus pensamientos y recupera el control.",
+    "mesa": "Syrus gana 1 Punto de Mente. En tablero físico, tira 2 dados rojos y avanza esas casillas hacia la puerta de las salas del sur.",
+    "imagen": "escena.telor.m05",
+    "efectos": []
+   },
+   {
+    "id": "m05_guardianes_templo",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "C12",
+      "C13"
+     ]
+    },
+    "repite": false,
+    "titulo": "Última guardia del santuario",
+    "texto": "Frente al pasillo de salida, un Guerrero del Terror y su patrulla cierran el acceso final. Superad esta última sala para escapar de Gilgarreth.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.telor.m05",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "orco"
+  }
+ },
+ "texto": {
+  "historia": "La visión sobre la hoguera no pertenecía a Mentor sino a Melar, que intenta atraer al portador hacia una trampa para apoderarse de su mente y buscar la Corona del Hechicero dentro del santuario derruido.",
+  "pergamino": "Acampáis al caer la noche junto a los pilares quebrados de Gilgarreth. Una silueta pálida surge sobre las brasas imitando la voz de Mentor para instaros a cruzar la Puerta Bruja en pos de la Corona del Hechicero y dejar que el dueño del talismán guíe cada paso.",
+  "notas": {
+   "1": "Primer punto del recorrido compulsivo de Syrus siguiendo la falsa voz que imita a Mentor.",
+   "2": "Segundo hito del trayecto hacia el este mientras la influencia del colgante arrastra los pasos del mago.",
+   "3": "En el corredor oriental, la voz apremia a Syrus asegurando que ya está muy cerca y lo obliga a correr sin descanso.",
+   "4": "En el tramo final del pasillo sur, Melar se descubre; Syrus tira 2 dados rojos para avanzar hacia la puerta meridional, rompe el dominio mental y suma 1 Punto de Mente."
+  },
+  "reglas_especiales": "La Puerta Bruja secreta por la que entráis queda cerrada tras el último héroe, obligando a escapar por la salida oeste. La falsa guía arrastra a Syrus por los hitos 1 a 4 hasta que el mago descubre el ardid y quiebra el dominio del espíritu maligno.",
+  "cierre": "Tras expulsar la voz engañosa de su mente y abrirse paso entre las ruinas, el grupo escapa de Gilgarreth decidido a regresar junto al verdadero Mentor."
+ },
+ "avisos": [
+  "Posesión de los 3 primeros turnos (9 casillas fijas de Syrus siguiendo los marcadores 1–4) y el impulso de 2 dados rojos en X19 (marcador 4): la app no fuerza el movimiento automático de un héroe concreto por turno; se narra en los puntos clave del recorrido y el +1 Punto de Mente se anota en la mesa.",
+  "La Puerta Bruja de entrada (N1 norte) no permite regresar al estar configurada solo como entrada."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "telor_m06_las_ruinas_del_templo_de_gilgarreth",
+  "resumen": "Travesía bajo el engaño psíquico de Melar en las ruinas del Templo de Gilgarreth hasta romper su dominio mental y escapar por la puerta occidental.",
+  "fuente": {
+   "pdf": "04.1 - La Profecía De Telor - Libro de Misiones.pdf",
+   "paginas": "9"
+  }
+ }
+}

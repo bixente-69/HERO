@@ -1,0 +1,153 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 8,
+  "ficha": "tormento_08",
+  "historia_id": "tormento_m08_las_catacumbas_inundadas",
+  "titulo": "Las Catacumbas Inundadas",
+  "lugar": "Catacumbas Inundadas",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Encontrad el mapa mágico del sabio y salid por el paso oriental.",
+    "donde": "Z3"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "O11"
+  },
+  "salida": {
+    "at": "Z3",
+    "borde": "E"
+  },
+  "transporte": null,
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "abominacion",
+  "dificultad": "media",
+  "texto": {
+    "historia": "La búsqueda continúa entre espíritus sumergidos y recuerdos corrosivos.",
+    "pergamino": "Hallad el estudio del sabio y una ruta de vuelta a la superficie.",
+    "notas": {
+      "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "reglas_especiales": "El daño espiritual afecta a la Mente y la natación mejora el movimiento.",
+    "cierre": "El mapa revela el camino oriental antes de que desaparezca la bendición."
+  },
+  "resumen": "Exploración acuática con desgaste mental.",
+  "pendientes": [
+    "El cambio global de daño de Cuerpo a Mente, el dado extra de movimiento y la curación completa de Mente no tienen efectos de motor; se aplican en mesa."
+  ],
+  "fuente": {
+    "pdf": "El Tormento de la Reina de los Espíritus",
+    "paginas": "Página 11"
+  },
+  "imagenes": {
+    "entrada": "escena.tormento.m08",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m08_agua",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Bajo el agua",
+      "texto": "La bendición llena vuestros pulmones. Los espectros atacan la voluntad, no la carne.",
+      "mesa": "Tirad 1 dado adicional de movimiento. Salvo indicación, el daño de monstruos reduce Mente en vez de Cuerpo.",
+      "imagen": "escena.tormento.m08",
+      "efectos": []
+    },
+    {
+      "id": "m08_baston",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "W12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Un arma entre despojos",
+      "texto": "El armero podrido aún guarda un bastón de gran poder.",
+      "mesa": "Entregad el Bastón del Mago si el grupo no lo posee; usad el Bastón catalogado.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "baston"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m08_chimenea",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "C16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Llama azul bajo el agua",
+      "texto": "El fuego espectral serena los recuerdos heridos.",
+      "mesa": "Cada héroe puede gastar aquí una acción una sola vez para recuperar toda su Mente perdida.",
+      "imagen": "escena.tormento.chimenea_espectral",
+      "efectos": []
+    },
+    {
+      "id": "m08_pociones",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "H12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Dos frascos intactos",
+      "texto": "El agua no ha diluido estos tónicos restauradores.",
+      "mesa": "Entrega dos pociones de restablecimiento físicas.",
+      "imagen": "escena.general.tesoro",
+      "efectos": []
+    },
+    {
+      "id": "m08_mapa",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "W3"
+        ]
+      },
+      "repite": false,
+      "titulo": "El mapa encantado",
+      "texto": "Sus líneas luminosas señalan una salida al este y un paso ascendente.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 100,
+          "repartir": false,
+          "objetos": []
+        },
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    }
+  ]
+}

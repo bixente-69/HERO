@@ -683,3 +683,36 @@
   width: 100%;
   max-width: 600px;
 }
+
+/* ----- franja del último suceso: se arrastra desde su asa ⠿ y se aparta sola si tapa el juego ----- */
+[data-jugar="raiz"] .franja-asa {
+  display: none;
+}
+[data-jugar="raiz"][data-mesa="true"] .franja-asa {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 0 4px;
+  margin-left: -6px;
+  font-size: 18px;
+  line-height: 1;
+  opacity: .6;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+[data-jugar="raiz"][data-mesa="true"] .franja-asa:hover,
+[data-jugar="raiz"][data-mesa="true"] .franja-asa:focus-visible {
+  opacity: 1;
+}
+[data-jugar="raiz"][data-mesa="true"] [data-zona="franja-ultimo"][data-posicion="libre"] {
+  position: fixed !important;
+}
+[data-jugar="raiz"][data-mesa="true"] [data-zona="franja-ultimo"][data-apartada="true"] {
+  transition: left .2s ease, top .2s ease;
+}
+[data-jugar="raiz"][data-mesa="true"] [data-zona="franja-ultimo"][data-moviendo="true"] {
+  transition: none;
+  cursor: grabbing;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+}

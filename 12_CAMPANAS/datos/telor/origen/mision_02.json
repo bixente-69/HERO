@@ -1,0 +1,537 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_02",
+ "titulo": "Huida del Laberinto de Melar",
+ "orden": 2,
+ "de": 12,
+ "campana_id": "telor",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8002,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 02",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "momia",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "estante_armas"
+   ],
+   "trampas": [
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 8,
+    "max": 8
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 3
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 9
+    },
+    {
+     "id": "momia",
+     "cantidad": 2
+    },
+    {
+     "id": "zombi",
+     "cantidad": 1
+    }
+   ],
+   "muebles": [
+    "estante_armas"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "orco"
+  }
+ },
+ "quest": {
+  "id": "mision_02",
+  "title": "Huida del Laberinto de Melar",
+  "rock": [
+   "B2:E4",
+   "J2:L4",
+   "O2:Y5",
+   "B5:L6",
+   "O6:U6",
+   "B7:I9",
+   "R7:U9",
+   "B11:I13",
+   "B14:E18"
+  ],
+  "doors": [
+   {
+    "at": "W10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "W15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "N13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Q19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "A10",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "K8",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "estante_armas",
+    "at": "P9",
+    "w": 1,
+    "h": 3
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "J7"
+   },
+   {
+    "kind": "foso",
+    "at": "J10"
+   },
+   {
+    "kind": "foso",
+    "at": "T12"
+   },
+   {
+    "kind": "lanza",
+    "at": "J13"
+   },
+   {
+    "kind": "lanza",
+    "at": "K16"
+   },
+   {
+    "kind": "foso",
+    "at": "W16"
+   },
+   {
+    "kind": "foso",
+    "at": "Q17"
+   },
+   {
+    "kind": "foso",
+    "at": "S19"
+   }
+  ],
+  "blocked": [
+   "L7",
+   "Q7",
+   "Q11",
+   "L13",
+   "Z15",
+   "O19",
+   "N5",
+   "N17"
+  ],
+  "double_blocked": [
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M16",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "esqueleto",
+    "at": "F4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "I4"
+   },
+   {
+    "kind": "zombi",
+    "at": "M5"
+   },
+   {
+    "kind": "abominacion",
+    "at": "M9"
+   },
+   {
+    "kind": "momia",
+    "at": "Z10"
+   },
+   {
+    "kind": "abominacion",
+    "at": "N11"
+   },
+   {
+    "kind": "abominacion",
+    "at": "S12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "V12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "H14"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Y14"
+   },
+   {
+    "kind": "momia",
+    "at": "L15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "I17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "R19"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Y19"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "G1"
+   },
+   {
+    "letter": "D",
+    "at": "M8"
+   },
+   {
+    "letter": "C",
+    "at": "A10"
+   },
+   {
+    "letter": "E",
+    "at": "O10"
+   },
+   {
+    "letter": "A",
+    "at": "G19"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Abrir paso hasta la gran escalera central antes de quedar rodeados por la horda de goblins y orcos que os persigue.",
+   "donde": "K8"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A10",
+   "borde": "W"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "G1",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al pisar cualquiera de estos dos corredores, las puertas marcadas saltan abiertas de golpe y comienza el acoso continuo de dos goblins y un orco desde la zona exterior contigua a la entrada."
+    }
+   },
+   {
+    "letra": "D",
+    "at": "M8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La gran escalera central pone a salvo a todo héroe que pise sus peldaños; los monstruos no pueden subir a ella."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "C",
+    "at": "A10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Quien permanezca en la casilla de entrada queda expuesto a los ataques de las criaturas apostadas justo al otro lado del umbral."
+    }
+   },
+   {
+    "letra": "E",
+    "at": "O10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El primer registro en la sala central descubre la Vara de Telequinesis, capaz de paralizar a un enemigo una vez por misión salvo que resista con su Mente."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "A",
+    "at": "G19",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al pisar cualquiera de estos dos corredores, las puertas marcadas saltan abiertas de golpe y comienza el acoso continuo de dos goblins y un orco desde la zona exterior contigua a la entrada."
+    }
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 3
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 9
+   },
+   {
+    "id": "momia",
+    "cantidad": 2
+   },
+   {
+    "id": "zombi",
+    "cantidad": 1
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "invocacion_continua",
+   "escape_contra_reloj"
+  ],
+  "momentos": [
+   {
+    "id": "m02_alarma_puertas",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "G1",
+      "G19"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Os han descubierto!",
+    "texto": "Un estruendo metálico y decenas de botas retumban tras vosotros. Entre alaridos agudos de goblins y rugidos de orcos, las puertas de los corredores se abren de par en par. ¡Corred hacia la escalera!",
+    "mesa": "Desde este momento, cada turno de Zargon despliega refuerzos en la entrada oeste.",
+    "imagen": "escena.telor.m02",
+    "efectos": [
+     {
+      "tipo": "abrir_puertas",
+      "puertas": [
+       {
+        "at": "G2",
+        "borde": "N"
+       },
+       {
+        "at": "G19",
+        "borde": "N"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m02_oleada_persecucion",
+    "cuando": {
+     "tipo": "turno_zargon",
+     "desde_ronda": 1,
+     "tras": "m02_alarma_puertas"
+    },
+    "repite": true,
+    "titulo": "¡Más perseguidores!",
+    "texto": "Dos goblins y un orco irrumpen en tropel desde el pasaje exterior para cortar vuestra retirada.",
+    "mesa": "En tablero físico, coloca 2 goblins y 1 orco en el área B tras la puerta de entrada; pueden atacar la casilla de entrada.",
+    "imagen": "escena.general.batalla",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "goblin",
+      "cantidad": 2,
+      "en": "A10",
+      "tope": 6
+     },
+     {
+      "tipo": "refuerzos",
+      "kind": "orco",
+      "cantidad": 1,
+      "en": "A10",
+      "tope": 3
+     }
+    ]
+   },
+   {
+    "id": "m02_vara_telequinesis",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "O10"
+     ]
+    },
+    "repite": false,
+    "titulo": "La Vara de Telequinesis",
+    "texto": "Junto al armero de la cámara central recuperáis la Vara de Telequinesis. Al alzarla, ondas azuladas de fuerza arcana pueden inmovilizar a un enemigo un turno entero.",
+    "mesa": null,
+    "imagen": "escena.telor.vara_telequinesis",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "vara_telekinesis"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m02_gran_escalera",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "K8",
+      "L9"
+     ]
+    },
+    "repite": false,
+    "titulo": "La gran escalera",
+    "texto": "En el centro de la sala se abre la imponente escalinata de piedra que trepa por el acantilado hacia la torre de Melar. ¡Subid antes de que la marea verde os alcance!",
+    "mesa": null,
+    "imagen": "escena.telor.gran_escalera",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.telor.m02",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "orco"
+  }
+ },
+ "texto": {
+  "historia": "La intrusión en la biblioteca ha despertado las defensas del subterráneo. Sin camino por tierra hacia la torre de Melar en el acantilado de Turekk Tor, la única vía de escape y ascenso es la gran escalera escondida en el corazón del laberinto.",
+  "pergamino": "Mentor os advierte que los poderes del Terror ya han percibido vuestra presencia y reúnen tropas para cerraros el paso. Debéis cruzar las galerías a toda prisa, localizar la gran escalera que conduce al acantilado de Turekk Tor y poner pie en sus peldaños cuanto antes.",
+  "notas": {
+   "A": "Al pisar cualquiera de estos dos corredores, las puertas marcadas saltan abiertas de golpe y comienza el acoso continuo de dos goblins y un orco desde la zona exterior contigua a la entrada.",
+   "C": "Quien permanezca en la casilla de entrada queda expuesto a los ataques de las criaturas apostadas justo al otro lado del umbral.",
+   "D": "La gran escalera central pone a salvo a todo héroe que pise sus peldaños; los monstruos no pueden subir a ella.",
+   "E": "El primer registro en la sala central descubre la Vara de Telequinesis, capaz de paralizar a un enemigo una vez por misión salvo que resista con su Mente."
+  },
+  "reglas_especiales": "Sigue vigente la regla del Talismán de la Sabiduría sobre Syrus. Una vez activada la alarma, los refuerzos no dejan de llegar al inicio de cada turno de Zargon.",
+  "cierre": "Mientras los aullidos de la horda retumban a vuestra espalda, alcanzáis por fin la gran escalera y comenzáis el largo ascenso hacia la torre sobre el acantilado."
+ },
+ "avisos": [
+  "Zona exterior B junto a la entrada (A10): en tablero físico los refuerzos esperan fuera del tablero y atacan a quien ocupe A10; en la app entran por A10 con tope simultáneo de 6 goblins y 3 orcos.",
+  "Regla del Talismán de la Sabiduría: Syrus queda inconsciente a 0 PC y no puede quitárselo."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "telor_m02_huida_del_laberinto_de_melar",
+  "resumen": "Carrera desesperada por el Laberinto de Melar bajo oleadas constantes de goblins y orcos hasta alcanzar la gran escalera central y recuperar la Vara de Telequinesis.",
+  "fuente": {
+   "pdf": "04.1 - La Profecía De Telor - Libro de Misiones.pdf",
+   "paginas": "5"
+  }
+ }
+}

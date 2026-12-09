@@ -591,7 +591,8 @@ export function dibujarZonaMapa(doc, {
       if (opt && opt.pos) {
         const cModel = casillasModeloMap.get(opt.pos);
         const visionCasilla = cModel?.vision ?? (cModel?.estado === 'oculta' ? 'por_descubrir' : 'descubierto');
-        if (visionCasilla === 'por_descubrir') {
+        // 09/12/2026: con «A través de la Roca» se enseñan también las casillas tras el muro (aún por descubrir)
+        if (visionCasilla === 'por_descubrir' && opt.atraviesa_pared !== true) {
           continue;
         }
         alcanzablesMap.set(opt.pos, opt);
@@ -981,6 +982,7 @@ export function dibujarZonaMapa(doc, {
     if (esAlcanzable || esEnRuta) {
       if (esAlcanzable) {
         celda.setAttribute('data-alcanzable', 'true');
+        if (optAlcanzable?.atraviesa_pared === true) celda.setAttribute('data-atraviesa-pared', 'true');
         const spanCoste = doc.createElement('span');
         spanCoste.className = 'coste-movimiento';
         spanCoste.textContent = String(optAlcanzable?.coste ?? 1);

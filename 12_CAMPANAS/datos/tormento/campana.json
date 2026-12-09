@@ -1,0 +1,22 @@
+{
+    "formato":  "deshero_libro_original_campana",
+    "version":  1,
+    "id":  "tormento",
+    "titulo":  "El Tormento de la Reina de los Espíritus",
+    "relato":  "Silvana descubre que el espíritu de su antigua aprendiz Nelath ha sido arrancado de la tumba y sometido por Zargon. Brynn, Galaden, Kehli y Syrus seguirán su rastro desde fortalezas arrasadas hasta un templo sumergido y cuatro torres elementales, donde una magia imposible amenaza al Reino.",
+    "epilogo":  "Con la Reina vencida o liberada, la inquietud de los muertos cesa. Mentor oculta la Aguja de los Espíritus y Silvana agradece que Nelath pueda descansar. Los secretos robados quedan fuera del alcance de Zargon y los cuatro artefactos elementales permanecen bajo la custodia de los héroes.",
+    "villano":  "reina_de_los_espiritus",
+    "dificultad":  "dificil",
+    "heroes_sugeridos":  [
+                             "brynn",
+                             "galaden",
+                             "kehli",
+                             "syrus"
+                         ],
+    "corpus_prefijo":  "tormento",
+    "imagenes":  {
+                     "portada":  "escena.tormento.portada",
+                     "prologo":  "escena.tormento.encuentro_mentor",
+                     "epilogo":  "escena.tormento.epilogo"
+                 }
+}

@@ -1,0 +1,185 @@
+{
+ "formato": "deshero_campana_app",
+ "version": 1,
+ "id": "cripta",
+ "titulo": "La Cripta de la Oscuridad Perpetua",
+ "grupo": "oficial",
+ "descripcion": "Vuestra ciudad natal ha caído bajo el yugo de Zargon. Como una oleada imparable de hierro y acero, sus legiones de orcos y goblins han ocupado las calles, confiscado los negocios y arrojado a prisión o al patíbulo a cualquiera que osara resistirse.",
+ "relato": "Vuestra ciudad natal ha caído bajo el yugo de Zargon. Como una oleada imparable de hierro y acero, sus legiones de orcos y goblins han ocupado las calles, confiscado los negocios y arrojado a prisión o al patíbulo a cualquiera que osara resistirse. Tras reponer fuerzas en vuestro refugio clandestino, decidís acercaros juntos a vuestra taberna de siempre, «La Rata y la Vela», en busca de un poco de aliento y noticias frescas. Allí, el posadero Toni corre apurado sirviendo jarras a los soldados invasores. Entre el alboroto del local, un gnomo anciano pasado de copas presume a voces de cierto pergamino recién hallado que señala el camino hacia una reliquia legendaria, oculta en la tumba de un adalid no muerto bajo una ciénaga maldita. Todos conocéis viejas historias sobre aventureros y parientes que perdieron la vida buscando ese sepulcro olvidado. Si aquel mapa conduce de verdad al túmulo perdido de Kedrick Gilbane, jamás deberá caer en poder de los ejércitos de Zargon: el porvenir de toda la comarca pende de un hilo.",
+ "epilogo": "Habéis superado la empresa más ardua hasta el momento, aunque no siempre con elegancia, pero por suerte nadie reparte medallas al estilo bajo tierra. Con la caída de Kedrick Gilbane, la derrota del dragón Venim y la recuperación de las reliquias ocultas en las profundidades, habéis impedido que los esbirros de Zargon se apoderen de un poder devastador. Sin embargo, las noches siguientes no traen sosiego. Cada vez que cerráis los ojos os asaltan pesadillas idénticas: un erial volcánico reseco bajo un cielo ceniciento y una imponente torre de obsidiana alzándose en la lejanía. Quien empuña y ciñe la Corona de las Sombras siente esas visiones con un dolor cada día más agudo. Pronto comprendéis que la corona encierra una mácula oscura que deberá ser destruida, ligada de algún modo a aquella fortaleza remota. No hay descanso duradero para quienes defienden el reino: apenas termina una campaña, otra amenaza ya aguarda en el horizonte.",
+ "villano": "kedrick_gilbane",
+ "heroes_sugeridos": [
+  "brynn",
+  "galaden",
+  "kehli",
+  "syrus"
+ ],
+ "dificultad": "dificil",
+ "imagenes": {
+  "portada": "escena.cripta.portada",
+  "prologo": "escena.cripta.consejo",
+  "epilogo": "escena.cripta.epilogo"
+ },
+ "misiones": [
+  {
+   "orden": 1,
+   "paquete": "mision_01.json",
+   "paquete_id": "cripta_mision_01",
+   "titulo": "La Taberna «La Rata y la Vela»",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Ciudad ocupada",
+   "resumen": "La ciudad permanece tomada por las tropas de Zargon mientras Brynn, Galaden, Kehli y Syrus descansan brevemente en su taberna habitual.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 2,
+   "paquete": "mision_02.json",
+   "paquete_id": "cripta_mision_02",
+   "titulo": "La Fuga",
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "La prisión de la ciudad ocupada",
+   "resumen": "Al estudiar el pergamino recuperado, Brynn, Galaden, Kehli y Syrus descubren que sus runas están escritas en un élfico tan antiguo que nadie del grupo logra descifrarlo.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 3,
+   "paquete": "mision_03.json",
+   "paquete_id": "cripta_mision_03",
+   "titulo": "El Pantano de las Penas",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "El Pantano de las Penas",
+   "resumen": "Siguiendo la traducción de Vander, Brynn, Galaden, Kehli y Syrus se internan durante la luna nueva en el Pantano de las Penas.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 4,
+   "paquete": "mision_04.json",
+   "paquete_id": "cripta_mision_04",
+   "titulo": "La Mina Perdida de Tyjit Shaleaxe",
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Minas enanas de Tyjit Shaleaxe",
+   "resumen": "Las escaleras conducen a Brynn, Galaden, Kehli y Syrus hasta las galerías excavadas antaño por los enanos en honor del héroe Tyjit Shaleaxe.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 5,
+   "paquete": "mision_05.json",
+   "paquete_id": "cripta_mision_05",
+   "titulo": "La Ciudad Hundida de Buubhealxea",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "La ciudad hundida bajo las minas",
+   "resumen": "Bajo las minas yace una antigua ciudad humana sepultada por un remoto terremoto. Allí se atrinchera la reina goblin Buubhealxea entre pasadizos anegados, conductos ocultos y muebles desplazables.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 6,
+   "paquete": "mision_06.json",
+   "paquete_id": "cripta_mision_06",
+   "titulo": "La Tumba del Odio",
+   "rol": "climax",
+   "tipo": "huir",
+   "lugar": "La Tumba del Odio",
+   "resumen": "Apenas el grupo cruza el umbral hacia la Tumba del Odio, unas manos fantasmales cierran y aseguran desde fuera la pesada puerta de hierro.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 7,
+   "paquete": "mision_07.json",
+   "paquete_id": "cripta_mision_07",
+   "titulo": "Salas de la Perdición",
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "Catacumbas bajo la Tumba del Odio",
+   "resumen": "Los aventureros bajan a las lúgubres Salas de la Perdición, unas catacumbas infestadas de trampas y guardianes acorazados que separan la necrópolis de Archaloneus del santuario de Kedrick Gilbane.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 8,
+   "paquete": "mision_08.json",
+   "paquete_id": "cripta_mision_08",
+   "titulo": "La Forja del Rey de la Montaña",
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "La Forja del Rey de la Montaña",
+   "resumen": "Unos túneles caldeados conducen a Brynn, Galaden, Kehli y Syrus hasta la mítica Forja del Rey de la Montaña.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 9,
+   "paquete": "mision_09.json",
+   "paquete_id": "cripta_mision_09",
+   "titulo": "El Trono del Caballero de la Muerte",
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "Santuario de Kedrick Gilbane",
+   "resumen": "Brynn, Galaden, Kehli y Syrus alcanzan al fin el santuario donde Kedrick Gilbane, el general no muerto que ansiaba la inmortalidad, reúne sus fuerzas oscuras bajo la tutela de la Corona de las Sombras.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 10,
+   "paquete": "mision_10.json",
+   "paquete_id": "cripta_mision_10",
+   "titulo": "La Cripta de la Oscuridad Perpetua",
+   "rol": "climax",
+   "tipo": "huir",
+   "lugar": "Las profundidades de la cripta",
+   "resumen": "Detrás del trono de Kedrick Gilbane se abre un entramado de corredores resbaladizos y pozos humeantes de ácido que desembocan en la guarida secreta del dragón Venim, envuelta en tinieblas sobrenaturales.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  }
+ ]
+}

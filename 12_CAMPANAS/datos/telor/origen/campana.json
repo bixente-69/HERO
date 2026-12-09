@@ -1,0 +1,175 @@
+{
+ "formato": "deshero_campana",
+ "version": 1,
+ "id": "telor",
+ "titulo": "La Profecía de Telor",
+ "peticion": {
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media"
+ },
+ "arco": [
+  {
+   "orden": 1,
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Laberinto de Melar",
+   "arrastra_de": []
+  },
+  {
+   "orden": 2,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Laberinto de Melar",
+   "arrastra_de": []
+  },
+  {
+   "orden": 3,
+   "rol": "climax",
+   "tipo": "huir",
+   "lugar": "Torre de Turekk Tor",
+   "arrastra_de": []
+  },
+  {
+   "orden": 4,
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "Cámaras privadas de Melar",
+   "arrastra_de": []
+  },
+  {
+   "orden": 5,
+   "rol": "climax",
+   "tipo": "huir",
+   "lugar": "Templo en ruinas de Gilgarreth",
+   "arrastra_de": []
+  },
+  {
+   "orden": 6,
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "Archivos de Arborenis en Andunis",
+   "arrastra_de": []
+  },
+  {
+   "orden": 7,
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "Cuevas de la Tumba de Telor",
+   "arrastra_de": []
+  },
+  {
+   "orden": 8,
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "Salones de los Grandes Magos",
+   "arrastra_de": []
+  },
+  {
+   "orden": 9,
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "La Arena de Misildia",
+   "arrastra_de": []
+  },
+  {
+   "orden": 10,
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "Mazmorras bajo Turekk Tor",
+   "arrastra_de": []
+  },
+  {
+   "orden": 11,
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "Ruinas de Refugio de las Luces",
+   "arrastra_de": []
+  },
+  {
+   "orden": 12,
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "Criptas bajo Gurrok Cairn",
+   "arrastra_de": []
+  }
+ ],
+ "misiones": [
+  "mision_01.json",
+  "mision_02.json",
+  "mision_03.json",
+  "mision_04.json",
+  "mision_05.json",
+  "mision_06.json",
+  "mision_07.json",
+  "mision_08.json",
+  "mision_09.json",
+  "mision_10.json",
+  "mision_11.json",
+  "mision_12.json"
+ ],
+ "localizaciones": [
+  {
+   "orden": 1,
+   "nombre": "Retorno al Laberinto de Melar"
+  },
+  {
+   "orden": 2,
+   "nombre": "Huida del Laberinto de Melar"
+  },
+  {
+   "orden": 3,
+   "nombre": "La Torre de Turekk Tor"
+  },
+  {
+   "orden": 4,
+   "nombre": "Las Cámaras de Melar"
+  },
+  {
+   "orden": 5,
+   "nombre": "Las Ruinas del Templo de Gilgarreth"
+  },
+  {
+   "orden": 6,
+   "nombre": "Los Archivos de Arborenis"
+  },
+  {
+   "orden": 7,
+   "nombre": "La Tumba de Telor"
+  },
+  {
+   "orden": 8,
+   "nombre": "Salones de los Grandes Magos"
+  },
+  {
+   "orden": 9,
+   "nombre": "La Arena de Misildia"
+  },
+  {
+   "orden": 10,
+   "nombre": "Melar Desatado"
+  },
+  {
+   "orden": 11,
+   "nombre": "El Resurgir de Fellmarak"
+  },
+  {
+   "orden": 12,
+   "nombre": "La Llama de Zargon"
+  }
+ ],
+ "villano": "fellmarak",
+ "texto": {
+  "relato": "Al entrar en el estudio de Mentor, el anciano mago os recibe con gesto grave ante el Loretome abierto. Las páginas del libro sagrado ya no muestran el porvenir con claridad: la tinta ondula como agua oscura y apenas deja leer un nombre, Melar. Hace tiempo recuperasteis su Talismán de la Sabiduría del laberinto olvidado, pero tras aquella reliquia se ocultaba una ambición truncada por la magia del Terror. Hoy el espíritu de Melar ha despertado dentro del colgante y busca dominar a su portador para regresar como el temido Rey Hechicero Fellmarak. Brynn, Galaden, Kehli y Syrus debéis volver al laberinto, ascender a Turekk Tor y desbaratar su retorno antes de que las huestes de Zargon cubran el Reino de tinieblas.",
+  "epilogo": "Las puertas del Gran Salón se abren entre toques de cuerno y los vítores del Consejo de Héroes reciben a Brynn, Galaden, Kehli y Syrus tras la caída de Fellmarak en Gurrok Cairn. Mentor os entrega a cada uno un Anillo de Fortaleza, labrado antaño por los Herreros del Alba enanos y elfos en gratitud por salvar el Reino. Sin embargo, mientras la asamblea celebra la victoria, la mirada del sabio se vuelve sombría hacia los ventanales: las nubes de tormenta vuelven a reunirse en el horizonte, recordando que Zargon es como una hidra y que pronto surgirán nuevas amenazas que requerirán vuestro valor."
+ },
+ "imagenes": {
+  "portada": "escena.telor.portada",
+  "prologo": "escena.telor.loretome",
+  "epilogo": "escena.telor.epilogo"
+ }
+}

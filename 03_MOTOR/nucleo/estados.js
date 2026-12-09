@@ -205,12 +205,49 @@ function caducarFigura(ctx, momento, figura) {
   figura.estados = conservar;
 }
 
-export function gastarGuardados(ctx, figura) {
+function esDeAtravesar(estado, ref) {
+  return efectosEstado(estado, ref).some((efecto) => (efecto.modificadores ?? []).some((modificador) => (
+    modificador?.atravesar
+    && (modificador.atravesar.paredes === true
+      || modificador.atravesar.monstruos === true
+      || modificador.atravesar.mobiliario === true)
+  )));
+}
+
+/**
+ * Refs de los estados guardados «siguiente_movimiento» que dejan atravesar (A través de la Roca, Niebla...).
+ * 09/12/2026 (Bixente, «La Torre de Kellar»): estos duran TODO el movimiento, no solo el primer tramo.
+ */
+export function refsGuardadosDeAtravesar(estado, figura) {
+  const refs = new Set();
+  for (const activo of figura?.estados ?? []) {
+    const efecto = efectoEstadoPrincipal(estado, activo?.ref);
+    if (activo?.guardado === true && efecto?.duracion === 'siguiente_movimiento' && esDeAtravesar(estado, activo.ref)) {
+      refs.add(activo.ref);
+    }
+  }
+  return refs;
+}
+
+/**
+ * Gasta los estados guardados «siguiente_movimiento».
+ * opciones.conservarAtravesar: deja los que permiten atravesar (el movimiento sigue en curso).
+ * opciones.soloAtravesar: gasta solo los que permiten atravesar.
+ * opciones.refs: gasta solo esas refs.
+ */
+export function gastarGuardados(ctx, figura, opciones = {}) {
   if (!figura || !Array.isArray(figura.estados) || figura.estados.length === 0) return;
   const conservar = [];
   for (const activo of figura.estados) {
     const efecto = efectoEstadoPrincipal(ctx.estado, activo?.ref);
-    if (activo?.guardado === true && efecto?.duracion === 'siguiente_movimiento') {
+    let gastar = activo?.guardado === true && efecto?.duracion === 'siguiente_movimiento';
+    if (gastar && (opciones.conservarAtravesar || opciones.soloAtravesar)) {
+      const atraviesa = esDeAtravesar(ctx.estado, activo.ref);
+      if (opciones.conservarAtravesar && atraviesa) gastar = false;
+      if (opciones.soloAtravesar && !atraviesa) gastar = false;
+    }
+    if (gastar && opciones.refs instanceof Set && !opciones.refs.has(activo.ref)) gastar = false;
+    if (gastar) {
       ctx.emitir({ tipo: 'efecto_terminado', sobre: figura.id, efecto: activo.ref });
     } else {
       conservar.push(activo);

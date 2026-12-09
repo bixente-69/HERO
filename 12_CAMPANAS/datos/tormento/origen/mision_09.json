@@ -1,0 +1,509 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_09",
+ "titulo": "El Exilio del Sabio",
+ "orden": 9,
+ "de": 14,
+ "campana_id": "tormento",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "facil",
+  "tema": "mixto",
+  "semilla": 8009,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 09",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "orco",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "tumba"
+   ],
+   "trampas": [
+    "trampa_bloque_movedizo"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 4,
+    "max": 4
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 3
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 4
+    },
+    {
+     "id": "orco",
+     "cantidad": 7
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "orco"
+  }
+ },
+ "quest": {
+  "id": "mision_09",
+  "title": "El Exilio del Sabio",
+  "rock": [
+   "S1:Z1",
+   "F2:L4",
+   "R2:Z5",
+   "B5:E9",
+   "J5:L6",
+   "Z6:Z10",
+   "F11:G13",
+   "R11:Z12",
+   "J13:Z13",
+   "F14:Z14",
+   "A15:Z19"
+  ],
+  "doors": [
+   {
+    "at": "C2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "E2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "O3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "C11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "A3",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "X7",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "mesa",
+    "at": "D12",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "F6",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "tumba",
+    "at": "L8",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "biblioteca",
+    "at": "S9",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "alacena",
+    "at": "L12",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "H13",
+    "w": 1,
+    "h": 1
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "C3"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "P3"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "M4"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "A7"
+   }
+  ],
+  "blocked": [
+   "R1",
+   "P5",
+   "Q12",
+   "M10",
+   "Y10",
+   "J12",
+   "A14"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "esqueleto",
+    "at": "E1"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "F1"
+   },
+   {
+    "kind": "zombi",
+    "at": "G1"
+   },
+   {
+    "kind": "orco",
+    "at": "E4"
+   },
+   {
+    "kind": "orco",
+    "at": "P4"
+   },
+   {
+    "kind": "orco",
+    "at": "H6"
+   },
+   {
+    "kind": "abominacion",
+    "at": "S6"
+   },
+   {
+    "kind": "abominacion",
+    "at": "K7"
+   },
+   {
+    "kind": "abominacion",
+    "at": "T7"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "H8"
+   },
+   {
+    "kind": "zombi",
+    "at": "R8"
+   },
+   {
+    "kind": "orco",
+    "at": "W8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G9"
+   },
+   {
+    "kind": "orco",
+    "at": "F10"
+   },
+   {
+    "kind": "orco",
+    "at": "T10"
+   },
+   {
+    "kind": "orco",
+    "at": "B13"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "B",
+    "at": "G7"
+   },
+   {
+    "letter": "D",
+    "at": "W7"
+   },
+   {
+    "letter": "C",
+    "at": "M11"
+   },
+   {
+    "letter": "A",
+    "at": "H12"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Recibid del sabio la llave de cobre, abrid el paso y alcanzad la escalera.",
+   "donde": "X7"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A3",
+   "borde": "W"
+  },
+  "zonas": [
+   {
+    "letra": "B",
+    "at": "G7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "D",
+    "at": "W7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "C",
+    "at": "M11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "A",
+    "at": "H12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S14"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 3
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 4
+   },
+   {
+    "id": "orco",
+    "cantidad": 7
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "puntos_mentales_en_juego",
+   "objeto_clave"
+  ],
+  "momentos": [
+   {
+    "id": "m09_espiritus",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Regreso al aire",
+    "texto": "Respiráis con normalidad, pero los orcos siguen siendo ecos del pasado.",
+    "mesa": "Los ataques de los orcos dañan Mente en vez de Cuerpo. El Azote de Orcos vuelve a sus reglas normales.",
+    "imagen": "escena.tormento.m09",
+    "efectos": []
+   },
+   {
+    "id": "m09_pocion",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "H12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Frasco del exilio",
+    "texto": "Una poción sobrevivió entre el polvo.",
+    "mesa": "Entrega una poción de restablecimiento física.",
+    "imagen": "escena.general.tesoro",
+    "efectos": []
+   },
+   {
+    "id": "m09_arsenal",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "G7"
+     ]
+    },
+    "repite": false,
+    "titulo": "Arsenal orco",
+    "texto": "Cada registro saca a la luz un arma mejor conservada.",
+    "mesa": "En tres búsquedas sucesivas entrega hacha de mano, lanza y Espada Larga de la Fortuna; después no queda tesoro.",
+    "imagen": "escena.general.tesoro",
+    "efectos": []
+   },
+   {
+    "id": "m09_sabio",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "M11"
+     ]
+    },
+    "repite": false,
+    "titulo": "El sabio espectral",
+    "texto": "Al reconocer el Azote de Orcos, revela que Nelath investiga en las Torres de los Elementos.",
+    "mesa": "Entrega la llave de cobre. El sabio no combate.",
+    "imagen": "escena.tormento.sabio_espectro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "llave_cobre"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m09_paso",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "W7"
+     ]
+    },
+    "repite": false,
+    "titulo": "El camino a la superficie",
+    "texto": "La llave de cobre abre las últimas escaleras del templo.",
+    "mesa": null,
+    "imagen": "escena.tormento.torres_elementos",
+    "efectos": [
+     {
+      "tipo": "cumplir_objetivo"
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.tormento.m09",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "orco"
+  }
+ },
+ "texto": {
+  "historia": "Un sabio orco conoce el alcance del robo de Nelath y la ubicación de su aguja.",
+  "pergamino": "Encontradlo, escuchad su advertencia y abrid el ascenso con su llave.",
+  "notas": {
+   "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+  },
+  "reglas_especiales": "Los orcos siguen siendo espíritus; el sabio es pacífico.",
+  "cierre": "La investigación conduce a cuatro torres en la montaña."
+ },
+ "avisos": [
+  "Las búsquedas sucesivas del arsenal y el daño mental de los orcos se anotan en mesa porque el efecto tesoro solo se dispara una vez por sala."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "tormento_m09_el_exilio_del_sabio",
+  "resumen": "Encuentro con el sabio y salida del templo.",
+  "fuente": {
+   "pdf": "El Tormento de la Reina de los Espíritus",
+   "paginas": "Página 12"
+  }
+ }
+}

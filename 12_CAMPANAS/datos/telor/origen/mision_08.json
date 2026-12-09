@@ -1,0 +1,671 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_08",
+ "titulo": "Salones de los Grandes Magos",
+ "orden": 8,
+ "de": 12,
+ "campana_id": "telor",
+ "peticion": {
+  "tipo": "jefe",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8008,
+  "jefe": "hechicero",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 08",
+   "enemigos": [
+    "abominacion",
+    "esqueleto_de_gran_mago",
+    "goblin",
+    "hechicero",
+    "momia"
+   ],
+   "jefes": [
+    "hechicero"
+   ],
+   "pnj": [],
+   "muebles": [
+    "banco_alquimista",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "mesa_hechicero",
+    "trono"
+   ],
+   "trampas": [],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 0,
+    "max": 0
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 1
+    },
+    {
+     "id": "esqueleto_de_gran_mago",
+     "cantidad": 4
+    },
+    {
+     "id": "goblin",
+     "cantidad": 7
+    },
+    {
+     "id": "hechicero",
+     "cantidad": 1
+    },
+    {
+     "id": "momia",
+     "cantidad": 1
+    }
+   ],
+   "muebles": [
+    "banco_alquimista",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "mesa_hechicero",
+    "trono"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "orco"
+  }
+ },
+ "quest": {
+  "id": "mision_08",
+  "title": "Salones de los Grandes Magos",
+  "rock": [
+   "A1:L1",
+   "O1:Z1",
+   "A2:I3",
+   "R2:Z9",
+   "B4:I4",
+   "C10:E10",
+   "S10:Z10",
+   "F11:I13",
+   "R11:Z13",
+   "S14:Z18",
+   "A19:L19",
+   "O19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "B13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "G10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "A10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open",
+    "origen": "conectividad (plantilla 0.57)"
+   }
+  ],
+  "stairs": {
+   "at": "O11",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "chimenea",
+    "at": "E6",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "I9"
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "K9",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "C11",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "F15",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "P15",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "trono",
+    "at": "H16"
+   }
+  ],
+  "traps": [],
+  "blocked": [
+   "A4",
+   "F10",
+   "R10",
+   "A18",
+   "M1",
+   "N1",
+   "B10"
+  ],
+  "double_blocked": [
+   {
+    "at": "M19",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "esqueleto_de_gran_mago",
+    "at": "K3"
+   },
+   {
+    "kind": "esqueleto_de_gran_mago",
+    "at": "P4"
+   },
+   {
+    "kind": "goblin",
+    "at": "H5"
+   },
+   {
+    "kind": "abominacion",
+    "at": "G6"
+   },
+   {
+    "kind": "goblin",
+    "at": "C7"
+   },
+   {
+    "kind": "goblin",
+    "at": "B12"
+   },
+   {
+    "kind": "goblin",
+    "at": "C14"
+   },
+   {
+    "kind": "esqueleto_de_gran_mago",
+    "at": "R14"
+   },
+   {
+    "kind": "goblin",
+    "at": "D16"
+   },
+   {
+    "kind": "momia",
+    "at": "I16"
+   },
+   {
+    "kind": "goblin",
+    "at": "A17"
+   },
+   {
+    "kind": "esqueleto_de_gran_mago",
+    "at": "K17"
+   },
+   {
+    "kind": "goblin",
+    "at": "C18"
+   },
+   {
+    "kind": "hechicero",
+    "at": "H17"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "D",
+    "at": "J3"
+   },
+   {
+    "letter": "A",
+    "at": "B7"
+   },
+   {
+    "letter": "D",
+    "at": "O9"
+   },
+   {
+    "letter": "B",
+    "at": "G10"
+   },
+   {
+    "letter": "A",
+    "at": "B13"
+   },
+   {
+    "letter": "E",
+    "at": "H15"
+   },
+   {
+    "letter": "D",
+    "at": "R15"
+   },
+   {
+    "letter": "A",
+    "at": "B16"
+   },
+   {
+    "letter": "X",
+    "at": "H17"
+   },
+   {
+    "letter": "D",
+    "at": "K18"
+   },
+   {
+    "letter": "D",
+    "at": "Q4"
+   }
+  ],
+  "texts": [
+   {
+    "text": "GALERIA",
+    "at": "L7"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "matar_jefe",
+   "descripcion": "Vencer al Hechicero del Terror y a las osamentas de los antiguos magos para descender por la escalera del altar hacia la Arena de Misildia.",
+   "donde": "H17"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A10",
+   "borde": "W"
+  },
+  "zonas": [
+   {
+    "letra": "D",
+    "at": "J3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Los esqueletos de los grandes magos cuentan con 2 Puntos de Cuerpo; al abatir al último, un espectro agradecido señala la Arena de Misildia bajo el altar."
+    },
+    "sala": "S3"
+   },
+   {
+    "letra": "A",
+    "at": "B7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al abrir cualquiera de estas tres puertas del ala oeste, las otras dos se abren simultáneamente revelando a todos los centinelas."
+    },
+    "sala": "S7"
+   },
+   {
+    "letra": "D",
+    "at": "O9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Los esqueletos de los grandes magos cuentan con 2 Puntos de Cuerpo; al abatir al último, un espectro agradecido señala la Arena de Misildia bajo el altar."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "B",
+    "at": "G10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este pasillo desemboca en la galería elevada que rodea el altar hundido."
+    }
+   },
+   {
+    "letra": "A",
+    "at": "B13",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al abrir cualquiera de estas tres puertas del ala oeste, las otras dos se abren simultáneamente revelando a todos los centinelas."
+    },
+    "sala": "S12"
+   },
+   {
+    "letra": "E",
+    "at": "H15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Un Hechicero del Terror armado con Tempestad y Miedo recita un conjuro sobre su escritorio e invoca a la guarnición de la sala del altar."
+    },
+    "sala": "S17"
+   },
+   {
+    "letra": "D",
+    "at": "R15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Los esqueletos de los grandes magos cuentan con 2 Puntos de Cuerpo; al abatir al último, un espectro agradecido señala la Arena de Misildia bajo el altar."
+    },
+    "sala": "S19"
+   },
+   {
+    "letra": "A",
+    "at": "B16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al abrir cualquiera de estas tres puertas del ala oeste, las otras dos se abren simultáneamente revelando a todos los centinelas."
+    },
+    "sala": "S20"
+   },
+   {
+    "letra": "X",
+    "at": "H17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Posición del Hechicero del Terror mientras lee el conjuro de invocación."
+    },
+    "sala": "S17"
+   },
+   {
+    "letra": "D",
+    "at": "K18",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Los esqueletos de los grandes magos cuentan con 2 Puntos de Cuerpo; al abatir al último, un espectro agradecido señala la Arena de Misildia bajo el altar."
+    },
+    "sala": "S18"
+   },
+   {
+    "letra": "D",
+    "at": "Q4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Los esqueletos de los grandes magos cuentan con 2 Puntos de Cuerpo; al abatir al último, un espectro agradecido señala la Arena de Misildia bajo el altar."
+    },
+    "sala": "S4"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 1
+   },
+   {
+    "id": "esqueleto_de_gran_mago",
+    "cantidad": 4
+   },
+   {
+    "id": "goblin",
+    "cantidad": 7
+   },
+   {
+    "id": "hechicero",
+    "cantidad": 1
+   },
+   {
+    "id": "momia",
+    "cantidad": 1
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "invocacion_continua",
+   "terreno_peligroso"
+  ],
+  "momentos": [
+   {
+    "id": "m08_puertas_sincronizadas",
+    "cuando": {
+     "tipo": "puerta",
+     "cualquiera_de": [
+      {
+       "at": "B7",
+       "borde": "W"
+      },
+      {
+       "at": "B13",
+       "borde": "W"
+      },
+      {
+       "at": "B16",
+       "borde": "W"
+      }
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Emboscada sincronizada!",
+    "texto": "En cuanto cedéis una de las puertas occidentales, los pestillos de las cámaras vecinas saltan al unísono, dejando al descubierto a toda la guardia del corredor.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": [
+     {
+      "tipo": "abrir_puertas",
+      "puertas": [
+       {
+        "at": "B7",
+        "borde": "W"
+       },
+       {
+        "at": "B13",
+        "borde": "W"
+       },
+       {
+        "at": "B16",
+        "borde": "W"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m08_galeria_del_altar",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "J10",
+      "L7"
+     ]
+    },
+    "repite": false,
+    "titulo": "La galería del altar",
+    "texto": "El pasillo desemboca en una balconada de piedra que domina una cámara hundida. Abajo, entre restos de magos antiguos, espera la escalera que desciende más hondo en la tierra.",
+    "mesa": "Cualquier figura en la galería ve el foso del altar y viceversa; saltar al nivel inferior cuesta 1 Punto de Cuerpo.",
+    "imagen": "escena.telor.m08",
+    "efectos": []
+   },
+   {
+    "id": "m08_invocacion_hechicero",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "H17"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Conjuro de invocación!",
+    "texto": "Un Hechicero del Terror levanta la vista de su grimorio y completa su salmodia: cuatro Guerreros del Terror y un esqueleto maldito se materializan en torno al altar central.",
+    "mesa": "El Hechicero del Terror conoce los hechizos Tempestad y Miedo.",
+    "imagen": "escena.telor.m08",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "guerrero_terror",
+      "cantidad": 4,
+      "en": "M10",
+      "tope": 4
+     },
+     {
+      "tipo": "refuerzos",
+      "kind": "esqueleto_de_gran_mago",
+      "cantidad": 1,
+      "en": "M10",
+      "tope": 2
+     }
+    ]
+   },
+   {
+    "id": "m08_caida_hechicero",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "H17"
+    },
+    "repite": false,
+    "titulo": "El invocador derrotado",
+    "texto": "El Hechicero del Terror se derrumba sobre sus pergaminos oscuros. Con el conjurador abatido, la ruta hacia la escalera de la sala del altar queda despejada.",
+    "mesa": null,
+    "imagen": "escena.general.victoria",
+    "efectos": []
+   },
+   {
+    "id": "m08_espiritu_gran_mago",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "K17"
+    },
+    "repite": false,
+    "titulo": "El consejo del espectro",
+    "texto": "Al caer la osamenta maldita, la silueta serena de un gran mago flota un instante ante vosotros y murmura con voz triste: «Bajad bajo la sala del altar, hasta la Arena de Misildia».",
+    "mesa": null,
+    "imagen": "escena.telor.telor",
+    "efectos": []
+   },
+   {
+    "id": "m08_esqueletos_grandes_magos",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "K3",
+      "P4"
+     ]
+    },
+    "repite": false,
+    "titulo": "Restos de los antiguos magos",
+    "texto": "Los esqueletos que patrullan las cámaras septentrionales conservan restos de túnicas arcanas y resisten los golpes bajo un influjo oscuro.",
+    "mesa": "Cada esqueleto de gran mago tiene 2 Puntos de Cuerpo.",
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.telor.m08",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "hechicero",
+   "figura": "hechicero",
+   "at": "H17",
+   "stats_origen": "ficha_de_la_campana",
+   "stats": {
+    "movimiento": 8,
+    "ataque": 4,
+    "defensa": 4,
+    "cuerpo": 3,
+    "mente": 4
+   }
+  },
+  "monstruo_errante": {
+   "id": "orco"
+  }
+ },
+ "texto": {
+  "historia": "Siguiendo las últimas palabras de Telor, el grupo llega a los Salones de los Grandes Magos. Un brujo al servicio de Zargon ha profanado el recinto para reanimar los restos de los antiguos sabios y custodiar el descenso a la Arena de Misildia.",
+  "pergamino": "Al oír que pertenecéis al mismo linaje que Telor, Mentor estrecha la mirada sobre el colgante, que responde con un pulso rojo sangre. Ha llegado la hora de apresurarse: en los Salones de los Grandes Magos aguarda el secreto para arrancar al espíritu maligno de su refugio.",
+  "notas": {
+   "A": "Al abrir cualquiera de estas tres puertas del ala oeste, las otras dos se abren simultáneamente revelando a todos los centinelas.",
+   "B": "Este pasillo desemboca en la galería elevada que rodea el altar hundido.",
+   "D": "Los esqueletos de los grandes magos cuentan con 2 Puntos de Cuerpo; al abatir al último, un espectro agradecido señala la Arena de Misildia bajo el altar.",
+   "E": "Un Hechicero del Terror armado con Tempestad y Miedo recita un conjuro sobre su escritorio e invoca a la guarnición de la sala del altar.",
+   "X": "Posición del Hechicero del Terror mientras lee el conjuro de invocación."
+  },
+  "reglas_especiales": "La sala central del altar está hundida: desde la galería elevada hay línea de visión directa con el foso, pero solo se desciende por la escalinata o saltando con 1 Punto de Cuerpo de daño; sus defensores aparecen cuando se activa la invocación de la sala sur. La prueba de voluntad de Syrus con 2 dados rojos (con posible Invocar Orcos si falla) sigue vigente. La escalera del altar conduce al nivel de la Arena de Misildia.",
+  "cierre": "Abatido el conjurador y apaciguados los restos de los sabios, descendéis por la escalera del altar hacia el recinto oculto de Misildia."
+ },
+ "avisos": [
+  "Regla del portador (Syrus): tirada de voluntad al inicio de su turno (2 dados rojos frente a PM) con posible Invocar Orcos si falla.",
+  "Galería y sala hundida del altar (K8:P12): en tablero físico hay línea de visión entre galería y foso y se puede saltar perdiendo 1 PC; en la app se accede por la puerta Q10 oeste.",
+  "El Hechicero del Terror (H17) dispone de Tempestad y Miedo; los esqueletos de grandes magos tienen 2 PC y el aviso del espíritu (nota D) se vincula a K17."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "telor_m09_salones_de_los_grandes_magos",
+  "resumen": "Asalto a los Salones de los Grandes Magos frente a esqueletos arcanos y un Hechicero del Terror que invoca tropas en la sala hundida del altar.",
+  "fuente": {
+   "pdf": "04.1 - La Profecía De Telor - Libro de Misiones.pdf",
+   "paginas": "13"
+  }
+ }
+}

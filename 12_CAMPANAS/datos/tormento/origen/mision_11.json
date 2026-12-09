@@ -1,0 +1,581 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_11",
+ "titulo": "La Torre del Agua",
+ "orden": 11,
+ "de": 14,
+ "campana_id": "tormento",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8011,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 11",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "momia"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "cofre"
+   ],
+   "trampas": [
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 5,
+    "max": 5
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 7
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 4
+    },
+    {
+     "id": "momia",
+     "cantidad": 4
+    }
+   ],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "cofre"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "abominacion"
+  }
+ },
+ "quest": {
+  "id": "mision_11",
+  "title": "La Torre del Agua",
+  "rock": [
+   "G1:Z1",
+   "F2:Q4",
+   "Z2:Z9",
+   "A3:A9",
+   "J5:Q5",
+   "J6:U6",
+   "K7:U7",
+   "Q8:U9",
+   "A10:H10",
+   "A11:I13",
+   "Q11",
+   "V11:Z18",
+   "A14:L14",
+   "A15:N18",
+   "A19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "D2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "C5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "X6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J9",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "W10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "U11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "N13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "O14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "P14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B1",
+    "edge": "N",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "M9",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "cofre",
+    "at": "G9"
+   },
+   {
+    "kind": "biblioteca",
+    "at": "R2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "R4",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "R4"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "E5"
+   },
+   {
+    "kind": "lanza",
+    "at": "X7"
+   },
+   {
+    "kind": "lanza",
+    "at": "S12"
+   },
+   {
+    "kind": "lanza",
+    "at": "J13"
+   },
+   {
+    "kind": "lanza",
+    "at": "P15"
+   }
+  ],
+  "blocked": [
+   "F1",
+   "A2",
+   "J7",
+   "I10",
+   "Q10",
+   "Z10",
+   "Q12",
+   "M14"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "esqueleto",
+    "at": "U2"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "B3"
+   },
+   {
+    "kind": "abominacion",
+    "at": "S3"
+   },
+   {
+    "kind": "abominacion",
+    "at": "X3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "E4"
+   },
+   {
+    "kind": "abominacion",
+    "at": "W4"
+   },
+   {
+    "kind": "abominacion",
+    "at": "B7"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "D9"
+   },
+   {
+    "kind": "momia",
+    "at": "R10"
+   },
+   {
+    "kind": "momia",
+    "at": "Y10"
+   },
+   {
+    "kind": "abominacion",
+    "at": "T11"
+   },
+   {
+    "kind": "abominacion",
+    "at": "U12"
+   },
+   {
+    "kind": "abominacion",
+    "at": "M13"
+   },
+   {
+    "kind": "momia",
+    "at": "Q17"
+   },
+   {
+    "kind": "momia",
+    "at": "O18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "E",
+    "at": "T3"
+   },
+   {
+    "letter": "B",
+    "at": "H7"
+   },
+   {
+    "letter": "C",
+    "at": "W7"
+   },
+   {
+    "letter": "A",
+    "at": "G8"
+   },
+   {
+    "letter": "C",
+    "at": "J11"
+   },
+   {
+    "letter": "E",
+    "at": "N13"
+   },
+   {
+    "letter": "C",
+    "at": "T16"
+   },
+   {
+    "letter": "B",
+    "at": "T12"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Hallad aire, recuperad el Elixir de Vida y alcanzad la salida hacia la Torre del Aire.",
+   "donde": "M9",
+   "transporte": {
+    "pieza": "banco_alquimista",
+    "cantidad": 1,
+    "destino": "escalera",
+    "dados_movimiento": 2,
+    "nombre": "el Elixir de Vida",
+    "gasta_accion": true
+   }
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "B1",
+   "borde": "N"
+  },
+  "zonas": [
+   {
+    "letra": "E",
+    "at": "T3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S5"
+   },
+   {
+    "letra": "B",
+    "at": "H7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "C",
+    "at": "W7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "A",
+    "at": "G8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "C",
+    "at": "J11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    }
+   },
+   {
+    "letra": "E",
+    "at": "N13",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    }
+   },
+   {
+    "letra": "C",
+    "at": "T16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S21"
+   },
+   {
+    "letra": "B",
+    "at": "T12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S15"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 7
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 4
+   },
+   {
+    "id": "momia",
+    "cantidad": 4
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "escape_contra_reloj",
+   "corrientes_arrastran",
+   "busqueda_de_reliquia"
+  ],
+  "momentos": [
+   {
+    "id": "m11_aliento",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Siete turnos de aire",
+    "texto": "La torre está inundada. Vuestros pulmones ya cuentan el tiempo.",
+    "mesa": "Cada héroe anota sus turnos. Quien complete siete sin obtener un orbe muere.",
+    "imagen": "escena.tormento.m11",
+    "efectos": []
+   },
+   {
+    "id": "m11_orbes",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "G8"
+     ]
+    },
+    "repite": false,
+    "titulo": "Cuatro orbes azules",
+    "texto": "La luz de los orbes devuelve el aliento al grupo.",
+    "mesa": "Hay cuatro orbes. Un héroe adyacente al cofre puede tomar varios y entregarlos a otro héroe adyacente. Pierden su magia al final.",
+    "imagen": "escena.tormento.orbes_agua",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "orbes_azules_brillantes"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m11_corriente_lenta",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "H7",
+      "T12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Corriente contraria",
+    "texto": "El agua tira de vosotros como una mano gigantesca.",
+    "mesa": "Cada casilla de estas áreas cuesta 2 puntos de movimiento; los monstruos no se ven afectados.",
+    "imagen": "escena.tormento.m11",
+    "efectos": []
+   },
+   {
+    "id": "m11_corriente_favor",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "W7",
+      "J11",
+      "T16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Corriente favorable",
+    "texto": "El agua os impulsa por la estancia.",
+    "mesa": "La primera vez que cada héroe entra en cada área C, puede mover 2 casillas adicionales.",
+    "imagen": "escena.tormento.m11",
+    "efectos": []
+   },
+   {
+    "id": "m11_elixir",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "T3",
+      "N13"
+     ]
+    },
+    "repite": false,
+    "titulo": "Elixir de Vida",
+    "texto": "El artefacto acuático ilumina una placa: las cuatro reliquias abrirán la aguja final.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 200,
+      "repartir": false,
+      "objetos": [
+       "elixir_vida"
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.tormento.m11",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "abominacion"
+  }
+ },
+ "texto": {
+  "historia": "Tras el umbral azul, toda la torre yace bajo el agua.",
+  "pergamino": "Encontrad una fuente de aire antes del séptimo turno y recuperad el artefacto acuático.",
+  "notas": {
+   "E": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+  },
+  "reglas_especiales": "Las corrientes alteran el movimiento; los orbes sostienen la respiración.",
+  "cierre": "El Elixir de Vida permite seguir hacia la torre blanca."
+ },
+ "avisos": [
+  "La cuenta individual de siete turnos, el reparto de orbes y los costes de corriente no están modelados por efectos; se llevan en la mesa."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "tormento_m11_la_torre_del_agua",
+  "resumen": "Contrarreloj submarina con corrientes.",
+  "fuente": {
+   "pdf": "El Tormento de la Reina de los Espíritus",
+   "paginas": "Página 14"
+  }
+ }
+}

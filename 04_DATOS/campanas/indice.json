@@ -103,6 +103,60 @@
    "imagenes": {
     "portada": "escena.maga.portada"
    }
+  },
+  {
+   "id": "cripta",
+   "titulo": "La Cripta de la Oscuridad Perpetua",
+   "grupo": "oficial",
+   "descripcion": "Vuestra ciudad natal ha caído bajo el yugo de Zargon. Como una oleada imparable de hierro y acero, sus legiones de orcos y goblins han ocupado las calles, confiscado los negocios y arrojado a prisión o al patíbulo a cualquiera que osara resistirse.",
+   "misiones": 10,
+   "heroes_sugeridos": [
+    "brynn",
+    "galaden",
+    "kehli",
+    "syrus"
+   ],
+   "dificultad": "dificil",
+   "ruta": "cripta",
+   "imagenes": {
+    "portada": "escena.cripta.portada"
+   }
+  },
+  {
+   "id": "telor",
+   "titulo": "La Profecía de Telor",
+   "grupo": "oficial",
+   "descripcion": "Al entrar en el estudio de Mentor, el anciano mago os recibe con gesto grave ante el Loretome abierto. Las páginas del libro sagrado ya no muestran el porvenir con claridad: la tinta ondula como agua oscura y apenas deja leer un nombre, Melar.",
+   "misiones": 12,
+   "heroes_sugeridos": [
+    "brynn",
+    "galaden",
+    "kehli",
+    "syrus"
+   ],
+   "dificultad": "media",
+   "ruta": "telor",
+   "imagenes": {
+    "portada": "escena.telor.portada"
+   }
+  },
+  {
+   "id": "tormento",
+   "titulo": "El Tormento de la Reina de los Espíritus",
+   "grupo": "oficial",
+   "descripcion": "Silvana descubre que el espíritu de su antigua aprendiz Nelath ha sido arrancado de la tumba y sometido por Zargon. Brynn, Galaden, Kehli y Syrus seguirán su rastro desde fortalezas arrasadas hasta un templo sumergido y cuatro torres elementales, donde una magia imposible amenaza al Reino.",
+   "misiones": 14,
+   "heroes_sugeridos": [
+    "brynn",
+    "galaden",
+    "kehli",
+    "syrus"
+   ],
+   "dificultad": "dificil",
+   "ruta": "tormento",
+   "imagenes": {
+    "portada": "escena.tormento.portada"
+   }
   }
  ]
 }

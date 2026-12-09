@@ -1,0 +1,561 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_04",
+ "titulo": "Las Madrigueras de los Goblins",
+ "orden": 4,
+ "de": 14,
+ "campana_id": "tormento",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8004,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 04",
+   "enemigos": [
+    "goblin",
+    "orco"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "banco_alquimista",
+    "cofre"
+   ],
+   "trampas": [
+    "foso",
+    "lanza",
+    "trampa_bloque_movedizo"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 7,
+    "max": 7
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "goblin",
+     "cantidad": 15
+    },
+    {
+     "id": "orco",
+     "cantidad": 8
+    }
+   ],
+   "muebles": [
+    "banco_alquimista",
+    "cofre"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "goblin"
+  }
+ },
+ "quest": {
+  "id": "mision_04",
+  "title": "Las Madrigueras de los Goblins",
+  "rock": [
+   "A1:Z1",
+   "M2:Z5",
+   "B5:E9",
+   "O6:Z6",
+   "R7:Z9",
+   "K8:P12",
+   "S10:Z10",
+   "V11:Z18",
+   "J14:L14",
+   "B15:E18",
+   "J15:N18",
+   "A19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "T15",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "S16",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "F3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "H5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "D11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "G14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "I14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "A10",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "O17",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "banco_alquimista",
+    "at": "F15",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "L4"
+   },
+   {
+    "kind": "cofre",
+    "at": "U11"
+   },
+   {
+    "kind": "cofre",
+    "at": "T18"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "D3"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "M7"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "E10"
+   },
+   {
+    "kind": "lanza",
+    "at": "A11"
+   },
+   {
+    "kind": "foso",
+    "at": "D12"
+   },
+   {
+    "kind": "lanza",
+    "at": "K13"
+   },
+   {
+    "kind": "lanza",
+    "at": "R16"
+   }
+  ],
+  "blocked": [
+   "R10",
+   "A18",
+   "A2"
+  ],
+  "double_blocked": [
+   {
+    "at": "M6",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "goblin",
+    "at": "G2"
+   },
+   {
+    "kind": "goblin",
+    "at": "K2"
+   },
+   {
+    "kind": "goblin",
+    "at": "I3"
+   },
+   {
+    "kind": "orco",
+    "at": "L3"
+   },
+   {
+    "kind": "orco",
+    "at": "F4"
+   },
+   {
+    "kind": "goblin",
+    "at": "G5"
+   },
+   {
+    "kind": "goblin",
+    "at": "K5"
+   },
+   {
+    "kind": "orco",
+    "at": "G7"
+   },
+   {
+    "kind": "orco",
+    "at": "F8"
+   },
+   {
+    "kind": "goblin",
+    "at": "I8"
+   },
+   {
+    "kind": "goblin",
+    "at": "G11"
+   },
+   {
+    "kind": "goblin",
+    "at": "H11"
+   },
+   {
+    "kind": "orco",
+    "at": "T11"
+   },
+   {
+    "kind": "goblin",
+    "at": "I12"
+   },
+   {
+    "kind": "goblin",
+    "at": "S12"
+   },
+   {
+    "kind": "goblin",
+    "at": "F13"
+   },
+   {
+    "kind": "orco",
+    "at": "U13"
+   },
+   {
+    "kind": "goblin",
+    "at": "P14"
+   },
+   {
+    "kind": "goblin",
+    "at": "I15"
+   },
+   {
+    "kind": "orco",
+    "at": "O16"
+   },
+   {
+    "kind": "goblin",
+    "at": "Q16"
+   },
+   {
+    "kind": "orco",
+    "at": "H17"
+   },
+   {
+    "kind": "goblin",
+    "at": "G18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "H3"
+   },
+   {
+    "letter": "C",
+    "at": "K4"
+   },
+   {
+    "letter": "A",
+    "at": "F12"
+   },
+   {
+    "letter": "C",
+    "at": "T12"
+   },
+   {
+    "letter": "B",
+    "at": "H16"
+   },
+   {
+    "letter": "D",
+    "at": "T16"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Atravesad las madrigueras y alcanzad la escalera inferior.",
+   "donde": "O17"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A10",
+   "borde": "W"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "H3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S2"
+   },
+   {
+    "letra": "C",
+    "at": "K4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S3"
+   },
+   {
+    "letra": "A",
+    "at": "F12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S13"
+   },
+   {
+    "letra": "C",
+    "at": "T12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S15"
+   },
+   {
+    "letra": "B",
+    "at": "H16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S17"
+   },
+   {
+    "letra": "D",
+    "at": "T16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S21"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "goblin",
+    "cantidad": 15
+   },
+   {
+    "id": "orco",
+    "cantidad": 8
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "alarma_general",
+   "cofre_trampa"
+  ],
+  "momentos": [
+   {
+    "id": "m04_gritos",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "H3",
+      "F12"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Alarma goblin!",
+    "texto": "Los chillidos rebotan entre cámaras y contestan voces cercanas.",
+    "mesa": "En el primer turno de los goblins de cada sala A, abre la puerta de la habitación vecina con monstruos.",
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m04_brebajes",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "H16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Tres brebajes extraños",
+    "texto": "Los líquidos hierven con colores poco tranquilizadores.",
+    "mesa": "Hay tres usos. Por cada uno, tira 1 dado de combate: escudo blanco cura hasta 2 de Cuerpo; calavera concede una repetición de Ataque en esta misión; otro resultado causa 1 de Cuerpo.",
+    "imagen": "escena.tormento.m04",
+    "efectos": []
+   },
+   {
+    "id": "m04_cofres",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "T12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Cofres envenenados",
+    "texto": "Dos arcas guardan monedas detrás de agujas tóxicas.",
+    "mesa": "Cada cofre contiene 80 monedas y tiene aguja envenenada: si sigue activa al buscar, quien busca pierde 1 de Cuerpo.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 160,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m04_magia",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "K4"
+     ]
+    },
+    "repite": false,
+    "titulo": "El cofre oculto",
+    "texto": "La cerradura despierta un sopor arcano y los muros revelan pasos secretos.",
+    "mesa": "Si la trampa no fue desarmada, hasta dos héroes de la sala sufren Dormir. Abre ambas puertas secretas. Entrega las Botas de Conejo; el pergamino de Valentía se gestiona en mesa.",
+    "imagen": "escena.general.trampa",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "botas_conejo"
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.tormento.m04",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "goblin"
+  }
+ },
+ "texto": {
+  "historia": "Los túneles del pantano hierven de goblins y laboratorios improvisados.",
+  "pergamino": "Abrid camino hasta el nivel inferior y no dejéis que sus voces reúnan toda la guarida.",
+  "notas": {
+   "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+  },
+  "reglas_especiales": "Los brebajes y pergaminos se resuelven en mesa con sus tiradas.",
+  "cierre": "La escalera conduce a las mazmorras de la fortaleza."
+ },
+ "avisos": [],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "tormento_m04_las_madrigueras_de_los_goblins",
+  "resumen": "Avance entre alarmas, venenos y puertas secretas.",
+  "fuente": {
+   "pdf": "El Tormento de la Reina de los Espíritus",
+   "paginas": "Página 7"
+  }
+ }
+}

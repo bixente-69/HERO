@@ -43,7 +43,7 @@
     "potro_tortura"
    ],
    "trampas": [
-    "trampa_bloque_movedizo"
+    "trampa_enredaderas"
    ],
    "alias_narrativo": {}
   },
@@ -228,11 +228,11 @@
   ],
   "traps": [
    {
-    "kind": "trampa_bloque_movedizo",
+    "kind": "trampa_enredaderas",
     "at": "K1"
    },
    {
-    "kind": "trampa_bloque_movedizo",
+    "kind": "trampa_enredaderas",
     "at": "R1"
    }
   ],

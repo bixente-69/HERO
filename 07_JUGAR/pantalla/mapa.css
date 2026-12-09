@@ -251,6 +251,12 @@
   font-weight: bold;
 }
 
+/* 09/12/2026: casilla alcanzable ATRAVESANDO pared o roca («A través de la Roca»): violeta, también sobre la niebla */
+[data-jugar="raiz"] .mapa-celda[data-alcanzable="true"][data-atraviesa-pared="true"] {
+  background-color: rgba(167, 139, 250, 0.55) !important;
+  outline: 2px dashed #7c3aed !important;
+}
+
 [data-jugar="raiz"] .coste-movimiento {
   position: absolute;
   bottom: 2px;

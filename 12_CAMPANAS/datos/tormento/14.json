@@ -1,0 +1,213 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 14,
+  "ficha": "tormento_14",
+  "historia_id": "tormento_m14_la_aguja_de_los_espiritus",
+  "titulo": "La Aguja de los Espíritus",
+  "lugar": "Aguja de los Espíritus",
+  "rol": "climax",
+  "tipo_objetivo": "matar_jefe",
+  "objetivo": {
+    "descripcion": "Derrotad a la Reina de los Espíritus o liberad a Nelath de la servidumbre de Zargon.",
+    "donde": "M12"
+  },
+  "jefe": {
+    "id": "reina_de_los_espiritus",
+    "figura_kind": "reina_de_los_espiritus",
+    "at": "M12",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A15",
+    "borde": "W"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "M12",
+        "kind": "reina_de_los_espiritus"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "M3",
+        "kind": "foso"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "N3",
+        "kind": "foso"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "S7",
+        "kind": "foso"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "O9",
+        "kind": "foso"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "D10",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "H10",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "P11",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "Q15",
+        "kind": "foso"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "N16",
+        "kind": "trampa_bloque_movedizo"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "guerrero_terror",
+  "dificultad": "muy_dificil",
+  "texto": {
+    "historia": "Nelath permanece encadenada a Zargon en el centro de la aguja, convertida en Reina de los Espíritus.",
+    "pergamino": "Decidid su destino: vencédla en combate o devolvedle sus recuerdos hasta romper el hechizo.",
+    "notas": {
+      "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "reglas_especiales": "Las trampas de foso y roca representan cambios de fase, pero conservan sus reglas normales.",
+    "cierre": "Al caer o liberarse la Reina, la aguja pierde su dominio y la campaña concluye."
+  },
+  "resumen": "Confrontación final con una vía de redención.",
+  "pendientes": [
+    "La persuasión daña Mente y constituye una victoria alternativa que el motor no mide; los jugadores realizan las acciones y marcan el objetivo al reducirla a 0.",
+    "Los tres usos de insustancialidad por héroe y la muerte por terminar dentro de un sólido se anotan y aplican en mesa."
+  ],
+  "fuente": {
+    "pdf": "El Tormento de la Reina de los Espíritus",
+    "paginas": "Página 17"
+  },
+  "imagenes": {
+    "entrada": "escena.tormento.m14",
+    "jefe": "escena.tormento.reina_espiritus",
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m14_poder",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Poder elemental",
+      "texto": "Las cuatro reliquias vuelven translúcidos vuestros cuerpos por instantes.",
+      "mesa": "Cada héroe dispone de 3 usos: ignorar una fuente de daño; atravesar sólidos en su próximo movimiento sin acabar dentro de ellos; o tirar 2 dados extra de movimiento. Anotadlos.",
+      "imagen": "escena.tormento.poder_insustancial",
+      "efectos": []
+    },
+    {
+      "id": "m14_diario",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "H7"
+        ]
+      },
+      "repite": false,
+      "titulo": "La memoria de Nelath",
+      "texto": "Entre páginas ilegibles queda una frase: el hechizo se debilita y ella recuerda.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m14_ordenes",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Órdenes de Zargon",
+      "texto": "El cofre exige al hechicero vigilar que la Reina siga obedeciendo.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m14_reina",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "M12"
+        ]
+      },
+      "repite": false,
+      "titulo": "La Reina de los Espíritus",
+      "texto": "Tormenta, fuego y miedo giran alrededor del alma cautiva de Nelath.",
+      "mesa": "Tiene 6 de Cuerpo y domina cuatro conjuros terribles: somete la voluntad, infunde pavor, descarga energía mortal y desata llamas. Puede lanzar dos por turno.",
+      "imagen": "escena.tormento.reina_espiritus",
+      "efectos": []
+    },
+    {
+      "id": "m14_redencion",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "M9"
+        ]
+      },
+      "repite": false,
+      "titulo": "Recordadle quién fue",
+      "texto": "Bajo la furia aún queda alguien capaz de escuchar el nombre de Silvana.",
+      "mesa": "Como acción, un héroe puede apelar a Nelath y tirar 1 dado de combate. Con escudo blanco, la Reina pierde 1 de Mente. A 0 de Mente, cesa el combate y se cumple el objetivo.",
+      "imagen": "escena.tormento.reina_espiritus",
+      "efectos": []
+    }
+  ],
+  "fin_al_cumplir": true
+}

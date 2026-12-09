@@ -1,0 +1,296 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 7,
+  "ficha": "telor_08",
+  "historia_id": "telor_m08_la_tumba_de_telor",
+  "titulo": "La Tumba de Telor",
+  "lugar": "Cuevas de la Tumba de Telor",
+  "rol": "climax",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Localizar la auténtica Tumba de Telor bajo las cuevas, invocar su espíritu con el vial de cristal y regresar a la escalera.",
+    "donde": "G15"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "T11"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "poner_puerta": {
+        "at": "C5",
+        "borde": "N",
+        "tipo": "open"
+      }
+    },
+    {
+      "poner_puerta": {
+        "at": "H5",
+        "borde": "N",
+        "tipo": "open"
+      }
+    },
+    {
+      "poner_puerta": {
+        "at": "K10",
+        "borde": "W",
+        "tipo": "secret"
+      }
+    },
+    {
+      "quitar_bloqueo": "K10"
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "esqueleto",
+  "dificultad": "media",
+  "texto": {
+    "historia": "Con el plano de Arborenis en su poder, los héroes descienden a las cavernas ocultas donde reposa Telor. Mentor entrega a Syrus un frasco de cristal encargado de disipar los encantamientos y llamar al espíritu del sabio.",
+    "pergamino": "Lamentando la destrucción de los archivos, Mentor os confía el mapa hacia el sepulcro de Telor y un vial de cristal para el portador del colgante: su cercanía iluminará en azul la entrada secreta y, al quebrarse sobre la tumba verdadera, atraerá el consejo del legendario mago.",
+    "notas": {
+      "A": "Al quebrar el vial sobre esta sepultura falsa, la ilusión se desvanece y revela una mesa ordinaria dispuesta para engañar a saqueadores.",
+      "B": "El primer registro de tesoro en esta sala descubre un Elixir de Vida capaz de devolver la vida a un héroe caído.",
+      "C": "El segundo arca de esta cámara encierra 250 monedas de oro que se dividen entre el grupo.",
+      "D": "Sobre la mesa reposa un gran retrato de Telor cuyo rostro guarda un asombroso parecido con el de Syrus.",
+      "E": "El cofre contiene 300 monedas de oro para repartir entre los supervivientes.",
+      "F": "Sobre el escritorio del sabio se conserva un pergamino de Piel de Roca de un solo uso.",
+      "G": "Cuando Syrus entra en la verdadera cámara funeraria, el sepulcro brilla en azul y el espíritu de Telor emerge: reconoce al mago como su pariente, advierte que nadie debe herirlo y revela que la clave para arrancar a Melar está en los Salones de los Grandes Magos. Syrus pierde 1 Punto de Mente."
+    },
+    "reglas_especiales": "Sigue activa la prueba de voluntad de Syrus al inicio de su turno (2 dados rojos + bonificador por aliados frente a sus Puntos de Mente actuales); si falla en esta misión, sufre 1 Punto de Cuerpo de daño y habilita a Melar a conjurar Invocar Orcos una vez. Al concluir la partida podéis pasar por el armero y el boticario.",
+    "cierre": "La revelación del espectro confirma un antiguo linaje arcano y fija vuestro siguiente destino: los Salones de los Grandes Magos."
+  },
+  "resumen": "Descenso a las cuevas funerarias para sortear el sepulcro ilusorio, rescatar el Elixir de Vida y recibir la guía del espíritu de Telor.",
+  "pendientes": [
+    "Conectividad del mapa: se añaden en la app las puertas K9 oeste, G5 norte y F7 oeste para enlazar la mitad oriental de la escalera T11 con las cámaras del oeste y la tumba G15.",
+    "Regla del portador (Syrus): tirada de voluntad al inicio del turno con 2 dados rojos frente a sus Puntos de Mente (+1/+2 por aliados) y lanzamiento único de Invocar Orcos si falla, resuelto en la mesa.",
+    "Nota G: Syrus pierde 1 Punto de Mente en la mesa al aparecer el espíritu de Telor."
+  ],
+  "fuente": {
+    "pdf": "04.1 - La Profecía De Telor - Libro de Misiones.pdf",
+    "paginas": "12"
+  },
+  "imagenes": {
+    "entrada": "escena.telor.m07",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m07_tumba_ilusoria",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "L9"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Es una ilusión!",
+      "texto": "Al inspeccionar el sarcófago del salón central, la piedra tallada parpadea y se desvanece: no es más que una mesa común disfrazada para burlar a los profanadores. La auténtica tumba aguarda en otra cámara.",
+      "mesa": "En tablero físico, reemplaza esta falsa tumba por una mesa sencilla.",
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m07_retrato_telor",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "H7",
+          "F6"
+        ]
+      },
+      "repite": false,
+      "titulo": "El retrato del sabio",
+      "texto": "Sobre la mesa reposa un gran óleo antiguo de Telor. Todos guardáis silencio al mirar los ojos pintados en el lienzo: el legendario mago comparte los mismos rasgos que Syrus.",
+      "mesa": null,
+      "imagen": "escena.telor.m07",
+      "efectos": []
+    },
+    {
+      "id": "m07_cofre_300",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "D13"
+        ]
+      },
+      "repite": false,
+      "titulo": "Arca de monedas antiguas",
+      "texto": "Junto al armario de la cámara occidental encontráis un cofre con 300 monedas de oro para dividir entre todos.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 300,
+          "repartir": true,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m07_pergamino_telor",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "L17"
+        ]
+      },
+      "repite": false,
+      "titulo": "El escritorio de Telor",
+      "texto": "En la mesa de trabajo del antiguo sabio aparece enrollado un Pergamino de Piel de Roca listo para reforzar la defensa de un héroe en batalla.",
+      "mesa": "Este pergamino permite lanzar Piel de Roca una vez (+1 dado de defensa hasta recibir 1 PC de daño).",
+      "imagen": "escena.telor.m07",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pergamino_hechizo_tesoro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_espiritu_de_telor",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "F15",
+          "F16",
+          "F17",
+          "F18",
+          "G18",
+          "H18",
+          "I15",
+          "I16",
+          "I17",
+          "I18"
+        ]
+      },
+      "repite": false,
+      "titulo": "El espíritu de Telor",
+      "texto": "Al romperse el vial, el aire se hiela y la figura luminosa de Telor se alza del sepulcro. Saluda a Syrus como su pariente y fulmina con la mirada a Melar dentro del colgante: «Acudid sin demora a los Salones de los Grandes Magos; en ese santuario hallaréis cómo arrancarlo y salvar a vuestro amigo». Luego se disuelve en la piedra.",
+      "mesa": "Syrus pierde 1 Punto de Mente. Regresad a la escalera para continuar la búsqueda.",
+      "imagen": "escena.telor.telor",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    },
+    {
+      "id": "m07_entrada_azul",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "K9",
+          "K10",
+          "K11"
+        ]
+      },
+      "repite": false,
+      "titulo": "La piedra se enciende",
+      "texto": "El vial de cristal que lleva Syrus empieza a brillar con una luz azul. En el muro oeste de la sala, junto al triángulo grabado en el suelo, una losa se ilumina y se desliza hacia un lado: la entrada secreta que buscabais.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "K10",
+              "borde": "W"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_tesoro_elixir",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "H12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Un frasco nacarado",
+      "texto": "Entre los cofres de la cámara sellada, un frasco nacarado brilla en la penumbra: es un Elixir de Vida, capaz de devolver a un compañero caído.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "elixir_vida"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_tesoro_250",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "F12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Monedas olvidadas",
+      "texto": "Bajo la tapa de un cofre carcomido encontráis 250 monedas de oro para repartir entre todos.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 250,
+          "repartir": true,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m07_cofre_300_norte",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G3"
+        ]
+      },
+      "repite": false,
+      "titulo": "Arca de monedas antiguas",
+      "texto": "En la sala del norte, tras un estante derrumbado, hay un arca con 300 monedas de oro para dividir entre todos.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 300,
+          "repartir": true,
+          "objetos": []
+        }
+      ]
+    }
+  ]
+}

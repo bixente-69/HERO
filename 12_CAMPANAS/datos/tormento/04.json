@@ -1,0 +1,181 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 4,
+  "ficha": "tormento_04",
+  "historia_id": "tormento_m04_las_madrigueras_de_los_goblins",
+  "titulo": "Las Madrigueras de los Goblins",
+  "lugar": "Fortaleza del Pantano Desolado",
+  "rol": "desarrollo",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Atravesad las madrigueras y alcanzad la escalera inferior.",
+    "donde": "O17"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A10",
+    "borde": "W"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_trampa": {
+        "at": "D3",
+        "kind": "foso"
+      }
+    },
+    {
+      "quitar_trampa": "L4"
+    },
+    {
+      "poner_mueble": {
+        "kind": "cofre",
+        "at": "L4"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "E10",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "quitar_trampa": "U11"
+    },
+    {
+      "poner_mueble": {
+        "kind": "cofre",
+        "at": "U11"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "D12",
+        "kind": "foso"
+      }
+    },
+    {
+      "quitar_trampa": "T18"
+    },
+    {
+      "poner_mueble": {
+        "kind": "cofre",
+        "at": "T18"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "goblin",
+  "dificultad": "media",
+  "texto": {
+    "historia": "Los túneles del pantano hierven de goblins y laboratorios improvisados.",
+    "pergamino": "Abrid camino hasta el nivel inferior y no dejéis que sus voces reúnan toda la guarida.",
+    "notas": {
+      "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "reglas_especiales": "Los brebajes y pergaminos se resuelven en mesa con sus tiradas.",
+    "cierre": "La escalera conduce a las mazmorras de la fortaleza."
+  },
+  "resumen": "Avance entre alarmas, venenos y puertas secretas.",
+  "pendientes": [],
+  "fuente": {
+    "pdf": "El Tormento de la Reina de los Espíritus",
+    "paginas": "Página 7"
+  },
+  "imagenes": {
+    "entrada": "escena.tormento.m04",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m04_gritos",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "H3",
+          "F12"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Alarma goblin!",
+      "texto": "Los chillidos rebotan entre cámaras y contestan voces cercanas.",
+      "mesa": "En el primer turno de los goblins de cada sala A, abre la puerta de la habitación vecina con monstruos.",
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m04_brebajes",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "H16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Tres brebajes extraños",
+      "texto": "Los líquidos hierven con colores poco tranquilizadores.",
+      "mesa": "Hay tres usos. Por cada uno, tira 1 dado de combate: escudo blanco cura hasta 2 de Cuerpo; calavera concede una repetición de Ataque en esta misión; otro resultado causa 1 de Cuerpo.",
+      "imagen": "escena.tormento.m04",
+      "efectos": []
+    },
+    {
+      "id": "m04_cofres",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Cofres envenenados",
+      "texto": "Dos arcas guardan monedas detrás de agujas tóxicas.",
+      "mesa": "Cada cofre contiene 80 monedas y tiene aguja envenenada: si sigue activa al buscar, quien busca pierde 1 de Cuerpo.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 160,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m04_magia",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "K4"
+        ]
+      },
+      "repite": false,
+      "titulo": "El cofre oculto",
+      "texto": "La cerradura despierta un sopor arcano y los muros revelan pasos secretos.",
+      "mesa": "Si la trampa no fue desarmada, hasta dos héroes de la sala sufren Dormir. Abre ambas puertas secretas. Entrega las Botas de Conejo; el pergamino de Valentía se gestiona en mesa.",
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "botas_conejo"
+          ]
+        }
+      ]
+    }
+  ]
+}

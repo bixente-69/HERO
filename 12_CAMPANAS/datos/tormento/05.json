@@ -1,0 +1,198 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 5,
+  "ficha": "tormento_05",
+  "historia_id": "tormento_m05_el_heroe_infiltrado",
+  "titulo": "El Héroe Infiltrado",
+  "lugar": "Mazmorras del Pantano Desolado",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Identificad a Udren con vida y escapad por la puerta secreta que ella revela.",
+    "donde": "S12"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "T2"
+  },
+  "salida": {
+    "at": "T14",
+    "borde": "S"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_trampa": {
+        "at": "W8",
+        "kind": "foso"
+      }
+    },
+    {
+      "quitar_trampa": "M3"
+    },
+    {
+      "quitar_trampa": "L5"
+    },
+    {
+      "quitar_trampa": "M5"
+    },
+    {
+      "quitar_bloqueo": "L3"
+    },
+    {
+      "poner_bloqueo": "J4"
+    },
+    {
+      "poner_puerta": {
+        "at": "M3",
+        "borde": "W",
+        "tipo": "open"
+      }
+    },
+    {
+      "quitar_bloqueo": "T14"
+    },
+    {
+      "poner_puerta": {
+        "at": "T14",
+        "borde": "S",
+        "tipo": "secret"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 200,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "orco",
+  "dificultad": "media",
+  "texto": {
+    "historia": "Udren se oculta entre los orcos de la fortaleza, obligada a servir para sobrevivir.",
+    "pergamino": "Encontradla antes de que caiga y seguidla hasta el paso secreto.",
+    "notas": {
+      "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "E": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "reglas_especiales": "Udren combate como enemiga hasta ser identificada; después actúa como aliada.",
+    "cierre": "Si Udren sale viva, entrega 200 monedas al grupo."
+  },
+  "resumen": "Búsqueda social bajo presión y rescate de Udren.",
+  "pendientes": [
+    "La app no registra la acción especial de identificar a Udren ni controla su ficha aliada; los jugadores la resuelven en mesa y solo activan su momento cuando corresponda."
+  ],
+  "fuente": {
+    "pdf": "El Tormento de la Reina de los Espíritus",
+    "paginas": "Página 8"
+  },
+  "imagenes": {
+    "entrada": "escena.tormento.m05",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m05_busqueda",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Buscad a la aliada",
+      "texto": "Una orca de esta prisión ayudó a Sigill. Puede estar obligada a combatir.",
+      "mesa": "En cualquier sala con un orco, un héroe puede gastar una acción, incluso en combate, para buscar a la aliada.",
+      "imagen": "escena.tormento.m05",
+      "efectos": []
+    },
+    {
+      "id": "m05_celdas",
+      "cuando": {
+        "tipo": "puerta",
+        "puerta": {
+          "at": "V2",
+          "borde": "W"
+        }
+      },
+      "repite": false,
+      "titulo": "Las celdas se abren",
+      "texto": "El mecanismo libera a todos los prisioneros muertos a la vez.",
+      "mesa": "Si la puerta no fue desarmada como trampa, abre ambas puertas; los muertos vivientes mueven y atacan inmediatamente.",
+      "imagen": "escena.general.trampa",
+      "efectos": []
+    },
+    {
+      "id": "m05_abominacion",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "K5"
+        ]
+      },
+      "repite": false,
+      "titulo": "El potro se rompe",
+      "texto": "La criatura sujeta por correas se libera con un rugido.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m05_hoja",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "K5"
+        ]
+      },
+      "repite": false,
+      "titulo": "Armas del cautiverio",
+      "texto": "Bajo el potro aparecen una hoja extraordinaria y una ballesta.",
+      "mesa": "Usad Filo del Fantasma como equivalente catalogado de la Hoja Fantasma.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "filo_fantasma",
+            "ballesta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m05_udren",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "S12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Udren se revela",
+      "texto": "La cocinera forzada reconoce el nombre de Sigill y señala una salida oculta.",
+      "mesa": "Solo ocurre si un héroe ha usado aquí la acción de buscar a la aliada. Desde entonces Udren es aliada y muestra el paso secreto. Si muere antes, la misión fracasa.",
+      "imagen": "escena.tormento.udren",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        },
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "T14",
+              "borde": "S"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

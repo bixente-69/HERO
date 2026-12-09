@@ -1,0 +1,631 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_10",
+ "titulo": "La Torre de la Tierra",
+ "orden": 10,
+ "de": 14,
+ "campana_id": "tormento",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8010,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 10",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "gargola",
+    "goblin",
+    "guerrero_terror",
+    "orco"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero"
+   ],
+   "trampas": [
+    "foso",
+    "trampa_bloque_movedizo"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 9,
+    "max": 9
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 3
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 4
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "goblin",
+     "cantidad": 6
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 2
+    },
+    {
+     "id": "orco",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "esqueleto"
+  }
+ },
+ "quest": {
+  "id": "mision_10",
+  "title": "La Torre de la Tierra",
+  "rock": [
+   "W1:Z1",
+   "B2:I4",
+   "V2:Z9",
+   "B5:E9",
+   "K7:L7",
+   "O7:P7",
+   "Z10",
+   "B11:E18",
+   "H11:I13",
+   "V11:Z14",
+   "K13:L13",
+   "O13:P13",
+   "S15:Z18",
+   "W19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "S2",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "T6",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "O5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "G11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "G10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "T10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "A6",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "M10",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "mesa",
+    "at": "F6",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "alacena",
+    "at": "U12",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "F15",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "R3",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "U3",
+    "w": 1,
+    "h": 1
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "P17",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "cofre",
+    "at": "U3"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "P1"
+   },
+   {
+    "kind": "foso",
+    "at": "M3"
+   },
+   {
+    "kind": "foso",
+    "at": "N3"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "D10"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "R10"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "V10"
+   },
+   {
+    "kind": "foso",
+    "at": "M17"
+   },
+   {
+    "kind": "foso",
+    "at": "N17"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "F19"
+   }
+  ],
+  "blocked": [
+   "V1",
+   "J7",
+   "Q7",
+   "Y10",
+   "J13",
+   "Q13",
+   "V19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M7",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M13",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "abominacion",
+    "at": "K3"
+   },
+   {
+    "kind": "abominacion",
+    "at": "J4"
+   },
+   {
+    "kind": "orco",
+    "at": "G5"
+   },
+   {
+    "kind": "goblin",
+    "at": "O8"
+   },
+   {
+    "kind": "abominacion",
+    "at": "T8"
+   },
+   {
+    "kind": "orco",
+    "at": "I9"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "L9"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "R11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "U11"
+   },
+   {
+    "kind": "goblin",
+    "at": "F12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "R12"
+   },
+   {
+    "kind": "goblin",
+    "at": "G13"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T14"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Q15"
+   },
+   {
+    "kind": "goblin",
+    "at": "K16"
+   },
+   {
+    "kind": "goblin",
+    "at": "O16"
+   },
+   {
+    "kind": "gargola",
+    "at": "H17"
+   },
+   {
+    "kind": "goblin",
+    "at": "L17"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "B",
+    "at": "P4"
+   },
+   {
+    "letter": "C",
+    "at": "T4"
+   },
+   {
+    "letter": "D",
+    "at": "A6"
+   },
+   {
+    "letter": "A",
+    "at": "H15"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Recuperad la Armadura de Borin y salid por la pasarela hacia la Torre del Agua.",
+   "donde": "A6",
+   "transporte": {
+    "pieza": "cofre",
+    "cantidad": 1,
+    "destino": "escalera",
+    "dados_movimiento": 2,
+    "nombre": "la Armadura de Borin",
+    "gasta_accion": true
+   }
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "M10"
+  },
+  "zonas": [
+   {
+    "letra": "B",
+    "at": "P4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S4"
+   },
+   {
+    "letra": "C",
+    "at": "T4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S5"
+   },
+   {
+    "letra": "D",
+    "at": "A6",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    }
+   },
+   {
+    "letra": "A",
+    "at": "H15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S17"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 3
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 4
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "goblin",
+    "cantidad": 6
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 2
+   },
+   {
+    "id": "orco",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "bonus_dado_monstruos",
+   "arenas_movedizas",
+   "estatua_que_cobra_vida",
+   "busqueda_de_reliquia"
+  ],
+  "salida": {
+   "at": "A6",
+   "borde": "W"
+  },
+  "momentos": [
+   {
+    "id": "m10_estatuas",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Piedra viviente",
+    "texto": "Cada enemigo parece tallado en la propia torre.",
+    "mesa": "Todos los monstruos salvo la gárgola tiran 1 dado adicional de Defensa.",
+    "imagen": "escena.tormento.m10",
+    "efectos": []
+   },
+   {
+    "id": "m10_gargola",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "H15"
+     ]
+    },
+    "repite": false,
+    "titulo": "La guardiana de tierra",
+    "texto": "La gárgola despierta y exhala una nube de pavor.",
+    "mesa": "Puede lanzar Nube del Terror una vez.",
+    "imagen": "escena.general.jefe",
+    "efectos": []
+   },
+   {
+    "id": "m10_nota",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "H15"
+     ]
+    },
+    "repite": false,
+    "titulo": "La primera llave elemental",
+    "texto": "Una nota afirma que la torre oculta un artefacto de tierra.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m10_tierra",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "P4"
+     ]
+    },
+    "repite": false,
+    "titulo": "Suelo traicionero",
+    "texto": "La tierra suelta se aferra a botas y tobillos.",
+    "mesa": "Al entrar o cruzar esta sala, si la tirada de movimiento es impar, detente en la primera casilla y pierde 1 de Cuerpo. Después tira solo 1 dado y avanza únicamente con resultado par.",
+    "imagen": "escena.general.trampa",
+    "efectos": []
+   },
+   {
+    "id": "m10_armadura",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "T4"
+     ]
+    },
+    "repite": false,
+    "titulo": "Armadura de Borin",
+    "texto": "Bajo una capa de polvo brilla el artefacto de tierra; una pasarela se materializa.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 100,
+      "repartir": false,
+      "objetos": [
+       "armadura_borin"
+      ]
+     },
+     {
+      "tipo": "abrir_puertas",
+      "puertas": [
+       {
+        "at": "A6",
+        "borde": "W"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.tormento.m10",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "esqueleto"
+  }
+ },
+ "texto": {
+  "historia": "Las cuatro torres rodean una aguja imposible; la primera está hecha de piedra oscura.",
+  "pergamino": "Tomad el artefacto de tierra y cruzad a la siguiente torre.",
+  "notas": {
+   "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+  },
+  "reglas_especiales": "La tierra suelta y la defensa pétrea se administran en mesa.",
+  "cierre": "La Armadura de Borin revela la pasarela azul."
+ },
+ "avisos": [],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "tormento_m10_la_torre_de_la_tierra",
+  "resumen": "Primera búsqueda elemental entre estatuas animadas.",
+  "fuente": {
+   "pdf": "El Tormento de la Reina de los Espíritus",
+   "paginas": "Página 13"
+  }
+ }
+}

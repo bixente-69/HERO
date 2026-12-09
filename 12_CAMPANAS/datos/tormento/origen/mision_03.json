@@ -1,0 +1,641 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_03",
+ "titulo": "La Tumba de Nelath",
+ "orden": 3,
+ "de": 14,
+ "campana_id": "tormento",
+ "peticion": {
+  "tipo": "jefe",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8003,
+  "jefe": "kavra",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 03",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "goblin",
+    "guerrero_terror",
+    "kavra",
+    "momia",
+    "orco",
+    "zombi"
+   ],
+   "jefes": [
+    "kavra"
+   ],
+   "pnj": [],
+   "muebles": [
+    "biblioteca",
+    "estante_armas",
+    "mesa_hechicero",
+    "tumba"
+   ],
+   "trampas": [
+    "foso",
+    "lanza",
+    "trampa_bloque_movedizo"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 4,
+    "max": 4
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 1
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 3
+    },
+    {
+     "id": "goblin",
+     "cantidad": 8
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 3
+    },
+    {
+     "id": "kavra",
+     "cantidad": 1
+    },
+    {
+     "id": "momia",
+     "cantidad": 2
+    },
+    {
+     "id": "orco",
+     "cantidad": 1
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "biblioteca",
+    "estante_armas",
+    "mesa_hechicero",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "goblin"
+  }
+ },
+ "quest": {
+  "id": "mision_03",
+  "title": "La Tumba de Nelath",
+  "rock": [
+   "A1:Z6",
+   "A7:I9",
+   "K7:P7",
+   "R7:Z9",
+   "A10:A13",
+   "Z10",
+   "F11:G13",
+   "V11:Z14",
+   "J14:L14",
+   "J15:N18",
+   "Z15:Z18",
+   "B19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "V16",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "I11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "L13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "N13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "I14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "D15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "E15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B18",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "E11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "A18",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "K11",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "biblioteca",
+    "at": "C11",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "B16",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "tumba",
+    "at": "W16",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "estante_armas",
+    "at": "G18",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "estante_armas",
+    "at": "G14",
+    "w": 3,
+    "h": 1
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "F10"
+   },
+   {
+    "kind": "lanza",
+    "at": "S10"
+   },
+   {
+    "kind": "foso",
+    "at": "T14"
+   },
+   {
+    "kind": "lanza",
+    "at": "V17"
+   }
+  ],
+  "blocked": [
+   "J7",
+   "Q7",
+   "B10",
+   "Y10",
+   "A14",
+   "N14",
+   "M14",
+   "H15",
+   "H16",
+   "G16",
+   "A19"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "goblin",
+    "at": "L9"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "N10"
+   },
+   {
+    "kind": "goblin",
+    "at": "P10"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "I11"
+   },
+   {
+    "kind": "goblin",
+    "at": "R11"
+   },
+   {
+    "kind": "goblin",
+    "at": "H12"
+   },
+   {
+    "kind": "goblin",
+    "at": "T12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "S13"
+   },
+   {
+    "kind": "zombi",
+    "at": "Q14"
+   },
+   {
+    "kind": "abominacion",
+    "at": "B15"
+   },
+   {
+    "kind": "goblin",
+    "at": "E15"
+   },
+   {
+    "kind": "orco",
+    "at": "G15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "U15"
+   },
+   {
+    "kind": "goblin",
+    "at": "I16"
+   },
+   {
+    "kind": "momia",
+    "at": "O16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T16"
+   },
+   {
+    "kind": "goblin",
+    "at": "F17"
+   },
+   {
+    "kind": "zombi",
+    "at": "Q17"
+   },
+   {
+    "kind": "kavra",
+    "at": "C18"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S18"
+   },
+   {
+    "kind": "momia",
+    "at": "B12"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "N8"
+   },
+   {
+    "letter": "D",
+    "at": "D12"
+   },
+   {
+    "letter": "B",
+    "at": "I12"
+   },
+   {
+    "letter": "E",
+    "at": "D15"
+   },
+   {
+    "letter": "C",
+    "at": "I15"
+   },
+   {
+    "letter": "F",
+    "at": "W18"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "matar_jefe",
+   "descripcion": "Liberad a Sigill, derrotad a Kavra y salid de la fortaleza.",
+   "donde": "C18"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "K11"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "N8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "D",
+    "at": "D12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S12"
+   },
+   {
+    "letra": "B",
+    "at": "I12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S14"
+   },
+   {
+    "letra": "E",
+    "at": "D15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S20"
+   },
+   {
+    "letra": "C",
+    "at": "I15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S17"
+   },
+   {
+    "letra": "F",
+    "at": "W18",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S22"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 1
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 3
+   },
+   {
+    "id": "goblin",
+    "cantidad": 8
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 3
+   },
+   {
+    "id": "kavra",
+    "cantidad": 1
+   },
+   {
+    "id": "momia",
+    "cantidad": 2
+   },
+   {
+    "id": "orco",
+    "cantidad": 1
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "alarma_general",
+   "emboscada",
+   "rescate_de_pnj"
+  ],
+  "salida": {
+   "at": "A18",
+   "borde": "W"
+  },
+  "momentos": [
+   {
+    "id": "m03_alarma",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "N8"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Que avisen a Kavra!",
+    "texto": "El comandante señala la puerta y un goblin echa a correr.",
+    "mesa": "En su turno, un goblin de esta sala intentará abrir paso hasta el área B. Si llega, abre la puerta y activa sus criaturas.",
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m03_sigill",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "I15"
+     ]
+    },
+    "repite": false,
+    "titulo": "Sigill vive",
+    "texto": "El explorador orco alza la cabeza: Udren salvó su vida y conoce el destino de Nelath.",
+    "mesa": "Desde ahora, un jugador controla a Sigill después de su héroe. Recupera su equipo, un escudo y una espada larga del armero.",
+    "imagen": "escena.tormento.sigill",
+    "efectos": []
+   },
+   {
+    "id": "m03_tumba",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "W18"
+     ]
+    },
+    "repite": false,
+    "titulo": "La tumba profanada",
+    "texto": "El sepulcro está abierto. El cuerpo de Nelath ha desaparecido.",
+    "mesa": null,
+    "imagen": "escena.tormento.m03",
+    "efectos": []
+   },
+   {
+    "id": "m03_kavra",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "C18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Kavra, hechicera bandida",
+    "texto": "Dos magias incompatibles arden a la vez en sus manos.",
+    "mesa": "Kavra usa cifras de guerrero del Terror, un dado extra de Defensa y puede lanzar Rayo Mortífero y Bola en Llamas juntos en su primer turno.",
+    "imagen": "escena.tormento.kavra",
+    "efectos": []
+   },
+   {
+    "id": "m03_compartimento",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "W18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Un secreto intacto",
+    "texto": "Un hueco oculto conserva oro y un talismán.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 300,
+      "repartir": false,
+      "objetos": [
+       "talisman_sabiduria"
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.tormento.m03",
+   "jefe": "escena.tormento.kavra",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "kavra",
+   "figura": "kavra",
+   "at": "C18",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 7,
+    "ataque": 4,
+    "defensa": 5,
+    "cuerpo": 3,
+    "mente": 3,
+    "verificado": true,
+    "fuente": "El Tormento de la Reina de los Espíritus, libro de misiones (05_1_El_Tormento_de_la_Reina_de_los_Espíritus_Libro_de_Misiones.pdf, PDF con texto), p. 6 del PDF: el libro dice que tiene las mismas características / estadísticas que «Guerrero del Terror»; con estos cambios: defensa +1 dado. Cifras tomadas de la entrada «guerrero_terror» del catálogo, verificada con su carta el 19/11/2026 (tajo A8k3)"
+   }
+  },
+  "monstruo_errante": {
+   "id": "goblin"
+  }
+ },
+ "texto": {
+  "historia": "La tumba de Nelath ha sido violada y Sigill permanece cautivo cerca de la hechicera Kavra.",
+  "pergamino": "Rescatad al explorador, averiguad qué ocurrió y escapad por los aposentos de Kavra.",
+  "notas": {
+   "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "E": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "F": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+  },
+  "reglas_especiales": "Sigill actúa como aliado. Kavra conserva sus conjuros y defensa especial.",
+  "cierre": "Sigill revela que los restos fueron llevados al Pantano Desolado."
+ },
+ "avisos": [
+  "La aparición opcional del Bardo al morir un héroe requiere una figura y un héroe no disponibles en la alineación fija de DesHero; se omite.",
+  "La emboscada de la momia tras la estantería se resuelve en mesa porque el motor no comprueba una búsqueda de trampas previa ni ataques inmediatos."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "tormento_m03_la_tumba_de_nelath",
+  "resumen": "Rescate, revelación y duelo contra Kavra.",
+  "fuente": {
+   "pdf": "El Tormento de la Reina de los Espíritus",
+   "paginas": "Página 6"
+  }
+ }
+}

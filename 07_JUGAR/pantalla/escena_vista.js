@@ -886,7 +886,8 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     });
     const imagen = el(doc, 'div', 'momento-imagen', { 'data-zona': 'momento-imagen', 'aria-hidden': 'true' });
     let url = null;
-    try { url = opciones.urlGrafico?.(paso.imagen || 'escena.general.mazmorra'); } catch (_) {}
+    // Si la ilustración de la escena aún no está registrada (campañas a las que les faltan imágenes), se usa la genérica de mazmorra.
+    try { url = opciones.urlGrafico?.(paso.imagen || 'escena.general.mazmorra') ?? opciones.urlGrafico?.('escena.general.mazmorra'); } catch (_) {}
     if (url) {
       imagen.style.backgroundImage = `url("${String(url).replace(/["\\]/g, '\\$&')}")`;
       imagen.setAttribute('data-con-imagen', 'true');

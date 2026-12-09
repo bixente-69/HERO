@@ -1,0 +1,253 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 8,
+  "ficha": "telor_09",
+  "historia_id": "telor_m09_salones_de_los_grandes_magos",
+  "titulo": "Salones de los Grandes Magos",
+  "lugar": "Salones de los Grandes Magos",
+  "rol": "climax",
+  "tipo_objetivo": "matar_jefe",
+  "objetivo": {
+    "descripcion": "Vencer al Hechicero del Terror y a las osamentas de los antiguos magos para descender por la escalera del altar hacia la Arena de Misildia.",
+    "donde": "H17"
+  },
+  "jefe": {
+    "id": "hechicero",
+    "figura_kind": "hechicero",
+    "at": "H17",
+    "etiqueta": null,
+    "stats": {
+      "movimiento": 8,
+      "ataque": 4,
+      "defensa": 4,
+      "cuerpo": 3,
+      "mente": 4
+    }
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A10",
+    "borde": "W"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "quitar_monstruo": "M9"
+    },
+    {
+      "quitar_monstruo": "M10"
+    },
+    {
+      "quitar_monstruo": "N10"
+    },
+    {
+      "quitar_monstruo": "M11"
+    },
+    {
+      "quitar_monstruo": "N11"
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "K3",
+        "kind": "esqueleto_de_gran_mago"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "P4",
+        "kind": "esqueleto_de_gran_mago"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "R14",
+        "kind": "esqueleto_de_gran_mago"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "K17",
+        "kind": "esqueleto_de_gran_mago"
+      }
+    },
+    {
+      "poner_monstruo": {
+        "at": "H17",
+        "kind": "hechicero"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "orco",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "Siguiendo las últimas palabras de Telor, el grupo llega a los Salones de los Grandes Magos. Un brujo al servicio de Zargon ha profanado el recinto para reanimar los restos de los antiguos sabios y custodiar el descenso a la Arena de Misildia.",
+    "pergamino": "Al oír que pertenecéis al mismo linaje que Telor, Mentor estrecha la mirada sobre el colgante, que responde con un pulso rojo sangre. Ha llegado la hora de apresurarse: en los Salones de los Grandes Magos aguarda el secreto para arrancar al espíritu maligno de su refugio.",
+    "notas": {
+      "A": "Al abrir cualquiera de estas tres puertas del ala oeste, las otras dos se abren simultáneamente revelando a todos los centinelas.",
+      "B": "Este pasillo desemboca en la galería elevada que rodea el altar hundido.",
+      "D": "Los esqueletos de los grandes magos cuentan con 2 Puntos de Cuerpo; al abatir al último, un espectro agradecido señala la Arena de Misildia bajo el altar.",
+      "E": "Un Hechicero del Terror armado con Tempestad y Miedo recita un conjuro sobre su escritorio e invoca a la guarnición de la sala del altar.",
+      "X": "Posición del Hechicero del Terror mientras lee el conjuro de invocación."
+    },
+    "reglas_especiales": "La sala central del altar está hundida: desde la galería elevada hay línea de visión directa con el foso, pero solo se desciende por la escalinata o saltando con 1 Punto de Cuerpo de daño; sus defensores aparecen cuando se activa la invocación de la sala sur. La prueba de voluntad de Syrus con 2 dados rojos (con posible Invocar Orcos si falla) sigue vigente. La escalera del altar conduce al nivel de la Arena de Misildia.",
+    "cierre": "Abatido el conjurador y apaciguados los restos de los sabios, descendéis por la escalera del altar hacia el recinto oculto de Misildia."
+  },
+  "resumen": "Asalto a los Salones de los Grandes Magos frente a esqueletos arcanos y un Hechicero del Terror que invoca tropas en la sala hundida del altar.",
+  "pendientes": [
+    "Regla del portador (Syrus): tirada de voluntad al inicio de su turno (2 dados rojos frente a PM) con posible Invocar Orcos si falla.",
+    "Galería y sala hundida del altar (K8:P12): en tablero físico hay línea de visión entre galería y foso y se puede saltar perdiendo 1 PC; en la app se accede por la puerta Q10 oeste.",
+    "El Hechicero del Terror (H17) dispone de Tempestad y Miedo; los esqueletos de grandes magos tienen 2 PC y el aviso del espíritu (nota D) se vincula a K17."
+  ],
+  "fuente": {
+    "pdf": "04.1 - La Profecía De Telor - Libro de Misiones.pdf",
+    "paginas": "13"
+  },
+  "imagenes": {
+    "entrada": "escena.telor.m08",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m08_puertas_sincronizadas",
+      "cuando": {
+        "tipo": "puerta",
+        "cualquiera_de": [
+          {
+            "at": "B7",
+            "borde": "W"
+          },
+          {
+            "at": "B13",
+            "borde": "W"
+          },
+          {
+            "at": "B16",
+            "borde": "W"
+          }
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Emboscada sincronizada!",
+      "texto": "En cuanto cedéis una de las puertas occidentales, los pestillos de las cámaras vecinas saltan al unísono, dejando al descubierto a toda la guardia del corredor.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "B7",
+              "borde": "W"
+            },
+            {
+              "at": "B13",
+              "borde": "W"
+            },
+            {
+              "at": "B16",
+              "borde": "W"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m08_galeria_del_altar",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "J10",
+          "L7"
+        ]
+      },
+      "repite": false,
+      "titulo": "La galería del altar",
+      "texto": "El pasillo desemboca en una balconada de piedra que domina una cámara hundida. Abajo, entre restos de magos antiguos, espera la escalera que desciende más hondo en la tierra.",
+      "mesa": "Cualquier figura en la galería ve el foso del altar y viceversa; saltar al nivel inferior cuesta 1 Punto de Cuerpo.",
+      "imagen": "escena.telor.m08",
+      "efectos": []
+    },
+    {
+      "id": "m08_invocacion_hechicero",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "H17"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Conjuro de invocación!",
+      "texto": "Un Hechicero del Terror levanta la vista de su grimorio y completa su salmodia: cuatro Guerreros del Terror y un esqueleto maldito se materializan en torno al altar central.",
+      "mesa": "El Hechicero del Terror conoce los hechizos Tempestad y Miedo.",
+      "imagen": "escena.telor.m08",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "guerrero_terror",
+          "cantidad": 4,
+          "en": "M10",
+          "tope": 4
+        },
+        {
+          "tipo": "refuerzos",
+          "kind": "esqueleto_de_gran_mago",
+          "cantidad": 1,
+          "en": "M10",
+          "tope": 2
+        }
+      ]
+    },
+    {
+      "id": "m08_caida_hechicero",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "H17"
+      },
+      "repite": false,
+      "titulo": "El invocador derrotado",
+      "texto": "El Hechicero del Terror se derrumba sobre sus pergaminos oscuros. Con el conjurador abatido, la ruta hacia la escalera de la sala del altar queda despejada.",
+      "mesa": null,
+      "imagen": "escena.general.victoria",
+      "efectos": []
+    },
+    {
+      "id": "m08_espiritu_gran_mago",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "K17"
+      },
+      "repite": false,
+      "titulo": "El consejo del espectro",
+      "texto": "Al caer la osamenta maldita, la silueta serena de un gran mago flota un instante ante vosotros y murmura con voz triste: «Bajad bajo la sala del altar, hasta la Arena de Misildia».",
+      "mesa": null,
+      "imagen": "escena.telor.telor",
+      "efectos": []
+    },
+    {
+      "id": "m08_esqueletos_grandes_magos",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "K3",
+          "P4"
+        ]
+      },
+      "repite": false,
+      "titulo": "Restos de los antiguos magos",
+      "texto": "Los esqueletos que patrullan las cámaras septentrionales conservan restos de túnicas arcanas y resisten los golpes bajo un influjo oscuro.",
+      "mesa": "Cada esqueleto de gran mago tiene 2 Puntos de Cuerpo.",
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    }
+  ]
+}

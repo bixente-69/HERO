@@ -287,7 +287,11 @@ function finalizarMovimientoConEstado(ctx, figura) {
     }
   }
   caducar(ctx, 'movimiento', figura);
-  gastarGuardados(ctx, figura);
+  // 09/12/2026: «A través de la Roca» (y lo que deja atravesar) vale para TODO el movimiento: se gasta al acabarlo,
+  // no tras el primer tramo (antes el héroe se quedaba en la primera casilla). El resto se gasta como siempre.
+  const movimiento = ctx.estado.turno?.movimiento;
+  const terminado = !movimiento || movimiento.estado === 'terminado' || !(movimiento.restante > 0);
+  gastarGuardados(ctx, figura, { conservarAtravesar: !terminado });
 }
 
 function resolverTrampaDados(ctx, { pendiente, dados }) {

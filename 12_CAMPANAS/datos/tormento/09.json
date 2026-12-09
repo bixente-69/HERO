@@ -1,0 +1,152 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 9,
+  "ficha": "tormento_09",
+  "historia_id": "tormento_m09_el_exilio_del_sabio",
+  "titulo": "El Exilio del Sabio",
+  "lugar": "Templo Ahogado",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Recibid del sabio la llave de cobre, abrid el paso y alcanzad la escalera.",
+    "donde": "X7"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A3",
+    "borde": "W"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_trampa": {
+        "at": "P3",
+        "kind": "trampa_bloque_movedizo"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "orco",
+  "dificultad": "facil",
+  "texto": {
+    "historia": "Un sabio orco conoce el alcance del robo de Nelath y la ubicación de su aguja.",
+    "pergamino": "Encontradlo, escuchad su advertencia y abrid el ascenso con su llave.",
+    "notas": {
+      "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "reglas_especiales": "Los orcos siguen siendo espíritus; el sabio es pacífico.",
+    "cierre": "La investigación conduce a cuatro torres en la montaña."
+  },
+  "resumen": "Encuentro con el sabio y salida del templo.",
+  "pendientes": [
+    "Las búsquedas sucesivas del arsenal y el daño mental de los orcos se anotan en mesa porque el efecto tesoro solo se dispara una vez por sala."
+  ],
+  "fuente": {
+    "pdf": "El Tormento de la Reina de los Espíritus",
+    "paginas": "Página 12"
+  },
+  "imagenes": {
+    "entrada": "escena.tormento.m09",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m09_espiritus",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Regreso al aire",
+      "texto": "Respiráis con normalidad, pero los orcos siguen siendo ecos del pasado.",
+      "mesa": "Los ataques de los orcos dañan Mente en vez de Cuerpo. El Azote de Orcos vuelve a sus reglas normales.",
+      "imagen": "escena.tormento.m09",
+      "efectos": []
+    },
+    {
+      "id": "m09_pocion",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "H12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Frasco del exilio",
+      "texto": "Una poción sobrevivió entre el polvo.",
+      "mesa": "Entrega una poción de restablecimiento física.",
+      "imagen": "escena.general.tesoro",
+      "efectos": []
+    },
+    {
+      "id": "m09_arsenal",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G7"
+        ]
+      },
+      "repite": false,
+      "titulo": "Arsenal orco",
+      "texto": "Cada registro saca a la luz un arma mejor conservada.",
+      "mesa": "En tres búsquedas sucesivas entrega hacha de mano, lanza y Espada Larga de la Fortuna; después no queda tesoro.",
+      "imagen": "escena.general.tesoro",
+      "efectos": []
+    },
+    {
+      "id": "m09_sabio",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "M11"
+        ]
+      },
+      "repite": false,
+      "titulo": "El sabio espectral",
+      "texto": "Al reconocer el Azote de Orcos, revela que Nelath investiga en las Torres de los Elementos.",
+      "mesa": "Entrega la llave de cobre. El sabio no combate.",
+      "imagen": "escena.tormento.sabio_espectro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "llave_cobre"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09_paso",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "W7"
+        ]
+      },
+      "repite": false,
+      "titulo": "El camino a la superficie",
+      "texto": "La llave de cobre abre las últimas escaleras del templo.",
+      "mesa": null,
+      "imagen": "escena.tormento.torres_elementos",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    }
+  ]
+}

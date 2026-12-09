@@ -13,7 +13,7 @@ import { tirar, pedirTirada } from './tiradas.js';
 import { TIPOS_ACCION, MANEJADORES, RESOLUTORES, tandaDe } from '../acciones/index.js';
 import { tratarDanoRecibido, resolverRescate } from './muerte.js';
 import { comprobarFin } from './fin.js';
-import { caducar } from './estados.js';
+import { caducar, gastarGuardados, refsGuardadosDeAtravesar } from './estados.js';
 import { alEmitirEvento } from './rotura_estados.js';
 import { esAliadoDeMision, ACCIONES_DEL_ALIADO_DE_MISION } from './turno.js';
 import { evaluarMomentos } from './momentos.js';
@@ -132,6 +132,8 @@ export function aplicar(estado, accion) {
     if (!exento.fin) comprobarPartidaTerminada(ctx);
     const movimientoAntes = estadoTrabajo.turno?.movimiento?.estado;
     const actorAntes = estadoTrabajo.turno?.actor;
+    const figuraActorAntes = estadoTrabajo.figuras?.find((item) => item?.id === actorAntes);
+    const atravesarAntes = figuraActorAntes ? refsGuardadosDeAtravesar(estadoTrabajo, figuraActorAntes) : new Set();
     const misionAntes = estadoTrabajo.mision?.estado;
     if (!exento.pendiente) {
       if (
@@ -198,6 +200,11 @@ export function aplicar(estado, accion) {
     ) {
       const figura = estadoTrabajo.figuras?.find((item) => item?.id === actorAntes);
       if (figura) caducar(ctx, 'movimiento', figura);
+      // 09/12/2026: el movimiento hecho con «A través de la Roca» acaba aquí (terminar movimiento, acción, trampa...).
+      // Solo se gasta lo que ya estaba antes de esta acción: un hechizo lanzado ahora vale para el siguiente movimiento.
+      if (figura && atravesarAntes.size > 0 && estadoTrabajo.turno?.movimiento?.casillas_gastadas > 0) {
+        gastarGuardados(ctx, figura, { soloAtravesar: true, refs: atravesarAntes });
+      }
     }
     comprobarFin(ctx);
     evaluarMomentos(ctx);

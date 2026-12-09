@@ -1,0 +1,250 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 11,
+  "ficha": "telor_12",
+  "historia_id": "telor_m12_el_resurgir_de_fellmarak",
+  "titulo": "El Resurgir de Fellmarak",
+  "lugar": "Ruinas de Refugio de las Luces",
+  "rol": "climax",
+  "tipo_objetivo": "matar_jefe",
+  "objetivo": {
+    "descripcion": "Abrir paso entre las ruinas de Refugio de las Luces y derrotar en combate a Fellmarak para fundir la Corona del Hechicero.",
+    "donde": "T17"
+  },
+  "jefe": {
+    "id": "fellmarak",
+    "figura_kind": "fellmarak",
+    "at": "T17",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A13",
+    "borde": "W"
+  },
+  "salida": null,
+  "fin_al_cumplir": true,
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "O8",
+        "kind": "guardia_apocaliptica_con_escudo"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "N11",
+        "kind": "guardia_apocaliptica_con_escudo"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "U11",
+        "kind": "guardia_apocaliptica_con_escudo"
+      }
+    },
+    {
+      "poner_monstruo": {
+        "at": "T17",
+        "kind": "fellmarak"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "N2",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "J7",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "E10",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "N14",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "M19",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "poner_trampa": {
+        "at": "M16",
+        "kind": "trampa_bloque_movedizo"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "momia",
+  "dificultad": "muy_dificil",
+  "texto": {
+    "historia": "La Guardia Apocalíptica arrasa la ciudad élfica de Refugio de las Luces y quiebra los sellos de Mentor que ocultaban la Corona del Hechicero. Al ceñirse la diadema maldita, Melar se transforma por fin en Fellmarak mientras Zargon avanza hacia el sur.",
+    "pergamino": "Con el cielo sombrío tronando sobre el horizonte, Mentor os envía a las ruinas humeantes de Refugio de las Luces. Es vuestra última oportunidad de plantar cara a Fellmarak antes de que Zargon alcance la ciudad: si el día cae sin detenerlo, reinará la oscuridad perpetua.",
+    "notas": {
+      "A": "Al avistar al goblin desde cualquiera de estas esquinas, dice llamarse Gawr, espía al servicio del Reino, y se ofrece a guiaros entre los escombros.",
+      "B": "El bloque marcado resulta ser una pared falsa: Gawr franquea el paso hacia los enemigos y os traiciona luchando con la fuerza de una gárgola.",
+      "C": "El sepulcro profanado del vidente elfo Elmerrin guarda una poción élfica de curación capaz de restablecer todos los Puntos de Cuerpo.",
+      "D": "Estos guerreros de la Guardia Apocalíptica portan enormes escudos metálicos que los vuelven inmunes a los disparos de ballesta.",
+      "E": "Los cofres marcados permiten robar una carta del mazo de tesoro descartando cualquier peligro o monstruo errante.",
+      "F": "Fellmarak os espera tras la chimenea con la Corona del Hechicero; en su primer turno desata Tormenta de Fuego haciendo saltar todas las puertas, y conoce además Oxidación, Dominación, Miedo y Nube del Terror. Al llegar a 0 Puntos de Cuerpo, la corona se funde en su rostro y escapa por la chimenea.",
+      "X": "Posición frente a la chimenea donde irrumpe Fellmarak el Rey Hechicero."
+    },
+    "reglas_especiales": "Fellmarak porta 5 hechizos del Terror y escapa al llegar a 0 Puntos de Cuerpo tras fundirse su corona. Al finalizar esta etapa podéis pasar por el armero y el boticario.",
+    "cierre": "Envuelto en alaridos mientras la Corona del Hechicero se derrite contra su carne, Fellmarak huye por el tiro de la chimenea. Habéis frustrado su coronación, aunque todavía queda destruirlo para siempre."
+  },
+  "resumen": "Combate entre las ruinas élficas de Refugio de las Luces contra la traición de Gawr y la Guardia Apocalíptica hasta fundir la corona de Fellmarak.",
+  "pendientes": [
+    "Nota A/B (Gawr en N16): en tablero físico guía al grupo hasta la pared falsa (O13) antes de traicionarlo y combate con atributos de gárgola (en la app figura como goblin).",
+    "Nota D (Guardia Apocalíptica con Escudo): la inmunidad específica frente a disparos de ballesta se aplica manualmente en la mesa.",
+    "Nota E (cofres O14 y X18): al buscar tesoro en mesa se descartan las cartas de peligro o monstruo errante.",
+    "Nota F (Fellmarak en T17): sus hechizos (Tormenta de Fuego en el primer turno, Oxidación, Dominación, Miedo y Nube del Terror) se resuelven en la mesa; al caer a 0 PC escapa y vence la misión."
+  ],
+  "fuente": {
+    "pdf": "04.1 - La Profecía De Telor - Libro de Misiones.pdf",
+    "paginas": "16"
+  },
+  "imagenes": {
+    "entrada": "escena.telor.m11",
+    "jefe": "escena.telor.fellmarak",
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m11_gawr_emboscada",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "N16"
+        ]
+      },
+      "repite": false,
+      "titulo": "El espía de las ruinas",
+      "texto": "Un goblin curtido alza la mano entre los cascotes: dice llamarse Gawr, espía del Reino, y promete mostraros un atajo tras una pared falsa para esquivar a la Guardia Apocalíptica... antes de volverse contra vosotros.",
+      "mesa": "Al revelar su traición, Gawr combate usando las estadísticas de una gárgola (Atq 4, Def 4, 3 PC).",
+      "imagen": "escena.telor.gawr",
+      "efectos": []
+    },
+    {
+      "id": "m11_tumba_elmerrin",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "O10"
+        ]
+      },
+      "repite": false,
+      "titulo": "Tumba de Elmerrin",
+      "texto": "La sepultura del vidente elfo ha sido convertida en armería improvisada, pero bajo una losa intacta rescatáis una Poción Élfica de Curación que restituye todos los Puntos de Cuerpo.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_elfica_curacion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11_guardia_apocaliptica",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "U11",
+          "N11"
+        ]
+      },
+      "repite": false,
+      "titulo": "La Guardia Apocalíptica",
+      "texto": "Guerreros del Terror de oscura armadura forman muro tras imponentes escudos de hierro donde rebotan los virotes de ballesta.",
+      "mesa": "La Guardia Apocalíptica con Escudo es inmune a los disparos de ballesta.",
+      "imagen": "escena.telor.guardia_apocaliptica",
+      "efectos": []
+    },
+    {
+      "id": "m11_cofres_seguros",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "O14",
+          "X18"
+        ]
+      },
+      "repite": false,
+      "titulo": "Provisiones entre escombros",
+      "texto": "Entre los muros quebrados de la ciudad élfica aún quedan cofres abandonados por la guarnición.",
+      "mesa": "Al buscar tesoro en estos cofres marcados con E, descarta cualquier peligro o monstruo errante y roba otra carta.",
+      "imagen": "escena.general.tesoro",
+      "efectos": []
+    },
+    {
+      "id": "m11_fellmarak_tormenta",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "T17"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Fellmarak, el Rey Hechicero!",
+      "texto": "Con una sonrisa cruel bajo la Corona del Hechicero, Fellmarak desata una Tormenta de Fuego que hace saltar todas las puertas de la estancia en astillas ardientes.",
+      "mesa": "Fellmarak lanza Tormenta de Fuego en su primer turno; conoce además Oxidación, Dominación, Miedo y Nube del Terror.",
+      "imagen": "escena.telor.m11",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "T15",
+              "borde": "N"
+            },
+            {
+              "at": "S16",
+              "borde": "W"
+            },
+            {
+              "at": "V16",
+              "borde": "W"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11_corona_fundida",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "T17"
+      },
+      "repite": false,
+      "titulo": "¡La corona se funde!",
+      "texto": "Vuestro último golpe quiebra la resistencia de Fellmarak: el metal maldito de la Corona del Hechicero se derrite sobre su rostro y, entre alaridos, escapa por el pasaje oculto de la chimenea.",
+      "mesa": null,
+      "imagen": "escena.telor.fellmarak",
+      "efectos": []
+    }
+  ]
+}

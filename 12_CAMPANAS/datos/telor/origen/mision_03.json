@@ -1,0 +1,759 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_03",
+ "titulo": "La Torre de Turekk Tor",
+ "orden": 3,
+ "de": 12,
+ "campana_id": "telor",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8003,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 03",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "goblin",
+    "guerrero_terror",
+    "orco"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura"
+   ],
+   "trampas": [
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 1,
+    "max": 1
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 3
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 4
+    },
+    {
+     "id": "goblin",
+     "cantidad": 3
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 2
+    },
+    {
+     "id": "orco",
+     "cantidad": 6
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "orco"
+  }
+ },
+ "quest": {
+  "id": "mision_03",
+  "title": "La Torre de Turekk Tor",
+  "rock": [
+   "F2:L2",
+   "O2:U2",
+   "A3:A4",
+   "F3:U4",
+   "A5:U5",
+   "A6:Q6",
+   "A7:I9",
+   "M7:Q7",
+   "Q8:Q12",
+   "A10:A14",
+   "F11:I11",
+   "F12:J12",
+   "F13:K13",
+   "P13:Q13",
+   "F14:L14",
+   "A15:L18",
+   "Z15:Z18",
+   "A19:K19",
+   "S19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "C11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "W15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K8",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "T10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "W11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "A1",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "D2",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "V6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Q19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z9",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "D13",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "potro_tortura",
+    "at": "W2",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "chimenea",
+    "at": "U6",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "X6",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "P12"
+   },
+   {
+    "kind": "alacena",
+    "at": "O15",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "W16",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "R6",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "N8",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "U9",
+    "w": 1,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "R11",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "O14",
+    "w": 1,
+    "h": 1
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "N16"
+   }
+  ],
+  "blocked": [
+   "A2",
+   "B10",
+   "R10",
+   "J11",
+   "O13",
+   "Z14",
+   "L19",
+   "R19",
+   "C2",
+   "Y4",
+   "T6",
+   "L7",
+   "Y10",
+   "L13"
+  ],
+  "double_blocked": [
+   {
+    "at": "M2",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "orco",
+    "at": "Z1"
+   },
+   {
+    "kind": "goblin",
+    "at": "B3"
+   },
+   {
+    "kind": "orco",
+    "at": "D3"
+   },
+   {
+    "kind": "goblin",
+    "at": "C4"
+   },
+   {
+    "kind": "orco",
+    "at": "Z5"
+   },
+   {
+    "kind": "abominacion",
+    "at": "L9"
+   },
+   {
+    "kind": "abominacion",
+    "at": "O9"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "N10"
+   },
+   {
+    "kind": "goblin",
+    "at": "W12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "C13"
+   },
+   {
+    "kind": "orco",
+    "at": "X13"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "U15"
+   },
+   {
+    "kind": "orco",
+    "at": "Y15"
+   },
+   {
+    "kind": "abominacion",
+    "at": "Q16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "U16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "U17"
+   },
+   {
+    "kind": "orco",
+    "at": "V17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "U18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "X",
+    "at": "U1"
+   },
+   {
+    "letter": "A",
+    "at": "D2"
+   },
+   {
+    "letter": "B",
+    "at": "Z7"
+   },
+   {
+    "letter": "C",
+    "at": "T8"
+   },
+   {
+    "letter": "D",
+    "at": "W8"
+   },
+   {
+    "letter": "F",
+    "at": "Z8"
+   },
+   {
+    "letter": "G",
+    "at": "L11"
+   },
+   {
+    "letter": "F",
+    "at": "Q17"
+   },
+   {
+    "letter": "E",
+    "at": "T17"
+   },
+   {
+    "letter": "F",
+    "at": "M19"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Recorrer los aposentos de la torre en Turekk Tor, descubrir los planes de Melar y alcanzar la escalera interior.",
+   "donde": "D13"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A1",
+   "borde": "W"
+  },
+  "zonas": [
+   {
+    "letra": "X",
+    "at": "U1",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casilla del corredor norte cuyo paso activa la apertura inmediata de la puerta secreta marcada con A."
+    }
+   },
+   {
+    "letra": "A",
+    "at": "D2",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al cruzar el tramo marcado en el corredor norte, la puerta secreta de la primera estancia salta abierta dejando paso a sus ocupantes."
+    },
+    "sala": "S1"
+   },
+   {
+    "letra": "B",
+    "at": "Z7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al pasar por este tramo del corredor oriental, Syrus percibe un intenso fulgor del Terror al otro lado del muro."
+    }
+   },
+   {
+    "letra": "C",
+    "at": "T8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Un esqueleto sentado en una silla sujeta un diario polvoriento: Melar temía el ascenso del Rey Hechicero Fellmarak y planeaba reunir oro y un ejército tras negociar con Zargon."
+    },
+    "sala": "S9"
+   },
+   {
+    "letra": "D",
+    "at": "W8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Una voz amable susurra cuidado y promete ayuda; Syrus siente un calor reconfortante, suma 1 Punto de Mente y aprende el hechizo del Terror Rayo Mortífero."
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "F",
+    "at": "Z8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El cofre contiene 200 monedas de oro que se reparten entre los supervivientes."
+    }
+   },
+   {
+    "letra": "G",
+    "at": "L11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El segundo cofre resguarda 150 monedas de oro para repartir entre el grupo."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "F",
+    "at": "Q17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El cofre contiene 200 monedas de oro que se reparten entre los supervivientes."
+    },
+    "sala": "S19"
+   },
+   {
+    "letra": "E",
+    "at": "T17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Cuando Syrus cruza el umbral, los esqueletos de la sala hincan la rodilla inclinando la cabeza antes de deshacerse en polvo."
+    },
+    "sala": "S21"
+   },
+   {
+    "letra": "F",
+    "at": "M19",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El cofre contiene 200 monedas de oro que se reparten entre los supervivientes."
+    }
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 3
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 4
+   },
+   {
+    "id": "goblin",
+    "cantidad": 3
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 2
+   },
+   {
+    "id": "orco",
+    "cantidad": 6
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "objeto_maldito_portado",
+   "puntos_mentales_en_juego"
+  ],
+  "momentos": [
+   {
+    "id": "m03_puerta_secreta_a",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "U1",
+      "V1",
+      "W1",
+      "X1",
+      "Y1",
+      "Z1"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Mecanismo activado!",
+    "texto": "Un chasquido resuena a vuestra espalda en el corredor del norte: una puerta secreta acaba de abrirse en la distancia, dejando libres a los acechadores de la cámara.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": [
+     {
+      "tipo": "abrir_puertas",
+      "puertas": [
+       {
+        "at": "D2",
+        "borde": "N"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m03_poder_tras_muro",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "Z6",
+      "Z7",
+      "Z8",
+      "Z9",
+      "Z10"
+     ]
+    },
+    "repite": false,
+    "titulo": "Latido tras la piedra",
+    "texto": "El colgante se agita sobre el pecho de Syrus. Más allá del muro occidental late una fuente intensa de magia del Terror que parece llamarlo por su nombre.",
+    "mesa": null,
+    "imagen": "escena.telor.talisman",
+    "efectos": []
+   },
+   {
+    "id": "m03_diario_esqueleto",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "T8"
+     ]
+    },
+    "repite": false,
+    "titulo": "La nota del esqueleto",
+    "texto": "Un esqueleto sentado en la silla aprieta todavía un diario polvoriento. Entre sus hojas hay una anotación febril: Melar temía la llegada de Fellmarak, el Rey Hechicero, y planeaba reunir oro y pactar con Zargon.",
+    "mesa": null,
+    "imagen": "escena.telor.m03",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m03_voz_del_talisman",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "V6",
+      "W6",
+      "X6",
+      "Y6",
+      "V7",
+      "W7",
+      "X7",
+      "Y7",
+      "V8",
+      "W8",
+      "X8",
+      "Y8",
+      "V9",
+      "W9",
+      "X9",
+      "Y9"
+     ]
+    },
+    "repite": false,
+    "titulo": "Susurro en la torre",
+    "texto": "Una voz familiar murmura en la mente de Syrus: «Andad con cuidado, yo os ayudaré». Un calor invernal recorre al mago, agudizando su ingenio y revelándole un sortilegio prohibido.",
+    "mesa": "El portador del talismán (Syrus) suma 1 Punto de Mente y recibe el hechizo del Terror Rayo Mortífero.",
+    "imagen": "escena.telor.talisman",
+    "efectos": []
+   },
+   {
+    "id": "m03_esqueletos_postrados",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "S14",
+      "T14",
+      "U14",
+      "S15",
+      "T15",
+      "S16",
+      "T16",
+      "S17",
+      "T17",
+      "S18",
+      "T18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Reverencia ante el colgante",
+    "texto": "Al ver entrar a Syrus, los esqueletos guardianes detienen sus armas, hincan la rodilla en las losas e inclinan el cráneo ante el talismán antes de desplomarse en silencio.",
+    "mesa": "En tablero físico, los esqueletos restantes de esta habitación se reducen a polvo automáticamente.",
+    "imagen": "escena.telor.m03",
+    "efectos": []
+   },
+   {
+    "id": "m03_cofre_oro_f",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "Q17"
+     ]
+    },
+    "repite": false,
+    "titulo": "Arca de monedas",
+    "texto": "Bajo un lecho de ceniza encontráis un cofre con 200 monedas de oro acuñadas para costear la antigua hueste de Melar.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 200,
+      "repartir": true,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m03_cofre_oro_g",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "L11"
+     ]
+    },
+    "repite": false,
+    "titulo": "Botín de la cámara central",
+    "texto": "El cofre junto al centro de la torre guarda otras 150 monedas de oro listas para repartir entre el grupo.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 150,
+      "repartir": true,
+      "objetos": []
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.telor.m03",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "orco"
+  }
+ },
+ "texto": {
+  "historia": "Tras superar la interminable escalera del acantilado, el grupo accede por fin a la fortaleza suspendida de Turekk Tor. El espíritu oculto en el talismán comienza a susurrar directamente a su portador, ofreciéndole poder arcano mientras las sombras del pasado de Melar cobran forma.",
+  "pergamino": "Apenas sin resuello tras la escalada, os internáis en la torre donde el aire huele intensamente a magia del Terror. Mentor teme que las indagaciones de Melar llegaran demasiado lejos en los dominios de Zargon y os recuerda que quienes buscan dominar la oscuridad terminan devorados por la locura.",
+  "notas": {
+   "A": "Al cruzar el tramo marcado en el corredor norte, la puerta secreta de la primera estancia salta abierta dejando paso a sus ocupantes.",
+   "B": "Al pasar por este tramo del corredor oriental, Syrus percibe un intenso fulgor del Terror al otro lado del muro.",
+   "C": "Un esqueleto sentado en una silla sujeta un diario polvoriento: Melar temía el ascenso del Rey Hechicero Fellmarak y planeaba reunir oro y un ejército tras negociar con Zargon.",
+   "D": "Una voz amable susurra cuidado y promete ayuda; Syrus siente un calor reconfortante, suma 1 Punto de Mente y aprende el hechizo del Terror Rayo Mortífero.",
+   "E": "Cuando Syrus cruza el umbral, los esqueletos de la sala hincan la rodilla inclinando la cabeza antes de deshacerse en polvo.",
+   "F": "El cofre contiene 200 monedas de oro que se reparten entre los supervivientes.",
+   "G": "El segundo cofre resguarda 150 monedas de oro para repartir entre el grupo.",
+   "X": "Casilla del corredor norte cuyo paso activa la apertura inmediata de la puerta secreta marcada con A."
+  },
+  "reglas_especiales": "El portador del talismán (Syrus) gana 1 Punto de Mente y el hechizo Rayo Mortífero al entrar en la sala oriental marcada con D. Las monedas de los cofres se dividen entre los héroes vivos.",
+  "cierre": "Los papeles abandonados confirman que Melar temía a un tal Fellmarak y quiso levantar un ejército propio antes de desaparecer. Descendéis hacia sus cámaras privadas en busca de respuestas."
+ },
+ "avisos": [
+  "Conectividad del mapa: se añaden en la app la puerta secreta D2 norte (nota A) y las puertas de paso W2 norte, W10 norte (sala D) y T14 norte para alcanzar las salas del sur y la escalera D13.",
+  "Nota D: Syrus gana +1 Punto de Mente y el hechizo Rayo Mortífero en la mesa (el motor no modifica Puntos de Mente ni añade hechizos del Terror).",
+  "Nota E: los esqueletos de la sala S14:U18 se deshacen en polvo ante el portador en tablero físico (en la app permanecen hasta ser derrotados)."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "telor_m04_la_torre_de_turekk_tor",
+  "resumen": "Infiltración en la torre de Turekk Tor donde Syrus recibe el primer impulso mágico del talismán, descubre las notas sobre Fellmarak y somete a los guardianes no muertos.",
+  "fuente": {
+   "pdf": "04.1 - La Profecía De Telor - Libro de Misiones.pdf",
+   "paginas": "7"
+  }
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "formato": "deshero_campana",
+ "version": 1,
+ "id": "tormento",
+ "titulo": "El Tormento de la Reina de los Espíritus",
+ "peticion": {
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil"
+ },
+ "arco": [
+  {
+   "orden": 1,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Fortaleza del Wyvern",
+   "arrastra_de": []
+  },
+  {
+   "orden": 2,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Fortaleza del Wyvern",
+   "arrastra_de": []
+  },
+  {
+   "orden": 3,
+   "rol": "desarrollo",
+   "tipo": "matar_jefe",
+   "lugar": "Catacumbas del Wyvern",
+   "arrastra_de": []
+  },
+  {
+   "orden": 4,
+   "rol": "desarrollo",
+   "tipo": "huir",
+   "lugar": "Fortaleza del Pantano Desolado",
+   "arrastra_de": []
+  },
+  {
+   "orden": 5,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Mazmorras del Pantano Desolado",
+   "arrastra_de": []
+  },
+  {
+   "orden": 6,
+   "rol": "desarrollo",
+   "tipo": "huir",
+   "lugar": "Fortaleza del Pantano Desolado",
+   "arrastra_de": []
+  },
+  {
+   "orden": 7,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Templo Ahogado",
+   "arrastra_de": []
+  },
+  {
+   "orden": 8,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Catacumbas Inundadas",
+   "arrastra_de": []
+  },
+  {
+   "orden": 9,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Templo Ahogado",
+   "arrastra_de": []
+  },
+  {
+   "orden": 10,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Torres de los Elementos",
+   "arrastra_de": []
+  },
+  {
+   "orden": 11,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Torres de los Elementos",
+   "arrastra_de": []
+  },
+  {
+   "orden": 12,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Torres de los Elementos",
+   "arrastra_de": []
+  },
+  {
+   "orden": 13,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Torres de los Elementos",
+   "arrastra_de": []
+  },
+  {
+   "orden": 14,
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "Aguja de los Espíritus",
+   "arrastra_de": []
+  }
+ ],
+ "misiones": [
+  "mision_01.json",
+  "mision_02.json",
+  "mision_03.json",
+  "mision_04.json",
+  "mision_05.json",
+  "mision_06.json",
+  "mision_07.json",
+  "mision_08.json",
+  "mision_09.json",
+  "mision_10.json",
+  "mision_11.json",
+  "mision_12.json",
+  "mision_13.json",
+  "mision_14.json"
+ ],
+ "localizaciones": [
+  {
+   "orden": 1,
+   "nombre": "Ruinas de la Fortaleza del Wyvern"
+  },
+  {
+   "orden": 2,
+   "nombre": "El Cuartel de los Bandidos"
+  },
+  {
+   "orden": 3,
+   "nombre": "La Tumba de Nelath"
+  },
+  {
+   "orden": 4,
+   "nombre": "Las Madrigueras de los Goblins"
+  },
+  {
+   "orden": 5,
+   "nombre": "El Héroe Infiltrado"
+  },
+  {
+   "orden": 6,
+   "nombre": "Huida Peligrosa"
+  },
+  {
+   "orden": 7,
+   "nombre": "El Templo Ahogado"
+  },
+  {
+   "orden": 8,
+   "nombre": "Las Catacumbas Inundadas"
+  },
+  {
+   "orden": 9,
+   "nombre": "El Exilio del Sabio"
+  },
+  {
+   "orden": 10,
+   "nombre": "La Torre de la Tierra"
+  },
+  {
+   "orden": 11,
+   "nombre": "La Torre del Agua"
+  },
+  {
+   "orden": 12,
+   "nombre": "La Torre del Aire"
+  },
+  {
+   "orden": 13,
+   "nombre": "La Torre de Fuego"
+  },
+  {
+   "orden": 14,
+   "nombre": "La Aguja de los Espíritus"
+  }
+ ],
+ "villano": "reina_de_los_espiritus",
+ "texto": {
+  "relato": "Silvana descubre que el espíritu de su antigua aprendiz Nelath ha sido arrancado de la tumba y sometido por Zargon. Brynn, Galaden, Kehli y Syrus seguirán su rastro desde fortalezas arrasadas hasta un templo sumergido y cuatro torres elementales, donde una magia imposible amenaza al Reino.",
+  "epilogo": "Con la Reina vencida o liberada, la inquietud de los muertos cesa. Mentor oculta la Aguja de los Espíritus y Silvana agradece que Nelath pueda descansar. Los secretos robados quedan fuera del alcance de Zargon y los cuatro artefactos elementales permanecen bajo la custodia de los héroes."
+ },
+ "imagenes": {
+  "portada": "escena.tormento.portada",
+  "prologo": "escena.tormento.encuentro_mentor",
+  "epilogo": "escena.tormento.epilogo"
+ }
+}

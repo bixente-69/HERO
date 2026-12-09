@@ -1,0 +1,265 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 3,
+  "ficha": "telor_04",
+  "historia_id": "telor_m04_la_torre_de_turekk_tor",
+  "titulo": "La Torre de Turekk Tor",
+  "lugar": "Torre de Turekk Tor",
+  "rol": "climax",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Recorrer los aposentos de la torre en Turekk Tor, descubrir los planes de Melar y alcanzar la escalera interior.",
+    "donde": "D13"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A1",
+    "borde": "W"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "poner_puerta": {
+        "at": "D2",
+        "borde": "N",
+        "tipo": "secret"
+      }
+    },
+    {
+      "poner_puerta": {
+        "at": "V6",
+        "borde": "N",
+        "tipo": "open"
+      }
+    },
+    {
+      "poner_puerta": {
+        "at": "Q19",
+        "borde": "N",
+        "tipo": "open"
+      }
+    },
+    {
+      "poner_puerta": {
+        "at": "Z9",
+        "borde": "W",
+        "tipo": "open"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "orco",
+  "dificultad": "media",
+  "texto": {
+    "historia": "Tras superar la interminable escalera del acantilado, el grupo accede por fin a la fortaleza suspendida de Turekk Tor. El espíritu oculto en el talismán comienza a susurrar directamente a su portador, ofreciéndole poder arcano mientras las sombras del pasado de Melar cobran forma.",
+    "pergamino": "Apenas sin resuello tras la escalada, os internáis en la torre donde el aire huele intensamente a magia del Terror. Mentor teme que las indagaciones de Melar llegaran demasiado lejos en los dominios de Zargon y os recuerda que quienes buscan dominar la oscuridad terminan devorados por la locura.",
+    "notas": {
+      "A": "Al cruzar el tramo marcado en el corredor norte, la puerta secreta de la primera estancia salta abierta dejando paso a sus ocupantes.",
+      "B": "Al pasar por este tramo del corredor oriental, Syrus percibe un intenso fulgor del Terror al otro lado del muro.",
+      "C": "Un esqueleto sentado en una silla sujeta un diario polvoriento: Melar temía el ascenso del Rey Hechicero Fellmarak y planeaba reunir oro y un ejército tras negociar con Zargon.",
+      "D": "Una voz amable susurra cuidado y promete ayuda; Syrus siente un calor reconfortante, suma 1 Punto de Mente y aprende el hechizo del Terror Rayo Mortífero.",
+      "E": "Cuando Syrus cruza el umbral, los esqueletos de la sala hincan la rodilla inclinando la cabeza antes de deshacerse en polvo.",
+      "F": "El cofre contiene 200 monedas de oro que se reparten entre los supervivientes.",
+      "G": "El segundo cofre resguarda 150 monedas de oro para repartir entre el grupo.",
+      "X": "Casilla del corredor norte cuyo paso activa la apertura inmediata de la puerta secreta marcada con A."
+    },
+    "reglas_especiales": "El portador del talismán (Syrus) gana 1 Punto de Mente y el hechizo Rayo Mortífero al entrar en la sala oriental marcada con D. Las monedas de los cofres se dividen entre los héroes vivos.",
+    "cierre": "Los papeles abandonados confirman que Melar temía a un tal Fellmarak y quiso levantar un ejército propio antes de desaparecer. Descendéis hacia sus cámaras privadas en busca de respuestas."
+  },
+  "resumen": "Infiltración en la torre de Turekk Tor donde Syrus recibe el primer impulso mágico del talismán, descubre las notas sobre Fellmarak y somete a los guardianes no muertos.",
+  "pendientes": [
+    "Conectividad del mapa: se añaden en la app la puerta secreta D2 norte (nota A) y las puertas de paso W2 norte, W10 norte (sala D) y T14 norte para alcanzar las salas del sur y la escalera D13.",
+    "Nota D: Syrus gana +1 Punto de Mente y el hechizo Rayo Mortífero en la mesa (el motor no modifica Puntos de Mente ni añade hechizos del Terror).",
+    "Nota E: los esqueletos de la sala S14:U18 se deshacen en polvo ante el portador en tablero físico (en la app permanecen hasta ser derrotados)."
+  ],
+  "fuente": {
+    "pdf": "04.1 - La Profecía De Telor - Libro de Misiones.pdf",
+    "paginas": "7"
+  },
+  "imagenes": {
+    "entrada": "escena.telor.m03",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m03_puerta_secreta_a",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "U1",
+          "V1",
+          "W1",
+          "X1",
+          "Y1",
+          "Z1"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Mecanismo activado!",
+      "texto": "Un chasquido resuena a vuestra espalda en el corredor del norte: una puerta secreta acaba de abrirse en la distancia, dejando libres a los acechadores de la cámara.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "D2",
+              "borde": "N"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m03_poder_tras_muro",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Z6",
+          "Z7",
+          "Z8",
+          "Z9",
+          "Z10"
+        ]
+      },
+      "repite": false,
+      "titulo": "Latido tras la piedra",
+      "texto": "El colgante se agita sobre el pecho de Syrus. Más allá del muro occidental late una fuente intensa de magia del Terror que parece llamarlo por su nombre.",
+      "mesa": null,
+      "imagen": "escena.telor.talisman",
+      "efectos": []
+    },
+    {
+      "id": "m03_diario_esqueleto",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T8"
+        ]
+      },
+      "repite": false,
+      "titulo": "La nota del esqueleto",
+      "texto": "Un esqueleto sentado en la silla aprieta todavía un diario polvoriento. Entre sus hojas hay una anotación febril: Melar temía la llegada de Fellmarak, el Rey Hechicero, y planeaba reunir oro y pactar con Zargon.",
+      "mesa": null,
+      "imagen": "escena.telor.m03",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m03_voz_del_talisman",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "V6",
+          "W6",
+          "X6",
+          "Y6",
+          "V7",
+          "W7",
+          "X7",
+          "Y7",
+          "V8",
+          "W8",
+          "X8",
+          "Y8",
+          "V9",
+          "W9",
+          "X9",
+          "Y9"
+        ]
+      },
+      "repite": false,
+      "titulo": "Susurro en la torre",
+      "texto": "Una voz familiar murmura en la mente de Syrus: «Andad con cuidado, yo os ayudaré». Un calor invernal recorre al mago, agudizando su ingenio y revelándole un sortilegio prohibido.",
+      "mesa": "El portador del talismán (Syrus) suma 1 Punto de Mente y recibe el hechizo del Terror Rayo Mortífero.",
+      "imagen": "escena.telor.talisman",
+      "efectos": []
+    },
+    {
+      "id": "m03_esqueletos_postrados",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "S14",
+          "T14",
+          "U14",
+          "S15",
+          "T15",
+          "S16",
+          "T16",
+          "S17",
+          "T17",
+          "S18",
+          "T18"
+        ]
+      },
+      "repite": false,
+      "titulo": "Reverencia ante el colgante",
+      "texto": "Al ver entrar a Syrus, los esqueletos guardianes detienen sus armas, hincan la rodilla en las losas e inclinan el cráneo ante el talismán antes de desplomarse en silencio.",
+      "mesa": "En tablero físico, los esqueletos restantes de esta habitación se reducen a polvo automáticamente.",
+      "imagen": "escena.telor.m03",
+      "efectos": []
+    },
+    {
+      "id": "m03_cofre_oro_f",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "Q17"
+        ]
+      },
+      "repite": false,
+      "titulo": "Arca de monedas",
+      "texto": "Bajo un lecho de ceniza encontráis un cofre con 200 monedas de oro acuñadas para costear la antigua hueste de Melar.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 200,
+          "repartir": true,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m03_cofre_oro_g",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "L11"
+        ]
+      },
+      "repite": false,
+      "titulo": "Botín de la cámara central",
+      "texto": "El cofre junto al centro de la torre guarda otras 150 monedas de oro listas para repartir entre el grupo.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 150,
+          "repartir": true,
+          "objetos": []
+        }
+      ]
+    }
+  ]
+}

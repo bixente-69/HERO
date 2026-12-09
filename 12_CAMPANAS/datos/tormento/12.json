@@ -1,0 +1,182 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 12,
+  "ficha": "tormento_12",
+  "historia_id": "tormento_m12_la_torre_del_aire",
+  "titulo": "La Torre del Aire",
+  "lugar": "Torres de los Elementos",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Conseguid la Capa del Mago y cruzad la salida hacia la Torre de Fuego.",
+    "donde": "A10"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "M10"
+  },
+  "salida": {
+    "at": "A10",
+    "borde": "W"
+  },
+  "transporte": {
+    "pieza": "cofre",
+    "at": "I18",
+    "cantidad": 1,
+    "dados_movimiento": 2,
+    "nombre": "la Capa del Mago"
+  },
+  "cambios_mapa": [
+    {
+      "cambiar_trampa": {
+        "at": "T7",
+        "kind": "lanza"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "momia",
+  "dificultad": "media",
+  "texto": {
+    "historia": "La torre blanca convierte el viento en pasillos, portales y gritos.",
+    "pergamino": "Superad al hechicero y a la gárgola para reclamar el artefacto del aire.",
+    "notas": {
+      "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "reglas_especiales": "Los vendavales de pasillo y de la gárgola se resuelven en mesa.",
+    "cierre": "La Capa del Mago dibuja un arco hacia la torre roja."
+  },
+  "resumen": "Laberinto aéreo con torbellinos de traslado.",
+  "pendientes": [
+    "El soplido de la gárgola requiere una tirada por héroe en su sala y elegir desplazamientos legales; se resuelve en mesa: con calavera, alejar 4 casillas."
+  ],
+  "fuente": {
+    "pdf": "El Tormento de la Reina de los Espíritus",
+    "paginas": "Página 15"
+  },
+  "imagenes": {
+    "entrada": "escena.tormento.m12",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m12_viento",
+      "cuando": {
+        "tipo": "fin_turno_en",
+        "casillas": [
+          "A1",
+          "B1",
+          "C1",
+          "D1",
+          "E1"
+        ]
+      },
+      "repite": false,
+      "titulo": "El pasillo aúlla",
+      "texto": "Una ráfaga decide vuestro siguiente paso.",
+      "mesa": "Al terminar movimiento en cualquier pasillo, tira 1 dado de combate: escudo blanco permite 2 casillas extra; calavera desplaza 2 casillas alejándose de la meta; otro resultado no hace nada.",
+      "imagen": "escena.tormento.m12",
+      "efectos": []
+    },
+    {
+      "id": "m12_hechicero",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "T4"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hechicero del Terror",
+      "texto": "El guerrero conjura miedo y fuego a la vez.",
+      "mesa": "En su primer turno puede lanzar Miedo y Bola en Llamas juntos sobre un objetivo.",
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m12_torbellino_1",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "C4"
+        ]
+      },
+      "repite": false,
+      "titulo": "Torbellino brillante",
+      "texto": "El aire se pliega y os arroja al otro extremo de la torre.",
+      "mesa": null,
+      "imagen": "escena.tormento.m12",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "X16"
+        }
+      ]
+    },
+    {
+      "id": "m12_torbellino_2",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "X16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Torbellino brillante",
+      "texto": "La espiral devuelve al viajero a la cámara gemela.",
+      "mesa": null,
+      "imagen": "escena.tormento.m12",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "C4"
+        }
+      ]
+    },
+    {
+      "id": "m12_capa",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Capa del Mago",
+      "texto": "La reliquia del aire flota sobre 240 monedas; la salida toma forma.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 240,
+          "repartir": false,
+          "objetos": [
+            "capa_archimago"
+          ]
+        },
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "A10",
+              "borde": "W"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

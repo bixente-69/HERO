@@ -1,6 +1,6 @@
 import { figuraPorId } from './estado.js';
 import { debePedirTirada } from './tiradas.js';
-import { caducar } from './estados.js';
+import { caducar, gastarGuardados } from './estados.js';
 import { romperSinMonstruosALaVista, tirarParaRomper } from './rotura_estados.js';
 import { casillaLibreDeEntrada, casillaLibreEnEscalera } from './escalera.js';
 
@@ -128,6 +128,10 @@ export function tirarOPedir(ctx, { actor, para, dados, aportadas, contexto }) {
 export function terminarTurnoHeroe(ctx, figura, motivo) {
   const turno = ctx.estado.turno;
   delete turno.ataque_adicional;
+  // 09/12/2026: si acaba el turno a mitad de un movimiento hecho con «A través de la Roca», el hechizo se gasta.
+  if (turno.movimiento?.estado === 'en_curso' && turno.movimiento.casillas_gastadas > 0) {
+    gastarGuardados(ctx, figura, { soloAtravesar: true });
+  }
   if (motivo !== 'voluntario') {
     turno.movimiento.restante = 0;
     turno.movimiento.estado = 'terminado';

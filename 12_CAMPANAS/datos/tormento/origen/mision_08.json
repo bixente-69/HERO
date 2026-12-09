@@ -1,0 +1,485 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_08",
+ "titulo": "Las Catacumbas Inundadas",
+ "orden": 8,
+ "de": 14,
+ "campana_id": "tormento",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8008,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 08",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "orco",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "banco_alquimista",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "trono"
+   ],
+   "trampas": [
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 1,
+    "max": 1
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 2
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 2
+    },
+    {
+     "id": "orco",
+     "cantidad": 2
+    },
+    {
+     "id": "zombi",
+     "cantidad": 1
+    }
+   ],
+   "muebles": [
+    "banco_alquimista",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "trono"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "abominacion"
+  }
+ },
+ "quest": {
+  "id": "mision_08",
+  "title": "Las Catacumbas Inundadas",
+  "rock": [
+   "A1:Y1",
+   "A2:L6",
+   "R6:Y9",
+   "A7:I9",
+   "A10:A18",
+   "F11:G13",
+   "R11:U13",
+   "F14:U14",
+   "F15:Y18",
+   "A19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "C15",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "R3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "N8",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "D11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "W11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "E15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z3",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "O11",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "mesa",
+    "at": "R2",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "trono",
+    "at": "X2"
+   },
+   {
+    "kind": "chimenea",
+    "at": "C18",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "V4",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "cofre",
+    "at": "H13",
+    "w": 1,
+    "h": 1
+   },
+   {
+    "kind": "estante_armas",
+    "at": "V14",
+    "w": 3,
+    "h": 1
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "Q4"
+   }
+  ],
+  "blocked": [
+   "Z1",
+   "B10",
+   "Z18",
+   "Y10"
+  ],
+  "double_blocked": [
+   {
+    "at": "M2",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "abominacion",
+    "at": "T4"
+   },
+   {
+    "kind": "orco",
+    "at": "L9"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T10"
+   },
+   {
+    "kind": "abominacion",
+    "at": "D12"
+   },
+   {
+    "kind": "zombi",
+    "at": "I12"
+   },
+   {
+    "kind": "orco",
+    "at": "L13"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "D",
+    "at": "W3"
+   },
+   {
+    "letter": "C",
+    "at": "H12"
+   },
+   {
+    "letter": "A",
+    "at": "W12"
+   },
+   {
+    "letter": "B",
+    "at": "C16"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Encontrad el mapa mágico del sabio y salid por el paso oriental.",
+   "donde": "Z3"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "O11"
+  },
+  "zonas": [
+   {
+    "letra": "D",
+    "at": "W3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S6"
+   },
+   {
+    "letra": "C",
+    "at": "H12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S14"
+   },
+   {
+    "letra": "A",
+    "at": "W12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S16"
+   },
+   {
+    "letra": "B",
+    "at": "C16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S20"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 2
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 2
+   },
+   {
+    "id": "orco",
+    "cantidad": 2
+   },
+   {
+    "id": "zombi",
+    "cantidad": 1
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "puntos_mentales_en_juego",
+   "escape_contra_reloj"
+  ],
+  "salida": {
+   "at": "Z3",
+   "borde": "E"
+  },
+  "momentos": [
+   {
+    "id": "m08_agua",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Bajo el agua",
+    "texto": "La bendición llena vuestros pulmones. Los espectros atacan la voluntad, no la carne.",
+    "mesa": "Tirad 1 dado adicional de movimiento. Salvo indicación, el daño de monstruos reduce Mente en vez de Cuerpo.",
+    "imagen": "escena.tormento.m08",
+    "efectos": []
+   },
+   {
+    "id": "m08_baston",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "W12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Un arma entre despojos",
+    "texto": "El armero podrido aún guarda un bastón de gran poder.",
+    "mesa": "Entregad el Bastón del Mago si el grupo no lo posee; usad el Bastón catalogado.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "baston"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m08_chimenea",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "C16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Llama azul bajo el agua",
+    "texto": "El fuego espectral serena los recuerdos heridos.",
+    "mesa": "Cada héroe puede gastar aquí una acción una sola vez para recuperar toda su Mente perdida.",
+    "imagen": "escena.tormento.chimenea_espectral",
+    "efectos": []
+   },
+   {
+    "id": "m08_pociones",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "H12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Dos frascos intactos",
+    "texto": "El agua no ha diluido estos tónicos restauradores.",
+    "mesa": "Entrega dos pociones de restablecimiento físicas.",
+    "imagen": "escena.general.tesoro",
+    "efectos": []
+   },
+   {
+    "id": "m08_mapa",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "W3"
+     ]
+    },
+    "repite": false,
+    "titulo": "El mapa encantado",
+    "texto": "Sus líneas luminosas señalan una salida al este y un paso ascendente.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 100,
+      "repartir": false,
+      "objetos": []
+     },
+     {
+      "tipo": "cumplir_objetivo"
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.tormento.m08",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "abominacion"
+  }
+ },
+ "texto": {
+  "historia": "La búsqueda continúa entre espíritus sumergidos y recuerdos corrosivos.",
+  "pergamino": "Hallad el estudio del sabio y una ruta de vuelta a la superficie.",
+  "notas": {
+   "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+  },
+  "reglas_especiales": "El daño espiritual afecta a la Mente y la natación mejora el movimiento.",
+  "cierre": "El mapa revela el camino oriental antes de que desaparezca la bendición."
+ },
+ "avisos": [
+  "El cambio global de daño de Cuerpo a Mente, el dado extra de movimiento y la curación completa de Mente no tienen efectos de motor; se aplican en mesa."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "tormento_m08_las_catacumbas_inundadas",
+  "resumen": "Exploración acuática con desgaste mental.",
+  "fuente": {
+   "pdf": "El Tormento de la Reina de los Espíritus",
+   "paginas": "Página 11"
+  }
+ }
+}

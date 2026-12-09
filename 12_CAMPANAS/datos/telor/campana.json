@@ -1,0 +1,22 @@
+{
+  "formato": "deshero_libro_original_campana",
+  "version": 1,
+  "id": "telor",
+  "titulo": "La Profecía de Telor",
+  "relato": "Al entrar en el estudio de Mentor, el anciano mago os recibe con gesto grave ante el Loretome abierto. Las páginas del libro sagrado ya no muestran el porvenir con claridad: la tinta ondula como agua oscura y apenas deja leer un nombre, Melar. Hace tiempo recuperasteis su Talismán de la Sabiduría del laberinto olvidado, pero tras aquella reliquia se ocultaba una ambición truncada por la magia del Terror. Hoy el espíritu de Melar ha despertado dentro del colgante y busca dominar a su portador para regresar como el temido Rey Hechicero Fellmarak. Brynn, Galaden, Kehli y Syrus debéis volver al laberinto, ascender a Turekk Tor y desbaratar su retorno antes de que las huestes de Zargon cubran el Reino de tinieblas.",
+  "epilogo": "Las puertas del Gran Salón se abren entre toques de cuerno y los vítores del Consejo de Héroes reciben a Brynn, Galaden, Kehli y Syrus tras la caída de Fellmarak en Gurrok Cairn. Mentor os entrega a cada uno un Anillo de Fortaleza, labrado antaño por los Herreros del Alba enanos y elfos en gratitud por salvar el Reino. Sin embargo, mientras la asamblea celebra la victoria, la mirada del sabio se vuelve sombría hacia los ventanales: las nubes de tormenta vuelven a reunirse en el horizonte, recordando que Zargon es como una hidra y que pronto surgirán nuevas amenazas que requerirán vuestro valor.",
+  "villano": "fellmarak",
+  "dificultad": "media",
+  "heroes_sugeridos": [
+    "brynn",
+    "galaden",
+    "kehli",
+    "syrus"
+  ],
+  "corpus_prefijo": "telor",
+  "imagenes": {
+    "portada": "escena.telor.portada",
+    "prologo": "escena.telor.loretome",
+    "epilogo": "escena.telor.epilogo"
+  }
+}

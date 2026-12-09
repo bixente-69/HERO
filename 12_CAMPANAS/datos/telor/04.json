@@ -1,0 +1,176 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 4,
+  "ficha": "telor_05",
+  "historia_id": "telor_m05_las_camaras_de_melar",
+  "titulo": "Las Cámaras de Melar",
+  "lugar": "Cámaras privadas de Melar",
+  "rol": "climax",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Explorar las cámaras privadas de Melar, revertir la maldición del tomo rojo con el tomo azul del altar y regresar a la escalera.",
+    "donde": "K15"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "D13"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "E6",
+        "kind": "esqueleto_de_abominacion"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "D8",
+        "kind": "esqueleto_de_abominacion"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "E9",
+        "kind": "esqueleto_de_abominacion"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "esqueleto",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "En los aposentos íntimos de Melar aún persiste el rastro de sus experimentos prohibidos para alterar criaturas vivas y muertas. Una trampa oculta en un volumen escarlata amenaza con transformar a los compañeros del portador en siervos monstruosos.",
+    "pergamino": "Mentor reflexiona sobre el ejército que Melar intentaba formar con monedas y oro, convencido de que pretendía algo mucho más oscuro: hechicería sucia para convertir a seres menores en abominaciones. Adentraos en sus cámaras privadas en busca de respuestas.",
+    "notas": {
+      "A": "Estos esqueletos deformados proceden de abominaciones y poseen 3 Puntos de Cuerpo cada uno.",
+      "C": "Si Syrus lanza Rayo Mortífero dentro de la sala central, obtiene 1 Punto de Mente adicional.",
+      "D": "Al entrar en la cámara del altar, Syrus lee las palabras del tomo azul abierto: la niebla se disipa, todos recuperan su aspecto y sus Puntos de Cuerpo al completo, y la voz ordena partir hacia el templo de Gilgarreth."
+    },
+    "reglas_especiales": "En la sala del cofre del noroeste (150 monedas de oro), Syrus queda atraído por un tomo rojo cuya lectura transforma a Brynn, Galaden y Kehli en orcos de 2 Puntos de Cuerpo máximos: usan los dados de ataque y defensa de un orco, conservan su equipo y no pueden usar magia ni curarse por encima de 2 hasta activar el tomo azul.",
+    "cierre": "Disipada la bruma maligna gracias al tomo azul, la voz que tomáis por la de Mentor os dirige sin demora hacia las ruinas del templo de Gilgarreth."
+  },
+  "resumen": "Exploración de los aposentos privados de Melar, donde una maldición convierte al grupo en orcos hasta que Syrus logra leer el tomo azul del altar.",
+  "pendientes": [
+    "Maldición del tomo rojo (sala del cofre noroeste): la transformación temporal de Brynn, Galaden y Kehli en orcos (2 PC, ataque y defensa de orco, sin hechizos) se controla en la mesa hasta llegar al altar del tomo azul.",
+    "Nota C: la ganancia de +1 Punto de Mente si Syrus lanza Rayo Mortífero en la sala central se anota en la mesa.",
+    "Nota D: la restauración completa de los Puntos de Cuerpo de todo el grupo al leer el tomo azul se aplica manualmente en la mesa; la app cumple el objetivo para que podáis salir por la escalera."
+  ],
+  "fuente": {
+    "pdf": "04.1 - La Profecía De Telor - Libro de Misiones.pdf",
+    "paginas": "8"
+  },
+  "imagenes": {
+    "entrada": "escena.telor.m04",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m04_esqueletos_abominacion",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "E6",
+          "D8",
+          "E9"
+        ]
+      },
+      "repite": false,
+      "titulo": "Osamentas monstruosas",
+      "texto": "Los esqueletos que custodian esta estancia tienen cráneos anchos y huesos descomunales: fueron abominaciones retorcidas por la magia de Melar y resisten mucho más que un muerto común.",
+      "mesa": "Cada esqueleto de abominación cuenta con 3 Puntos de Cuerpo.",
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m04_tomo_rojo",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "B4"
+        ]
+      },
+      "repite": false,
+      "titulo": "La maldición del tomo rojo",
+      "texto": "Recogéis 150 monedas del cofre, pero un libro escarlata atrae a Syrus. Al entonar sin querer su cántico, una niebla negra envuelve el laberinto: Brynn, Galaden y Kehli quedan convertidos en orcos. ¡Buscad el tomo azul antes de que sea permanente!",
+      "mesa": "Coloca a Syrus junto a la librería. Los demás héroes usan perfil de orco (2 PC máx., sin magia ni curar más de 2 PC) hasta hallar el tomo azul.",
+      "imagen": "escena.telor.m04",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 150,
+          "repartir": true,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m04_camara_central",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "N10"
+        ]
+      },
+      "repite": false,
+      "titulo": "Ecos en la cámara central",
+      "texto": "Un frío arcano impregna los muros del salón central mientras la voz del colgante resuena más nítida que nunca, empujando a Syrus a desatar su magia oscura.",
+      "mesa": "Si el portador del talismán (Syrus) lanza Rayo Mortífero dentro de esta sala, suma 1 Punto de Mente.",
+      "imagen": "escena.telor.talisman",
+      "efectos": []
+    },
+    {
+      "id": "m04_tomo_azul",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "J14",
+          "K14",
+          "L14",
+          "J15",
+          "J16",
+          "J17",
+          "J18",
+          "K18",
+          "L18"
+        ]
+      },
+      "repite": false,
+      "titulo": "El tomo azul del altar",
+      "texto": "Sobre el altar reposa abierto un libro azul. Syrus pronuncia el contrasortilegio y un fulgor plateado barre la estancia: todos recuperan su verdadera forma y todo su vigor. La voz os apremia a salir hacia el templo de Gilgarreth.",
+      "mesa": "Acerca a Syrus al altar. Todos los héroes vuelven a su forma normal y recuperan todos sus Puntos de Cuerpo. Regresad a la escalera.",
+      "imagen": "escena.telor.m04",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    },
+    {
+      "id": "m04_laboratorio_sur",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "E15",
+          "F14"
+        ]
+      },
+      "repite": false,
+      "titulo": "Mesa de destilación",
+      "texto": "Frascos rotos y residuos verdosos cubren un banco de alquimia abandonado en las salas del sur, testimonio silencioso de los experimentos de Melar.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    }
+  ]
+}

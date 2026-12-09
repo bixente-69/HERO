@@ -1,0 +1,627 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_05",
+ "titulo": "El Héroe Infiltrado",
+ "orden": 5,
+ "de": 14,
+ "campana_id": "tormento",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8005,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 05",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "goblin",
+    "guerrero_terror",
+    "orco",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "potro_tortura"
+   ],
+   "trampas": [
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 2,
+    "max": 2
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 1
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 3
+    },
+    {
+     "id": "goblin",
+     "cantidad": 6
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 1
+    },
+    {
+     "id": "orco",
+     "cantidad": 8
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "potro_tortura"
+   ],
+   "recompensa_oro": 200,
+   "monstruo_errante": "orco"
+  }
+ },
+ "quest": {
+  "id": "mision_05",
+  "title": "El Héroe Infiltrado",
+  "rock": [
+   "A1:L1",
+   "O1:Z1",
+   "A2:I4",
+   "Z2:Z9",
+   "A5:A9",
+   "R6:U8",
+   "K8:P8",
+   "J9:U9",
+   "K10:P10",
+   "A11:A14",
+   "F11:G13",
+   "J11:Q11",
+   "V11:Z14",
+   "K12:P12",
+   "F14:L14",
+   "O14:R14",
+   "A15:Z19"
+  ],
+  "doors": [
+   {
+    "at": "V2",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "W6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "P7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "D10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "W10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "C11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "I11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "T14",
+    "edge": "S",
+    "type": "secret"
+   }
+  ],
+  "stairs": {
+   "at": "T2",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "potro_tortura",
+    "at": "G5",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "mesa",
+    "at": "B13",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "cofre",
+    "at": "N1",
+    "w": 1,
+    "h": 1
+   },
+   {
+    "kind": "estante_armas",
+    "at": "F9",
+    "w": 3,
+    "h": 1
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "P4"
+   },
+   {
+    "kind": "foso",
+    "at": "W8"
+   }
+  ],
+  "blocked": [
+   "K4",
+   "L4",
+   "J8",
+   "Q8",
+   "A10",
+   "J10",
+   "Q10",
+   "Z10",
+   "J12",
+   "M1",
+   "Q12",
+   "J4"
+  ],
+  "double_blocked": [
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "J4",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "esqueleto",
+    "at": "J2"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "K2"
+   },
+   {
+    "kind": "goblin",
+    "at": "S2"
+   },
+   {
+    "kind": "zombi",
+    "at": "J3"
+   },
+   {
+    "kind": "goblin",
+    "at": "X3"
+   },
+   {
+    "kind": "orco",
+    "at": "W4"
+   },
+   {
+    "kind": "orco",
+    "at": "T5"
+   },
+   {
+    "kind": "orco",
+    "at": "C6"
+   },
+   {
+    "kind": "zombi",
+    "at": "J6"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "L6"
+   },
+   {
+    "kind": "abominacion",
+    "at": "G7"
+   },
+   {
+    "kind": "goblin",
+    "at": "D8"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "G8"
+   },
+   {
+    "kind": "goblin",
+    "at": "B11"
+   },
+   {
+    "kind": "goblin",
+    "at": "D11"
+   },
+   {
+    "kind": "orco",
+    "at": "S11"
+   },
+   {
+    "kind": "orco",
+    "at": "C12"
+   },
+   {
+    "kind": "orco",
+    "at": "I12"
+   },
+   {
+    "kind": "orco",
+    "at": "U12"
+   },
+   {
+    "kind": "goblin",
+    "at": "E13"
+   },
+   {
+    "kind": "orco",
+    "at": "H13"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "B",
+    "at": "K3"
+   },
+   {
+    "letter": "A",
+    "at": "T4"
+   },
+   {
+    "letter": "C",
+    "at": "K5"
+   },
+   {
+    "letter": "B",
+    "at": "W8"
+   },
+   {
+    "letter": "D",
+    "at": "D12"
+   },
+   {
+    "letter": "E",
+    "at": "S12"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Identificad a Udren con vida y escapad por la puerta secreta que ella revela.",
+   "donde": "S12"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "T2"
+  },
+  "zonas": [
+   {
+    "letra": "B",
+    "at": "K3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S3"
+   },
+   {
+    "letra": "A",
+    "at": "T4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S5"
+   },
+   {
+    "letra": "C",
+    "at": "K5",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S3"
+   },
+   {
+    "letra": "B",
+    "at": "W8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "D",
+    "at": "D12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S12"
+   },
+   {
+    "letra": "E",
+    "at": "S12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "sala": "S15"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 1
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 3
+   },
+   {
+    "id": "goblin",
+    "cantidad": 6
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 1
+   },
+   {
+    "id": "orco",
+    "cantidad": 8
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 200,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "rescate_de_pnj",
+   "emboscada"
+  ],
+  "salida": {
+   "at": "T14",
+   "borde": "S"
+  },
+  "momentos": [
+   {
+    "id": "m05_busqueda",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Buscad a la aliada",
+    "texto": "Una orca de esta prisión ayudó a Sigill. Puede estar obligada a combatir.",
+    "mesa": "En cualquier sala con un orco, un héroe puede gastar una acción, incluso en combate, para buscar a la aliada.",
+    "imagen": "escena.tormento.m05",
+    "efectos": []
+   },
+   {
+    "id": "m05_celdas",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "V2",
+      "borde": "W"
+     }
+    },
+    "repite": false,
+    "titulo": "Las celdas se abren",
+    "texto": "El mecanismo libera a todos los prisioneros muertos a la vez.",
+    "mesa": "Si la puerta no fue desarmada como trampa, abre ambas puertas; los muertos vivientes mueven y atacan inmediatamente.",
+    "imagen": "escena.general.trampa",
+    "efectos": []
+   },
+   {
+    "id": "m05_abominacion",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "K5"
+     ]
+    },
+    "repite": false,
+    "titulo": "El potro se rompe",
+    "texto": "La criatura sujeta por correas se libera con un rugido.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m05_hoja",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "K5"
+     ]
+    },
+    "repite": false,
+    "titulo": "Armas del cautiverio",
+    "texto": "Bajo el potro aparecen una hoja extraordinaria y una ballesta.",
+    "mesa": "Usad Filo del Fantasma como equivalente catalogado de la Hoja Fantasma.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "filo_fantasma",
+       "ballesta"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m05_udren",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "S12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Udren se revela",
+    "texto": "La cocinera forzada reconoce el nombre de Sigill y señala una salida oculta.",
+    "mesa": "Solo ocurre si un héroe ha usado aquí la acción de buscar a la aliada. Desde entonces Udren es aliada y muestra el paso secreto. Si muere antes, la misión fracasa.",
+    "imagen": "escena.tormento.udren",
+    "efectos": [
+     {
+      "tipo": "cumplir_objetivo"
+     },
+     {
+      "tipo": "abrir_puertas",
+      "puertas": [
+       {
+        "at": "T14",
+        "borde": "S"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.tormento.m05",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "orco"
+  }
+ },
+ "texto": {
+  "historia": "Udren se oculta entre los orcos de la fortaleza, obligada a servir para sobrevivir.",
+  "pergamino": "Encontradla antes de que caiga y seguidla hasta el paso secreto.",
+  "notas": {
+   "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+   "E": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+  },
+  "reglas_especiales": "Udren combate como enemiga hasta ser identificada; después actúa como aliada.",
+  "cierre": "Si Udren sale viva, entrega 200 monedas al grupo."
+ },
+ "avisos": [
+  "La app no registra la acción especial de identificar a Udren ni controla su ficha aliada; los jugadores la resuelven en mesa y solo activan su momento cuando corresponda."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "tormento_m05_el_heroe_infiltrado",
+  "resumen": "Búsqueda social bajo presión y rescate de Udren.",
+  "fuente": {
+   "pdf": "El Tormento de la Reina de los Espíritus",
+   "paginas": "Página 8"
+  }
+ }
+}

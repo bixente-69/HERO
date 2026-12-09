@@ -1,0 +1,173 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 3,
+  "ficha": "tormento_03",
+  "historia_id": "tormento_m03_la_tumba_de_nelath",
+  "titulo": "La Tumba de Nelath",
+  "lugar": "Catacumbas del Wyvern",
+  "rol": "desarrollo",
+  "tipo_objetivo": "matar_jefe",
+  "objetivo": {
+    "descripcion": "Liberad a Sigill, derrotad a Kavra y salid de la fortaleza.",
+    "donde": "C18"
+  },
+  "jefe": {
+    "id": "kavra",
+    "figura_kind": "kavra",
+    "at": "C18",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "K11"
+  },
+  "salida": {
+    "at": "A18",
+    "borde": "W"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "C18",
+        "kind": "kavra"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "S10",
+        "kind": "lanza"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "T14",
+        "kind": "foso"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "goblin",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "La tumba de Nelath ha sido violada y Sigill permanece cautivo cerca de la hechicera Kavra.",
+    "pergamino": "Rescatad al explorador, averiguad qué ocurrió y escapad por los aposentos de Kavra.",
+    "notas": {
+      "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "D": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "E": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "F": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "reglas_especiales": "Sigill actúa como aliado. Kavra conserva sus conjuros y defensa especial.",
+    "cierre": "Sigill revela que los restos fueron llevados al Pantano Desolado."
+  },
+  "resumen": "Rescate, revelación y duelo contra Kavra.",
+  "pendientes": [
+    "La aparición opcional del Bardo al morir un héroe requiere una figura y un héroe no disponibles en la alineación fija de DesHero; se omite.",
+    "La emboscada de la momia tras la estantería se resuelve en mesa porque el motor no comprueba una búsqueda de trampas previa ni ataques inmediatos."
+  ],
+  "fuente": {
+    "pdf": "El Tormento de la Reina de los Espíritus",
+    "paginas": "Página 6"
+  },
+  "imagenes": {
+    "entrada": "escena.tormento.m03",
+    "jefe": "escena.tormento.kavra",
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m03_alarma",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "N8"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Que avisen a Kavra!",
+      "texto": "El comandante señala la puerta y un goblin echa a correr.",
+      "mesa": "En su turno, un goblin de esta sala intentará abrir paso hasta el área B. Si llega, abre la puerta y activa sus criaturas.",
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m03_sigill",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "I15"
+        ]
+      },
+      "repite": false,
+      "titulo": "Sigill vive",
+      "texto": "El explorador orco alza la cabeza: Udren salvó su vida y conoce el destino de Nelath.",
+      "mesa": "Desde ahora, un jugador controla a Sigill después de su héroe. Recupera su equipo, un escudo y una espada larga del armero.",
+      "imagen": "escena.tormento.sigill",
+      "efectos": []
+    },
+    {
+      "id": "m03_tumba",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "W18"
+        ]
+      },
+      "repite": false,
+      "titulo": "La tumba profanada",
+      "texto": "El sepulcro está abierto. El cuerpo de Nelath ha desaparecido.",
+      "mesa": null,
+      "imagen": "escena.tormento.m03",
+      "efectos": []
+    },
+    {
+      "id": "m03_kavra",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "C18"
+        ]
+      },
+      "repite": false,
+      "titulo": "Kavra, hechicera bandida",
+      "texto": "Dos magias incompatibles arden a la vez en sus manos.",
+      "mesa": "Kavra usa cifras de guerrero del Terror, un dado extra de Defensa y puede lanzar Rayo Mortífero y Bola en Llamas juntos en su primer turno.",
+      "imagen": "escena.tormento.kavra",
+      "efectos": []
+    },
+    {
+      "id": "m03_compartimento",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "W18"
+        ]
+      },
+      "repite": false,
+      "titulo": "Un secreto intacto",
+      "texto": "Un hueco oculto conserva oro y un talismán.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 300,
+          "repartir": false,
+          "objetos": [
+            "talisman_sabiduria"
+          ]
+        }
+      ]
+    }
+  ]
+}

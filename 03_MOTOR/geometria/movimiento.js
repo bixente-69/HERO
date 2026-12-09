@@ -20,7 +20,18 @@ function pasoPermitidoPorEstado(paso, atravesar) {
   if (paso.permitido) return true;
   if (paso.motivo === 'pared' && atravesar.paredes) return true;
   if (paso.motivo === 'casilla_bloqueada' && atravesar.paredes) return true;
+  // 09/12/2026: una puerta (cerrada o secreta sin hallar) es parte de la pared: «A través de la Roca» también la cruza.
+  if (paso.motivo === 'puerta_cerrada' && atravesar.paredes) return true;
   return false;
+}
+
+/** Casillas de roca o bloqueadas: se pueden cruzar con «A través de la Roca», pero terminar ahí deja al héroe atrapado. */
+function casillasDeRoca(estado) {
+  const roca = new Set();
+  for (const cb of estado?.tablero?.casillas_bloqueadas ?? []) {
+    for (const cas of casillasDePieza(cb)) roca.add(cas);
+  }
+  return roca;
 }
 
 function metodoContraFigura(atravesar, ocupante) {
@@ -103,6 +114,11 @@ export function evaluarRuta(estado, idFigura, ruta, opciones = {}) {
     if (dc + dr !== 1) {
       return { ok: false, motivo: 'ruta_invalida' };
     }
+  }
+
+  // 09/12/2026: con «A través de la Roca» no se deja terminar dentro de la roca (quedaría atrapado para siempre).
+  if (atravesar.paredes && casillasDeRoca(estado).has(ruta[ruta.length - 1])) {
+    return { ok: false, motivo: 'camino_bloqueado' };
   }
 
   // 2 & 3. Recorrer paso a paso
@@ -252,10 +268,12 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
     }
   }
 
+  const roca = atravesar.paredes ? casillasDeRoca(estado) : new Set();
+
   const visitados = new Map();
   visitados.set(orig, { coste: 0, ruta: [] });
 
-  const cola = [{ pos: orig, coste: 0, ruta: [] }];
+  const cola = [{ pos: orig, coste: 0, ruta: [], cruza: false }];
   const resultado = [];
 
   while (cola.length > 0) {
@@ -279,12 +297,13 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
 
       const nuevoCoste = cur.coste + 1;
       const nuevaRuta = [...cur.ruta, sig];
+      const cruza = cur.cruza || !paso.permitido;
       visitados.set(sig, { coste: nuevoCoste, ruta: nuevaRuta });
 
       const trampaId = trampaPorCasilla.get(sig);
 
-      // Si no está ocupada por figura compañera, se puede terminar en ella
-      if (!ocup) {
+      // Si no está ocupada por figura compañera (ni es roca), se puede terminar en ella
+      if (!ocup && !roca.has(sig)) {
         const item = {
           pos: sig,
           coste: nuevoCoste,
@@ -293,6 +312,8 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
         if (trampaId !== undefined) {
           item.trampa = trampaId;
         }
+        // 09/12/2026: casilla a la que se llega atravesando pared/roca (la pantalla la muestra aunque esté por descubrir)
+        if (cruza) item.atraviesa_pared = true;
         resultado.push(item);
       }
 
@@ -302,7 +323,7 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
       }
 
       if (nuevoCoste < limite) {
-        cola.push({ pos: sig, coste: nuevoCoste, ruta: nuevaRuta });
+        cola.push({ pos: sig, coste: nuevoCoste, ruta: nuevaRuta, cruza });
       }
     }
   }

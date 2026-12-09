@@ -318,7 +318,7 @@ export function dibujarBloqueAdaptacion(doc, informe, opciones = {}, manejadores
   if (adaptarActivo) {
     resumen.textContent = informe.resumen || '';
   } else {
-    resumen.textContent = `La misión se jugará tal como viene, pensada para ${pensada} héroes.`;
+    resumen.textContent = `La misión se jugará tal como viene, pensada para ${pensada === 1 ? '1 héroe' : `${pensada} héroes`}.`;
   }
   bloque.append(resumen);
 

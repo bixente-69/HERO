@@ -1,0 +1,763 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_10",
+ "titulo": "Melar Desatado",
+ "orden": 10,
+ "de": 12,
+ "campana_id": "telor",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8010,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 10",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "gargola",
+    "goblin",
+    "orco"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura"
+   ],
+   "trampas": [
+    "foso",
+    "trampa_bloque_movedizo"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 2,
+    "max": 2
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 3
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 5
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "goblin",
+     "cantidad": 6
+    },
+    {
+     "id": "orco",
+     "cantidad": 8
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "zombi"
+  }
+ },
+ "quest": {
+  "id": "mision_10",
+  "title": "Melar Desatado",
+  "rock": [
+   "A1:U1",
+   "A2:Q5",
+   "A6:L6",
+   "O6:Q6",
+   "V6:Y9",
+   "A7:I9",
+   "A10:A18",
+   "J12",
+   "J13:L13",
+   "A19:D19"
+  ],
+  "doors": [
+   {
+    "at": "P8",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "C11",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "D15",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "V3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "I19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Q14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "W11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "X2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z4",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "B15",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "alacena",
+    "at": "Y3",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "potro_tortura",
+    "at": "K8",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "N8",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "V12",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "cofre",
+    "at": "B14"
+   },
+   {
+    "kind": "mesa",
+    "at": "G15",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "chimenea",
+    "at": "O15",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "R2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "R5",
+    "w": 1,
+    "h": 1
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "D11",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "K12",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "Y16",
+    "w": 1,
+    "h": 3
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "Y10"
+   },
+   {
+    "kind": "foso",
+    "at": "M17"
+   }
+  ],
+  "blocked": [
+   "V1",
+   "Q7",
+   "B10",
+   "R10",
+   "V10",
+   "J11",
+   "M13",
+   "E19",
+   "P16",
+   "H17"
+  ],
+  "double_blocked": [
+   {
+    "at": "M6",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "abominacion",
+    "at": "T3"
+   },
+   {
+    "kind": "orco",
+    "at": "S4"
+   },
+   {
+    "kind": "abominacion",
+    "at": "Q8"
+   },
+   {
+    "kind": "goblin",
+    "at": "M9"
+   },
+   {
+    "kind": "orco",
+    "at": "X10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "I11"
+   },
+   {
+    "kind": "abominacion",
+    "at": "K11"
+   },
+   {
+    "kind": "gargola",
+    "at": "P11"
+   },
+   {
+    "kind": "goblin",
+    "at": "Y11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "F12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "H12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G13"
+   },
+   {
+    "kind": "orco",
+    "at": "N13"
+   },
+   {
+    "kind": "goblin",
+    "at": "Y13"
+   },
+   {
+    "kind": "orco",
+    "at": "F16"
+   },
+   {
+    "kind": "goblin",
+    "at": "K16"
+   },
+   {
+    "kind": "goblin",
+    "at": "M16"
+   },
+   {
+    "kind": "orco",
+    "at": "W16"
+   },
+   {
+    "kind": "orco",
+    "at": "I17"
+   },
+   {
+    "kind": "orco",
+    "at": "F18"
+   },
+   {
+    "kind": "goblin",
+    "at": "V18"
+   },
+   {
+    "kind": "orco",
+    "at": "F19"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Z19"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "D",
+    "at": "T4"
+   },
+   {
+    "letter": "X",
+    "at": "P9"
+   },
+   {
+    "letter": "E",
+    "at": "N11"
+   },
+   {
+    "letter": "G",
+    "at": "C12"
+   },
+   {
+    "letter": "A",
+    "at": "D15"
+   },
+   {
+    "letter": "C",
+    "at": "Q16"
+   },
+   {
+    "letter": "B",
+    "at": "G17"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Irrumpir en los calabozos bajo Turekk Tor, interrumpir el ritual de Melar en la sala central, registrar el altar y regresar a la escalera.",
+   "donde": "N11"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "B15"
+  },
+  "zonas": [
+   {
+    "letra": "D",
+    "at": "T4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El cofre del sector norte contiene 300 monedas de oro para repartir y un pergamino de Cura Corporal con tres cargas."
+    },
+    "sala": "S5"
+   },
+   {
+    "letra": "X",
+    "at": "P9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Posición tras el altar desde la que Melar convoca a sus orcos antes de huir."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "E",
+    "at": "N11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En la cámara central, una gárgola custodia a Melar tras el altar; al veros, la abominación poseída invoca orcos y escapa por un pasaje secreto antes de ser atrapada."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "G",
+    "at": "C12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En la sala occidental aguarda un pergamino de Rayo Mortífero con tres cargas; al registrarla se abre la puerta secreta contigua."
+    },
+    "sala": "S12"
+   },
+   {
+    "letra": "A",
+    "at": "D15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La puerta secreta de la sala inicial no puede hallarse desde dentro de esa misma estancia."
+    },
+    "sala": "S20"
+   },
+   {
+    "letra": "C",
+    "at": "Q16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Ante el hogar de piedra vuelve a oírse la voz fría de Zargon asegurando que su Rey Hechicero cabalgará pronto mientras las llamas rugen en rojo sangre."
+    },
+    "sala": "S19"
+   },
+   {
+    "letra": "B",
+    "at": "G17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Cuerpo de guardia orco cuyo jefe resiste con 3 Puntos de Cuerpo."
+    },
+    "sala": "S17"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 3
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 5
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "goblin",
+    "cantidad": 6
+   },
+   {
+    "id": "orco",
+    "cantidad": 8
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "invocacion_continua",
+   "emboscada"
+  ],
+  "momentos": [
+   {
+    "id": "m10_guardia_orcos",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "F16",
+      "G17"
+     ]
+    },
+    "repite": false,
+    "titulo": "Sala de guardia orca",
+    "texto": "Los cuerpos de guardia al pie de la torre bullen de patrullas orcas lideradas por un veterano robusto.",
+    "mesa": "El jefe de los orcos de esta cámara cuenta con 3 Puntos de Cuerpo.",
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m10_chimenea_zargon",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "O14",
+      "P14",
+      "Q14",
+      "R14",
+      "P15",
+      "Q15",
+      "R15",
+      "Q16",
+      "R16",
+      "P17",
+      "Q17",
+      "R17",
+      "O18",
+      "P18",
+      "Q18",
+      "R18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Llamas rojo sangre",
+    "texto": "El fuego de la chimenea ruge de golpe en un rojo aterrador y la voz heladora resuena en la estancia: «Melar me ha hablado de ti. No te engañes: mi Rey Hechicero aún cabalgará».",
+    "mesa": null,
+    "imagen": "escena.telor.m10",
+    "efectos": []
+   },
+   {
+    "id": "m10_tesoro_norte",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "T4"
+     ]
+    },
+    "repite": false,
+    "titulo": "Botín de las criptas altas",
+    "texto": "El cofre del ala norte reúne 300 monedas de oro para repartir y un pergamino triple de Cura Corporal para sostener al grupo.",
+    "mesa": "El pergamino permite lanzar Cura Corporal (restaura hasta 4 PC) tres veces antes de deshacerse.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 300,
+      "repartir": true,
+      "objetos": [
+       "pergamino_hechizo_tesoro"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m10_melar_desatado",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "N11",
+      "P11",
+      "P9"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Melar escapa por el pasaje!",
+    "texto": "Tras el altar, la abominación de ojos rojos salmodia Invocar Orcos para cubrir su retirada, abre una puerta secreta y desaparece por el corredor entre risas sombrías mientras nuevos orcos os cierran el paso.",
+    "mesa": null,
+    "imagen": "escena.telor.m10",
+    "efectos": [
+     {
+      "tipo": "abrir_puertas",
+      "puertas": [
+       {
+        "at": "P8",
+        "borde": "N"
+       }
+      ]
+     },
+     {
+      "tipo": "refuerzos",
+      "kind": "orco",
+      "cantidad": 4,
+      "en": "N11",
+      "tope": 4
+     },
+     {
+      "tipo": "cumplir_objetivo"
+     }
+    ]
+   },
+   {
+    "id": "m10_caja_corona",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "N11",
+      "P9"
+     ]
+    },
+    "repite": false,
+    "titulo": "El estuche vacío",
+    "texto": "Bajo el altar descubrís un cofre cúbico de madera oscurecida, tallado con runas malignas y forrado en piel. Su interior está vacío salvo por el encaje circular donde reposaba la corona.",
+    "mesa": null,
+    "imagen": "escena.telor.corona_hechicero",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m10_pergamino_g",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "C12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Pergamino triple de Rayo",
+    "texto": "Entre los frascos del laboratorio halláis un pergamino de Rayo Mortífero con tres usos; al retirarlo cede un resorte y se abre la puerta secreta cercana.",
+    "mesa": "El pergamino permite lanzar Rayo Mortífero tres veces (2 PC de daño en línea recta).",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pergamino_hechizo_tesoro"
+      ]
+     },
+     {
+      "tipo": "abrir_puertas",
+      "puertas": [
+       {
+        "at": "C11",
+        "borde": "N"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.telor.m10",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "zombi"
+  }
+ },
+ "texto": {
+  "historia": "Expulsado del talismán, Melar se aferra al frágil cuerpo de una abominación y regresa a los calabozos ocultos bajo Turekk Tor para completar su ejército y buscar la Corona del Hechicero antes de que sus fuerzas se agoten.",
+  "pergamino": "Mentor os apremia a regresar sin tardanza a las profundidades de Turekk Tor: el espíritu de Melar ha vuelto a tomar forma en una abominación, un recipiente incapaz de contenerlo mucho tiempo, y ya invoca más criaturas para preparar la guerra bajo el Cielo Sombrío.",
+  "notas": {
+   "A": "La puerta secreta de la sala inicial no puede hallarse desde dentro de esa misma estancia.",
+   "B": "Cuerpo de guardia orco cuyo jefe resiste con 3 Puntos de Cuerpo.",
+   "C": "Ante el hogar de piedra vuelve a oírse la voz fría de Zargon asegurando que su Rey Hechicero cabalgará pronto mientras las llamas rugen en rojo sangre.",
+   "D": "El cofre del sector norte contiene 300 monedas de oro para repartir y un pergamino de Cura Corporal con tres cargas.",
+   "E": "En la cámara central, una gárgola custodia a Melar tras el altar; al veros, la abominación poseída invoca orcos y escapa por un pasaje secreto antes de ser atrapada.",
+   "G": "En la sala occidental aguarda un pergamino de Rayo Mortífero con tres cargas; al registrarla se abre la puerta secreta contigua.",
+   "X": "Posición tras el altar desde la que Melar convoca a sus orcos antes de huir."
+  },
+  "reglas_especiales": "Bajo el altar yace una caja cúbica de madera oscurecida, tallada con runas malignas y forrada en piel, vacía salvo por la marca circular de una corona. Al quedar libre del talismán en Misildia, Syrus ya no sufre las tiradas de voluntad de Melar. Tras completar la incursión podéis acudir al armero y al alquimista.",
+  "cierre": "La caja vacía bajo el altar confirma vuestro peor temor: el estuche de la Corona del Hechicero ya no está aquí, y Melar ha huido a la superficie."
+ },
+ "avisos": [
+  "Nota A: en tablero físico la puerta secreta D15 norte no puede detectarse desde la cámara de la escalera (B15:E18), obligando a salir por el este (F17 oeste).",
+  "Nota B: el jefe orco de la sala de guardia (G17) tiene 3 Puntos de Cuerpo.",
+  "Los pergaminos de 3 usos (Cura Corporal en T4 y Rayo Mortífero en C12) llevan su control de cargas en la mesa."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "telor_m11_melar_desatado",
+  "resumen": "Asalto a los calabozos bajo Turekk Tor donde Melar invoca monstruos antes de escapar por un pasaje secreto, dejando vacío el estuche de la Corona del Hechicero.",
+  "fuente": {
+   "pdf": "04.1 - La Profecía De Telor - Libro de Misiones.pdf",
+   "paginas": "15"
+  }
+ }
+}

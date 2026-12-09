@@ -1,0 +1,1004 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_12",
+ "titulo": "La Llama de Zargon",
+ "orden": 12,
+ "de": 12,
+ "campana_id": "telor",
+ "peticion": {
+  "tipo": "jefe",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "muy_dificil",
+  "tema": "mixto",
+  "semilla": 8012,
+  "jefe": "fellmarak",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 12",
+   "enemigos": [
+    "caballero_no_muerto",
+    "esqueleto",
+    "fellmarak",
+    "gargola",
+    "momia",
+    "zombi"
+   ],
+   "jefes": [
+    "fellmarak"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa_hechicero",
+    "potro_tortura"
+   ],
+   "trampas": [],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 0,
+    "max": 0
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "caballero_no_muerto",
+     "cantidad": 4
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 6
+    },
+    {
+     "id": "fellmarak",
+     "cantidad": 1
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "momia",
+     "cantidad": 2
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa_hechicero",
+    "potro_tortura"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "caballero_no_muerto"
+  }
+ },
+ "quest": {
+  "id": "mision_12",
+  "title": "La Llama de Zargon",
+  "rock": [
+   "A1:Z1",
+   "A2:A9",
+   "M2:Z4",
+   "F5:I9",
+   "M5:Y5",
+   "O6:U6",
+   "R7:U9",
+   "A11:A18",
+   "F11:I13",
+   "R11:Y11",
+   "R12:Z13",
+   "O14:Z14",
+   "M15:Z18",
+   "A19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "C10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "C15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "C5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "C11",
+    "edge": "N",
+    "type": "open",
+    "origen": "conectividad (plantilla 0.61)"
+   },
+   {
+    "at": "J17",
+    "edge": "W",
+    "type": "open",
+    "origen": "conectividad (plantilla 0.55)"
+   }
+  ],
+  "stairs": {
+   "at": "V8",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "cofre",
+    "at": "H2"
+   },
+   {
+    "kind": "potro_tortura",
+    "at": "B6",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "N9",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "chimenea",
+    "at": "E11",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "I18"
+   },
+   {
+    "kind": "alacena",
+    "at": "B2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "estante_armas",
+    "at": "L3",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "L15",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "B17",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "biblioteca",
+    "at": "F18",
+    "w": 3,
+    "h": 1
+   }
+  ],
+  "traps": [],
+  "blocked": [
+   "Z5",
+   "J9",
+   "A10",
+   "J11",
+   "Z11",
+   "Q13"
+  ],
+  "double_blocked": [
+   {
+    "at": "M6",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "esqueleto",
+    "at": "B3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C3"
+   },
+   {
+    "kind": "caballero_no_muerto",
+    "at": "G3"
+   },
+   {
+    "kind": "zombi",
+    "at": "K4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "M8"
+   },
+   {
+    "kind": "caballero_no_muerto",
+    "at": "D9"
+   },
+   {
+    "kind": "momia",
+    "at": "M9"
+   },
+   {
+    "kind": "gargola",
+    "at": "M10"
+   },
+   {
+    "kind": "momia",
+    "at": "M11"
+   },
+   {
+    "kind": "caballero_no_muerto",
+    "at": "C12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "M12"
+   },
+   {
+    "kind": "caballero_no_muerto",
+    "at": "G15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "B16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "D16"
+   },
+   {
+    "kind": "zombi",
+    "at": "K16"
+   },
+   {
+    "kind": "fellmarak",
+    "at": "P10"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "D",
+    "at": "D3"
+   },
+   {
+    "letter": "C",
+    "at": "H3"
+   },
+   {
+    "letter": "B",
+    "at": "J6"
+   },
+   {
+    "letter": "C",
+    "at": "D7"
+   },
+   {
+    "letter": "A",
+    "at": "M7"
+   },
+   {
+    "letter": "A",
+    "at": "Q7"
+   },
+   {
+    "letter": "E",
+    "at": "L10"
+   },
+   {
+    "letter": "X",
+    "at": "P10"
+   },
+   {
+    "letter": "A",
+    "at": "R10"
+   },
+   {
+    "letter": "A",
+    "at": "V10"
+   },
+   {
+    "letter": "A",
+    "at": "Z10"
+   },
+   {
+    "letter": "C",
+    "at": "D13"
+   },
+   {
+    "letter": "A",
+    "at": "M13"
+   },
+   {
+    "letter": "B",
+    "at": "J14"
+   },
+   {
+    "letter": "D",
+    "at": "C16"
+   },
+   {
+    "letter": "C",
+    "at": "H16"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "matar_jefe",
+   "descripcion": "Abrir paso bajo Gurrok Cairn, destruir definitivamente a Fellmarak y a sus huestes de la Llama de Zargon y regresar a la escalera.",
+   "donde": "P10"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "V8"
+  },
+  "zonas": [
+   {
+    "letra": "D",
+    "at": "D3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En estas estancias aguarda un pergamino de Poción Curativa que puede lanzarse dos veces."
+    },
+    "sala": "S1"
+   },
+   {
+    "letra": "C",
+    "at": "H3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Caballeros No Muertos envueltos en fuego carmesí; al buscar tesoro en cada una de estas cuatro salas se tira 1 dado rojo: 1–3 otorga una Poción de Curación (2 PC) y 4–6 hace surgir un monstruo errante."
+    },
+    "sala": "S2"
+   },
+   {
+    "letra": "B",
+    "at": "J6",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al abrir cualquiera de las puertas marcadas con B hacia las cámaras occidentales, todas las barreras mágicas restantes desaparecen y los defensores arden con la Llama de Zargon."
+    },
+    "sala": "S3"
+   },
+   {
+    "letra": "C",
+    "at": "D7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Caballeros No Muertos envueltos en fuego carmesí; al buscar tesoro en cada una de estas cuatro salas se tira 1 dado rojo: 1–3 otorga una Poción de Curación (2 PC) y 4–6 hace surgir un monstruo errante."
+    },
+    "sala": "S7"
+   },
+   {
+    "letra": "A",
+    "at": "M7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las puertas mágicas de los corredores convocan un monstruo aleatorio al quedar a la vista y bloquean el paso hasta derrotarlo."
+    }
+   },
+   {
+    "letra": "A",
+    "at": "Q7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las puertas mágicas de los corredores convocan un monstruo aleatorio al quedar a la vista y bloquean el paso hasta derrotarlo."
+    }
+   },
+   {
+    "letra": "E",
+    "at": "L10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Fellmarak canaliza la Llama de Zargon y cada turno roba al azar un hechizo del Terror (salvo Invocar Orcos e Invocar Muertos Vivientes); si saca Huida Fugaz, queda destruido al instante."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "X",
+    "at": "P10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Posición central desde la que Fellmarak dirige el ritual de la Llama de Zargon."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "A",
+    "at": "R10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las puertas mágicas de los corredores convocan un monstruo aleatorio al quedar a la vista y bloquean el paso hasta derrotarlo."
+    }
+   },
+   {
+    "letra": "A",
+    "at": "V10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las puertas mágicas de los corredores convocan un monstruo aleatorio al quedar a la vista y bloquean el paso hasta derrotarlo."
+    }
+   },
+   {
+    "letra": "A",
+    "at": "Z10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las puertas mágicas de los corredores convocan un monstruo aleatorio al quedar a la vista y bloquean el paso hasta derrotarlo."
+    }
+   },
+   {
+    "letra": "C",
+    "at": "D13",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Caballeros No Muertos envueltos en fuego carmesí; al buscar tesoro en cada una de estas cuatro salas se tira 1 dado rojo: 1–3 otorga una Poción de Curación (2 PC) y 4–6 hace surgir un monstruo errante."
+    },
+    "sala": "S12"
+   },
+   {
+    "letra": "A",
+    "at": "M13",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las puertas mágicas de los corredores convocan un monstruo aleatorio al quedar a la vista y bloquean el paso hasta derrotarlo."
+    }
+   },
+   {
+    "letra": "B",
+    "at": "J14",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al abrir cualquiera de las puertas marcadas con B hacia las cámaras occidentales, todas las barreras mágicas restantes desaparecen y los defensores arden con la Llama de Zargon."
+    },
+    "sala": "S18"
+   },
+   {
+    "letra": "D",
+    "at": "C16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En estas estancias aguarda un pergamino de Poción Curativa que puede lanzarse dos veces."
+    },
+    "sala": "S20"
+   },
+   {
+    "letra": "C",
+    "at": "H16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Caballeros No Muertos envueltos en fuego carmesí; al buscar tesoro en cada una de estas cuatro salas se tira 1 dado rojo: 1–3 otorga una Poción de Curación (2 PC) y 4–6 hace surgir un monstruo errante."
+    },
+    "sala": "S17"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "caballero_no_muerto",
+    "cantidad": 4,
+    "stats": {
+     "movimiento": 7,
+     "ataque": 4,
+     "defensa": 4,
+     "cuerpo": 3,
+     "mente": 3
+    }
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 6
+   },
+   {
+    "id": "fellmarak",
+    "cantidad": 1
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "momia",
+    "cantidad": 2
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [
+    "anillo_fortaleza",
+    "anillo_fortaleza",
+    "anillo_fortaleza",
+    "anillo_fortaleza"
+   ],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "jefe_final",
+   "monstruo_errante_especial"
+  ],
+  "momentos": [
+   {
+    "id": "m12_puerta_magica_a",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "Z10"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Guardián de la puerta mágica!",
+    "texto": "Un sello brillante corta el pasillo y materializa un centinela envuelto en ascuas oscuras para impedir vuestro avance.",
+    "mesa": "En tablero físico, extrae al azar una carta de enemigo y sitúa la barrera mágica A hasta derrotarlo.",
+    "imagen": "escena.telor.llama_zargon",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "caballero_no_muerto",
+      "cantidad": 1,
+      "en": "Z10",
+      "tope": 2
+     }
+    ]
+   },
+   {
+    "id": "m12_barreras_caen",
+    "cuando": {
+     "tipo": "puerta",
+     "cualquiera_de": [
+      {
+       "at": "J7",
+       "borde": "N"
+      },
+      {
+       "at": "J14",
+       "borde": "N"
+      }
+     ]
+    },
+    "repite": false,
+    "titulo": "Las barreras se disipan",
+    "texto": "Al ceder la puerta hacia las criptas interiores, todas las barreras mágicas de los pasillos se desvanecen entre chispas carmesíes. Ante vosotros, los guardianes arden con la Llama de Zargon.",
+    "mesa": "Retira todas las puertas mágicas A restantes. Cada monstruo marcado arde con la Llama de Zargon (2 números en 1d6 para salvar el golpe, 1 si recibe Agua Milagrosa).",
+    "imagen": "escena.telor.llama_zargon",
+    "efectos": []
+   },
+   {
+    "id": "m12_cofre_c_noreste",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "H3"
+     ]
+    },
+    "repite": false,
+    "titulo": "Registro en la cripta noreste",
+    "texto": "Entre las armaduras calcinadas de los Caballeros No Muertos tanteáis los rincones de la sala...",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 3,
+        "texto": "Halláis un frasco de Poción de Curación (recupera hasta 2 Puntos de Cuerpo).",
+        "efectos": [
+         {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+           "pocion_curacion_telor"
+          ]
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 6,
+        "texto": "¡Una emboscada entre las llamas! Surge un monstruo errante en la sala.",
+        "efectos": [
+         {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+         },
+         {
+          "tipo": "refuerzos",
+          "kind": "caballero_no_muerto",
+          "cantidad": 1,
+          "en": "H3",
+          "tope": 4
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m12_cofre_c_noroeste",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "D7"
+     ]
+    },
+    "repite": false,
+    "titulo": "Registro en la sala de tortura",
+    "texto": "Registráis entre los hierros ardientes de la cámara del noroeste...",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 3,
+        "texto": "Recuperáis una Poción de Curación intacta de 2 Puntos de Cuerpo.",
+        "efectos": [
+         {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+           "pocion_curacion_telor"
+          ]
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 6,
+        "texto": "¡El fuego aviva a un enemigo oculto en la cámara!",
+        "efectos": [
+         {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+         },
+         {
+          "tipo": "refuerzos",
+          "kind": "caballero_no_muerto",
+          "cantidad": 1,
+          "en": "D7",
+          "tope": 4
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m12_cofre_c_suroeste",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "D13"
+     ]
+    },
+    "repite": false,
+    "titulo": "Registro junto al hogar",
+    "texto": "Buscáis entre los rescoldos de la estancia suroccidental...",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 3,
+        "texto": "Encontráis una Poción de Curación capaz de sanar 2 Puntos de Cuerpo.",
+        "efectos": [
+         {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+           "pocion_curacion_telor"
+          ]
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 6,
+        "texto": "¡Las ascuas despiertan a un centinela errante!",
+        "efectos": [
+         {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+         },
+         {
+          "tipo": "refuerzos",
+          "kind": "caballero_no_muerto",
+          "cantidad": 1,
+          "en": "D13",
+          "tope": 4
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m12_cofre_c_sur",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "H16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Registro en la cámara sur",
+    "texto": "Escudriñáis entre las estanterías sombrías del ala sur...",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 3,
+        "texto": "Halláis una Poción de Curación de 2 Puntos de Cuerpo escondida.",
+        "efectos": [
+         {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+           "pocion_curacion_telor"
+          ]
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 6,
+        "texto": "¡Un monstruo errante salta de entre las sombras!",
+        "efectos": [
+         {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+         },
+         {
+          "tipo": "refuerzos",
+          "kind": "caballero_no_muerto",
+          "cantidad": 1,
+          "en": "H16",
+          "tope": 4
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m12_fellmarak_llama",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "P10"
+     ]
+    },
+    "repite": false,
+    "titulo": "El trono de la Llama",
+    "texto": "En el centro del mausoleo, con el rostro marcado por el metal fundido, Fellmarak canaliza torrentes carmesíes de la Llama de Zargon para librar el duelo definitivo.",
+    "mesa": "Fellmarak roba al azar un hechizo del Terror por turno (sin Invocar Orcos ni Muertos Vivientes); si roba Huida Fugaz muere al instante. Tira 1d6 al ser golpeado.",
+    "imagen": "escena.telor.m12",
+    "efectos": []
+   },
+   {
+    "id": "m12_fin_fellmarak",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "P10"
+    },
+    "repite": false,
+    "titulo": "¡Fellmarak destruido!",
+    "texto": "La Llama de Zargon se vuelve contra el propio Rey Hechicero y lo reduce a cenizas. ¡Regresad a la escalera para celebrar la victoria ante el Consejo de Héroes!",
+    "mesa": null,
+    "imagen": "escena.general.victoria",
+    "efectos": []
+   },
+   {
+    "id": "m12_pergamino_d_noroeste",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "D3"
+     ]
+    },
+    "repite": false,
+    "titulo": "Pergamino curativo doble",
+    "texto": "Tras una losa agrietada de la cripta del noroeste rescatáis un pergamino con el hechizo de Poción Curativa, listo para lanzarse dos veces.",
+    "mesa": "Este pergamino permite lanzar dos veces una cura de Poción Curativa.",
+    "imagen": "escena.telor.m12",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pergamino_hechizo_tesoro"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m12_pergamino_d_suroeste",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "C16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Pergamino curativo doble",
+    "texto": "Entre los alambiques de la cripta del suroeste rescatáis un pergamino que contiene el hechizo de Poción Curativa listo para lanzarse dos veces.",
+    "mesa": "Este pergamino permite lanzar dos veces una cura de Poción Curativa.",
+    "imagen": "escena.telor.m12",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pergamino_hechizo_tesoro"
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.telor.m12",
+   "jefe": "escena.telor.fellmarak",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "fellmarak",
+   "figura": "fellmarak",
+   "at": "P10",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 8,
+    "ataque": 5,
+    "defensa": 4,
+    "cuerpo": 6,
+    "mente": 6,
+    "verificado": true,
+    "fuente": "Carta de monstruo «Fellmarak» (04.2 - La Profecía de Telor. Cartas Bruja y Fellmarak.pdf, PDF solo imagen), transcrita por agy y contrastada a ojo con la carta (24/10/2026); La Profecía de Telor, p. 16-17 del PDF"
+   }
+  },
+  "monstruo_errante": {
+   "id": "caballero_no_muerto"
+  }
+ },
+ "texto": {
+  "historia": "Pese a perder la Corona del Hechicero, Fellmarak recibe de Zargon una última bendición oscura: la Llama de Zargon, que envuelve en fuego rojo sangre a sus caballeros no muertos dentro del mausoleo de Gurrok Cairn.",
+  "pergamino": "Mentor celebra que la corona haya sido destruida, pero el Loretome revela un último peligro: Zargon ha otorgado a Fellmarak el poder de invocar siervos con su Llama maldita bajo Gurrok Cairn. Llevad agua curativa y acabad con su venganza de una vez por todas.",
+  "notas": {
+   "A": "Las puertas mágicas de los corredores convocan un monstruo aleatorio al quedar a la vista y bloquean el paso hasta derrotarlo.",
+   "B": "Al abrir cualquiera de las puertas marcadas con B hacia las cámaras occidentales, todas las barreras mágicas restantes desaparecen y los defensores arden con la Llama de Zargon.",
+   "C": "Caballeros No Muertos envueltos en fuego carmesí; al buscar tesoro en cada una de estas cuatro salas se tira 1 dado rojo: 1–3 otorga una Poción de Curación (2 PC) y 4–6 hace surgir un monstruo errante.",
+   "D": "En estas estancias aguarda un pergamino de Poción Curativa que puede lanzarse dos veces.",
+   "E": "Fellmarak canaliza la Llama de Zargon y cada turno roba al azar un hechizo del Terror (salvo Invocar Orcos e Invocar Muertos Vivientes); si saca Huida Fugaz, queda destruido al instante.",
+   "X": "Posición central desde la que Fellmarak dirige el ritual de la Llama de Zargon."
+  },
+  "reglas_especiales": "Llama de Zargon: las criaturas invocadas con ella carecen de Puntos de Cuerpo; al recibir impacto, Zargon elige dos números en 1 dado rojo para salvarlas (o uno solo si fueron rociadas con Agua Milagrosa o Agua Bendita). Al morir Fellmarak y salir por la escalera, el Consejo de Héroes entrega un Anillo de Fortaleza (+1 PC) a cada campeón.",
+  "cierre": "Consumido finalmente por la llama oscura que trató de dominar, Fellmarak se desvanece para siempre. Los héroes regresan triunfantes al Gran Salón del Consejo."
+ },
+ "avisos": [
+  "Llama de Zargon: la salvación de criaturas con 2 números de 1 dado rojo (o 1 número tras recibir Agua Milagrosa/Agua Bendita) se resuelve manualmente en la mesa.",
+  "Nota A: las puertas mágicas del pasillo este invocan un guardián al acercarse (en la app se despliega un Caballero No Muerto en Z10); en mesa el jugador roba carta aleatoria de monstruo y coloca la barrera hasta derrotarlo.",
+  "Nota E: el robo aleatorio de hechizos del Terror de Fellmarak (destruyéndose si sale Huida Fugaz) se realiza en la mesa; monstruo errante en mesa se roba al azar.",
+  "miniaturas pendientes (sin fichero): fellmarak_pnj"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "telor_m13_la_llama_de_zargon",
+  "resumen": "Batalla final en Gurrok Cairn contra Fellmarak y los Caballeros No Muertos protegidos por la Llama de Zargon para librar al Reino de la profecía.",
+  "fuente": {
+   "pdf": "04.1 - La Profecía De Telor - Libro de Misiones.pdf",
+   "paginas": "17"
+  }
+ }
+}

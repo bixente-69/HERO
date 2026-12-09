@@ -1,0 +1,165 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 5,
+  "ficha": "telor_06",
+  "historia_id": "telor_m06_las_ruinas_del_templo_de_gilgarreth",
+  "titulo": "Las Ruinas del Templo de Gilgarreth",
+  "lugar": "Templo en ruinas de Gilgarreth",
+  "rol": "climax",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Resistir el engaño mental de Melar en el templo en ruinas y abrir paso hasta la puerta de salida al oeste.",
+    "donde": "A10"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "N1",
+    "borde": "N"
+  },
+  "salida": {
+    "at": "A10",
+    "borde": "W"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_trampa": {
+        "at": "M2",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "N4",
+        "kind": "trampa_bloque_movedizo"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "orco",
+  "dificultad": "media",
+  "texto": {
+    "historia": "La visión sobre la hoguera no pertenecía a Mentor sino a Melar, que intenta atraer al portador hacia una trampa para apoderarse de su mente y buscar la Corona del Hechicero dentro del santuario derruido.",
+    "pergamino": "Acampáis al caer la noche junto a los pilares quebrados de Gilgarreth. Una silueta pálida surge sobre las brasas imitando la voz de Mentor para instaros a cruzar la Puerta Bruja en pos de la Corona del Hechicero y dejar que el dueño del talismán guíe cada paso.",
+    "notas": {
+      "1": "Primer punto del recorrido compulsivo de Syrus siguiendo la falsa voz que imita a Mentor.",
+      "2": "Segundo hito del trayecto hacia el este mientras la influencia del colgante arrastra los pasos del mago.",
+      "3": "En el corredor oriental, la voz apremia a Syrus asegurando que ya está muy cerca y lo obliga a correr sin descanso.",
+      "4": "En el tramo final del pasillo sur, Melar se descubre; Syrus tira 2 dados rojos para avanzar hacia la puerta meridional, rompe el dominio mental y suma 1 Punto de Mente."
+    },
+    "reglas_especiales": "La Puerta Bruja secreta por la que entráis queda cerrada tras el último héroe, obligando a escapar por la salida oeste. La falsa guía arrastra a Syrus por los hitos 1 a 4 hasta que el mago descubre el ardid y quiebra el dominio del espíritu maligno.",
+    "cierre": "Tras expulsar la voz engañosa de su mente y abrirse paso entre las ruinas, el grupo escapa de Gilgarreth decidido a regresar junto al verdadero Mentor."
+  },
+  "resumen": "Travesía bajo el engaño psíquico de Melar en las ruinas del Templo de Gilgarreth hasta romper su dominio mental y escapar por la puerta occidental.",
+  "pendientes": [
+    "Posesión de los 3 primeros turnos (9 casillas fijas de Syrus siguiendo los marcadores 1–4) y el impulso de 2 dados rojos en X19 (marcador 4): la app no fuerza el movimiento automático de un héroe concreto por turno; se narra en los puntos clave del recorrido y el +1 Punto de Mente se anota en la mesa.",
+    "La Puerta Bruja de entrada (N1 norte) no permite regresar al estar configurada solo como entrada."
+  ],
+  "fuente": {
+    "pdf": "04.1 - La Profecía De Telor - Libro de Misiones.pdf",
+    "paginas": "9"
+  },
+  "imagenes": {
+    "entrada": "escena.telor.m05",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m05_puerta_bruja_cerrada",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "N2",
+          "M2",
+          "M3",
+          "N3",
+          "M4",
+          "N4"
+        ]
+      },
+      "repite": false,
+      "titulo": "La Puerta Bruja se cierra",
+      "texto": "El resplandor azul de la entrada secreta se extingue tras vuestros pasos y la piedra vuelve a soldarse. Solo queda una salida: atravesar el templo hasta el portón principal del oeste.",
+      "mesa": null,
+      "imagen": "escena.telor.m05",
+      "efectos": []
+    },
+    {
+      "id": "m05_llamada_enganosa",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "M6",
+          "N6",
+          "N7"
+        ]
+      },
+      "repite": false,
+      "titulo": "Una voz que no es Mentor",
+      "texto": "Un susurro firme resuena en la cabeza de Syrus: «Por aquí». Algo en la cadencia de la orden suena demasiado frío, pero el talismán lo empuja hacia el corredor del este.",
+      "mesa": null,
+      "imagen": "escena.telor.hoguera_gilgarreth",
+      "efectos": []
+    },
+    {
+      "id": "m05_carrera_compulsiva",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Z11",
+          "Z12",
+          "Z13"
+        ]
+      },
+      "repite": false,
+      "titulo": "Impulso irrefrenable",
+      "texto": "«Ya casi estoy allí. ¡Muévete deprisa!» El colgante arde sobre el pecho de Syrus y sus pies aceleran por la galería oriental como si otra voluntad tirase de sus riendas.",
+      "mesa": null,
+      "imagen": "escena.telor.talisman",
+      "efectos": []
+    },
+    {
+      "id": "m05_ruptura_dominio",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "X19",
+          "W19",
+          "V19",
+          "U19"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Es la voz de Melar!",
+      "texto": "«¡Ríndete, no puedes detenerme!» Al oír la carcajada cruel, el engaño cae en pedazos: no era Mentor quien os guiaba. Syrus concentra toda su voluntad, expulsa a Melar de sus pensamientos y recupera el control.",
+      "mesa": "Syrus gana 1 Punto de Mente. En tablero físico, tira 2 dados rojos y avanza esas casillas hacia la puerta de las salas del sur.",
+      "imagen": "escena.telor.m05",
+      "efectos": []
+    },
+    {
+      "id": "m05_guardianes_templo",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "C12",
+          "C13"
+        ]
+      },
+      "repite": false,
+      "titulo": "Última guardia del santuario",
+      "texto": "Frente al pasillo de salida, un Guerrero del Terror y su patrulla cierran el acceso final. Superad esta última sala para escapar de Gilgarreth.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    }
+  ]
+}
