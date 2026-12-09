@@ -26,7 +26,7 @@ export function humanizar(id) {
 
 // URL (relativa al servidor) de un fichero de catálogo, o null si no hay ruta.
 export function urlCatalogo(ruta) {
-  return typeof ruta === 'string' && ruta.trim() ? `D:/Git/HERO/catalogos/${ruta.replace(/^\/+/u, '')}` : null;
+  return typeof ruta === 'string' && ruta.trim() ? `/HERO/catalogos/${ruta.replace(/^\/+/u, '')}` : null;
 }
 
 // Valor de una entrada en una sola línea legible (para la ficha). `textos` (opcional): cómo se llama cada opción para el jugador.

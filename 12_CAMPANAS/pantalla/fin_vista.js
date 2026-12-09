@@ -82,7 +82,7 @@ function resolverUrlImagen(ruta, contexto = {}) {
   if (typeof contexto.ctx?.urlImagen === 'function') return contexto.ctx.urlImagen(ruta);
   if (typeof contexto.opciones?.urlImagen === 'function') return contexto.opciones.urlImagen(ruta);
   const limpia = ruta.replace(/^\/+/, '');
-  return `D:/Git/HERO/catalogos/${limpia}`;
+  return `/HERO/catalogos/${limpia}`;
 }
 
 /**

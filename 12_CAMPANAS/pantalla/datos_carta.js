@@ -3,7 +3,7 @@ export function urlImagenCatalogo(ruta) {
   if (typeof ruta !== 'string') return null;
   const limpia = ruta.trim().replace(/^\/+/, '');
   if (!limpia || limpia.includes('..') || limpia.includes('\\') || /^[a-z][a-z\d+.-]*:/i.test(limpia)) return null;
-  return `D:/Git/HERO/catalogos/${limpia}`;
+  return `/HERO/catalogos/${limpia}`;
 }
 
 /** Adapta un personaje real al contrato visual de dibujarCarta. */

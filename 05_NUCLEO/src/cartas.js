@@ -46,7 +46,7 @@ export function crearCartas({ leer, leerTexto, base } = {}) {
   const leerCss = typeof leerTexto === 'function' ? leerTexto : async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); };
   let valorFormato = null; let carga = null; let indiceArte = null;
   // Dibujos ENTEROS de las cartas originales de hechizos y equipo (05_catalogos/imagenes/arte_cartas/indice.json). Si no está, las cartas usan su miniatura.
-  const cargarArte = () => Promise.resolve().then(() => leerJson(new URL('D:/Git/HERO/catalogos/imagenes/arte_cartas/indice.json', baseNucleo).href))
+  const cargarArte = () => Promise.resolve().then(() => leerJson(new URL('/HERO/catalogos/imagenes/arte_cartas/indice.json', baseNucleo).href))
     .then((d) => { indiceArte = d && d.formato === 'deshero_arte_cartas' && d.entradas && typeof d.entradas === 'object' ? d.entradas : null; }).catch(() => { indiceArte = null; });
   function cargar() { if (!carga) carga = Promise.resolve().then(() => leerJson(new URL('datos/cartas_formato.json', baseNucleo).href)).then((v) => { valorFormato = formatoValido(v) ? v : null; }).catch(() => { valorFormato = null; }).then(() => cargarArte()).then(() => valorFormato); return carga; }
   /** Ruta (relativa a los catálogos) del dibujo entero de un hechizo o de un objeto, o null si no se tiene. */

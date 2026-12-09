@@ -196,6 +196,21 @@
     "at": "N1",
     "edge": "N",
     "type": "open"
+   },
+   {
+    "at": "B5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Y10",
+    "edge": "N",
+    "type": "open"
    }
   ],
   "stairs": {

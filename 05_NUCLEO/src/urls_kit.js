@@ -7,11 +7,11 @@ export function marca(ruta) {
 }
 
 export function miniatura(id) {
-    return `D:/Git/HERO/catalogos/miniaturas/${segmento(id)}.png`;
+    return `/HERO/catalogos/miniaturas/${segmento(id)}.png`;
 }
 
 export function icono(nombre) {
-    return `D:/Git/HERO/generador/icons/${segmento(nombre)}.png`;
+    return `/HERO/generador/icons/${segmento(nombre)}.png`;
 }
 
 export const urlsKit = Object.freeze({ marca, miniatura, icono });

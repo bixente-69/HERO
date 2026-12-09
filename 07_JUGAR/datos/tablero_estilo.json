@@ -1,8 +1,8 @@
 {
   "version": 1,
   "fuente": "DESHERO KIT/04_generador_mapas (maprender.py + icons/), leído por herramientas/generar_estilo_tablero.py",
-  "ruta_iconos": "D:/Git/HERO/generador/icons/",
-  "ruta_catalogos": "D:/Git/HERO/catalogos/",
+  "ruta_iconos": "/HERO/generador/icons/",
+  "ruta_catalogos": "/HERO/catalogos/",
   "columnas": 26,
   "filas": 19,
   "iconos": [

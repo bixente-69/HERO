@@ -19,7 +19,7 @@ export function urlImagen(ruta) {
   const limpia = ruta.replace(/^\/+/, '');
   if (limpia.length === 0) return null;
   if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(limpia)) return null;
-  return `D:/Git/HERO/catalogos/${limpia}`;
+  return `/HERO/catalogos/${limpia}`;
 }
 
 export async function iniciar(api, opciones = {}) {

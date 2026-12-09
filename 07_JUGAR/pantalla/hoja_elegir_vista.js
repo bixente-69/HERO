@@ -755,7 +755,7 @@ function resolverUrlMiniatura(archivoMin, opciones = {}) {
   }
   if (!url && archivoMin) {
     const nomArch = String(archivoMin).replace(/^(\/?catalogos\/)?(miniaturas\/)?/, '');
-    url = `D:/Git/HERO/catalogos/miniaturas/${nomArch}`;
+    url = `/HERO/catalogos/miniaturas/${nomArch}`;
   }
   return url;
 }
@@ -842,7 +842,7 @@ function crearContenedorMiniaturaObjetivo(doc, nombre, archivoMin, optsExtra = {
   }
   if (!url && archivoMin) {
     const nomArch = String(archivoMin).replace(/^(\/?catalogos\/)?(miniaturas\/)?/, '');
-    url = `D:/Git/HERO/catalogos/miniaturas/${nomArch}`;
+    url = `/HERO/catalogos/miniaturas/${nomArch}`;
   }
 
   if (url) {

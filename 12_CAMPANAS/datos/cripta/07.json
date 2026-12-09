@@ -23,7 +23,29 @@
     "borde": "N"
   },
   "transporte": null,
-  "cambios_mapa": [],
+  "cambios_mapa": [
+    {
+      "poner_puerta": {
+        "at": "B5",
+        "borde": "W",
+        "tipo": "open"
+      }
+    },
+    {
+      "poner_puerta": {
+        "at": "J5",
+        "borde": "W",
+        "tipo": "open"
+      }
+    },
+    {
+      "poner_puerta": {
+        "at": "Y10",
+        "borde": "N",
+        "tipo": "open"
+      }
+    }
+  ],
   "imagenes": {
     "entrada": "escena.cripta.m07",
     "jefe": null,

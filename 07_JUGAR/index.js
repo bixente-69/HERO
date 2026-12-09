@@ -167,9 +167,9 @@ async function arrancar(api, opciones) {
     modoDadosPorDefecto: api?.ajustes?.obtener?.()?.dados_heroes === 'app' ? 'app' : 'mesa',
     navegar: api?.navegar ? (areaDestino) => api.navegar(areaDestino) : undefined,
     // A8a: las imágenes del kit (catálogo e iconos del generador) las sirve 05_NUCLEO/servidor.mjs en solo lectura.
-    urlMiniatura: (ruta) => urlDelKit(estiloTablero?.ruta_catalogos ?? 'D:/Git/HERO/catalogos/', ruta),
+    urlMiniatura: (ruta) => urlDelKit(estiloTablero?.ruta_catalogos ?? '/HERO/catalogos/', ruta),
     urlIcono: (nombre) => (typeof nombre === 'string' && Array.isArray(estiloTablero?.iconos) && estiloTablero.iconos.includes(nombre)
-      ? `${estiloTablero.ruta_iconos ?? 'D:/Git/HERO/generador/icons/'}${nombre}.png` : null),
+      ? `${estiloTablero.ruta_iconos ?? '/HERO/generador/icons/'}${nombre}.png` : null),
     estiloTablero: estiloTablero ?? null,
     frases,
     titulos,

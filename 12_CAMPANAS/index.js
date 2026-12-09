@@ -110,7 +110,7 @@ export function montar(raiz, ctx) {
         if (typeof ref === 'string' && (ref.startsWith('/') || ref.startsWith('http'))) return ref;
         const texto = String(ref).trim().replace(/^\/+/, '');
         if (!texto || texto.includes('..') || texto.includes('\\')) return null;
-        if (/^(?:miniaturas|imagenes)\//i.test(texto)) return `D:/Git/HERO/catalogos/${texto}`;
+        if (/^(?:miniaturas|imagenes)\//i.test(texto)) return `/HERO/catalogos/${texto}`;
         const limpio = texto.replace(/\.png$/i, '');
         return urlsKit.miniatura(limpio);
       });
