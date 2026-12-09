@@ -637,6 +637,21 @@
     "mesa": null,
     "imagen": "escena.general.mazmorra",
     "efectos": []
+   },
+   {
+    "id": "m01_pista_salida",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "O7"
+     ]
+    },
+    "repite": false,
+    "titulo": "Un pasillo sin salida",
+    "texto": "El pasillo muere contra la roca, pero una corriente de aire frío se cuela por las juntas de la pared del fondo. Aquí la piedra esconde algo.",
+    "mesa": "Pista: buscad puertas secretas desde este pasillo; por aquí sigue el camino hacia la salida.",
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
    }
   ],
   "imagenes": {

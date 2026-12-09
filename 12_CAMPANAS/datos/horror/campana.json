@@ -1,0 +1,22 @@
+{
+ "formato": "deshero_libro_original_campana",
+ "version": 1,
+ "id": "horror",
+ "titulo": "El Horror Congelado",
+ "relato": "Regresas al norte tras forjar tu nombre en las Tierras del Sur, pero los ancianos del clan te aguardan con el rostro sombrío junto al fuego. Un enemigo ancestral al que todos creían vencido para siempre ha despertado bajo la nieve: el Horror Congelado ha respondido al llamamiento de Zargon y ha vuelto a ocupar su trono helado en lo más hondo de la Montaña de Hielo. Desde allí empuña el Cetro de la Majestad Glacial, un artefacto oscuro con el que pretende sepultar las Tierras del Norte y el Reino entero bajo un invierno eterno. Antes de guiar a tus compañeros Galaden, Kehli y Syrus contra la fortaleza, deberás demostrar tu temple en tres duras pruebas en solitario. Solo cuando hayas superado esos desafíos marcharéis juntos a destruir el Cetro y acabar para siempre con el tirano de escarcha.",
+ "epilogo": "Con la caída del Horror Congelado en su cámara del trono, la ventisca maligna se disipa sobre la Montaña de Hielo y el Reino queda a salvo de una helada devastadora. Los ancianos de la tribu cumplen su palabra y recompensan al grupo con mil monedas de oro para cada aventurero, celebrando un gran festín nocturno repleto de música, cánticos y relatos de vuestra gesta. Sin embargo, la calma no será eterna: el influjo de Zargon sigue extendiéndose por otras fronteras lejanas y la sombra del mal podría regresar algún día. Por esta noche, los cuatro héroes alzan sus copas como salvadores del norte antes de que el deber vuelva a reclamar su acero.",
+ "villano": "horror_congelado",
+ "dificultad": "dificil",
+ "heroes_sugeridos": [
+  "brynn",
+  "galaden",
+  "kehli",
+  "syrus"
+ ],
+ "corpus_prefijo": "horror",
+ "imagenes": {
+  "portada": "escena.horror.portada",
+  "prologo": "escena.horror.consejo",
+  "epilogo": "escena.horror.epilogo"
+ }
+}

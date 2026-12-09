@@ -1,0 +1,376 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 7,
+  "ficha": "horror_07",
+  "historia_id": "horror_m07_los_salones_de_kelvinos",
+  "titulo": "Los Salones de Kelvinos",
+  "lugar": "Salones de Kelvinos, Montaña de Hielo",
+  "rol": "climax",
+  "tipo_objetivo": "matar_jefe",
+  "objetivo": {
+    "descripcion": "Localiza los Salones de Kelvinos, derrota al antiguo héroe alzado de entre los muertos y sal por la puerta de madera.",
+    "donde": "O15"
+  },
+  "jefe": {
+    "id": "kelvinos",
+    "figura_kind": "kelvinos",
+    "at": "O15",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A10",
+    "borde": "W"
+  },
+  "salida": {
+    "at": "Z19",
+    "borde": "E"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "poner_monstruo": {
+        "at": "O15",
+        "kind": "kelvinos"
+      }
+    },
+    {
+      "poner_mueble": {
+        "kind": "cofre",
+        "at": "I4"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "yeti",
+  "dificultad": "dificil",
+  "imagenes": {
+    "entrada": "escena.horror.m07",
+    "jefe": "escena.horror.kelvinos",
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Siglos atrás, el legendario bárbaro Kelvinos expulsó al Horror Congelado de esta misma montaña, pero jamás regresó con vida de la contienda. Ahora los rumores afirman que camina de nuevo entre nieblas ilusorias, reducido a un esclavo no muerto de su antiguo enemigo.",
+    "pergamino": "Escuchad la historia de Kelvinos, el poderoso guerrero que hace siglos derrotó al Horror Congelado y puso fin a su reinado en la Montaña de Hielo. Jamás volvió de aquella batalla y su cuerpo nunca fue hallado. Dicen que hoy vaga por estas cámaras como un muerto viviente sometido al Terror. Entrad por la puerta de hierro, otorgadle descanso y hallad la salida de madera.",
+    "notas": {
+      "A": "Quien registre por primera vez esta Bóveda de Hielo recoge 500 monedas de oro en el cofre.",
+      "B": "Quien registre este aposento encuentra dos pociones curativas de 4 puntos corporales cada una dentro del cofre.",
+      "C": "Kelvinos, antiguo campeón caído (movimiento 5, ataque 4, defensa 4, 4 puntos corporales y 0 mentales), custodia esta cámara. El primer héroe que busque tesoros aquí halla el Amuleto del Norte en el cofre.",
+      "D": "En la Habitación de la Niebla Viviente, las sombras y vapores confunden a los combatientes: cada vez que un héroe ataque, tira primero 1 dado de combate y solo acierta a un monstruo real si sale un escudo blanco."
+    },
+    "reglas_especiales": "Monstruo errante del libro: 2 yetis. En la Bóveda de Hielo (nota A), cada turno terminado en la sala tira 1 dado rojo (1-3 = 1 daño). En la Niebla Viviente (nota D), antes de cada ataque de héroe tira 1 dado de combate en mesa y solo ataca si sale escudo blanco. Aplica también el abrazo del yeti en mesa.",
+    "cierre": "Al desplomarse Kelvinos en silencio, su alma encuentra al fin reposo y el Amuleto del Norte vuelve a manos dignas. El grupo abandona los salones brumosos por la puerta de madera, cada vez más cerca del Cetro Glacial."
+  },
+  "resumen": "Incursión en las cámaras sepulcrales de Kelvinos para atravesar una bóveda helada, combatir entre la niebla ilusoria, derrotar al campeón caído y recuperar el Amuleto del Norte.",
+  "pendientes": [
+    "Monstruo errante del libro: 2 yetis por aparición.",
+    "Habitación de la Niebla Viviente (nota D): el dado de combate previo a cada ataque para distinguir ilusión de monstruo real se resuelve en mesa.",
+    "Abrazo del yeti (2 daños por turno hasta abatirlo), ataque doble del oso polar de guerra y hurto del gremlin de hielo."
+  ],
+  "fuente": {
+    "pdf": "08.1 - El Horror Congelado - Libro de Misiones.pdf",
+    "paginas": "14"
+  },
+  "momentos": [
+    {
+      "id": "m07_boveda_a",
+      "cuando": {
+        "tipo": "fin_turno_en",
+        "casillas": [
+          "F2",
+          "G2",
+          "H2",
+          "I2",
+          "F3",
+          "G3",
+          "H3",
+          "I3",
+          "F4",
+          "G4",
+          "H4",
+          "I4"
+        ]
+      },
+      "repite": true,
+      "titulo": "Bóveda de hielo",
+      "texto": "Una helada implacable se condensa en la estancia, entumeciendo los dedos y la respiración de quien permanece en ella.",
+      "mesa": "Al terminar el turno en la Bóveda de Hielo, con 1 a 3 en el dado rojo el héroe pierde 1 punto corporal (salvo inmunidad por artefacto).",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "azar",
+          "dados_rojos": 1,
+          "tabla": [
+            {
+              "de": 1,
+              "a": 3,
+              "texto": "El frío extremo muerde al héroe causándole una herida por congelación.",
+              "efectos": [
+                {
+                  "tipo": "dano",
+                  "puntos": 1,
+                  "a": "heroe"
+                }
+              ]
+            },
+            {
+              "de": 4,
+              "a": 6,
+              "texto": "El aventurero soporta el viento helado sin sufrir daños.",
+              "efectos": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_cofre_a",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "I3",
+          "F2",
+          "G2"
+        ]
+      },
+      "repite": false,
+      "titulo": "Tesoro de la bóveda",
+      "texto": "Bajo una costra de escarcha dentro del cofre relucen quinientas monedas de oro antiguo.",
+      "mesa": "Repartid las 500 monedas de oro entre los héroes supervivientes.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 500,
+          "repartir": true,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m07_cofre_b",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "J17",
+          "J18",
+          "K17"
+        ]
+      },
+      "repite": false,
+      "titulo": "Pociones en el cofre",
+      "texto": "Envueltas en pieles secas dentro del arcón reposan dos pociones curativas listas para usar.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_curativa",
+            "pocion_curativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_kelvinos_avistado",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "O15",
+          "P14"
+        ]
+      },
+      "repite": false,
+      "titulo": "El campeón caído",
+      "texto": "Entre jirones de escarcha se yergue Kelvinos, el legendario guerrero del norte, ahora con la piel lívida y ojos vacíos sometidos al Horror Congelado.",
+      "mesa": null,
+      "imagen": "escena.horror.kelvinos",
+      "efectos": []
+    },
+    {
+      "id": "m07_cofre_c",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "P14",
+          "R14",
+          "O15"
+        ]
+      },
+      "repite": false,
+      "titulo": "El Amuleto del Norte",
+      "texto": "En el cofre de los salones de Kelvinos brilla una reliquia sagrada de la tribu: el Amuleto del Norte, forjado para el guerrero del clan.",
+      "mesa": "Solo Brynn puede portar el Amuleto del Norte (+2 puntos corporales y +1 mental permanentes).",
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "amuleto_norte"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_niebla_d",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "W13",
+          "V12",
+          "X12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Niebla Viviente",
+      "texto": "Una bruma densa y cambiante inunda la cámara, multiplicando las siluetas enemigas en espejismos imposibles de distinguir a simple vista.",
+      "mesa": "En la Niebla Viviente, antes de cada ataque tira 1 dado de combate: solo golpeas a un enemigo real si sale escudo blanco.",
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "r_errante_d1",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "D1"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "yeti",
+          "cantidad": 2,
+          "en": "D1"
+        }
+      ]
+    },
+    {
+      "id": "r_errante_z1",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Z1"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "yeti",
+          "cantidad": 2,
+          "en": "Z1"
+        }
+      ]
+    },
+    {
+      "id": "r_errante_j19",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "J19"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "yeti",
+          "cantidad": 2,
+          "en": "J19"
+        }
+      ]
+    },
+    {
+      "id": "r_hielo",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "P3",
+          "Q3",
+          "O4",
+          "P4",
+          "K9",
+          "L9",
+          "K10",
+          "L10",
+          "K11",
+          "L11"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hielo resbaladizo",
+      "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
+      "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
+      "imagen": "escena.horror.cornisa",
+      "efectos": []
+    },
+    {
+      "id": "r_rio",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "J16",
+          "K16",
+          "L16"
+        ]
+      },
+      "repite": true,
+      "titulo": "Río helado",
+      "texto": "Metes las piernas en un arroyo de agua casi congelada. El frío te muerde hasta los huesos.",
+      "mesa": "En el río cada casilla cuenta como 2: avanza la mitad mientras estés dentro. A los monstruos no les afecta.",
+      "imagen": "escena.horror.cornisa",
+      "efectos": [
+        {
+          "tipo": "azar",
+          "dados_rojos": 1,
+          "tabla": [
+            {
+              "de": 1,
+              "a": 2,
+              "texto": "El frío te hace daño: pierdes 1 punto de cuerpo.",
+              "efectos": [
+                {
+                  "tipo": "dano",
+                  "puntos": 1,
+                  "a": "heroe"
+                }
+              ]
+            },
+            {
+              "de": 3,
+              "a": 6,
+              "texto": "Aguantas la helada sin hacerte nada.",
+              "efectos": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

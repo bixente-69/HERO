@@ -1,0 +1,463 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 6,
+  "ficha": "horror_06",
+  "historia_id": "horror_m06_el_camino_congelado",
+  "titulo": "El Camino Congelado",
+  "lugar": "Pasillos olvidados, Montaña de Hielo",
+  "rol": "climax",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Recorre los pasillos olvidados bajo la Montaña de Hielo hasta encontrar la puerta de salida de madera.",
+    "donde": "A1"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "Z1",
+    "borde": "E"
+  },
+  "salida": {
+    "at": "A1",
+    "borde": "W"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "quitar_trampa": "J10"
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "guerrero_terror",
+  "dificultad": "media",
+  "imagenes": {
+    "entrada": "escena.horror.m06",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Tras dejar atrás el dominio de Vilor, los héroes penetran en una red de corredores olvidados durante centurias. La escarcha y los carámbanos cubren viejas armerías ahora tomadas por guerreros acorazados y bestias del norte que defienden el paso hacia los salones centrales.",
+    "pergamino": "Ese umbral de hierro da paso a unas galerías que permanecieron desiertas durante siglos. Hoy vuelven a bullir con las inmundas criaturas del Terror que se agrupan para cerrar el camino. Debéis abrir paso entre sus filas y dar con la puerta de salida de madera si queréis alcanzar el corazón de la Montaña de Hielo.",
+    "notas": {
+      "A": "Al registrar por primera vez este aposento se obtienen una espada larga, un pergamino de hechizo al azar y 120 monedas de oro.",
+      "B": "Quien registre primero esta sala halla una coraza intacta en el estante de armas.",
+      "C": "Quien inspeccione primero el cofre de esta cámara halla una poción curativa (hasta 4 puntos corporales) junto a 250 monedas de oro.",
+      "D": "Al buscar tesoros por primera vez aquí, se encuentran una ballesta y una gema valorada en 300 monedas de oro.",
+      "E": "El primer héroe que registre esta sala descubre dos pergaminos de hechizo ocultos.",
+      "F": "El cofre de esta bóveda de hielo esconde una trampa de gas tóxico sin tesoro alguno: si se busca sin desarmarla, todos los héroes de la sala pierden 2 puntos corporales. Además, la sala actúa como bóveda de hielo.",
+      "G": "Esta cámara contiene una cornisa de hielo resbaladiza sobre una grieta profunda."
+    },
+    "reglas_especiales": "Monstruo errante del libro: 2 Guerreros del Terror. En la Bóveda de Hielo (nota F), al terminar cada turno en la sala se tira 1 dado rojo (con 1-3 se sufre 1 punto de daño). En la Cornisa de Hielo (nota G), al terminar turno se tira 1 dado rojo (con 1 se sufre 1 punto de daño; en mesa física doble escudo negro precipita al abismo). El río helado cuesta doble movimiento.",
+    "cierre": "Abriéndose paso entre gas venenoso, armerías saqueadas y cornisas traicioneras, la compañía alcanza al fin la salida de madera hacia los salones más antiguos de la montaña."
+  },
+  "resumen": "Travesía grupal por antiguos pasillos olvidados bajo la Montaña de Hielo, sorteando una bóveda gélida, un cofre de gas tóxico y una cornisa resbaladiza hasta la salida.",
+  "pendientes": [
+    "Monstruo errante del libro: 2 Guerreros del Terror por aparición.",
+    "Trampa de gas tóxico del cofre F: aplica 2 de daño a todos los héroes de la sala al buscar tesoro al no existir trampa previa en la ficha.",
+    "Caída mortal por doble escudo negro en la Cornisa de Hielo (nota G) y coste doble de movimiento con daño por frío en el Río Helado: aplicar en mesa.",
+    "Reglas de abrazo del yeti, doble ataque del oso polar de guerra y hurto del gremlin de hielo."
+  ],
+  "fuente": {
+    "pdf": "08.1 - El Horror Congelado - Libro de Misiones.pdf",
+    "paginas": "13"
+  },
+  "momentos": [
+    {
+      "id": "m06_tesoro_a",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T17",
+          "S16",
+          "U17"
+        ]
+      },
+      "repite": false,
+      "titulo": "Botín en la cámara sur",
+      "texto": "Entre la escarcha acumulada en el suelo aparecen ciento veinte monedas de oro, una espada larga de acero templado y un pergamino arcano.",
+      "mesa": "Repartid las 120 monedas entre los héroes vivos y robad un pergamino de hechizo al azar.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 120,
+          "repartir": true,
+          "objetos": [
+            "espada_larga",
+            "pergamino_hechizo_artefactos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_armero_b",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G3",
+          "F2",
+          "H3"
+        ]
+      },
+      "repite": false,
+      "titulo": "Coraza olvidada",
+      "texto": "Colgada del estante de armas reluce una pesada coraza de hierro apenas tocada por el óxido.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "coraza"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_cofre_c",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "B2",
+          "B3",
+          "C3"
+        ]
+      },
+      "repite": false,
+      "titulo": "Cofre del rincón norte",
+      "texto": "El cofre guarda doscientas cincuenta monedas de oro junto a un vial rojo de poción curativa.",
+      "mesa": "Repartid las 250 monedas de oro entre los héroes vivos.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 250,
+          "repartir": true,
+          "objetos": [
+            "pocion_curativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_tumba_d",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "B5",
+          "B6",
+          "D7"
+        ]
+      },
+      "repite": false,
+      "titulo": "Ballesta y gema preciosa",
+      "texto": "Sobre la lápida descansan una ballesta bien engrasada y una gema azulada tallada que vale trescientas monedas de oro.",
+      "mesa": "Repartid el valor de la gema (300 monedas de oro) entre los héroes supervivientes.",
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 300,
+          "repartir": true,
+          "objetos": [
+            "ballesta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_mesa_e",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "E17",
+          "B17",
+          "C16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Doble hallazgo arcano",
+      "texto": "Bajo los utensilios de brujería de la mesa se esconden dos antiguos pergaminos de hechizo sellados.",
+      "mesa": "Robad dos pergaminos de hechizo al azar del mazo de la expansión y anotadlos.",
+      "imagen": null,
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pergamino_hechizo_artefactos",
+            "pergamino_hechizo_artefactos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_boveda_f",
+      "cuando": {
+        "tipo": "fin_turno_en",
+        "casillas": [
+          "H11",
+          "I11",
+          "H12",
+          "I12",
+          "H13",
+          "I13"
+        ]
+      },
+      "repite": true,
+      "titulo": "Bóveda de hielo",
+      "texto": "Un frío punzante cala hasta los huesos dentro de esta cámara sellada por la escarcha.",
+      "mesa": "Al acabar el turno en la Bóveda de Hielo, con 1 a 3 en el dado rojo el héroe pierde 1 punto corporal (salvo inmunidad por artefacto).",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "azar",
+          "dados_rojos": 1,
+          "tabla": [
+            {
+              "de": 1,
+              "a": 3,
+              "texto": "El aire gélido muerde la carne del aventurero.",
+              "efectos": [
+                {
+                  "tipo": "dano",
+                  "puntos": 1,
+                  "a": "heroe"
+                }
+              ]
+            },
+            {
+              "de": 4,
+              "a": 6,
+              "texto": "El héroe resiste la helada sin sufrir daño.",
+              "efectos": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_cofre_gas_f",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "I13",
+          "I12",
+          "H12"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Nube de gas tóxico!",
+      "texto": "Al levantar la tapa del arcón vacío, un silbido escapa de su interior y una niebla verdosa envuelve a todos los presentes en la sala.",
+      "mesa": null,
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 2,
+          "a": "sala"
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m06_cornisa_g",
+      "cuando": {
+        "tipo": "fin_turno_en",
+        "casillas": [
+          "J14",
+          "K14",
+          "L14",
+          "J15",
+          "K15",
+          "L15",
+          "J16",
+          "K16",
+          "L16",
+          "J17",
+          "K17",
+          "L17",
+          "J18",
+          "K18",
+          "L18"
+        ]
+      },
+      "repite": true,
+      "titulo": "Cornisa de hielo",
+      "texto": "El saliente estrecho que rodea la grieta abismal amenaza con hacer perder el equilibrio a cualquiera que vacile.",
+      "mesa": "Al terminar el turno en la cornisa, con 1 en el dado rojo sufres 1 daño (en mesa física, un doble escudo negro hace caer al abismo).",
+      "imagen": "escena.horror.cornisa",
+      "efectos": [
+        {
+          "tipo": "azar",
+          "dados_rojos": 1,
+          "tabla": [
+            {
+              "de": 1,
+              "a": 1,
+              "texto": "Las botas patinan sobre la escarcha y el héroe se golpea contra el hielo.",
+              "efectos": [
+                {
+                  "tipo": "dano",
+                  "puntos": 1,
+                  "a": "heroe"
+                }
+              ]
+            },
+            {
+              "de": 2,
+              "a": 6,
+              "texto": "El héroe mantiene firme el equilibrio sobre el borde helado.",
+              "efectos": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_errante_a5",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "A5"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "guerrero_terror",
+          "cantidad": 2,
+          "en": "A5"
+        }
+      ]
+    },
+    {
+      "id": "r_errante_j10",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "J10"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "guerrero_terror",
+          "cantidad": 2,
+          "en": "J10"
+        }
+      ]
+    },
+    {
+      "id": "r_errante_z10",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Z10"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "guerrero_terror",
+          "cantidad": 2,
+          "en": "Z10"
+        }
+      ]
+    },
+    {
+      "id": "r_tobogan",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Y10"
+        ]
+      },
+      "repite": true,
+      "titulo": "¡Tobogán de hielo!",
+      "texto": "Los pies se te van y bajas disparado por una rampa de hielo pulido, sin nada a lo que agarrarte, hasta el final.",
+      "mesa": "Mueve la figura al final del tobogán. Su turno termina.",
+      "imagen": "escena.horror.cornisa",
+      "efectos": [
+        {
+          "tipo": "azar",
+          "dados_rojos": 1,
+          "tabla": [
+            {
+              "de": 1,
+              "a": 2,
+              "texto": "Te das un buen golpe al frenar: pierdes 1 punto de cuerpo.",
+              "efectos": [
+                {
+                  "tipo": "dano",
+                  "puntos": 1,
+                  "a": "heroe"
+                }
+              ]
+            },
+            {
+              "de": 3,
+              "a": 6,
+              "texto": "Aterrizas de pie y sin un rasguño.",
+              "efectos": []
+            }
+          ]
+        },
+        {
+          "tipo": "teletransporte",
+          "a": "R10"
+        }
+      ]
+    },
+    {
+      "id": "r_hielo",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "M6",
+          "N6",
+          "M13",
+          "N13",
+          "G19",
+          "H19"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hielo resbaladizo",
+      "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
+      "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
+      "imagen": "escena.horror.cornisa",
+      "efectos": []
+    }
+  ]
+}

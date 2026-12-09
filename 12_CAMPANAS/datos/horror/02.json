@@ -1,0 +1,378 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 2,
+  "ficha": "horror_02",
+  "historia_id": "horror_m02_la_prueba_de_hielo",
+  "heroes_mision": 1,
+  "titulo": "La Prueba de Hielo",
+  "lugar": "Puesto avanzado en la Cordillera Ciberiana",
+  "rol": "introduccion",
+  "tipo_objetivo": "matar_jefe",
+  "objetivo": {
+    "descripcion": "Penetra en el puesto subterráneo desde la cueva de hielo, acaba con el lugarteniente Krag y vuelve a la entrada de la cueva.",
+    "donde": "K6"
+  },
+  "jefe": {
+    "id": "krag",
+    "figura_kind": "krag",
+    "at": "K6",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A16",
+    "borde": "W"
+  },
+  "salida": {
+    "at": "A16",
+    "borde": "W"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "K6",
+        "kind": "krag"
+      }
+    },
+    {
+      "poner_puerta": {
+        "at": "A16",
+        "borde": "W",
+        "tipo": "open"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "orco",
+  "dificultad": "dificil",
+  "imagenes": {
+    "entrada": "escena.horror.m02",
+    "jefe": "escena.horror.krag",
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Al otro lado del Paso de Xanon se oculta una guarida excavada bajo la ladera helada. Desde esa base de operaciones, los esbirros del Horror Congelado hostigan las aldeas de la frontera. Brynn deberá internarse sola en la caverna, descifrar sus túneles de hielo y dar caza al temible lugarteniente Krag.",
+    "pergamino": "Has superado el desfiladero, guerrera, pero una amenaza inmediata acecha en las laderas de la Cordillera Ciberiana. Sus corredores subterráneos sirven de refugio a los siervos de nuestro enemigo y ponen en grave peligro a las aldeas vecinas. Entra en la cueva de hielo, localiza al lugarteniente llamado Krag y acaba con él. Tu incursión empieza y concluye en la propia boca de la caverna.",
+    "notas": {
+      "A": "Estos dos túneles de hielo están conectados entre sí. Cualquier personaje que pise una de las bocas aparece de inmediato en la otra cámara y termina su turno.",
+      "B": "El cofre de esta estancia se encuentra completamente vacío.",
+      "C": "Si Brynn registra este aposento, descubre una poción de calidez sobre la mesa de hechicería.",
+      "D": "Quien busque tesoros en esta cámara encuentra 120 monedas de oro dentro del cofre.",
+      "E": "Krag, lugarteniente de armadura pesada, aguarda en esta sala (movimiento 7, ataque 5, defensa 5, 4 puntos corporales y 3 mentales)."
+    },
+    "reglas_especiales": "Misión en solitario para Brynn (si participan más héroes, la app ajustará la dificultad; sin mercenarios). La aventura se inicia en la boca de la cueva de hielo y concluye al abatir a Krag. Los túneles de hielo trasladan al instante entre las dos bocas conectadas y dan por acabado el turno. Si aparecen yetis u osos polares, aplica sus reglas de abrazo y ataque doble en la mesa.",
+    "cierre": "Con Krag tendido sobre la escarcha, las patrullas enemigas se dispersan por las galerías. Brynn desanda sus pasos hasta la cueva de entrada y emerge de nuevo al aire gélido de la montaña, lista para su tercera prueba."
+  },
+  "resumen": "Segunda prueba en solitario de Brynn en un puesto subterráneo bajo la Cordillera Ciberiana, utilizando túneles de hielo para localizar y derrotar al guerrero Krag.",
+  "pendientes": [
+    "El libro no especifica monstruo errante para esta misión; se asigna orco como errante por defecto en las dos marcas verdes del tablero.",
+    "En el libro los monstruos también pueden cruzar los túneles de hielo si Zargon los mueve encima; el teletransporte automático de la app aplica a Brynn.",
+    "Reglas especiales en mesa para abrazo del yeti, doble ataque del oso polar de guerra y robo del gremlin de hielo."
+  ],
+  "fuente": {
+    "pdf": "08.1 - El Horror Congelado - Libro de Misiones.pdf",
+    "paginas": "9"
+  },
+  "momentos": [
+    {
+      "id": "m02_sala_vacia_b",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "H12",
+          "H11",
+          "I12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Arcón desvalijado",
+      "texto": "Brynn levanta la pesada tapa con precaución, pero en su interior solo queda escarcha vieja y astillas de madera: alguien lo vació hace tiempo.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m02_pocion_c",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "F8",
+          "G8",
+          "H8"
+        ]
+      },
+      "repite": false,
+      "titulo": "Poción de calidez",
+      "texto": "Entre pergaminos cubiertos de escarcha sobre la mesa del hechicero, reluce un frasco que irradia un agradable calor interior.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "tesoro_pocion_calidez_horror"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02_oro_d",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "Y3",
+          "Y2",
+          "X3"
+        ]
+      },
+      "repite": false,
+      "titulo": "Oro del puesto avanzado",
+      "texto": "Dentro del cofre yacen las pagas saqueadas de las patrullas fronterizas: ciento veinte monedas de oro listas para financiar la campaña.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 120,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m02_krag_avistado",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "K6",
+          "J6"
+        ]
+      },
+      "repite": false,
+      "titulo": "Krag bloquea el paso",
+      "texto": "Bajo las paredes de hielo tallado se alza un coloso con armadura oscura y yelmo cornudo. Krag alza su arma con una sonrisa helada.",
+      "mesa": null,
+      "imagen": "escena.horror.krag",
+      "efectos": []
+    },
+    {
+      "id": "r_errante_k1",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "K1"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "orco",
+          "cantidad": 1,
+          "en": "K1"
+        }
+      ]
+    },
+    {
+      "id": "r_errante_y19",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Y19"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "orco",
+          "cantidad": 1,
+          "en": "Y19"
+        }
+      ]
+    },
+    {
+      "id": "r_tunel_1",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "L14"
+        ]
+      },
+      "repite": true,
+      "titulo": "Túnel de hielo",
+      "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+      "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+      "imagen": "escena.horror.tunel_hielo",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "X14"
+        }
+      ]
+    },
+    {
+      "id": "r_tunel_2",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Y14"
+        ]
+      },
+      "repite": true,
+      "titulo": "Túnel de hielo",
+      "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+      "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+      "imagen": "escena.horror.tunel_hielo",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "K14"
+        }
+      ]
+    },
+    {
+      "id": "r_hielo",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "J4",
+          "K4",
+          "L4"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hielo resbaladizo",
+      "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
+      "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
+      "imagen": "escena.horror.cornisa",
+      "efectos": []
+    },
+    {
+      "id": "r_rio",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "J13",
+          "K13",
+          "L13",
+          "M13",
+          "N13",
+          "O13",
+          "P13",
+          "Q13"
+        ]
+      },
+      "repite": true,
+      "titulo": "Río helado",
+      "texto": "Metes las piernas en un arroyo de agua casi congelada. El frío te muerde hasta los huesos.",
+      "mesa": "En el río cada casilla cuenta como 2: avanza la mitad mientras estés dentro. A los monstruos no les afecta.",
+      "imagen": "escena.horror.cornisa",
+      "efectos": [
+        {
+          "tipo": "azar",
+          "dados_rojos": 1,
+          "tabla": [
+            {
+              "de": 1,
+              "a": 2,
+              "texto": "El frío te hace daño: pierdes 1 punto de cuerpo.",
+              "efectos": [
+                {
+                  "tipo": "dano",
+                  "puntos": 1,
+                  "a": "heroe"
+                }
+              ]
+            },
+            {
+              "de": 3,
+              "a": 6,
+              "texto": "Aguantas la helada sin hacerte nada.",
+              "efectos": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r_boveda",
+      "cuando": {
+        "tipo": "fin_turno_en",
+        "casillas": [
+          "F2",
+          "F3",
+          "F4",
+          "G2",
+          "G3",
+          "G4",
+          "H2",
+          "H3",
+          "H4",
+          "I2",
+          "I3",
+          "I4"
+        ]
+      },
+      "repite": true,
+      "titulo": "Bóveda de hielo",
+      "texto": "Esta sala helada te roba el calor del cuerpo.",
+      "mesa": "Pasa cada vez que un héroe termina su turno aquí dentro. A los monstruos no les afecta.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "azar",
+          "dados_rojos": 1,
+          "tabla": [
+            {
+              "de": 1,
+              "a": 3,
+              "texto": "El frío puede contigo: pierdes 1 punto de cuerpo.",
+              "efectos": [
+                {
+                  "tipo": "dano",
+                  "puntos": 1,
+                  "a": "heroe"
+                }
+              ]
+            },
+            {
+              "de": 4,
+              "a": 6,
+              "texto": "Esta vez resistes el frío.",
+              "efectos": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sin_muros": [
+    "A14:E19"
+  ]
+}

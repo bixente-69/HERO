@@ -1,0 +1,408 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 10,
+  "ficha": "horror_09",
+  "historia_id": "horror_m09_el_corazon_de_hielo",
+  "titulo": "El Corazón de Hielo: la Sede del Poder",
+  "lugar": "Sede del Poder, Montaña de Hielo",
+  "rol": "climax",
+  "tipo_objetivo": "matar_jefe",
+  "objetivo": {
+    "descripcion": "Abre la puerta de la Sede del Poder con la Llave de Cristal y destruye definitivamente al Horror Congelado.",
+    "donde": "K11"
+  },
+  "jefe": {
+    "id": "horror_congelado",
+    "figura_kind": "horror_congelado",
+    "at": "K11",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A10",
+    "borde": "W"
+  },
+  "salida": null,
+  "fin_al_cumplir": true,
+  "transporte": null,
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 4000,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "oso_polar_de_guerra",
+  "dificultad": "muy_dificil",
+  "imagenes": {
+    "entrada": "escena.horror.m10",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Con la Llave de Cristal en su poder y el Cetro destruido, los cuatro héroes regresan al nivel superior para afrontar la batalla más dura de las Tierras del Norte. En la inmensa Sede del Poder aguarda el gigantesco Horror Congelado rodeado de su guardia más temible.",
+    "pergamino": "Ya tenéis la Llave de Cristal y el Horror Congelado ha quedado privado de la protección de su Cetro. Franquead la puerta de hierro de la fortaleza superior, abrid la cámara de la Sede del Poder y destruid al tirano antes de que desate su invierno eterno sobre el Reino. La gloria y la gratitud de vuestro pueblo os aguardan.",
+    "notas": {
+      "A": "La escalera de caracol comunica este nivel con las Catacumbas Heladas de las que acabáis de regresar con la Llave de Cristal.",
+      "B": "Esta estancia está cubierta por la Niebla Viviente: antes de cada ataque, tira 1 dado de combate y solo golpeas a un enemigo real si obtienes un escudo blanco.",
+      "C": "Estos dos túneles de hielo comunican entre sí las cámaras del sector sur.",
+      "D": "En esta Bóveda de Hielo, el cofre oculta un cerrojo explosivo que inflige 1 punto corporal si se busca antes de desarmarlo. Guarda 400 monedas de oro junto con dos pociones curativas de 4 puntos corporales.",
+      "E": "Al registrar por primera vez esta estancia aparecen sobre la mesa de alquimia un pergamino de hechizo y una poción curativa (4 puntos corporales).",
+      "F": "La puerta de la Sede del Poder solo cede ante la Llave de Cristal. Tras ella aguarda el Horror Congelado (movimiento 8, ataque 5, defensa 4, 6 puntos corporales y 4 mentales, más doce hechizos de Terror)."
+    },
+    "reglas_especiales": "Segunda parte de la misión doble final (en mesa estricta no se restauran puntos entre catacumbas y este nivel). Ya traéis la Llave de Cristal para abrir la Sede del Poder. Monstruo errante: osos de guerra polar. En la Bóveda de Hielo (nota D) al acabar turno tira 1 dado rojo (1-3 = 1 daño). El Horror Congelado ocupa 2x2 casillas y ataca en diagonal. Al derrotarlo concluye la campaña con 1000 monedas de oro por héroe.",
+    "cierre": "Cuando el coloso de hielo se derrumba hecho añicos en su estrado, la ventisca cesa y la oscuridad retrocede de las galerías. Los cuatro campeones abandonan la montaña victoriosos hacia el gran festín de los ancianos."
+  },
+  "resumen": "Asalto final de los cuatro héroes contra la Sede del Poder usando la Llave de Cristal para derrotar al Horror Congelado y liberar las Tierras del Norte.",
+  "pendientes": [
+    "Cerrojo explosivo del cofre D: aplica 1 punto de daño al buscar tesoro al no figurar como trampa previa en la ficha.",
+    "Niebla Viviente (nota B): dado de combate previo a cada ataque para distinguir ilusiones.",
+    "Hechizos de Terror del Horror Congelado (Muro de Hielo, Calma, Escalofrío, Patinar, Tormenta de Hielo y Congelación Mental más 6 hechizos básicos) y estado de shock a 0 puntos mentales en mesa.",
+    "Doble ataque del oso polar de guerra, abrazo del yeti, hurto del gremlin de hielo y coste doble del río helado."
+  ],
+  "fuente": {
+    "pdf": "08.1 - El Horror Congelado - Libro de Misiones.pdf",
+    "paginas": "16-17"
+  },
+  "momentos": [
+    {
+      "id": "m10_escalera_a",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "H7",
+          "H8",
+          "I8"
+        ]
+      },
+      "repite": false,
+      "titulo": "Acceso a las catacumbas",
+      "texto": "La escalera de caracol desciende hacia las profundidades heladas de donde el grupo acaba de arrancar la Llave de Cristal.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    },
+    {
+      "id": "m10_niebla_b",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "E12",
+          "D12",
+          "C12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Niebla Viviente",
+      "texto": "Vapores densos y retorcidos envuelven la estancia occidental, ocultando a las criaturas reales tras espejismos cambiantes.",
+      "mesa": "En la Niebla Viviente, antes de cada ataque tira 1 dado de combate: solo aciertas a un monstruo real si sale un escudo blanco.",
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m10_boveda_d",
+      "cuando": {
+        "tipo": "fin_turno_en",
+        "casillas": [
+          "S15",
+          "T15",
+          "U15",
+          "S16",
+          "T16",
+          "U16",
+          "S17",
+          "T17",
+          "U17",
+          "S18",
+          "T18",
+          "U18"
+        ]
+      },
+      "repite": true,
+      "titulo": "Bóveda de hielo",
+      "texto": "El frío implacable de la cámara sudeste drena el calor de cualquiera que permanezca entre sus muros.",
+      "mesa": "Al acabar el turno aquí, con 1 a 3 en 1 dado rojo el héroe pierde 1 punto corporal (salvo inmunidad por artefacto).",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "azar",
+          "dados_rojos": 1,
+          "tabla": [
+            {
+              "de": 1,
+              "a": 3,
+              "texto": "La escarcha penetra en la armadura y hiere al aventurero.",
+              "efectos": [
+                {
+                  "tipo": "dano",
+                  "puntos": 1,
+                  "a": "heroe"
+                }
+              ]
+            },
+            {
+              "de": 4,
+              "a": 6,
+              "texto": "El héroe resiste la gélida cámara sin daños.",
+              "efectos": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10_cofre_d",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "U17",
+          "U15",
+          "T16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Cerrojo explosivo y botín",
+      "texto": "Un chispazo del cerrojo hiere al abrir el cofre, pero en su interior brillan cuatrocientas monedas de oro y dos pociones curativas.",
+      "mesa": "Repartid las 400 monedas de oro entre los héroes supervivientes.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 1,
+          "a": "heroe"
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 400,
+          "repartir": true,
+          "objetos": [
+            "pocion_curativa",
+            "pocion_curativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10_alquimista_e",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "P4",
+          "O5",
+          "P5"
+        ]
+      },
+      "repite": false,
+      "titulo": "Mesa del alquimista",
+      "texto": "Entre alambiques congelados aparece una poción curativa y un pergamino arcano listo para la batalla final.",
+      "mesa": "Robad un pergamino de hechizo al azar del mazo de la expansión.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pergamino_hechizo_artefactos",
+            "pocion_curativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10_puerta_sede_f",
+      "cuando": {
+        "tipo": "puerta",
+        "puerta": {
+          "at": "Q10",
+          "borde": "W"
+        }
+      },
+      "repite": false,
+      "titulo": "La Sede del Poder se abre",
+      "texto": "La Llave de Cristal encaja con un destello azulado y libera la pesada hoja hacia el trono. En el centro aguarda el colosal Horror Congelado dispuesto a aplastaros.",
+      "mesa": "El Horror Congelado ataca incluso en diagonal y lanza hechizos de Terror (Muro de Hielo, Calma, Escalofrío, Patinar, Tormenta de Hielo y Congelación Mental).",
+      "imagen": "escena.horror.llave_cristal",
+      "efectos": []
+    },
+    {
+      "id": "r_errante_k1",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "K1"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "oso_polar_de_guerra",
+          "cantidad": 1,
+          "en": "K1"
+        }
+      ]
+    },
+    {
+      "id": "r_errante_j10",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "J10"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "oso_polar_de_guerra",
+          "cantidad": 1,
+          "en": "J10"
+        }
+      ]
+    },
+    {
+      "id": "r_errante_e19",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "E19"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "oso_polar_de_guerra",
+          "cantidad": 1,
+          "en": "E19"
+        }
+      ]
+    },
+    {
+      "id": "r_tunel_1",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "L14"
+        ]
+      },
+      "repite": true,
+      "titulo": "Túnel de hielo",
+      "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+      "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+      "imagen": "escena.horror.tunel_hielo",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "P14"
+        }
+      ]
+    },
+    {
+      "id": "r_tunel_2",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "O14"
+        ]
+      },
+      "repite": true,
+      "titulo": "Túnel de hielo",
+      "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+      "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+      "imagen": "escena.horror.tunel_hielo",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "K14"
+        }
+      ]
+    },
+    {
+      "id": "r_hielo",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "R4",
+          "S4",
+          "T4",
+          "U4",
+          "N10",
+          "O10",
+          "P10"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hielo resbaladizo",
+      "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
+      "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
+      "imagen": "escena.horror.cornisa",
+      "efectos": []
+    },
+    {
+      "id": "r_rio",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "H2",
+          "H3",
+          "H4",
+          "R10",
+          "S10",
+          "T10",
+          "U10",
+          "V10",
+          "W10",
+          "X10",
+          "Y10"
+        ]
+      },
+      "repite": true,
+      "titulo": "Río helado",
+      "texto": "Metes las piernas en un arroyo de agua casi congelada. El frío te muerde hasta los huesos.",
+      "mesa": "En el río cada casilla cuenta como 2: avanza la mitad mientras estés dentro. A los monstruos no les afecta.",
+      "imagen": "escena.horror.cornisa",
+      "efectos": [
+        {
+          "tipo": "azar",
+          "dados_rojos": 1,
+          "tabla": [
+            {
+              "de": 1,
+              "a": 2,
+              "texto": "El frío te hace daño: pierdes 1 punto de cuerpo.",
+              "efectos": [
+                {
+                  "tipo": "dano",
+                  "puntos": 1,
+                  "a": "heroe"
+                }
+              ]
+            },
+            {
+              "de": 3,
+              "a": 6,
+              "texto": "Aguantas la helada sin hacerte nada.",
+              "efectos": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 5,
+  "ficha": "horror_05",
+  "historia_id": "horror_m05_las_letales_profundidades",
+  "titulo": "Las Letales Profundidades",
+  "lugar": "Galerías profundas, Montaña de Hielo",
+  "rol": "climax",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Atraviesa las Letales Profundidades enfrentándote a sus criptas congeladas y al brujo Vilor hasta alcanzar la puerta de salida de madera.",
+    "donde": "A10"
+  },
+  "jefe": {
+    "id": "vilor",
+    "figura_kind": "vilor",
+    "at": "N10",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A19",
+    "borde": "W"
+  },
+  "salida": {
+    "at": "A10",
+    "borde": "W"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "poner_monstruo": {
+        "at": "N10",
+        "kind": "vilor"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "momia",
+  "dificultad": "dificil",
+  "imagenes": {
+    "entrada": "escena.horror.m05",
+    "jefe": "escena.horror.vilor",
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "La alarma resuena por las entrañas de la Montaña de Hielo mientras los sirvientes del Horror Congelado despiertan en sus criptas de escarcha. Al frente de la defensa se halla Vilor, un astuto brujo del Terror armado con letales sortilegios glaciales.",
+    "pergamino": "Los cuernos de alarma recorren toda la montaña y las legiones de nuestro enemigo despiertan de su letargo. El sendero hacia su santuario se vuelve mucho más peligroso, pues el brujo Vilor os aguarda en estas galerías. Entrad por la puerta de hierro y localizad la salida de madera; no dudéis en reclutar mercenarios si queréis sobrevivir a lo que os espera.",
+    "notas": {
+      "A": "Estos dos túneles de hielo comunican entre sí: quien pise una entrada aparece junto a la otra boca y da por acabado su turno.",
+      "B": "Cuando todos los héroes entren en esta estancia, las dos puertas marcadas se cierran de golpe y se esfuman del tablero.",
+      "C": "Esta puerta permanece oculta hasta que hayan desaparecido las puertas de la sala anterior; al abrirla, el hielo de las criptas se resquebraja liberando a los monstruos.",
+      "D": "Al inspeccionar por primera vez esta sala se consigue un pergamino de hechizo al azar junto con 400 monedas de oro.",
+      "E": "Quien busque tesoros primero en esta estancia halla el Anillo de Calidez.",
+      "F": "El primer aventurero en buscar tesoros aquí encuentra dos pociones curativas de 4 puntos corporales cada una.",
+      "G": "Vilor, Brujo del Terror (movimiento 8, ataque 4, defensa 3, 4 puntos corporales y 5 mentales), domina los conjuros Rayo Mortífero, Tormenta de Hielo, Escalofrío, Tempestad y Dormir."
+    },
+    "reglas_especiales": "Monstruo errante del libro: 2 momias. Los túneles de hielo (nota A) trasladan instantáneamente entre las dos cámaras y concluyen el turno. Si un héroe queda a 0 puntos mentales por los hechizos de Vilor entra en estado de shock (1 dado de movimiento, 1 de ataque y 2 de defensa).",
+    "cierre": "Tras esquivar las trampas de las criptas y abrirse paso frente a las artes arcanas de Vilor, el grupo cruza la puerta de salida de madera rumbo al corazón helado de la montaña."
+  },
+  "resumen": "Incursión grupal por galerías subterráneas conectadas por túneles de hielo, salas selladas, criptas congeladas y el duelo contra el brujo Vilor.",
+  "pendientes": [
+    "Monstruo errante del libro: 2 momias por aparición.",
+    "Trampa de sala sellada (notas B y C): la desaparición simultánea de las puertas al entrar todo el grupo y la aparición diferida de la puerta C se resuelven en mesa para evitar bloqueos si el equipo entra separado.",
+    "Hechizos de Vilor (Escalofrío, Tormenta de Hielo, Rayo mortífero, Dormir, Tempestad) y estado de shock al caer a 0 puntos mentales: aplicar en mesa.",
+    "Teletransporte de monstruos por túneles de hielo, abrazo del yeti, doble ataque del oso polar y robo del gremlin."
+  ],
+  "fuente": {
+    "pdf": "08.1 - El Horror Congelado - Libro de Misiones.pdf",
+    "paginas": "12"
+  },
+  "momentos": [
+    {
+      "id": "m05_sala_sellada_b",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "V2",
+          "W2",
+          "Y2",
+          "W3"
+        ]
+      },
+      "repite": false,
+      "titulo": "Cámara de los sellos",
+      "texto": "Las hojas de madera de los accesos tiemblan con un zumbido arcano, como si una trampa aguardase a que todo el grupo cruce el umbral.",
+      "mesa": null,
+      "imagen": "escena.general.trampa",
+      "efectos": []
+    },
+    {
+      "id": "m05_cripta_c",
+      "cuando": {
+        "tipo": "puerta",
+        "puerta": {
+          "at": "O4",
+          "borde": "W"
+        }
+      },
+      "repite": false,
+      "titulo": "La cripta se resquebraja",
+      "texto": "Al ceder la puerta, un crujido seco sacude los pilares de hielo translúcido. Las figuras encerradas en su interior rompen su prisión gélida y se lanzan al combate.",
+      "mesa": null,
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": []
+    },
+    {
+      "id": "m05_cofre_d",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "B4",
+          "B3",
+          "C3"
+        ]
+      },
+      "repite": false,
+      "titulo": "Oro y magia antigua",
+      "texto": "En el cofre de la cámara noroeste reposan cuatrocientas monedas de oro junto a un pergamino rúnico enrollado.",
+      "mesa": "Repartid las 400 monedas de oro entre los héroes vivos y robad un pergamino de hechizo al azar.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 400,
+          "repartir": true,
+          "objetos": [
+            "pergamino_hechizo_artefactos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m05_tumba_e",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "B18",
+          "B15",
+          "C16"
+        ]
+      },
+      "repite": false,
+      "titulo": "El Anillo de Calidez",
+      "texto": "Entre las ofrendas funerarias de la tumba brilla un anillo de oro tibio al tacto que ahuyenta al instante el frío del ambiente.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "anillo_calidez"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m05_cofre_f",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "I12",
+          "I11",
+          "H12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Frascos curativos",
+      "texto": "Dentro del pequeño arcón central aparecen dos frascos de cristal intactos con un elixir rojo de curación.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_curativa",
+            "pocion_curativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m05_vilor_g",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "N10"
+        ]
+      },
+      "repite": false,
+      "titulo": "Vilor el Brujo del Terror",
+      "texto": "Flotando entre chispas de escarcha, el brujo Vilor alza su báculo ribeteado de hielo dispuesto a barrer a los intrusos con su magia oscura.",
+      "mesa": "Vilor domina los conjuros Rayo Mortífero, Tormenta de Hielo, Escalofrío, Tempestad y Dormir durante los turnos de Zargon.",
+      "imagen": "escena.horror.vilor",
+      "efectos": []
+    },
+    {
+      "id": "r_errante_e1",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "E1"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "momia",
+          "cantidad": 2,
+          "en": "E1"
+        }
+      ]
+    },
+    {
+      "id": "r_errante_q13",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Q13"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "momia",
+          "cantidad": 2,
+          "en": "Q13"
+        }
+      ]
+    },
+    {
+      "id": "r_errante_t19",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "T19"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "momia",
+          "cantidad": 2,
+          "en": "T19"
+        }
+      ]
+    },
+    {
+      "id": "r_tunel_1",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "V14"
+        ]
+      },
+      "repite": true,
+      "titulo": "Túnel de hielo",
+      "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+      "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+      "imagen": "escena.horror.tunel_hielo",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "V16"
+        }
+      ]
+    },
+    {
+      "id": "r_tunel_2",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "V15"
+        ]
+      },
+      "repite": true,
+      "titulo": "Túnel de hielo",
+      "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+      "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+      "imagen": "escena.horror.tunel_hielo",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "V13"
+        }
+      ]
+    },
+    {
+      "id": "r_hielo",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "F12",
+          "G12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hielo resbaladizo",
+      "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
+      "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
+      "imagen": "escena.horror.cornisa",
+      "efectos": []
+    },
+    {
+      "id": "r_rio",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "B10",
+          "C10",
+          "D10",
+          "E10",
+          "F10",
+          "G10",
+          "H10",
+          "I10"
+        ]
+      },
+      "repite": true,
+      "titulo": "Río helado",
+      "texto": "Metes las piernas en un arroyo de agua casi congelada. El frío te muerde hasta los huesos.",
+      "mesa": "En el río cada casilla cuenta como 2: avanza la mitad mientras estés dentro. A los monstruos no les afecta.",
+      "imagen": "escena.horror.cornisa",
+      "efectos": [
+        {
+          "tipo": "azar",
+          "dados_rojos": 1,
+          "tabla": [
+            {
+              "de": 1,
+              "a": 2,
+              "texto": "El frío te hace daño: pierdes 1 punto de cuerpo.",
+              "efectos": [
+                {
+                  "tipo": "dano",
+                  "puntos": 1,
+                  "a": "heroe"
+                }
+              ]
+            },
+            {
+              "de": 3,
+              "a": 6,
+              "texto": "Aguantas la helada sin hacerte nada.",
+              "efectos": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

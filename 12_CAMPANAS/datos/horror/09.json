@@ -1,0 +1,399 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 9,
+  "ficha": "horror_10",
+  "historia_id": "horror_m09_el_corazon_de_hielo",
+  "titulo": "El Corazón de Hielo: las catacumbas",
+  "lugar": "Catacumbas Heladas, Montaña de Hielo",
+  "rol": "climax",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Explora las Catacumbas Heladas, recupera la Llave de Cristal del cofre oculto en el sudeste y regresa a la escalera de caracol.",
+    "donde": "S18"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "H8"
+  },
+  "salida": null,
+  "sin_muros": [
+    "F11:I13"
+  ],
+  "transporte": null,
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "oso_polar_de_guerra",
+  "dificultad": "muy_dificil",
+  "imagenes": {
+    "entrada": "escena.horror.m09",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Con el Cetro reducido a polvo, el Horror Congelado es al fin vulnerable, pero la puerta de su Sede del Poder permanece sellada con una cerradura de hielo puro. Los héroes descienden por la escalera de caracol hacia las Catacumbas Heladas en busca de la Llave de Cristal que abre el trono.",
+    "pergamino": "Habéis quebrado el Cetro de la Majestad Glacial y el Horror Congelado ha perdido su escudo invencible. Para franquear la puerta de la Sede del Poder necesitáis primero descender a las Catacumbas Heladas y apoderaros de la Llave de Cristal. Conseguid la llave, sobrevivid a los osos de guerra y regresad a la escalera de caracol para el asalto final.",
+    "notas": {
+      "G": "Esta escalera de caracol comunica las catacumbas inferiores con el nivel superior. Tras hallar la Llave de Cristal, todo el grupo debe regresar hasta aquí.",
+      "H": "Estos dos túneles de hielo comunican entre sí las salas del sector norte.",
+      "I": "Este par de túneles de hielo enlaza la cámara central con los salones orientales.",
+      "J": "Al inspeccionar por primera vez la librería de esta cámara se hallan un pergamino de hechizo y dos pociones curativas (4 puntos corporales cada una).",
+      "K": "Estas dos estancias unidas conforman la cámara secreta donde los gremlins de hielo acumulan el botín sustraído a los aventureros.",
+      "L": "Estos dos túneles de hielo conectan las dos cámaras del extremo oriental.",
+      "M": "El cofre esconde una aguja envenenada que inflige 2 puntos corporales si no se desactiva antes; en su interior yacen una poción curativa (4 puntos corporales) y la Llave de Cristal."
+    },
+    "reglas_especiales": "Primera parte de la misión doble final (en el libro no se recuperan puntos corporales ni mentales entre las catacumbas y la Sede del Poder). Monstruo errante del libro: osos de guerra polar (atacan dos veces por turno con una sola tirada de defensa). Los túneles H, I y L trasladan entre sus bocas y terminan el turno. El río helado del norte cuesta doble movimiento.",
+    "cierre": "Con la Llave de Cristal destellando en sus manos, los cuatro héroes suben de nuevo por la escalera de caracol. Nada los separa ya de la puerta sellada tras la cual aguarda el Horror Congelado."
+  },
+  "resumen": "Descenso a las Catacumbas Heladas en busca de la Llave de Cristal entre osos de guerra polar, tres pares de túneles de hielo y la guarida del botín de los gremlins.",
+  "pendientes": [
+    "Misión doble continua en el libro: los puntos corporales y mentales perdidos no se restauran al pasar a la misión 10 si se sigue la regla estricta en mesa.",
+    "La aguja envenenada del cofre M aplica 2 puntos de daño al buscar tesoro al no figurar como trampa previa en la ficha.",
+    "Reglas en mesa física: doble ataque del oso polar de guerra, robo de objetos por los gremlins de hielo (recuperables en la sala K), coste doble del río helado y teletransporte de monstruos por túneles."
+  ],
+  "fuente": {
+    "pdf": "08.1 - El Horror Congelado - Libro de Misiones.pdf",
+    "paginas": "16-17"
+  },
+  "momentos": [
+    {
+      "id": "m09_biblioteca_j",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "K8",
+          "K9",
+          "L10"
+        ]
+      },
+      "repite": false,
+      "titulo": "Provisiones en la librería",
+      "texto": "Tras los tomos congelados de la estantería aguardan dos frascos de poción curativa y un pergamino arcano sellado.",
+      "mesa": "Robad un pergamino de hechizo al azar del mazo de la expansión.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pergamino_hechizo_artefactos",
+            "pocion_curativa",
+            "pocion_curativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09_tesoro_gremlin_k",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "G13",
+          "F12",
+          "H12"
+        ]
+      },
+      "repite": false,
+      "titulo": "El depósito de los gremlins",
+      "texto": "Dos salas unidas forman un caótico almacén donde los gremlins de hielo amontonan cofres saqueados y objetos robados a los intrusos.",
+      "mesa": "Si algún gremlin de hielo robó equipo durante la expedición, podréis recuperarlo en esta cámara tras abatir a sus guardianes.",
+      "imagen": "escena.horror.gremlin",
+      "efectos": []
+    },
+    {
+      "id": "m09_cofre_llave_m",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T18",
+          "S18",
+          "U17"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡La Llave de Cristal!",
+      "texto": "Pese a la aguja envenenada que salta al forzar la cerradura, en el cofre relucen una poción curativa y la Llave de Cristal tallada en hielo puro.",
+      "mesa": "Anotad la Llave de Cristal y regresad todos a la escalera de caracol.",
+      "imagen": "escena.horror.llave_cristal",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 2,
+          "a": "heroe"
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "llave_cristal",
+            "pocion_curativa"
+          ]
+        },
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    },
+    {
+      "id": "r_errante_t1",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "T1"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "oso_polar_de_guerra",
+          "cantidad": 1,
+          "en": "T1"
+        }
+      ]
+    },
+    {
+      "id": "r_errante_p7",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "P7"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "oso_polar_de_guerra",
+          "cantidad": 1,
+          "en": "P7"
+        }
+      ]
+    },
+    {
+      "id": "r_errante_z19",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Z19"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "oso_polar_de_guerra",
+          "cantidad": 1,
+          "en": "Z19"
+        }
+      ]
+    },
+    {
+      "id": "r_tunel_1",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "L2"
+        ]
+      },
+      "repite": true,
+      "titulo": "Túnel de hielo",
+      "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+      "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+      "imagen": "escena.horror.tunel_hielo",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "P2"
+        }
+      ]
+    },
+    {
+      "id": "r_tunel_2",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "O2"
+        ]
+      },
+      "repite": true,
+      "titulo": "Túnel de hielo",
+      "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+      "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+      "imagen": "escena.horror.tunel_hielo",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "K2"
+        }
+      ]
+    },
+    {
+      "id": "r_tunel_3",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "V9"
+        ]
+      },
+      "repite": true,
+      "titulo": "Túnel de hielo",
+      "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+      "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+      "imagen": "escena.horror.tunel_hielo",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "O12"
+        }
+      ]
+    },
+    {
+      "id": "r_tunel_4",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "P12"
+        ]
+      },
+      "repite": true,
+      "titulo": "Túnel de hielo",
+      "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+      "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+      "imagen": "escena.horror.tunel_hielo",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "V8"
+        }
+      ]
+    },
+    {
+      "id": "r_tunel_5",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Y12"
+        ]
+      },
+      "repite": true,
+      "titulo": "Túnel de hielo",
+      "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+      "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+      "imagen": "escena.horror.tunel_hielo",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "Y16"
+        }
+      ]
+    },
+    {
+      "id": "r_tunel_6",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Y15"
+        ]
+      },
+      "repite": true,
+      "titulo": "Túnel de hielo",
+      "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+      "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+      "imagen": "escena.horror.tunel_hielo",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "Y13"
+        }
+      ]
+    },
+    {
+      "id": "r_tobogan",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "B1"
+        ]
+      },
+      "repite": true,
+      "titulo": "¡Tobogán de hielo!",
+      "texto": "Los pies se te van y bajas disparado por una rampa de hielo pulido, sin nada a lo que agarrarte, hasta el final.",
+      "mesa": "Mueve la figura al final del tobogán. Su turno termina.",
+      "imagen": "escena.horror.cornisa",
+      "efectos": [
+        {
+          "tipo": "azar",
+          "dados_rojos": 1,
+          "tabla": [
+            {
+              "de": 1,
+              "a": 2,
+              "texto": "Te das un buen golpe al frenar: pierdes 1 punto de cuerpo.",
+              "efectos": [
+                {
+                  "tipo": "dano",
+                  "puntos": 1,
+                  "a": "heroe"
+                }
+              ]
+            },
+            {
+              "de": 3,
+              "a": 6,
+              "texto": "Aterrizas de pie y sin un rasguño.",
+              "efectos": []
+            }
+          ]
+        },
+        {
+          "tipo": "teletransporte",
+          "a": "I1"
+        }
+      ]
+    },
+    {
+      "id": "r_hielo",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "O5",
+          "P5",
+          "Q5",
+          "O6",
+          "P6",
+          "Q6",
+          "Q14",
+          "R14"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hielo resbaladizo",
+      "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
+      "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
+      "imagen": "escena.horror.cornisa",
+      "efectos": []
+    }
+  ]
+}

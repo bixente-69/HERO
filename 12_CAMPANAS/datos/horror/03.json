@@ -1,0 +1,235 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 3,
+  "ficha": "horror_03",
+  "historia_id": "horror_m03_el_rescate",
+  "heroes_mision": 1,
+  "titulo": "El Rescate",
+  "lugar": "Fortaleza del Terror, Montaña de Hielo",
+  "rol": "introduccion",
+  "tipo_objetivo": "rescatar",
+  "objetivo": {
+    "descripcion": "Encuentra al anciano Gothar atado en la cámara de tortura, acaba con sus guardianes y condúcelo con vida hasta la escalera de caracol.",
+    "donde": "M9"
+  },
+  "jefe": null,
+  "pnj": [
+    {
+      "id": "gothar",
+      "at": "M9",
+      "modo": "encerrado"
+    }
+  ],
+  "inicio": {
+    "modo": "escalera",
+    "at": "B8"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "orco",
+  "dificultad": "dificil",
+  "imagenes": {
+    "entrada": "escena.horror.m03",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Para completar su tercera y última prueba en solitario, Brynn debe infiltrarse en un bastión enemigo próximo a la Montaña de Hielo. El Gran Anciano Gothar ha caído prisionero y su avanzada edad no resistirá mucho tiempo en manos de los verdugos del Terror.",
+    "pergamino": "Las huestes del enemigo han capturado a Gothar, el venerado Gran Anciano de nuestra tribu, y lo retienen en una fortaleza oscura cercana a la Montaña de Hielo. Pese a su sabiduría, sus fuerzas son frágiles y no soportará mucho tiempo los suplicios de sus captores. Desciende por la escalera de caracol, halla a Gothar y escolta su regreso hasta ese mismo umbral.",
+    "notas": {
+      "A": "Si la guerrera busca tesoros en esta sala, encuentra un hacha de batalla en el estante de armas.",
+      "B": "Quien registre este aposento descubre 70 monedas de oro dentro del cofre.",
+      "C": "Si Brynn busca tesoros aquí, halla un yelmo en el interior del cofre.",
+      "D": "Este cofre oculta una aguja envenenada que resta 1 punto corporal si se abre antes de desactivar la trampa; contiene 150 monedas de oro.",
+      "E": "Al entrar en la cámara, dos Guerreros del Terror acaban de sujetar a Gothar al potro. Al derrotar a ambos centinelas, el anciano queda libre bajo el cuidado de Brynn (movimiento 6, ataque 1, defensa 2, 2 puntos corporales y 4 mentales). Los enemigos concentran sus golpes en la guerrera para recapturar vivo a Gothar."
+    },
+    "reglas_especiales": "Misión en solitario para Brynn (sin mercenarios; si juegan más héroes, la app ajustará la oposición). Los monstruos errantes salen en pareja de 2 orcos. En el cofre de la nota D salta una aguja envenenada (1 punto corporal) al buscar tesoro si no se desactivó antes. Mientras escolte a Gothar, los enemigos atacan prioritariamente a Brynn; si la guerrera cae, Gothar es capturado de inmediato.",
+    "cierre": "Con el anciano Gothar a salvo tras cruzar la escalera de caracol, las últimas dudas de la tribu se disipan. Brynn ha superado las tres pruebas y se ha ganado el honor de guiar a sus tres compañeros hacia las entrañas de la Montaña de Hielo."
+  },
+  "resumen": "Última prueba individual de Brynn para infiltrarse en una fortaleza del Terror, liberar al anciano Gothar del potro de tortura y escoltarlo de regreso a la escalera.",
+  "pendientes": [
+    "Monstruo errante del libro: 2 orcos por encuentro (el motor usa orco como tipo base).",
+    "La aguja envenenada del cofre D aplica 1 daño automático al buscar tesoro en la app porque el cofre no figura como trampa desarmable previa en el mapa.",
+    "Prioridad de objetivos enemigos durante la escolta: los monstruos ignoran a Gothar para atacar a Brynn en la mesa física."
+  ],
+  "fuente": {
+    "pdf": "08.1 - El Horror Congelado - Libro de Misiones.pdf",
+    "paginas": "10"
+  },
+  "momentos": [
+    {
+      "id": "m03_armero_a",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "H7",
+          "G9",
+          "H8"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hacha en el armero",
+      "texto": "Entre las piezas de hierro dispuestas en el estante de armas, Brynn escoge un hacha de batalla de doble filo perfectamente equilibrada.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "hacha_batalla"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m03_cofre_b",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G2",
+          "H2",
+          "F3"
+        ]
+      },
+      "repite": false,
+      "titulo": "Oro de la guardia",
+      "texto": "En el fondo del arcón, envueltas en un paño de lana gruesa, tintinean setenta monedas de oro.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 70,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m03_cofre_c",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "L17",
+          "L18",
+          "K17"
+        ]
+      },
+      "repite": false,
+      "titulo": "Yelmo forjado",
+      "texto": "Al abrir el cofre de la cámara sur, Brynn halla un robusto yelmo metálico sin abolladuras que refuerza su protección.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "yelmo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m03_cofre_trampa_d",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "C11",
+          "B12",
+          "D12"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Aguja envenenada!",
+      "texto": "Un resorte oculto en el cierre dispara una fina aguja impregnada de veneno contra la mano de Brynn, pero dentro del arcón aguardan ciento cincuenta monedas de oro.",
+      "mesa": null,
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 1,
+          "a": "heroe"
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 150,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m03_hallazgo_gothar",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "M9",
+          "L8",
+          "L12"
+        ]
+      },
+      "repite": false,
+      "titulo": "El cautiverio de Gothar",
+      "texto": "A la luz parpadeante de las antorchas, dos Guerreros del Terror acaban de sujetar al anciano Gothar sobre el potro de madera. Al advertir la llegada de Brynn, giran sus armas para impedir el rescate.",
+      "mesa": "Los enemigos atacan solo a Brynn para intentar capturar vivo a Gothar. Derrota a los guardianes y guía al anciano hasta la escalera.",
+      "imagen": "escena.horror.gothar",
+      "efectos": []
+    },
+    {
+      "id": "r_errante_o7",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "O7"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "orco",
+          "cantidad": 2,
+          "en": "O7"
+        }
+      ]
+    },
+    {
+      "id": "r_errante_a13",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "A13"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "orco",
+          "cantidad": 2,
+          "en": "A13"
+        }
+      ]
+    }
+  ]
+}

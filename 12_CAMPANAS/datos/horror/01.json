@@ -1,0 +1,246 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 1,
+  "ficha": "horror_01",
+  "historia_id": "horror_m01_el_paso_de_xanon",
+  "heroes_mision": 1,
+  "titulo": "El Paso de Xanon",
+  "lugar": "Paso de Xanon, Cordillera Ciberiana",
+  "rol": "introduccion",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Cruza la fortaleza del Paso de Xanon desde la puerta de hierro hasta la salida de madera que abre el camino hacia la Montaña de Hielo.",
+    "donde": "R1"
+  },
+  "jefe": {
+    "id": "ballestero_malvado",
+    "figura_kind": "ballestero_malvado",
+    "at": "L18",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A10",
+    "borde": "W"
+  },
+  "salida": {
+    "at": "R1",
+    "borde": "N"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "L18",
+        "kind": "ballestero_malvado"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [
+      "ballesta"
+    ],
+    "arrastra": []
+  },
+  "monstruo_errante": "esqueleto",
+  "dificultad": "media",
+  "imagenes": {
+    "entrada": "escena.horror.m01",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Los ancianos han puesto a prueba el valor de Brynn con una incursión en solitario. Los siervos del Horror Congelado han tomado el bastión que guarda el Paso de Xanon, cerrando la única ruta hacia las cumbres heladas. La guerrera debe abrirse camino entre muertos vivientes, bestias del frío y un mercenario apostado para franquear el desfiladero.",
+    "pergamino": "Afronta con firmeza este primer desafío en solitario, valiente guerrera. Las huestes del enemigo han sellado la fortaleza que domina el Paso de Xanon, la única vía practicable a través de la Cordillera Ciberiana rumbo a la Montaña de Hielo. Tu único acceso es la pesada puerta de hierro. Ábrete paso por sus corredores helados hasta localizar la salida de madera que conduce al otro lado del desfiladero.",
+    "notas": {
+      "A": "Si la guerrera registra esta estancia en busca de tesoros, halla 75 monedas de oro guardadas en el cofre.",
+      "B": "El ballestero malvado no abandona su posición y dispara una vez por turno de Zargon hasta que Brynn se acerca cuerpo a cuerpo. Al recibir un ataque cuerpo a cuerpo, se rinde de inmediato, entrega su ballesta para salvar la vida y escapa.",
+      "C": "Si la guerrera busca tesoros en esta sala, recoge un escudo depositado sobre la tumba.",
+      "D": "Quien registre este aposento halla colgada del armero una espada larga."
+    },
+    "reglas_especiales": "Misión en solitario para Brynn (si juegan más héroes, la app ajustará los enemigos; no pueden contratarse mercenarios). En esta aventura el monstruo errante aparece en pareja de dos esqueletos. Si un yeti hiere a Brynn, la atrapa en un abrazo que causa 2 puntos corporales al inicio de cada turno de Zargon hasta derrotarlo. El oso polar realiza dos ataques por turno con una sola defensa.",
+    "cierre": "Tras dejar atrás los muros oscuros del Paso de Xanon por la puerta de madera, Brynn contempla las laderas nevadas que descienden hacia la Montaña de Hielo. La primera prueba ha quedado superada."
+  },
+  "resumen": "Primera incursión en solitario de Brynn para cruzar la fortaleza del Paso de Xanon, hacerse con equipo valioso, aceptar la rendición de un ballestero y alcanzar la puerta de salida.",
+  "pendientes": [
+    "Monstruo errante del libro: 2 esqueletos por aparición (el motor usa el tipo base esqueleto; ajustar en mesa si se desea el par al robar carta de tesoro).",
+    "Rendición del ballestero de la nota B: en la mesa física capitula al primer ataque cuerpo a cuerpo sin necesidad de agotar sus puntos corporales.",
+    "Abrazo del yeti, doble ataque del oso polar de guerra y hurto del gremlin de hielo si aparecen en el mapa: se aplican en mesa."
+  ],
+  "fuente": {
+    "pdf": "08.1 - El Horror Congelado - Libro de Misiones.pdf",
+    "paginas": "8"
+  },
+  "momentos": [
+    {
+      "id": "m01_cofre_a",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "B12",
+          "C13"
+        ]
+      },
+      "repite": false,
+      "titulo": "Botín en el cofre",
+      "texto": "Al levantar la tapa herrumbrosa del arcón, Brynn descubre un puñado de monedas acuñadas que relucen bajo la luz helada.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 75,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m01_tumba_c",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "W9",
+          "X6"
+        ]
+      },
+      "repite": false,
+      "titulo": "Escudo sobre la tumba",
+      "texto": "Junto a las losas escarchadas del sepulcro reposa un sólido escudo en perfecto estado, listo para parar los golpes del enemigo.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "escudo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m01_armero_d",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "P3",
+          "O2"
+        ]
+      },
+      "repite": false,
+      "titulo": "Acero en el armero",
+      "texto": "Entre lanzas oxidadas y restos quebrados del estante de armas, Brynn rescata una hoja larga y equilibrada que corta el aire con un silbido limpio.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "espada_larga"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m01_ballestero_avistado",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "L18",
+          "K17"
+        ]
+      },
+      "repite": false,
+      "titulo": "El vigía mercenario",
+      "texto": "Al fondo de la cámara, un ballestero acorralado tensa su arma y apunta hacia el umbral sin atreverse a abandonar su rincón.",
+      "mesa": "El ballestero permanece quieto y dispara una vez por turno de Zargon. Si Brynn lo ataca cuerpo a cuerpo, se rinde al instante.",
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m01_rendicion_ballestero",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "L18"
+      },
+      "repite": false,
+      "titulo": "¡Me rindo, guerrera!",
+      "texto": "Al sentir el acero de Brynn a un palmo de su garganta, el mercenario suelta la ballesta, suplica clemencia y desaparece corriendo por las sombras del pasillo.",
+      "mesa": "Anota una ballesta en la hoja de personaje de Brynn.",
+      "imagen": "escena.general.victoria",
+      "efectos": []
+    },
+    {
+      "id": "r_errante_j8",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "J8"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "esqueleto",
+          "cantidad": 2,
+          "en": "J8"
+        }
+      ]
+    },
+    {
+      "id": "r_errante_z10",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Z10"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Algo sale del hielo!",
+      "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+      "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+      "imagen": "escena.horror.monstruos_hielo",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "esqueleto",
+          "cantidad": 2,
+          "en": "Z10"
+        }
+      ]
+    },
+    {
+      "id": "r_hielo",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "K14",
+          "L14",
+          "K15",
+          "L15",
+          "K16",
+          "L16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hielo resbaladizo",
+      "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
+      "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
+      "imagen": "escena.horror.cornisa",
+      "efectos": []
+    }
+  ]
+}

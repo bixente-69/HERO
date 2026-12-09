@@ -283,7 +283,8 @@ let posFranjaGuardada; // undefined = aún sin leer; null = en su sitio de fábr
 let franjaViva = null;
 let vigilanciaPuesta = false;
 let comprobacionPendiente = false;
-let respetarSoltada = false; // la acaba de dejar el jugador: no se aparta hasta la próxima jugada
+let respetarSoltada = false; // la acaba de dejar el jugador: no se aparta hasta que cambie lo que hay en juego
+let firmaAlSoltar = '';
 
 function leerPosFranja(win) {
   if (posFranjaGuardada !== undefined) return posFranjaGuardada;
@@ -360,16 +361,30 @@ function rectsDelJuego(doc, win) {
   return rects;
 }
 
+function firmaDe(cont, rects) {
+  const texto = cont.querySelector?.('.franja-ultimo-texto')?.textContent ?? '';
+  return `${texto}|${rects.map((r) => `${Math.round(r.left)},${Math.round(r.top)}`).join(';')}`;
+}
+
+function soltadaPorElJugador(doc, cont) {
+  respetarSoltada = true;
+  firmaAlSoltar = firmaDe(cont, rectsDelJuego(doc, doc.defaultView));
+}
+
 /** Coloca la franja: en la posición del jugador (o la de fábrica) salvo que tape el juego; entonces se aparta. */
 function colocarFranja(doc, cont) {
   const win = doc.defaultView;
   if (!franjaFlota(cont, win)) return;
-  if (cont.getAttribute('data-moviendo') === 'true' || respetarSoltada) return;
+  if (cont.getAttribute('data-moviendo') === 'true') return;
+  const juego = rectsDelJuego(doc, win);
+  if (respetarSoltada) {
+    if (firmaDe(cont, juego) === firmaAlSoltar) return;
+    respetarSoltada = false; // ha pasado algo en la partida (o se ha movido el plano)
+  }
   ponerFranjaEn(cont, leerPosFranja(win));
   cont.removeAttribute('data-apartada');
   const caja = cont.getBoundingClientRect();
   if (!caja.width) return;
-  const juego = rectsDelJuego(doc, win);
   const tapadas = cosasDebajo(caja, juego);
   if (tapadas === 0) return;
 
@@ -408,10 +423,13 @@ function programarComprobacion(doc) {
   comprobacionPendiente = true;
   const hacer = () => {
     comprobacionPendiente = false;
-    if (franjaViva?.isConnected) colocarFranja(doc, franjaViva);
+    const viva = franjaViva?.isConnected ? franjaViva : doc.querySelector?.('[data-jugar="raiz"] [data-zona="franja-ultimo"]');
+    if (viva) colocarFranja(doc, viva);
   };
   if (typeof win?.requestAnimationFrame === 'function') win.requestAnimationFrame(hacer);
   else setTimeout(hacer, 0);
+  // la partida puede volver a dibujarse un poco después del clic: otra comprobación de seguridad
+  setTimeout(() => { if (!comprobacionPendiente) hacer(); }, 300);
 }
 
 function vigilarFranja(doc) {
@@ -458,7 +476,7 @@ function hacerFranjaMovible(doc, cont) {
       cont.removeAttribute('data-moviendo');
       const c = cont.getBoundingClientRect();
       guardarPosFranja(win, { x: Math.round(c.left), y: Math.round(c.top) });
-      respetarSoltada = true;
+      soltadaPorElJugador(doc, cont);
     };
     doc.addEventListener('pointermove', alMover);
     doc.addEventListener('pointerup', alSoltar);
@@ -478,11 +496,10 @@ function hacerFranjaMovible(doc, cont) {
     ponerFranjaEn(cont, p);
     cont.removeAttribute('data-apartada');
     guardarPosFranja(win, p);
-    respetarSoltada = true;
+    soltadaPorElJugador(doc, cont);
   });
 
   franjaViva = cont;
-  respetarSoltada = false; // franja nueva = ha pasado algo en la partida
   vigilarFranja(doc);
   programarComprobacion(doc); // en cuanto esté en pantalla
 }
