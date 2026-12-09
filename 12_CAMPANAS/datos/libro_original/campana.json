@@ -1,0 +1,22 @@
+{
+ "formato": "deshero_libro_original_campana",
+ "version": 1,
+ "id": "libro_original",
+ "titulo": "Las catorce misiones del libro",
+ "relato": "Las llamas crepitan en la chimenea de mi estudio arrojando destellos vacilantes sobre los incontables pergaminos acumulados en las estanterías. Vuestro adiestramiento inicial ha concluido satisfactoriamente, mas todavía debéis templar vuestro coraje en verdaderas pruebas de fuego para convertiros en auténticos héroes. Debéis saber que hace varias centurias mi antiguo discípulo Zargon sucumbió a la impaciencia y a la soberbia, buscando el poder prohibido en los textos arcanos que hurtó de mi custodia. Desoyendo mis advertencias sobre los temibles sacrificios que exige la oscuridad, juró servidumbre a las fuerzas del Terror y desató una guerra despiadada antes de huir a los gélidos Páramos del Norte. Rogar le detuvo en el pasado, pero ahora sus huestes marchan de nuevo contra nuestras fronteras y amenazan con consumir el Reino entero si cejo en mi vigilia. Afrontaréis catorce peligrosas gestas a lo largo y ancho de estas tierras para contener el avance de sus lugartenientes. Aquellos que perseveren y regresen con vida serán honrados con el título de Caballeros del Soberano.",
+ "epilogo": "Habéis combatido con admirable bravura, mas la verdadera encrucijada del Reino no ha hecho más que comenzar. El ejército real marchó hacia el Paso del Fuego Oscuro para plantar cara a las hordas invasoras, pero la abrumadora hechicería de Zargon resquebrajó nuestras líneas defensivas. Los defensores supervivientes han tenido que replegarse apresuradamente tras los muros de la ciudadela enana de Kaba Karn para resistir un asedio implacable. Para mayor inquietud, en las criptas de Barak Tor descubrimos que el Señor de los Brujos poseía salvaguardas oscuras que le permitieron sobreponerse incluso al castigo del Filo del Espíritu. El soberano no-muerto huyó malherido hacia los abismos de las Montañas Oscuras, donde ya reúne nuevas legiones de ultratumba para reanudar su marcha. Mi deber me obliga a permanecer concentrado en contrarrestar las artes de Zargon para impedir que su influjo maligno asole nuestras tierras. Nuevas y más cruentas batallas aguardan en el horizonte, valerosos campeones, y el Reino volverá a convocar vuestras armas muy pronto.",
+ "villano": "senor_de_los_brujos",
+ "dificultad": "media",
+ "heroes_sugeridos": [
+  "brynn",
+  "galaden",
+  "kehli",
+  "syrus"
+ ],
+ "corpus_prefijo": "original",
+ "imagenes": {
+  "portada": "escena.original.portada",
+  "prologo": "escena.original.consejo",
+  "epilogo": "escena.original.epilogo"
+ }
+}

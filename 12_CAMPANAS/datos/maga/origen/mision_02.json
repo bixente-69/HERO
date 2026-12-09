@@ -1,0 +1,634 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_02",
+ "titulo": "En Tierra Sagrada",
+ "orden": 2,
+ "de": 10,
+ "campana_id": "maga",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8002,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 02",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "goblin",
+    "guerrero_terror",
+    "lobo_gigante",
+    "orco"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "potro_tortura"
+   ],
+   "trampas": [
+    "foso",
+    "trampa_monstruo_errante"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 2,
+    "max": 2
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 2
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 3
+    },
+    {
+     "id": "goblin",
+     "cantidad": 4
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 1
+    },
+    {
+     "id": "lobo_gigante",
+     "cantidad": 2
+    },
+    {
+     "id": "orco",
+     "cantidad": 8
+    }
+   ],
+   "muebles": [
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "potro_tortura"
+   ],
+   "recompensa_oro": 150,
+   "monstruo_errante": "orco"
+  },
+  "expansion": "maga_del_espejo"
+ },
+ "quest": {
+  "id": "mision_02",
+  "title": "En Tierra Sagrada",
+  "rock": [
+   "A1:Z1",
+   "A2:E4",
+   "M2:Z4",
+   "A5:A9",
+   "M5:Y5",
+   "O6:Q6",
+   "A10:H10",
+   "A11:I13",
+   "R11:U13",
+   "A14:L18",
+   "S14:U14",
+   "A19:P19"
+  ],
+  "doors": [
+   {
+    "at": "J3",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "F7",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "S17",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "J6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "L7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "X11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "X15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R19",
+    "edge": "N",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "F5",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "cofre",
+    "at": "F3"
+   },
+   {
+    "kind": "potro_tortura",
+    "at": "B5",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "chimenea",
+    "at": "S6",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "W6",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "mesa",
+    "at": "L9",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "biblioteca",
+    "at": "S9",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "mesa",
+    "at": "P14",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "estante_armas",
+    "at": "S15",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "T18"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_monstruo_errante",
+    "at": "Q13"
+   },
+   {
+    "kind": "foso",
+    "at": "R19"
+   }
+  ],
+  "blocked": [
+   "Z5",
+   "I10",
+   "R10",
+   "Q19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M6",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M18",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "esqueleto",
+    "at": "H3"
+   },
+   {
+    "kind": "orco",
+    "at": "K5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "D6"
+   },
+   {
+    "kind": "orco",
+    "at": "L6"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "J7",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "goblin",
+    "at": "W7"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "D8"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "T8"
+   },
+   {
+    "kind": "goblin",
+    "at": "X9"
+   },
+   {
+    "kind": "orco",
+    "at": "Z9"
+   },
+   {
+    "kind": "abominacion",
+    "at": "O10"
+   },
+   {
+    "kind": "orco",
+    "at": "Y10"
+   },
+   {
+    "kind": "orco",
+    "at": "L11"
+   },
+   {
+    "kind": "goblin",
+    "at": "W11"
+   },
+   {
+    "kind": "orco",
+    "at": "Y11"
+   },
+   {
+    "kind": "orco",
+    "at": "M15"
+   },
+   {
+    "kind": "goblin",
+    "at": "W15"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "O17",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "abominacion",
+    "at": "T17"
+   },
+   {
+    "kind": "orco",
+    "at": "X17"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "G3"
+   },
+   {
+    "letter": "B",
+    "at": "S7"
+   },
+   {
+    "letter": "C",
+    "at": "X8"
+   },
+   {
+    "letter": "D",
+    "at": "T16"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Encuentra la celda de los dos cortesanos cautivos al sur de las cavernas y abate al guardián que la vigila: con él caído, los cortesanos quedan libres."
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "F5"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "G3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al registrar la sala se hallan jirones de seda y joyas partidas sin valor, además de 300 monedas de oro en el cofre."
+    },
+    "sala": "S2"
+   },
+   {
+    "letra": "B",
+    "at": "S7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Quien busque tesoros en esta estancia encuentra un Yelmo igual al de la Armería."
+    },
+    "sala": "S9"
+   },
+   {
+    "letra": "C",
+    "at": "X8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Entre los estantes de la biblioteca hay una Poción Curativa que restablece hasta 4 Puntos Corporales."
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "D",
+    "at": "T16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Aquí aguardan los dos palaciegos. "
+    },
+    "sala": "S21"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 2
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 3
+   },
+   {
+    "id": "goblin",
+    "cantidad": 4
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 1
+   },
+   {
+    "id": "lobo_gigante",
+    "cantidad": 2
+   },
+   {
+    "id": "orco",
+    "cantidad": 8
+   }
+  ],
+  "recompensa": {
+   "oro": 150,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "mision_en_solitario",
+   "heroe_obligatorio",
+   "rescate_de_pnj",
+   "escolta_de_pnj"
+  ],
+  "momentos": [
+   {
+    "id": "m02_tesoro_a",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "G3",
+      "F3"
+     ]
+    },
+    "repite": false,
+    "titulo": "Seda rasgada y oro",
+    "texto": "Sobre las losas húmedas yacen jirones de seda palaciega y abalorios rotos sin valor alguno, prueba del rapto reciente. Dentro del cofre relucen 300 monedas de oro.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 300,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m02_tesoro_b",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "S7"
+     ]
+    },
+    "repite": false,
+    "titulo": "Yelmo en el hogar",
+    "texto": "Junto a la chimenea encuentras un robusto Yelmo de acero en perfecto estado, digno de la guardia del reino.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "yelmo"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m02_tesoro_c",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "X8"
+     ]
+    },
+    "repite": false,
+    "titulo": "Poción Curativa",
+    "texto": "Escondido tras los pergaminos polvorientos aparece un vial con Poción Curativa, capaz de sanar hasta 4 Puntos Corporales.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pocion_curativa"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m02_encuentro_lobo",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "O17",
+      "P17"
+     ]
+    },
+    "repite": false,
+    "titulo": "Aullido en la galería",
+    "texto": "Un rugido gutural retumba entre las paredes rezumantes de humedad: un enorme Lobo Gigante acecha la antesala de la prisión.",
+    "mesa": "Recuerda que un monstruo de dos casillas puede atacar en diagonal a cualquier casilla adyacente, aunque mire hacia otro lado.",
+    "imagen": "escena.maga.lobos_gigantes",
+    "efectos": []
+   },
+   {
+    "id": "m02_cautivos_d",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "T16",
+      "T17"
+     ]
+    },
+    "repite": false,
+    "titulo": "Los cortesanos cautivos",
+    "texto": "Al fondo de la caverna distinguen tu silueta dos cortesanos de la Reina, acurrucados tras una monstruosa abominación que custodia su celda.",
+    "mesa": "No puedes guiar a los dos palaciegos fuera de la sala hasta abatir al monstruo que los vigila.",
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m02_guardian_abatido",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "T17"
+    },
+    "repite": false,
+    "titulo": "¡Camino despejado!",
+    "texto": "La bestia se desploma sobre la piedra fría. Los dos cortesanos se ponen en pie aliviados y se preparan para seguirte de vuelta hacia la escalera de caracol.",
+    "mesa": "Coloca dos fichas de aliado junto a Galaden; muévelos con su misma velocidad hasta la escalera de caracol.",
+    "imagen": "escena.general.victoria",
+    "efectos": [
+     {
+      "tipo": "cumplir_objetivo"
+     }
+    ]
+   },
+   {
+    "id": "m02_tesoro_d",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "T16",
+      "T18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Cofre de la celda",
+    "texto": "Antes de partir, registras el cofre de la estancia y recoges 200 monedas de oro acumuladas por los carceleros.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 200,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.maga.m02",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "orco"
+  }
+ },
+ "texto": {
+  "historia": "Superada la primera prueba, la Reina Terrellia encomienda a Galaden su segunda misión en solitario: descender a unas grutas al sur del reino donde dos sirvientes de la corte han sido apresados por las fuerzas del Terror.",
+  "pergamino": "Tu segundo desafío exige liberar a dos cortesanos raptados recientemente por las fuerzas del Terror. Los captores escondieron a ambos elfos dentro de unas cavernas subterráneas al sur del reino, accesibles únicamente por una escalera de caracol. Ábrete paso desde esos peldaños, rescátalos y guíalos de vuelta hacia la superficie.",
+  "notas": {
+   "A": "Al registrar la sala se hallan jirones de seda y joyas partidas sin valor, además de 300 monedas de oro en el cofre.",
+   "B": "Quien busque tesoros en esta estancia encuentra un Yelmo igual al de la Armería.",
+   "C": "Entre los estantes de la biblioteca hay una Poción Curativa que restablece hasta 4 Puntos Corporales.",
+   "D": "Aquí aguardan los dos palaciegos. Tras vencer al guardián de la estancia, el héroe puede escoltarlos hasta la escalera de caracol. El cofre guarda 200 monedas de oro."
+  },
+  "reglas_especiales": "Aventura en solitario para Galaden (sin mercenarios). Los monstruos errantes aparecen de dos en dos (2 Orcos). Al regresar a salvo con los cortesanos, la Reina entrega 150 monedas de oro.",
+  "cierre": "De vuelta en la superficie con ambos palaciegos ilesos, Galaden recibe el agradecimiento personal de la Reina Terrellia y una bolsa con 150 monedas de oro."
+ },
+ "avisos": [
+  "En solitario en el libro: se juega con un solo héroe (Galaden).",
+  "Los monstruos errantes aparecen de dos en dos (2 Orcos); la app coloca 1 por defecto y el segundo se añade en mesa.",
+  "Los dos cortesanos liberados se escoltan físicamente en el tablero hasta la escalera de caracol tras derrotar al guardián en T17."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "maga_m02_en_tierra_sagrada",
+  "resumen": "Segunda prueba en solitario de Galaden en cavernas del sur. Abate al guardián de una abominación y escolta a dos cortesanos hasta la escalera.",
+  "fuente": {
+   "pdf": "LA MAGA DEL ESPEJO.pdf",
+   "paginas": "10"
+  }
+ }
+}

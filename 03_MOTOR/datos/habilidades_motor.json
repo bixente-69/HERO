@@ -1,0 +1,189 @@
+{
+ "formato": "deshero_efectos_motor",
+ "version": 1,
+ "entradas": [
+  {
+   "clase": "habilidad",
+   "fiabilidad": "estructurado",
+   "heroe": "kehli",
+   "id": "carga_imparable",
+   "nombre": "Carga Imparable",
+   "momento": "pasiva",
+   "gasta_accion": false,
+   "efectos": [
+    {
+     "dano": 1,
+     "empuja": 1,
+     "tipo": "atravesar_enemigo"
+    }
+   ]
+  },
+  {
+   "clase": "habilidad",
+   "devuelve_accion": true,
+   "fiabilidad": "estructurado",
+   "heroe": "chance",
+   "id": "golpe_relampago",
+   "nombre": "Golpe Relámpago",
+   "momento": "turno_propio",
+   "gasta_accion": false,
+   "efectos": [
+    {
+     "condicion": "mover_min",
+     "devuelve_accion": true,
+     "inmediato": true,
+     "minimo": 4,
+     "objetivos": "mismo_o_adyacente",
+     "tipo": "ataque_adicional"
+    }
+   ]
+  },
+  {
+   "clase": "habilidad",
+   "fiabilidad": "estructurado",
+   "heroe": "brynn",
+   "id": "hoja_del_destino",
+   "nombre": "Hoja del Destino",
+   "momento": "defensa",
+   "gasta_accion": false,
+   "efectos": [
+    {
+     "condicion": "defensa_total",
+     "inmediato": true,
+     "objetivos": "mismo",
+     "tipo": "ataque_adicional"
+    }
+   ]
+  },
+  {
+   "clase": "habilidad",
+   "coste_pm": 2,
+   "fiabilidad": "estructurado",
+   "gasta_accion": false,
+   "heroe": "vaerix",
+   "id": "rafaga_arcana",
+   "nombre": "Ráfaga Arcana",
+   "momento": "turno_propio",
+   "efectos": [
+    {
+     "afecta": "primero",
+     "alcance": 3,
+     "tipo": "ataque_en_linea"
+    }
+   ]
+  },
+  {
+   "clase": "habilidad",
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "heroe": "syrus",
+   "id": "sanacion_vital",
+   "nombre": "Sanación Vital",
+   "momento": "turno_propio",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "efectos": [
+    {
+     "cantidad": 2,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ]
+  },
+  {
+   "clase": "habilidad",
+   "devuelve_accion": true,
+   "fiabilidad": "estructurado",
+   "gasta_accion": false,
+   "heroe": "galaden",
+   "id": "tiro_rapido",
+   "nombre": "Tiro Rápido",
+   "momento": "tras_matar",
+   "efectos": [
+    {
+     "condicion": "elimina_enemigo",
+     "devuelve_accion": true,
+     "inmediato": true,
+     "objetivos": "cualquiera",
+     "tipo": "ataque_adicional"
+    }
+   ]
+  },
+  {
+   "clase": "heroe",
+   "fiabilidad": "estructurado",
+   "id": "kehli",
+   "nombre": "Kehli",
+   "habilidades": [
+    "carga_imparable"
+   ]
+  },
+  {
+   "clase": "heroe",
+   "fiabilidad": "estructurado",
+   "id": "chance",
+   "nombre": "Chance",
+   "habilidades": [
+    "golpe_relampago"
+   ]
+  },
+  {
+   "clase": "heroe",
+   "fiabilidad": "estructurado",
+   "id": "brynn",
+   "nombre": "Brynn",
+   "habilidades": [
+    "hoja_del_destino"
+   ]
+  },
+  {
+   "clase": "heroe",
+   "fiabilidad": "estructurado",
+   "id": "vaerix",
+   "nombre": "Vaerix",
+   "habilidades": [
+    "rafaga_arcana"
+   ]
+  },
+  {
+   "clase": "heroe",
+   "fiabilidad": "estructurado",
+   "id": "syrus",
+   "nombre": "Syrus",
+   "habilidades": [
+    "sanacion_vital"
+   ]
+  },
+  {
+   "clase": "heroe",
+   "fiabilidad": "estructurado",
+   "id": "galaden",
+   "nombre": "Galaden",
+   "habilidades": [
+    "tiro_rapido"
+   ]
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "id": "hacha_enana",
+   "nombre": "Hacha enana",
+   "arrojadiza": true,
+   "se_pierde_al_usar": true
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "id": "catalizador_arcano",
+   "nombre": "Catalizador arcano",
+   "alcance": "distancia",
+   "efectos": [
+    {
+     "tipo": "distancia"
+    }
+   ]
+  }
+ ]
+}

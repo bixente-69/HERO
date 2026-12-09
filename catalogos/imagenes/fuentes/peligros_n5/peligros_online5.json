@@ -1,0 +1,216 @@
+{
+  "peligros": [
+    {
+      "nombre_en_libro": "Mobiliario trampa del portal",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "Trono, la Chimenea o la Puerta",
+        "elementos de mobiliario de la habitación"
+      ],
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p02",
+      "tipo_propuesto": "trampa",
+      "ambito": "sala",
+      "parecido_a_id": "trampa_cofre_mobiliario",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "La primera vez que un Héroe interactúe con el Trono, la Chimenea o la Puerta.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": 1,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Deberá lanzar 1 Dado de Combate. Si obtiene una Calavera, perderá 1 Punto de Cuerpo."
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "El mobiliario permanece en la habitación.",
+      "reglas": [
+        "Los Héroes que estén junto a cualquiera de los elementos de mobiliario de la habitación podrán interactuar con ellos.",
+        "La primera vez que un Héroe interactúe con el Trono, la Chimenea o la Puerta, deberá lanzar 1 Dado de Combate.",
+        "Si obtiene una Calavera, perderá 1 Punto de Cuerpo."
+      ],
+      "cita": "Chimenea o la Puerta, deberá lanzar 1 Dado de Combate. Si",
+      "notas": "Afecta a cualquier héroe la primera vez que interactúa con el Trono, la Chimenea o la Puerta en la habitación D. El libro no indica tirada de búsqueda ni método de desactivación."
+    },
+    {
+      "nombre_en_libro": "Casilla bloqueada",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "portal",
+        "punto muerto"
+      ],
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p02",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "casilla",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cuando un Héroe interactúe con la casilla bloqueada.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "La casilla bloqueada permanece en el tablero.",
+      "reglas": [
+        "Cuando un Héroe interactúe con la casilla bloqueada, se teletransporta a la habitación F.",
+        "Regla Opcional 1: Para un mayor desafío o una experiencia más larga, teletransporta a los Héroes al área E en lugar de a la F.",
+        "Regla Opcional 1: Para una experiencia más corta, teletransporta a los Héroes directamente al área G."
+      ],
+      "cita": "Héroe interactúe con la casilla bloqueada, se teletransporta a la",
+      "notas": "Mecanismo de teletransporte en la habitación D (el punto muerto es un portal). Al interactuar con la casilla bloqueada, el héroe se teletransporta a la habitación F (o a la E o G con la Regla Opcional 1)."
+    },
+    {
+      "nombre_en_libro": "Estatua de piedra de un guerrero",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "estatua",
+        "estatua de piedra"
+      ],
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p02",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Al accionar la palanca oculta en el brazo derecho de la estatua como una acción.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "La estatua permanece en la habitación.",
+      "reglas": [
+        "Buscando Trampas o Puertas Secretas se revela una palanca oculta en el brazo derecho de la estatua.",
+        "La palanca se puede accionar como una acción.",
+        "Al accionarla, la estatua cobra vida con un gemido y lentamente dice: 'Héroes, ¿qué buscáis: tesoro o paso seguro?'.",
+        "Si eligen tesoro, entrégales la carta superior del mazo de Tesoros, ignorando las cartas de Monstruo Errante y Peligro.",
+        "Si eligen paso seguro, el monstruo más débil de la siguiente habitación a la que entren desaparecerá justo después de ser colocado."
+      ],
+      "cita": "revela una palanca oculta en el brazo derecho de la estatua.",
+      "notas": "Aparece en las dos habitaciones marcadas como C (ambas habitaciones son iguales). No inflige daño ni ataca; al activar la palanca da a elegir entre carta de tesoro segura o eliminar al monstruo más débil de la siguiente sala."
+    },
+    {
+      "nombre_en_libro": "Puerta azul",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "puerta azul al sur",
+        "puerta orientada al sur"
+      ],
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p02",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Al intentar abrir la puerta azul desde el lado no permitido.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "La puerta permanece en el tablero hasta abrirse desde el otro lado.",
+      "reglas": [
+        "La puerta azul solo se puede abrir desde el otro lado.",
+        "Afecta a la puerta azul de la habitación E y a la puerta azul al sur de la habitación F.",
+        "Regla Opcional 2: La puerta orientada al sur en la habitación F ahora se abre con normalidad si los héroes continúan explorando tras concluir el combate."
+      ],
+      "cita": "La puerta azul solo se puede abrir",
+      "notas": "Puerta unidireccional en las habitaciones E y F. Solo puede abrirse desde el otro lado. Con la Regla Opcional 2 se permite abrir normalmente la puerta sur de F una vez derrotado el sarcófago."
+    },
+    {
+      "nombre_en_libro": "Puerta atascada",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "puerta atascada y no puede abrirse"
+      ],
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p02",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": "mecanismo_puerta_falsa",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cuando un héroe intenta abrir la puerta atascada.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "La puerta permanece en el tablero pero no puede abrirse.",
+      "reglas": [
+        "La puerta está atascada y no puede abrirse."
+      ],
+      "cita": "La puerta está atascada y no",
+      "notas": "Puerta en la habitación D que no puede abrirse bajo ninguna circunstancia. Interactuar con ella además forma parte de la mecánica del mobiliario trampa del portal."
+    }
+  ],
+  "hechizos": [
+    {
+      "nombre": "Bola de Fuego",
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p02",
+      "texto_literal": "",
+      "quien_lo_lanza": "Kessandria (Sarcófago de Kessandria)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Hechizos del Terror: Bola de Fuego, Rayo, Dormir.",
+      "notas": "Solo se nombra en la sección de características del Sarcófago de Kessandria; el libro no incluye el texto del hechizo."
+    },
+    {
+      "nombre": "Rayo",
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p02",
+      "texto_literal": "",
+      "quien_lo_lanza": "Kessandria (Sarcófago de Kessandria)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Hechizos del Terror: Bola de Fuego, Rayo, Dormir.",
+      "notas": "Solo se nombra en la sección de características del Sarcófago de Kessandria; el libro no incluye el texto del hechizo."
+    },
+    {
+      "nombre": "Dormir",
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p02",
+      "texto_literal": "",
+      "quien_lo_lanza": "Kessandria (Sarcófago de Kessandria)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Hechizos del Terror: Bola de Fuego, Rayo, Dormir.",
+      "notas": "Solo se nombra en la sección de características del Sarcófago de Kessandria; el libro no incluye el texto del hechizo."
+    }
+  ]
+}

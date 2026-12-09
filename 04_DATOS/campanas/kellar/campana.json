@@ -1,0 +1,185 @@
+{
+ "formato": "deshero_campana_app",
+ "version": 1,
+ "id": "kellar",
+ "titulo": "La Torre de Kellar",
+ "grupo": "oficial",
+ "descripcion": "Las noticias que llegan desde las Montañas del Fin del Mundo son sombrías: el Rey y los suyos resisten sitiados en la Torre de Kellar, el último bastión subterráneo de Kaba Karn. Las provisiones menguan mientras las huestes de Zargon multiplican su asedio día tras día.",
+ "relato": "Las noticias que llegan desde las Montañas del Fin del Mundo son sombrías: el Rey y los suyos resisten sitiados en la Torre de Kellar, el último bastión subterráneo de Kaba Karn. Las provisiones menguan mientras las huestes de Zargon multiplican su asedio día tras día. Hace milenios, los enanos excavaron bajo estas cumbres inmensas ciudades y galerías interconectadas, confiados en la solidez de Kaba Karn. Pero la larga paz relajó su guardia y el ejército de orcos, goblins y abominaciones reunido en secreto cayó sobre las fortalezas sin previo aviso. Solo Kaba Karn logró mantenerse en pie. Consultando las páginas de Loretome he dado con una esperanza olvidada: el Risco de Grin, un angosto paso junto al abismo que conduce directamente a las cavernas inferiores de la torre. Su descubridor talló el camino en una losa de piedra, la partió en cuatro fragmentos y los ocultó por los Salones de Belorn. Brynn, Galaden, Kehli y Syrus, deberéis internaros en esos antiguos salones infestados de invasores, recuperar las cuatro piezas del mapa y guiar al soberano hasta la salvación. Yo os acompañaré hasta la Gran Puerta; a partir de ahí, escuchad vuestro coraje.",
+ "epilogo": "Al franquear la última puerta hacia la Torre de Kellar, el fragor de la batalla final retumbaba en las alturas. Con sus fuerzas al límite, el Rey reunía a los Caballeros Guardianes para resistir el asalto definitivo cuando vuestra llegada abrió la vía de escape por el abismo. Sin vacilar, ordenó la retirada general por el pasadizo secreto mientras el capitán Kenaron se plantaba solo en el umbral, rechazando una y otra vez a la Guardia del Mal para que sus compañeros y los heridos pudieran salvarse. Zargon observó la gesta con una sonrisa helada hasta agotar su paciencia y desatar una tormenta de fuego que abatió al valiente capitán contra el portón. Pero la victoria se le escurrió entre los dedos: el túnel quedó derrumbado y el monarca y su ejército alcanzaron la libertad. El Rey os hace llegar su profundo agradecimiento junto con quinientas monedas de oro para cada campeón. No bajéis la guardia: las sombras del Terror siguen creciendo y pronto volveré a necesitar vuestras armas cuando Loretome me muestre el próximo camino.",
+ "villano": "guardian_del_risco_de_grin",
+ "heroes_sugeridos": [
+  "brynn",
+  "galaden",
+  "kehli",
+  "syrus"
+ ],
+ "dificultad": "dificil",
+ "imagenes": {
+  "portada": "escena.kellar.portada",
+  "prologo": "escena.kellar.consejo",
+  "epilogo": "escena.kellar.epilogo"
+ },
+ "misiones": [
+  {
+   "orden": 1,
+   "paquete": "mision_01.json",
+   "paquete_id": "kellar_mision_01",
+   "titulo": "La Gran Puerta",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Salones de Belorn — La Gran Puerta",
+   "resumen": "La expedición parte ante la imponente Puerta de Hierro que sella el umbral de los Salones de Belorn.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 2,
+   "paquete": "mision_02.json",
+   "paquete_id": "kellar_mision_02",
+   "titulo": "Los Salones de los Guerreros",
+   "rol": "desarrollo",
+   "tipo": "huir",
+   "lugar": "Salones de Belorn — Salones de los Guerreros",
+   "resumen": "Tras atravesar la Gran Puerta, los cuatro campeones penetran en las galerías ceremoniales consagradas a la memoria de los héroes enanos.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 3,
+   "paquete": "mision_03.json",
+   "paquete_id": "kellar_mision_03",
+   "titulo": "El Pasaje en Espiral",
+   "rol": "desarrollo",
+   "tipo": "huir",
+   "lugar": "Salones de Belorn — El Pasaje en Espiral",
+   "resumen": "Una serie de galerías en espiral rodea el corazón rocoso de la montaña camino de la Gran Ciudadela.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 4,
+   "paquete": "mision_04.json",
+   "paquete_id": "kellar_mision_04",
+   "titulo": "La Forja de los Enanos",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Salones de Belorn — La Forja de los Enanos",
+   "resumen": "En lo más hondo de estas galerías arde todavía la mítica herrería donde los enanos templaron sus mejores hojas.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 5,
+   "paquete": "mision_05.json",
+   "paquete_id": "kellar_mision_05",
+   "titulo": "El Panteón de los Reyes Enanos",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Salones de Belorn — Panteón Real",
+   "resumen": "La compañía desciende al solemne mausoleo donde reposan el rey Belorn y sus descendientes.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 6,
+   "paquete": "mision_06.json",
+   "paquete_id": "kellar_mision_06",
+   "titulo": "La Gran Ciudadela",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Salones de Belorn — La Gran Ciudadela",
+   "resumen": "En el núcleo de los Salones de Belorn se yergue la Gran Ciudadela, convertida en cuartel general de las fuerzas invasoras bajo el mando de Gragor, un hechicero siniestro que prepara el asalto definitivo contra el Reino.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 7,
+   "paquete": "mision_07.json",
+   "paquete_id": "kellar_mision_07",
+   "titulo": "El Pasaje del Este",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Salones de Belorn — El Pasaje del Este",
+   "resumen": "La Puerta Oriental señala la frontera de los Salones de Belorn, pero el paso directo está estrechamente defendido por el infame caudillo orco Ograk.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 8,
+   "paquete": "mision_08.json",
+   "paquete_id": "kellar_mision_08",
+   "titulo": "La Mina de Belorn",
+   "rol": "desarrollo",
+   "tipo": "huir",
+   "lugar": "Montañas del Fin del Mundo — Mina de Belorn",
+   "resumen": "Con la vía directa hacia la Puerta Oriental bloqueada por orden de Zargon, los héroes descienden por los antiguos socavones de la Mina de Belorn.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 9,
+   "paquete": "mision_09.json",
+   "paquete_id": "kellar_mision_09",
+   "titulo": "La Puerta Oriental",
+   "rol": "desarrollo",
+   "tipo": "huir",
+   "lugar": "Salones de Belorn — La Puerta Oriental",
+   "resumen": "Con el mapa de Grin ya reconstruido, los cuatro héroes alcanzan el último baluarte antes del precipicio: la Puerta Oriental, custodiada por un cambiaformas traicionero y por Borokk, un cruel hechicero capaz de quebrar...",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 10,
+   "paquete": "mision_10.json",
+   "paquete_id": "kellar_mision_10",
+   "titulo": "El Risco de Grin",
+   "rol": "climax",
+   "tipo": "huir",
+   "lugar": "Cavernas de Kaba Karn — El Risco de Grin",
+   "resumen": "Con las cuatro losas de Grin indicando la senda secreta, los campeones avanzan por el último tramo hacia la Torre de Kellar.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 2000,
+    "objetos": [],
+    "arrastra": []
+   }
+  }
+ ]
+}

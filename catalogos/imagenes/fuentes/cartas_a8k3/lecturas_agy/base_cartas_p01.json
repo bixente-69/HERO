@@ -1,0 +1,122 @@
+{
+  "hoja": "base_cartas_p01.jpg",
+  "cartas": [
+    {
+      "recorte": "base_cartas_p01_f1c1",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Bárbaro",
+      "cifras": {"movimiento": null, "ataque": 3, "defensa": 2, "cuerpo": 8, "mente": 2},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Espada Ancha",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p01_f1c2",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Enano",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 7, "mente": 3},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Espada Corta",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p01_f1c3",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Elfa",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 6, "mente": 4},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Espada Corta",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p01_f2c1",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Mago",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 2, "cuerpo": 4, "mente": 6},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Daga",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p01_f2c2",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Bárbara",
+      "cifras": {"movimiento": null, "ataque": 3, "defensa": 2, "cuerpo": 8, "mente": 2},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Espada Ancha",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p01_f2c3",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Elfo",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 6, "mente": 4},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Espada Corta",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p01_f3c1",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Enana",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 7, "mente": 3},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Espada Corta",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p01_f3c2",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Maga",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 2, "cuerpo": 4, "mente": 6},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Daga",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p01_f3c3",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Mago",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 2, "cuerpo": 4, "mente": 6},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Daga",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    }
+  ]
+}

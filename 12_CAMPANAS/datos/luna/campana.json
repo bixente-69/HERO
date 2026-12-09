@@ -1,0 +1,23 @@
+{
+  "formato": "deshero_libro_original_campana",
+  "version": 1,
+  "id": "luna",
+  "expansion": "luna_del_terror",
+  "titulo": "La Luna del Terror",
+  "relato": "Elethorn se consume entre disturbios mientras una luna violeta fortalece la magia del Terror. Los Portales Espejo han sido alterados y Sir Ragnar conspira con fuerzas oscuras. Brynn, Galaden, Kehli y Syrus deberán entrar en la ciudad, ganar aliados, reunir antiguos amuletos y alcanzar la Torre Arcana antes de que la barrera entre mundos se desgarre.",
+  "epilogo": "Magrian se desvanece y el ritual queda roto. La Reina Terrellia regresa junto a su pueblo mientras la luz del amanecer desplaza el resplandor violeta. Elethorn ha sobrevivido gracias al valor de los cuatro héroes, aunque reparar sus heridas y recuperar la confianza exigirá mucho tiempo.",
+  "villano": "magrian",
+  "dificultad": "dificil",
+  "heroes_sugeridos": [
+    "brynn",
+    "galaden",
+    "kehli",
+    "syrus"
+  ],
+  "corpus_prefijo": "luna",
+  "imagenes": {
+    "portada": "escena.luna.portada",
+    "prologo": "escena.luna.consejo",
+    "epilogo": "escena.luna.epilogo"
+  }
+}

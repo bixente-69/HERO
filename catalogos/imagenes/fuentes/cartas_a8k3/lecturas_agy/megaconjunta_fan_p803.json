@@ -1,0 +1,18 @@
+{
+  "hoja": "megaconjunta_fan_p803.jpg",
+  "cartas": [
+    {
+      "recorte": "megaconjunta_fan_p803_f1c1",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Hombre Lobo",
+      "cifras": {"movimiento": 9, "ataque": 4, "defensa": 3, "cuerpo": 3, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "* Ataque múltiple: puede atacar 2 veces por turno.\n* Regenerar: en turno del MB, sana 1 Punto de Cuerpo si saca 1 calavera en 1 dado. Daño por fuego no.",
+      "dudas": "La casilla de 'Dados de Ataque' muestra '4/4' en lugar de un solo número; se ha tomado '4' como valor."
+    }
+  ]
+}

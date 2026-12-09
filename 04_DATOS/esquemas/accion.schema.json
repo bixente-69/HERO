@@ -1,0 +1,1686 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://deshero.local/esquemas/accion.schema.json",
+ "title": "accion",
+ "description": "Todo lo que un jugador, Zargon o el sistema puede pedir al motor: aplicar(estado, accion) -> {estado, eventos}. GENERADO por generar_esquemas.py desde vocabulario.json: no editar a mano.",
+ "type": "object",
+ "required": [
+  "tipo"
+ ],
+ "properties": {
+  "tipo": {
+   "enum": [
+    "iniciar_mision",
+    "asignar_hechizos",
+    "elegir_equipo",
+    "empezar_turno",
+    "tirar_movimiento",
+    "mover",
+    "terminar_movimiento",
+    "terminar_turno",
+    "abrir_puerta",
+    "cerrar_puerta",
+    "abrir_puerta_secreta",
+    "mirar",
+    "atacar",
+    "lanzar_hechizo",
+    "buscar_tesoro",
+    "buscar_trampas",
+    "buscar_puertas_secretas",
+    "declarar_desactivacion",
+    "desactivar_trampa",
+    "saltar_trampa",
+    "beber_pocion",
+    "usar_objeto",
+    "dar_objeto",
+    "recoger",
+    "equipar",
+    "descansar",
+    "activar_habilidad",
+    "activar_monstruo",
+    "ejecutar_zargon",
+    "colocar_monstruo",
+    "aportar_tirada",
+    "elegir",
+    "consultar",
+    "abandonar_mision",
+    "cerrar_mision",
+    "corregir",
+    "deshacer",
+    "ajustar_dados",
+    "salir_de_la_partida"
+   ]
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "iniciar_mision"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/iniciar_mision"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "asignar_hechizos"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/asignar_hechizos"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "elegir_equipo"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/elegir_equipo"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "empezar_turno"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/empezar_turno"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "tirar_movimiento"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/tirar_movimiento"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "mover"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/mover"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "terminar_movimiento"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/terminar_movimiento"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "terminar_turno"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/terminar_turno"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "abrir_puerta"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/abrir_puerta"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "cerrar_puerta"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/cerrar_puerta"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "abrir_puerta_secreta"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/abrir_puerta_secreta"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "mirar"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/mirar"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "atacar"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/atacar"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "lanzar_hechizo"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/lanzar_hechizo"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "buscar_tesoro"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/buscar_tesoro"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "buscar_trampas"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/buscar_trampas"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "buscar_puertas_secretas"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/buscar_puertas_secretas"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "declarar_desactivacion"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/declarar_desactivacion"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "desactivar_trampa"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/desactivar_trampa"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "saltar_trampa"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/saltar_trampa"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "beber_pocion"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/beber_pocion"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "usar_objeto"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/usar_objeto"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "dar_objeto"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/dar_objeto"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "recoger"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/recoger"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "equipar"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/equipar"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "descansar"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/descansar"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "activar_habilidad"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/activar_habilidad"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "activar_monstruo"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/activar_monstruo"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "ejecutar_zargon"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/ejecutar_zargon"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "colocar_monstruo"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/colocar_monstruo"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "aportar_tirada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/aportar_tirada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "elegir"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/elegir"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "consultar"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/consultar"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "abandonar_mision"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/abandonar_mision"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "cerrar_mision"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/cerrar_mision"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "corregir"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/corregir"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "deshacer"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/deshacer"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "ajustar_dados"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/ajustar_dados"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "salir_de_la_partida"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/salir_de_la_partida"
+   }
+  }
+ ],
+ "$defs": {
+  "iniciar_mision": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "iniciar_mision"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "orden": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_local"
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "asignar_hechizos": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "heroe"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "asignar_hechizos"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "heroe": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "grupos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_grupo"
+     }
+    },
+    "hechizos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "elegir_equipo": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "heroe",
+    "objetos"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "elegir_equipo"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "heroe": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "objetos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "empezar_turno": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "heroe"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "empezar_turno"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "heroe": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "tirar_movimiento": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "tirar_movimiento"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "tiradas": {
+     "$ref": "comun.schema.json#/$defs/tiradas_dados"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "mover": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "ruta"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "mover"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "ruta": {
+     "$ref": "comun.schema.json#/$defs/ruta"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "terminar_movimiento": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "terminar_movimiento"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "terminar_turno": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "terminar_turno"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "abrir_puerta": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "puerta"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "abrir_puerta"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "puerta": {
+     "$ref": "comun.schema.json#/$defs/ref_elemento"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "cerrar_puerta": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "puerta"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "cerrar_puerta"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "puerta": {
+     "$ref": "comun.schema.json#/$defs/ref_elemento"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "abrir_puerta_secreta": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "puerta"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "abrir_puerta_secreta"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "puerta": {
+     "$ref": "comun.schema.json#/$defs/ref_elemento"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "mirar": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "mirar"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "direccion": {
+     "$ref": "comun.schema.json#/$defs/direccion"
+    },
+    "hacia": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "atacar": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "objetivo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "atacar"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "objetivo": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "arma": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "modalidad": {
+     "enum": [
+      "cuerpo_a_cuerpo",
+      "diagonal",
+      "distancia"
+     ]
+    },
+    "tiradas": {
+     "$ref": "comun.schema.json#/$defs/tiradas_dados"
+    },
+    "origen": {
+     "enum": [
+      "normal",
+      "contraataque",
+      "ataque_adicional",
+      "habilidad",
+      "errante"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "lanzar_hechizo": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "hechizo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "lanzar_hechizo"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "hechizo": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "objetivos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/ref_elemento"
+     }
+    },
+    "desde": {
+     "enum": [
+      "carta",
+      "pergamino",
+      "artefacto"
+     ]
+    },
+    "tiradas": {
+     "$ref": "comun.schema.json#/$defs/tiradas_dados"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "buscar_tesoro": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "buscar_tesoro"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "declarada": {
+     "type": "boolean"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "buscar_trampas": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "buscar_trampas"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "declarada": {
+     "type": "boolean"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "buscar_puertas_secretas": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "buscar_puertas_secretas"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "declarada": {
+     "type": "boolean"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "declarar_desactivacion": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "trampa"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "declarar_desactivacion"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "trampa": {
+     "$ref": "comun.schema.json#/$defs/ref_elemento"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "desactivar_trampa": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "trampa"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "desactivar_trampa"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "trampa": {
+     "$ref": "comun.schema.json#/$defs/ref_elemento"
+    },
+    "tiradas": {
+     "$ref": "comun.schema.json#/$defs/tiradas_dados"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "saltar_trampa": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "trampa"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "saltar_trampa"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "trampa": {
+     "$ref": "comun.schema.json#/$defs/ref_elemento"
+    },
+    "destino": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "tiradas": {
+     "$ref": "comun.schema.json#/$defs/tiradas_dados"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "beber_pocion": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "pocion"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "beber_pocion"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "pocion": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "destinatario": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "usar_objeto": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "objeto"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "usar_objeto"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "objeto": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "objetivos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/ref_elemento"
+     }
+    },
+    "parametros": {
+     "type": "object"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "dar_objeto": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "a",
+    "objeto"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "dar_objeto"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "a": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "objeto": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "recoger": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "recoger"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "objeto": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "pos": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "de": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "equipar": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "objeto"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "equipar"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "objeto": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "equipado": {
+     "type": "boolean"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "descansar": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "descansar"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "activar_habilidad": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "habilidad"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "activar_habilidad"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "habilidad": {
+     "$ref": "comun.schema.json#/$defs/id_habilidad"
+    },
+    "objetivo": {
+     "$ref": "comun.schema.json#/$defs/ref_elemento"
+    },
+    "ruta": {
+     "$ref": "comun.schema.json#/$defs/ruta"
+    },
+    "parametros": {
+     "type": "object"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "activar_monstruo": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "monstruo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "activar_monstruo"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "monstruo": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "plan": {
+     "type": "object",
+     "properties": {
+      "ruta": {
+       "$ref": "comun.schema.json#/$defs/ruta"
+      },
+      "objetivo": {
+       "$ref": "comun.schema.json#/$defs/id_local"
+      },
+      "hechizo": {
+       "$ref": "comun.schema.json#/$defs/id_catalogo"
+      }
+     },
+     "additionalProperties": false
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "ejecutar_zargon": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "ejecutar_zargon"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "colocar_monstruo": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "ref"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "colocar_monstruo"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "ref": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "junto_a": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "pos": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "motivo": {
+     "enum": [
+      "errante",
+      "notas",
+      "refuerzo"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "aportar_tirada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "dados"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "aportar_tirada"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "dados": {
+     "$ref": "comun.schema.json#/$defs/tiradas_dados"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "elegir": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "opcion"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "elegir"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "opcion": {},
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "consultar": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "sobre"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "consultar"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "sobre": {
+     "enum": [
+      "notas_mision",
+      "libro_misiones",
+      "mapa",
+      "carta",
+      "hechizo",
+      "trampa",
+      "figura",
+      "zona"
+     ]
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "abandonar_mision": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "abandonar_mision"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "cerrar_mision": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "cerrar_mision"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "reparto_oro": {
+     "enum": [
+      "cada_uno",
+      "equitativo"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "corregir": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "sobre",
+    "cambios"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "corregir"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "sobre": {
+     "type": "object",
+     "required": [
+      "clase",
+      "id"
+     ],
+     "properties": {
+      "clase": {
+       "enum": [
+        "figura",
+        "puerta",
+        "trampa",
+        "mueble",
+        "objeto",
+        "turno",
+        "mazo"
+       ]
+      },
+      "id": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "cambios": {
+     "type": "object"
+    },
+    "motivo": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "deshacer": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "deshacer"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "ajustar_dados": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "modo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "ajustar_dados"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "modo": {
+     "enum": [
+      "mesa",
+      "app"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "salir_de_la_partida": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "salir_de_la_partida"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+}

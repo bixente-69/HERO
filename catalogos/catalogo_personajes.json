@@ -1,0 +1,4704 @@
+{
+ "_meta": {
+  "catalogo": "personajes",
+  "descripcion": "Figuras de personaje (héroes). Una entrada por figura; las estadísticas se guardan por fuente porque la carta impresa de 2024 y el documento DesHero de 2026 no coinciden.",
+  "version": 8,
+  "actualizado": "2026-11-19",
+  "esquema": {
+   "version": 1,
+   "obligatorios": [
+    "origen",
+    "miniatura_estado",
+    "stats[].fuente",
+    "stats[].ataque",
+    "stats[].defensa",
+    "stats[].pc",
+    "stats[].pm",
+    "habilidad.nombre",
+    "habilidad.texto"
+   ],
+   "tipos": {
+    "stats": "list",
+    "stats[]": "dict",
+    "stats[].fuente": "str",
+    "habilidad": [
+     "dict",
+     "null"
+    ],
+    "imagenes": [
+     "dict",
+     "null"
+    ],
+    "carta": "str",
+    "carta_reverso": "str",
+    "carta_estado": "str",
+    "carta_fuente": "str",
+    "carta_cifras": "dict",
+    "carta_coincide": "bool",
+    "carta_discrepancias": "list",
+    "carta_discrepancias[]": "str",
+    "carta_nota": "str",
+    "juegos": "list",
+    "juegos[]": "str"
+   },
+   "no_vacios": [],
+   "ficheros": [
+    "imagenes",
+    "carta",
+    "carta_reverso"
+   ],
+   "enums": {
+    "tipo": [
+     "personaje",
+     "aliado",
+     "pnj"
+    ],
+    "carta_estado": [
+     "oficial",
+     "fan",
+     "generada",
+     "pendiente"
+    ],
+    "juegos[]": [
+     "deshero",
+     "herodes"
+    ]
+   },
+   "condicionales": [
+    {
+     "si_no": {
+      "tipo": "pnj"
+     },
+     "obligatorios": [
+      "stats"
+     ],
+     "no_vacios": [
+      "stats"
+     ]
+    }
+   ],
+   "referencias": {
+    "equipo_inicial_ids": "equipo",
+    "hechizos_ids": "hechizos",
+    "historia_pnj_id": "historias",
+    "apariciones": "historias",
+    "misma_figura_que": "enemigos"
+   }
+  },
+  "miniatura_estados": {
+   "oficial_ficha": "Ficha o figura oficial del juego; el icono sale de la hoja de simbolos del Libro de Misiones.",
+   "simbolo_mapa": "Solo existe como simbolo dibujado en los mapas del libro; no hay pieza fisica.",
+   "adaptada": "Miniatura hecha por nosotros, adaptada al elemento (a partir de arte o de otra miniatura).",
+   "pendiente": "Aun no tiene miniatura: hay que hacerla (herramienta crear_miniatura.py)."
+  },
+  "campos": {
+   "id": "identificador único (minúsculas, sin espacios)",
+   "nombre/titulo": "nombre y apodo",
+   "origen": "heroquest | descent | mezo | propia | fan",
+   "clase_hq": "clase de HeroQuest a la que se asimila",
+   "w,h": "casillas que ocupa la figura (1x1 por defecto)",
+   "stats": "lista de variantes {fuente, ataque, defensa, pc, pm, movimiento, arma, armadura}",
+   "stats_vigentes": "qué fuente manda (null = sin decidir)",
+   "habilidad": "{nombre, texto}",
+   "miniatura": "ruta de la ficha para el mapa",
+   "miniatura_estado": "oficial_ficha | simbolo_mapa | adaptada | pendiente",
+   "miniatura_base": "imagen de partida para crear la miniatura",
+   "imagenes": "arte y cartas (rutas relativas a 05_catalogos)",
+   "estado": "verificado | parcial | pendiente_decidir_stats",
+   "miniatura_receta": "cómo se hizo la miniatura (herramienta, imagen, estilo, recorte) para poder repetirla",
+   "sistemas": "sistemas de juego que usan la entrada: deshero | herodes | heroquest (si falta, vale para todos)",
+   "por_sistema": "diferencias por sistema (habilidad, magia, equipo, tamaño...); las miniaturas son las mismas en todos los sistemas, cambian el tablero y las reglas",
+   "stats[].sistema": "sistema al que pertenece esa variante de estadísticas",
+   "tipo": "personaje (heroe jugable) | aliado (mercenario o animal que acompaña a los heroes) | pnj (personaje de historia o no jugable; sin stats obligatorias)",
+   "subtipo": "aliado: mercenario | animal; pnj: no_hostil (solo movimiento)",
+   "expansion": "expansion/campaña de la que sale (monje, picaro_heredero_elethorn, mobiliario_2023, luna_del_terror, maga_del_espejo, neef, empires_last_gleaming...)",
+   "habilidades": "lista de {nombre, texto} cuando el personaje tiene varias habilidades (`habilidad` guarda la principal)",
+   "hechizos_ids": "ids de catalogo_hechizos.json (p. ej. los Estilos Elementales del Monje)",
+   "hechizos_propios": "lista de {nombre, texto, fuente} de hechizos que aun no tienen entrada en catalogo_hechizos.json",
+   "equipo_inicial_ids": "ids de catalogo_equipo.json del equipo con que empieza",
+   "coste_oro / coste_oro_por_mision": "aliados: precio de reclutarlos (animales) o de contratarlos por mision (mercenarios)",
+   "reglas_aliado": "texto de como se recluta y actua un aliado",
+   "alias": "otros nombres con que lo citan las historias",
+   "misma_figura_que": "id de catalogo_enemigos.json de la misma carta usada como enemigo (mercenarios elficos)",
+   "rol / descripcion / apariciones / historia_pnj_id": "pnj: papel, resumen, ids de catalogo_historias.json donde aparece y su entrada PNJ equivalente",
+   "movimiento": "pnj no_hostil: casillas de movimiento",
+   "stats[].movimiento": "texto: «2 dados rojos» (heroes) o «N casillas» (aliados y monstruos)",
+   "carta": "Imagen del anverso de la carta.",
+   "carta_reverso": "Imagen del reverso de la carta.",
+   "carta_estado": "Estado editorial de la carta.",
+   "carta_fuente": "Procedencia de la imagen de carta.",
+   "carta_cifras": "Cifras leídas en la carta.",
+   "carta_coincide": "Indica si las cifras comparables coinciden.",
+   "carta_discrepancias": "Diferencias entre catálogo y carta.",
+   "carta_nota": "Nota relativa a la carta.",
+   "juegos": "(opcional) lista de juegos para los que vale la entrada: deshero | herodes; si falta o va vacia vale para los dos"
+  },
+  "pendiente": [
+   "Verificar con la carta física o la Pantalla del Controlador los dados del Bárbaro (3/2 de memoria); Enano y Elfa quedan respaldados por las cartas fan del Mobiliario y de La Maga del Espejo.",
+   "Miniaturas de Bárbaro, Enano, Elfa y Mago (arte oficial del reglamento HQ 2021): el usuario las acepta provisionalmente (13/10/2026: «me vale casi cualquier miniatura»); se pulirán tras la prueba de la skill/app y pueden sustituirse por fotos de sus figuras.",
+   "Decidir si el documento DesHero 2026 o las cartas 2024 mandan: por ahora stats_vigentes = carta_impresa_2024 en los 6 héroes de Descent (decisión provisional del usuario, 13/10/2026).",
+   "Neef: héroes Amazon y Ranger (están en el ZIP, sin abrir; hace falta permiso del usuario para extraerlos).",
+   "Hechizos de Fé del Clérigo y de la Bruja/Vampiro (Mobiliario) sin entrada en catalogo_hechizos.json; monstruos de la expansión Mobiliario (Vampiro, Bruja, Troll de Piedra, Hombre Bestia, Mímico, Hombre Lagarto, Necrófago, Skaven...) sin entrada en catalogo_enemigos.json.",
+   "PNJ de historia sin miniatura (arte inexistente en las fuentes).",
+   "Herodes: convertir las cifras de los héroes nuevos a dados de Descent cuando se haga el tajo de Herodes."
+  ],
+  "historial": [
+   {
+    "version": 2,
+    "fecha": "2026-10-12",
+    "cambio": "Añadido _meta.esquema: las reglas propias del catálogo, que antes estaban en el código de validar_catalogos.py, ahora se declaran aquí como datos (formato en 05_catalogos/LEEME.md). Las entradas no cambian."
+   },
+   {
+    "version": 3,
+    "fecha": "2026-10-13",
+    "cambio": "Tajo 9: tipo ahora personaje|aliado|pnj (enum); `stats` pasa de obligatorio general a obligatorio salvo tipo pnj (condicional) para admitir PNJ sin cifras; campos nuevos opcionales: subtipo, expansion, habilidades, hechizos_ids, hechizos_propios, equipo_inicial_ids, coste_oro, coste_oro_por_mision, reglas_aliado, alias, misma_figura_que, rol, descripcion, apariciones, historia_pnj_id, movimiento; referencias nuevas a equipo, hechizos, historias y enemigos. Las entradas existentes no pierden ningun campo."
+   },
+   {
+    "version": 4,
+    "fecha": "2026-11-03",
+    "cambio": "N3: héroes, mercenarios y PNJ de los libros nuevos; campos opcionales variante_de, alias, reglas_comunes, fuentes_adicionales, libro_definidor, habilidades_luna_del_terror, equipo_inicial_texto y precio_oro."
+   },
+   {
+    "version": 5,
+    "fecha": "2026-11-03",
+    "cambio": "N3 (ampliación): campo opcional textos_carta (lista de {nombre, texto, fuente, lectura}) en monje y picaro con los textos nuevos del cotejo (Eres la Monje; Cómo jugar con este personaje, Ataques Múltiples y Comunicado Oficial del Pícaro). Ninguna entrada pierde campos."
+   },
+   {
+    "version": 6,
+    "fecha": "2026-11-05",
+    "cambio": "N3 (remate): aliado animal Lobo del Horror Congelado (`aliado_lobo`: 3*/2/5/1, movimiento 10, ataca en diagonal; carta del 08.2.2 Extra Cards p. 2, contrastada con Cartas Extra de Mythic; sin coste). Ninguna otra entrada cambia."
+   },
+   {
+    "version": 6,
+    "fecha": "2026-11-05",
+    "cambio": "Tajo N6: reconciliacion determinista; 4 entradas modificadas."
+   },
+   {
+    "version": 7,
+    "fecha": "2026-11-19",
+    "cambio": "Tajo A8k3: campos carta*, 37 entradas con carta, 39 pendientes"
+   },
+   {
+    "version": 8,
+    "fecha": "2026-12-08",
+    "cambio": "Añadidos aliados y personajes de los nuevos libros de misiones."
+   }
+  ],
+  "reglas_comunes": {
+   "aliado_animal": {
+    "texto": "Reglas de Prueba – Aliados Animales Los aliados animales son compañeros fieles que se pueden reclutar sin coste alguno, para acompañar a un héroe en una misión en solitario, antes de que comience la misión. Un héroe también puede reclutar a un aliado animal para que se una a él en una misión en grupo si hay menos de cuatro personajes héroes. Un aliado animal es un nuevo tipo de personaje héroe que está controlado por el jugador que lo reclutó. El aliado se mueve y ataca inmediatamente después del turno del héroe de ese jugador. Un héroe solo puede controlar un aliado animal a la vez. Un animal puede moverse, atacar y defenderse como cualquier héroe, pero no puede realizar otras acciones(como abrir puertas). El aliado no recibe ningún tesoro. No puede usar o llevar equipo, artefactos u otros objetos a menos que se indique explícitamente que esos objetos están destinados a ellos. Como acción, cualquier héroe puede administrar una de sus pociones a un aliado animal en una casilla adyacente siempre que ninguno de los dos esté adyacente a un monstruo. Si un héroe muere en una misión, cualquier aliado animal reclutado por ese héroe continúa la misión, controlado por el jugador del héroe caído hasta que todos los héroes no aliados sean derrotados.",
+    "definido_en": [
+     "El Horror Congelado — 08.2.2 Extra Cards (reglas de prueba)",
+     "Mobiliario 2023 (fans) — reverso de las cartas de aliado animal"
+    ],
+    "diferencias": "En Mobiliario el aliado se compra (coste_oro) y actúa con 2 acciones tras el héroe. En el Horror Congelado se recluta gratis para una misión en solitario o con menos de 4 héroes, se mueve y ataca tras el turno de su héroe, no abre puertas ni lleva equipo, y la poción se le administra como acción."
+   }
+  },
+  "filtrable_por_expansion": false,
+  "ayuda_jugador": {
+   "id": {
+    "etiqueta": "Código interno",
+    "ayuda": "Nombre corto, sin espacios ni tildes, con el que la app reconoce esta pieza. No se puede repetir."
+   },
+   "nombre": {
+    "etiqueta": "Nombre del personaje",
+    "ayuda": "Es el nombre que verán los jugadores en la carta y durante la partida. Por ejemplo, Brynn."
+   },
+   "habilidad.nombre": {
+    "etiqueta": "Nombre de la habilidad",
+    "ayuda": "Es el título de la capacidad especial que aparece en la carta del personaje. Por ejemplo, Hoja del Destino."
+   },
+   "habilidad.texto": {
+    "etiqueta": "Efecto de la habilidad",
+    "ayuda": "Explica cuándo puede usarse la capacidad especial y qué ocurre en la partida al hacerlo."
+   },
+   "origen": {
+    "etiqueta": "Procedencia",
+    "ayuda": "Indica de qué juego o creación procede el personaje, como HeroQuest, Descent o una creación propia.",
+    "opciones": {"propia": "Creación propia", "heroquest": "HeroQuest", "descent": "Descent", "mezo": "Mezo", "fan": "De aficionados"}
+   },
+   "stats": {
+    "etiqueta": "Variantes de características",
+    "ayuda": "Reúne las distintas versiones conocidas de ataque, defensa, cuerpo y mente. Así se puede elegir la versión usada en la partida."
+   },
+   "stats[].fuente": {
+    "etiqueta": "Origen de la versión",
+    "ayuda": "Señala de dónde se tomaron estas características, como una carta impresa o las reglas de una edición."
+   },
+   "stats[].ataque": {
+    "etiqueta": "Dados de ataque",
+    "ayuda": "Indica cuántos dados de combate lanza el personaje al atacar con esta versión."
+   },
+   "stats[].defensa": {
+    "etiqueta": "Dados de defensa",
+    "ayuda": "Indica cuántos dados de combate lanza el personaje para defenderse con esta versión."
+   },
+   "stats[].pc": {
+    "etiqueta": "Puntos de cuerpo",
+    "ayuda": "Indica cuánto daño puede soportar el personaje en esta versión antes de quedar fuera de combate."
+   },
+   "stats[].pm": {
+    "etiqueta": "Puntos de mente",
+    "ayuda": "Indica la fortaleza mental del personaje en esta versión y se usa cuando una regla afecta a su mente."
+   },
+   "apariciones": {
+    "etiqueta": "Apariciones en historias",
+    "ayuda": "Indica las campañas o misiones en las que aparece este personaje como parte de la historia."
+   },
+   "carta": {
+    "etiqueta": "Imagen del anverso",
+    "ayuda": "Señala dónde está la imagen de la cara principal de la carta que se muestra a los jugadores."
+   },
+   "carta_cifras": {
+    "etiqueta": "Números impresos",
+    "ayuda": "Reúne el ataque, la defensa, los puntos de cuerpo y los puntos de mente que se leen en la carta. Sirve para compararlos con la versión elegida."
+   },
+   "carta_coincide": {
+    "etiqueta": "Coincidencia con la carta",
+    "ayuda": "Indica si las características guardadas son iguales a las que aparecen impresas en la carta."
+   },
+   "carta_discrepancias": {
+    "etiqueta": "Diferencias encontradas",
+    "ayuda": "Describe qué características no son iguales entre la carta impresa y la versión guardada para jugar."
+   },
+   "carta_estado": {
+    "etiqueta": "Clase de carta",
+    "ayuda": "Indica si la carta procede de una publicación oficial, de aficionados, de una creación nueva o si aún falta prepararla.",
+    "opciones": {
+     "oficial": "Oficial: publicada con el juego",
+     "fan": "De aficionados: creada por jugadores",
+     "generada": "Creada: preparada para esta app",
+     "pendiente": "Pendiente: aún falta prepararla"
+    }
+   },
+   "carta_fuente": {
+    "etiqueta": "Procedencia de la carta",
+    "ayuda": "Explica de dónde se obtuvo la imagen mostrada, por ejemplo una carta impresa o una imagen ya disponible."
+   },
+   "carta_nota": {
+    "etiqueta": "Observaciones de la carta",
+    "ayuda": "Añade aclaraciones útiles sobre la imagen, su calidad o diferencias visibles que los jugadores deban conocer."
+   },
+   "carta_reverso": {
+    "etiqueta": "Imagen del reverso",
+    "ayuda": "Señala dónde está la imagen de la cara trasera de la carta, donde puede aparecer el trasfondo del personaje."
+   },
+   "equipo_inicial_ids": {
+    "etiqueta": "Equipo inicial",
+    "ayuda": "Indica las armas, armaduras u objetos con los que comienza el personaje cuando entra en la partida."
+   },
+   "hechizos_ids": {
+    "etiqueta": "Hechizos disponibles",
+    "ayuda": "Indica los hechizos o estilos especiales que puede usar el personaje durante la partida."
+   },
+   "historia_pnj_id": {
+    "etiqueta": "Personaje de historia relacionado",
+    "ayuda": "Relaciona esta figura con su aparición como personaje no jugable, para compartir su papel y resumen en la historia."
+   },
+   "imagenes": {
+    "etiqueta": "Colección de imágenes",
+    "ayuda": "Reúne las imágenes del personaje: su ilustración y las caras delantera y trasera de su carta. Se usan al mostrarlo en la app."
+   },
+   "juegos": {
+    "etiqueta": "Juegos compatibles",
+    "ayuda": "Indica en qué versión puede usarse el personaje. Si no se elige ninguna, estará disponible en las dos.",
+    "opciones": {
+     "deshero": "DesHero",
+     "herodes": "HeroDes"
+    }
+   },
+   "misma_figura_que": {
+    "etiqueta": "Figura compartida",
+    "ayuda": "Indica qué enemigo usa la misma miniatura o carta, como ocurre con algunos mercenarios élficos."
+   },
+   "tipo": {
+    "etiqueta": "Papel en la partida",
+    "ayuda": "Indica si se puede jugar como héroe, si acompaña al grupo o si solo participa en la historia.",
+    "opciones": {
+     "personaje": "Héroe: personaje jugable",
+     "aliado": "Aliado: acompaña a los héroes",
+     "pnj": "Personaje de historia: no jugable"
+    }
+   }
+  }
+ },
+ "entradas": [
+  {
+   "id": "brynn",
+   "nombre": "Brynn",
+   "titulo": "la Rompeespadas",
+   "tipo": "personaje",
+   "origen": "descent",
+   "juego": "Descent: Leyendas de las Tinieblas",
+   "en_juego": "DesHero",
+   "clase_hq": "Bárbaro",
+   "especie": "Humana",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/brynn.png",
+   "miniatura_estado": "adaptada",
+   "miniatura_base": "imagenes/arte_brynn.jpg",
+   "imagenes": {
+    "arte": "imagenes/arte_brynn.jpg",
+    "carta_anverso": "imagenes/carta_brynn_anverso.jpg",
+    "carta_reverso": "imagenes/carta_brynn_reverso.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_impresa_2024",
+     "ataque": 4,
+     "defensa": 2,
+     "pc": 9,
+     "pm": 2,
+     "movimiento": "2 dados rojos",
+     "arma": "Espada ancha",
+     "armadura": "Ninguna",
+     "verificado": "a ojo sobre la imagen",
+     "sistema": "deshero"
+    },
+    {
+     "fuente": "deshero_2026",
+     "ataque": 3,
+     "defensa": 2,
+     "pc": 8,
+     "pm": 2,
+     "movimiento": "2 dados rojos",
+     "arma": "Espada larga",
+     "armadura": "Escudo pequeño (+1 dado de defensa al usarlo)",
+     "verificado": "leído del PDF",
+     "sistema": "deshero"
+    }
+   ],
+   "stats_vigentes": "carta_impresa_2024",
+   "habilidad": {
+    "nombre": "Hoja del Destino",
+    "texto": "Si Brynn bloquea todo el daño de un ataque enemigo (daño final 0), puede hacer un ataque inmediato contra ese mismo enemigo, justo después de la defensa y antes de que siga la activación del Director."
+   },
+   "magia": null,
+   "equipo_deshero_2026": [
+    "Espada larga (cuerpo a cuerpo)",
+    "Escudo pequeño (+1 dado de defensa al usarlo)"
+   ],
+   "trasfondo": "Heredera de una rama menor de una familia noble. Se unió a los Alguaciles de la Ciudadela, que fueron emboscados y aniquilados por los Uthuk Y'llan durante su entrenamiento. Su tía la llama ahora a casa como heredera de la baronía de Forthyn. (Resumen propio del reverso de la carta.)",
+   "fuente": "DESHERO RULES.pdf (08/01/2026); hojas de personaje impresas (2024); reverso de la carta",
+   "estado": "parcial",
+   "notas": "En la carta impresa la delantera no lleva la cartela azul con el nombre que sí tienen las demás. Decision del usuario (13/10/2026): de momento mandan las cartas impresas de 2024 (stats_vigentes = carta_impresa_2024). El usuario no esta seguro de por que el documento DesHero 2026 dice otra cosa; sospecha que podria sumar el equipo inicial (cotas de malla, armas...). Comprobado: DESHERO RULES.pdf (secc. 7 y 11) dice lo contrario, que Ataque/Defensa son BASE y el equipo se lista aparte. Decision revisable.",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/arte_brynn.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": null
+   },
+   "sistemas": [
+    "deshero"
+   ],
+   "carta": "imagenes/carta_brynn_anverso.jpg",
+   "carta_reverso": "imagenes/carta_brynn_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "fichero existente: imagenes/carta_brynn_anverso.jpg",
+   "carta_cifras": {
+    "ataque": 4,
+    "defensa": 2,
+    "cuerpo": 9,
+    "mente": 2
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta impresa DesHero 2024 (hoja del usuario). Resolución baja (225x321): es la única que hay; la plantilla .psd está en HEROQUEST\\HOJAS DE PERSONAJE DESCENT. La cartela de la carta dice «Bárbaro» (la clase), no «Brynn»."
+  },
+  {
+   "id": "kehli",
+   "nombre": "Kehli Deepfire",
+   "titulo": "la Ingeniera Enana",
+   "tipo": "personaje",
+   "origen": "descent",
+   "juego": "Descent: Leyendas de las Tinieblas",
+   "en_juego": "DesHero",
+   "clase_hq": "Enano",
+   "especie": "Enana",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/kehli.png",
+   "miniatura_estado": "adaptada",
+   "miniatura_base": "imagenes/arte_kehli.png",
+   "imagenes": {
+    "arte": "imagenes/arte_kehli.png",
+    "carta_anverso": "imagenes/carta_kehli_anverso.jpg",
+    "carta_reverso": "imagenes/carta_kehli_reverso.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_impresa_2024",
+     "ataque": 2,
+     "defensa": 2,
+     "pc": 7,
+     "pm": 3,
+     "movimiento": "2 dados rojos",
+     "arma": "Espada corta",
+     "armadura": "Ninguna",
+     "verificado": "leído por agy de la imagen",
+     "sistema": "deshero"
+    },
+    {
+     "fuente": "deshero_2026",
+     "ataque": 2,
+     "defensa": 2,
+     "pc": 7,
+     "pm": 3,
+     "movimiento": "2 dados rojos",
+     "arma": "Martillo de guerra",
+     "armadura": "Ninguna",
+     "verificado": "leído del PDF",
+     "sistema": "deshero"
+    }
+   ],
+   "stats_vigentes": "carta_impresa_2024",
+   "habilidad": {
+    "nombre": "Carga Imparable",
+    "texto": "Kehli puede atravesar una casilla ocupada por un enemigo durante su movimiento. Si lo hace, empuja a ese enemigo 1 casilla en la dirección opuesta (si es posible) y le inflige 1 PC de daño adicional (además del combate normal, si lo hubiera)."
+   },
+   "magia": null,
+   "equipo_deshero_2026": [
+    "Martillo de guerra (cuerpo a cuerpo)",
+    "Kit de herramientas (bono narrativo para trampas y mecanismos)"
+   ],
+   "trasfondo": "Quiere ser una gran heroína como las de los cuentos de su padre. Es maestra del Gremio de Herreros y de la Liga de Alquimistas de Dunwarr, a los que pertenece en secreto a la vez: si se descubre, la expulsarían de ambos. Combina forja y alquimia para hacer cosas que nadie más puede. (Resumen propio del reverso de la carta.)",
+   "fuente": "DESHERO RULES.pdf (08/01/2026); hojas de personaje impresas (2024); reverso de la carta",
+   "estado": "parcial",
+   "notas": "La carta impresa dice espada corta aunque la ilustración lleva martillo. Reutiliza los números del Enano de HeroQuest. Decision del usuario (13/10/2026): de momento mandan las cartas impresas de 2024 (stats_vigentes = carta_impresa_2024). El usuario no esta seguro de por que el documento DesHero 2026 dice otra cosa; sospecha que podria sumar el equipo inicial (cotas de malla, armas...). Comprobado: DESHERO RULES.pdf (secc. 7 y 11) dice lo contrario, que Ataque/Defensa son BASE y el equipo se lista aparte. Decision revisable.",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/arte_kehli.png",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": null
+   },
+   "sistemas": [
+    "deshero"
+   ],
+   "carta": "imagenes/carta_kehli_anverso.jpg",
+   "carta_reverso": "imagenes/carta_kehli_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "fichero existente: imagenes/carta_kehli_anverso.jpg",
+   "carta_cifras": {
+    "ataque": 2,
+    "defensa": 2,
+    "cuerpo": 7,
+    "mente": 3
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta impresa DesHero 2024 (hoja del usuario). Resolución baja (225x321): es la única que hay; la plantilla .psd está en HEROQUEST\\HOJAS DE PERSONAJE DESCENT. Cifras leídas por una sola IA (agy) o con discrepancia entre lecturas."
+  },
+  {
+   "id": "galaden",
+   "nombre": "Galaden",
+   "titulo": "Explorador Élfico",
+   "tipo": "personaje",
+   "origen": "descent",
+   "juego": "Descent: Leyendas de las Tinieblas",
+   "en_juego": "DesHero",
+   "clase_hq": "Elfo",
+   "especie": "Elfo Latari (linaje Evenarilam de los Verdelam)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/galaden.png",
+   "miniatura_estado": "adaptada",
+   "miniatura_base": "imagenes/arte_galaden.png",
+   "imagenes": {
+    "arte": "imagenes/arte_galaden.png",
+    "carta_anverso": "imagenes/carta_galaden_anverso.jpg",
+    "carta_reverso": "imagenes/carta_galaden_reverso.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_impresa_2024",
+     "ataque": "2 a distancia (arco, cualquier enemigo visible) / 1 cuerpo a cuerpo (daga)",
+     "defensa": 2,
+     "pc": 6,
+     "pm": 4,
+     "movimiento": "2 dados rojos",
+     "arma": "Arco de largo alcance",
+     "armadura": "Ninguna",
+     "verificado": "leído por agy de la imagen",
+     "sistema": "deshero",
+     "ataque_por_modalidad": {
+      "distancia": 2,
+      "cuerpo_a_cuerpo": 1
+     }
+    },
+    {
+     "fuente": "deshero_2026",
+     "ataque": "2 (según arma)",
+     "defensa": 2,
+     "pc": 6,
+     "pm": 4,
+     "movimiento": "2 dados rojos",
+     "arma": "Arco o espada corta (se elige una al inicio)",
+     "armadura": "Capa ligera (sin efecto numérico)",
+     "verificado": "leído del PDF",
+     "sistema": "deshero"
+    }
+   ],
+   "stats_vigentes": "carta_impresa_2024",
+   "habilidad": {
+    "nombre": "Tiro Rápido",
+    "texto": "Cuando Galaden elimina a un enemigo con un ataque (lo deja en 0 PC), puede hacer un segundo ataque inmediatamente, que puede ser contra otro objetivo válido."
+   },
+   "magia": "1 hechizo suelto de Aire o Tierra (1 uso por misión)",
+   "equipo_deshero_2026": [
+    "Arco o espada corta (elige uno)",
+    "Capa ligera (rol, sin efecto numérico)"
+   ],
+   "trasfondo": "Elfo Latari de «sangre verde», sordo de familia: lee los labios y puede hacer de diplomático. Era de una banda de guardabosques de élite que desafiaba a los Uthuk; su compañía fue emboscada y murió, y es el único superviviente. Atormentado por pesadillas, busca venganza. (Resumen propio del reverso de la carta.)",
+   "fuente": "DESHERO RULES.pdf (08/01/2026); hojas de personaje impresas (2024); reverso de la carta",
+   "estado": "parcial",
+   "notas": "Errata en el reverso de la carta: «los ellos» (debería ser «los elfos»). Decision del usuario (13/10/2026): de momento mandan las cartas impresas de 2024 (stats_vigentes = carta_impresa_2024). El usuario no esta seguro de por que el documento DesHero 2026 dice otra cosa; sospecha que podria sumar el equipo inicial (cotas de malla, armas...). Comprobado: DESHERO RULES.pdf (secc. 7 y 11) dice lo contrario, que Ataque/Defensa son BASE y el equipo se lista aparte. Decision revisable.",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/arte_galaden.png",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": null
+   },
+   "sistemas": [
+    "deshero"
+   ],
+   "carta": "imagenes/carta_galaden_anverso.jpg",
+   "carta_reverso": "imagenes/carta_galaden_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "fichero existente: imagenes/carta_galaden_anverso.jpg",
+   "carta_cifras": {
+    "ataque": 2,
+    "defensa": 2,
+    "cuerpo": 6,
+    "mente": 4
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta impresa DesHero 2024 (hoja del usuario). Resolución baja (225x321): es la única que hay; la plantilla .psd está en HEROQUEST\\HOJAS DE PERSONAJE DESCENT."
+  },
+  {
+   "id": "syrus",
+   "nombre": "Syrus Indahlu",
+   "titulo": "el Erudito",
+   "tipo": "personaje",
+   "origen": "descent",
+   "juego": "Descent: Leyendas de las Tinieblas",
+   "en_juego": "DesHero",
+   "clase_hq": "Mago",
+   "especie": "Humano",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/syrus.png",
+   "miniatura_estado": "adaptada",
+   "miniatura_base": "imagenes/arte_syrus.png",
+   "imagenes": {
+    "arte": "imagenes/arte_syrus.png",
+    "carta_anverso": "imagenes/carta_syrus_anverso.jpg",
+    "carta_reverso": "imagenes/carta_syrus_reverso.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_impresa_2024",
+     "ataque": 1,
+     "defensa": 2,
+     "pc": 4,
+     "pm": 6,
+     "movimiento": "2 dados rojos",
+     "arma": "Daga",
+     "armadura": "Ninguna",
+     "verificado": "leído por agy de la imagen",
+     "sistema": "deshero"
+    },
+    {
+     "fuente": "deshero_2026",
+     "ataque": "1 (bastón o daga)",
+     "defensa": 2,
+     "pc": 5,
+     "pm": 6,
+     "movimiento": "2 dados rojos",
+     "arma": "Bastón",
+     "armadura": "Túnica (sin efecto numérico)",
+     "verificado": "leído del PDF",
+     "sistema": "deshero"
+    }
+   ],
+   "stats_vigentes": "carta_impresa_2024",
+   "habilidad": {
+    "nombre": "Sanación Vital",
+    "texto": "Como acción, Syrus cura 2 PC a un aliado (adyacente o visible; decidir el alcance en mesa) o a sí mismo."
+   },
+   "magia": "3 grupos completos de hechizos (9 hechizos, 1 uso cada uno por misión)",
+   "equipo_deshero_2026": [
+    "Bastón",
+    "Túnica (rol)",
+    "Compañero: el fénix Indris (aparece en el arte)"
+   ],
+   "trasfondo": "Estudiante de magia ambicioso que unió su fuerza vital para devolver a su fénix, Indris, del borde de la muerte. Aquello le mostró que el mundo y él mismo no cumplían sus ideales y, con la ayuda de Indris, dejó las universidades de Greyhaven para recorrer las tierras e intentar mejorar la vida de la gente. (Resumen propio del reverso de la carta.)",
+   "fuente": "DESHERO RULES.pdf (08/01/2026); hojas de personaje impresas (2024); reverso de la carta",
+   "estado": "parcial",
+   "notas": "El archivo del reverso se llama «SIRUS» pero la carta dice SYRUS; el texto del reverso empieza de golpe con «Indahlu». Decision del usuario (13/10/2026): de momento mandan las cartas impresas de 2024 (stats_vigentes = carta_impresa_2024). El usuario no esta seguro de por que el documento DesHero 2026 dice otra cosa; sospecha que podria sumar el equipo inicial (cotas de malla, armas...). Comprobado: DESHERO RULES.pdf (secc. 7 y 11) dice lo contrario, que Ataque/Defensa son BASE y el equipo se lista aparte. Decision revisable.",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/arte_syrus.png",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.29,0.26,0.67,0.82"
+   },
+   "sistemas": [
+    "deshero"
+   ],
+   "carta": "imagenes/carta_syrus_anverso.jpg",
+   "carta_reverso": "imagenes/carta_syrus_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "fichero existente: imagenes/carta_syrus_anverso.jpg",
+   "carta_cifras": {
+    "ataque": 1,
+    "defensa": 2,
+    "cuerpo": 4,
+    "mente": 6
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta impresa DesHero 2024 (hoja del usuario). Resolución baja (225x321): es la única que hay; la plantilla .psd está en HEROQUEST\\HOJAS DE PERSONAJE DESCENT. Cifras leídas por una sola IA (agy) o con discrepancia entre lecturas."
+  },
+  {
+   "id": "vaerix",
+   "nombre": "Vaerix",
+   "titulo": "el Híbrido Dracónico",
+   "tipo": "personaje",
+   "origen": "descent",
+   "juego": "Descent: Leyendas de las Tinieblas",
+   "en_juego": "DesHero",
+   "clase_hq": "Bárbaro (carta 2024) / híbrido mágico (documento 2026)",
+   "especie": "Híbrido dracónico",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/vaerix.png",
+   "miniatura_estado": "adaptada",
+   "miniatura_base": "imagenes/arte_vaerix.png",
+   "imagenes": {
+    "arte": "imagenes/arte_vaerix.png",
+    "carta_anverso": "imagenes/carta_vaerix_anverso.jpg",
+    "carta_reverso": "imagenes/carta_vaerix_reverso.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_impresa_2024",
+     "ataque": "2 (bastón 2D con ataque en diagonal)",
+     "defensa": 3,
+     "pc": 7,
+     "pm": 4,
+     "movimiento": "2 dados rojos",
+     "arma": "Bastón 2D + diagonal",
+     "armadura": "Cota de malla",
+     "verificado": "leído por agy de la imagen",
+     "sistema": "deshero"
+    },
+    {
+     "fuente": "deshero_2026",
+     "ataque": "2 (mágico o cuerpo a cuerpo según equipo)",
+     "defensa": 2,
+     "pc": 5,
+     "pm": 5,
+     "movimiento": "2 dados rojos",
+     "arma": "Catalizador arcano (ataque a distancia) y daga",
+     "armadura": "Ninguna",
+     "verificado": "leído del PDF",
+     "sistema": "deshero"
+    }
+   ],
+   "stats_vigentes": "carta_impresa_2024",
+   "habilidad": {
+    "nombre": "Ráfaga Arcana",
+    "texto": "Gastando 2 PM, Vaerix hace un ataque mágico en línea recta hasta 3 casillas. Afecta al primer enemigo de la línea (recomendado, por equilibrio) o a todos (versión más potente)."
+   },
+   "magia": "1 grupo completo de hechizos (3 hechizos, 1 uso cada uno por misión)",
+   "equipo_deshero_2026": [
+    "Catalizador arcano (permite el ataque a distancia)",
+    "Daga"
+   ],
+   "trasfondo": "Fue maestro respetado entre los híbridos de dragón al servicio de los señores de los dragones, hasta que contó su sueño de un futuro independiente para los híbridos y lo expulsaron con brutalidad. Desde entonces es un profeta errante y aventurero que intenta olvidar el dolor del exilio y la situación de los suyos. (Resumen propio del reverso de la carta.)",
+   "fuente": "DESHERO RULES.pdf (08/01/2026); hojas de personaje impresas (2024); reverso de la carta",
+   "estado": "parcial",
+   "notas": "Es el héroe donde más difieren la carta impresa y el documento de 2026. Decision del usuario (13/10/2026): de momento mandan las cartas impresas de 2024 (stats_vigentes = carta_impresa_2024). El usuario no esta seguro de por que el documento DesHero 2026 dice otra cosa; sospecha que podria sumar el equipo inicial (cotas de malla, armas...). Comprobado: DESHERO RULES.pdf (secc. 7 y 11) dice lo contrario, que Ataque/Defensa son BASE y el equipo se lista aparte. Decision revisable.",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/arte_vaerix.png",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": null
+   },
+   "sistemas": [
+    "deshero"
+   ],
+   "carta": "imagenes/carta_vaerix_anverso.jpg",
+   "carta_reverso": "imagenes/carta_vaerix_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "fichero existente: imagenes/carta_vaerix_anverso.jpg",
+   "carta_cifras": {
+    "ataque": 2,
+    "defensa": 3,
+    "cuerpo": 7,
+    "mente": 4
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta impresa DesHero 2024 (hoja del usuario). Resolución baja (225x321): es la única que hay; la plantilla .psd está en HEROQUEST\\HOJAS DE PERSONAJE DESCENT. Cifras leídas por una sola IA (agy) o con discrepancia entre lecturas."
+  },
+  {
+   "id": "chance",
+   "nombre": "Chance",
+   "titulo": "el Asesino Sombrío",
+   "tipo": "personaje",
+   "origen": "descent",
+   "juego": "Descent: Leyendas de las Tinieblas",
+   "en_juego": "DesHero",
+   "clase_hq": "Pícaro",
+   "especie": "Humanoide felino (según el arte)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/chance.png",
+   "miniatura_estado": "adaptada",
+   "miniatura_base": "imagenes/arte_chance.png",
+   "imagenes": {
+    "arte": "imagenes/arte_chance.png",
+    "carta_anverso": "imagenes/carta_chance_anverso.jpg",
+    "carta_reverso": "imagenes/carta_chance_reverso.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_impresa_2024",
+     "ataque": 1,
+     "defensa": 2,
+     "pc": 5,
+     "pm": 4,
+     "movimiento": "2 dados rojos",
+     "arma": "Daga",
+     "armadura": "Ninguna (sin armaduras metálicas ni escudos)",
+     "verificado": "leído por agy de la imagen",
+     "sistema": "deshero"
+    },
+    {
+     "fuente": "deshero_2026",
+     "ataque": 2,
+     "defensa": 2,
+     "pc": 6,
+     "pm": 4,
+     "movimiento": "2 dados rojos",
+     "arma": "Dagas gemelas (ataque rápido)",
+     "armadura": "Capa de sigilo (bono narrativo)",
+     "verificado": "leído del PDF",
+     "sistema": "deshero"
+    }
+   ],
+   "stats_vigentes": "carta_impresa_2024",
+   "habilidad": {
+    "nombre": "Golpe Relámpago",
+    "texto": "Si Chance se mueve al menos 4 casillas antes de atacar, puede hacer un segundo ataque inmediato contra el mismo enemigo o contra uno adyacente."
+   },
+   "magia": null,
+   "equipo_deshero_2026": [
+    "Dagas gemelas (ataque rápido)",
+    "Capa de sigilo (bono narrativo)",
+    "Bandolera (conjunto de herramientas del Pícaro)"
+   ],
+   "trasfondo": null,
+   "fuente": "DESHERO RULES.pdf (08/01/2026); hojas de personaje impresas (2024); reverso de la carta",
+   "estado": "parcial",
+   "notas": "El reverso de la carta no tiene trasfondo: es la carta de reglas de la clase Pícaro (escaramuzador ágil, sin armaduras metálicas ni escudos, con su bandolera). En DesHero se trata como 100 % Pícaro. Decision del usuario (13/10/2026): de momento mandan las cartas impresas de 2024 (stats_vigentes = carta_impresa_2024). El usuario no esta seguro de por que el documento DesHero 2026 dice otra cosa; sospecha que podria sumar el equipo inicial (cotas de malla, armas...). Comprobado: DESHERO RULES.pdf (secc. 7 y 11) dice lo contrario, que Ataque/Defensa son BASE y el equipo se lista aparte. Decision revisable.",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/arte_chance.png",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": null
+   },
+   "sistemas": [
+    "deshero"
+   ],
+   "carta": "imagenes/carta_chance_anverso.jpg",
+   "carta_reverso": "imagenes/carta_chance_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "fichero existente: imagenes/carta_chance_anverso.jpg",
+   "carta_cifras": {
+    "ataque": 1,
+    "defensa": 2,
+    "cuerpo": 5,
+    "mente": 4
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta impresa DesHero 2024 (hoja del usuario). Resolución baja (225x321): es la única que hay; la plantilla .psd está en HEROQUEST\\HOJAS DE PERSONAJE DESCENT. La cartela de la carta dice «Pícaro» (la clase), no «Chance»."
+  },
+  {
+   "id": "barbaro",
+   "nombre": "Bárbaro",
+   "tipo": "personaje",
+   "origen": "heroquest",
+   "juego": "HeroQuest (2021)",
+   "en_juego": "HeroQuest / Herodes",
+   "clase_hq": "Bárbaro",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/barbaro.png",
+   "miniatura_estado": "adaptada",
+   "miniatura_base": "imagenes/arte_barbaro_reglamento.jpg",
+   "imagenes": {
+    "arte": "imagenes/arte_barbaro_reglamento.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "reglamento_hq2021",
+     "ataque": 3,
+     "defensa": 2,
+     "pc": 8,
+     "pm": 2,
+     "movimiento": "2 dados rojos",
+     "arma": "Espada ancha",
+     "verificado": "PC y PM del reglamento; dados y arma de memoria (sin verificar)",
+     "sistema": "heroquest"
+    },
+    {
+     "ataque": "3 dados de ataque (Descent)",
+     "defensa": "1 dado de defensa (Descent, base)",
+     "pc": 8,
+     "pm": 2,
+     "movimiento": "6 casillas (o 2d6)",
+     "arma": "Arma pesada (cuerpo a cuerpo)",
+     "armadura": "Protección ligera (+1 dado de defensa con escudo/armadura)",
+     "fuente": "herodes_2026",
+     "sistema": "herodes",
+     "dados": "Descent",
+     "verificado": "leído de HERODES RULES.pdf (08/01/2026)"
+    }
+   ],
+   "stats_vigentes": "reglamento_hq2021",
+   "habilidad": null,
+   "magia": null,
+   "equipo_deshero_2026": [],
+   "trasfondo": null,
+   "fuente": "Reglamento HeroQuest 2021, p. 6 y p. 20; documentos DESHERO/HERODES del usuario",
+   "estado": "parcial",
+   "notas": "Es el más fuerte (8 PC) y el de menos mente (2 PM) según el reglamento. Miniatura (13/10/2026): arte OFICIAL del reglamento HQ 2021 (pág. 21), recortado; sustituible por una foto de la figura si el usuario la aporta. Los dados del Bárbaro (3/2) siguen sin verificar: falta la foto de su carta de héroe o de la Pantalla del Controlador (el usuario prefiere probar primero la skill y corregir después, 13/10/2026).",
+   "sistemas": [
+    "herodes",
+    "heroquest"
+   ],
+   "por_sistema": {
+    "herodes": {
+     "habilidad": {
+      "nombre": "Furia de Guerra",
+      "texto": "1 vez por misión, repite 1 dado de ataque."
+     },
+     "magia": null,
+     "equipo": [
+      "Arma pesada",
+      "Protección ligera"
+     ],
+     "nota": "Herodes: héroes de HQ jugando en el tablero y la app de Descent con dados de Descent."
+    }
+   },
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/arte_barbaro_reglamento.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.3,0.0,0.98,0.67"
+   },
+   "carta": "imagenes/cartas/carta_barbaro_anverso.jpg",
+   "carta_reverso": "imagenes/cartas/carta_barbaro_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 1, fila 1, columna 1",
+   "carta_cifras": {
+    "ataque": 3,
+    "defensa": 2,
+    "cuerpo": 8,
+    "mente": 2
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "apariciones": [
+    "camp_hq_el_despertar"
+   ]
+  },
+  {
+   "id": "enano",
+   "nombre": "Enano",
+   "tipo": "personaje",
+   "origen": "heroquest",
+   "juego": "HeroQuest (2021)",
+   "en_juego": "HeroQuest / Herodes",
+   "clase_hq": "Enano",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/enano.png",
+   "miniatura_estado": "adaptada",
+   "miniatura_base": "imagenes/arte_enano_reglamento.jpg",
+   "imagenes": {
+    "arte": "imagenes/arte_enano_reglamento.jpg",
+    "carta_mobiliario": "imagenes/carta_enano_mobiliario.jpg",
+    "carta_mobiliario_reverso": "imagenes/carta_enano_mobiliario_reverso.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "reglamento_hq2021",
+     "ataque": 2,
+     "defensa": 2,
+     "pc": 7,
+     "pm": 3,
+     "movimiento": "2 dados rojos",
+     "arma": "Espada corta",
+     "verificado": "PC y PM de los documentos del usuario; dados de memoria (sin verificar)",
+     "sistema": "heroquest"
+    },
+    {
+     "ataque": "2 dados de ataque (Descent)",
+     "defensa": "2 dados de defensa (Descent, base)",
+     "pc": 7,
+     "pm": 3,
+     "movimiento": "5 casillas (o 2d6)",
+     "arma": "Martillo o hacha",
+     "armadura": "Ninguna",
+     "fuente": "herodes_2026",
+     "sistema": "herodes",
+     "dados": "Descent",
+     "verificado": "leído de HERODES RULES.pdf (08/01/2026)"
+    },
+    {
+     "fuente": "carta_mobiliario_2023",
+     "ataque": 2,
+     "defensa": 2,
+     "pc": 7,
+     "pm": 3,
+     "movimiento": "2 dados rojos",
+     "arma": "Hacha Ligera",
+     "armadura": "Ninguna",
+     "verificado": "leído por agy y comprobado a ojo en la carta fan del Enano (Mobiliario 2023); confirma los dados 2/2 que figuraban de memoria",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "reglamento_hq2021",
+   "habilidad": {
+    "nombre": "Desactivar trampas sin herramientas",
+    "texto": "No necesita Conjunto de Herramientas: tira 1 dado de combate; si sale Escudo Negro cae en la trampa (1 PC), si no, la desactiva (reglamento, p. 20)."
+   },
+   "magia": null,
+   "equipo_deshero_2026": [],
+   "trasfondo": null,
+   "fuente": "Reglamento HeroQuest 2021, p. 6 y p. 20; documentos DESHERO/HERODES del usuario",
+   "estado": "parcial",
+   "notas": "Otras fuentes erróneas daban 5 PC; los documentos del usuario y las cartas de Kehli dicen 7. Miniatura (13/10/2026): arte OFICIAL del reglamento HQ 2021 (pág. 7), recortado; sustituible por una foto de la figura si el usuario la aporta.",
+   "sistemas": [
+    "herodes",
+    "heroquest"
+   ],
+   "por_sistema": {
+    "herodes": {
+     "habilidad": {
+      "nombre": "Manos de Taller",
+      "texto": "1 vez por turno, repite 1 dado de prueba negro en acciones de mecanismos o trampas."
+     },
+     "magia": null,
+     "equipo": [
+      "Martillo o hacha",
+      "Herramientas"
+     ],
+     "nota": "Herodes: héroes de HQ jugando en el tablero y la app de Descent con dados de Descent."
+    }
+   },
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/arte_enano_reglamento.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.07,0.65,0.83"
+   },
+   "carta": "imagenes/cartas/carta_enano_anverso.jpg",
+   "carta_reverso": "imagenes/cartas/carta_enano_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 1, fila 1, columna 2",
+   "carta_cifras": {
+    "ataque": 2,
+    "defensa": 2,
+    "cuerpo": 7,
+    "mente": 3
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Hay otra carta del Enano en imagenes.carta_mobiliario (fans, Mobiliario 2023).",
+   "apariciones": [
+    "camp_hq_el_despertar"
+   ]
+  },
+  {
+   "id": "elfa",
+   "nombre": "Elfa",
+   "tipo": "personaje",
+   "origen": "heroquest",
+   "juego": "HeroQuest (2021)",
+   "en_juego": "HeroQuest / Herodes",
+   "clase_hq": "Elfa",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/elfa.png",
+   "miniatura_estado": "adaptada",
+   "miniatura_base": "imagenes/arte_elfa_reglamento.jpg",
+   "imagenes": {
+    "arte": "imagenes/arte_elfa_reglamento.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "reglamento_hq2021",
+     "ataque": 2,
+     "defensa": 2,
+     "pc": 6,
+     "pm": 4,
+     "movimiento": "2 dados rojos",
+     "arma": "Espada corta",
+     "verificado": "PC y PM de los documentos del usuario; dados de memoria (sin verificar)",
+     "sistema": "heroquest"
+    },
+    {
+     "ataque": "2 dados de ataque (Descent)",
+     "defensa": "1 dado de defensa (Descent, base)",
+     "pc": 6,
+     "pm": 4,
+     "movimiento": "6 casillas (o 2d6)",
+     "arma": "Arco + arma ligera",
+     "armadura": "Ninguna",
+     "fuente": "herodes_2026",
+     "sistema": "herodes",
+     "dados": "Descent",
+     "verificado": "leído de HERODES RULES.pdf (08/01/2026)"
+    },
+    {
+     "fuente": "carta_elfo_maga_del_espejo",
+     "ataque": 2,
+     "defensa": 2,
+     "pc": 6,
+     "pm": 4,
+     "movimiento": "2 dados rojos",
+     "arma": "Espada Corta",
+     "armadura": "Ninguna",
+     "verificado": "carta del Elfo (varón) de La Maga del Espejo: mismas cifras que las de memoria para la Elfa; confirma 2/2/6/4",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "reglamento_hq2021",
+   "habilidad": null,
+   "magia": "1 grupo completo de hechizos",
+   "equipo_deshero_2026": [],
+   "trasfondo": null,
+   "fuente": "Reglamento HeroQuest 2021, p. 6 y p. 20; documentos DESHERO/HERODES del usuario",
+   "estado": "parcial",
+   "notas": "El reglamento 2021 la llama Elfa; DesHero dice Elfo. Miniatura (13/10/2026): arte OFICIAL del reglamento HQ 2021 (pág. 12), recortado; sustituible por una foto de la figura si el usuario la aporta. Los dados 2/2 coinciden con la carta del Elfo de La Maga del Espejo (ver la entrada `elfo`).",
+   "sistemas": [
+    "herodes",
+    "heroquest"
+   ],
+   "por_sistema": {
+    "herodes": {
+     "habilidad": {
+      "nombre": "Disparo Preciso",
+      "texto": "Si no te moviste, +1 daño en un ataque a distancia (1 vez por turno)."
+     },
+     "magia": "1 grupo completo de hechizos (3 hechizos, 1 uso cada uno por misión)",
+     "equipo": [
+      "Arco",
+      "Arma ligera"
+     ],
+     "nota": "Herodes: héroes de HQ jugando en el tablero y la app de Descent con dados de Descent."
+    }
+   },
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/arte_elfa_reglamento.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.0,0.03,0.55,0.55"
+   },
+   "carta": "imagenes/cartas/carta_elfa_anverso.jpg",
+   "carta_reverso": "imagenes/cartas/carta_elfa_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 1, fila 1, columna 3",
+   "carta_cifras": {
+    "ataque": 2,
+    "defensa": 2,
+    "cuerpo": 6,
+    "mente": 4
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "apariciones": [
+    "camp_hq_el_despertar"
+   ]
+  },
+  {
+   "id": "mago",
+   "nombre": "Mago",
+   "tipo": "personaje",
+   "origen": "heroquest",
+   "juego": "HeroQuest (2021)",
+   "en_juego": "HeroQuest / Herodes",
+   "clase_hq": "Mago",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/mago.png",
+   "miniatura_estado": "adaptada",
+   "miniatura_base": "imagenes/arte_mago_reglamento.jpg",
+   "imagenes": {
+    "arte": "imagenes/arte_mago_reglamento.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "reglamento_hq2021",
+     "ataque": 1,
+     "defensa": 2,
+     "pc": 4,
+     "pm": 6,
+     "movimiento": "2 dados rojos",
+     "arma": "Daga",
+     "armadura": "Ninguna",
+     "verificado": "leído del reglamento 2021, p. 6 (carta de personaje)",
+     "sistema": "heroquest"
+    },
+    {
+     "ataque": "1 dado de ataque (Descent)",
+     "defensa": "1 dado de defensa (Descent, base)",
+     "pc": 4,
+     "pm": 6,
+     "movimiento": "5 casillas (o 2d6)",
+     "arma": "Bastón o daga",
+     "armadura": "Ninguna",
+     "fuente": "herodes_2026",
+     "sistema": "herodes",
+     "dados": "Descent",
+     "verificado": "leído de HERODES RULES.pdf (08/01/2026)"
+    }
+   ],
+   "stats_vigentes": "reglamento_hq2021",
+   "habilidad": null,
+   "magia": "3 grupos completos de hechizos",
+   "equipo_deshero_2026": [],
+   "trasfondo": null,
+   "fuente": "Reglamento HeroQuest 2021, p. 6 y p. 20; documentos DESHERO/HERODES del usuario",
+   "estado": "verificado",
+   "notas": "Es el más débil de cuerpo (4 PC) y el de más mente (6 PM). Miniatura (13/10/2026): arte OFICIAL del reglamento HQ 2021 (pág. 11), recortado; sustituible por una foto de la figura si el usuario la aporta.",
+   "sistemas": [
+    "herodes",
+    "heroquest"
+   ],
+   "por_sistema": {
+    "herodes": {
+     "habilidad": {
+      "nombre": "Canalizar",
+      "texto": "Convierte 1 surge en +1 daño adicional (1 vez por turno)."
+     },
+     "magia": "3 grupos completos de hechizos (9 hechizos, 1 uso cada uno por misión)",
+     "equipo": [
+      "Bastón o daga",
+      "Libro de hechizos"
+     ],
+     "nota": "Herodes: héroes de HQ jugando en el tablero y la app de Descent con dados de Descent."
+    }
+   },
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/arte_mago_reglamento.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.33,0.02,1.0,0.42"
+   },
+   "carta": "imagenes/cartas/carta_mago_anverso.jpg",
+   "carta_reverso": "imagenes/cartas/carta_mago_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 1, fila 2, columna 1",
+   "carta_cifras": {
+    "ataque": 1,
+    "defensa": 2,
+    "cuerpo": 4,
+    "mente": 6
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "La caja base trae dos cartas de Mago (la otra: base_cartas_p01_f3c3) y una de Maga (base_cartas_p01_f3c2); el catálogo solo tiene un Mago.",
+   "apariciones": [
+    "camp_hq_el_despertar"
+   ]
+  },
+  {
+   "id": "monje",
+   "nombre": "Monje",
+   "tipo": "personaje",
+   "origen": "fan:path_of_the_wandering_monk",
+   "juego": "HeroQuest 2021 - expansion de fans «Path of the Wandering Monk» (cartas HQ21 Monjes ES v1.0)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/monje.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "monje",
+   "en_juego": "HeroQuest / DesHero",
+   "clase_hq": "Monje",
+   "especie": "Humano",
+   "miniatura_base": "imagenes/carta_monje_m.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_monje_m.jpg",
+    "carta_anverso": "imagenes/carta_monje_m.jpg",
+    "carta_anverso_f": "imagenes/carta_monje_f.jpg",
+    "carta_reverso": "imagenes/carta_monje_m_reverso.jpg",
+    "carta_reverso_f": "imagenes/carta_monje_f_reverso.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_monje_hq21_es",
+     "ataque": "1* (1 dado de ataque; +1 dado cuando ataca sin arma)",
+     "defensa": 3,
+     "pc": 6,
+     "pm": 4,
+     "movimiento": "2 dados rojos",
+     "arma": "Solo Dagas, Ballestas, Hachas de Mano, Espadas Cortas y Bastones (o sin arma)",
+     "armadura": "Ninguna: no usa Armaduras ni Escudos",
+     "verificado": "leído por agy y comprobado a ojo en el PNG de la carta (M y F son idénticas)",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_monje_hq21_es",
+   "habilidad": {
+    "nombre": "Estilos Elementales",
+    "texto": "Cada Estilo Elemental contiene dos Técnicas que pueden encontrarse en cada lado de la carta. Una vez por Turno, elige una Técnica para activar. Tras utilizar una Técnica, su Estilo Elemental se agota.\nEl Estilo Elemental de Fuego no puede utilizarse hasta que no hayas agotado los de Aire, Tierra y Agua.\nSi al comienzo de tu Turno no hay Monstruos en tu Línea de visión, recuperas Todos los Estilos Elementales agotados."
+   },
+   "habilidades": [
+    {
+     "nombre": "Combate sin armas",
+     "texto": "Cuando ataca sin arma, tira un Dado de Ataque adicional."
+    },
+    {
+     "nombre": "Estilos Elementales",
+     "texto": "Cada Estilo Elemental contiene dos Técnicas que pueden encontrarse en cada lado de la carta. Una vez por Turno, elige una Técnica para activar. Tras utilizar una Técnica, su Estilo Elemental se agota.\nEl Estilo Elemental de Fuego no puede utilizarse hasta que no hayas agotado los de Aire, Tierra y Agua.\nSi al comienzo de tu Turno no hay Monstruos en tu Línea de visión, recuperas Todos los Estilos Elementales agotados."
+    }
+   ],
+   "magia": "8 Estilos Elementales (4 cartas de doble cara: Aire, Tierra, Agua y Fuego; 2 técnicas cada uno)",
+   "hechizos_ids": [
+    "hechizo_estilo_ojo_de_la_tormenta",
+    "hechizo_estilo_dragon_volador",
+    "hechizo_estilo_hablar_con_la_piedra",
+    "hechizo_estilo_fuerza_de_montana",
+    "hechizo_estilo_espiritu_ardiente",
+    "hechizo_estilo_toque_de_infierno_infinito",
+    "hechizo_estilo_torrente_giratorio",
+    "hechizo_estilo_marejada"
+   ],
+   "equipo_deshero_2026": [],
+   "trasfondo": "Eres el Monje, estudiante de Técnicas de combate sin armas formadas en reverencia a los Elementos. Reniegas de usar Armaduras y Escudos, prefiriendo confiar en tu gallardía y agilidad. Solo puedes empuñar Dagas, Ballestas, Hachas de Mano, Espadas Cortas y Bastones. (Reverso de la carta.)",
+   "fuente": "HEROQUEST/MATERIAL OFICIAL/Hero Collection - Path of the Wandering Monk (Path of the Wandering Monk - Cartas.pdf y HQ21 Monjes ES v1.0); transcripción de agy en D:\\IA_REPARTO\\deshero\\t1_hechizos\\agy_monje\\out\\",
+   "estado": "verificado",
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "por_sistema": {
+    "herodes": {
+     "nota": "Dados de HeroQuest. Para Herodes (dados de Descent) hay que convertir las cifras cuando se haga el tajo de Herodes."
+    }
+   },
+   "notas": "Hay dos versiones de la carta (Monje masculino y femenino) con las mismas cifras; el arte de la miniatura es el masculino. Dados de HeroQuest. Para Herodes (dados de Descent) hay que convertir las cifras cuando se haga el tajo de Herodes.",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_monje_m.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.1,0.95,0.72"
+   },
+   "textos_carta": [
+    {
+     "nombre": "Eres la Monje",
+     "texto": "Eres la Monje, estudiante de Técnicas de combate sin armas formadas en reverencia a los Elementos. Reniegas de usar Armaduras y Escudos, prefiriendo confiar en tu gallardía y agilidad. Solo puedes empuñar Dagas, Ballestas, Hachas de Mano, Espadas Cortas y Bastones.",
+     "fuente": "Hero Collection «Path of the Wandering Monk» — Path of the Wandering Monk - Cartas.pdf",
+     "lectura": "cartas_n3\\monje_p1.md"
+    }
+   ],
+   "carta": "imagenes/carta_monje_m.jpg",
+   "carta_reverso": "imagenes/carta_monje_m_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "fichero existente: imagenes/carta_monje_m.jpg",
+   "carta_cifras": {
+    "ataque": 1,
+    "defensa": 3,
+    "cuerpo": 6,
+    "mente": 4
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Variante femenina: imagenes/carta_monje_f.jpg y su reverso. Cifras leídas por una sola IA (agy) o con discrepancia entre lecturas."
+  },
+  {
+   "id": "picaro",
+   "nombre": "Pícaro",
+   "tipo": "personaje",
+   "origen": "fan:rogue_heir_of_elethorn",
+   "juego": "HeroQuest 2021 - Hero Collection «The Rogue Heir of Elethorn» (fans; hoja y añadidos en español)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/picaro.png",
+   "miniatura_estado": "adaptada",
+   "titulo": "Heredero de Elethorn",
+   "expansion": "picaro_heredero_elethorn",
+   "en_juego": "HeroQuest / DesHero",
+   "clase_hq": "Pícaro",
+   "especie": "Elfo (según el arte)",
+   "miniatura_base": "imagenes/carta_picaro.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_picaro.jpg",
+    "carta_anverso": "imagenes/carta_picaro.jpg",
+    "carta_anverso_f": "imagenes/carta_picara.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_picaro_hq21_es",
+     "ataque": 1,
+     "defensa": 2,
+     "pc": 5,
+     "pm": 4,
+     "movimiento": "2 dados rojos",
+     "arma": "Daga",
+     "armadura": "Ninguna (no puede usar armaduras metálicas ni escudos)",
+     "verificado": "leído por agy y comprobado a ojo en la carta (versión masculina y femenina idénticas)",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_picaro_hq21_es",
+   "habilidad": {
+    "nombre": "Habilidades de Pícaro (3 cartas)",
+    "texto": "Ambidiestro (ataque extra con Daga), Ataque de Oportunidad (+1 dado junto a otro Héroe) y Movilidad de Combate (pasa sin ser visto por casillas con monstruos). Texto completo en `habilidades`."
+   },
+   "habilidades": [
+    {
+     "nombre": "Ambidiestro / Ambidiestra",
+     "texto": "Una vez por turno, cuando atacas con una Espada Corta o una Daga podrás realizar un ataque adicional con una Daga. No se descarta después de usar."
+    },
+    {
+     "nombre": "Ataque de Oportunidad",
+     "texto": "Una vez por turno, puedes lanzar 1 Dado de Combate adicional cuando ataques a un Monstruo que esté junto a otro Héroe. No se descarta después de usar."
+    },
+    {
+     "nombre": "Movilidad de Combate",
+     "texto": "Puedes moverte sin ser visto a través de espacios ocupados por Monstruos. No se descarta después de usar."
+    }
+   ],
+   "magia": null,
+   "equipo_inicial_ids": [
+    "daga",
+    "bandolera"
+   ],
+   "equipo_deshero_2026": [
+    "Daga",
+    "Bandolera (conjunto de herramientas del Pícaro; 300 monedas de oro)"
+   ],
+   "trasfondo": "Eres la Pícara, una escaramuzadora ágil mortal con cuchillas pequeñas, pero te falta la capacidad de usar Armaduras Metálicas y Escudos. Equipado con tu Bandolera de confianza, siempre estás preparada para el peligro. (Reverso de la carta femenina; la masculina cambia el género.)",
+   "fuente": "HEROQUEST/MATERIAL OFICIAL/Hero Collection - The Rogue Heir of Elethorn/PICARO HOJA Y AÑADIDOS.pdf; transcripción de agy en D:\\IA_REPARTO\\deshero\\t3_equipo\\agy\\out\\picaro_p0*.md",
+   "estado": "verificado",
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "por_sistema": {
+    "herodes": {
+     "nota": "Dados de HeroQuest. Para Herodes (dados de Descent) hay que convertir las cifras cuando se haga el tajo de Herodes."
+    }
+   },
+   "notas": "Es la base de Chance (en DesHero se trata a Chance como Pícaro al 100 %). Dos cartas (Pícaro y Pícara) con las mismas cifras. Dados de HeroQuest. Para Herodes (dados de Descent) hay que convertir las cifras cuando se haga el tajo de Herodes.",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_picaro.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.17,0.95,0.71"
+   },
+   "textos_carta": [
+    {
+     "nombre": "Cómo jugar con este personaje",
+     "texto": "Cuando juegues al Sistema de Juego de HeroQuest y elijas a tu héroe, puedes seleccionar este personaje o puedes seleccionar cualquier otro personaje disponible para ti. Un grupo de héroes no debe incluir ningún personaje duplicado.",
+     "fuente": "Hero Collection «The Rogue Heir of Elethorn» — Misiva Picaro Print.pdf",
+     "lectura": "cartas_n3\\picaro_misiva_p1.md"
+    },
+    {
+     "nombre": "Ataques Múltiples",
+     "texto": "Un monstruo atacado por un héroe con Ataques Múltiples tendrá solo una tirada de Defensa contra ese héroe por turno, sin importar cuántos de los ataques del héroe estén dirigidos contra el monstruo. Por ejemplo, el Pícaro ataca a una gárgola con su daga y obtiene una calavera. La gárgola decide lanzar sus dados de Defensa para contrarrestar el ataque. El Pícaro ataca entonces a la gárgola por segunda vez, pero la gárgola no podrá ya defenderse contra este segundo ataque. © 2022 Hasbro.",
+     "fuente": "Hero Collection «The Rogue Heir of Elethorn» — Misiva Picaro Print.pdf",
+     "lectura": "cartas_n3\\picaro_misiva_p1.md"
+    },
+    {
+     "nombre": "Comunicado Oficial",
+     "texto": "Su Alteza Real, Como el más valiente de los guerreros y heredero del Reino de Elethorn, es fundamental que sea consciente de una seria amenaza para el Reino y para su madre, la Reina Terrellia, que ha surgido mientras viajaba por el mundo durante estos doce meses, lejos de su vida de riqueza y privilegios. La Reina, nuestra querida monarca, ha pedido ahora que regrese de su viaje de inmediato. El Vidente de la Corte ha utilizado poderes psíquicos y cálculos celestiales para localizarle. Nuestro veloz Cortavientos está listo para transportarle al palacio sin demora. Tanto nuestro Reino como su familia están en grave peligro. La decisión de la Reina de respetar nuestro tratado de defensa con el Rey del Reino, enviando a nuestros héroes más valientes en su ayuda, ha provocado un profundo cisma en nuestra población. El Consejo se ha dividido en facciones opuestas, y hay informes de mortales enfrentamientos, que están estallando en las calles de la capital. Es más, con gran tristeza fuimos informados de que su tía, la Archimaga Sinestra, ha tomado como rehén a su joven hermana Millandriell, en su fortaleza de las ciénagas del Pantano de Gliness. Aunque aún se desconocen sus motivos, sospechamos que exigirá la abdicación de la Reina. Sinestra probablemente esté influenciada por poderosas fuerzas malignas, aún desconocidas, que deben ser aplastadas antes de que sus venenosos tentáculos se arraiguen en el Reino. Usted podría ser de ayuda para aquellos héroes que den paso a liderar un contraataque. Se agradece que amablemente considere tratar este asunto con extremo secretismo y discreción. Que la fortaleza y larga vida del poderoso roble os sean otorgadas. —Grupo de Mando del Escudo del Cuervo.",
+     "fuente": "Hero Collection «The Rogue Heir of Elethorn» — Misiva Picaro Print.pdf",
+     "lectura": "cartas_n3\\picaro_misiva_p2.md"
+    }
+   ],
+   "carta": "imagenes/cartas/carta_picaro_anverso.jpg",
+   "carta_reverso": "imagenes/cartas/carta_picaro_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf, p. 3, fila 1, columna 1",
+   "carta_cifras": {
+    "ataque": 1,
+    "defensa": 2,
+    "cuerpo": 5,
+    "mente": 4
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Variante femenina (Pícara): picaro_cartas_p01_f1c1 y reverso picaro_cartas_p02_f1c3 (misma ficha, otro dibujo)."
+  },
+  {
+   "id": "enana",
+   "nombre": "Enana",
+   "tipo": "personaje",
+   "origen": "fan:mobiliario_2023",
+   "juego": "HeroQuest 2021 - expansión de fans «Mobiliario» (abril 2023)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/enana.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "mobiliario_2023",
+   "en_juego": "HeroQuest / DesHero",
+   "especie": "Enana",
+   "miniatura_base": "imagenes/carta_enana.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_enana.jpg",
+    "carta_anverso": "imagenes/carta_enana.jpg",
+    "carta_reverso": "imagenes/carta_enana_reverso.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_mobiliario_2023",
+     "ataque": 2,
+     "defensa": 2,
+     "pc": 7,
+     "pm": 3,
+     "movimiento": "2 dados rojos",
+     "arma": "Hacha Ligera",
+     "armadura": "Ninguna",
+     "verificado": "leído por agy de la carta y comprobado a ojo",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_mobiliario_2023",
+   "habilidad": {
+    "nombre": "Desarmar trampas sin herramientas",
+    "texto": "Eres la Enana. Eres una gran guerrera y tienes la habilidad única de desarmar Trampas sin un Conjunto de Herramientas. Para conseguirlo, no puedes sacar un Escudo Negro en un Dado de Combate."
+   },
+   "habilidades": [
+    {
+     "nombre": "Desarmar trampas sin herramientas",
+     "texto": "Eres la Enana. Eres una gran guerrera y tienes la habilidad única de desarmar Trampas sin un Conjunto de Herramientas. Para conseguirlo, no puedes sacar un Escudo Negro en un Dado de Combate."
+    }
+   ],
+   "magia": null,
+   "equipo_inicial_ids": [
+    "hacha_ligera_enana"
+   ],
+   "equipo_deshero_2026": [],
+   "trasfondo": "Eres la Enana. Eres una gran guerrera y tienes la habilidad única de desarmar Trampas sin un Conjunto de Herramientas. Para conseguirlo, no puedes sacar un Escudo Negro en un Dado de Combate.",
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 23 y 24); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "estado": "verificado",
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "por_sistema": {
+    "herodes": {
+     "nota": "Dados de HeroQuest. Para Herodes (dados de Descent) hay que convertir las cifras cuando se haga el tajo de Herodes."
+    }
+   },
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_enana.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.11,0.95,0.7"
+   },
+   "clase_hq": "Enano",
+   "notas": "Versión femenina del Enano (misma carta de cifras, arte distinto). Misma habilidad que el Enano de HQ.",
+   "carta": "imagenes/cartas/carta_enana_anverso.jpg",
+   "carta_reverso": "imagenes/cartas/carta_enana_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 1, fila 3, columna 1",
+   "carta_cifras": {
+    "ataque": 2,
+    "defensa": 2,
+    "cuerpo": 7,
+    "mente": 3
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta de la caja base; la carta de fans de Mobiliario sigue en imagenes.carta_anverso."
+  },
+  {
+   "id": "clerigo",
+   "nombre": "Clérigo",
+   "tipo": "personaje",
+   "origen": "fan:mobiliario_2023",
+   "juego": "HeroQuest 2021 - expansión de fans «Mobiliario» (abril 2023)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/clerigo.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "mobiliario_2023",
+   "en_juego": "HeroQuest / DesHero",
+   "especie": "Humano",
+   "miniatura_base": "imagenes/carta_clerigo.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_clerigo.jpg",
+    "carta_anverso": "imagenes/carta_clerigo.jpg",
+    "carta_reverso": "imagenes/carta_clerigo_reverso.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_mobiliario_2023",
+     "ataque": 1,
+     "defensa": 2,
+     "pc": 4,
+     "pm": 6,
+     "movimiento": "2 dados rojos",
+     "arma": "Martillo Sagrado",
+     "armadura": "Ninguna",
+     "verificado": "leído por agy de la carta y comprobado a ojo",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_mobiliario_2023",
+   "habilidad": {
+    "nombre": "Experto contra los No Muertos",
+    "texto": "Los Escudos Negros cuentan como Calaveras cuando ataca a un No Muerto. Dispone además de los Hechizos de Fé (ver `hechizos_propios`)."
+   },
+   "habilidades": [
+    {
+     "nombre": "Experto contra los No Muertos",
+     "texto": "Los Escudos Negros cuentan como Calaveras cuando ataca a un No Muerto."
+    }
+   ],
+   "magia": "Hechizos de Fé (4 cartas)",
+   "equipo_inicial_ids": [
+    "martillo_sagrado"
+   ],
+   "equipo_deshero_2026": [],
+   "trasfondo": "Eres el Clérigo, Un guerrero creyente y experto contra los No Muertos (los Escudos Negros contarán como Calaveras cuando ataques a uno de ellos). Además dispones de varios Hechizos de Fé. Deberás poner ambos en disposición del grupo si quieres triunfar.",
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 27 y 28); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "estado": "verificado",
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "por_sistema": {
+    "herodes": {
+     "nota": "Dados de HeroQuest. Para Herodes (dados de Descent) hay que convertir las cifras cuando se haga el tajo de Herodes."
+    }
+   },
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_clerigo.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.11,0.95,0.7"
+   },
+   "clase_hq": "Clérigo",
+   "hechizos_propios": [
+    {
+     "nombre": "Auyentar No Muertos",
+     "texto": "Este Hechizo permitirá al Héroe paralizar a cuantos No Muertos estén en su línea de visión (Esqueletos, Momias, Zombies, Vampiros, Brujas,...) durante 1 turno. Éstos no podrán mover ni atacar, pero si defenderse con normalidad.",
+     "fuente": "mob_p27 (agy_mob/out)"
+    },
+    {
+     "nombre": "Crucifijo",
+     "texto": "El Clérigo recita palabras en Latín Antiguo mientras sostiene en la mano un crucifijo. Este Hechizo paraliza durante 1 turno a un Vampiro o Bruja y además le causa 1 Punto de Daño Corporal.",
+     "fuente": "mob_p27 (agy_mob/out)"
+    },
+    {
+     "nombre": "Favor Divino",
+     "texto": "Con este Hechizo puedes pedir un Favor Divino para uno de tus compañeros. El Héroe elegido podrá volver a tirar los Dados en una acción en la que acaba de lanzarlos (Combate, Movimiento, Trampa,etc.), acatando este último resultado.\nEste Hechizo no cuenta como acción y puede ser lanzado fuera de turno.",
+     "fuente": "mob_p27 (agy_mob/out)"
+    },
+    {
+     "nombre": "Resurreción",
+     "texto": "Este hechizo permite al Héroe, a cambio de gastar todos sus Puntos de Mente y Cuerpo menos 1 en ambos casos, devolver a la vida a otro Héroe caído, cuyo cadáver se encuentre en su línea de visión. Este Héroe resucitado volverá a la vida en el siguiente turno, con 1 Punto de Mente y 1 Punto de Cuerpo.",
+     "fuente": "mob_p27 (agy_mob/out)"
+    }
+   ],
+   "notas": "Los 4 Hechizos de Fé aún NO están en catalogo_hechizos.json (los textos literales viven en hechizos_propios); candidatos para el tajo de hechizos. Auyentar No Muertos nombra Vampiros y Brujas: monstruos de la misma expansión sin catalogar.",
+   "hechizos_ids": [
+    "hechizo_auyentar_no_muertos",
+    "hechizo_crucifijo",
+    "hechizo_favor_divino",
+    "hechizo_resurreccion"
+   ],
+   "carta": "imagenes/carta_clerigo.jpg",
+   "carta_reverso": "imagenes/carta_clerigo_reverso.jpg",
+   "carta_estado": "fan",
+   "carta_fuente": "fichero existente: imagenes/carta_clerigo.jpg",
+   "carta_cifras": {
+    "ataque": 1,
+    "defensa": 2,
+    "cuerpo": 4,
+    "mente": 6
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta de fans (Mobiliario 2023, Soriano)."
+  },
+  {
+   "id": "vikingo",
+   "nombre": "Vikingo",
+   "tipo": "personaje",
+   "origen": "fan:mobiliario_2023",
+   "juego": "HeroQuest 2021 - expansión de fans «Mobiliario» (abril 2023)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/vikingo.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "mobiliario_2023",
+   "en_juego": "HeroQuest / DesHero",
+   "especie": "Humano",
+   "miniatura_base": "imagenes/carta_vikingo.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_vikingo.jpg",
+    "carta_anverso": "imagenes/carta_vikingo.jpg",
+    "carta_reverso": "imagenes/carta_vikingo_reverso.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_mobiliario_2023",
+     "ataque": 1,
+     "defensa": 3,
+     "pc": 7,
+     "pm": 3,
+     "movimiento": "2 dados rojos",
+     "arma": "Hacha de M. Vik.",
+     "armadura": "Escudo Vikingo",
+     "verificado": "leído por agy de la carta y comprobado a ojo",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_mobiliario_2023",
+   "habilidad": {
+    "nombre": "Maestro de la defensa (Escudo Vikingo)",
+    "texto": "Eres el Vikingo, Un maestro en la defensa, y hábil en las técnicas de combate. Deberás combinar ambas y escoger bien tu arma, debido a que cuando lleves equipado tu Escudo Vikingo, el ataque se verá lastrado con el valor del arma -1 Dado por su gran peso excepto en armas de 1 Dado de Ataque."
+   },
+   "habilidades": [
+    {
+     "nombre": "Maestro de la defensa (Escudo Vikingo)",
+     "texto": "Eres el Vikingo, Un maestro en la defensa, y hábil en las técnicas de combate. Deberás combinar ambas y escoger bien tu arma, debido a que cuando lleves equipado tu Escudo Vikingo, el ataque se verá lastrado con el valor del arma -1 Dado por su gran peso excepto en armas de 1 Dado de Ataque."
+    },
+    {
+     "nombre": "Cuerno Vikingo",
+     "texto": "Puedes hacer resonar el Cuerno Vikingo, al coste de una acción, siempre que no tengas ningún monstruo adyacente. Hará que los enemigos en tu línea de visión retrocedan hasta un máximo de 4 casillas a tu elección."
+    },
+    {
+     "nombre": "¡Por Odín!",
+     "texto": "Tus plegarias a Dios reciben respuesta. Odín ha venido a apoyarte en la batalla. Una vez por reto puedes lanzar el doble de Dados en Ataque y Defensa durante 2 turnos consecutivos."
+    }
+   ],
+   "magia": null,
+   "equipo_inicial_ids": [
+    "hacha_mano_vikinga",
+    "escudo_vikingo"
+   ],
+   "equipo_deshero_2026": [],
+   "trasfondo": "Eres el Vikingo, Un maestro en la defensa, y hábil en las técnicas de combate. Deberás combinar ambas y escoger bien tu arma, debido a que cuando lleves equipado tu Escudo Vikingo, el ataque se verá lastrado con el valor del arma -1 Dado por su gran peso excepto en armas de 1 Dado de Ataque.",
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 27 y 28); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "estado": "verificado",
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "por_sistema": {
+    "herodes": {
+     "nota": "Dados de HeroQuest. Para Herodes (dados de Descent) hay que convertir las cifras cuando se haga el tajo de Herodes."
+    }
+   },
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_vikingo.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.11,0.95,0.7"
+   },
+   "clase_hq": "Vikingo",
+   "notas": "Habilidades de la expansión: Cuerno Vikingo y ¡Por Odín! (cartas de habilidad, texto literal en `habilidades`).",
+   "carta": "imagenes/carta_vikingo.jpg",
+   "carta_reverso": "imagenes/carta_vikingo_reverso.jpg",
+   "carta_estado": "fan",
+   "carta_fuente": "fichero existente: imagenes/carta_vikingo.jpg",
+   "carta_cifras": {
+    "ataque": 1,
+    "defensa": 3,
+    "cuerpo": 7,
+    "mente": 3
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta de fans (Mobiliario 2023, Soriano). Cifras leídas por una sola IA (agy) o con discrepancia entre lecturas."
+  },
+  {
+   "id": "caballero",
+   "nombre": "Caballero",
+   "tipo": "personaje",
+   "origen": "fan:luna_del_terror",
+   "juego": "HeroQuest 2021 - La Luna del Terror (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/caballero.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "luna_del_terror",
+   "en_juego": "HeroQuest / DesHero",
+   "clase_hq": "Caballero",
+   "especie": "Humano",
+   "miniatura_base": "imagenes/carta_caballero.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_caballero.jpg",
+    "carta_anverso": "imagenes/carta_caballero.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_luna_del_terror",
+     "ataque": 2,
+     "defensa": 3,
+     "pc": 7,
+     "pm": 2,
+     "movimiento": "2 dados rojos",
+     "arma": "Espada Corta",
+     "armadura": "Escudo",
+     "verificado": "leído por agy y comprobado a ojo en la carta",
+     "sistema": "heroquest"
+    },
+    {
+     "fuente": "carta_hero_collection_guardian_knights",
+     "ataque": 2,
+     "defensa": 3,
+     "pc": 7,
+     "pm": 2,
+     "movimiento": "2 dados rojos",
+     "arma": "Espada Corta",
+     "armadura": "Escudo",
+     "verificado": "transcrito por agy de la carta y comprobado por script",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_hero_collection_guardian_knights",
+   "habilidad": {
+    "nombre": "Desafío de Caballero",
+    "texto": "Usa esta Habilidad cuando se revele un Monstruo Errante en la misma Habitación que tú. El Caballero será considerado el buscador de tesoro de ese encuentro. Puede usarse una vez por Misión."
+   },
+   "habilidades": [
+    {
+     "nombre": "Desafío de Caballero",
+     "texto": "Usa esta Habilidad cuando se revele un Monstruo Errante en la misma Habitación que tú. El Caballero será considerado el buscador de tesoro de ese encuentro. Puede usarse una vez por Misión."
+    },
+    {
+     "nombre": "Bloqueo de Escudo",
+     "texto": "(Requiere Escudo) Usa esta Habilidad en el turno del enemigo después de que un Héroe adyacente a ti haya recibido daño de un ataque. Reduce ese daño a o. Puede usarse una vez por Misión."
+    },
+    {
+     "nombre": "Valentía de Caballero",
+     "texto": "(Requiere Escudo) Usa esta Habilidad cuando tus Puntos Corporales se reduzcan a cero; estos, en cambio, se reducen a 1. Puede usarse una vez por Misión."
+    }
+   ],
+   "magia": null,
+   "equipo_inicial_ids": [
+    "espada_corta",
+    "escudo"
+   ],
+   "equipo_deshero_2026": [],
+   "trasfondo": "Eres el Caballero, un valeroso guerrero, bien entrenado y bien armado, siempre dispuesto a defender a sus aliados del peligro. La Armadura no restringe tu velocidad de movimiento.",
+   "fuente": "HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR/Héroe y Monstruos. La Luna del Terror.pdf (pág. 1); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_hq\\out\\",
+   "estado": "verificado",
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "por_sistema": {
+    "herodes": {
+     "nota": "Dados de HeroQuest. Para Herodes (dados de Descent) hay que convertir las cifras cuando se haga el tajo de Herodes."
+    }
+   },
+   "notas": "Parada con Escudo y Tenacidad exigen Escudo. `habilidad` guarda la primera; las tres en `habilidades`. Dados de HeroQuest. Para Herodes (dados de Descent) hay que convertir las cifras cuando se haga el tajo de Herodes.",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_caballero.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.11,0.95,0.7"
+   },
+   "habilidades_luna_del_terror": [
+    {
+     "nombre": "Reto del Caballero",
+     "texto": "Usa esta habilidad cuando aparezca un Monstruo Errante en la misma Habitación en la que te encuentres. Desde ese momento se te considerará como el buscador de Tesoros para ese encuentro. El Monstruo Errante se coloca junto a ti y te ataca inmediatamente. Se puede usar una vez por Misión."
+    },
+    {
+     "nombre": "Parada con Escudo",
+     "texto": "Usa esta habilidad en el turno de un enemigo cuando un Héroe adyacente a ti sufra daño para cancelar ese daño. Puede usarse una vez por Misión.   Requiere un Escudo."
+    },
+    {
+     "nombre": "Tenacidad",
+     "texto": "Usa esta habilidad cuando tus Puntos Corporales queden reducidos a 0 para que en lugar de eso se reduzcan a 1. Se puede usar una vez por Misión.   Requiere un Escudo."
+    }
+   ],
+   "fuentes_adicionales": [
+    "caballero_hc_p1.md",
+    "caballero_hc_p2.md",
+    "caballero_hc_p3.md"
+   ],
+   "libro_definidor": "Hero Collection — Commander of the Guardian Knights (oficial)",
+   "carta": "imagenes/carta_caballero.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "fichero existente: imagenes/carta_caballero.jpg",
+   "carta_cifras": {
+    "ataque": 2,
+    "defensa": 3,
+    "cuerpo": 7,
+    "mente": 2
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta de Hero Collection (manda la oficial por decisión del usuario del 03/11/2026); La Luna del Terror trae otra con las mismas cifras (luna_cartas_p01_f1c1)."
+  },
+  {
+   "id": "elfo",
+   "nombre": "Elfo",
+   "tipo": "personaje",
+   "origen": "fan:maga_del_espejo",
+   "juego": "HeroQuest 2021 - La Maga del Espejo (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/elfo.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "maga_del_espejo",
+   "en_juego": "HeroQuest / DesHero",
+   "clase_hq": "Elfo",
+   "especie": "Elfo",
+   "miniatura_base": "imagenes/carta_elfo.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_elfo.jpg",
+    "carta_anverso": "imagenes/carta_elfo.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_maga_del_espejo",
+     "ataque": 2,
+     "defensa": 2,
+     "pc": 6,
+     "pm": 4,
+     "movimiento": "2 dados rojos",
+     "arma": "Espada Corta",
+     "armadura": "Ninguna",
+     "verificado": "leído por agy y comprobado a ojo en la carta",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_maga_del_espejo",
+   "habilidad": {
+    "nombre": "Magia y espada",
+    "texto": "Eres el Elfo, un experto tanto de la magia como de la espada. Debes usar bien ambas si quieres triunfar. Tienes el poder de lanzar tres Hechizos Mágicos, todos relacionados con un elemento."
+   },
+   "magia": "3 Hechizos Mágicos, todos de un mismo elemento (según su carta de reverso)",
+   "equipo_inicial_ids": [
+    "espada_corta"
+   ],
+   "equipo_deshero_2026": [],
+   "trasfondo": "Eres el Elfo, un experto tanto de la magia como de la espada. Debes usar bien ambas si quieres triunfar. Tienes el poder de lanzar tres Hechizos Mágicos, todos relacionados con un elemento.",
+   "fuente": "HEROQUEST/MATERIAL OFICIAL/LA MAGA DEL ESPEJO/Heroe y Monstruos Maga.pdf (pág. 1); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_hq\\out\\",
+   "estado": "verificado",
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "por_sistema": {
+    "herodes": {
+     "nota": "Dados de HeroQuest. Para Herodes (dados de Descent) hay que convertir las cifras cuando se haga el tajo de Herodes."
+    }
+   },
+   "notas": "Protagonista (varón) de La Maga del Espejo; es la versión masculina del Elfo de la caja base, con las mismas cifras que el Elfo/Elfa de HQ (2/2/6/4). Los hechizos élficos de la campaña están en catalogo_hechizos.json. Dados de HeroQuest. Para Herodes (dados de Descent) hay que convertir las cifras cuando se haga el tajo de Herodes.",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_elfo.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.11,0.95,0.7"
+   },
+   "carta": "imagenes/cartas/carta_elfo_anverso.jpg",
+   "carta_reverso": "imagenes/cartas/carta_elfo_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\LA MAGA DEL ESPEJO\\Heroe y Monstruos Maga.pdf, p. 1, fila 1, columna 1",
+   "carta_cifras": {
+    "ataque": 2,
+    "defensa": 2,
+    "cuerpo": 6,
+    "mente": 4
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta de La Maga del Espejo; la caja base trae otro Elfo con las mismas cifras (base_cartas_p01_f2c3)."
+  },
+  {
+   "id": "mercenario_ballestera",
+   "nombre": "Ballestera",
+   "tipo": "aliado",
+   "origen": "fan:luna_del_terror",
+   "juego": "HeroQuest 2021 - La Luna del Terror (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/mercenario_ballestera.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "luna_del_terror",
+   "subtipo": "mercenario",
+   "en_juego": "HeroQuest / DesHero",
+   "miniatura_base": "imagenes/carta_mercenario_ballestera.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_mercenario_ballestera.jpg",
+    "carta_anverso": "imagenes/carta_mercenario_ballestera.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_luna_del_terror",
+     "ataque": "3",
+     "defensa": 3,
+     "pc": 2,
+     "pm": 2,
+     "movimiento": "6 casillas",
+     "verificado": "leído por agy y comprobado a ojo en la carta",
+     "sistema": "heroquest"
+    },
+    {
+     "fuente": "carta_horror_congelado",
+     "ataque": 3,
+     "defensa": 3,
+     "pc": 2,
+     "pm": 2,
+     "movimiento": "6 casillas",
+     "verificado": "transcrito por agy de la carta (N2) y comprobado por script",
+     "sistema": "heroquest",
+     "precio_oro": 75
+    }
+   ],
+   "stats_vigentes": "carta_luna_del_terror",
+   "magia": null,
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "fuente": "D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_hq\\out\\luna_p01.md (transcripción de agy)",
+   "estado": "verificado",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_mercenario_ballestera.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.11,0.95,0.7"
+   },
+   "coste_oro_por_mision": 75,
+   "habilidad": {
+    "nombre": "Habilidad del mercenario",
+    "texto": "Esta Mercenaria usa una Ballesta. Al atacar a Monstruos adyacentes, la Ballestera usa una Espada Ancha."
+   },
+   "alias": [
+    "Ballestero"
+   ],
+   "fuentes_adicionales": [
+    "horror_cartas_p7.md"
+   ],
+   "misma_figura_que": "ballestero_tenebroso",
+   "carta": "imagenes/cartas/carta_mercenario_ballestera.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf, p. 1, fila 2, columna 2",
+   "carta_cifras": {
+    "movimiento": 6,
+    "ataque": 3,
+    "defensa": 3,
+    "cuerpo": 2,
+    "mente": 2
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": []
+  },
+  {
+   "id": "mercenario_exploradora",
+   "nombre": "Exploradora",
+   "tipo": "aliado",
+   "origen": "fan:luna_del_terror",
+   "juego": "HeroQuest 2021 - La Luna del Terror (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/mercenario_exploradora.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "luna_del_terror",
+   "subtipo": "mercenario",
+   "en_juego": "HeroQuest / DesHero",
+   "miniatura_base": "imagenes/carta_mercenario_exploradora.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_mercenario_exploradora.jpg",
+    "carta_anverso": "imagenes/carta_mercenario_exploradora.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_luna_del_terror",
+     "ataque": "2",
+     "defensa": 3,
+     "pc": 2,
+     "pm": 2,
+     "movimiento": "9 casillas",
+     "verificado": "leído por agy y comprobado a ojo en la carta",
+     "sistema": "heroquest"
+    },
+    {
+     "fuente": "carta_horror_congelado",
+     "ataque": 2,
+     "defensa": 3,
+     "pc": 2,
+     "pm": 2,
+     "movimiento": "9 casillas",
+     "verificado": "transcrito por agy de la carta (N2) y comprobado por script",
+     "sistema": "heroquest",
+     "precio_oro": 50
+    }
+   ],
+   "stats_vigentes": "carta_luna_del_terror",
+   "magia": null,
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "fuente": "D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_hq\\out\\luna_p01.md (transcripción de agy)",
+   "estado": "verificado",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_mercenario_exploradora.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.11,0.95,0.7"
+   },
+   "coste_oro_por_mision": 50,
+   "habilidad": {
+    "nombre": "Habilidad del mercenario",
+    "texto": "Esta Mercenaria tiene la habilidad del Enano para detectar y desactivar trampas."
+   },
+   "notas": "Tiene la habilidad del Enano para detectar y desactivar trampas.",
+   "alias": [
+    "Exploradora"
+   ],
+   "fuentes_adicionales": [
+    "horror_cartas_p7.md"
+   ],
+   "misma_figura_que": "exploradora_tenebrosa",
+   "carta": "imagenes/cartas/carta_mercenario_exploradora.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf, p. 1, fila 2, columna 3",
+   "carta_cifras": {
+    "movimiento": 9,
+    "ataque": 2,
+    "defensa": 3,
+    "cuerpo": 2,
+    "mente": 2
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": []
+  },
+  {
+   "id": "mercenario_guja",
+   "nombre": "Guja",
+   "tipo": "aliado",
+   "origen": "fan:luna_del_terror",
+   "juego": "HeroQuest 2021 - La Luna del Terror (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/mercenario_guja.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "luna_del_terror",
+   "subtipo": "mercenario",
+   "en_juego": "HeroQuest / DesHero",
+   "miniatura_base": "imagenes/carta_mercenario_guja.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_mercenario_guja.jpg",
+    "carta_anverso": "imagenes/carta_mercenario_guja.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_luna_del_terror",
+     "ataque": "3",
+     "defensa": 3,
+     "pc": 2,
+     "pm": 2,
+     "movimiento": "6 casillas",
+     "verificado": "leído por agy y comprobado a ojo en la carta",
+     "sistema": "heroquest"
+    },
+    {
+     "fuente": "carta_horror_congelado",
+     "ataque": 3,
+     "defensa": 3,
+     "pc": 2,
+     "pm": 2,
+     "movimiento": "6 casillas",
+     "verificado": "transcrito por agy de la carta (N2) y comprobado por script",
+     "sistema": "heroquest",
+     "precio_oro": 75
+    }
+   ],
+   "stats_vigentes": "carta_luna_del_terror",
+   "magia": null,
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "fuente": "D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_hq\\out\\luna_p01.md (transcripción de agy)",
+   "estado": "verificado",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_mercenario_guja.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.11,0.95,0.7"
+   },
+   "coste_oro_por_mision": 75,
+   "habilidad": {
+    "nombre": "Habilidad del mercenario",
+    "texto": "Esta Mercenaria puede atacar en diagonal."
+   },
+   "alias": [
+    "Alabardera"
+   ],
+   "fuentes_adicionales": [
+    "horror_cartas_p7.md"
+   ],
+   "misma_figura_que": "alabardera_tenebrosa",
+   "carta": "imagenes/cartas/carta_mercenario_guja.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf, p. 1, fila 3, columna 1",
+   "carta_cifras": {
+    "movimiento": 6,
+    "ataque": 3,
+    "defensa": 3,
+    "cuerpo": 2,
+    "mente": 2
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": []
+  },
+  {
+   "id": "mercenario_taladora",
+   "nombre": "Taladora",
+   "tipo": "aliado",
+   "origen": "fan:luna_del_terror",
+   "juego": "HeroQuest 2021 - La Luna del Terror (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/mercenario_taladora.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "luna_del_terror",
+   "subtipo": "mercenario",
+   "en_juego": "HeroQuest / DesHero",
+   "miniatura_base": "imagenes/carta_mercenario_taladora.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_mercenario_taladora.jpg",
+    "carta_anverso": "imagenes/carta_mercenario_taladora.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_luna_del_terror",
+     "ataque": "4",
+     "defensa": 5,
+     "pc": 2,
+     "pm": 2,
+     "movimiento": "5 casillas",
+     "verificado": "leído por agy y comprobado a ojo en la carta",
+     "sistema": "heroquest"
+    },
+    {
+     "fuente": "carta_horror_congelado",
+     "ataque": 4,
+     "defensa": 5,
+     "pc": 2,
+     "pm": 2,
+     "movimiento": "5 casillas",
+     "verificado": "transcrito por agy de la carta (N2) y comprobado por script",
+     "sistema": "heroquest",
+     "precio_oro": 100
+    }
+   ],
+   "stats_vigentes": "carta_luna_del_terror",
+   "magia": null,
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "fuente": "D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_hq\\out\\luna_p01.md (transcripción de agy)",
+   "estado": "verificado",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_mercenario_taladora.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.11,0.95,0.7"
+   },
+   "coste_oro_por_mision": 100,
+   "alias": [
+    "Espadachín"
+   ],
+   "fuentes_adicionales": [
+    "horror_cartas_p7.md"
+   ],
+   "misma_figura_que": "espadachin_tenebroso",
+   "carta": "imagenes/cartas/carta_mercenario_taladora.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf, p. 1, fila 3, columna 2",
+   "carta_cifras": {
+    "movimiento": 5,
+    "ataque": 4,
+    "defensa": 5,
+    "cuerpo": 2,
+    "mente": 2
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": []
+  },
+  {
+   "id": "mercenario_arquero_elfo",
+   "nombre": "Arquero Elfo",
+   "tipo": "aliado",
+   "origen": "fan:maga_del_espejo",
+   "juego": "HeroQuest 2021 - La Maga del Espejo (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/mercenario_arquero_elfo.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "maga_del_espejo",
+   "subtipo": "mercenario",
+   "en_juego": "HeroQuest / DesHero",
+   "miniatura_base": "imagenes/carta_mercenario_arquero_elfo.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_mercenario_arquero_elfo.jpg",
+    "carta_anverso": "imagenes/carta_mercenario_arquero_elfo.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_maga_del_espejo",
+     "ataque": "4(1)",
+     "defensa": 2,
+     "pc": 3,
+     "pm": 2,
+     "movimiento": "6 casillas",
+     "verificado": "leído por agy y comprobado a ojo en la carta",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_maga_del_espejo",
+   "magia": null,
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "fuente": "D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_hq\\out\\maga_p01.md (transcripción de agy)",
+   "estado": "verificado",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_mercenario_arquero_elfo.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.11,0.95,0.7"
+   },
+   "habilidad": {
+    "nombre": "Habilidad del mercenario",
+    "texto": "Los Arqueros Elfos tiran 4 Dados de Combate al atacar objetivos no adyacentes que estén en su Línea de Visión. Solo tiran 1 Dado de Combate al atacar objetivos adyacentes."
+   },
+   "alias": [
+    "Arquero Élfico",
+    "Arqueros Elfos",
+    "Mercenario Élfico"
+   ],
+   "misma_figura_que": "arquero_elfico",
+   "notas": "Misma carta que el Arquero Élfico de la Luna del Terror, que el catálogo de enemigos trae como enemigo; aquí es la versión aliada/mercenaria (en la Luna se desbloquea como recompensa de las misiones 2-4).",
+   "carta": "imagenes/cartas/carta_mercenario_arquero_elfo.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\LA MAGA DEL ESPEJO\\Heroe y Monstruos Maga.pdf, p. 1, fila 1, columna 2",
+   "carta_cifras": {
+    "movimiento": 6,
+    "ataque": 4,
+    "defensa": 2,
+    "cuerpo": 3,
+    "mente": 2
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": []
+  },
+  {
+   "id": "mercenario_guerrero_elfo",
+   "nombre": "Guerrero Elfo",
+   "tipo": "aliado",
+   "origen": "fan:maga_del_espejo",
+   "juego": "HeroQuest 2021 - La Maga del Espejo (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/mercenario_guerrero_elfo.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "maga_del_espejo",
+   "subtipo": "mercenario",
+   "en_juego": "HeroQuest / DesHero",
+   "miniatura_base": "imagenes/carta_mercenario_guerrero_elfo.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_mercenario_guerrero_elfo.jpg",
+    "carta_anverso": "imagenes/carta_mercenario_guerrero_elfo.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_maga_del_espejo",
+     "ataque": "4",
+     "defensa": 3,
+     "pc": 3,
+     "pm": 2,
+     "movimiento": "6 casillas",
+     "verificado": "leído por agy y comprobado a ojo en la carta",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_maga_del_espejo",
+   "magia": null,
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "fuente": "D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_hq\\out\\maga_p01.md (transcripción de agy)",
+   "estado": "verificado",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_mercenario_guerrero_elfo.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.11,0.95,0.7"
+   },
+   "alias": [
+    "Guerrero Élfico",
+    "Mercenario Élfico"
+   ],
+   "misma_figura_que": "guerrero_elfico",
+   "notas": "Misma carta que el Guerrero Élfico de la Luna del Terror (ver el catálogo de enemigos); aquí versión aliada/mercenaria.",
+   "carta": "imagenes/cartas/carta_mercenario_guerrero_elfo.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\LA MAGA DEL ESPEJO\\Heroe y Monstruos Maga.pdf, p. 1, fila 1, columna 3",
+   "carta_cifras": {
+    "movimiento": 6,
+    "ataque": 4,
+    "defensa": 3,
+    "cuerpo": 3,
+    "mente": 2
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": []
+  },
+  {
+   "id": "aliado_cuervo",
+   "nombre": "Cuervo",
+   "tipo": "aliado",
+   "origen": "fan:mobiliario_2023",
+   "juego": "HeroQuest 2021 - expansión de fans «Mobiliario» (abril 2023)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/aliado_cuervo.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "mobiliario_2023",
+   "subtipo": "animal",
+   "en_juego": "HeroQuest / DesHero",
+   "miniatura_base": "imagenes/carta_aliado_cuervo.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_aliado_cuervo.jpg",
+    "carta_anverso": "imagenes/carta_aliado_cuervo.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_mobiliario_2023",
+     "ataque": 1,
+     "defensa": 1,
+     "pc": 1,
+     "pm": 2,
+     "movimiento": "12 casillas",
+     "verificado": "leído por agy y comprobado a ojo en la carta",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_mobiliario_2023",
+   "magia": null,
+   "habilidad": {
+    "nombre": "Capacidad del animal",
+    "texto": "* Un cuervo puede pasar entre enemigos y huir tras atacar."
+   },
+   "coste_oro": 650,
+   "reglas_aliado": "Se puede reclutar sin coste para acompañar a un Héroe en una misión en solitario antes de que comience la misión; un Héroe también puede reclutar a un aliado animal para una misión en grupo si hay menos de cuatro Héroes. Ayuda al Héroe que lo ha comprado y efectúa sus 2 acciones después de que el Héroe que lo maneja termine su turno. (Reversos de las cartas de aliado animal.)",
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "estado": "verificado",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_aliado_cuervo.jpg",
+    "estilo": "pnj",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.03,0.15,0.97,0.69"
+   },
+   "reglas_comunes": [
+    "aliado_animal"
+   ],
+   "carta": "imagenes/carta_aliado_cuervo.jpg",
+   "carta_estado": "fan",
+   "carta_fuente": "fichero existente: imagenes/carta_aliado_cuervo.jpg",
+   "carta_cifras": {
+    "movimiento": 12,
+    "ataque": 1,
+    "defensa": 1,
+    "cuerpo": 1,
+    "mente": 2
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta de fans (Mobiliario 2023, Soriano)."
+  },
+  {
+   "id": "aliado_leon",
+   "nombre": "León",
+   "tipo": "aliado",
+   "origen": "fan:mobiliario_2023",
+   "juego": "HeroQuest 2021 - expansión de fans «Mobiliario» (abril 2023)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/aliado_leon.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "mobiliario_2023",
+   "subtipo": "animal",
+   "en_juego": "HeroQuest / DesHero",
+   "miniatura_base": "imagenes/carta_aliado_leon.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_aliado_leon.jpg",
+    "carta_anverso": "imagenes/carta_aliado_leon.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_mobiliario_2023",
+     "ataque": 3,
+     "defensa": 2,
+     "pc": 5,
+     "pm": 2,
+     "movimiento": "8 casillas (6 si carga un Héroe)",
+     "verificado": "leído por agy y comprobado a ojo en la carta",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_mobiliario_2023",
+   "magia": null,
+   "habilidad": {
+    "nombre": "Capacidad del animal",
+    "texto": "* Un León puede mover, atacar y mover."
+   },
+   "coste_oro": 1250,
+   "reglas_aliado": "Se puede reclutar sin coste para acompañar a un Héroe en una misión en solitario antes de que comience la misión; un Héroe también puede reclutar a un aliado animal para una misión en grupo si hay menos de cuatro Héroes. Ayuda al Héroe que lo ha comprado y efectúa sus 2 acciones después de que el Héroe que lo maneja termine su turno. (Reversos de las cartas de aliado animal.)",
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "estado": "verificado",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_aliado_leon.jpg",
+    "estilo": "pnj",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.03,0.17,0.55,0.58"
+   },
+   "reglas_comunes": [
+    "aliado_animal"
+   ],
+   "carta": "imagenes/carta_aliado_leon.jpg",
+   "carta_estado": "fan",
+   "carta_fuente": "fichero existente: imagenes/carta_aliado_leon.jpg",
+   "carta_cifras": {
+    "movimiento": 8,
+    "ataque": 3,
+    "defensa": 2,
+    "cuerpo": 5,
+    "mente": 2
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta de fans (Mobiliario 2023, Soriano)."
+  },
+  {
+   "id": "aliado_lobo",
+   "nombre": "Lobo",
+   "tipo": "aliado",
+   "origen": "heroquest",
+   "juego": "HeroQuest - El Horror Congelado (pack de misión oficial): aliado animal de las Extra Cards",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/aliado_lobo.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "horror_congelado",
+   "subtipo": "animal",
+   "en_juego": "HeroQuest / DesHero",
+   "miniatura_base": "imagenes/carta_aliado_lobo.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_aliado_lobo.jpg",
+    "carta_anverso": "imagenes/carta_aliado_lobo.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_horror_congelado",
+     "ataque": 3,
+     "defensa": 2,
+     "pc": 5,
+     "pm": 1,
+     "movimiento": "10 casillas",
+     "verificado": "carta del 08.2.2 Extra Cards (pág. 2) leída por agy en N3 y comprobada a ojo en N4 (3* / 2 / 5 / 1, Movimiento 10); la carta del Lobo de Cartas Extra (Mythic) da las mismas cifras",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_horror_congelado",
+   "magia": null,
+   "habilidad": {
+    "nombre": "Capacidad del animal",
+    "texto": "* Un lobo puede atacar diagonalmente"
+   },
+   "reglas_aliado": "El lobo es un fiel aliado animal. Se pueden reclutar sin coste alguno, para acompañar a un héroe en una misión en solitario, antes de que comience la misión. Un héroe también puede reclutar a un aliado animal para que se una a él en una misión en grupo si hay menos de cuatro personajes héroes. (Reverso de la carta del Lobo; reglas de prueba completas en `_meta.reglas_comunes.aliado_animal`.)",
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "fuente": "HEROQUEST/MATERIAL OFICIAL/El Horror Congelado/08.2.2 - Horror Congelado - Extra Cards.pdf (pág. 2); lectura en 05_catalogos/imagenes/fuentes/cartas_n3/horror_extra_p2.md (reverso en horror_extra_p1.md); contraste en cartas_n4/mythic_cartas.json (Cartas Extra, hoja 1)",
+   "estado": "verificado",
+   "notas": "Sin precio: la carta no trae `precio` y las reglas de prueba dicen que los aliados animales se reclutan «sin coste alguno», por eso no lleva `coste_oro` (los 7 animales del Mobiliario fan sí lo traen). La carta pone el Ataque como «3*» (el asterisco remite a la habilidad de atacar en diagonal); aquí `ataque` es 3 como en el León y el Tigre. En la hoja de Mythic figura como «monstruo» pero con las mismas cifras. Miniatura hecha por nosotros a partir del arte de la carta.",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_aliado_lobo.jpg",
+    "estilo": "pnj",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.10,0.18,0.80,0.69"
+   },
+   "reglas_comunes": [
+    "aliado_animal"
+   ],
+   "carta": "imagenes/carta_aliado_lobo.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "fichero existente: imagenes/carta_aliado_lobo.jpg",
+   "carta_cifras": {
+    "movimiento": 10,
+    "ataque": 3,
+    "defensa": 2,
+    "cuerpo": 5,
+    "mente": 1
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "De El Horror Congelado, Extra Cards.",
+   "apariciones": [
+    "camp_hq_horda_del_ogro"
+   ]
+  },
+  {
+   "id": "aliado_mono",
+   "nombre": "Mono",
+   "tipo": "aliado",
+   "origen": "fan:mobiliario_2023",
+   "juego": "HeroQuest 2021 - expansión de fans «Mobiliario» (abril 2023)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/aliado_mono.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "mobiliario_2023",
+   "subtipo": "animal",
+   "en_juego": "HeroQuest / DesHero",
+   "miniatura_base": "imagenes/carta_aliado_mono.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_aliado_mono.jpg",
+    "carta_anverso": "imagenes/carta_aliado_mono.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_mobiliario_2023",
+     "ataque": 1,
+     "defensa": 1,
+     "pc": 2,
+     "pm": 2,
+     "movimiento": "7 casillas",
+     "verificado": "leído por agy y comprobado a ojo en la carta",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_mobiliario_2023",
+   "magia": null,
+   "habilidad": {
+    "nombre": "Capacidad del animal",
+    "texto": "* Un Mono puede buscar trampas y desactivarlas."
+   },
+   "coste_oro": 850,
+   "reglas_aliado": "Se puede reclutar sin coste para acompañar a un Héroe en una misión en solitario antes de que comience la misión; un Héroe también puede reclutar a un aliado animal para una misión en grupo si hay menos de cuatro Héroes. Ayuda al Héroe que lo ha comprado y efectúa sus 2 acciones después de que el Héroe que lo maneja termine su turno. (Reversos de las cartas de aliado animal.)",
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "estado": "verificado",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_aliado_mono.jpg",
+    "estilo": "pnj",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.03,0.15,0.97,0.69"
+   },
+   "reglas_comunes": [
+    "aliado_animal"
+   ],
+   "carta": "imagenes/carta_aliado_mono.jpg",
+   "carta_estado": "fan",
+   "carta_fuente": "fichero existente: imagenes/carta_aliado_mono.jpg",
+   "carta_cifras": {
+    "movimiento": 7,
+    "ataque": 1,
+    "defensa": 1,
+    "cuerpo": 2,
+    "mente": 2
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta de fans (Mobiliario 2023, Soriano)."
+  },
+  {
+   "id": "aliado_murcielago",
+   "nombre": "Murciélago",
+   "tipo": "aliado",
+   "origen": "fan:mobiliario_2023",
+   "juego": "HeroQuest 2021 - expansión de fans «Mobiliario» (abril 2023)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/aliado_murcielago.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "mobiliario_2023",
+   "subtipo": "animal",
+   "en_juego": "HeroQuest / DesHero",
+   "miniatura_base": "imagenes/carta_aliado_murcielago.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_aliado_murcielago.jpg",
+    "carta_anverso": "imagenes/carta_aliado_murcielago.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_mobiliario_2023",
+     "ataque": 1,
+     "defensa": 1,
+     "pc": 2,
+     "pm": 1,
+     "movimiento": "12 casillas",
+     "verificado": "leído por agy y comprobado a ojo en la carta",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_mobiliario_2023",
+   "magia": null,
+   "habilidad": {
+    "nombre": "Capacidad del animal",
+    "texto": "* Por cada daño, suma 1 Pto de Cuerpo hasta 5. * Puede mover después de atacar."
+   },
+   "coste_oro": 650,
+   "reglas_aliado": "Se puede reclutar sin coste para acompañar a un Héroe en una misión en solitario antes de que comience la misión; un Héroe también puede reclutar a un aliado animal para una misión en grupo si hay menos de cuatro Héroes. Ayuda al Héroe que lo ha comprado y efectúa sus 2 acciones después de que el Héroe que lo maneja termine su turno. (Reversos de las cartas de aliado animal.)",
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "estado": "verificado",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_aliado_murcielago.jpg",
+    "estilo": "pnj",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.03,0.15,0.97,0.69"
+   },
+   "reglas_comunes": [
+    "aliado_animal"
+   ],
+   "carta": "imagenes/carta_aliado_murcielago.jpg",
+   "carta_estado": "fan",
+   "carta_fuente": "fichero existente: imagenes/carta_aliado_murcielago.jpg",
+   "carta_cifras": {
+    "movimiento": 12,
+    "ataque": 1,
+    "defensa": 1,
+    "cuerpo": 2,
+    "mente": 1
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta de fans (Mobiliario 2023, Soriano)."
+  },
+  {
+   "id": "aliado_perro",
+   "nombre": "Perro",
+   "tipo": "aliado",
+   "origen": "fan:mobiliario_2023",
+   "juego": "HeroQuest 2021 - expansión de fans «Mobiliario» (abril 2023)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/aliado_perro.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "mobiliario_2023",
+   "subtipo": "animal",
+   "en_juego": "HeroQuest / DesHero",
+   "miniatura_base": "imagenes/carta_aliado_perro.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_aliado_perro.jpg",
+    "carta_anverso": "imagenes/carta_aliado_perro.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_mobiliario_2023",
+     "ataque": 2,
+     "defensa": 1,
+     "pc": 2,
+     "pm": 1,
+     "movimiento": "10 casillas",
+     "verificado": "leído por agy y comprobado a ojo en la carta",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_mobiliario_2023",
+   "magia": null,
+   "habilidad": {
+    "nombre": "Capacidad del animal",
+    "texto": "Un perro puede atacar en diagonal. Puede llevar hasta 3 objetos del dueño."
+   },
+   "coste_oro": 1000,
+   "reglas_aliado": "Se puede reclutar sin coste para acompañar a un Héroe en una misión en solitario antes de que comience la misión; un Héroe también puede reclutar a un aliado animal para una misión en grupo si hay menos de cuatro Héroes. Ayuda al Héroe que lo ha comprado y efectúa sus 2 acciones después de que el Héroe que lo maneja termine su turno. (Reversos de las cartas de aliado animal.)",
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "estado": "verificado",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_aliado_perro.jpg",
+    "estilo": "pnj",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.3,0.14,0.98,0.6"
+   },
+   "reglas_comunes": [
+    "aliado_animal"
+   ],
+   "carta": "imagenes/carta_aliado_perro.jpg",
+   "carta_estado": "fan",
+   "carta_fuente": "fichero existente: imagenes/carta_aliado_perro.jpg",
+   "carta_cifras": {
+    "movimiento": 10,
+    "ataque": 2,
+    "defensa": 1,
+    "cuerpo": 2,
+    "mente": 1
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta de fans (Mobiliario 2023, Soriano)."
+  },
+  {
+   "id": "aliado_raton",
+   "nombre": "Ratón",
+   "tipo": "aliado",
+   "origen": "fan:mobiliario_2023",
+   "juego": "HeroQuest 2021 - expansión de fans «Mobiliario» (abril 2023)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/aliado_raton.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "mobiliario_2023",
+   "subtipo": "animal",
+   "en_juego": "HeroQuest / DesHero",
+   "miniatura_base": "imagenes/carta_aliado_raton.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_aliado_raton.jpg",
+    "carta_anverso": "imagenes/carta_aliado_raton.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_mobiliario_2023",
+     "ataque": 1,
+     "defensa": 1,
+     "pc": 1,
+     "pm": 1,
+     "movimiento": "12 casillas",
+     "verificado": "leído por agy y comprobado a ojo en la carta",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_mobiliario_2023",
+   "magia": null,
+   "habilidad": {
+    "nombre": "Capacidad del animal",
+    "texto": "* Puede pasar debajo de puertas cerradas, enemigos y muebles."
+   },
+   "coste_oro": 700,
+   "reglas_aliado": "Se puede reclutar sin coste para acompañar a un Héroe en una misión en solitario antes de que comience la misión; un Héroe también puede reclutar a un aliado animal para una misión en grupo si hay menos de cuatro Héroes. Ayuda al Héroe que lo ha comprado y efectúa sus 2 acciones después de que el Héroe que lo maneja termine su turno. (Reversos de las cartas de aliado animal.)",
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "estado": "verificado",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_aliado_raton.jpg",
+    "estilo": "pnj",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.08,0.3,0.62,0.65"
+   },
+   "reglas_comunes": [
+    "aliado_animal"
+   ],
+   "carta": "imagenes/carta_aliado_raton.jpg",
+   "carta_estado": "fan",
+   "carta_fuente": "fichero existente: imagenes/carta_aliado_raton.jpg",
+   "carta_cifras": {
+    "movimiento": 12,
+    "ataque": 1,
+    "defensa": 1,
+    "cuerpo": 1,
+    "mente": 1
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta de fans (Mobiliario 2023, Soriano)."
+  },
+  {
+   "id": "aliado_tigre",
+   "nombre": "Tigre",
+   "tipo": "aliado",
+   "origen": "fan:mobiliario_2023",
+   "juego": "HeroQuest 2021 - expansión de fans «Mobiliario» (abril 2023)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/aliado_tigre.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "mobiliario_2023",
+   "subtipo": "animal",
+   "en_juego": "HeroQuest / DesHero",
+   "miniatura_base": "imagenes/carta_aliado_tigre.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_aliado_tigre.jpg",
+    "carta_anverso": "imagenes/carta_aliado_tigre.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_mobiliario_2023",
+     "ataque": 3,
+     "defensa": 2,
+     "pc": 5,
+     "pm": 2,
+     "movimiento": "8 casillas (6 si carga un Héroe)",
+     "verificado": "leído por agy y comprobado a ojo en la carta",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_mobiliario_2023",
+   "magia": null,
+   "habilidad": {
+    "nombre": "Capacidad del animal",
+    "texto": "* Un Tigre puede saltar trampas"
+   },
+   "coste_oro": 1250,
+   "reglas_aliado": "Se puede reclutar sin coste para acompañar a un Héroe en una misión en solitario antes de que comience la misión; un Héroe también puede reclutar a un aliado animal para una misión en grupo si hay menos de cuatro Héroes. Ayuda al Héroe que lo ha comprado y efectúa sus 2 acciones después de que el Héroe que lo maneja termine su turno. (Reversos de las cartas de aliado animal.)",
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "estado": "verificado",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_aliado_tigre.jpg",
+    "estilo": "pnj",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.03,0.15,0.97,0.69"
+   },
+   "reglas_comunes": [
+    "aliado_animal"
+   ],
+   "carta": "imagenes/carta_aliado_tigre.jpg",
+   "carta_estado": "fan",
+   "carta_fuente": "fichero existente: imagenes/carta_aliado_tigre.jpg",
+   "carta_cifras": {
+    "movimiento": 8,
+    "ataque": 3,
+    "defensa": 2,
+    "cuerpo": 5,
+    "mente": 2
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta de fans (Mobiliario 2023, Soriano)."
+  },
+  {
+   "id": "archimaga_sinestra",
+   "nombre": "Archimaga Sinestra",
+   "tipo": "pnj",
+   "origen": "fan:maga_del_espejo",
+   "juego": "La Maga del Espejo (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/archimaga_sinestra.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "maga_del_espejo",
+   "rol": "villana",
+   "descripcion": "hermana corrupta de la reina y villana principal al servicio de Zargon que urde el complot del espejo",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "historia_pnj_id": "pnj_archimaga_sinestra",
+   "apariciones": [
+    "camp_hq_maga_del_espejo",
+    "maga_m09_la_guarida_de_sinestra",
+    "maga_m10_la_guarida_de_sinestra"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "reina_terrellia",
+   "nombre": "Reina Terrellia",
+   "tipo": "pnj",
+   "origen": "fan:maga_del_espejo",
+   "juego": "La Maga del Espejo / La Luna del Terror (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/reina_terrellia.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "maga_del_espejo",
+   "rol": "aliada",
+   "descripcion": "monarca de los elfos y hermana de Sinestra que exige las pruebas iniciales y recompensa al grupo",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "historia_pnj_id": "pnj_reina_terrellia",
+   "apariciones": [
+    "camp_hq_maga_del_espejo",
+    "camp_hq_luna_del_terror",
+    "luna_m10_bajo_la_luna_del_terror"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "princesa_millandriel",
+   "nombre": "Princesa Millandriel",
+   "tipo": "pnj",
+   "origen": "fan:maga_del_espejo",
+   "juego": "La Maga del Espejo (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/princesa_millandriel.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "maga_del_espejo",
+   "rol": "aliada",
+   "descripcion": "infanta élfica de cinco años secuestrada por Sinestra cuyo rescate motiva toda la campaña",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "historia_pnj_id": "pnj_princesa_millandriel",
+   "apariciones": [
+    "camp_hq_maga_del_espejo",
+    "maga_m10_la_guarida_de_sinestra"
+   ],
+   "alias": [
+    "Princesa Millandriell"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "ithraeon",
+   "nombre": "Ithraeon",
+   "tipo": "pnj",
+   "origen": "fan:luna_del_terror",
+   "juego": "La Luna del Terror (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/ithraeon.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "luna_del_terror",
+   "rol": "aliado",
+   "descripcion": "consejero de la reina y miembro del Velo del Cuervo que ayuda a los héroes bajo la apariencia de forastero",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "historia_pnj_id": "pnj_ithraeon",
+   "apariciones": [
+    "camp_hq_luna_del_terror"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "zerese",
+   "nombre": "Zerese",
+   "tipo": "pnj",
+   "origen": "fan:luna_del_terror",
+   "juego": "La Luna del Terror (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/zerese.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "luna_del_terror",
+   "rol": "aliada",
+   "descripcion": "mercader clandestina aliada de Mentor que regenta el Mercado Negro",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "historia_pnj_id": "pnj_zerese",
+   "apariciones": [
+    "camp_hq_luna_del_terror",
+    "luna_m08_voces_del_otro_lado"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "gran_alquimista",
+   "nombre": "Gran Alquimista",
+   "tipo": "pnj",
+   "origen": "fan:maga_del_espejo",
+   "juego": "La Maga del Espejo (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/gran_alquimista.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "maga_del_espejo",
+   "rol": "villano",
+   "descripcion": "hechicero sirviente de Zargon que destila y custodia el Lunarium en su laboratorio fronterizo",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "historia_pnj_id": "pnj_gran_alquimista",
+   "apariciones": [
+    "camp_hq_maga_del_espejo",
+    "maga_m05_el_laboratorio_del_alquimista"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "prospector_real",
+   "nombre": "Prospector Real",
+   "tipo": "pnj",
+   "origen": "fan:maga_del_espejo",
+   "juego": "La Maga del Espejo (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/prospector_real.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "maga_del_espejo",
+   "rol": "aliado",
+   "descripcion": "viejo minero real retenido por las fuerzas oscuras capaz de reconocer el auténtico Lunarium",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "historia_pnj_id": "pnj_prospector",
+   "apariciones": [
+    "camp_hq_maga_del_espejo",
+    "maga_m04_el_prospector_elfico",
+    "maga_m05_el_laboratorio_del_alquimista"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "tormuk_el_necromante",
+   "nombre": "Tormuk el Necromante",
+   "tipo": "pnj",
+   "origen": "fan:maga_del_espejo",
+   "juego": "La Maga del Espejo (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/tormuk_el_necromante.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "maga_del_espejo",
+   "rol": "villano",
+   "descripcion": "hechicero tenebroso que esclaviza la mente de los arqueros élficos de élite",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "historia_pnj_id": "pnj_tormuk_el_necromante",
+   "apariciones": [
+    "camp_hq_maga_del_espejo",
+    "maga_m06_los_huespedes_de_tormuk"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "cortesanos_de_la_reina",
+   "nombre": "Cortesanos de la reina",
+   "tipo": "pnj",
+   "origen": "fan:maga_del_espejo",
+   "juego": "La Maga del Espejo (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 2,
+   "miniatura": "miniaturas/cortesanos_de_la_reina.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "maga_del_espejo",
+   "rol": "aliados (a rescatar)",
+   "descripcion": "Dos cortesanos (sirvientes reales) de la reina Terrellia, apresados en las cavernas subterráneas del sur: la elfa debe rescatarlos y escoltarlos hasta la escalera (misión 2).",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "apariciones": [
+    "maga_m02_en_tierra_sagrada"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "mentor",
+   "nombre": "Mentor",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "juego": "HeroQuest (caja base y campañas)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/mentor.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "caja_base",
+   "rol": "aliado",
+   "descripcion": "hechicero supremo y guía de los aventureros",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "historia_pnj_id": "pnj_mentor",
+   "apariciones": [
+    "camp_hq_libro_original",
+    "camp_hq_retorno_senor_de_los_brujos",
+    "camp_hq_maga_del_espejo",
+    "camp_hq_luna_del_terror",
+    "camp_neef_misiones_online",
+    "luna_m10_bajo_la_luna_del_terror",
+    "empires_bastion_of_volkstein"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "princesa_meek",
+   "nombre": "Princesa Meek",
+   "tipo": "pnj",
+   "origen": "fan:neef",
+   "juego": "La leyenda de la isla Neef (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/princesa_meek.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "neef",
+   "rol": "aliada",
+   "descripcion": "nieta del monarca secuestrada por los sirvientes del mal que conoce el secreto del Talismán del Saber",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "historia_pnj_id": "pnj_princesa_meek",
+   "apariciones": [
+    "camp_neef_leyenda_de_la_isla_neef",
+    "neef_m03_la_fortaleza_de_pain"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "rey_de_godo",
+   "nombre": "Rey de Godo",
+   "tipo": "pnj",
+   "origen": "fan:neef",
+   "juego": "La leyenda de la isla Neef (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/rey_de_godo.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "neef",
+   "rol": "aliado",
+   "descripcion": "gobernante sumido en un trance oscuro que premia al grupo con el Hacha Llameante tras ser liberado",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "historia_pnj_id": "pnj_rey_de_godo",
+   "apariciones": [
+    "camp_neef_leyenda_de_la_isla_neef",
+    "neef_m08_maldicion_de_oscuridad"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "trotanieves",
+   "nombre": "Trotanieves",
+   "tipo": "pnj",
+   "origen": "fan:neef",
+   "juego": "Misiones Online de Neef (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/trotanieves.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "neef",
+   "rol": "aliado (lobo)",
+   "descripcion": "lobo aliado en la misión norte",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "historia_pnj_id": "pnj_trotanieves",
+   "apariciones": [
+    "camp_neef_misiones_online",
+    "online_m04_en_las_tierras_del_norte"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "sir_nicolas",
+   "nombre": "Sir Nicolás",
+   "tipo": "pnj",
+   "origen": "fan:neef",
+   "juego": "Misión de Navidad (fans)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/sir_nicolas.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "neef",
+   "rol": "aliado (a rescatar)",
+   "descripcion": "Paladín navideño prisionero del Grinch que necesita su Trineo Mágico para repartir los regalos; el príncipe Magnus ofrece una recompensa por salvarlo.",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "apariciones": [
+    "navidad_mision_de_navidad"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "guia_traidor",
+   "nombre": "Guía traidor",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "juego": "HeroQuest (Libro de Misiones original, misión 9)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/guia_traidor.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "caja_base",
+   "rol": "villano menor",
+   "descripcion": "Guía contratado que resulta ser un agente enemigo: apaga las antorchas del grupo y lo abandona a oscuras en una sala desconocida.",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "apariciones": [
+    "hq_m09_la_carrera_contra_el_tiempo"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "trader_empires",
+   "nombre": "Trader",
+   "tipo": "pnj",
+   "origen": "fan:empires_last_gleaming",
+   "juego": "The Empire's Last Gleaming (fans, inglés)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/trader_empires.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "empires_last_gleaming",
+   "rol": "comerciante",
+   "descripcion": "Mercader errante amistoso que permanece oculto en salas secretas del bastión: permite comprar pócimas, contratar mercenarios o aliados y vender equipo sobrante.",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "apariciones": [
+    "empires_bastion_of_volkstein"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "heroes_corruptos_empires",
+   "nombre": "Héroes Corruptos",
+   "tipo": "pnj",
+   "origen": "fan:empires_last_gleaming",
+   "juego": "The Empire's Last Gleaming (fans, inglés)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 4,
+   "miniatura": "miniaturas/heroes_corruptos_empires.png",
+   "miniatura_estado": "pendiente",
+   "expansion": "empires_last_gleaming",
+   "rol": "enemigos recuperables",
+   "descripcion": "Cuatro héroes imperiales dominados por la maldición de Volkstein: atacan al grupo con sus armas y hechizos de inicio; al ser derrotados se les traslada a una celda y pueden ser sanados y liberados tras vencer al señor ogro Drokur.",
+   "fuente": "catalogo_historias.json (resumen de la historia) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin ficha de combate en la fuente (sin estadísticas). Arte y miniatura por hacer: nada que recortar en las fuentes.",
+   "apariciones": [
+    "empires_bastion_of_volkstein"
+   ],
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "gnomo",
+   "nombre": "Gnomo",
+   "tipo": "pnj",
+   "origen": "fan:mobiliario_2023",
+   "juego": "HeroQuest 2021 - expansión de fans «Mobiliario» (abril 2023)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/gnomo.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "mobiliario_2023",
+   "subtipo": "no_hostil",
+   "rol": "personaje no jugable que huye con un botín",
+   "en_juego": "HeroQuest / DesHero",
+   "miniatura_base": "imagenes/carta_gnomo.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_gnomo.jpg",
+    "carta_anverso": "imagenes/carta_gnomo.jpg"
+   },
+   "movimiento": "7 casillas",
+   "descripcion": "El Gnomo siempre va a la salida. Por cada impacto que reciba, te da 10 M.O. El Gnomo no es tu enemigo. Es un personaje no jugable el cual siempre intentará escapar por la escalera de salida. Cuando un Héroe le ataque, no se podrá defender, y le dará 10 M.O. por cada impacto que reciba. Puede colarse entre las piernas de los personajes y pasar por una casilla que esté ocupada por un Héroe.",
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 23-24)",
+   "estado": "verificado",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_gnomo.jpg",
+    "estilo": "pnj",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.03,0.15,0.97,0.69"
+   },
+   "notas": "No tiene Dados de Ataque ni de Defensa ni Puntos (la carta pone «-»). Sale de un mueble en la carta de Mobiliario «Gnomo» (se coloca junto al mueble y mueve 5 casillas hacia la salida).",
+   "carta": "imagenes/carta_gnomo.jpg",
+   "carta_estado": "fan",
+   "carta_fuente": "fichero existente: imagenes/carta_gnomo.jpg",
+   "carta_cifras": {
+    "movimiento": 7
+   },
+   "carta_nota": "Carta de fans (Mobiliario 2023, Soriano). Cifras leídas por una sola IA (agy) o con discrepancia entre lecturas."
+  },
+  {
+   "id": "bruja",
+   "nombre": "Bruja",
+   "tipo": "personaje",
+   "origen": "heroquest",
+   "clase_hq": "Bruja",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/bruja.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "profecia_de_telor",
+   "imagenes": {
+    "arte": "imagenes/carta_bruja.jpg",
+    "carta_anverso": "imagenes/carta_bruja.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_profecia_de_telor",
+     "ataque": 2,
+     "defensa": 2,
+     "pc": 4,
+     "pm": 5,
+     "movimiento": "2 dados rojos",
+     "arma": "Varita",
+     "armadura": null,
+     "verificado": "transcrito por agy de la carta (N2) y comprobado por script",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_profecia_de_telor",
+   "habilidad": null,
+   "habilidades": [],
+   "hechizos_propios": [
+    {
+     "nombre": "Forma Demoníaca",
+     "texto": "La Bruja ignora las Trampas de Pozo y puede tirar 1 Dado de Combate adicional cada vez que ataca, hasta que se rompe el Hechizo. El Hechizo se rompe cuando la Bruja sufre 1 Punto de Daño Corporal. Recupera este Hechizo cuando reduzcas a cero los Puntos Corporales de un Monstruo."
+    },
+    {
+     "nombre": "Miedo",
+     "texto": "Este Hechizo hace que cualquier Monstruo se vuelva tan temeroso que sus ataques se reducen a 1 Dado de Combate. El Hechizo puede romperse en un turno posterior. El Monstruo tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe."
+    },
+    {
+     "nombre": "Alas Oscuras",
+     "texto": "Lanza este Hechizo en el turno de un Monstruo después de que hayas sufrido daño. Reduce ese daño a cero e instantáneamente muévete a cualquier Casilla Desocupada que puedas ver."
+    }
+   ],
+   "equipo_inicial_texto": [
+    "Varita: Arma: Esta Varita te otorga una Fuerza de Ataque de 2 Dados de Combate contra cualquier Monstruo que puedas ver. Solo puede ser utilizada por la Bruja. 125 Monedas de Oro"
+   ],
+   "fuente": "telor_p1.md",
+   "estado": "parcial",
+   "notas": "N4 debe catalogar las cartas de armas/equipo detectadas.",
+   "miniatura_base": "imagenes/carta_bruja.jpg",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_bruja.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.11,0.95,0.7"
+   },
+   "hechizos_ids": [
+    "hechizo_forma_demoniaca",
+    "hechizo_miedo_bruja",
+    "hechizo_alas_oscuras"
+   ],
+   "carta": "imagenes/cartas/carta_bruja_anverso.jpg",
+   "carta_reverso": "imagenes/cartas/carta_bruja_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\La Profecía de Telor\\04.2 - La Profecía de Telor. Cartas Bruja y Fellmarak.pdf, p. 1, fila 1, columna 1",
+   "carta_cifras": {
+    "ataque": 2,
+    "defensa": 2,
+    "cuerpo": 4,
+    "mente": 5
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": []
+  },
+  {
+   "id": "bardo",
+   "nombre": "Bardo",
+   "tipo": "personaje",
+   "origen": "heroquest",
+   "clase_hq": "Bardo",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/bardo.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "tormento_reina_espiritus",
+   "imagenes": {
+    "arte": "imagenes/carta_bardo.jpg",
+    "carta_anverso": "imagenes/carta_bardo.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_tormento_reina_espiritus",
+     "ataque": 2,
+     "defensa": 2,
+     "pc": 5,
+     "pm": 4,
+     "movimiento": "2 dados rojos",
+     "arma": "Estoque",
+     "armadura": null,
+     "verificado": "transcrito por agy de la carta (N2) y comprobado por script",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_tormento_reina_espiritus",
+   "habilidad": null,
+   "habilidades": [],
+   "hechizos_propios": [
+    {
+     "nombre": "Cuento Inspirador",
+     "texto": "Este Hechizo puede lanzarse sobre cualquier Héroe, excluyéndote a ti mismo. La próxima vez que ese Héroe ataque, podrá tirar 1 Dado de Combate adicional. Recupera este Hechizo cuando cualquier Héroe que puedas ver, excepto tú mismo, saque 2 Escudos Blancos al lanzar los Dados de Defensa."
+    },
+    {
+     "nombre": "Canción de Cuna",
+     "texto": "Este Hechizo dormirá a un Monstruo en un sueño profundo para que no pueda moverse, atacar o defenderse. El Hechizo puede romperse de inmediato o en un turno posterior. El Monstruo tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe. No puede utilizarse contra Momias, Zombis o Esqueletos."
+    },
+    {
+     "nombre": "Canción Curativa",
+     "texto": "Tú y todos los Héroes que puedas ver, recuperáis hasta 2 Puntos Corporales perdidos cada uno. Sin sobrepasar el número inicial de Puntos del Héroe."
+    }
+   ],
+   "equipo_inicial_texto": [
+    "Estoque: Arma: Esta larga y delgada Espada te otorga una Fuerza de Ataque de 2 Dados de Combate y te permite atacar en diagonal. No puede ser utilizada por el Mago. 250 Monedas de Oro"
+   ],
+   "fuente": "tormento_p1.md",
+   "estado": "parcial",
+   "notas": "N4 debe catalogar las cartas de armas/equipo detectadas.",
+   "miniatura_base": "imagenes/carta_bardo.jpg",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_bardo.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.11,0.95,0.7"
+   },
+   "hechizos_ids": [
+    "hechizo_cuento_inspirador",
+    "hechizo_cancion_de_cuna",
+    "hechizo_cancion_curativa"
+   ],
+   "carta": "imagenes/cartas/carta_bardo_anverso.jpg",
+   "carta_reverso": "imagenes/cartas/carta_bardo_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\El Tormento de la Reina de los Espíritus\\05.2 - Cartas. Bardo y Reina de Espíritus (1).pdf, p. 1, fila 2, columna 1",
+   "carta_cifras": {
+    "ataque": 2,
+    "defensa": 2,
+    "cuerpo": 5,
+    "mente": 4
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": []
+  },
+  {
+   "id": "druida",
+   "nombre": "Druida",
+   "tipo": "personaje",
+   "origen": "heroquest",
+   "clase_hq": "Druida",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/druida.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "cripta_oscuridad_perpetua",
+   "imagenes": {
+    "arte": "imagenes/carta_druida.jpg",
+    "carta_anverso": "imagenes/carta_druida.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_cripta_oscuridad_perpetua",
+     "ataque": 1,
+     "defensa": 2,
+     "pc": 6,
+     "pm": 4,
+     "movimiento": "2 dados rojos",
+     "arma": "Daga",
+     "armadura": null,
+     "verificado": "transcrito por agy de la carta (N2) y comprobado por script",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_cripta_oscuridad_perpetua",
+   "habilidad": null,
+   "habilidades": [],
+   "hechizos_propios": [
+    {
+     "nombre": "Cambio de Forma",
+     "texto": "Cambio de Forma te otorga 1 Dado de Defensa y 1 Dado de Combate adicionales cuando atacas a un Monstruo al que estás adyacente. El Hechizo se rompe cuando la Druida sufre 1 Punto de Daño Corporal. Recupera este Hechizo cuando tus Puntos Corporales vuelvan a su número inicial."
+    },
+    {
+     "nombre": "Fuerza Vital",
+     "texto": "Este Hechizo puede ser lanzado sobre cualquier Héroe, incluido tú mismo. Su poder mágico cura inmediatamente hasta 4 Puntos Corporales, sin sobrepasar el número inicial de Puntos del Héroe."
+    },
+    {
+     "nombre": "Hada",
+     "texto": "Este Hechizo conjura un Hada que puede hacer una de las siguientes opciones: Restaurar hasta 2 Puntos Corporales perdidos a un Héroe o Buscar. El Hada revela todas las Trampas y Puertas Secretas en cualquier Habitación o Pasillo que puedas ver."
+    }
+   ],
+   "equipo_inicial_texto": [
+    "Daga: Arma: Este afilado cuchillo te otorga una Fuerza de Ataque de 1 Dado de Combate. Una Daga también puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada. 25 Monedas de Oro"
+   ],
+   "fuente": "druida_p1.md",
+   "estado": "parcial",
+   "notas": "N4 debe catalogar las cartas de armas/equipo detectadas.",
+   "miniatura_base": "imagenes/carta_druida.jpg",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_druida.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.11,0.95,0.7"
+   },
+   "hechizos_ids": [
+    "hechizo_cambio_de_forma",
+    "hechizo_fuerza_vital",
+    "hechizo_hada"
+   ],
+   "carta": "imagenes/cartas/carta_druida_anverso.jpg",
+   "carta_reverso": "imagenes/cartas/carta_druida_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\Carta. Druida.pdf, p. 1, fila 1, columna 1",
+   "carta_cifras": {
+    "ataque": 1,
+    "defensa": 2,
+    "cuerpo": 6,
+    "mente": 4
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "apariciones": [
+    "camp_hq_horda_del_ogro"
+   ]
+  },
+  {
+   "id": "barbara",
+   "nombre": "Bárbara",
+   "tipo": "personaje",
+   "origen": "heroquest",
+   "clase_hq": "Bárbaro (variante)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/barbara.png",
+   "miniatura_estado": "adaptada",
+   "expansion": "horror_congelado",
+   "imagenes": {
+    "arte": "imagenes/carta_barbara.jpg",
+    "carta_anverso": "imagenes/carta_barbara.jpg"
+   },
+   "stats": [
+    {
+     "fuente": "carta_horror_congelado",
+     "ataque": 3,
+     "defensa": 2,
+     "pc": 8,
+     "pm": 2,
+     "movimiento": "2 dados rojos",
+     "arma": "Espada Ancha",
+     "armadura": null,
+     "verificado": "transcrito por agy de la carta (N2) y comprobado por script",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_horror_congelado",
+   "habilidad": null,
+   "habilidades": [],
+   "hechizos_propios": [],
+   "equipo_inicial_texto": [],
+   "fuente": "horror_cartas_p7.md",
+   "estado": "parcial",
+   "notas": "misma clase que el Bárbaro (figura femenina del Pack El Horror Congelado)",
+   "variante_de": "barbaro",
+   "miniatura_base": "imagenes/carta_barbara.jpg",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_barbara.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.11,0.95,0.7"
+   },
+   "carta": "imagenes/cartas/carta_barbara_anverso.jpg",
+   "carta_reverso": "imagenes/cartas/carta_barbara_reverso.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf, p. 7, fila 1, columna 1",
+   "carta_cifras": {
+    "ataque": 3,
+    "defensa": 2,
+    "cuerpo": 8,
+    "mente": 2
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Carta de El Horror Congelado; la caja base trae otra Bárbara con las mismas cifras (base_cartas_p01_f2c2)."
+  },
+  {
+   "id": "caballera",
+   "nombre": "Caballera",
+   "tipo": "personaje",
+   "origen": "heroquest",
+   "expansion": "hero_collection_caballero",
+   "variante_de": "caballero",
+   "clase_hq": "Caballero (variante femenina)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/caballera.png",
+   "miniatura_estado": "adaptada",
+   "stats": [
+    {
+     "fuente": "carta_hero_collection_guardian_knights",
+     "ataque": 2,
+     "defensa": 3,
+     "pc": 7,
+     "pm": 2,
+     "movimiento": "2 dados rojos",
+     "arma": "Espada Corta",
+     "armadura": "Escudo",
+     "verificado": "transcrito por agy de la carta y comprobado por script",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "carta_hero_collection_guardian_knights",
+   "habilidades": [
+    {
+     "nombre": "Desafío de Caballera",
+     "texto": "Usa esta Habilidad cuando se revele un Monstruo Errante en la misma Habitación que tú. La Caballera será considerada la buscadora de tesoro de ese encuentro. Puede usarse una vez por Misión."
+    },
+    {
+     "nombre": "Bloqueo de Escudo",
+     "texto": "(Requiere Escudo) Usa esta Habilidad en el turno del enemigo después de que un Héroe adyacente a ti haya recibido daño de un ataque. Reduce ese daño a o. Puede usarse una vez por Misión."
+    },
+    {
+     "nombre": "Valentía de Caballera",
+     "texto": "(Requiere Escudo) Usa esta Habilidad cuando tus Puntos Corporales se reduzcan a cero; estos, en cambio, se reducen a 1. Puede usarse una vez por Misión."
+    }
+   ],
+   "habilidad": {
+    "nombre": "Desafío de Caballera",
+    "texto": "Usa esta Habilidad cuando se revele un Monstruo Errante en la misma Habitación que tú. La Caballera será considerada la buscadora de tesoro de ese encuentro. Puede usarse una vez por Misión."
+   },
+   "notas": "variante femenina del Caballero de la Hero Collection; misma ficha y mismas habilidades",
+   "miniatura_base": "imagenes/carta_caballera.jpg",
+   "imagenes": {
+    "arte": "imagenes/carta_caballera.jpg",
+    "carta_anverso": "imagenes/carta_caballera.jpg"
+   },
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/carta_caballera.jpg",
+    "estilo": "heroe",
+    "w": 1,
+    "h": 1,
+    "recorte": "0.05,0.11,0.95,0.7"
+   },
+   "carta": "imagenes/carta_caballera.jpg",
+   "carta_estado": "oficial",
+   "carta_fuente": "fichero existente: imagenes/carta_caballera.jpg",
+   "carta_cifras": {
+    "ataque": 2,
+    "defensa": 3,
+    "cuerpo": 7,
+    "mente": 2
+   },
+   "carta_coincide": true,
+   "carta_discrepancias": [],
+   "carta_nota": "Resolución baja (325x457)."
+  },
+  {
+   "id": "borokk_pnj",
+   "nombre": "Borokk",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "torre_de_kellar",
+   "rol": "villano",
+   "descripcion": "siniestro hechicero del Terror con devastadores poderes psíquicos apostado ante la Puerta Oriental",
+   "historia_pnj_id": "pnj_borokk",
+   "apariciones": [
+    "camp_hq_torre_de_kellar"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/borokk_pnj.png",
+   "miniatura_estado": "pendiente",
+   "misma_figura_que": "borokk",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "espiritu_de_telor",
+   "nombre": "Espíritu de Telor",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "profecia_de_telor",
+   "rol": "neutral",
+   "descripcion": "Sabio legendario de la época de Rogar que legó una profecía de advertencia y cuyo espectro aconseja a los héroes desde su sepulcro",
+   "historia_pnj_id": "pnj_telor",
+   "apariciones": [
+    "camp_hq_profecia_de_telor"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/espiritu_de_telor.png",
+   "miniatura_estado": "pendiente",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "fellmarak_pnj",
+   "nombre": "Fellmarak",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "profecia_de_telor",
+   "rol": "villano",
+   "descripcion": "Encarnación bélica que asume Melar al ceñirse la Corona del Hechicero y liderar la ofensiva de Zargon",
+   "historia_pnj_id": "pnj_fellmarak",
+   "apariciones": [
+    "camp_hq_profecia_de_telor"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/fellmarak_pnj.png",
+   "miniatura_estado": "pendiente",
+   "misma_figura_que": "fellmarak",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "gawr",
+   "nombre": "Gawr",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "profecia_de_telor",
+   "rol": "neutral",
+   "descripcion": "Duende tramposo que simula colaborar como espía de la corte para tender una encerrona mortal con la fuerza de una gárgola",
+   "historia_pnj_id": "pnj_gawr",
+   "apariciones": [
+    "camp_hq_profecia_de_telor"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "goblin traidor que usa las estadísticas de la gárgola (Telor M12)",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/gawr.png",
+   "miniatura_estado": "pendiente",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "gothar",
+   "nombre": "Gothar",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "horror_congelado",
+   "rol": "aliado",
+   "descripcion": "Gran Anciano de la tribu bárbara prisionero en el potro de tortura que debe ser rescatado con vida",
+   "historia_pnj_id": "pnj_gothar",
+   "apariciones": [
+    "camp_hq_horror_congelado"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/gothar.png",
+   "miniatura_estado": "pendiente",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "gragor_pnj",
+   "nombre": "Gragor",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "torre_de_kellar",
+   "rol": "villano",
+   "descripcion": "temible hechicero del Terror que capitanea la ocupación orca en la Gran Ciudadela",
+   "historia_pnj_id": "pnj_gragor",
+   "apariciones": [
+    "camp_hq_torre_de_kellar"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/gragor_pnj.png",
+   "miniatura_estado": "pendiente",
+   "misma_figura_que": "gragor",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "grawshak",
+   "nombre": "Grawshak",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "misiones_online",
+   "rol": "villano",
+   "descripcion": "Hechicero de guerra orco y lugarteniente de Zargon que marcho hacia el sur dejando la torre a merced de fuerzas oscuras.",
+   "historia_pnj_id": null,
+   "apariciones": [
+    "online_m06_terror_en_el_horizonte"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente. sin ficha en historias; descripción recuperada de elementos_fuente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/grawshak.png",
+   "miniatura_estado": "pendiente",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "kenaron",
+   "nombre": "Kenaron",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "torre_de_kellar",
+   "rol": "neutral",
+   "descripcion": "heroico comandante de los Caballeros Guardianes que sacrifica su vida conteniendo a las tropas enemigas para permitir la huida del Rey",
+   "historia_pnj_id": "pnj_kenaron",
+   "apariciones": [
+    "camp_hq_torre_de_kellar"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/kenaron.png",
+   "miniatura_estado": "pendiente",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "krag_pnj",
+   "nombre": "Krag",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "horror_congelado",
+   "rol": "neutral",
+   "descripcion": "Guerrero del Terror y lugarteniente del Horror Congelado abatido en el puesto de avanzada",
+   "historia_pnj_id": "pnj_krag",
+   "apariciones": [
+    "camp_hq_horror_congelado"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/krag_pnj.png",
+   "miniatura_estado": "pendiente",
+   "misma_figura_que": "krag",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "melar",
+   "nombre": "Melar",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "caja_base",
+   "rol": "neutral",
+   "descripcion": "difunto mago creador del Talismán de la Sabiduría",
+   "historia_pnj_id": "pnj_melar",
+   "apariciones": [
+    "camp_hq_libro_original",
+    "camp_hq_profecia_de_telor"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/melar.png",
+   "miniatura_estado": "pendiente",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "nyashak",
+   "nombre": "Nyashak",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "misiones_online",
+   "rol": "neutral",
+   "descripcion": "Hija de Grawshak presentada en una carta firmada con sangre como la guerrera capaz de responder a las pruebas del Senor Oscuro.",
+   "historia_pnj_id": null,
+   "apariciones": [
+    "online_m06_terror_en_el_horizonte"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente. sin ficha en historias; descripción recuperada de elementos_fuente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/nyashak.png",
+   "miniatura_estado": "pendiente",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "ograk_pnj",
+   "nombre": "Ograk",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "torre_de_kellar",
+   "rol": "neutral",
+   "descripcion": "infame caudillo orco responsable de incursiones fronterizas que custodia el Pasaje del Este",
+   "historia_pnj_id": "pnj_ograk",
+   "apariciones": [
+    "camp_hq_torre_de_kellar"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/ograk_pnj.png",
+   "miniatura_estado": "pendiente",
+   "misma_figura_que": "ograk",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "raton_familiar",
+   "nombre": "Ratón familiar",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "cripta_oscuridad_perpetua",
+   "rol": "neutral",
+   "descripcion": "roedor dotado de telepatía que explora las estancias antes de que los aventureros crucen las puertas",
+   "historia_pnj_id": "pnj_raton_familiar",
+   "apariciones": [
+    "camp_hq_cripta_oscuridad_perpetua"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/raton_familiar.png",
+   "miniatura_estado": "pendiente",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "reina_de_los_espiritus_pnj",
+   "nombre": "Reina de los Espíritus",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "tormento_reina_espiritus",
+   "rol": "neutral",
+   "descripcion": "antigua aprendiz elfa de Silvana caída en combate y convertida en espíritu sometido por Zargon para investigar la unión de magias prohibidas",
+   "historia_pnj_id": "pnj_nelath_reina_de_los_espiritus",
+   "apariciones": [
+    "camp_hq_tormento_reina_espiritus"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/reina_de_los_espiritus_pnj.png",
+   "miniatura_estado": "pendiente",
+   "misma_figura_que": "reina_de_los_espiritus",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "sabio_orco_espectral",
+   "nombre": "Sabio orco espectral",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "tormento_reina_espiritus",
+   "rol": "neutral",
+   "descripcion": "erudito fantasmal pacífico que revela los planes arcanos de la Reina de los Espíritus y la ubicación de las torres montañosas",
+   "historia_pnj_id": "pnj_sabio_orco_espectral",
+   "apariciones": [
+    "camp_hq_tormento_reina_espiritus"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/sabio_orco_espectral.png",
+   "miniatura_estado": "pendiente",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "sigill",
+   "nombre": "Sigill",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "tormento_reina_espiritus",
+   "rol": "neutral",
+   "descripcion": "explorador orco leal a Silvana apresado por los bandidos en la Fortaleza del Wyvern que desvela el traslado de los restos de Nelath",
+   "historia_pnj_id": "pnj_sigill",
+   "apariciones": [
+    "camp_hq_tormento_reina_espiritus"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/sigill.png",
+   "miniatura_estado": "pendiente",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "silvana",
+   "nombre": "Silvana",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "tormento_reina_espiritus",
+   "rol": "neutral",
+   "descripcion": "sabia vidente elfa y aliada de Mentor que orienta psíquicamente a los héroes mediante magia de voz lejana y busca liberar el espíritu de su discípula",
+   "historia_pnj_id": "pnj_silvana",
+   "apariciones": [
+    "camp_hq_tormento_reina_espiritus"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/silvana.png",
+   "miniatura_estado": "pendiente",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "toni",
+   "nombre": "Toni",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "cripta_oscuridad_perpetua",
+   "rol": "aliado",
+   "descripcion": "tabernero de 'La Rata y la Vela' que ayuda a los héroes entregándoles un anillo mágico tras huir de la refriega inicial",
+   "historia_pnj_id": "pnj_toni",
+   "apariciones": [
+    "camp_hq_cripta_oscuridad_perpetua"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/toni.png",
+   "miniatura_estado": "pendiente",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "udren",
+   "nombre": "Udren",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "tormento_reina_espiritus",
+   "rol": "aliado",
+   "descripcion": "guardia orca compasiva de la Fortaleza del Pantano Desolado que ayuda a Sigill y guía a los héroes hacia las catacumbas acuáticas, convirtiéndose en nueva aprendiz de Silvana",
+   "historia_pnj_id": "pnj_udren",
+   "apariciones": [
+    "camp_hq_tormento_reina_espiritus"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/udren.png",
+   "miniatura_estado": "pendiente",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "vander",
+   "nombre": "Vander",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "cripta_oscuridad_perpetua",
+   "rol": "aliado",
+   "descripcion": "erudito elfo rescatado de la prisión urbana que traduce las arcaicas inscripciones del mapa",
+   "historia_pnj_id": "pnj_vander",
+   "apariciones": [
+    "camp_hq_cripta_oscuridad_perpetua"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/vander.png",
+   "miniatura_estado": "pendiente",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "vilor_pnj",
+   "nombre": "Vilor",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "horror_congelado",
+   "rol": "neutral",
+   "descripcion": "Brujo del Terror con dominio de la magia de hielo que vigila el acceso a las profundidades",
+   "historia_pnj_id": "pnj_vilor",
+   "apariciones": [
+    "camp_hq_horror_congelado"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/vilor_pnj.png",
+   "miniatura_estado": "pendiente",
+   "misma_figura_que": "vilor",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "kessandria_pnj",
+   "nombre": "Kessandria",
+   "tipo": "pnj",
+   "origen": "fan:retorno_senor_de_los_brujos",
+   "expansion": "retorno_senor_de_los_brujos",
+   "rol": "neutral",
+   "descripcion": "soberana bruja casi invulnerable a la magia que comanda a la Guardia del Mal antes de la corte imperial",
+   "historia_pnj_id": "pnj_kessandria",
+   "apariciones": [
+    "camp_hq_retorno_senor_de_los_brujos"
+   ],
+   "fuente": "catalogo_historias.json (N1) y resúmenes de 06_historias",
+   "estado": "parcial",
+   "notas": "Personaje de historia sin estadísticas; miniatura pendiente.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/kessandria_pnj.png",
+   "miniatura_estado": "pendiente",
+   "carta_estado": "pendiente",
+   "carta_nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "id": "aliado_colmillo_de_sable",
+   "nombre": "Colmillo de Sable",
+   "alias": [
+    "Aliado Colmillo de Sable"
+   ],
+   "tipo": "aliado",
+   "origen": "heroquest",
+   "expansion": "junglas_de_delthrak",
+   "subtipo": "animal",
+   "descripcion": "Felino aliado que acompaña a los héroes en la jungla.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/aliado_colmillo_de_sable.png",
+   "miniatura_estado": "adaptada",
+   "miniatura_receta": {
+    "herramienta": "crear_miniatura.py",
+    "imagen": "imagenes/aliado_colmillo_de_sable_foto.png",
+    "estilo": "pnj",
+    "w": 1,
+    "h": 1,
+    "recorte": null
+   },
+   "miniatura_base": "imagenes/aliado_colmillo_de_sable_foto.png",
+   "habilidad": {
+    "nombre": "Capacidad del animal",
+    "texto": "* El Colmillo de Sable puede atacar en diagonal."
+   },
+   "habilidad_texto": "Los Aliados Animales son fieles compañeros que se pueden reclutar sin ningún costo para acompañar a un Héroe en una Misión, siempre y cuando haya menos de cuatro Héroes jugando.\nEl Aliado Animal se debe reclutar antes de comenzar la Misión.\nUn Héroe solo puede controlar a un Aliado Animal cada vez.\nEl Aliado Animal juega su turno inmediatamente después del turno del Héroe que lo haya reclutado.\nPuede moverse, atacar o defender, pero no puede realizar otras acciones, usar Pociones ni abrir Puertas.\nEl Aliado Animal no puede usar o llevar Equipos, Artefactos, Tesoros u otros Objetos, a menos que se indique e manera explícita que los Objetos son para él.",
+   "stats": [
+    {
+     "fuente": "libro_junglas_de_delthrak",
+     "ataque": 2,
+     "defensa": 3,
+     "pc": 5,
+     "pm": 1,
+     "movimiento": "10 casillas",
+     "verificado": "leído por una IA y comprobado a ojo",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "libro_junglas_de_delthrak",
+   "fuente": "Las Junglas de Delthrak, Libro de Misiones (Heval, solo imagen), p. 3; leído por dos IAs y coincidente",
+   "apariciones": [
+    "camp_hq_junglas_de_delthrak"
+   ],
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "carta_estado": "pendiente"
+  },
+  {
+   "id": "aliado_alegraiz",
+   "nombre": "Alegraíz",
+   "tipo": "aliado",
+   "origen": "heroquest",
+   "expansion": "junglas_de_delthrak",
+   "subtipo": "criatura",
+   "descripcion": "Criatura amistosa que ayuda a los héroes en la jungla.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/aliado_alegraiz.png",
+   "miniatura_estado": "pendiente",
+   "habilidad": null,
+   "habilidad_texto": "Usa la ficha de Alegraíz para representarlo en el tablero.\nSi los Héroes lo rescatan, él se les unirá encantado.\nAlegraíz se moverá después del turno de un Héroe que el grupo haya escogido y será ese Héroe quien lo controle.\nSi los Héroes deciden ayudar a Alegraíz, pasad a la Misión 7 en la página 25.\nUsa la ficha de Alegráiz para representarlo en el tablero.",
+   "stats": [
+    {
+     "fuente": "libro_junglas_de_delthrak",
+     "ataque": 0,
+     "defensa": 3,
+     "pc": 2,
+     "pm": 1,
+     "movimiento": "8 casillas",
+     "verificado": "leído por dos IAs y coincidente",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "libro_junglas_de_delthrak",
+   "fuente": "Las Junglas de Delthrak, Libro de Misiones (Heval, solo imagen), p. 21; leído por dos IAs y coincidente",
+   "apariciones": [
+    "camp_hq_junglas_de_delthrak"
+   ],
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "carta_estado": "pendiente"
+  },
+  {
+   "id": "aliado_esqueleto_de_forjado",
+   "nombre": "Esqueleto de Forjado",
+   "tipo": "aliado",
+   "origen": "heroquest",
+   "expansion": "el_despertar",
+   "subtipo": "invocado",
+   "descripcion": "Esqueleto invocado que combate al lado de los héroes.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/esqueleto.png",
+   "miniatura_estado": "oficial_ficha",
+   "habilidad": null,
+   "habilidad_texto": "Cada Héroe coloca un Esqueleto en cualquier casilla de la misma Habitación o pasillo.\nCada Héroe controla su propio Esqueleto, y los Esqueletos se mueven después del Héroe que los controla.\nLos Esqueletos de Forjado hacen una tirada con su Escudo Blanco para defenderse de los golpes.\nAl final de la Misión, regresan a su lugar de descanso.",
+   "stats": [
+    {
+     "fuente": "libro_el_despertar",
+     "ataque": 2,
+     "defensa": 2,
+     "pc": 1,
+     "pm": 0,
+     "movimiento": "8 casillas",
+     "verificado": "leído por dos IAs y coincidente",
+     "sistema": "heroquest"
+    }
+   ],
+   "stats_vigentes": "libro_el_despertar",
+   "fuente": "El Despertar, Libro de Misiones (Heval, solo imagen), p. 6; leído por dos IAs y coincidente",
+   "apariciones": [
+    "camp_hq_el_despertar",
+    "despertar_m09_el_sonido_del_cuerno_de_los_forjados"
+   ],
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "carta_estado": "pendiente"
+  },
+  {
+   "id": "gruzbella_pnj",
+   "nombre": "Gruzbella, Maestra de Batalla",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "horda_del_ogro",
+   "descripcion": "Maestra de batalla ogra que interviene en las aventuras de la horda.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/gruzbella_pnj.png",
+   "miniatura_estado": "pendiente",
+   "historia_pnj_id": "pnj_gruzbella_mano_de_martillo",
+   "misma_figura_que": "campeon_ogro",
+   "habilidad": null,
+   "habilidad_texto": "En este Pack de Misión, los Mercenarios Ogros son amigos y compañeros de entrenamiento de Gruzbella Mano de Martillo, la Maestra de Batalla en el Torneo del Fin del Mundo.",
+   "fuente": "La Horda del Ogro, Libro de Misiones 11.1 (Heval, solo imagen), p. 8 (el libro no imprime sus cifras)",
+   "apariciones": [
+    "camp_hq_horda_del_ogro"
+   ],
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "carta_estado": "pendiente"
+  },
+  {
+   "id": "grazzarg",
+   "nombre": "Grazzarg Colmillo Afilado",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "horda_del_ogro",
+   "descripcion": "Ogro de colmillo afilado que interviene en las aventuras de la horda.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/grazzarg.png",
+   "miniatura_estado": "pendiente",
+   "historia_pnj_id": "pnj_grazzarg_colmillo_afilado",
+   "habilidad": null,
+   "fuente": "La Horda del Ogro, Libro de Misiones 11.1 (Heval, solo imagen), p. 16 (el libro no imprime sus cifras)",
+   "apariciones": [
+    "camp_hq_horda_del_ogro"
+   ],
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "carta_estado": "pendiente"
+  },
+  {
+   "id": "tharn",
+   "nombre": "Tharn",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "junglas_de_delthrak",
+   "descripcion": "Habitante de la jungla que interviene en la aventura de los héroes.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/tharn.png",
+   "miniatura_estado": "pendiente",
+   "historia_pnj_id": "pnj_tharn",
+   "habilidad": null,
+   "habilidad_texto": "Los Héroes deben encontrar y rescatar a Tharn para dar por terminada la Misión.\nLos Héroes escuchan un grito de auxilio y descubren que las Calaveras de la Maldición han acorralado a un Explorador Enano del Puesto de Vigilancia de Durlan.\nUsa la ficha de Tharn para representarlo en el tablero.\nUna vez que los Héroes han derrotado a las Calaveras de la Maldición, Tharn los premia con el artefacto que halló excavando en las Ruinas: los Brazales de la Naturaleza.\nA continuación, Tharn ofrece dos posibles caminos a los Héroes:",
+   "fuente": "Las Junglas de Delthrak, Libro de Misiones (Heval, solo imagen), p. 13 (el libro no imprime sus cifras)",
+   "apariciones": [
+    "camp_hq_junglas_de_delthrak"
+   ],
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "carta_estado": "pendiente"
+  },
+  {
+   "id": "bruja_fatidica",
+   "nombre": "Bruja Fatídica",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "junglas_de_delthrak",
+   "descripcion": "Bruja misteriosa que interviene en los sucesos de la jungla.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/bruja_fatidica.png",
+   "miniatura_estado": "pendiente",
+   "historia_pnj_id": "pnj_bruja_fatidica",
+   "habilidad": null,
+   "habilidad_texto": "La Bruja Fatídica está sentada a una pequeña y desvencijada mesa.\nUna vez que los Héroes hayan elegido una carta y un camino, la Bruja y sus pertenencias desaparecerán súbitamente y solo quedarán el suave brillo del Lirio Abisal y un ajado mapa atado con un cordel.",
+   "fuente": "Las Junglas de Delthrak, Libro de Misiones (Heval, solo imagen), p. 31 (el libro no imprime sus cifras)",
+   "apariciones": [
+    "camp_hq_junglas_de_delthrak"
+   ],
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "carta_estado": "pendiente"
+  },
+  {
+   "id": "capitan_sha_del",
+   "nombre": "Capitán del Terror Sha-Del",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "el_despertar",
+   "descripcion": "Capitán del Terror que interviene en los sucesos del Despertar.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/capitan_sha_del.png",
+   "miniatura_estado": "pendiente",
+   "historia_pnj_id": "pnj_capitan_del_terror_sha_del",
+   "habilidad": null,
+   "fuente": "El Despertar, Libro de Misiones (Heval, solo imagen), p. 11 (el libro no imprime sus cifras)",
+   "apariciones": [
+    "camp_hq_el_despertar",
+    "despertar_m01_la_fortaleza_fronteriza_de_in_gulden"
+   ],
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "carta_estado": "pendiente"
+  },
+  {
+   "id": "alto_sacerdote_de_morlenis",
+   "nombre": "Alto Sacerdote de Morlenis",
+   "alias": [
+    "Alto Sacerdote"
+   ],
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "el_despertar",
+   "descripcion": "Alto sacerdote que interviene en los sucesos del Despertar.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/alto_sacerdote_de_morlenis.png",
+   "miniatura_estado": "pendiente",
+   "historia_pnj_id": "pnj_alto_sacerdote",
+   "habilidad": null,
+   "habilidad_texto": "Usa la ficha de Ojo de Mentor para representar al Alto Sacerdote.\nLos Héroes no pueden terminar su movimiento en la casilla del Ojo.\nEl Sacerdote deja caer la cabeza y no vuelve a hablar.",
+   "fuente": "El Despertar, Libro de Misiones (Heval, solo imagen), p. 15 (el libro no imprime sus cifras)",
+   "apariciones": [
+    "camp_hq_el_despertar",
+    "despertar_m03_el_oraculo_de_morlenis"
+   ],
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "carta_estado": "pendiente"
+  },
+  {
+   "id": "alousen",
+   "nombre": "Alousen",
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "el_despertar",
+   "descripcion": "Personaje que interviene en los sucesos narrados en el Despertar.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/alousen.png",
+   "miniatura_estado": "pendiente",
+   "historia_pnj_id": "pnj_alousen",
+   "habilidad": null,
+   "fuente": "El Despertar, Libro de Misiones (Heval, solo imagen), p. 31 (el libro no imprime sus cifras)",
+   "apariciones": [
+    "camp_hq_el_despertar"
+   ],
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "carta_estado": "pendiente"
+  },
+  {
+   "id": "forgrin_pnj",
+   "nombre": "Forgrin, el Rey del Fuego",
+   "alias": [
+    "Rey Forgrin"
+   ],
+   "tipo": "pnj",
+   "origen": "heroquest",
+   "expansion": "el_despertar",
+   "descripcion": "Rey del Fuego que interviene en los sucesos narrados en el Despertar.",
+   "w": 1,
+   "h": 1,
+   "cantidad": 1,
+   "miniatura": "miniaturas/forgrin_pnj.png",
+   "miniatura_estado": "pendiente",
+   "historia_pnj_id": "pnj_forgrin",
+   "habilidad": null,
+   "fuente": "El Despertar, Libro de Misiones (Heval, solo imagen), p. 25 (el libro no imprime sus cifras)",
+   "apariciones": [
+    "camp_hq_el_despertar"
+   ],
+   "sistemas": [
+    "heroquest",
+    "deshero"
+   ],
+   "carta_estado": "pendiente"
+  }
+ ]
+}

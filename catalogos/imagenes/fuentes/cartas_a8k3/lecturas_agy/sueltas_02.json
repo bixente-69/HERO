@@ -1,0 +1,122 @@
+{
+  "hoja": "sueltas_02.jpg",
+  "cartas": [
+    {
+      "recorte": "carta_bardo",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Bardo",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 5, "mente": 4},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Estoque",
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_bruja",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Bruja",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 4, "mente": 5},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Varita",
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_brynn_anverso",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Barbaro",
+      "cifras": {"movimiento": null, "ataque": 4, "defensa": 2, "cuerpo": 9, "mente": 2},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Espada Ancha",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_brynn_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Brynn",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "De una rama menor de una familia noble, Brynn siempre ha querido defender los nobles ideales de su familia sirviendo como guerrera para la justicia y la ley. Se unió a los Alguaciles de la Ciudadela para hacer precisamente eso. Pero durante su entrenamiento, los Alguaciles fueron emboscados y asesinadados por los Uthuk Y'llan. Desde entonces, la tia de Brynn la ha llamado para que vuelva a casa para ocupar su lugar como heredera de la baronia de Forthyn, poniendo toda la vida de Brynn patas arriba. Poco sabe ella que esto es solo el comienzo.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_caballera",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Caballera",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 3, "cuerpo": 7, "mente": 2},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Espada Corta",
+      "armadura_inicial": "Escudo",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_caballero",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Caballero",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 3, "cuerpo": 7, "mente": 2},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Espada Corta",
+      "armadura_inicial": "Escudo",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_chance_anverso",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Picaro",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 2, "cuerpo": 5, "mente": 4},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Daga",
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Equipo: Daga y bandolera",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_chance_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Picaro",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres el Picaro: un escaramuzador agil mortal con las cuchillas pequeñas, pero te falta la capacidad de usar Armaduras Metalicas y Escudos. Equipado con tu bandolera de confianza, siempre estas preparado para el peligro.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_clerigo",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Clerigo",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 2, "cuerpo": 4, "mente": 6},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Martillo Sagrado",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+ "formato": "deshero_campana_app",
+ "version": 1,
+ "id": "luna",
+ "titulo": "La Luna del Terror",
+ "grupo": "oficial",
+ "descripcion": "Elethorn se consume entre disturbios mientras una luna violeta fortalece la magia del Terror. Los Portales Espejo han sido alterados y Sir Ragnar conspira con fuerzas oscuras.",
+ "relato": "Elethorn se consume entre disturbios mientras una luna violeta fortalece la magia del Terror. Los Portales Espejo han sido alterados y Sir Ragnar conspira con fuerzas oscuras. Brynn, Galaden, Kehli y Syrus deberán entrar en la ciudad, ganar aliados, reunir antiguos amuletos y alcanzar la Torre Arcana antes de que la barrera entre mundos se desgarre.",
+ "epilogo": "Magrian se desvanece y el ritual queda roto. La Reina Terrellia regresa junto a su pueblo mientras la luz del amanecer desplaza el resplandor violeta. Elethorn ha sobrevivido gracias al valor de los cuatro héroes, aunque reparar sus heridas y recuperar la confianza exigirá mucho tiempo.",
+ "villano": "magrian",
+ "heroes_sugeridos": [
+  "brynn",
+  "galaden",
+  "kehli",
+  "syrus"
+ ],
+ "dificultad": "dificil",
+ "imagenes": {
+  "portada": "escena.luna.portada",
+  "prologo": "escena.luna.consejo",
+  "epilogo": "escena.luna.epilogo"
+ },
+ "misiones": [
+  {
+   "orden": 1,
+   "paquete": "mision_01.json",
+   "paquete_id": "luna_mision_01",
+   "titulo": "Los Antiguos Canales Subterráneos",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Canales bajo Elethorn",
+   "resumen": "Los centinelas cerraron la ciudad, pero un desconocido señaló una ruta olvidada bajo sus muros.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 2,
+   "paquete": "mision_02.json",
+   "paquete_id": "luna_mision_02",
+   "titulo": "La Guarida de los Contrabandistas",
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Ciudad subterránea",
+   "resumen": "Bajo Elethorn prospera una ciudad clandestina llena de refugiados, comerciantes y patrullas nerviosas.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 3,
+   "paquete": "mision_03.json",
+   "paquete_id": "luna_mision_03",
+   "titulo": "Terror bajo la Lluvia",
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Calles de Elethorn",
+   "resumen": "La lluvia vacía las calles mientras las patrullas buscan a quienes preguntan demasiado.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 4,
+   "paquete": "mision_04.json",
+   "paquete_id": "luna_mision_04",
+   "titulo": "Ten amigos hasta en la Cárcel",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Mazmorras de Elethorn",
+   "resumen": "El grupo se deja apresar para proteger a un informante. Ithraeon arroja una llave antes de desaparecer.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 5,
+   "paquete": "mision_05.json",
+   "paquete_id": "luna_mision_05",
+   "titulo": "Caos en las Calles",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Plazas de Elethorn",
+   "resumen": "Rumores falsos han vuelto a la ciudad contra sus defensores y los guardias estrechan el cerco.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 6,
+   "paquete": "mision_06.json",
+   "paquete_id": "luna_mision_06",
+   "titulo": "Los Túneles de la Cuadrilla Secreta",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Túneles del Velo del Cuervo",
+   "resumen": "Ithraeon revela por fin su nombre y conduce al grupo hasta pasadizos que custodian reliquias lunares.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 7,
+   "paquete": "mision_07.json",
+   "paquete_id": "luna_mision_07",
+   "titulo": "El Templo Élfico de la Luna",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Templo de la Luna",
+   "resumen": "El templo ha sido saqueado, pero algunas reliquias sagradas aún resisten entre humo y mármol roto.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 8,
+   "paquete": "mision_08.json",
+   "paquete_id": "luna_mision_08",
+   "titulo": "Voces del Otro Lado",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Ciudad subterránea",
+   "resumen": "Los Portales Espejo reaniman a los caídos y abren grietas hacia un reino hostil.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 9,
+   "paquete": "mision_09.json",
+   "paquete_id": "luna_mision_09",
+   "titulo": "El Palacio Real os espera",
+   "rol": "introduccion",
+   "tipo": "matar_jefe",
+   "lugar": "Palacio Real de Elethorn",
+   "resumen": "El palacio parece intacto, pero Sir Ragnar domina sus corredores mientras la Reina permanece atrapada en la torre.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 10,
+   "paquete": "mision_10.json",
+   "paquete_id": "luna_mision_10",
+   "titulo": "Bajo La Luna del Terror",
+   "rol": "introduccion",
+   "tipo": "matar_jefe",
+   "lugar": "Torre Arcana",
+   "resumen": "En la cima de la Torre Arcana, las runas abren el mundo mientras la Reina permanece atrapada.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  }
+ ]
+}

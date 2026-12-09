@@ -1,0 +1,722 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_07",
+ "titulo": "Salas de la Perdición",
+ "orden": 7,
+ "de": 10,
+ "campana_id": "cripta",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8007,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 07",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "gargola",
+    "goblin",
+    "guerrero_terror",
+    "momia",
+    "orco",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura"
+   ],
+   "trampas": [
+    "bloque",
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 4,
+    "max": 4
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 4
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 4
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "goblin",
+     "cantidad": 6
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 4
+    },
+    {
+     "id": "momia",
+     "cantidad": 2
+    },
+    {
+     "id": "orco",
+     "cantidad": 8
+    },
+    {
+     "id": "zombi",
+     "cantidad": 4
+    }
+   ],
+   "muebles": [
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "guerrero_terror"
+  },
+  "expansion": "la_cripta_de_la_oscuridad_perpetua"
+ },
+ "quest": {
+  "id": "mision_07",
+  "title": "Salas de la Perdición",
+  "rock": [
+   "P1:V1",
+   "B2:I4",
+   "O2:Y2",
+   "M3:Y5",
+   "O6:Q6",
+   "K8:P8",
+   "K9:Q9",
+   "K10:S10",
+   "B11:E13",
+   "H11:I13",
+   "K11:Q12",
+   "V11:Y11",
+   "V12:Z14",
+   "P13:Q13",
+   "B14:I14",
+   "F15:I18",
+   "S15:U18"
+  ],
+  "doors": [
+   {
+    "at": "F6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "D19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "P19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "U11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "N1",
+    "edge": "N",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "V17",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "mesa",
+    "at": "W6",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "potro_tortura",
+    "at": "B7",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "J14",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "chimenea",
+    "at": "S14",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "S9",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "C15",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "G13",
+    "p12": true
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "Z1"
+   },
+   {
+    "kind": "lanza",
+    "at": "A4"
+   },
+   {
+    "kind": "bloque",
+    "at": "K18"
+   },
+   {
+    "kind": "foso",
+    "at": "Q19"
+   }
+  ],
+  "blocked": [
+   "B1",
+   "O1",
+   "W1",
+   "Q8",
+   "B10",
+   "T10",
+   "J11",
+   "Z11",
+   "O13",
+   "Z15",
+   "C19",
+   "L19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M2",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M6",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "zombi",
+    "at": "A1"
+   },
+   {
+    "kind": "gargola",
+    "at": "M1"
+   },
+   {
+    "kind": "zombi",
+    "at": "X1"
+   },
+   {
+    "kind": "abominacion",
+    "at": "L3"
+   },
+   {
+    "kind": "orco",
+    "at": "C5"
+   },
+   {
+    "kind": "orco",
+    "at": "E5"
+   },
+   {
+    "kind": "abominacion",
+    "at": "K5"
+   },
+   {
+    "kind": "orco",
+    "at": "D7"
+   },
+   {
+    "kind": "goblin",
+    "at": "H7"
+   },
+   {
+    "kind": "goblin",
+    "at": "F8"
+   },
+   {
+    "kind": "orco",
+    "at": "G8"
+   },
+   {
+    "kind": "goblin",
+    "at": "V8"
+   },
+   {
+    "kind": "goblin",
+    "at": "Y8"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Z10"
+   },
+   {
+    "kind": "momia",
+    "at": "G12"
+   },
+   {
+    "kind": "goblin",
+    "at": "T12"
+   },
+   {
+    "kind": "momia",
+    "at": "F13"
+   },
+   {
+    "kind": "abominacion",
+    "at": "M14"
+   },
+   {
+    "kind": "abominacion",
+    "at": "N14"
+   },
+   {
+    "kind": "goblin",
+    "at": "B15"
+   },
+   {
+    "kind": "orco",
+    "at": "M15"
+   },
+   {
+    "kind": "orco",
+    "at": "N15"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "P15"
+   },
+   {
+    "kind": "orco",
+    "at": "E16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "M16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "N16"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Q16"
+   },
+   {
+    "kind": "orco",
+    "at": "C17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "M17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "N17"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "G19"
+   },
+   {
+    "kind": "zombi",
+    "at": "S19"
+   },
+   {
+    "kind": "zombi",
+    "at": "V19"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "D",
+    "at": "D8"
+   },
+   {
+    "letter": "B",
+    "at": "S8"
+   },
+   {
+    "letter": "C",
+    "at": "F12"
+   },
+   {
+    "letter": "A",
+    "at": "J18"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Recorrer las catacumbas sorteando cofres falsos y peligros corrosivos hasta localizar la puerta de salida al norte y escapar por ella.",
+   "donde": "N1"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "V17"
+  },
+  "zonas": [
+   {
+    "letra": "D",
+    "at": "D8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Quien registre primero esta sala descubre un ladrillo flojo tras un cadáver encadenado. "
+    },
+    "sala": "S7"
+   },
+   {
+    "letra": "B",
+    "at": "S8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al registrar la habitación, algo viscoso y helado se aferra a la mano del héroe: un cieno fosforescente contra cuyos 3 puntos de daño debe tirar sus dados de defensa. "
+    },
+    "sala": "S9"
+   },
+   {
+    "letra": "C",
+    "at": "F12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Igual que el primero, este cofre está vacío salvo por una aguja envenenada que inflige 2 Puntos de Cuerpo si no se desactiva previamente."
+    },
+    "sala": "S13"
+   },
+   {
+    "letra": "A",
+    "at": "J18",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este cofre contiene una trampa de aguja envenenada que resta 2 Puntos de Cuerpo a quien busque tesoro sin haberla desarmado antes; por lo demás, está vacío."
+    },
+    "sala": "S18"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 4
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 4
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "goblin",
+    "cantidad": 6
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 4
+   },
+   {
+    "id": "momia",
+    "cantidad": 2
+   },
+   {
+    "id": "orco",
+    "cantidad": 8
+   },
+   {
+    "id": "zombi",
+    "cantidad": 4
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "cofre_trampa"
+  ],
+  "salida": {
+   "at": "N1",
+   "borde": "N"
+  },
+  "momentos": [
+   {
+    "id": "m07_inicio_salas",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Lamentos en las catacumbas",
+    "texto": "Los ecos de agonía recorren la piedra húmeda desde la escalera. Cada rincón parece preparado para castigar a los saqueadores descuidados.",
+    "mesa": null,
+    "imagen": "escena.cripta.m07",
+    "efectos": []
+   },
+   {
+    "id": "m07_patrulla_terror",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "P15",
+      "Q16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Escolta acorazada",
+    "texto": "Entre las tumbas avanzan guerreros de armadura negra y espada ancha dispuestos a cerrar las galerías.",
+    "mesa": null,
+    "imagen": "escena.cripta.guerrero_terror",
+    "efectos": []
+   },
+   {
+    "id": "m07_cofre_sur",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "J18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Un cofre señuelo",
+    "texto": "Al tantear la cerradura descubrís un resorte diminuto y un interior completamente vacío: solo era un cebo preparado para herir a intrusos.",
+    "mesa": "Si ningún héroe desarmó antes la trampa de aguja venenosa de este cofre, quien busca pierde 2 Puntos de Cuerpo.",
+    "imagen": "escena.cripta.cofre_dardo",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m07_cieno_estanteria",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "S8"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Cieno fosforescente!",
+    "texto": "Al alargar el brazo hacia un frasco brillante de la estantería, una masa fría y pegajosa de cieno verde se adhiere a tu mano. Aun así logras rescatar el Agua Bendita.",
+    "mesa": "Quien buscó tesoro debe defenderse tirando sus dados ante un ataque ácido de 3 puntos causado por el cieno.",
+    "imagen": "escena.cripta.cieno",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "agua_bendita"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m07_cofre_oeste",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "F12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Otro arcón vacío",
+    "texto": "La tapa cede con un chasquido metálico, pero dentro no hay ni rastro de oro ni reliquias.",
+    "mesa": "Si nadie desarmó previamente la aguja envenenada de este cofre, quien registra pierde 2 Puntos de Cuerpo.",
+    "imagen": "escena.cripta.cofre_dardo",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m07_escondite_ladrillo",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "D8"
+     ]
+    },
+    "repite": false,
+    "titulo": "Tras el ladrillo suelto",
+    "texto": "Detrás de un prisionero encadenado halláis un sillar desencajado que ocultaba 75 monedas de oro y un potente elixir revitalizante.",
+    "mesa": "Esta Poción de Restablecimiento permite sanar un máximo de 4 puntos de vida y recuperar 1 punto mental.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 75,
+      "repartir": false,
+      "objetos": [
+       "pocion_restablecimiento_luna"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m07_umbral_cripta",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "N1"
+     ]
+    },
+    "repite": false,
+    "titulo": "Salida de las catacumbas",
+    "texto": "Al norte se abre la puerta de salida. Una corriente templada sugiere enormes cámaras subterráneas más allá.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "cumplir_objetivo"
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.cripta.m07",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "guerrero_terror"
+  }
+ },
+ "texto": {
+  "historia": "Los aventureros bajan a las lúgubres Salas de la Perdición, unas catacumbas infestadas de trampas y guardianes acorazados que separan la necrópolis de Archaloneus del santuario de Kedrick Gilbane.",
+  "pergamino": "Alaridos desgarradores resuenan por los muros de piedra mientras os internáis en las hondas catacumbas del rey Archaloneus. Si el pergamino del gnomo acierta, estáis ya muy cerca de la cámara donde reposa el malvado caballero de la muerte Kedrick Gilbane, más allá de estas otrora majestuosas Salas de la Perdición.",
+  "notas": {
+   "A": "Este cofre contiene una trampa de aguja envenenada que resta 2 Puntos de Cuerpo a quien busque tesoro sin haberla desarmado antes; por lo demás, está vacío.",
+   "B": "Al registrar la habitación, algo viscoso y helado se aferra a la mano del héroe: un cieno fosforescente contra cuyos 3 puntos de daño debe tirar sus dados de defensa. En los estantes aguarda un frasco de Agua Bendita.",
+   "C": "Igual que el primero, este cofre está vacío salvo por una aguja envenenada que inflige 2 Puntos de Cuerpo si no se desactiva previamente.",
+   "D": "Quien registre primero esta sala descubre un ladrillo flojo tras un cadáver encadenado. El escondite oculta 75 monedas de oro y una Poción de Restablecimiento capaz de sanar 4 puntos físicos y devolver 1 punto mental perdidos."
+  },
+  "reglas_especiales": "El grupo comienza en la escalera y debe salir por la puerta de madera del borde norte.",
+  "cierre": "Tras sortear cofres envenenados, cieno corrosivo y patrullas de la guardia del Terror, alcanzáis el umbral norte. Más allá el aire se vuelve cálido, anunciando unas antiguas galerías subterráneas."
+ },
+ "avisos": [
+  "Cofres trampa A (J18) y C (F12): vacíos, pero quien busque tesoro en esas salas sin haber desarmado antes la trampa pierde 2 Puntos de Cuerpo en la mesa.",
+  "Cieno fosforescente en la sala B (S8): el primer buscador de tesoro debe defenderse lanzando sus dados frente a un impacto de 3 puntos en la mesa.",
+  "La Poción de Restablecimiento de la sala D (D8) recupera en esta aventura un máximo de 4 Puntos de Cuerpo y también 1 Punto de Mente (más potente que la de tienda entre misiones).",
+  "El mapa de corpus presenta zonas desconectadas en los corredores (semillas C5, A1, M1); en partidas automáticas puede requerirse alcance de pasillos alternativos."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "cripta_m07_salas_de_la_perdicion",
+  "resumen": "Travesía por las catacumbas de Archaloneus plagadas de cofres señuelo con agujas venenosas, cieno fosforescente y guerreros del Terror.",
+  "fuente": {
+   "pdf": "12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF",
+   "paginas": "10"
+  }
+ }
+}

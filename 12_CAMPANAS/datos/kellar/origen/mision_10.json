@@ -1,0 +1,830 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_10",
+ "titulo": "El Risco de Grin",
+ "orden": 10,
+ "de": 10,
+ "campana_id": "kellar",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "muy_dificil",
+  "tema": "mixto",
+  "semilla": 8010,
+  "jefe": "guardian_del_risco_de_grin",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 10",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "goblin",
+    "guardian_del_risco_de_grin",
+    "guerrero_terror",
+    "momia",
+    "orco",
+    "zombi"
+   ],
+   "jefes": [
+    "guardian_del_risco_de_grin"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "cofre",
+    "estante_armas",
+    "mesa"
+   ],
+   "trampas": [],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 0,
+    "max": 0
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 2
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 4
+    },
+    {
+     "id": "goblin",
+     "cantidad": 11
+    },
+    {
+     "id": "guardian_del_risco_de_grin",
+     "cantidad": 1
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 1
+    },
+    {
+     "id": "momia",
+     "cantidad": 2
+    },
+    {
+     "id": "orco",
+     "cantidad": 13
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "cofre",
+    "estante_armas",
+    "mesa"
+   ],
+   "recompensa_oro": 2000,
+   "monstruo_errante": "abominacion"
+  },
+  "expansion": "torre_de_kellar"
+ },
+ "quest": {
+  "id": "mision_10",
+  "title": "El Risco de Grin",
+  "rock": [
+   "A1:K1",
+   "A2:E4",
+   "J2:L6",
+   "O2:Y3",
+   "O4:Z6",
+   "A5:A8",
+   "P7:Z7",
+   "K8:Z10",
+   "B11:I11",
+   "K11:Q11",
+   "V11:Z14",
+   "B12:Q13",
+   "B14:E14",
+   "Z15:Z18",
+   "W19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "G5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "D10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "G19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "N19",
+    "edge": "S",
+    "type": "open"
+   },
+   {
+    "at": "Z1",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "alacena",
+    "at": "F2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "I2"
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "H5",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "F14",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "mesa",
+    "at": "C15",
+    "w": 2,
+    "h": 3
+   }
+  ],
+  "traps": [],
+  "blocked": [
+   "L1",
+   "Z3",
+   "O7",
+   "A9",
+   "J11",
+   "K19",
+   "V19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "orco",
+    "at": "H3"
+   },
+   {
+    "kind": "orco",
+    "at": "I4"
+   },
+   {
+    "kind": "orco",
+    "at": "B5"
+   },
+   {
+    "kind": "orco",
+    "at": "C5"
+   },
+   {
+    "kind": "orco",
+    "at": "D5"
+   },
+   {
+    "kind": "orco",
+    "at": "E5"
+   },
+   {
+    "kind": "goblin",
+    "at": "B6"
+   },
+   {
+    "kind": "goblin",
+    "at": "C6"
+   },
+   {
+    "kind": "goblin",
+    "at": "D6"
+   },
+   {
+    "kind": "goblin",
+    "at": "E6"
+   },
+   {
+    "kind": "abominacion",
+    "at": "B7"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "C7"
+   },
+   {
+    "kind": "orco",
+    "at": "J7"
+   },
+   {
+    "kind": "orco",
+    "at": "N7"
+   },
+   {
+    "kind": "orco",
+    "at": "J10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "R12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "U12"
+   },
+   {
+    "kind": "goblin",
+    "at": "J14"
+   },
+   {
+    "kind": "orco",
+    "at": "J15"
+   },
+   {
+    "kind": "goblin",
+    "at": "K15"
+   },
+   {
+    "kind": "momia",
+    "at": "P15"
+   },
+   {
+    "kind": "momia",
+    "at": "X15"
+   },
+   {
+    "kind": "orco",
+    "at": "E16"
+   },
+   {
+    "kind": "abominacion",
+    "at": "J16"
+   },
+   {
+    "kind": "goblin",
+    "at": "K16"
+   },
+   {
+    "kind": "orco",
+    "at": "B17"
+   },
+   {
+    "kind": "orco",
+    "at": "J17"
+   },
+   {
+    "kind": "goblin",
+    "at": "K17"
+   },
+   {
+    "kind": "zombi",
+    "at": "P17"
+   },
+   {
+    "kind": "zombi",
+    "at": "X17"
+   },
+   {
+    "kind": "goblin",
+    "at": "C18"
+   },
+   {
+    "kind": "goblin",
+    "at": "D18"
+   },
+   {
+    "kind": "goblin",
+    "at": "J18"
+   },
+   {
+    "kind": "guardian_del_risco_de_grin",
+    "at": "R1"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "C",
+    "at": "Q1"
+   },
+   {
+    "letter": "X",
+    "at": "R1"
+   },
+   {
+    "letter": "D",
+    "at": "Z1"
+   },
+   {
+    "letter": "B",
+    "at": "I3"
+   },
+   {
+    "letter": "4",
+    "at": "T14"
+   },
+   {
+    "letter": "3",
+    "at": "R16"
+   },
+   {
+    "letter": "5",
+    "at": "V16"
+   },
+   {
+    "letter": "A",
+    "at": "S18"
+   },
+   {
+    "letter": "1/2",
+    "at": "T19"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Cruzar la Nube de Terror y el desfiladero del Risco de Grin, derrotar al Guardián invulnerable a la magia y abrir la puerta hacia la Torre de Kellar.",
+   "donde": "Z1"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "N19",
+   "borde": "S"
+  },
+  "zonas": [
+   {
+    "letra": "C",
+    "at": "Q1",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La estrecha cornisa norte es el Risco de Grin. "
+    }
+   },
+   {
+    "letra": "X",
+    "at": "R1",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casilla del desfiladero donde surge el Guardián del Risco de Grin en cuanto un héroe pisa la entrada de la cornisa."
+    }
+   },
+   {
+    "letra": "D",
+    "at": "Z1",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La gran puerta de salida de madera hacia la Torre de Kellar está cerrada mágicamente y no se abre mientras el Guardián del Risco siga vivo."
+    }
+   },
+   {
+    "letra": "B",
+    "at": "I3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este cofre alberga doscientas cincuenta monedas de oro bajo una cerradura explosiva que inflige tres puntos de daño corporal si se busca tesoro sin desarmarla primero."
+    },
+    "sala": "S2"
+   },
+   {
+    "letra": "4",
+    "at": "T14",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casilla tras la puerta septentrional de la cámara nublada: por aquí sale quien obtiene un cuatro en el dado rojo."
+    },
+    "sala": "S15"
+   },
+   {
+    "letra": "3",
+    "at": "R16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casilla tras la puerta occidental de la cámara nublada: por aquí sale quien obtiene un tres en el dado rojo."
+    },
+    "sala": "S19"
+   },
+   {
+    "letra": "5",
+    "at": "V16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casilla tras la puerta oriental de la cámara nublada: por aquí sale quien obtiene un cinco en el dado rojo."
+    },
+    "sala": "S22"
+   },
+   {
+    "letra": "A",
+    "at": "S18",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Una espesa Nube de Terror ciega por completo la cámara central e impide el paso a los monstruos. "
+    },
+    "sala": "S21"
+   },
+   {
+    "letra": "1/2",
+    "at": "T19",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casilla del pasillo meridional a la que regresa quien saca uno o dos en el dado rojo dentro de la Nube de Terror."
+    }
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 2
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 4
+   },
+   {
+    "id": "goblin",
+    "cantidad": 11
+   },
+   {
+    "id": "guardian_del_risco_de_grin",
+    "cantidad": 1
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 1
+   },
+   {
+    "id": "momia",
+    "cantidad": 2
+   },
+   {
+    "id": "orco",
+    "cantidad": 13
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 2000,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "visibilidad_limitada",
+   "teletransporte_por_puertas",
+   "jefe_inmune_a_elemento",
+   "jefe_final"
+  ],
+  "salida": {
+   "at": "Z1",
+   "borde": "E"
+  },
+  "momentos": [
+   {
+    "id": "m10_sello_puerta_final",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": null,
+    "texto": "",
+    "mesa": null,
+    "imagen": null,
+    "efectos": [
+     {
+      "tipo": "sellar",
+      "puertas": [
+       {
+        "at": "Z1",
+        "borde": "E"
+       }
+      ],
+      "hasta": "derrotar:R1",
+      "motivo": "La magia de la Torre de Kellar sella este portón mientras el Guardián del Risco siga con vida."
+     }
+    ]
+   },
+   {
+    "id": "m10_nube_terror",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "S15",
+      "S16",
+      "S17",
+      "S18",
+      "T15",
+      "T16",
+      "T17",
+      "T18",
+      "U15",
+      "U16",
+      "U17",
+      "U18"
+     ]
+    },
+    "repite": true,
+    "titulo": "La Nube de Terror",
+    "texto": "Una bruma púrpura densa y helada os envuelve por completo, borrando muros y puertas de vuestra vista. Los monstruos rehúyen adentrarse en ella.",
+    "mesa": null,
+    "imagen": "escena.kellar.nube",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 2,
+        "texto": "La bruma os devuelve al corredor meridional.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "T19"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 3,
+        "texto": "Una corriente os expulsa por la abertura occidental.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "R16"
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 4,
+        "texto": "La niebla se abre hacia el paso septentrional.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "T14"
+         }
+        ]
+       },
+       {
+        "de": 5,
+        "a": 5,
+        "texto": "El remolino os arroja por la abertura oriental.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "V16"
+         }
+        ]
+       },
+       {
+        "de": 6,
+        "a": 6,
+        "texto": "La nube descarga su furia contra todos los que siguen dentro.",
+        "efectos": [
+         {
+          "tipo": "dano",
+          "dados": 1,
+          "cifra": "cuerpo",
+          "a": "sala"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m10_cofre_explosivo",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "I2",
+      "I3"
+     ]
+    },
+    "repite": false,
+    "titulo": "Cerradura explosiva",
+    "texto": "El cofre del tesoro norte encierra un mecanismo cargado de pólvora oculto bajo la tapa.",
+    "mesa": null,
+    "imagen": "escena.general.trampa",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 3,
+      "cifra": "cuerpo",
+      "a": "heroe"
+     },
+     {
+      "tipo": "tesoro",
+      "oro": 250,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m10_risco_vista",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "O1",
+      "P1",
+      "Q1"
+     ]
+    },
+    "repite": false,
+    "titulo": "El Risco de Grin",
+    "texto": "El túnel se abre de súbito sobre un abismo vertiginoso: solo una cornisa estrecha de roca viva tiende un puente hasta el portón de la Torre de Kellar.",
+    "mesa": null,
+    "imagen": "escena.kellar.mapa",
+    "efectos": []
+   },
+   {
+    "id": "m10_guardian_despierta",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "P1",
+      "Q1",
+      "R1",
+      "S1",
+      "T1",
+      "U1",
+      "V1",
+      "W1",
+      "X1",
+      "Y1",
+      "Z1"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡El Guardián del Risco!",
+    "texto": "De entre las grietas del precipicio emerge una gárgola gigantesca de piedra oscura. Sus ojos relucen con inmunidad arcana mientras bloquea la senda hacia el Rey.",
+    "mesa": "El Guardián del Risco posee 4 Puntos Corporales y es totalmente inmune a los hechizos.",
+    "imagen": "escena.kellar.guardian",
+    "efectos": []
+   },
+   {
+    "id": "m10_guardian_caido",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "R1"
+    },
+    "repite": false,
+    "titulo": "¡El sello se quiebra!",
+    "texto": "Superado el Guardián del Risco sobre el abismo, las runas del gran portón de madera se apagan y la puerta hacia la Torre de Kellar se abre de par en par.",
+    "mesa": null,
+    "imagen": "escena.general.victoria",
+    "efectos": [
+     {
+      "tipo": "abrir_puertas",
+      "puertas": [
+       {
+        "at": "Z1",
+        "borde": "E"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.kellar.m10",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "guardian_del_risco_de_grin",
+   "figura": "guardian_del_risco_de_grin",
+   "at": "R1",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 6,
+    "ataque": 4,
+    "defensa": 5,
+    "cuerpo": 4,
+    "mente": 4,
+    "verificado": false,
+    "fuente": "La Torre de Kellar, libro de misiones (03.1 - La Torre De Kellar - Libro de Misiones.pdf, PDF con texto), p. 14 del PDF: el libro dice que tiene las mismas características / estadísticas que «Gárgola»; con estos cambios: cuerpo = 4. Cifras tomadas de la entrada «gargola» del catálogo, que sigue sin verificar"
+   }
+  },
+  "monstruo_errante": {
+   "id": "abominacion"
+  }
+ },
+ "texto": {
+  "historia": "Con las cuatro losas de Grin indicando la senda secreta, los campeones avanzan por el último tramo hacia la Torre de Kellar. Una cegadora Nube de Terror y el vertiginoso desfiladero del abismo los separan del Rey sitiado.",
+  "pergamino": "Por fin tenéis el camino hacia el Risco de Grin. No os desviéis de vuestro empeño, pues las legiones enemigas os superan con creces en número. Más allá del risco os aguarda una gran puerta de madera que conduce a la Torre de Kellar; cuando logréis abrirla, podréis rescatar al Rey y a su ejército. Cuidado: el desfiladero tiene guardián.",
+  "notas": {
+   "1/2": "Casilla del pasillo meridional a la que regresa quien saca uno o dos en el dado rojo dentro de la Nube de Terror.",
+   "3": "Casilla tras la puerta occidental de la cámara nublada: por aquí sale quien obtiene un tres en el dado rojo.",
+   "4": "Casilla tras la puerta septentrional de la cámara nublada: por aquí sale quien obtiene un cuatro en el dado rojo.",
+   "5": "Casilla tras la puerta oriental de la cámara nublada: por aquí sale quien obtiene un cinco en el dado rojo.",
+   "A": "Una espesa Nube de Terror ciega por completo la cámara central e impide el paso a los monstruos. Quien entra se detiene y tira un dado rojo: con 1 o 2 vuelve atrás al pasillo; con 3, 4 o 5 sale por la puerta numerada correspondiente; con 6 sufre el ataque de la nube y tira un dado de combate, hiriendo en un punto corporal a todos los héroes presentes si sale calavera.",
+   "B": "Este cofre alberga doscientas cincuenta monedas de oro bajo una cerradura explosiva que inflige tres puntos de daño corporal si se busca tesoro sin desarmarla primero.",
+   "C": "La estrecha cornisa norte es el Risco de Grin. Al pisarla despierta el Guardián del Risco: una gárgola colosal con cuatro puntos corporales e inmunidad total frente a cualquier hechizo.",
+   "D": "La gran puerta de salida de madera hacia la Torre de Kellar está cerrada mágicamente y no se abre mientras el Guardián del Risco siga vivo.",
+   "X": "Casilla del desfiladero donde surge el Guardián del Risco de Grin en cuanto un héroe pisa la entrada de la cornisa."
+  },
+  "reglas_especiales": "La Nube de Terror desorienta con un dado rojo a quienes entran en su cámara, el Guardián del Risco es inmune a todo conjuro con cuatro puntos corporales, y la puerta final permanece sellada hasta que caiga.",
+  "cierre": "Abatido el Guardián sobre el abismo y roto el sello de la gran puerta de madera, Brynn, Galaden, Kehli y Syrus irrumpen en la Torre de Kellar para dirigir la salvación del Rey."
+ },
+ "avisos": [
+  "La puerta final se abre al cruzar el extremo del risco una vez vencido el Guardián."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "kellar_m10_el_risco_de_grin",
+  "resumen": "Tramo final por el Risco de Grin: atravesar la Nube de Terror, evitar un cofre explosivo y abatir al Guardián del Risco para abrir el paso hacia el Rey.",
+  "fuente": {
+   "pdf": "03.1 - La Torre De Kellar - Libro de Misiones.pdf",
+   "paginas": "27-28"
+  }
+ }
+}

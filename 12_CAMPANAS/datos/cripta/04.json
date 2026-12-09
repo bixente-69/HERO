@@ -1,0 +1,183 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 4,
+  "ficha": "cripta_04",
+  "historia_id": "cripta_m04_la_mina_perdida_de_tyjit_shaleaxe",
+  "titulo": "La Mina Perdida de Tyjit Shaleaxe",
+  "lugar": "Minas enanas de Tyjit Shaleaxe",
+  "rol": "introduccion",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Abrirte paso por las antiguas galerías mineras desde la escalera de caracol hasta localizar la puerta de salida al norte y escapar por ella.",
+    "donde": "Z1"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "D17"
+  },
+  "salida": {
+    "at": "Z1",
+    "borde": "N"
+  },
+  "transporte": null,
+  "cambios_mapa": [],
+  "imagenes": {
+    "entrada": "escena.cripta.m04",
+    "jefe": "escena.cripta.esqueleto_minotauro",
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "zombi",
+  "dificultad": "media",
+  "texto": {
+    "historia": "Las escaleras conducen a Brynn, Galaden, Kehli y Syrus hasta las galerías excavadas antaño por los enanos en honor del héroe Tyjit Shaleaxe. Hoy sus pasadizos oscuros y vetas abandonadas están infestados por los siervos de la reina goblin Buubhealxea.",
+    "pergamino": "Estas viejas excavaciones enanas tomaron el nombre de un legendario adalid que entregó su vida combatiendo por la libertad frente a las legiones del Terror. Ahora, sin embargo, sus túneles sirven de cubil a la horda de la malévola reina goblin Buubhealxea. Para proseguir la búsqueda deberéis abrir paso desde la escalera de acceso hasta el portón de madera que marca la salida.",
+    "notas": {
+      "A": "Si alguien busca puertas secretas en esta estancia, percibe una suave corriente de aire en el centro de la sala sin descubrir el foso oculto. Quien caiga en él se deslizará por un conducto hasta el foso de la habitación superior izquierda marcada con B.",
+      "B": "El primer héroe que registre tesoro en esta estancia obtiene dos pergaminos de hechizo elegidos al azar del mazo de artefactos.",
+      "C": "En la cámara hay tres cofres. El superior oculta una aguja envenenada que resta 2 Puntos de Cuerpo si no se desarma antes; el central guarda 500 monedas de oro a repartir; del inferior emerge un enorme esqueleto con cuernos de minotauro (6 movimiento, 3 ataque, 3 defensa, 2 Cuerpo, 0 Mente) que embiste de inmediato y deja su Hacha de Batalla si cae vencido."
+    },
+    "reglas_especiales": "El grupo entra por la escalera de caracol. Las 500 monedas del cofre central se reparten a partes iguales entre los héroes supervivientes.",
+    "cierre": "Tras sortear pasadizos traicioneros y abatir a la monstruosa osamenta cornuda que vigilaba la cámara del tesoro, alcanzáis el umbral de salida. Al abrir la pesada puerta de madera os golpea una ráfaga húmeda que anuncia un nivel aún más hondo."
+  },
+  "resumen": "Exploración de las minas enanas ocupadas por los secuaces de Buubhealxea, con un foso que comunica dos cámaras y un esqueleto de minotauro oculto en un cofre.",
+  "pendientes": [
+    "Búsqueda de puertas secretas en la sala A (G15): si un héroe busca allí, anunciadle que nota una ligera corriente de aire en el centro sin revelar el foso oculto.",
+    "Sala C (P9) con tres cofres en búsquedas sucesivas: el primero tiene una aguja venenosa (2 PC si no se desarma antes), el segundo 500 monedas de oro y el tercero al Esqueleto de Minotauro; en la aplicación la búsqueda concede las 500 monedas repartidas e invoca al Esqueleto de Minotauro, y si es derrotado entregad al grupo el Hacha de Batalla en la mesa.",
+    "Sala B (B3): los dos pergaminos de hechizo del mazo de artefactos se determinan al azar entre los jugadores."
+  ],
+  "momentos": [
+    {
+      "id": "m04_inicio_minas",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Las galerías enanas",
+      "texto": "Los muros tallados y las recias vigas de madera delatan la antigua factura enana. Entre las sombras del túnel se deslizan siluetas armadas al servicio de Buubhealxea.",
+      "mesa": null,
+      "imagen": "escena.cripta.m04",
+      "efectos": []
+    },
+    {
+      "id": "m04_foso_tunel",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "G16"
+        ]
+      },
+      "repite": true,
+      "titulo": "Conducto subterráneo",
+      "texto": "El suelo cede de repente bajo tus botas y resbalas por un pozo inclinado arrastrado por una corriente de aire hasta emerger en una sala remota de la mina.",
+      "mesa": null,
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "B3"
+        }
+      ]
+    },
+    {
+      "id": "m04_pergaminos_b",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "B3"
+        ]
+      },
+      "repite": false,
+      "titulo": "Pergaminos en la roca",
+      "texto": "Junto al escritorio de hechicero rescatas dos rollos de pergamino intactos sellados con runas arcanas.",
+      "mesa": "Determinad al azar qué dos pergaminos de hechizo del mazo de artefactos recibe el héroe.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pergamino_hechizo_artefactos",
+            "pergamino_hechizo_artefactos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m04_sala_gargola",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "O10"
+        ]
+      },
+      "repite": false,
+      "titulo": "La cámara de los tres cofres",
+      "texto": "Más allá de la gárgola de piedra se alzan tres arcones alineados. El resplandor de las antorchas arranca destellos inquietantes en sus cerraduras.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m04_cofres_minotauro",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "P9"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡El Esqueleto de Minotauro!",
+      "texto": "Entre los cofres reunís 500 monedas de oro para el grupo, pero al abrir el último arcón se incorpora un colosal esqueleto cornudo empuñando una pesada hacha de combate.",
+      "mesa": "Si nadie desarmó la aguja del cofre norte, el primer buscador pierde 2 PC. Si vencéis al Esqueleto de Minotauro, quedaos su Hacha de Batalla.",
+      "imagen": "escena.cripta.esqueleto_minotauro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 500,
+          "repartir": true,
+          "objetos": []
+        },
+        {
+          "tipo": "refuerzos",
+          "kind": "esqueleto_de_minotauro",
+          "cantidad": 1,
+          "en": "P11",
+          "tope": 1
+        }
+      ]
+    },
+    {
+      "id": "m04_puerta_salida",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "Z1"
+        ]
+      },
+      "repite": false,
+      "titulo": "Umbral de madera",
+      "texto": "Al final de la galería oriental aparece el portón de madera que da acceso al exterior de las minas. Al otro lado ya se oye el murmullo lejano de agua corriente.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    }
+  ],
+  "fuente": {
+    "pdf": "12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF",
+    "paginas": "7"
+  }
+}

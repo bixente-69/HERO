@@ -1,0 +1,215 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 9,
+  "ficha": "cripta_09",
+  "historia_id": "cripta_m09_el_trono_del_caballero_de_la_muerte",
+  "titulo": "El Trono del Caballero de la Muerte",
+  "lugar": "Santuario de Kedrick Gilbane",
+  "rol": "climax",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Destruir al caballero de la muerte Kedrick Gilbane en su santuario, reclamar la Corona de las Sombras y escapar por el pasadizo tras su trono hacia la salida oeste.",
+    "donde": "C7"
+  },
+  "jefe": {
+    "id": "kedrick_gilbane",
+    "figura_kind": "kedrick_gilbane",
+    "at": "C7",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "D11"
+  },
+  "salida": {
+    "at": "A5",
+    "borde": "W"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "C7",
+        "kind": "kedrick_gilbane"
+      }
+    }
+  ],
+  "imagenes": {
+    "entrada": "escena.cripta.m09",
+    "jefe": "escena.cripta.kedrick",
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "guerrero_terror",
+  "dificultad": "muy_dificil",
+  "texto": {
+    "historia": "Brynn, Galaden, Kehli y Syrus alcanzan al fin el santuario donde Kedrick Gilbane, el general no muerto que ansiaba la inmortalidad, reúne sus fuerzas oscuras bajo la tutela de la Corona de las Sombras.",
+    "pergamino": "Una presencia maligna asciende bajo vuestras botas desde el primer peldaño. Estas escaleras desembocan en la cámara secreta de un señor de la guerra cuya ambición desbordó el mundo de los vivos. Las leyendas aseguran que se sometió a ritos prohibidos para burlar a la muerte y que aquí aguarda el instante de cabalgar al frente de un ejército de ultratumba para someter todos los reinos.",
+    "notas": {
+      "A": "En cuanto un héroe divise este punto, aparece al instante una Calavera del Terror (1 Punto de Cuerpo, 0 defensa). En cada turno de Zargon dispara rayos verdes a distancia con 2 dados de combate sobre un héroe visible, desapareciendo al recibir cualquier daño.",
+      "B": "Este cofre contiene 500 monedas de oro a repartir y una Poción de Destreza.",
+      "C": "El hechicero representa a Kedrick Gilbane (7 movimiento, 5 ataque, 5 defensa, 4 Cuerpo, 4 Mente), armado con Tormenta de Fuego, Dominación, Miedo y Nube de Terror. Tras derrotarlo, el primer registro revela la Corona de las Sombras y al buscar puertas secretas el trono se desliza revelando la salida posterior."
+    },
+    "reglas_especiales": "Los héroes entran por la escalera. El pasadizo secreto tras el trono queda bloqueado hasta vencer a Kedrick Gilbane. Las 500 monedas del cofre B se reparten entre los supervivientes.",
+    "cierre": "El caballero de la muerte se deshace en cenizas ante su trono agrietado. Ceñida la Corona de las Sombras y apartado el pesado asiento de piedra, el pasaje posterior os conduce aún más hondo hacia el corazón de la cripta."
+  },
+  "resumen": "Asalto al santuario del caballero de la muerte Kedrick Gilbane, protegido por una Calavera del Terror y la guardia de élite, para obtener la Corona de las Sombras.",
+  "pendientes": [
+    "Calavera del Terror (A, Q10): en la mesa dispara rayos verdes a distancia con 2 dados de combate contra cualquier héroe visible durante el turno de Zargon (1 PC, 0 defensa).",
+    "Sortilegios del Terror de Kedrick Gilbane (C7): Tormenta de Fuego, Dominación, Miedo y Nube de Terror se resuelven en la mesa.",
+    "La Poción de Destreza del cofre B suma 5 casillas al movimiento o asegura el salto de un foso."
+  ],
+  "momentos": [
+    {
+      "id": "m09_sellar_trono",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": null,
+      "texto": null,
+      "mesa": null,
+      "imagen": null,
+      "efectos": [
+        {
+          "tipo": "sellar",
+          "puertas": [
+            {
+              "at": "B7",
+              "borde": "W"
+            }
+          ],
+          "hasta": "derrotar:C7",
+          "motivo": "El pasaje secreto tras el trono no cede mientras Kedrick Gilbane siga en pie."
+        }
+      ]
+    },
+    {
+      "id": "m09_inicio_santuario",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "El santuario interior",
+      "texto": "Un aura opresiva envuelve la escalera de acceso. Más allá de los guardias os espera el propio Kedrick Gilbane sentado en su trono de piedra oscura.",
+      "mesa": null,
+      "imagen": "escena.cripta.m09",
+      "efectos": []
+    },
+    {
+      "id": "m09_calavera_terror",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "Q10"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Calavera del Terror!",
+      "texto": "Un cráneo envuelto en humo negro flota en mitad de la galería y enciende sus cuencas vacías con un resplandor verde ponzoñoso.",
+      "mesa": "En el turno de Zargon lanza rayos a distancia con 2 dados de combate a un héroe visible. Tiene 1 PC y 0 defensa.",
+      "imagen": "escena.cripta.calavera",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "calavera_del_terror",
+          "cantidad": 1,
+          "en": "Q10",
+          "tope": 1
+        }
+      ]
+    },
+    {
+      "id": "m09_cofre_destreza",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G2"
+        ]
+      },
+      "repite": false,
+      "titulo": "Botín del santuario",
+      "texto": "El cofre custodiado por la guardia encierra 500 monedas de oro para todo el grupo y un frasco chispeante de Poción de Destreza.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 500,
+          "repartir": true,
+          "objetos": [
+            "pocion_destreza"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09_kedrick_aparece",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "C7"
+        ]
+      },
+      "repite": false,
+      "titulo": "Kedrick Gilbane",
+      "texto": "Frente a las llamas bajas de su trono se yergue el legendario caballero de la muerte, ceñido con la sombría Corona de las Sombras y rodeado de magia negra.",
+      "mesa": "Kedrick Gilbane (7 mov, 5 atk, 5 def, 4 PC, 4 Mente) domina Tormenta de Fuego, Dominación, Miedo y Nube de Terror.",
+      "imagen": "escena.cripta.kedrick",
+      "efectos": []
+    },
+    {
+      "id": "m09_kedrick_derrotado",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "C7"
+      },
+      "repite": false,
+      "titulo": "¡Cae el Caballero de la Muerte!",
+      "texto": "Con un rugido hueco, Kedrick Gilbane se desploma ante su trono. Registrad la sala en busca de su corona y buscad la puerta secreta detrás del asiento hacia la salida.",
+      "mesa": null,
+      "imagen": "escena.general.victoria",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    },
+    {
+      "id": "m09_corona_sombras",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "B6",
+          "C7"
+        ]
+      },
+      "repite": false,
+      "titulo": "La Corona de las Sombras",
+      "texto": "Junto a los restos del general recogéis el yelmo oscuro conocido como la Corona de las Sombras. Su fría aura disipa las tinieblas más espesas.",
+      "mesa": "La Corona de las Sombras suma 1 dado de defensa y permite ver normalmente incluso en oscuridad mágica.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "corona_sombras"
+          ]
+        }
+      ]
+    }
+  ],
+  "fuente": {
+    "pdf": "12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF",
+    "paginas": "12"
+  }
+}

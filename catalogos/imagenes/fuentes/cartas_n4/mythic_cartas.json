@@ -1,0 +1,802 @@
+{
+ "cartas": [
+  {
+   "pagina": "mythic_p01",
+   "fila": 1,
+   "columna": 1,
+   "nombre": "Maga",
+   "tipo": "heroe",
+   "texto": "",
+   "precio_oro": null,
+   "cifras": {
+    "Dados de Ataque": 1,
+    "Dados de Defensa": 2,
+    "Puntos Corporales": 4,
+    "Puntos Mentales": 6,
+    "Movimiento": "2 Dados Rojos",
+    "Arma Inicial": "Daga",
+    "Armadura Inicial": "Ninguna"
+   }
+  },
+  {
+   "pagina": "mythic_p01",
+   "fila": 1,
+   "columna": 2,
+   "nombre": "Enana",
+   "tipo": "heroe",
+   "texto": "",
+   "precio_oro": null,
+   "cifras": {
+    "Dados de Ataque": 2,
+    "Dados de Defensa": 2,
+    "Puntos Corporales": 7,
+    "Puntos Mentales": 3,
+    "Movimiento": "2 Dados Rojos",
+    "Arma Inicial": "Espada Corta",
+    "Armadura Inicial": "Ninguna"
+   }
+  },
+  {
+   "pagina": "mythic_p01",
+   "fila": 1,
+   "columna": 3,
+   "nombre": "Elfo",
+   "tipo": "heroe",
+   "texto": "",
+   "precio_oro": null,
+   "cifras": {
+    "Dados de Ataque": 2,
+    "Dados de Defensa": 2,
+    "Puntos Corporales": 6,
+    "Puntos Mentales": 4,
+    "Movimiento": "2 Dados Rojos",
+    "Arma Inicial": "Espada Corta",
+    "Armadura Inicial": "Ninguna"
+   }
+  },
+  {
+   "pagina": "mythic_p01",
+   "fila": 2,
+   "columna": 1,
+   "nombre": "Bárbara",
+   "tipo": "heroe",
+   "texto": "",
+   "precio_oro": null,
+   "cifras": {
+    "Dados de Ataque": 3,
+    "Dados de Defensa": 2,
+    "Puntos Corporales": 8,
+    "Puntos Mentales": 2,
+    "Movimiento": "2 Dados Rojos",
+    "Arma Inicial": "Espada Ancha",
+    "Armadura Inicial": "Ninguna"
+   }
+  },
+  {
+   "pagina": "mythic_p01",
+   "fila": 2,
+   "columna": 2,
+   "nombre": "Mago",
+   "tipo": "heroe",
+   "texto": "",
+   "precio_oro": null,
+   "cifras": {
+    "Dados de Ataque": 1,
+    "Dados de Defensa": 2,
+    "Puntos Corporales": 4,
+    "Puntos Mentales": 6,
+    "Movimiento": "2 Dados Rojos",
+    "Arma Inicial": "Daga"
+   }
+  },
+  {
+   "pagina": "mythic_p01",
+   "fila": 2,
+   "columna": 3,
+   "nombre": "Bardo",
+   "tipo": "heroe",
+   "texto": "",
+   "precio_oro": null,
+   "cifras": {
+    "Dados de Ataque": 2,
+    "Dados de Defensa": 2,
+    "Puntos Corporales": 5,
+    "Puntos Mentales": 4,
+    "Movimiento": "2 Dados Rojos",
+    "Arma Inicial": "Estoque"
+   }
+  },
+  {
+   "pagina": "mythic_p01",
+   "fila": 3,
+   "columna": 1,
+   "nombre": "Bruja",
+   "tipo": "heroe",
+   "texto": "",
+   "precio_oro": null,
+   "cifras": {
+    "Dados de Ataque": 2,
+    "Dados de Defensa": 2,
+    "Puntos Corporales": 4,
+    "Puntos Mentales": 5,
+    "Movimiento": "2 Dados Rojos",
+    "Arma Inicial": "Varita"
+   }
+  },
+  {
+   "pagina": "mythic_p01",
+   "fila": 3,
+   "columna": 2,
+   "nombre": "Druida",
+   "tipo": "heroe",
+   "texto": "",
+   "precio_oro": null,
+   "cifras": {
+    "Dados de Ataque": 1,
+    "Dados de Defensa": 2,
+    "Puntos Corporales": 6,
+    "Puntos Mentales": 4,
+    "Movimiento": "2 Dados Rojos",
+    "Arma Inicial": "Daga"
+   }
+  },
+  {
+   "pagina": "mythic_p01",
+   "fila": 3,
+   "columna": 3,
+   "nombre": "Aliento Ácido",
+   "tipo": "hechizo",
+   "texto": "Este Hechizo llena de Ácido la Habitación. Causará 3 Puntos de Daño Corporal a todos los Héroes y Monstruos en esa Habitación. El lanzador del Hechizo no se ve afectado. Todas las víctimas tiran inmediatamente 2 Dados Rojos. Por cada 5 ó 6, el daño se reduce en 1 Punto. No se puede usar en Pasillos.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p03",
+   "fila": 1,
+   "columna": 1,
+   "nombre": "Cuento Inspirador",
+   "tipo": "hechizo",
+   "texto": "Este Hechizo puede lanzarse sobre cualquier Héroe, excluyéndote a ti mismo. La próxima vez que ese Héroe ataque, podrá tirar 1 Dado de Combate adicional. Recupera este Hechizo cuando cualquier Héroe que puedas ver, excepto tú mismo, saque 2 Escudos Blancos al lanzar los Dados de Defensa.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p03",
+   "fila": 1,
+   "columna": 2,
+   "nombre": "Canción de Cuna",
+   "tipo": "hechizo",
+   "texto": "Este Hechizo dormirá a un Monstruo en un sueño profundo para que no pueda moverse, atacar o defenderse. El Hechizo puede romperse de inmediato o en un turno posterior. El Monstruo tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe. No puede utilizarse contra Momias, Zombis o Esqueletos.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p03",
+   "fila": 1,
+   "columna": 3,
+   "nombre": "Canción Curativa",
+   "tipo": "hechizo",
+   "texto": "Tú y todos los Héroes que puedas ver, recuperaréis hasta 2 Puntos Corporales perdidos cada uno. Sin sobrepasar el número inicial de Puntos del Héroe.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p03",
+   "fila": 2,
+   "columna": 1,
+   "nombre": "Forma Demoníaca",
+   "tipo": "hechizo",
+   "texto": "La Bruja ignora las Trampas de Pozo y puede tirar 1 Dado de Combate adicional cada vez que ataca, hasta que se rompe el Hechizo. El Hechizo se rompe cuando la Bruja sufre 1 Punto de Daño Corporal. Recupera este Hechizo cuando reduzcas a cero los Puntos Corporales de un Monstruo.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p03",
+   "fila": 2,
+   "columna": 2,
+   "nombre": "Miedo",
+   "tipo": "hechizo",
+   "texto": "Este Hechizo hace que cualquier Monstruo se vuelva tan temeroso que sus ataques se reducen a 1 Dado de Combate. El Hechizo puede romperse en un turno posterior. El Monstruo tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p03",
+   "fila": 2,
+   "columna": 3,
+   "nombre": "Alas Oscuras",
+   "tipo": "hechizo",
+   "texto": "Lanza este Hechizo en el turno de un Monstruo después de que hayas sufrido daño. Reduce ese daño a cero e instantáneamente muévete a cualquier Casilla Desocupada que puedas ver.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p03",
+   "fila": 3,
+   "columna": 1,
+   "nombre": "Cambio de Forma",
+   "tipo": "hechizo",
+   "texto": "Cambio de Forma te otorga 1 Dado de Defensa y 1 Dado de Combate adicionales cuando atacas a un Monstruo al que estás adyacente. El Hechizo se rompe cuando la Druida sufre 1 Punto de Daño Corporal. Recupera este Hechizo cuando tus Puntos Corporales vuelvan a su número inicial.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p03",
+   "fila": 3,
+   "columna": 2,
+   "nombre": "Fuerza Vital",
+   "tipo": "hechizo",
+   "texto": "Este Hechizo puede ser lanzado sobre cualquier Héroe, incluido tú mismo. Su poder mágico cura inmediatamente hasta 4 Puntos Corporales, sin sobrepasar el número inicial de Puntos del Héroe.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p03",
+   "fila": 3,
+   "columna": 3,
+   "nombre": "Hada",
+   "tipo": "hechizo",
+   "texto": "Este Hechizo conjura un Hada que puede hacer una de las siguientes opciones: Restaurar hasta 2 Puntos Corporales perdidos a un Héroe o Buscar. El Hada revela todas las Trampas y Puertas Secretas en cualquier Habitación o Pasillo que puedas ver.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p05",
+   "fila": 1,
+   "columna": 1,
+   "nombre": "Venim",
+   "tipo": "monstruo",
+   "texto": "",
+   "precio_oro": null,
+   "cifras": {
+    "Casillas de Movimiento": 9,
+    "Dados de Ataque": 6,
+    "Dados de Defensa": 6,
+    "Puntos Corporales": 5,
+    "Puntos Mentales": 4
+   }
+  },
+  {
+   "pagina": "mythic_p05",
+   "fila": 1,
+   "columna": 2,
+   "nombre": "Fellmarak",
+   "tipo": "monstruo",
+   "texto": "",
+   "precio_oro": null,
+   "cifras": {
+    "Casillas de Movimiento": 8,
+    "Dados de Ataque": 5,
+    "Dados de Defensa": 4,
+    "Puntos Corporales": 6,
+    "Puntos Mentales": 6
+   }
+  },
+  {
+   "pagina": "mythic_p05",
+   "fila": 1,
+   "columna": 3,
+   "nombre": "Reina de Espíritus",
+   "tipo": "monstruo",
+   "texto": "",
+   "precio_oro": null,
+   "cifras": {
+    "Casillas de Movimiento": 7,
+    "Dados de Ataque": 4,
+    "Dados de Defensa": 4,
+    "Puntos Corporales": 6,
+    "Puntos Mentales": 3
+   }
+  },
+  {
+   "pagina": "mythic_p05",
+   "fila": 2,
+   "columna": 1,
+   "nombre": "Lanza de Dragón",
+   "tipo": "artefacto",
+   "texto": "Arma: Una larga Lanza mágica de fabricación Enana. Te otorga una Fuerza de Ataque de 3 Dados de Combate, ó de 4 si atacas a un Dragón. Esta arma puede usarse para atacar en diagonal. No puede ser utilizada por el Mago.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p05",
+   "fila": 2,
+   "columna": 2,
+   "nombre": "Corona de Sombras",
+   "tipo": "artefacto",
+   "texto": "Armadura: Este Casco te otorga 1 Dado de Defensa adicional y te permite ver normalmente en la Oscuridad, tanto mágica como no mágica.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p05",
+   "fila": 2,
+   "columna": 3,
+   "nombre": "Tomo de Hechicero",
+   "tipo": "artefacto",
+   "texto": "Un Héroe que puede lanzar Hechizos puede leer este Tomo y recuperar Todos sus Hechizos gastados en esta Misión. El Tomo de Hechicero solo puede ser usado una vez por Misión.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p05",
+   "fila": 3,
+   "columna": 1,
+   "nombre": "Dedo con Anillo",
+   "tipo": "artefacto",
+   "texto": "El Anillo almacena un uso del Hechizo Fuego de la Ira. Este Hechizo puede lanzarse sobre cualquier Monstruo, envolviéndolo en llamas. Causará 1 Punto de Daño Corporal, a menos que el Monstruo inmediatamente saque un 5 o un 6 con 1 Dado Rojo.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p05",
+   "fila": 3,
+   "columna": 2,
+   "nombre": "Familiar de Mago",
+   "tipo": "artefacto",
+   "texto": "El Familiar de Mago es un Ratón. El Héroe puede soltar el Ratón delante de cualquier Puerta Cerrada en cualquiera de las siguientes Misiones para recibir un mensaje telepático sobre qué Monstruos y Muebles se esconden detrás de la Puerta (si los hay). Cuando el Ratón se utiliza una vez de esta manera, se marchará.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p05",
+   "fila": 3,
+   "columna": 3,
+   "nombre": "Pergamino de Hechizo",
+   "tipo": "artefacto",
+   "texto": "Rayo Mortífero: Este Hechizo puede lanzarse en dirección horizontal, vertical o diagonal. El Rayo se desplaza en línea recta hasta que golpea una Pared o una Puerta Cerrada. Causará 2 Puntos de Daño Corporal a todos los Héroes o Monstruos que se encuentren en su camino. El Pergamino se desintegra después de utilizarse.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p07",
+   "fila": 1,
+   "columna": 1,
+   "nombre": "Orbe de Respiración Acuática",
+   "tipo": "artefacto",
+   "texto": "Este Orbe brillante azul, permite a un Héroe respirar bajo el agua. Un Héroe puede llevar más de un Orbe y puede compartirlos con otro Héroe adyacente. El Orbe pierde su encantamiento una vez que se completa la Misión.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p07",
+   "fila": 1,
+   "columna": 2,
+   "nombre": "Orbe de Respiración Acuática",
+   "tipo": "artefacto",
+   "texto": "Este Orbe brillante azul, permite a un Héroe respirar bajo el agua. Un Héroe puede llevar más de un Orbe y puede compartirlos con otro Héroe adyacente. El Orbe pierde su encantamiento una vez que se completa la Misión.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p07",
+   "fila": 1,
+   "columna": 3,
+   "nombre": "Orbe de Respiración Acuática",
+   "tipo": "artefacto",
+   "texto": "Este Orbe brillante azul, permite a un Héroe respirar bajo el agua. Un Héroe puede llevar más de un Orbe y puede compartirlos con otro Héroe adyacente. El Orbe pierde su encantamiento una vez que se completa la Misión.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p07",
+   "fila": 2,
+   "columna": 1,
+   "nombre": "Orbe de Respiración Acuática",
+   "tipo": "artefacto",
+   "texto": "Este Orbe brillante azul, permite a un Héroe respirar bajo el agua. Un Héroe puede llevar más de un Orbe y puede compartirlos con otro Héroe adyacente. El Orbe pierde su encantamiento una vez que se completa la Misión.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p07",
+   "fila": 2,
+   "columna": 2,
+   "nombre": "Vial de Ungüento Protector",
+   "tipo": "artefacto",
+   "texto": "Este Vial protege a un Héroe de los próximos 2 Puntos de Daño Corporal recibido por un Horno u otra Fuente de Calor no mágica. Cada Héroe solo puede llevar un Vial.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p07",
+   "fila": 2,
+   "columna": 3,
+   "nombre": "Vial de Ungüento Protector",
+   "tipo": "artefacto",
+   "texto": "Este Vial protege a un Héroe de los próximos 2 Puntos de Daño Corporal recibido por un Horno u otra Fuente de Calor no mágica. Cada Héroe solo puede llevar un Vial.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p07",
+   "fila": 3,
+   "columna": 1,
+   "nombre": "Vial de Ungüento Protector",
+   "tipo": "artefacto",
+   "texto": "Este Vial protege a un Héroe de los próximos 2 Puntos de Daño Corporal recibido por un Horno u otra Fuente de Calor no mágica. Cada Héroe solo puede llevar un Vial.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p07",
+   "fila": 3,
+   "columna": 2,
+   "nombre": "Vial de Ungüento Protector",
+   "tipo": "artefacto",
+   "texto": "Este Vial protege a un Héroe de los próximos 2 Puntos de Daño Corporal recibido por un Horno u otra Fuente de Calor no mágica. Cada Héroe solo puede llevar un Vial.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p07",
+   "fila": 3,
+   "columna": 3,
+   "nombre": "Aceite de Inmunidad",
+   "tipo": "artefacto",
+   "texto": "Este óleo permite a un Héroe evitar los efectos de Daño por Ácido durante una Misión completa.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p09",
+   "fila": 1,
+   "columna": 1,
+   "nombre": "Poción Élfica Curativa",
+   "tipo": "artefacto",
+   "texto": "Esta Poción de líquido verdoso con olor a hierbas restaura Todos los Puntos Corporales perdidos cuando se consume.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p09",
+   "fila": 1,
+   "columna": 2,
+   "nombre": "Poción de Curación",
+   "tipo": "equipo",
+   "texto": "Esta Poción de líquido con olor dulce restaura hasta 2 Puntos Corporales perdidos cuando se consume.",
+   "precio_oro": 200,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p09",
+   "fila": 1,
+   "columna": 3,
+   "nombre": "Poción de Curación Mayor",
+   "tipo": "equipo",
+   "texto": "Esta Poción de líquido rojizo con olor muy dulce restaura hasta 4 Puntos Corporales perdidos cuando se consume.",
+   "precio_oro": 400,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p09",
+   "fila": 2,
+   "columna": 1,
+   "nombre": "Poción de Curación Mayor",
+   "tipo": "equipo",
+   "texto": "Esta Poción de líquido rojizo con olor muy dulce restaura hasta 4 Puntos Corporales perdidos cuando se consume.",
+   "precio_oro": 400,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p09",
+   "fila": 2,
+   "columna": 2,
+   "nombre": "Poción de Curación Mayor",
+   "tipo": "equipo",
+   "texto": "Esta Poción de líquido rojizo con olor muy dulce restaura hasta 4 Puntos Corporales perdidos cuando se consume.",
+   "precio_oro": 400,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p09",
+   "fila": 2,
+   "columna": 3,
+   "nombre": "Poción de Magia",
+   "tipo": "equipo",
+   "texto": "Cuando esta Poción sea consumida por un Héroe que puede lanzar Hechizos, éste recuperará hasta Tres de los Hechizos que ya haya lanzado durante una Misión.",
+   "precio_oro": 400,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p09",
+   "fila": 3,
+   "columna": 1,
+   "nombre": "Daga",
+   "tipo": "equipo",
+   "texto": "Arma: Este afilado cuchillo te otorga una Fuerza de Ataque de 1 Dado de Combate. Una Daga también puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada.",
+   "precio_oro": 25,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p09",
+   "fila": 3,
+   "columna": 2,
+   "nombre": "Estoque",
+   "tipo": "equipo",
+   "texto": "Arma: Esta larga y delgada Espada te otorga una Fuerza de Ataque de 2 Dados de Combate y te permite atacar en diagonal. No puede ser utilizada por el Mago.",
+   "precio_oro": 250,
+   "cifras": {}
+  },
+  {
+   "pagina": "mythic_p09",
+   "fila": 3,
+   "columna": 3,
+   "nombre": "Varita",
+   "tipo": "equipo",
+   "texto": "Arma: Esta Varita te otorga una Fuerza de Ataque de 2 Dados de Combate contra cualquier Monstruo que puedas ver. Solo puede ser utilizada por la Bruja.",
+   "precio_oro": 125,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p01",
+   "fila": 1,
+   "columna": 1,
+   "nombre": "Bárbara",
+   "tipo": "heroe",
+   "texto": "",
+   "precio_oro": null,
+   "cifras": {
+    "Dados de Ataque": 3,
+    "Dados de Defensa": 2,
+    "Puntos Corporales": 8,
+    "Puntos Mentales": 2,
+    "Movimiento": "2 Dados Rojos",
+    "Arma Inicial": "Espada Ancha",
+    "Armadura Inicial": "Ninguna"
+   }
+  },
+  {
+   "pagina": "extra_p01",
+   "fila": 1,
+   "columna": 2,
+   "nombre": "Lobo",
+   "tipo": "monstruo",
+   "texto": "",
+   "precio_oro": null,
+   "cifras": {
+    "Dados de Ataque": "3*",
+    "Dados de Defensa": 2,
+    "Puntos Corporales": 5,
+    "Puntos Mentales": 1,
+    "Movimiento": 10
+   }
+  },
+  {
+   "pagina": "extra_p01",
+   "fila": 1,
+   "columna": 3,
+   "nombre": "Fimir",
+   "tipo": "monstruo",
+   "texto": "",
+   "precio_oro": null,
+   "cifras": {
+    "Casillas de Movimiento": 6,
+    "Dados de Ataque": 3,
+    "Dados de Defensa": 3,
+    "Puntos Corporales": 2,
+    "Puntos Mentales": 3
+   }
+  },
+  {
+   "pagina": "extra_p01",
+   "fila": 2,
+   "columna": 1,
+   "nombre": "Cuerno de Guerra de Mando",
+   "tipo": "artefacto",
+   "texto": "Un símbolo de liderazgo de una época olvidada, todavía tiene influencia entre aquellos que se hacen llamar guerreros. Si un Mercenario controlado por un Héroe que lleve este Cuerno de Guerra encantado sobrevive a una misión, volverá a unirse a ese Héroe a cambio de la mitad de Monedas de Oro de su tarifa normal.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p01",
+   "fila": 2,
+   "columna": 2,
+   "nombre": "Lanza de la Reina de Hielo",
+   "tipo": "artefacto",
+   "texto": "Arma: Esta Lanza enjoyada te permite atacar en diagonal con una Fuerza de Ataque de 2 Dados de Combate, o 3 si atacas a un Oso de Guerra Polar. No puede ser utilizada por el Mago.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p01",
+   "fila": 2,
+   "columna": 3,
+   "nombre": "Armadura de Hierro Frío",
+   "tipo": "artefacto",
+   "texto": "Armadura: Esta Armadura Mágica de Metal te otorga 2 Dados de Defensa adicionales y los Gremlins de Hielo no podrán robarte. Sin embargo, debido a que es tan pesada, sólo puedes tirar 1 Dado Rojo para moverte mientras la llevas puesta. Puede combinarse con el Yelmo y/o Escudo. No puede ser utilizada por el Mago.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p01",
+   "fila": 3,
+   "columna": 1,
+   "nombre": "Escudo con Pinchos",
+   "tipo": "artefacto",
+   "texto": "Armadura: Esta Armadura te otorga 1 Dado de Defensa adicional. Un Yeti no agarrará ni abrazará a un Héroe que empuñe este afilado Artefacto. No puede ser combinada con el Hacha de Batalla ni el Bastón. No puede ser utilizada por el Mago.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p01",
+   "fila": 3,
+   "columna": 2,
+   "nombre": "Llave de Cristal",
+   "tipo": "artefacto",
+   "texto": "Esta LLave de Cristal, escondida en las Catacumbas Congeladas, permite abrir la Puerta de la Sala del Trono del Poder donde se encuentra el Horror Congelado.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p01",
+   "fila": 3,
+   "columna": 3,
+   "nombre": "Anillo de Boda",
+   "tipo": "tesoro",
+   "texto": "Observas bajo tu bota un objeto brillante, encuentras un Anillo de Boda de oro, valorado en 50 Monedas de Oro. Anota el dinero en tu Hoja de Personaje. No devuelvas esta Carta al mazo.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p03",
+   "fila": 1,
+   "columna": 1,
+   "nombre": "Poción de Magia",
+   "tipo": "equipo",
+   "texto": "Cuando esta Poción sea consumida por un Héroe que puede lanzar Hechizos, éste recuperará hasta Tres de los Hechizos que ya haya lanzado durante una Misión.",
+   "precio_oro": 400,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p03",
+   "fila": 1,
+   "columna": 2,
+   "nombre": "Poción de Curación Mayor",
+   "tipo": "equipo",
+   "texto": "Esta Poción de líquido rojizo con olor muy dulce restaura hasta 4 Puntos Corporales perdidos cuando se consume.",
+   "precio_oro": 400,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p03",
+   "fila": 1,
+   "columna": 3,
+   "nombre": "Poción de Curación",
+   "tipo": "equipo",
+   "texto": "Esta Poción de líquido con olor dulce restaura hasta 2 Puntos Corporales perdidos cuando se consume.",
+   "precio_oro": 200,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p03",
+   "fila": 2,
+   "columna": 1,
+   "nombre": "Lanza",
+   "tipo": "equipo",
+   "texto": "Arma: Esta Lanza te otorga una Fuerza de Ataque de 2 Dados de combate y te permite atacar en diagonal. Puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada.",
+   "precio_oro": 300,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p03",
+   "fila": 2,
+   "columna": 2,
+   "nombre": "Lanza",
+   "tipo": "equipo",
+   "texto": "Arma: Esta Lanza te otorga una Fuerza de Ataque de 2 Dados de combate y te permite atacar en diagonal. Puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada.",
+   "precio_oro": 300,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p03",
+   "fila": 2,
+   "columna": 3,
+   "nombre": "Brazaletes de la Llama",
+   "tipo": "equipo",
+   "texto": "Armadura: Estos Brazaletes de cuero endurecido tienen símbolos de fuego grabados y huelen levemente a azufre y ceniza. Otorgan 1 Dado de Defensa adicional. Pueden combinarse con el Yelmo y/o el Escudo.",
+   "precio_oro": 550,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p03",
+   "fila": 3,
+   "columna": 1,
+   "nombre": "Escudo de Fénix",
+   "tipo": "equipo",
+   "texto": "Armadura: Este Escudo, blasonado con motivo de un Fénix, otorga 1 Dado de Defensa adicional. No puede ser combinada con el Hacha de Batalla ni el Bastón. No puede ser utilizada por el Mago.",
+   "precio_oro": 150,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p03",
+   "fila": 3,
+   "columna": 2,
+   "nombre": "Trampa de Bloque Movedizo",
+   "tipo": "tesoro",
+   "texto": "Coloca una Ficha de Trampa de Bloque Movedizo debajo de tu Figura de Héroe. Lanza 3 Dados de Combate. Por cada Calavera que saques, sufres 1 Punto de Daño Corporal. Puedes avanzar o retroceder a una Casilla vacía. La Casilla es ahora un obstáculo permanente. Con esto termina tu turno. No devuelvas esta Carta al final del mazo.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p03",
+   "fila": 3,
+   "columna": 3,
+   "nombre": "Entrada de Mina",
+   "tipo": "tesoro",
+   "texto": "Descubres una trampilla escondida que conduce a un agujero con restos de equipo de minero y un puñado de Gemas por valor de 125 Monedas de Oro. Coloca una Ficha de Mina bajo tu personaje, esta funcionará como una Trampa de Pozo. Anota el dinero en tu hoja de Personaje. No devuelvas esta Carta al mazo.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p05",
+   "fila": 1,
+   "columna": 1,
+   "nombre": "Montón de Oro",
+   "tipo": "tesoro",
+   "texto": "Escondido bajo una baldosa suelta del suelo encuentras un montón con 50 Monedas de Oro. Anota el dinero en tu Hoja de Personaje. No devuelvas esta Carta al mazo.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p05",
+   "fila": 1,
+   "columna": 2,
+   "nombre": "Trampa de Foso",
+   "tipo": "tesoro",
+   "texto": "Coloca una Ficha de Trampa de Foso en la Casilla debajo de tu Figura de Héroe. Sufres 1 Punto de Daño Corporal en la caída. Con esto termina tu turno. Devuelve esta Carta al final del mazo.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p05",
+   "fila": 1,
+   "columna": 3,
+   "nombre": "Cofre Real",
+   "tipo": "tesoro",
+   "texto": "En una esquina de la Habitación encuentras un Gran Cofre con un distintivo de la realeza que contiene 100 Monedas de Oro. Anota el dinero en tu Hoja de Personaje. No devuelvas esta Carta al mazo.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p05",
+   "fila": 2,
+   "columna": 1,
+   "nombre": "Trampa de Lanza",
+   "tipo": "tesoro",
+   "texto": "Lanza 1 Dado de Combate. Si sacas una Calavera, sufres 1 Punto de Daño Corporal. Esto termina tu turno. Si sacas un Escudo Blanco o Negro, habrás esquivado la Lanza y puedes continuar con tu turno. Devuelve esta Carta al final del mazo.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p05",
+   "fila": 2,
+   "columna": 2,
+   "nombre": "Tortilla de Patata",
+   "tipo": "tesoro",
+   "texto": "Encuentras un manjar con una nota, “No tocar, para Morcar”. Descarta esta carta para recuperar todos tus Puntos Corporales ó 2 Puntos Corporales a todos los Héroes a la vista. Después lanza 1 Dado rojo. Con 5 ó 6 ¡Morcar lo sabe!. Cada vez que aparezca un Monstruo Errante, apareceran el doble de estos.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p05",
+   "fila": 2,
+   "columna": 3,
+   "nombre": "Nada",
+   "tipo": "tesoro",
+   "texto": "A pesar de tu búsqueda minuciosa, no encuentras nada.",
+   "precio_oro": null,
+   "cifras": {}
+  },
+  {
+   "pagina": "extra_p05",
+   "fila": 3,
+   "columna": 1,
+   "nombre": "Nada",
+   "tipo": "tesoro",
+   "texto": "A pesar de tu búsqueda minuciosa, no encuentras nada.",
+   "precio_oro": null,
+   "cifras": {}
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+  "peligros": [
+    {
+      "nombre_en_libro": "Trampa de dardos venenosos",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "trampa de dardos venenosos"
+      ],
+      "misiones": [
+        "M04"
+      ],
+      "paginas": "p23",
+      "tipo_propuesto": "trampa",
+      "ambito": "sala",
+      "parecido_a_id": "trampa_cofre_proyectil",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Al buscar tesoro en la habitación D antes de que sea desactivada la trampa del cofre.",
+      "dano": {
+        "pc_fijo": 2,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Los Héroes que busquen tesoro antes de que sea desactivada la trampa perderán 2 Puntos Corporales."
+      },
+      "desactivable": "Búsqueda de trampas y desactivación antes de buscar tesoro (con herramientas o la habilidad del Enano).",
+      "saltable": "No",
+      "queda_en_tablero": "El cofre del tesoro permanece en el tablero.",
+      "reglas": [
+        "El cofre del tesoro de la habitación D está equipado con una trampa de dardos venenosos.",
+        "Los Héroes que busquen tesoro antes de que sea desactivada la trampa perderán 2 Puntos Corporales.",
+        "El cofre está repleto de huesos roídos e inservibles que entierran un frasco de Agua Milagrosa (tal y como se describe en la Armería)."
+      ],
+      "cita": "El cofre del tesoro está equipado con una trampa de dardos venenosos, los Héroes que lo busquen tesoro antes de que sea desactivada la trampa perderán 2 Puntos Corporales.",
+      "notas": "Afecta a los héroes que busquen tesoro en la habitación antes de desactivar la trampa del cofre. La cita reproduce textualmente la errata del libro ('los Héroes que lo busquen tesoro'). Pág 23 (p04.jpg), Nota D."
+    },
+    {
+      "nombre_en_libro": "Movimiento sin amenazas",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "MOVIMIENTO SIN AMENAZAS"
+      ],
+      "misiones": [
+        "M04"
+      ],
+      "paginas": "p22",
+      "tipo_propuesto": "regla_de_mision",
+      "ambito": "mision",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": false,
+      "activacion": "Cuando no hay monstruos activos en el tablero, al mover los héroes.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Regla permanente en toda la misión mientras no haya monstruos activos.",
+      "reglas": [
+        "Si no hay monstruos activos en el tablero, los héroes pueden moverse libremente.",
+        "En lugar de tirar para mover, pueden tratar cada dado de movimiento como si hubieran sacado un 4.",
+        "Si un héroe tiene 2 dados de movimiento, puede optar por moverse hasta 8 casillas.",
+        "Si su movimiento se reduce a 1 dado, puede optar por moverse hasta 4 casillas."
+      ],
+      "cita": "Si no hay monstruos activos en el tablero, los héroes pueden moverse libremente. En lugar de tirar para mover, pueden tratar cada dado de movimiento como si hubieran sacado un 4.",
+      "notas": "Mecánica de tablero introducida en esta misión para agilizar el movimiento cuando no hay amenazas en juego. Pág 22 (p03.jpg)."
+    },
+    {
+      "nombre_en_libro": "Monstruo Errante",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Monstruo Errante en esta Misión",
+        "monstruo errante"
+      ],
+      "misiones": [
+        "M04"
+      ],
+      "paginas": "p21",
+      "tipo_propuesto": "regla_de_mision",
+      "ambito": "mision",
+      "parecido_a_id": "trampa_monstruo_errante",
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Al robar una carta de tesoro de Monstruo Errante durante una búsqueda de tesoros.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": 2,
+        "defensa_permitida": true,
+        "termina_turno": false,
+        "regla_dano": "El Goblin aparece y ataca inmediatamente con 2 dados de combate (ataque estándar de Goblin)."
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "La figura del Goblin se coloca en el tablero en una casilla adyacente al héroe.",
+      "reglas": [
+        "El Monstruo Errante en esta Misión es 1 Goblin.",
+        "Los orcos y goblins en esta Misión son No-muertos con 0 Puntos Mentales; el resto de sus estadísticas no cambian."
+      ],
+      "cita": "Monstruo Errante en esta Misión*: 1 Goblin",
+      "notas": "La misión original no tenía un monstruo errante definido; el autor Doug Hopkins indicó durante la GenCon 2025 que debía ser un Goblin. En esta misión los goblins son No-muertos con 0 PM. Pág 21 (p02.jpg)."
+    }
+  ],
+  "hechizos": [
+    {
+      "nombre": "Voz lejana",
+      "misiones": [
+        "M04"
+      ],
+      "paginas": "p21",
+      "texto_literal": "",
+      "quien_lo_lanza": "Mentor",
+      "efecto_resumido": "Solo se nombra. Permite a Mentor comunicarse mentalmente a distancia con los héroes.",
+      "cita": "Un crepitar familiar en vuestra mente os indica que el buen mago, Mentor, está usando su hechizo de voz lejana para contactaros con respecto a algo importante... y probablemente urgente.",
+      "notas": "Solo se nombra en el texto introductorio y en la nota informativa de la página 21; no se imprime su texto en el libro."
+    },
+    {
+      "nombre": "Bola de Llamas",
+      "misiones": [
+        "M04"
+      ],
+      "paginas": "p23",
+      "texto_literal": "",
+      "quien_lo_lanza": "Salvoyent: El Apotecario del Terror",
+      "efecto_resumido": "Solo se nombra. Hechizo de la baraja de Magia del Terror.",
+      "cita": "Hechizos del Terror: Bola de Llamas, Miedo. (Invocar No Muertos)",
+      "notas": "Solo se nombra en el perfil del jefe Salvoyent: El Apotecario del Terror (No muerto) en la nota E de la página 23; no se imprime su texto en el libro."
+    },
+    {
+      "nombre": "Miedo",
+      "misiones": [
+        "M04"
+      ],
+      "paginas": "p23",
+      "texto_literal": "",
+      "quien_lo_lanza": "Salvoyent: El Apotecario del Terror",
+      "efecto_resumido": "Solo se nombra. Hechizo de la baraja de Magia del Terror.",
+      "cita": "Hechizos del Terror: Bola de Llamas, Miedo. (Invocar No Muertos)",
+      "notas": "Solo se nombra en el perfil del jefe Salvoyent: El Apotecario del Terror (No muerto) en la nota E de la página 23; no se imprime su texto en el libro."
+    },
+    {
+      "nombre": "Invocar No Muertos",
+      "misiones": [
+        "M04"
+      ],
+      "paginas": "p22",
+      "texto_literal": "",
+      "quien_lo_lanza": "Salvoyent (El Salvador / El Apotecario del Terror)",
+      "efecto_resumido": "Solo se nombra. Como regla opcional de mayor desafío, el Salvador puede lanzarlo inmediatamente después de colocar la habitación.",
+      "cita": "Para un mayor desafío, permite que el Salvador use el hechizo Invocar No Muertos inmediatamente después de colocar la habitación.",
+      "notas": "Solo se nombra. Se describe su uso opcional en la página 22 y aparece entre paréntesis en la lista de Hechizos del Terror de Salvoyent en la página 23."
+    }
+  ]
+}

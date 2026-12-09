@@ -1,0 +1,38 @@
+{
+ "calavera": {
+  "catalogo": "mobiliario_tesoros_elementos",
+  "miniatura_estado": "adaptada",
+  "miniatura_receta": {
+   "herramienta": "crear_miniatura.py",
+   "imagen": "imagenes/ficha_calavera.png",
+   "estilo": "elemento",
+   "w": 1,
+   "h": 1,
+   "recorte": null
+  }
+ },
+ "rata": {
+  "catalogo": "mobiliario_tesoros_elementos",
+  "miniatura_estado": "adaptada",
+  "miniatura_receta": {
+   "herramienta": "crear_miniatura.py",
+   "imagen": "imagenes/ficha_rata.png",
+   "estilo": "elemento",
+   "w": 1,
+   "h": 1,
+   "recorte": null
+  }
+ },
+ "trampa_cofre_mobiliario": {
+  "catalogo": "trampas",
+  "miniatura_estado": "adaptada",
+  "miniatura_receta": {
+   "herramienta": "crear_miniatura.py",
+   "imagen": "imagenes/ficha_trampa_cofre.png",
+   "estilo": "trampa",
+   "w": 1,
+   "h": 1,
+   "recorte": null
+  }
+ }
+}

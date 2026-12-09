@@ -1,0 +1,151 @@
+{
+ "formato": "deshero_campana",
+ "version": 1,
+ "id": "luna",
+ "titulo": "La Luna del Terror",
+ "peticion": {
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil"
+ },
+ "arco": [
+  {
+   "orden": 1,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Canales bajo Elethorn",
+   "arrastra_de": []
+  },
+  {
+   "orden": 2,
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Ciudad subterránea",
+   "arrastra_de": []
+  },
+  {
+   "orden": 3,
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Calles de Elethorn",
+   "arrastra_de": []
+  },
+  {
+   "orden": 4,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Mazmorras de Elethorn",
+   "arrastra_de": []
+  },
+  {
+   "orden": 5,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Plazas de Elethorn",
+   "arrastra_de": []
+  },
+  {
+   "orden": 6,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Túneles del Velo del Cuervo",
+   "arrastra_de": []
+  },
+  {
+   "orden": 7,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Templo de la Luna",
+   "arrastra_de": []
+  },
+  {
+   "orden": 8,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Ciudad subterránea",
+   "arrastra_de": []
+  },
+  {
+   "orden": 9,
+   "rol": "introduccion",
+   "tipo": "matar_jefe",
+   "lugar": "Palacio Real de Elethorn",
+   "arrastra_de": []
+  },
+  {
+   "orden": 10,
+   "rol": "introduccion",
+   "tipo": "matar_jefe",
+   "lugar": "Torre Arcana",
+   "arrastra_de": []
+  }
+ ],
+ "misiones": [
+  "mision_01.json",
+  "mision_02.json",
+  "mision_03.json",
+  "mision_04.json",
+  "mision_05.json",
+  "mision_06.json",
+  "mision_07.json",
+  "mision_08.json",
+  "mision_09.json",
+  "mision_10.json"
+ ],
+ "localizaciones": [
+  {
+   "orden": 1,
+   "nombre": "Los Antiguos Canales Subterráneos"
+  },
+  {
+   "orden": 2,
+   "nombre": "La Guarida de los Contrabandistas"
+  },
+  {
+   "orden": 3,
+   "nombre": "Terror bajo la Lluvia"
+  },
+  {
+   "orden": 4,
+   "nombre": "Ten amigos hasta en la Cárcel"
+  },
+  {
+   "orden": 5,
+   "nombre": "Caos en las Calles"
+  },
+  {
+   "orden": 6,
+   "nombre": "Los Túneles de la Cuadrilla Secreta"
+  },
+  {
+   "orden": 7,
+   "nombre": "El Templo Élfico de la Luna"
+  },
+  {
+   "orden": 8,
+   "nombre": "Voces del Otro Lado"
+  },
+  {
+   "orden": 9,
+   "nombre": "El Palacio Real os espera"
+  },
+  {
+   "orden": 10,
+   "nombre": "Bajo La Luna del Terror"
+  }
+ ],
+ "villano": "magrian",
+ "texto": {
+  "relato": "Elethorn se consume entre disturbios mientras una luna violeta fortalece la magia del Terror. Los Portales Espejo han sido alterados y Sir Ragnar conspira con fuerzas oscuras. Brynn, Galaden, Kehli y Syrus deberán entrar en la ciudad, ganar aliados, reunir antiguos amuletos y alcanzar la Torre Arcana antes de que la barrera entre mundos se desgarre.",
+  "epilogo": "Magrian se desvanece y el ritual queda roto. La Reina Terrellia regresa junto a su pueblo mientras la luz del amanecer desplaza el resplandor violeta. Elethorn ha sobrevivido gracias al valor de los cuatro héroes, aunque reparar sus heridas y recuperar la confianza exigirá mucho tiempo."
+ },
+ "imagenes": {
+  "portada": "escena.luna.portada",
+  "prologo": "escena.luna.consejo",
+  "epilogo": "escena.luna.epilogo"
+ }
+}

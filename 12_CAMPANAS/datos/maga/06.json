@@ -1,0 +1,209 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 6,
+  "ficha": "maga_06",
+  "historia_id": "maga_m06_los_huespedes_de_tormuk",
+  "titulo": "Los Huéspedes de Tormuk",
+  "lugar": "Castillo de Tormuk",
+  "rol": "introduccion",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Encuentra a los dos Arqueros Elfos de la Reina en el castillo de Tormuk, rompe el encantamiento quedando a solas con ellos y huye hacia el portón de salida de madera.",
+    "donde": "A1"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "poner_monstruo": {
+        "at": "Q4",
+        "kind": "tormuk"
+      }
+    }
+  ],
+  "jefe": {
+    "id": "tormuk",
+    "figura_kind": "guerrero_terror",
+    "at": "Q4",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "Z19",
+    "borde": "E"
+  },
+  "salida": {
+    "at": "A1",
+    "borde": "W"
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "abominacion",
+  "dificultad": "dificil",
+  "imagenes": {
+    "entrada": "escena.maga.m06",
+    "jefe": "escena.maga.tormuk",
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Antes de marchar hacia la ciénaga donde aguarda Sinestra, los héroes deben acudir al rescate de dos arqueros de élite de la guardia real, cuya voluntad ha sido quebrada por la nigromancia de Tormuk.",
+    "pergamino": "Sinestra ha dado un nuevo golpe. Uno de sus acólitos, el nigromante Tormuk, ha sometido con su magia a dos de los mejores Arqueros Elfos de la Reina Terrellia, obligándolos a combatir en sus filas. El conjuro se disipará en cuanto quedéis a solas con ellos. Irrumpid por la Puerta de Hierro en ese castillo en ruinas al sur del reino, liberadlos y huid hacia el umbral de madera.",
+    "notas": {
+      "A": "En la alacena esperan dos Pociones Curativas (hasta 4 Puntos Corporales cada una).",
+      "B": "Los tres cofres están protegidos por trampas: si se busca tesoro sin desactivarlas, el héroe pierde 2 Puntos Corporales por cada trampa intacta. Guardan 1000 monedas de oro para repartir y el Báculo Ancestral.",
+      "C": "Tormuk el Necromante (Mov 8, Atq 4, Def 4, PC 6, PM 6) conoce seis hechizos del Terror. Sobre la mesa hay un pergamino mágico benigno (sin maldición).",
+      "D": "Los dos Arqueros Elfos luchan contra el grupo mientras quede vivo algún otro monstruo en su sala. Al caer todos sus acompañantes, el hechizo se quiebra y pasan a luchar bajo el mando de Galaden hasta el final de la misión."
+    },
+    "reglas_especiales": "Los Arqueros Elfos atacan con 4 dados a distancia en línea de visión y con 1 dado si están adyacentes. Una vez abatidos el lobo gigante y las dos abominaciones de la sala D, los arqueros se unen a los héroes solo durante esta aventura.",
+    "cierre": "Quebrado el yugo de Tormuk y con los leales arqueros de vuelta al servicio de la Reina, la compañía abandona la fortaleza en ruinas. El camino hacia el Pantano de Gliness queda abierto."
+  },
+  "resumen": "Asalto al castillo de Tormuk el Necromante. Entre cofres con trampa y el duelo contra el brujo, liberan de su hipnosis a dos Arqueros Elfos y huyen.",
+  "momentos": [
+    {
+      "id": "m06_alacena_a",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T7",
+          "R6"
+        ]
+      },
+      "repite": false,
+      "titulo": "Pociones en la alacena",
+      "texto": "Entre tarros polvorientos de la alacena aparecen dos viales intactos de Poción Curativa, listos para restablecer fuerzas.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_curativa",
+            "pocion_curativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_cofres_b",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "P10",
+          "L8",
+          "M8",
+          "N8"
+        ]
+      },
+      "repite": false,
+      "titulo": "Los tres cofres trampa",
+      "texto": "Los tres cofres de la sala central responden con mecanismos ocultos al abrirse. A cambio del riesgo, revelan 1000 monedas de oro y el poderoso Báculo Ancestral.",
+      "mesa": "Por cada una de las tres trampas que hayas desactivado antes en el tablero, devuelve 2 Puntos Corporales al héroe.",
+      "imagen": "escena.maga.cofre_trampa",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 6,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 1000,
+          "repartir": true,
+          "objetos": [
+            "baculo_ancestral"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_tormuk_c",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "Q4",
+          "P4"
+        ]
+      },
+      "repite": false,
+      "titulo": "Tormuk el Necromante",
+      "texto": "En el salón septentrional, envuelto en llamas azuladas de nigromancia, Tormuk alza la vista desde su mesa de hechicero dispuesto a destruir a los intrusos.",
+      "mesa": "Tormuk (Mov 8, Atq 4, Def 4, PC 6, PM 6) conoce Reanimación, Invocar Lobos, Orden imperiosa, Maldición del Hombre Lobo, Espejo Mágico y Estallido Mental.",
+      "imagen": "escena.maga.tormuk",
+      "efectos": []
+    },
+    {
+      "id": "m06_pergamino_c",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "P4",
+          "Q4"
+        ]
+      },
+      "repite": false,
+      "titulo": "Pergamino de Tormuk",
+      "texto": "Sobre la mesa tallada del nigromante recoges un valioso pergamino mágico de Tesoro benigno (sin maldición), utilizable por cualquier héroe.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pergamino_hechizo_tesoro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_foso_largo",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "J4",
+          "K4"
+        ]
+      },
+      "repite": false,
+      "titulo": "La antesala vigilada",
+      "texto": "La penumbra del salón norte esconde suelo traicionero y centinelas apostados ante las cámaras interiores de Tormuk.",
+      "mesa": "Recuerda que un foso largo exige un Escudo Negro en un dado de combate (y 3 casillas de movimiento) para saltarlo a lo largo; si falla, cae y pierde 2 Puntos Corporales.",
+      "imagen": "escena.general.trampa",
+      "efectos": []
+    },
+    {
+      "id": "m06_arqueros_d",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "H2",
+          "G4",
+          "H4"
+        ]
+      },
+      "repite": false,
+      "titulo": "Arqueros bajo encantamiento",
+      "texto": "Dos Arqueros Elfos tensan sus arcos con mirada ausente junto a un lobo gigante y dos abominaciones. ¡Abatid a las bestias sin dañar a los arqueros para librarlos del hechizo!",
+      "mesa": "Al morir el lobo gigante y las dos abominaciones de esta sala, el hechizo se rompe: los arqueros vivos pasan al lado de los héroes (controlados por Galaden tras su turno) hasta salir.",
+      "imagen": "escena.maga.arquero_elfo",
+      "efectos": []
+    }
+  ],
+  "pendientes": [
+    "Los seis conjuros de Tormuk (Reanimación, Invocar Lobos, Orden imperiosa, Maldición del Hombre Lobo, Espejo Mágico y Estallido Mental) se aplican en mesa.",
+    "La liberación de los dos Arqueros Elfos en la sala D al quedar solos y su posterior control como aliados de Galaden durante esta misión se llevan en mesa."
+  ],
+  "fuente": {
+    "pdf": "LA MAGA DEL ESPEJO.pdf",
+    "paginas": "14"
+  }
+}

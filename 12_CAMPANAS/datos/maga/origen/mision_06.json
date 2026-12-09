@@ -1,0 +1,880 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_06",
+ "titulo": "Los Huéspedes de Tormuk",
+ "orden": 6,
+ "de": 10,
+ "campana_id": "maga",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8006,
+  "jefe": "tormuk",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 06",
+   "enemigos": [
+    "abominacion",
+    "arquero_elfico",
+    "esqueleto",
+    "gargola",
+    "goblin",
+    "guerrero_elfico",
+    "guerrero_terror",
+    "lobo_gigante",
+    "momia",
+    "orco",
+    "tormuk",
+    "zombi"
+   ],
+   "jefes": [
+    "tormuk"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura",
+    "tumba"
+   ],
+   "trampas": [
+    "bloque",
+    "foso",
+    "lanza",
+    "trampa_foso_largo",
+    "trampa_monstruo_errante"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 8,
+    "max": 8
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 7
+    },
+    {
+     "id": "arquero_elfico",
+     "cantidad": 2
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 5
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "goblin",
+     "cantidad": 10
+    },
+    {
+     "id": "guerrero_elfico",
+     "cantidad": 2
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 7
+    },
+    {
+     "id": "lobo_gigante",
+     "cantidad": 4
+    },
+    {
+     "id": "momia",
+     "cantidad": 4
+    },
+    {
+     "id": "orco",
+     "cantidad": 7
+    },
+    {
+     "id": "tormuk",
+     "cantidad": 1
+    },
+    {
+     "id": "zombi",
+     "cantidad": 5
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "abominacion"
+  },
+  "expansion": "maga_del_espejo"
+ },
+ "quest": {
+  "id": "mision_06",
+  "title": "Los Huéspedes de Tormuk",
+  "rock": [
+   "B2:E2",
+   "V2:Y5",
+   "A3:E4",
+   "A5:I9",
+   "A10:H10",
+   "A11:I13",
+   "R11:Y13",
+   "A14:L19",
+   "S14:Y14"
+  ],
+  "doors": [
+   {
+    "at": "O4",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "G2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J2",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Q7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "O16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z19",
+    "edge": "E",
+    "type": "open"
+   },
+   {
+    "at": "A1",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "mesa_hechicero",
+    "at": "O2",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "potro_tortura",
+    "at": "R2",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "J6",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "alacena",
+    "at": "R6",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "L8"
+   },
+   {
+    "kind": "cofre",
+    "at": "M8"
+   },
+   {
+    "kind": "cofre",
+    "at": "N8"
+   },
+   {
+    "kind": "biblioteca",
+    "at": "S9",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "mesa",
+    "at": "P15",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "tumba",
+    "at": "W15",
+    "w": 3,
+    "h": 2
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_foso_largo",
+    "at": "J4",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "foso",
+    "at": "J5"
+   },
+   {
+    "kind": "lanza",
+    "at": "K5"
+   },
+   {
+    "kind": "lanza",
+    "at": "Z8"
+   },
+   {
+    "kind": "lanza",
+    "at": "Z9"
+   },
+   {
+    "kind": "trampa_monstruo_errante",
+    "at": "Z13"
+   },
+   {
+    "kind": "bloque",
+    "at": "X19"
+   },
+   {
+    "kind": "bloque",
+    "at": "Y19"
+   }
+  ],
+  "blocked": [
+   "Z1",
+   "A2",
+   "L4",
+   "I10",
+   "M19",
+   "N19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M7",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "guerrero_terror",
+    "at": "J2"
+   },
+   {
+    "kind": "gargola",
+    "at": "K2"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "M2"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "N2"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T2"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "F3",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "kind": "abominacion",
+    "at": "G3"
+   },
+   {
+    "kind": "abominacion",
+    "at": "H3"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "K3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "U3"
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "G4"
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "H4"
+   },
+   {
+    "kind": "abominacion",
+    "at": "O4"
+   },
+   {
+    "kind": "goblin",
+    "at": "P5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "R5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T5"
+   },
+   {
+    "kind": "zombi",
+    "at": "T6"
+   },
+   {
+    "kind": "goblin",
+    "at": "V6"
+   },
+   {
+    "kind": "abominacion",
+    "at": "X6"
+   },
+   {
+    "kind": "orco",
+    "at": "O7"
+   },
+   {
+    "kind": "orco",
+    "at": "P7"
+   },
+   {
+    "kind": "zombi",
+    "at": "S7"
+   },
+   {
+    "kind": "goblin",
+    "at": "V7"
+   },
+   {
+    "kind": "goblin",
+    "at": "Y7"
+   },
+   {
+    "kind": "momia",
+    "at": "S8"
+   },
+   {
+    "kind": "momia",
+    "at": "T8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "U8"
+   },
+   {
+    "kind": "goblin",
+    "at": "V8"
+   },
+   {
+    "kind": "goblin",
+    "at": "X8"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "L9"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "M9"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "N9"
+   },
+   {
+    "kind": "abominacion",
+    "at": "W9"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "L10",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "M10",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "U10"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "V10"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "N12",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "orco",
+    "at": "O14"
+   },
+   {
+    "kind": "abominacion",
+    "at": "Q14"
+   },
+   {
+    "kind": "orco",
+    "at": "R14"
+   },
+   {
+    "kind": "goblin",
+    "at": "S15"
+   },
+   {
+    "kind": "momia",
+    "at": "V15"
+   },
+   {
+    "kind": "orco",
+    "at": "O16"
+   },
+   {
+    "kind": "goblin",
+    "at": "T16"
+   },
+   {
+    "kind": "goblin",
+    "at": "U16"
+   },
+   {
+    "kind": "momia",
+    "at": "V16"
+   },
+   {
+    "kind": "orco",
+    "at": "O17"
+   },
+   {
+    "kind": "goblin",
+    "at": "S17"
+   },
+   {
+    "kind": "zombi",
+    "at": "W17"
+   },
+   {
+    "kind": "zombi",
+    "at": "X17"
+   },
+   {
+    "kind": "abominacion",
+    "at": "P18"
+   },
+   {
+    "kind": "orco",
+    "at": "R18"
+   },
+   {
+    "kind": "zombi",
+    "at": "V18"
+   },
+   {
+    "kind": "tormuk",
+    "at": "Q4"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "D",
+    "at": "H2"
+   },
+   {
+    "letter": "C",
+    "at": "P4"
+   },
+   {
+    "letter": "A",
+    "at": "T7"
+   },
+   {
+    "letter": "B",
+    "at": "P10"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Encuentra a los dos Arqueros Elfos de la Reina en el castillo de Tormuk, rompe el encantamiento quedando a solas con ellos y huye hacia el portón de salida de madera.",
+   "donde": "A1"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "Z19",
+   "borde": "E"
+  },
+  "zonas": [
+   {
+    "letra": "D",
+    "at": "H2",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Los dos Arqueros Elfos luchan contra el grupo mientras quede vivo algún otro monstruo en su sala. "
+    },
+    "sala": "S2"
+   },
+   {
+    "letra": "C",
+    "at": "P4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Tormuk el Necromante (Mov 8, Atq 4, Def 4, PC 6, PM 6) conoce seis hechizos del Terror. "
+    },
+    "sala": "S4"
+   },
+   {
+    "letra": "A",
+    "at": "T7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En la alacena esperan dos Pociones Curativas (hasta 4 Puntos Corporales cada una)."
+    },
+    "sala": "S9"
+   },
+   {
+    "letra": "B",
+    "at": "P10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Los tres cofres están protegidos por trampas: si se busca tesoro sin desactivarlas, el héroe pierde 2 Puntos Corporales por cada trampa intacta. "
+    },
+    "sala": "S11"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 7
+   },
+   {
+    "id": "arquero_elfico",
+    "cantidad": 2
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 5
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "goblin",
+    "cantidad": 10
+   },
+   {
+    "id": "guerrero_elfico",
+    "cantidad": 2
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 7
+   },
+   {
+    "id": "lobo_gigante",
+    "cantidad": 4
+   },
+   {
+    "id": "momia",
+    "cantidad": 4
+   },
+   {
+    "id": "orco",
+    "cantidad": 7
+   },
+   {
+    "id": "tormuk",
+    "cantidad": 1
+   },
+   {
+    "id": "zombi",
+    "cantidad": 5
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "aliado_hipnotizado",
+   "cofre_trampa"
+  ],
+  "salida": {
+   "at": "A1",
+   "borde": "W"
+  },
+  "momentos": [
+   {
+    "id": "m06_alacena_a",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "T7",
+      "R6"
+     ]
+    },
+    "repite": false,
+    "titulo": "Pociones en la alacena",
+    "texto": "Entre tarros polvorientos de la alacena aparecen dos viales intactos de Poción Curativa, listos para restablecer fuerzas.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pocion_curativa",
+       "pocion_curativa"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m06_cofres_b",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "P10",
+      "L8",
+      "M8",
+      "N8"
+     ]
+    },
+    "repite": false,
+    "titulo": "Los tres cofres trampa",
+    "texto": "Los tres cofres de la sala central responden con mecanismos ocultos al abrirse. A cambio del riesgo, revelan 1000 monedas de oro y el poderoso Báculo Ancestral.",
+    "mesa": "Por cada una de las tres trampas que hayas desactivado antes en el tablero, devuelve 2 Puntos Corporales al héroe.",
+    "imagen": "escena.maga.cofre_trampa",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 6,
+      "cifra": "cuerpo",
+      "a": "heroe"
+     },
+     {
+      "tipo": "tesoro",
+      "oro": 1000,
+      "repartir": true,
+      "objetos": [
+       "baculo_ancestral"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m06_tormuk_c",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "Q4",
+      "P4"
+     ]
+    },
+    "repite": false,
+    "titulo": "Tormuk el Necromante",
+    "texto": "En el salón septentrional, envuelto en llamas azuladas de nigromancia, Tormuk alza la vista desde su mesa de hechicero dispuesto a destruir a los intrusos.",
+    "mesa": "Tormuk (Mov 8, Atq 4, Def 4, PC 6, PM 6) conoce Reanimación, Invocar Lobos, Orden imperiosa, Maldición del Hombre Lobo, Espejo Mágico y Estallido Mental.",
+    "imagen": "escena.maga.tormuk",
+    "efectos": []
+   },
+   {
+    "id": "m06_pergamino_c",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "P4",
+      "Q4"
+     ]
+    },
+    "repite": false,
+    "titulo": "Pergamino de Tormuk",
+    "texto": "Sobre la mesa tallada del nigromante recoges un valioso pergamino mágico de Tesoro benigno (sin maldición), utilizable por cualquier héroe.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pergamino_hechizo_tesoro"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m06_foso_largo",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "J4",
+      "K4"
+     ]
+    },
+    "repite": false,
+    "titulo": "La antesala vigilada",
+    "texto": "La penumbra del salón norte esconde suelo traicionero y centinelas apostados ante las cámaras interiores de Tormuk.",
+    "mesa": "Recuerda que un foso largo exige un Escudo Negro en un dado de combate (y 3 casillas de movimiento) para saltarlo a lo largo; si falla, cae y pierde 2 Puntos Corporales.",
+    "imagen": "escena.general.trampa",
+    "efectos": []
+   },
+   {
+    "id": "m06_arqueros_d",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "H2",
+      "G4",
+      "H4"
+     ]
+    },
+    "repite": false,
+    "titulo": "Arqueros bajo encantamiento",
+    "texto": "Dos Arqueros Elfos tensan sus arcos con mirada ausente junto a un lobo gigante y dos abominaciones. ¡Abatid a las bestias sin dañar a los arqueros para librarlos del hechizo!",
+    "mesa": "Al morir el lobo gigante y las dos abominaciones de esta sala, el hechizo se rompe: los arqueros vivos pasan al lado de los héroes (controlados por Galaden tras su turno) hasta salir.",
+    "imagen": "escena.maga.arquero_elfo",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.maga.m06",
+   "jefe": "escena.maga.tormuk",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "tormuk",
+   "figura": "guerrero_terror",
+   "at": "Q4",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 8,
+    "ataque": 4,
+    "defensa": 4,
+    "cuerpo": 6,
+    "mente": 6,
+    "verificado": true,
+    "fuente": "La Maga del Espejo, libro de misiones (PDF solo imagen), misión 6 «Los Huéspedes de Tormuk», p. 25, nota C; cifras leídas por agy y contrastadas con el resumen de Gemini"
+   }
+  },
+  "monstruo_errante": {
+   "id": "abominacion"
+  }
+ },
+ "texto": {
+  "historia": "Antes de marchar hacia la ciénaga donde aguarda Sinestra, los héroes deben acudir al rescate de dos arqueros de élite de la guardia real, cuya voluntad ha sido quebrada por la nigromancia de Tormuk.",
+  "pergamino": "Sinestra ha dado un nuevo golpe. Uno de sus acólitos, el nigromante Tormuk, ha sometido con su magia a dos de los mejores Arqueros Elfos de la Reina Terrellia, obligándolos a combatir en sus filas. El conjuro se disipará en cuanto quedéis a solas con ellos. Irrumpid por la Puerta de Hierro en ese castillo en ruinas al sur del reino, liberadlos y huid hacia el umbral de madera.",
+  "notas": {
+   "A": "En la alacena esperan dos Pociones Curativas (hasta 4 Puntos Corporales cada una).",
+   "B": "Los tres cofres están protegidos por trampas: si se busca tesoro sin desactivarlas, el héroe pierde 2 Puntos Corporales por cada trampa intacta. Guardan 1000 monedas de oro para repartir y el Báculo Ancestral.",
+   "C": "Tormuk el Necromante (Mov 8, Atq 4, Def 4, PC 6, PM 6) conoce seis hechizos del Terror. Sobre la mesa hay un pergamino mágico benigno (sin maldición).",
+   "D": "Los dos Arqueros Elfos luchan contra el grupo mientras quede vivo algún otro monstruo en su sala. Al caer todos sus acompañantes, el hechizo se quiebra y pasan a luchar bajo el mando de Galaden hasta el final de la misión."
+  },
+  "reglas_especiales": "Los Arqueros Elfos atacan con 4 dados a distancia en línea de visión y con 1 dado si están adyacentes. Una vez abatidos el lobo gigante y las dos abominaciones de la sala D, los arqueros se unen a los héroes solo durante esta aventura.",
+  "cierre": "Quebrado el yugo de Tormuk y con los leales arqueros de vuelta al servicio de la Reina, la compañía abandona la fortaleza en ruinas. El camino hacia el Pantano de Gliness queda abierto."
+ },
+ "avisos": [
+  "Los seis conjuros de Tormuk (Reanimación, Invocar Lobos, Orden imperiosa, Maldición del Hombre Lobo, Espejo Mágico y Estallido Mental) se aplican en mesa.",
+  "La liberación de los dos Arqueros Elfos en la sala D al quedar solos y su posterior control como aliados de Galaden durante esta misión se llevan en mesa.",
+  "miniaturas pendientes (sin fichero): tormuk, tormuk_el_necromante"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "maga_m06_los_huespedes_de_tormuk",
+  "resumen": "Asalto al castillo de Tormuk el Necromante. Entre cofres con trampa y el duelo contra el brujo, liberan de su hipnosis a dos Arqueros Elfos y huyen.",
+  "fuente": {
+   "pdf": "LA MAGA DEL ESPEJO.pdf",
+   "paginas": "14"
+  }
+ }
+}

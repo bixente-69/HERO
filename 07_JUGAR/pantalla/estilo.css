@@ -1,0 +1,1358 @@
+/* ==========================================================================
+   07_JUGAR/pantalla/estilo.css
+   Estilo visual de la pantalla de Jugar de DesHero.
+   Móvil primero (375 px), botones ≥ 44 px, sin scroll horizontal de página,
+   dos columnas desde 720 px, modo oscuro mediante prefers-color-scheme.
+   ========================================================================== */
+
+[data-jugar="raiz"] {
+  --j-fondo: #f9f8f5;
+  --j-tarjeta: #ffffff;
+  --j-texto: #1f2937;
+  --j-texto-suave: #4b5563;
+  --j-borde: #d1d5db;
+  --j-primario: #1d4ed8;
+  --j-primario-texto: #ffffff;
+  --j-destacado: #991b1b;
+  --j-boton: #991b1b;
+
+  --j-tablero-fondo: #1f3a2d;
+  --j-niebla: #374151;
+  --j-revelada: #e5e7eb;
+  --j-roca: #78350f;
+  --j-muro: #111827;
+
+  --j-heroe: #1d4ed8;
+  --j-monstruo: #b91c1c;
+  --j-aliado: #15803d;
+  --j-anillo-activa: #f59e0b;
+
+  --j-pc: #dc2626;
+  --j-pm: #2563eb;
+  --j-oro: #d97706;
+
+  --j-error-bg: #fee2e2;
+  --j-error-txt: #991b1b;
+  --j-info-bg: #dcfce7;
+  --j-info-txt: #166534;
+
+  --j-alcanzable: #d1fae5;
+  --j-alcanzable-borde: #10b981;
+  --j-elegible: #fef3c7;
+  --j-elegible-borde: #f59e0b;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--j-texto);
+  background-color: var(--j-fondo);
+  padding: 8px;
+  box-sizing: border-box;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-jugar="raiz"] {
+    --j-fondo: #111827;
+    --j-tarjeta: #1f2937;
+    --j-texto: #f3f4f6;
+    --j-texto-suave: #9ca3af;
+    --j-borde: #374151;
+    --j-primario: #60a5fa;
+    --j-primario-texto: #111827;
+    --j-destacado: #f87171;
+    --j-boton: #dc2626;
+
+    --j-tablero-fondo: #13241c;
+    --j-niebla: #18202c;
+    --j-revelada: #2d3748;
+    --j-roca: #451a03;
+    --j-muro: #030712;
+
+    --j-heroe: #3b82f6;
+    --j-monstruo: #ef4444;
+    --j-aliado: #22c55e;
+    --j-anillo-activa: #fbbf24;
+
+    --j-pc: #f87171;
+    --j-pm: #60a5fa;
+    --j-oro: #fbbf24;
+
+    --j-error-bg: #450a0a;
+    --j-error-txt: #fecaca;
+    --j-info-bg: #052e16;
+    --j-info-txt: #bbf7d0;
+
+    --j-alcanzable: #064e3b;
+    --j-alcanzable-borde: #34d399;
+    --j-elegible: #78350f;
+    --j-elegible-borde: #fbbf24;
+  }
+}
+
+/* Tipografía y encabezados */
+[data-jugar="raiz"] h1,
+[data-jugar="raiz"] h2,
+[data-jugar="raiz"] h3,
+[data-jugar="raiz"] h4 {
+  font-family: Georgia, 'Times New Roman', serif;
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: var(--j-destacado);
+}
+
+[data-jugar="raiz"] h1 {
+  font-size: 28px;
+  line-height: 32px;
+}
+
+/* Botones y controles de dedo (≥ 44 px) */
+[data-jugar="raiz"] button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1px solid var(--j-borde);
+  background-color: var(--j-tarjeta);
+  color: var(--j-texto);
+  cursor: pointer;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+[data-jugar="raiz"] button:focus-visible,
+[data-jugar="raiz"] select:focus-visible,
+[data-jugar="raiz"] input:focus-visible {
+  outline: 3px solid var(--j-primario);
+  outline-offset: 2px;
+}
+
+[data-jugar="raiz"] button:disabled,
+[data-jugar="raiz"] [data-estado="bloqueada"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+[data-jugar="raiz"] select,
+[data-jugar="raiz"] input[type="text"],
+[data-jugar="raiz"] input[type="file"] {
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  font-size: 1rem;
+  border: 1px solid var(--j-borde);
+  border-radius: 8px;
+  background-color: var(--j-tarjeta);
+  color: var(--j-texto);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+[data-jugar="raiz"] [data-cara][aria-pressed="true"],
+[data-jugar="raiz"] [data-valor][aria-pressed="true"],
+[data-jugar="raiz"] [data-opcion][aria-pressed="true"],
+[data-jugar="raiz"] [data-paquete][aria-pressed="true"],
+[data-jugar="raiz"] [data-heroe][aria-current="true"] {
+  background-color: var(--j-primario);
+  color: var(--j-primario-texto);
+  border-color: var(--j-primario);
+  font-weight: bold;
+}
+
+/* Zona de Avisos */
+[data-jugar="raiz"] [data-zona="avisos"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+}
+
+[data-jugar="raiz"] [data-zona="avisos"][hidden] {
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+}
+
+[data-jugar="raiz"] [data-zona="avisos"][data-tipo="error"] {
+  background-color: var(--j-error-bg);
+  color: var(--j-error-txt);
+  border-color: var(--j-error-txt);
+}
+
+[data-jugar="raiz"] [data-zona="avisos"][data-tipo="info"] {
+  background-color: var(--j-info-bg);
+  color: var(--j-info-txt);
+  border-color: var(--j-info-txt);
+}
+
+[data-jugar="raiz"] [data-accion="cerrar-aviso"] {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  color: inherit;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   VISTA INICIO
+   ========================================================================== */
+[data-jugar="raiz"][data-vista="inicio"] {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+[data-jugar="raiz"] [data-lista="paquetes"] {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.2rem;
+  background-color: var(--j-tarjeta);
+  border: 1px solid var(--j-borde);
+  border-radius: 12px;
+}
+
+[data-jugar="raiz"] .paquetes-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+[data-jugar="raiz"] .lista-desplegable {
+  flex: 1 1 100%;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--j-texto);
+  border: 1px solid var(--j-borde);
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] .lista-desplegable > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  color: var(--j-texto);
+  background: var(--j-fondo);
+  border-radius: 8px;
+  box-sizing: border-box;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+[data-jugar="raiz"] .lista-desplegable > summary {
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: bold;
+  list-style: none;
+}
+
+[data-jugar="raiz"] .lista-desplegable > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Flecha que dice «esto se despliega» (con display:flex el triángulo de serie desaparece). */
+[data-jugar="raiz"] .lista-desplegable > summary::after {
+  content: "▾";
+  flex: 0 0 auto;
+  font-size: 1.1rem;
+}
+
+[data-jugar="raiz"] .lista-desplegable[open] > summary::after {
+  content: "▴";
+}
+
+[data-jugar="raiz"] .lista-desplegable-contenido {
+  max-height: min(50vh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.35rem;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] .label-archivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+[data-jugar="raiz"] .inicio-modo-dados {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  background-color: var(--j-tarjeta);
+  border: 1px solid var(--j-borde);
+  border-radius: 12px;
+}
+
+[data-jugar="raiz"] [data-accion="nueva-partida"] {
+  background-color: var(--j-boton);
+  color: #ffffff;
+  border-color: var(--j-boton);
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+[data-jugar="raiz"] [data-lista="partidas"] {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.2rem;
+  background-color: var(--j-tarjeta);
+  border: 1px solid var(--j-borde);
+  border-radius: 12px;
+}
+
+[data-jugar="raiz"] .partida-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.8rem;
+  border-bottom: 1px dashed var(--j-borde);
+}
+
+[data-jugar="raiz"] .partida-item [data-partida-campo] {
+  flex: 1 1 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-jugar="raiz"] .partida-item [data-partida-campo="nombre"] { font-size: 1.05rem; }
+[data-jugar="raiz"] .partida-item [data-partida-campo="fecha"] { color: var(--j-texto-suave); }
+
+[data-jugar="raiz"] [data-zona="confirmacion-guardado"],
+[data-jugar="raiz"] [data-zona="aviso-retorno"] {
+  padding: 1rem;
+  border: 2px solid var(--j-info-txt);
+  border-radius: 10px;
+  background: var(--j-info-bg);
+  color: var(--j-info-txt);
+  overflow-wrap: anywhere;
+}
+
+[data-jugar="raiz"] [data-zona="confirmacion-guardado"] p { margin: 0 0 .5rem; }
+
+[data-jugar="raiz"] [data-zona="aviso-retorno"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+[data-jugar="raiz"] .dialogo-guardar-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 200000;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, .68);
+}
+
+[data-jugar="raiz"] [data-zona="dialogo-guardar"] {
+  width: min(100%, 480px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 1rem;
+  box-sizing: border-box;
+  border: 2px solid var(--j-borde);
+  border-radius: 14px;
+  background: var(--j-tarjeta);
+  color: var(--j-texto);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, .55);
+}
+
+[data-jugar="raiz"] [data-zona="dialogo-guardar"] [data-campo="nombre-partida"] {
+  width: 100%;
+  margin-bottom: .5rem;
+}
+
+[data-jugar="raiz"] [data-dialogo="error"] {
+  min-height: 1.5em;
+  color: var(--j-error-txt);
+  font-weight: 700;
+}
+
+[data-jugar="raiz"] [data-zona="dialogo-guardar"] button {
+  width: 100%;
+  margin-top: .5rem;
+}
+
+[data-jugar="raiz"] [data-zargon="ayuda"] {
+  margin-top: .75rem;
+  color: var(--j-texto-suave);
+}
+
+@media (max-width: 420px) {
+  [data-jugar="raiz"] [data-zona="aviso-retorno"] { align-items: stretch; flex-direction: column; }
+}
+
+/* ==========================================================================
+   VISTA PARTIDA
+   ========================================================================== */
+[data-jugar="raiz"][data-vista="partida"] {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* 1. Cabecera */
+[data-jugar="raiz"] [data-zona="cabecera"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1rem 1.2rem;
+  background-color: var(--j-tarjeta);
+  border: 1px solid var(--j-borde);
+  border-radius: 12px;
+}
+
+[data-jugar="raiz"] .cabecera-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 500;
+}
+
+[data-jugar="raiz"] [data-valor="ronda"],
+[data-jugar="raiz"] [data-valor="fase"],
+[data-jugar="raiz"] [data-valor="turno"],
+[data-jugar="raiz"] [data-valor="guardado"] {
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background-color: var(--j-fondo);
+  border: 1px solid var(--j-borde);
+}
+
+[data-jugar="raiz"] .cabecera-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* 2. Zonas de Acción */
+[data-jugar="raiz"] [data-zona="eleccion"],
+[data-jugar="raiz"] [data-zona="zargon"],
+[data-jugar="raiz"] [data-zona="fin"],
+[data-jugar="raiz"] [data-zona="preparacion"] {
+  padding: 1.2rem;
+  background-color: var(--j-tarjeta);
+  border: 1px solid var(--j-borde);
+  border-radius: 12px;
+}
+
+/* Dados (A8b: hoja inferior fija, max-height 55dvh, z-index 100000, teclas >= 52x52 px) */
+[data-jugar="raiz"] [data-zona="dados"] {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100000;
+  max-height: 55dvh;
+  overflow-y: auto;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  background-color: var(--j-tarjeta, #ffffff);
+  border: 2px solid var(--j-borde, #d1d5db);
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.5);
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 720px) {
+  [data-jugar="raiz"] [data-zona="dados"] {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(560px, 94vw);
+    bottom: 16px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+    padding: 1rem 1.2rem;
+  }
+}
+
+[data-jugar="raiz"] [data-zona="dados"] button[data-valor],
+[data-jugar="raiz"] [data-zona="dados"] button[data-cara] {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 52px;
+  height: 52px;
+  font-size: 1.15rem;
+  font-weight: bold;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] [data-zona="dados"] button[aria-pressed="true"] {
+  background-color: var(--j-primario, #1d4ed8);
+  color: #ffffff;
+  border-color: #fbbf24;
+}
+
+[data-jugar="raiz"] .etiqueta-dado {
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+[data-jugar="raiz"] .suma-dados {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: var(--j-destacado, #991b1b);
+  margin: 0.8rem 0;
+  text-align: center;
+}
+
+[data-jugar="raiz"] [data-zona="dados"] button[data-accion="aportar-tirada"] {
+  width: 100%;
+  min-height: 56px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-top: 0.8rem;
+}
+
+/* Guía de preparación desplegable */
+[data-jugar="raiz"] .guia-desplegable {
+  margin-top: 0.8rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--j-borde);
+  border-radius: 8px;
+  background-color: var(--j-fondo);
+}
+
+[data-jugar="raiz"] .guia-desplegable summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--j-destacado);
+}
+
+[data-jugar="raiz"] .guia-pasos {
+  margin: 0.6rem 0 0.2rem 1.4rem;
+  padding-left: 0;
+}
+
+/* Dados */
+[data-jugar="raiz"] .fila-dado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 0.8rem;
+  align-items: center;
+}
+
+[data-jugar="raiz"] .grupo-dados {
+  margin-bottom: 1rem;
+}
+
+[data-jugar="raiz"] [data-valor="motivo"] {
+  font-size: 0.8rem;
+  color: var(--j-destacado);
+  max-width: 220px;
+}
+
+/* Parámetro / Modo selección */
+[data-jugar="raiz"] [data-zona="parametro"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1rem;
+  margin-bottom: 1.2rem;
+  border: 2px dashed var(--j-destacado);
+  border-radius: 8px;
+  background-color: var(--j-fondo);
+}
+
+[data-jugar="raiz"] .opciones-parametro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* 3. Mapa: todo el estilo del tablero físico, celdas, muros, niebla y figuras reside en mapa.css */
+
+/* 4. Hoja del héroe */
+[data-jugar="raiz"] [data-zona="hoja"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 0.6rem 0.8rem;
+  background-color: var(--j-tarjeta);
+  border: 1px solid var(--j-borde);
+  border-radius: 12px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] [data-zona="hoja"] [data-zona="carta-compacta"] {
+  width: 100%;
+  max-width: 100%;
+  margin: 0.25rem 0;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] [data-zona="hoja"] [data-zona="carta-viva"] {
+  width: min(100%, 360px);
+  max-width: 100%;
+  margin: 0.5rem auto;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] .hoja-heroes-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+[data-jugar="raiz"] .hoja-heroes-fila {
+  max-width: 100%;
+  overflow-x: auto;
+  flex-wrap: wrap;
+}
+
+[data-jugar="raiz"] .hoja-heroes-fila .heroe-fuera {
+  opacity: .62;
+  max-width: 100%;
+  white-space: normal;
+}
+
+[data-jugar="raiz"] .barra-progreso {
+  height: 12px;
+  background-color: var(--j-borde);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 0.4rem 0;
+  width: 100%;
+}
+
+[data-jugar="raiz"] .barra-fill {
+  height: 100%;
+  transition: width 0.25s ease;
+}
+
+[data-jugar="raiz"] .pc-fill {
+  background-color: var(--j-pc);
+}
+
+[data-jugar="raiz"] .pm-fill {
+  background-color: var(--j-pm);
+}
+
+[data-jugar="raiz"] .hoja-dados,
+[data-jugar="raiz"] .hoja-otros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-weight: 500;
+}
+
+[data-jugar="raiz"] .hoja-estados-activos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+[data-jugar="raiz"] .hoja-estados-titulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--j-texto-suave);
+  opacity: 0.8;
+}
+
+[data-jugar="raiz"] .hoja-estado-activo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  border: 1px solid var(--j-borde);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  background-color: var(--j-tarjeta);
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] .hoja-estado-nombre {
+  font-weight: bold;
+}
+
+[data-jugar="raiz"] .hoja-estado-efecto {
+  color: var(--j-texto);
+}
+
+[data-jugar="raiz"] .hoja-estado-dura {
+  font-size: 0.85em;
+  opacity: 0.8;
+  color: var(--j-texto-suave);
+}
+
+[data-jugar="raiz"] .hoja-listas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+[data-jugar="raiz"] .hoja-desplegable {
+  border: 1px solid var(--j-borde);
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+
+[data-jugar="raiz"] .hoja-desplegable summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+[data-jugar="raiz"] .lista-items {
+  list-style: none;
+  padding-left: 0.5rem;
+  margin: 0.5rem 0 0 0;
+}
+
+[data-jugar="raiz"] .lista-items li {
+  padding: 0.3rem 0;
+  border-bottom: 1px dashed var(--j-borde);
+}
+
+/* 5. Registro */
+[data-jugar="raiz"] [data-zona="registro"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.2rem;
+  background-color: var(--j-tarjeta);
+  border: 1px solid var(--j-borde);
+  border-radius: 12px;
+}
+
+[data-jugar="raiz"] .registro-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+[data-jugar="raiz"] [data-zona="ultimo"] {
+  padding: 0.6rem 0.8rem;
+  background-color: var(--j-fondo);
+  border-radius: 6px;
+  font-style: italic;
+}
+
+[data-jugar="raiz"] .registro-entradas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+[data-jugar="raiz"] [data-n] {
+  padding: 0.4rem 0.6rem;
+  border-left: 3px solid var(--j-primario);
+  background-color: var(--j-fondo);
+  border-radius: 0 4px 4px 0;
+}
+
+[data-jugar="raiz"] [data-n] p {
+  margin: 0.2rem 0;
+}
+
+/* ==========================================================================
+   DISEÑO A DOS COLUMNAS (desde 720 px)
+   Escritorio ancho: el mapa es el protagonista, rompe el límite de 05_NUCLEO
+   ========================================================================== */
+@media (min-width: 720px) {
+  [data-jugar="raiz"][data-vista="partida"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) round(down, clamp(320px, 30vw, 360px), 1px);
+    column-gap: 16px;
+    row-gap: 12px;
+    align-items: start;
+    width: round(down, min(calc(100vw - 32px), 1680px), 2px);
+    max-width: round(down, min(calc(100vw - 32px), 1680px), 2px);
+    margin-left: round(down, calc(50% - min(50vw - 16px, 840px)), 1px);
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+
+  [data-jugar="raiz"] [data-zona="cabecera"],
+  [data-jugar="raiz"] .partida-cabecera {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    gap: 4px 8px;
+    border-radius: 10px;
+    margin: 0;
+    box-sizing: border-box;
+    max-height: 80px;
+    overflow: hidden;
+  }
+
+  [data-jugar="raiz"] [data-zona="cabecera"] h1,
+  [data-jugar="raiz"] .partida-cabecera h1 {
+    font-size: 20px;
+    margin: 0;
+    line-height: 24px;
+    flex: 0 0 100%;
+  }
+
+  [data-jugar="raiz"] .cabecera-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 18px;
+    flex: 1 1 auto;
+  }
+
+  [data-jugar="raiz"] .cabecera-botones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+
+  [data-jugar="raiz"] [data-zona="avisos"] {
+    grid-column: 1 / -1;
+  }
+
+  /* Zonas bloqueantes encima del mapa con el ancho completo de la raíz */
+  [data-jugar="raiz"] [data-zona="dados"],
+  [data-jugar="raiz"] [data-zona="eleccion"],
+  [data-jugar="raiz"] [data-zona="zargon"],
+  [data-jugar="raiz"] [data-zona="fin"],
+  [data-jugar="raiz"] [data-zona="preparacion"],
+  [data-jugar="raiz"] [data-zona="franja-ultimo"] {
+    grid-column: 1 / -1;
+  }
+
+  /* Mapa protagonista en columna izquierda */
+  [data-jugar="raiz"] [data-zona="mapa"] {
+    grid-column: 1;
+    grid-row: auto / span 3;
+    position: sticky;
+    top: 8px;
+    width: 100%;
+  }
+
+  /* Columna derecha: acciones, hoja y registro */
+  [data-jugar="raiz"] [data-zona="acciones"] {
+    grid-column: 2;
+  }
+
+  [data-jugar="raiz"] [data-zona="hoja"] {
+    grid-column: 2;
+  }
+
+  [data-jugar="raiz"] [data-zona="registro"] {
+    grid-column: 2;
+  }
+}
+
+
+/* Compactación móvil (cierre de A7 y A8a-r4): más cosas a la vista sin perder tamaño táctil */
+[data-jugar="raiz"] select,
+[data-jugar="raiz"] input {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 719px) {
+  [data-jugar="raiz"] {
+    overflow-x: visible;
+    padding: 2px 4px !important;
+  }
+
+  [data-jugar="raiz"][data-vista="partida"] {
+    gap: 2px !important;
+  }
+
+  /* Cabecera ultra-compacta <= 58px de alto con chips y botones en la misma fila */
+  [data-jugar="raiz"] [data-zona="cabecera"],
+  [data-jugar="raiz"] .partida-cabecera {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 2px 6px !important;
+    gap: 2px 4px !important;
+    border-radius: 6px !important;
+    margin: 0 !important;
+    margin-bottom: 2px !important;
+    box-sizing: border-box !important;
+    max-height: 58px !important;
+    overflow: hidden !important;
+  }
+
+  [data-jugar="raiz"] [data-zona="cabecera"] h1,
+  [data-jugar="raiz"] .partida-cabecera h1 {
+    font-size: 16px !important;
+    margin: 0 !important;
+    line-height: 18px !important;
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  [data-jugar="raiz"] .cabecera-meta {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 2px !important;
+    font-size: 11px !important;
+    line-height: 14px !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  [data-jugar="raiz"] .cabecera-meta [data-valor] {
+    display: inline-block !important;
+    padding: 1px 3px !important;
+    font-size: 11px !important;
+    border-radius: 3px !important;
+    line-height: 12px !important;
+    white-space: nowrap !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: 60px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    box-sizing: border-box !important;
+  }
+
+  [data-jugar="raiz"] .cabecera-botones {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 2px !important;
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+  }
+
+  [data-jugar="raiz"] .cabecera-botones button {
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    min-width: 28px !important;
+    padding: 0 4px !important;
+    font-size: 11px !important;
+    border-radius: 4px !important;
+    line-height: 32px !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Avisos compactos en móvil */
+  [data-jugar="raiz"] [data-zona="avisos"] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 2px 6px !important;
+    margin: 0 !important;
+    margin-bottom: 2px !important;
+    font-size: 12px !important;
+    line-height: 16px !important;
+    border-radius: 4px !important;
+    min-height: 0 !important;
+    max-height: 28px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  [data-jugar="raiz"] [data-accion="cerrar-aviso"] {
+    min-width: 22px !important;
+    min-height: 22px !important;
+    width: 22px !important;
+    height: 22px !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    line-height: 22px !important;
+    flex-shrink: 0 !important;
+  }
+
+  [data-jugar="raiz"] [data-zona="avisos"][hidden] {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+  }
+
+  /* Zonas bloqueantes compactas (relleno reducido encima del mapa) */
+  [data-jugar="raiz"] [data-zona="dados"],
+  [data-jugar="raiz"] [data-zona="eleccion"],
+  [data-jugar="raiz"] [data-zona="zargon"],
+  [data-jugar="raiz"] [data-zona="fin"],
+  [data-jugar="raiz"] [data-zona="preparacion"] {
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+    margin: 0 !important;
+    margin-bottom: 2px !important;
+  }
+
+  [data-jugar="raiz"] [data-zona="preparacion"] h2,
+  [data-jugar="raiz"] [data-zona="fin"] h2 {
+    font-size: 16px !important;
+    margin: 0 0 2px 0 !important;
+    line-height: 18px !important;
+  }
+
+  [data-jugar="raiz"] [data-zona="preparacion"] button[data-accion="iniciar_mision"] {
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 4px 12px !important;
+    font-size: 14px !important;
+  }
+
+  [data-jugar="raiz"] [data-zona="preparacion"] .guia-desplegable {
+    margin-top: 4px !important;
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+  }
+
+  [data-jugar="raiz"] [data-zona="hoja"] {
+    padding: 4px 6px !important;
+    gap: 8px !important;
+  }
+
+  [data-jugar="raiz"] .mapa-zona {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    gap: 4px !important;
+  }
+
+  [data-jugar="raiz"] [data-valor="motivo"] {
+    max-width: none;
+  }
+
+  [data-jugar="raiz"] .fila-dado > button {
+    flex: 1 1 0;
+    min-width: 0 !important;
+    padding-inline: 0;
+  }
+}
+
+/* A8e: selector de ficheros al importar misión */
+[data-jugar="importar"] {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 0.75rem;
+}
+
+[data-jugar="importar"] button,
+.ficheros-importar button {
+  min-height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+  max-width: 100%;
+  background-color: var(--j-tarjeta);
+  color: var(--j-texto);
+  border: 1px solid var(--j-borde);
+}
+
+/* A8j: qué misión está elegida (o qué falta para poder empezar) justo encima de «Nueva partida». */
+[data-jugar="raiz"] .mision-elegida {
+  margin: 0.25rem 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--j-borde);
+  background: var(--j-tarjeta);
+  color: var(--j-texto);
+  font-size: 0.95rem;
+}
+
+[data-jugar="raiz"] .mision-elegida[data-estado="elegida"] {
+  border-color: var(--j-primario);
+  font-weight: 600;
+}
+
+[data-jugar="raiz"] .mision-elegida[data-estado="sin-mision"] {
+  color: var(--j-texto-suave);
+}
+
+/* A8j: la preparación explica qué hacer y «Iniciar misión» es el botón principal. */
+[data-jugar="raiz"] .explica-preparacion {
+  margin: 0.25rem 0 0.6rem;
+  color: var(--j-texto);
+  font-size: 0.95rem;
+}
+
+[data-jugar="raiz"] [data-zona="preparacion"] [data-accion="iniciar_mision"] {
+  min-height: 52px;
+  padding: 0.7rem 1.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: var(--j-boton);
+  border-color: var(--j-boton);
+  color: #ffffff;
+}
+
+/* H34: Franja del último suceso */
+[data-jugar="raiz"] [data-zona="franja-ultimo"],
+[data-jugar="raiz"] .franja-ultimo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  margin-bottom: 6px;
+  background-color: var(--j-tarjeta);
+  border: 1px solid var(--j-borde);
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] .franja-ultimo-texto {
+  margin: 0;
+  flex: 1 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--j-texto);
+}
+
+[data-jugar="raiz"] [data-zona="franja-ultimo"] [data-accion="abrir-registro"] {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* A8m: zona ultimo oculta dentro del registro; la franja de arriba ya enseña lo último y la lista completa sale desplegada */
+[data-jugar="raiz"] [data-zona="registro"] [data-zona="ultimo"] {
+  display: none;
+}
+
+/* A3h · U3: Pastilla modo dados en cabecera */
+[data-jugar="raiz"] [data-zona="modo-dados"],
+.pastilla-modo-dados {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  height: auto;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background-color: var(--j-tarjeta);
+  border: 1px solid var(--j-borde);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  color: var(--j-texto);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-sizing: border-box;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-jugar="raiz"] [data-zona="modo-dados"]:hover,
+.pastilla-modo-dados:hover {
+  background-color: var(--j-fondo);
+  border-color: var(--j-primario);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+[data-jugar="raiz"] [data-zona="modo-dados"]:focus-visible,
+.pastilla-modo-dados:focus-visible {
+  outline: 3px solid var(--j-primario);
+  outline-offset: 2px;
+}
+
+[data-jugar="raiz"] [data-zona="modo-dados"]:active,
+.pastilla-modo-dados:active {
+  transform: translateY(1px);
+}
+
+[data-jugar="raiz"] [data-zona="modo-dados"]::after,
+.pastilla-modo-dados::after {
+  content: " ⇄";
+  margin-left: 0.35rem;
+  font-weight: bold;
+}
+
+.pastilla-objetivo-estado {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  max-width: min(24rem, 100%);
+  min-height: 44px;
+  padding: 5px 10px;
+  color: var(--j-texto);
+  background: var(--j-fondo);
+  border: 1px solid var(--j-borde);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.pastilla-objetivo-estado[data-cumplido="true"] {
+  color: #fff;
+  background: #267a45;
+  border-color: #1d6337;
+}
+
+.pastilla-objetivo-texto {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pastilla-objetivo-barra {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin-top: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 2px;
+}
+
+.pastilla-objetivo-barra > span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+}
+
+@media (max-width: 430px) {
+  [data-jugar="raiz"] .cabecera-meta [data-zona="objetivo-estado"] {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+/* A3h: Botón Que tire la app en hoja de dados */
+[data-jugar="raiz"] [data-accion="que-tire-la-app"],
+.btn-que-tire-la-app {
+  min-height: 44px;
+  margin-top: 8px;
+}
+
+/* A3j · Hallazgos y reparto de oro en fin de misión */
+[data-jugar="raiz"] [data-zona="hallazgos"],
+[data-jugar="raiz"] .fin-hallazgos {
+  margin: 0.8rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+[data-jugar="raiz"] .lista-hallazgos {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+[data-jugar="raiz"] .lista-hallazgos li[data-hallazgo] {
+  padding: 0.4rem 0.6rem;
+  background-color: var(--j-tarjeta);
+  border: 1px solid var(--j-borde);
+  border-radius: 6px;
+  color: var(--j-texto);
+}
+
+[data-jugar="raiz"] [data-zona="pregunta-reparto-oro"],
+[data-jugar="raiz"] .fin-pregunta-reparto {
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+[data-jugar="raiz"] .texto-pregunta-reparto {
+  font-weight: 600;
+  color: var(--j-texto);
+  margin: 0;
+}
+
+[data-jugar="raiz"] .botones-reparto-oro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+[data-jugar="raiz"] button[data-accion="reparto-oro"] {
+  min-height: 44px;
+  flex: 1 1 auto;
+  max-width: 100%;
+}
+
+[data-jugar="raiz"] button[data-accion="reparto-oro"].activo,
+[data-jugar="raiz"] button[data-accion="reparto-oro"][aria-pressed="true"] {
+  background-color: var(--j-primario);
+  color: var(--j-primario-texto);
+  border-color: var(--j-primario);
+  font-weight: bold;
+}
+
+[data-jugar="raiz"] .vista-previa-reparto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+}
+
+[data-jugar="raiz"] .linea-previsto {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--j-texto-suave);
+}
+
+[data-jugar="raiz"] [data-zona="hallazgos-repartidos"],
+[data-jugar="raiz"] .hallazgos-repartidos {
+  font-weight: 600;
+  color: var(--j-texto);
+  margin: 0.4rem 0;
+}
+

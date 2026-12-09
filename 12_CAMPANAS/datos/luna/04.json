@@ -1,0 +1,195 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 4,
+  "ficha": "luna_04",
+  "historia_id": "luna_m04_ten_amigos_hasta_en_la_carcel",
+  "titulo": "Ten amigos hasta en la Cárcel",
+  "lugar": "Mazmorras de Elethorn",
+  "rol": "introduccion",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Recuperar el equipo, liberar a cuantos prisioneros sea posible y escapar por la salida.",
+    "donde": "Z10"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "sala",
+    "at": "G12"
+  },
+  "salida": {
+    "at": "Z10",
+    "borde": "E"
+  },
+  "transporte": null,
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "guardia_magico",
+  "dificultad": "media",
+  "texto": {
+    "historia": "El grupo se deja apresar para proteger a un informante. Ithraeon arroja una llave antes de desaparecer.",
+    "pergamino": "Escapad de la celda, recuperad vuestras pertenencias y abrid el camino hacia la salida.",
+    "notas": {
+      "A": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "B": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "C": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "D": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "E": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "F": "Consulta el momento o la regla especial correspondiente a la zona F; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "X": "Consulta el momento o la regla especial correspondiente a la zona X; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "reglas_especiales": "Los héroes empiezan sin sus pertenencias. Los llaveros de guardias y sectarios abren una sola puerta marcada.",
+    "cierre": "La noche recibe a los fugitivos. Tras ellos quedan celdas abiertas y una prisión sumida en el caos."
+  },
+  "resumen": "Evasión sin equipo, búsqueda de llaves y liberación de prisioneros.",
+  "pendientes": [
+    "Cada Guardia Mágico o Sectario derrotado deja un llavero de un uso para una puerta marcada; el motor no genera botín por clase de enemigo.",
+    "Las decisiones de gastar reputación para silenciar al carcelero o conseguir el amuleto estelar se resuelven en mesa.",
+    "La palanca solo debe activarse tras buscar puertas secretas y aceptar usarla; el disparador disponible no distingue esa búsqueda, así que la pantalla explica la condición.",
+    "En D se desbloquea un mercenario; el motor no administra ese progreso.",
+    "No se visitan puestos de venta tras la misión."
+  ],
+  "fuente": {
+    "pdf": "11.1 - Luna Del Terror - Libro de Misiones.pdf",
+    "paginas": "21"
+  },
+  "imagenes": {
+    "entrada": "escena.luna.m04",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m04_despojo",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Sin armas, tras los barrotes",
+      "texto": "Los cuatro héroes despiertan en la celda sin equipo ni objetos valiosos. La puerta secreta está abierta.",
+      "mesa": "Apartad temporalmente todo el equipo. Las puertas marcadas requieren un llavero, consumido al abrirlas.",
+      "imagen": "escena.luna.m04",
+      "efectos": []
+    },
+    {
+      "id": "m04_carcelero",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "D9"
+        ]
+      },
+      "repite": false,
+      "titulo": "El carcelero os descubre",
+      "texto": "El carcelero duda un instante: vuestra fama podría evitar que dé la alarma.",
+      "mesa": "Podéis gastar una ficha de reputación para retirarlo. Si no, abre la puerta de C y activa a sus aliados.",
+      "imagen": "escena.luna.guardia",
+      "efectos": []
+    },
+    {
+      "id": "m04_equipo",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "D9"
+        ]
+      },
+      "repite": false,
+      "titulo": "Todo sigue aquí",
+      "texto": "En los armarios aparece el equipo confiscado, clasificado con fría precisión.",
+      "mesa": "Cada héroe debe registrar esta sala para recuperar todo lo que le pertenecía.",
+      "imagen": "escena.general.tesoro",
+      "efectos": []
+    },
+    {
+      "id": "m04_palanca",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "H15"
+        ]
+      },
+      "repite": false,
+      "titulo": "Una palanca oculta",
+      "texto": "Tras un falso sillar hay un mecanismo conectado a las celdas interiores.",
+      "mesa": "El efecto se aplica solo si un héroe busca puertas secretas y decide tirar de la palanca. Entregad una ficha de reputación.",
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "P14",
+              "borde": "N"
+            },
+            {
+              "at": "F19",
+              "borde": "N"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m04_manto",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "B13"
+        ]
+      },
+      "repite": false,
+      "titulo": "Una insignia conocida",
+      "texto": "Un manto gastado lleva el emblema de los Caballeros Guardianes. Sir Ragnar pasó por aquí.",
+      "mesa": null,
+      "imagen": "escena.luna.ragnar",
+      "efectos": []
+    },
+    {
+      "id": "m04_despensa",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "P16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Reservas de la prisión",
+      "texto": "La despensa esconde una fortuna y útiles para sobrevivir.",
+      "mesa": "Añadid dos pociones al azar.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 800,
+          "repartir": false,
+          "objetos": [
+            "agua_bendita",
+            "abrojos_luna"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m04_huida",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Z10"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Libres!",
+      "texto": "La puerta exterior se abre y el aire nocturno borra el hedor de las mazmorras.",
+      "mesa": null,
+      "imagen": "escena.general.victoria",
+      "efectos": []
+    }
+  ]
+}

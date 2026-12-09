@@ -1,0 +1,284 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 8,
+  "ficha": "cripta_08",
+  "historia_id": "cripta_m08_la_forja_del_rey_de_la_montana",
+  "titulo": "La Forja del Rey de la Montaña",
+  "lugar": "La Forja del Rey de la Montaña",
+  "rol": "climax",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Explorar la legendaria forja enana, reclamar la Lanza de Dragón oculta en el sarcófago y escapar por la puerta de salida al este.",
+    "donde": "P14"
+  },
+  "jefe": {
+    "id": "momia_enana",
+    "figura_kind": "momia",
+    "at": "O9",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A1",
+    "borde": "N"
+  },
+  "salida": {
+    "at": "Z13",
+    "borde": "E"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "O9",
+        "kind": "momia_enana"
+      }
+    }
+  ],
+  "imagenes": {
+    "entrada": "escena.cripta.m08",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "momia",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "Unos túneles caldeados conducen a Brynn, Galaden, Kehli y Syrus hasta la mítica Forja del Rey de la Montaña. Allí aguardan las crónicas de una antigua guerra contra los dragones y una lanza legendaria sepultada junto a la osamenta de un oso de combate.",
+    "pergamino": "Desde las Salas de la Perdición bajáis a una red de corredores tibios. Al consultar de nuevo el mapa y la traducción de Vander, comprendéis que estáis cruzando una colosal fragua subterránea rumbo a la cripta de Kedrick Gilbane. Todo enano conoce las historias sobre aquella mítica fragua del Rey de la Montaña, perdida desde la Guerra de los Dragones: ¿acaso seguirá oculta entre sus yunques alguna reliquia de aquella era?",
+    "notas": {
+      "A": "En cuanto se abra cualquiera de estas puertas, uno de los orcos lanza un alarido de guerra que hace abrirse simultáneamente todas las demás puertas de este grupo.",
+      "B": "Todos estos cofres están vacíos y armados con una trampa de dardo en la pared. Si un héroe busca tesoro antes de desarmarla, pierde 1 Punto de Cuerpo.",
+      "C": "Esta momia fue antaño un artesano enano (5 movimiento, 4 ataque, 5 defensa, 4 Cuerpo, 0 Mente).",
+      "D": "Un tomo escrito en runas enanas sobre el altar relata la forja de una gran arma matadragones y revela que fue sepultada en este taller junto a la montura de batalla de su dueño.",
+      "E": "El primer aventurero que registre esta cámara levanta la tapa del sarcófago, descubriendo los huesos de un oso enorme y la legendaria Lanza de Dragón.",
+      "F": "Al buscar puertas secretas en la estancia, la silla se desliza hacia abajo para destapar un pasadizo oculto."
+    },
+    "reglas_especiales": "Los héroes entran por la puerta de hierro del norte (A1) y salen por el este (Z13) tras recuperar la Lanza de Dragón.",
+    "cierre": "Con la Lanza de Dragón en vuestro poder y el pasadizo tras la silla franqueado, dejáis atrás las brasas de la forja ancestral dispuestos a plantar cara a Kedrick Gilbane."
+  },
+  "resumen": "Incursión en la antigua forja enana entre emboscadas sincronizadas de orcos, cofres trampa y una momia enana para rescatar la Lanza de Dragón.",
+  "pendientes": [
+    "Trampa de dardo de pared en los tres cofres B (L1 en pasillo, L6 en sala norte y H11 en sala oeste): están vacíos y restan 1 Punto de Cuerpo a quien busque tesoro antes de desarmarlos (en pasillo L1 no hay búsqueda de tesoro estándar, avisad al registrarlo en mesa)."
+  ],
+  "momentos": [
+    {
+      "id": "m08_inicio_forja",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Calor de fragua antigua",
+      "texto": "Corrientes tibias ascienden desde la oscuridad. Recordáis las leyendas que Kehli escuchó desde niña sobre la Forja del Rey de la Montaña y sus armas contra los dragones.",
+      "mesa": null,
+      "imagen": "escena.cripta.m08",
+      "efectos": []
+    },
+    {
+      "id": "m08_grito_orco_a",
+      "cuando": {
+        "tipo": "puerta",
+        "cualquiera_de": [
+          {
+            "at": "E10",
+            "borde": "N"
+          },
+          {
+            "at": "C11",
+            "borde": "N"
+          },
+          {
+            "at": "B13",
+            "borde": "W"
+          },
+          {
+            "at": "F14",
+            "borde": "W"
+          },
+          {
+            "at": "D15",
+            "borde": "N"
+          }
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Grito de alarma orco!",
+      "texto": "Al ceder la hoja de la puerta, un orco profiere un bramido atronador. De inmediato, todas las puertas cercanas se abren de par en par para rodearos.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "E10",
+              "borde": "N"
+            },
+            {
+              "at": "C11",
+              "borde": "N"
+            },
+            {
+              "at": "B13",
+              "borde": "W"
+            },
+            {
+              "at": "F14",
+              "borde": "W"
+            },
+            {
+              "at": "D15",
+              "borde": "N"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m08_cofre_corredor_b",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "L1",
+          "M1"
+        ]
+      },
+      "repite": false,
+      "titulo": "Arcón sospechoso",
+      "texto": "En la galería del norte asoma un cofre solitario bajo hendiduras sospechosas en el muro de piedra.",
+      "mesa": "Este cofre está vacío y protegido por un dardo en la pared (1 PC de daño si se registra sin desarmarlo antes).",
+      "imagen": "escena.general.trampa",
+      "efectos": []
+    },
+    {
+      "id": "m08_cofre_b_norte",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "K6"
+        ]
+      },
+      "repite": false,
+      "titulo": "Cofre vacío y trampa",
+      "texto": "Al abrir el arcón solo encontráis polvo y telarañas; un dardo silba desde un orificio oculto en la pared cercana.",
+      "mesa": "Si ningún héroe desarmó antes la trampa de dardo de este cofre, quien busca pierde 1 Punto de Cuerpo.",
+      "imagen": "escena.cripta.cofre_dardo",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m08_cofre_b_oeste",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "H12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Otro cofre señuelo",
+      "texto": "El cofre occidental también está hueco y ocultaba un mecanismo disparador en la pared.",
+      "mesa": "Si ningún héroe desarmó antes la trampa de dardo de este cofre, quien busca pierde 1 Punto de Cuerpo.",
+      "imagen": "escena.cripta.cofre_dardo",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m08_momia_enana",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "O9",
+          "O10"
+        ]
+      },
+      "repite": false,
+      "titulo": "La momia del herrero",
+      "texto": "Entre las estanterías centrales vigila un antiguo maestro forjador enano, alzado ahora como una formidable momia cubierta de placas funerarias.",
+      "mesa": "La Momia Enana combate con 5 de movimiento, 4 de ataque, 5 de defensa y 4 Puntos de Cuerpo.",
+      "imagen": "escena.general.jefe",
+      "efectos": []
+    },
+    {
+      "id": "m08_libro_altar",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "S16",
+          "S17"
+        ]
+      },
+      "repite": false,
+      "titulo": "Crónicas de la Guerra de los Dragones",
+      "texto": "Sobre el altar reposa un códice enano de cubiertas metálicas. Describe un arma forjada para abatir dragones, enterrada aquí junto a la montura de su portador.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    },
+    {
+      "id": "m08_sarcofago_lanza",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "P14"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡La Lanza de Dragón!",
+      "texto": "Deslizáis la losa del sarcófago junto a los restos de un enorme oso de combate. Bajo el polvo reluce con destellos dorados la antigua Lanza de Dragón.",
+      "mesa": "Ataca en diagonal con 3 dados (4 contra un dragón); el mago no puede usarla. Con la lanza asegurada, salid por el este.",
+      "imagen": "escena.cripta.lanza_dragon",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "lanza_dragon"
+          ]
+        },
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    },
+    {
+      "id": "m08_silla_corrediza",
+      "cuando": {
+        "tipo": "puerta",
+        "puerta": {
+          "at": "V14",
+          "borde": "W"
+        }
+      },
+      "repite": false,
+      "titulo": "La silla corrediza",
+      "texto": "Al apartar la silla de piedra de la forja se revela un paso secreto directo hacia la salida oriental.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    }
+  ],
+  "fuente": {
+    "pdf": "12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF",
+    "paginas": "11"
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 10,
+  "ficha": "cripta_10",
+  "historia_id": "cripta_m10_la_cripta_de_la_oscuridad_perpetua",
+  "titulo": "La Cripta de la Oscuridad Perpetua",
+  "lugar": "Las profundidades de la cripta",
+  "rol": "climax",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Cruzar los túneles corrosivos tras el trono, derrotar al dragón Venim en su guarida de oscuridad mágica y escapar por la puerta de salida al norte.",
+    "donde": "Q1"
+  },
+  "jefe": {
+    "id": "venim",
+    "figura_kind": "venim",
+    "at": "E4",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "Z19",
+    "borde": "S"
+  },
+  "salida": {
+    "at": "Q1",
+    "borde": "N"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "E4",
+        "kind": "venim"
+      }
+    },
+    {
+      "poner_puerta": {
+        "at": "Z3",
+        "borde": "N",
+        "tipo": "open"
+      }
+    }
+  ],
+  "imagenes": {
+    "entrada": "escena.cripta.m10",
+    "jefe": "escena.cripta.venim",
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "guerrero_terror",
+  "dificultad": "muy_dificil",
+  "texto": {
+    "historia": "Detrás del trono de Kedrick Gilbane se abre un entramado de corredores resbaladizos y pozos humeantes de ácido que desembocan en la guarida secreta del dragón Venim, envuelta en tinieblas sobrenaturales.",
+    "pergamino": "Detrás del asiento del caballero de la muerte se ocultaba un corredor secreto que conduce a túneles ausentes en el viejo mapa del gnomo. Un vapor penetrante y agrio asciende desde suelos resbaladizos y pasarelas húmedas, resecando vuestras gargantas a cada paso. Penetráis en una cripta abisal cuyo nuevo dueño aguarda envuelto en sombras: pase lo que pase, aquí se decidirá el final de vuestra aventura.",
+    "notas": {
+      "A": "Trampa resbaladiza indetectable: quien pise esta casilla se desliza hasta el punto X y concluye su movimiento (aunque en mesa conserva su acción). Si el trayecto hasta X estuviera ocupado, se detiene delante y tira 2 dados de combate por colisión. El primer registro cercano otorga dos Pociones curativas y un Aceite de inmunidad al ácido.",
+      "B": "Esta puerta está atrancada y resulta imposible abrirla.",
+      "C": "Este bloque de piedra oculta en verdad un pasadizo secreto que da entrada a la guarida del dragón Venim.",
+      "D": "Los tres cofres de la cámara guardan el tesoro acumulado por el dragón: 1.200 monedas de oro a repartir.",
+      "E": "Al salir por esta puerta culmina la campaña y se lee el epílogo.",
+      "X": "Punto al que se desliza quien active la trampa resbaladiza A."
+    },
+    "reglas_especiales": "Al abrir el acceso a la guarida del dragón resuena una carcajada entre tinieblas sobrenaturales: sin visión especial, los héroes pierden 2 dados en su primer ataque y 1 en el segundo, mientras los enemigos luchan sin trabas. Venim (9 movimiento, 6 ataque, 6 defensa, 5 Cuerpo, 4 Mente) lanza Dormir, Dominación, Miedo, Nube de Terror y su aliento ácido (como Tormenta de Fuego con daño corrosivo). Los pozos de ácido no se desarman, pero sí pueden saltarse; quien pase sobre uno tira 1 dado de combate y sufre 1 Punto de Cuerpo si sale calavera, permaneciendo el ácido en la casilla. El Aceite de inmunidad al ácido protege de todo daño ácido durante la misión. Las 1.200 monedas de oro se reparten entre los supervivientes.",
+    "cierre": "Abatido Venim en su antro de tinieblas y recogido su fabuloso tesoro, los cuatro héroes alcanzan el aire fresco por la última puerta. La amenaza de la cripta ha sido conjurada, aunque la Corona de las Sombras aún guarda inquietantes presagios."
+  },
+  "resumen": "Desenlace de la campaña en la guarida en tinieblas mágicas del dragón Venim, entre pozos de ácido, suelos resbaladizos y un botín de 1.200 monedas de oro.",
+  "pendientes": [
+    "Oscuridad mágica en la guarida de Venim (A1:L6): todo héroe sin la Corona de las Sombras sufre -2 dados de combate en su primer ataque y -1 en el segundo dentro de la guarida.",
+    "Conjuros y aliento de Venim en E4 (Dormir, Dominación, Miedo, Nube de Terror y Respirar Ácido equivalente a Tormenta de Fuego) se resuelven en la mesa.",
+    "Pozos de ácido: no se desarman, se pueden saltar y quien entre en uno tira 1 dado de combate (calavera = 1 PC, salvo quien use el Aceite de inmunidad al ácido).",
+    "Trampa resbaladiza A->X (Z10->M10): en la aplicación finaliza el turno al trasladarse (en mesa conserva su acción) y si choca contra otra figura en el trayecto se tiran 2 dados de combate.",
+    "La puerta secreta C oculta tras el bloque A7 se modela mediante traslado desde A8 hasta A6 para franquear la entrada a la guarida."
+  ],
+  "momentos": [
+    {
+      "id": "m10_sellos_inicio",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": null,
+      "texto": null,
+      "mesa": null,
+      "imagen": null,
+      "efectos": [
+        {
+          "tipo": "sellar",
+          "puertas": [
+            {
+              "at": "Q1",
+              "borde": "N"
+            }
+          ],
+          "hasta": "derrotar:E4",
+          "motivo": "El dragón Venim bloquea la retirada; debéis derrotarlo antes de escapar."
+        },
+        {
+          "tipo": "sellar",
+          "puertas": [
+            {
+              "at": "Z3",
+              "borde": "N"
+            }
+          ],
+          "hasta": null,
+          "motivo": "La puerta está completamente bloqueada y no puede abrirse."
+        }
+      ]
+    },
+    {
+      "id": "m10_inicio_cripta",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Vapores en el abismo",
+      "texto": "Un vapor corrosivo brota de pozos burbujeantes a lo largo de pasarelas húmedas. Más adelante, algo colosal aguarda oculto en la negrura.",
+      "mesa": "Los pozos de ácido no se desarman, pero pueden saltarse (1 dado al pisar: calavera = 1 PC).",
+      "imagen": "escena.cripta.m10",
+      "efectos": []
+    },
+    {
+      "id": "m10_pasillo_resbaladizo",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Z10"
+        ]
+      },
+      "repite": true,
+      "titulo": "¡Suelo resbaladizo!",
+      "texto": "Tus botas pierden agarre sobre la piedra cubierta de limo y sales despedido corredor abajo sin poder frenar hasta el otro extremo.",
+      "mesa": "Si el camino hacia M10 estaba ocupado, detente en la casilla previa y tira 2 dados de combate por colisión.",
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "M10"
+        }
+      ]
+    },
+    {
+      "id": "m10_botin_pasadizo",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "M10",
+          "L10"
+        ]
+      },
+      "repite": false,
+      "titulo": "Provisiones contra el ácido",
+      "texto": "Junto al extremo de la rampa resbaladiza rescatáis dos frascos curativos y un ungüento espeso de Aceite de inmunidad al ácido.",
+      "mesa": "El héroe que se unte el aceite evita todo daño de ácido durante el resto de la misión.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_curativa",
+            "pocion_curativa",
+            "aceite_inmunidad_acido"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10_puerta_secreta_c",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "A8"
+        ]
+      },
+      "repite": true,
+      "titulo": "Tras el sillar oculto",
+      "texto": "El bloque de piedra del pasillo gira sobre un eje escondido, abriendo la entrada secreta a la inmensa cámara del dragón.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "A6"
+        }
+      ]
+    },
+    {
+      "id": "m10_guarida_venim",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "E4",
+          "A6"
+        ]
+      },
+      "repite": false,
+      "titulo": "La guarida del dragón Venim",
+      "texto": "Una carcajada cavernosa estremece las tinieblas mágicas. Entre charcos humeantes y montañas de oro se alza el imponente dragón Venim.",
+      "mesa": "Sin la Corona de las Sombras sufrís -2 dados en el primer ataque y -1 en el segundo. Venim (5 PC, 6 atk/def) usa Dormir, Dominación, Miedo, Nube de Terror y aliento ácido.",
+      "imagen": "escena.cripta.venim",
+      "efectos": []
+    },
+    {
+      "id": "m10_venim_derrotado",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "E4"
+      },
+      "repite": false,
+      "titulo": "¡El dragón ha caído!",
+      "texto": "Con un último rugido que sacude la bóveda, Venim se desploma entre sus tesoros y la oscuridad empieza a disiparse. El camino hacia la salida norte queda expedito.",
+      "mesa": null,
+      "imagen": "escena.general.victoria",
+      "efectos": []
+    },
+    {
+      "id": "m10_tesoro_dragon",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "K5",
+          "J6",
+          "K6",
+          "L6"
+        ]
+      },
+      "repite": false,
+      "titulo": "El tesoro de Venim",
+      "texto": "Los tres cofres rebosan monedas antiguas acumuladas durante siglos: 1.200 piezas de oro para repartir entre los supervivientes.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 1200,
+          "repartir": true,
+          "objetos": []
+        }
+      ]
+    }
+  ],
+  "fuente": {
+    "pdf": "12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF",
+    "paginas": "13"
+  }
+}

@@ -1,0 +1,491 @@
+import { casillasDePieza, parseCasilla } from './coordenadas.js';
+import { clonar, figuraPorId } from './estado.js';
+import { tirarOPedir } from './turno.js';
+import { puedePasar } from '../geometria/geometria.js';
+import { casillasDelSegmento, lineaDeVision } from '../geometria/vision.js';
+import { tratarDanoRecibido } from './muerte.js';
+import { empunarArma, esArmaInicialDe, puedeEquipar } from './equipo.js';
+import {
+  estaInactiva,
+  minimoDeModificadores,
+  motivoDeModificadores,
+  valorEfectivo,
+} from './estados.js';
+
+let continuacionAtaque = null;
+
+function esHeroeOAliado(figura) {
+  return figura?.bando === 'heroe' || figura?.bando === 'aliado';
+}
+
+function efectosDe(entrada) {
+  return Array.isArray(entrada?.efectos) ? entrada.efectos : [];
+}
+
+function contieneEfecto(entrada, nombres) {
+  return efectosDe(entrada).some((efecto) => {
+    if (typeof efecto === 'string') return nombres.includes(efecto);
+    if (!efecto || typeof efecto !== 'object') return false;
+    return nombres.includes(efecto.tipo) || nombres.includes(efecto.id);
+  });
+}
+
+export function perfilArma(entrada) {
+  const perfil = {
+    diagonal: entrada?.ataca_en_diagonal === true
+      || contieneEfecto(entrada, ['diagonal', 'ataca_en_diagonal']),
+    distancia: entrada?.alcance === 'distancia'
+      || contieneEfecto(entrada, ['distancia', 'permite_ataque_a_distancia']),
+    arrojadiza: entrada?.arrojadiza === true
+      || entrada?.alcance === 'arrojadiza'
+      || entrada?.se_pierde_al_usar === true,
+    noAdyacente: entrada?.no_adyacente === true,
+    alcanceMax: typeof entrada?.alcance_max_casillas === 'number'
+      ? entrada.alcance_max_casillas
+      : null,
+  };
+  Object.defineProperties(perfil, {
+    rapido: { value: contieneEfecto(entrada, ['ataque_rapido']), enumerable: false },
+    antesDeTerminarMovimiento: { value: contieneEfecto(entrada, ['ataca_antes_de_terminar_movimiento']), enumerable: false },
+  });
+  return perfil;
+}
+
+export function encontrarPiezaEquipo(figura, id) {
+  if (!figura || !id) return null;
+  if (Array.isArray(figura.equipado) && figura.equipado.includes(id)) {
+    return { ref: id, equipado: true };
+  }
+  if (Array.isArray(figura.equipo)) {
+    const pieza = figura.equipo.find((item) => (
+      (typeof item === 'string' ? item : item?.ref ?? item?.id) === id
+    ));
+    if (pieza) return pieza;
+  }
+  return null;
+}
+
+export function armaDeAtaque(ctx, figura, accion) {
+  const solicitada = accion?.arma;
+  if (solicitada != null && solicitada !== figura?.arma) {
+    const pieza = encontrarPiezaEquipo(figura, solicitada);
+    if (!pieza) {
+      ctx.rechazar('objeto_no_poseido');
+    }
+
+    const entrada = ctx.catalogo(solicitada)
+      ?? ctx.catalogo('equipo', solicitada)
+      ?? ctx.catalogo('tesoro', solicitada)
+      ?? ctx.catalogo('artefactos', solicitada)
+      ?? ctx.catalogo('efectos_motor', solicitada);
+    const perfil = perfilArma(entrada);
+
+    const estaEquipado = (typeof pieza === 'object' && pieza.equipado === true)
+      || (Array.isArray(figura?.equipado) && figura.equipado.includes(solicitada));
+
+    const esArrojadiza = perfil.arrojadiza === true;
+
+    if (estaEquipado) {
+      return solicitada;
+    }
+
+    // Campo misión 2 (29/11/2026): un arma que se lleva encima pero no está empuñada (la espada que Galaden lleva a la espalda, la que le
+    // acaban de dar al Bárbaro) se empuña al atacar con ella, si la clase puede usarla; antes se rechazaba y el arma «no servía».
+    if (ctx.estado && puedeEquipar(ctx.estado, figura, solicitada).ok) {
+      empunarArma(ctx, figura, solicitada);
+      return solicitada;
+    }
+
+    ctx.rechazar('no_puede_equipar');
+  }
+  return solicitada ?? figura?.arma ?? null;
+}
+
+function casillasFigura(figura) {
+  if (!figura?.pos) return [];
+  return casillasDePieza(figura);
+}
+
+function paresDeCasillas(a, b) {
+  const pares = [];
+  for (const desde of casillasFigura(a)) {
+    for (const hacia of casillasFigura(b)) pares.push({ desde, hacia });
+  }
+  return pares;
+}
+
+function distanciaEntre(a, b) {
+  const pa = parseCasilla(a);
+  const pb = parseCasilla(b);
+  if (!pa || !pb) return Infinity;
+  return Math.abs(pa.c - pb.c) + Math.abs(pa.r - pb.r);
+}
+
+export function contiguas(a, b) {
+  return paresDeCasillas(a, b).some(({ desde, hacia }) => distanciaEntre(desde, hacia) === 1);
+}
+
+export function enDiagonal(a, b) {
+  return paresDeCasillas(a, b).some(({ desde, hacia }) => {
+    const pa = parseCasilla(desde);
+    const pb = parseCasilla(hacia);
+    return pa && pb && Math.abs(pa.c - pb.c) === 1 && Math.abs(pa.r - pb.r) === 1;
+  });
+}
+
+function cifraVigente(ctx, figura, rol) {
+  const nombre = rol === 'ataque_dados' || rol === 'defensa_dados'
+    ? rol
+    : `${rol}_dados`;
+  if (typeof figura?.[nombre] === 'number') return figura[nombre];
+  const base = nombre === 'ataque_dados' ? 'ataque' : 'defensa';
+  if (figura?.ref) {
+    const entrada = ctx.catalogo(figura.ref)
+      ?? ctx.catalogo('heroes', figura.ref)
+      ?? ctx.catalogo('monstruos', figura.ref)
+      ?? ctx.catalogo('efectos_motor', figura.ref);
+    const cifra = entrada?.stats?.[base] ?? entrada?.[nombre];
+    if (typeof cifra === 'number') return cifra;
+  }
+  return null;
+}
+
+export function dadosEfectivos(ctx, figura, rol) {
+  const que = rol === 'ataque_dados' || rol === 'defensa_dados'
+    ? rol
+    : `${rol}_dados`;
+  const vigente = cifraVigente(ctx, figura, que);
+  if (vigente == null) return null;
+  if (que === 'ataque_dados' && estaInactiva(ctx.estado, figura)) {
+    ctx.rechazar('no_permitido_a_figura');
+  }
+
+  const porEstado = Math.max(
+    0,
+    Math.trunc(valorEfectivo(ctx.estado, figura, que, vigente))
+  );
+  if (porEstado < vigente) {
+    ctx.emitir({
+      tipo: 'penalizacion_aplicada',
+      figura: figura.id,
+      que,
+      delta: porEstado - vigente,
+      motivo: motivoDeModificadores(ctx.estado, figura, que),
+      minimo: minimoDeModificadores(ctx.estado, figura, que),
+    });
+  }
+  // con cifra 0 no hay nada que reducir: ni penalización ni evento (A3c §2)
+  if (figura.en_foso !== true || porEstado < 1) return porEstado;
+
+  const minimo = esHeroeOAliado(figura) ? 1 : 0;
+  const efectivo = Math.max(minimo, porEstado - 1);
+  const evento = {
+    tipo: 'penalizacion_aplicada',
+    figura: figura.id,
+    que,
+    delta: efectivo - porEstado,
+    motivo: 'foso',
+  };
+  if (esHeroeOAliado(figura)) evento.minimo = minimo;
+  ctx.emitir(evento);
+  return efectivo;
+}
+
+export function dadosAtaquePorModalidad(ctx, figura, modalidad) {
+  // Campo misión 3 (29/11/2026): las cifras por modalidad de la carta (Galaden: 2 a distancia con SU arco) valen con el arma inicial;
+  // con un arma comprada que trae su cifra (Ballesta: 3) manda la del arma, ya puesta en ataque_dados por recalcularDados.
+  const entradaArma = figura?.arma ? (ctx?.catalogo?.('equipo', figura.arma) ?? ctx?.catalogo?.(figura.arma) ?? null) : null;
+  if (entradaArma && typeof entradaArma.ataque_dados === 'number' && entradaArma.ataque_dados > 0 && !esArmaInicialDe(entradaArma, figura)
+    && figura?.base && Number.isInteger(figura.base.pc_max)) {
+    return dadosEfectivos(ctx, figura, 'ataque');
+  }
+  const base = figura?.ataque_por_modalidad?.[modalidad];
+  if (typeof base !== 'number') return dadosEfectivos(ctx, figura, 'ataque');
+  return dadosEfectivos(ctx, { ...figura, ataque_dados: base }, 'ataque');
+}
+
+function parejasOrtogonales(a, b) {
+  return paresDeCasillas(a, b).filter(({ desde, hacia }) => distanciaEntre(desde, hacia) === 1);
+}
+
+function parejasDiagonales(a, b) {
+  return paresDeCasillas(a, b).filter(({ desde, hacia }) => {
+    const pa = parseCasilla(desde);
+    const pb = parseCasilla(hacia);
+    return pa && pb && Math.abs(pa.c - pb.c) === 1 && Math.abs(pa.r - pb.r) === 1;
+  });
+}
+
+function piezaOcupaCasilla(pieza, casilla) {
+  return pieza?.pos != null && casillasDePieza(pieza).includes(casilla);
+}
+
+function obstaculoAdicionalEnSegmento(estado, desde, hacia, atacante) {
+  const interiores = casillasDelSegmento(desde, hacia)
+    .filter((casilla) => casilla !== desde && casilla !== hacia);
+  return interiores.some((casilla) => (
+    // R1 cambiada el 29/11/2026 (campo misión 3): un mueble BAJO (mesa, cofre…) no corta las flechas; uno alto (alacena, biblioteca…) sí,
+    // igual que para la línea de visión de los hechizos. Antes cualquier mueble las cortaba y Galaden no podía disparar por encima de una mesa.
+    (estado.tablero?.muebles ?? []).some((mueble) => mueble?.altura !== 'bajo' && piezaOcupaCasilla(mueble, casilla))
+    || (estado.tablero?.casillas_bloqueadas ?? []).some(
+      (bloqueada) => piezaOcupaCasilla(bloqueada, casilla)
+    )
+    || (estado.figuras ?? []).some((figura) => figura?.id !== atacante?.id
+      && figura?.vivo !== false && piezaOcupaCasilla(figura, casilla)
+      && (figura.bando === atacante?.bando
+        || (esHeroeOAliado(figura) && esHeroeOAliado(atacante))))
+  ));
+}
+
+function modalidadDeducida(atacante, objetivo, perfil) {
+  if (contiguas(atacante, objetivo)) return 'cuerpo_a_cuerpo';
+  if (perfil.diagonal && enDiagonal(atacante, objetivo)) return 'diagonal';
+  if (perfil.distancia || perfil.arrojadiza) return 'distancia';
+  return null;
+}
+
+export function evaluarAlcanceAtaque(
+  estado,
+  atacante,
+  objetivo,
+  entradaArma,
+  modalidadSolicitada
+) {
+  const perfil = perfilArma(entradaArma);
+  const modalidad = modalidadSolicitada ?? modalidadDeducida(atacante, objetivo, perfil);
+
+  if (atacante?.bando === 'monstruo' && modalidad !== 'cuerpo_a_cuerpo') {
+    return { ok: false, motivo: 'no_adyacente', modalidad };
+  }
+
+  if (modalidad === 'cuerpo_a_cuerpo') {
+    if (perfil.noAdyacente) return { ok: false, motivo: 'no_adyacente', modalidad };
+    const pareja = parejasOrtogonales(atacante, objetivo).find(({ desde, hacia }) => (
+      puedePasar(estado, desde, hacia, { figuras: false }).permitido
+    ));
+    if (!pareja) return { ok: false, motivo: 'no_adyacente', modalidad };
+    return { ok: true, modalidad, ...pareja };
+  }
+
+  if (modalidad === 'diagonal') {
+    const pareja = perfil.diagonal ? parejasDiagonales(atacante, objetivo)[0] : null;
+    if (!pareja) return { ok: false, motivo: 'no_adyacente', modalidad };
+    return { ok: true, modalidad, ...pareja };
+  }
+
+  if (modalidad !== 'distancia') {
+    return { ok: false, motivo: 'no_adyacente', modalidad };
+  }
+  if (!perfil.distancia && !perfil.arrojadiza) {
+    return { ok: false, motivo: 'fuera_de_alcance', modalidad };
+  }
+  if (perfil.noAdyacente && (contiguas(atacante, objetivo) || enDiagonal(atacante, objetivo))) {
+    return { ok: false, motivo: 'no_adyacente', modalidad };
+  }
+
+  let parejas = paresDeCasillas(atacante, objetivo);
+  if (perfil.alcanceMax != null) {
+    parejas = parejas.filter(({ desde, hacia }) => (
+      distanciaEntre(desde, hacia) <= perfil.alcanceMax
+    ));
+    if (parejas.length === 0) {
+      return { ok: false, motivo: 'fuera_de_alcance', modalidad };
+    }
+  }
+
+  for (const pareja of parejas) {
+    const vision = lineaDeVision(estado, pareja.desde, pareja.hacia, { ignorarFiguras: true });
+    if (!vision.visible) continue;
+    if (obstaculoAdicionalEnSegmento(estado, pareja.desde, pareja.hacia, atacante)) continue;
+    return {
+      ok: true,
+      modalidad,
+      desde: pareja.desde,
+      hacia: pareja.hacia,
+      visibilidad: {
+        tipo: 'visibilidad_calculada',
+        desde: pareja.desde,
+        hacia: pareja.hacia,
+        visible: true,
+        bloqueado_por: 'ninguno',
+      },
+    };
+  }
+  return { ok: false, motivo: 'sin_linea_de_vision', modalidad };
+}
+
+function contar(dados, resultado) {
+  return (dados ?? []).filter(
+    (dado) => dado?.dado === 'combate' && dado.resultado === resultado
+  ).length;
+}
+
+function contextoPendiente(contexto) {
+  const copia = {
+    atacante: contexto.atacante,
+    objetivo: contexto.objetivo,
+    arma: contexto.arma ?? null,
+    modalidad: contexto.modalidad,
+    origen: contexto.origen,
+    dadosAtaque: contexto.dadosAtaque,
+    dadosDefensa: contexto.dadosDefensa,
+    golpes: contexto.golpes ?? 0,
+  };
+  if (contexto.continuar !== undefined) copia.continuar = clonar(contexto.continuar);
+  return copia;
+}
+
+function resolverAtaque(ctx, contexto, dados) {
+  const atacante = figuraPorId(ctx.estado, contexto.atacante);
+  const objetivo = figuraPorId(ctx.estado, contexto.objetivo);
+  if (!atacante || !objetivo) ctx.rechazar('no_encontrado');
+
+  contexto.golpes = contar(dados, 'calavera');
+  if (contexto.golpes === 0) {
+    ctx.emitir({
+      tipo: 'ataque_resuelto',
+      actor: atacante.id,
+      objetivo: objetivo.id,
+      golpes: 0,
+      escudos: 0,
+      dano: 0,
+    });
+    finalizarAtaque(ctx, contexto);
+    return { suspendido: false };
+  }
+
+  if (contexto.dadosDefensa === 0) return resolverDefensa(ctx, contexto, []);
+  const tirada = tirarOPedir(ctx, {
+    actor: objetivo.id,
+    para: 'defensa',
+    dados: { combate: contexto.dadosDefensa },
+    contexto: contextoPendiente(contexto),
+  });
+  if (tirada == null) return { suspendido: true };
+  return resolverDefensa(ctx, contexto, tirada.dados);
+}
+
+function resolverDefensa(ctx, contexto, dados) {
+  const atacante = figuraPorId(ctx.estado, contexto.atacante);
+  const objetivo = figuraPorId(ctx.estado, contexto.objetivo);
+  if (!atacante || !objetivo) ctx.rechazar('no_encontrado');
+
+  const caraEscudo = esHeroeOAliado(objetivo) ? 'escudo_blanco' : 'escudo_negro';
+  const escudos = contar(dados, caraEscudo);
+  const dano = Math.max(0, contexto.golpes - escudos);
+  ctx.emitir({
+    tipo: 'ataque_resuelto',
+    actor: atacante.id,
+    objetivo: objetivo.id,
+    golpes: contexto.golpes,
+    escudos,
+    dano,
+  });
+  aplicarDanoDeAtaque(ctx, objetivo, atacante, dano);
+  finalizarAtaque(ctx, contexto);
+  return { suspendido: false };
+}
+
+export function iniciarAtaque(ctx, atacante, objetivo, opciones = {}) {
+  const contexto = {
+    atacante: atacante.id,
+    objetivo: objetivo.id,
+    arma: opciones.arma ?? null,
+    modalidad: opciones.modalidad,
+    origen: opciones.origen ?? 'normal',
+    dadosAtaque: opciones.dadosAtaque,
+    dadosDefensa: opciones.dadosDefensa,
+    golpes: 0,
+  };
+  if (opciones.continuar !== undefined) contexto.continuar = clonar(opciones.continuar);
+
+  const declarado = {
+    tipo: 'ataque_declarado',
+    actor: atacante.id,
+    objetivo: objetivo.id,
+    modalidad: contexto.modalidad,
+    dados_ataque: contexto.dadosAtaque,
+  };
+  if (contexto.arma != null) declarado.arma = contexto.arma;
+  ctx.emitir(declarado);
+
+  if (contexto.dadosAtaque === 0) return resolverAtaque(ctx, contexto, []);
+  const tirada = tirarOPedir(ctx, {
+    actor: atacante.id,
+    para: 'ataque',
+    dados: { combate: contexto.dadosAtaque },
+    aportadas: opciones.tiradas,
+    contexto: contextoPendiente(contexto),
+  });
+  if (tirada == null) return { suspendido: true };
+  return resolverAtaque(ctx, contexto, tirada.dados);
+}
+
+export function reanudarAtaque(ctx, pendiente, dados) {
+  const contexto = clonar(pendiente?.contexto ?? {});
+  if (pendiente?.para === 'ataque') return resolverAtaque(ctx, contexto, dados);
+  if (pendiente?.para === 'defensa') return resolverDefensa(ctx, contexto, dados);
+  ctx.rechazar('objetivo_invalido');
+}
+
+export function aplicarDanoDeAtaque(ctx, objetivo, atacante, dano) {
+  const pcAntes = typeof objetivo.pc === 'number' ? objetivo.pc : 0;
+  const cantidad = Math.min(Math.max(0, dano), pcAntes);
+  if (cantidad > 0) {
+    objetivo.pc = pcAntes - cantidad;
+    const evento = {
+      tipo: 'dano_infligido',
+      figura: objetivo.id,
+      cantidad,
+      origen: 'ataque',
+      pc_antes: pcAntes,
+      pc_despues: objetivo.pc,
+    };
+    if (typeof atacante?.ref === 'string' && atacante.ref.length > 0) evento.fuente = atacante.ref;
+    ctx.emitir(evento);
+
+    if (
+      objetivo.bando === 'monstruo'
+      && typeof objetivo.pc_max === 'number'
+      && objetivo.pc_max > 1
+      && objetivo.pc > 0
+      && objetivo.vivo !== false
+    ) {
+      objetivo.fichas_calavera = objetivo.pc_max - objetivo.pc;
+      ctx.emitir({
+        tipo: 'ficha_calavera_colocada',
+        figura: objetivo.id,
+        total: objetivo.fichas_calavera,
+      });
+    }
+  }
+  tratarDanoRecibido(ctx, objetivo, { origen: 'ataque', atacante: atacante.id });
+  return cantidad;
+}
+
+export function registrarContinuacionAtaque(fn) {
+  continuacionAtaque = typeof fn === 'function' ? fn : null;
+}
+
+export function finalizarAtaque(ctx, contexto) {
+  if (ctx.estado.turno?.contraataque_de != null) {
+    ctx.estado.turno.actor = ctx.estado.turno.contraataque_de;
+    delete ctx.estado.turno.contraataque_de;
+  }
+  if (contexto?.origen === 'normal') {
+    const atacante = figuraPorId(ctx.estado, contexto.atacante);
+    const entrada = contexto.arma == null ? null : ctx.catalogo(contexto.arma);
+    if (atacante?.vivo !== false && perfilArma(entrada).rapido) {
+      ctx.estado.turno.ataque_adicional = { actor: atacante.id, origen: 'ataque_rapido', objetivos_permitidos: 'cualquiera', arma: contexto.arma, dados: contexto.dadosAtaque };
+      ctx.emitir({ tipo: 'ataque_adicional_concedido', actor: atacante.id, origen: 'ataque_rapido' });
+    }
+  }
+  if (contexto?.continuar === undefined) return;
+  if (ctx.estado.pendiente != null) {
+    if (!ctx.estado.pendiente.contexto) ctx.estado.pendiente.contexto = {};
+    ctx.estado.pendiente.contexto.continuar = clonar(contexto.continuar);
+    return;
+  }
+  if (continuacionAtaque) continuacionAtaque(ctx, clonar(contexto.continuar));
+}
+

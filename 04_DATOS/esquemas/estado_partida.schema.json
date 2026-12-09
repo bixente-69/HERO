@@ -1,0 +1,224 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://deshero.local/esquemas/estado_partida.schema.json",
+ "title": "estado_partida",
+ "description": "Todo lo que el motor necesita para aplicar(estado, accion). Serializable en JSON; la semilla va dentro (rng). Raíz = estado mínimo (los casos de prueba y las partidas en preparación solo traen lo necesario; lo que falta toma el valor por defecto de CONTRATOS.md). #/$defs/completo = el estado que EMITE el motor (todas las secciones presentes).",
+ "type": "object",
+ "required": ["formato", "version", "figuras", "turno"],
+ "properties": {
+  "formato": {"const": "deshero_estado"},
+  "version": {"const": 1},
+  "sistema": {"$ref": "comun.schema.json#/$defs/sistema"},
+  "ajustes": {"$ref": "#/$defs/ajustes"},
+  "rng": {"$ref": "#/$defs/rng"},
+  "mision": {"$ref": "#/$defs/mision"},
+  "datos": {"$ref": "#/$defs/datos"},
+  "tablero": {"$ref": "#/$defs/tablero"},
+  "figuras": {"type": "array", "items": {"$ref": "#/$defs/figura"}},
+  "turno": {"$ref": "#/$defs/turno"},
+  "pendiente": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/pendiente"}]},
+  "mazos": {"$ref": "#/$defs/mazos"},
+  "exploraciones": {"type": "array", "items": {"type": "object", "required": ["heroe", "habitacion", "tipo"], "properties": {"heroe": {"$ref": "comun.schema.json#/$defs/id_local"}, "habitacion": {"$ref": "comun.schema.json#/$defs/id_sala"}, "tipo": {"enum": ["tesoro", "trampas", "puertas_secretas"]}}, "additionalProperties": false}},
+  "fin": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/fin"}]}
+ },
+ "additionalProperties": false,
+ "$defs": {
+  "completo": {"allOf": [{"$ref": "#"}, {"required": ["sistema", "ajustes", "rng", "mision", "datos", "tablero", "figuras", "turno", "pendiente", "mazos", "exploraciones", "fin"]}]},
+  "ajustes": {
+   "type": "object",
+   "properties": {
+    "dados_heroes": {"enum": ["mesa", "app"], "description": "mesa: los dados de los héroes se teclean (tirada_pedida → aportar_tirada); app: los tira la semilla."},
+    "zargon_auto": {"type": "boolean"},
+    "zargon_persigue_tras_atacar": {"type": "boolean", "description": "ZARGON-23: tras atacar, el monstruo con movimiento sin gastar se acerca."},
+    "reglas_casa": {"type": "object", "additionalProperties": {"type": "boolean"}}
+   },
+   "additionalProperties": {"type": ["boolean", "string", "integer"]}
+  },
+  "rng": {
+   "type": "object",
+   "required": ["semilla"],
+   "properties": {
+    "semilla": {"type": "integer"},
+    "contador": {"type": "integer", "minimum": 0, "description": "Cuántos números ha sacado ya el generador."},
+    "forzadas": {"type": "object", "properties": {"combate": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/cara_combate"}}, "movimiento": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 6}}}, "additionalProperties": false, "description": "Colas de dados forzados (pruebas): se consumen en orden antes de usar la semilla."}
+   },
+   "additionalProperties": false
+  },
+  "objetivo_mision": {
+   "type": "object",
+   "properties": {
+    "id": {"$ref": "comun.schema.json#/$defs/id_local"},
+    "tipo": {"type": "string", "minLength": 1},
+    "descripcion": {"type": "string"},
+    "donde": {"$ref": "comun.schema.json#/$defs/coordenada"},
+    "cumplido": {"type": "boolean"},
+    "monstruos": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}},
+    "transporte": {"type": "object", "description": "Piezas que la misión manda llevar (p. ej. arcones a la escalera). Ver 03_MOTOR/nucleo/carga.js.", "required": ["pieza"], "properties": {"pieza": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "nombre": {"type": "string"}, "nombre_plural": {"type": "string"}, "cantidad": {"type": "integer", "minimum": 1}, "destino": {"enum": ["escalera"]}, "dados_movimiento": {"type": "integer", "minimum": 0}, "sin_oro": {"type": "boolean"}}, "additionalProperties": false},
+    "cogidas": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}},
+    "entregadas": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}},
+    "progreso": {"type": "object", "required": ["hecho", "total"], "properties": {"hecho": {"type": "integer", "minimum": 0}, "total": {"type": "integer", "minimum": 0}, "distancia": {"type": "integer", "minimum": 0}}, "additionalProperties": false}
+   },
+   "additionalProperties": false
+  },
+  "mision": {
+   "type": "object",
+   "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "titulo": {"type": ["string", "null"]},
+    "estado": {"enum": ["preparacion", "en_curso", "ganada", "perdida", "abandonada"]},
+    "inicio": {"type": "object", "required": ["modo", "at"], "properties": {"modo": {"enum": ["escalera", "sala", "entrada"]}, "at": {"$ref": "comun.schema.json#/$defs/coordenada"}, "borde": {"$ref": "comun.schema.json#/$defs/direccion"}}, "additionalProperties": false},
+    "objetivo": {"$ref": "#/$defs/objetivo_mision"},
+    "secundarios": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/objetivo_mision"}, {"required": ["id"]}]}},
+    "momentos": {"type": "array", "items": {"type": "object"}},
+    "momentos_hechos": {"type": "array", "items": {"type": "string"}},
+    "fin_al_cumplir": {"type": "boolean"},
+    "avances": {"type": "array", "items": {"type": "object"}}, "momentos_dentro": {"type": "object"}
+   },
+   "additionalProperties": false
+  },
+  "datos": {
+   "type": "object",
+   "properties": {
+    "geometria": {"$ref": "comun.schema.json#/$defs/geometria"},
+    "catalogo": {"$ref": "comun.schema.json#/$defs/catalogo_extracto"},
+    "textos": {
+     "type": "object",
+     "properties": {
+      "historia": {"type": ["string", "null"]},
+      "pergamino": {"type": ["string", "null"]},
+      "notas": {"type": "object", "additionalProperties": {"type": ["string", "null"]}},
+      "reglas_especiales": {"type": ["string", "null"]},
+      "cierre": {"type": ["string", "null"]}
+     },
+     "additionalProperties": false,
+     "description": "Textos del paquete (`texto`), copiados por nuevaPartida: el pergamino se lee al iniciar la misión y las notas al entrar en cada zona (A3e: cierra los huecos A3a-5 y A7-4)."
+    },
+    "recompensa": {
+     "type": "object",
+     "properties": {
+      "oro": {"type": "integer", "minimum": 0},
+      "objetos": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_catalogo"}},
+      "arrastra": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_catalogo"}}
+     },
+     "description": "`plan.recompensa` del paquete (solo si la misión la trae; si no, la clave no existe). Sobre ella `cerrar_mision` calcula la recompensa SUGERIDA (A3e: cierra los huecos A3c-3 y A7-4)."
+    }
+   },
+   "additionalProperties": false,
+   "description": "Datos fijos copiados del paquete al empezar. El motor nunca los cambia. En los casos de prueba se pueden omitir: el arnés inyecta el tablero estándar y las entradas reales del catálogo."
+  },
+  "figura": {
+   "type": "object",
+   "required": ["id", "bando"],
+   "properties": {
+    "id": {"allOf": [{"$ref": "comun.schema.json#/$defs/id_local"}, {"not": {"$ref": "vocabulario.schema.json#/$defs/actor_especial"}}]},
+    "bando": {"$ref": "comun.schema.json#/$defs/bando"},
+    "ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"},
+    "clase": {"type": "string", "minLength": 1},
+    "nombre": {"type": "string", "minLength": 1},
+    "personaje": {"$ref": "comun.schema.json#/$defs/id_local"},
+    "pos": {"anyOf": [{"$ref": "comun.schema.json#/$defs/coordenada"}, {"type": "null"}]},
+    "pos_inicial": {"$ref": "comun.schema.json#/$defs/coordenada"},
+    "refuerzo": {"type": "boolean"},
+    "fuera": {"enum": ["espera", "salio"]},
+    "carga": {"type": "object", "description": "Pieza de la misión que lleva (nucleo/carga.js).", "required": ["id"], "properties": {"id": {"$ref": "comun.schema.json#/$defs/id_local"}, "ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}}, "additionalProperties": false},
+    "cobra": {"type": "boolean"},
+    "w": {"type": "integer", "minimum": 1},
+    "h": {"type": "integer", "minimum": 1},
+    "pc": {"type": "integer", "minimum": 0},
+    "pc_max": {"type": "integer", "minimum": 0},
+    "pm": {"type": "integer", "minimum": 0},
+    "pm_max": {"type": "integer", "minimum": 0},
+    "ataque_dados": {"type": "integer", "minimum": 0},
+    "ataque_por_modalidad": {"type": "object", "propertyNames": {"enum": ["cuerpo_a_cuerpo", "diagonal", "distancia", "arrojada"]}, "additionalProperties": {"type": "integer", "minimum": 0}, "description": "Dados de ataque por modalidad (A3f; p. ej. Galaden: 2 a distancia con el arco, 1 cuerpo a cuerpo). Si falta una modalidad vale ataque_dados."},
+    "defensa_dados": {"type": "integer", "minimum": 0},
+    "movimiento": {"type": "integer", "minimum": 0, "description": "Casillas fijas por turno (monstruos)."},
+    "movimiento_dados": {"type": "integer", "minimum": 0, "description": "Dados rojos de movimiento (héroes)."},
+    "base": {"type": "object", "properties": {"pc_max": {"type": "integer", "minimum": 0}, "pm_max": {"type": "integer", "minimum": 0}, "ataque_dados": {"type": "integer", "minimum": 0}, "defensa_dados": {"type": "integer", "minimum": 0}, "movimiento": {"type": "integer", "minimum": 0}, "movimiento_dados": {"type": "integer", "minimum": 0}}, "additionalProperties": false, "description": "Cifras sin equipo ni efectos; las de arriba son las vigentes."},
+    "arma": {"anyOf": [{"$ref": "comun.schema.json#/$defs/id_catalogo"}, {"type": "null"}]},
+    "equipo": {"type": "array", "items": {"type": "object", "required": ["ref"], "properties": {"ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "equipado": {"type": "boolean"}, "cantidad": {"type": "integer", "minimum": 1}}, "additionalProperties": false}},
+    "hechizos": {"type": "array", "items": {"type": "object", "required": ["ref"], "properties": {"ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "usado": {"type": "boolean"}, "grupo": {"$ref": "comun.schema.json#/$defs/id_grupo"}}, "additionalProperties": false}},
+    "habilidades": {"type": "array", "items": {"type": "object", "required": ["ref"], "properties": {"ref": {"$ref": "comun.schema.json#/$defs/id_habilidad"}, "usos_restantes": {"type": "integer", "minimum": 0}}, "additionalProperties": false}},
+    "estados": {"type": "array", "items": {"type": "object", "required": ["ref"], "properties": {"ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "origen": {"type": "string"}, "restante": {"type": "integer", "minimum": 0}, "guardado": {"type": "boolean"}}, "additionalProperties": false}},
+    "oro": {"type": "integer", "minimum": 0},
+    "vivo": {"type": "boolean"},
+    "en_foso": {"type": "boolean"},
+    "oculto": {"type": "boolean"},
+    "jefe": {"type": "boolean"},
+    "fichas_calavera": {"type": "integer", "minimum": 0},
+    "posesiones": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_catalogo"}},
+    "comportamiento": {"type": "string", "minLength": 1, "description": "Modo de comportamiento del aliado (acompana, protege, encerrado...)"},
+    "hallazgos": {"type": "object", "required": ["oro", "objetos"], "properties": {"oro": {"type": "integer", "minimum": 0}, "objetos": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_catalogo"}}}, "additionalProperties": false}
+   },
+   "additionalProperties": false
+  },
+  "tablero": {
+   "type": "object",
+   "properties": {
+    "puertas": {"type": "array", "items": {"type": "object", "required": ["id", "pos", "estado"], "properties": {"id": {"$ref": "comun.schema.json#/$defs/id_local"}, "pos": {"$ref": "comun.schema.json#/$defs/coordenada"}, "borde": {"$ref": "comun.schema.json#/$defs/direccion"}, "estado": {"$ref": "comun.schema.json#/$defs/estado_puerta"}, "descubierta": {"type": "boolean"}, "sello": {"type": "object"}, "prueba": {"type": "object"}}, "additionalProperties": false}},
+    "muebles": {"type": "array", "items": {"type": "object", "required": ["id", "pos"], "properties": {"id": {"$ref": "comun.schema.json#/$defs/id_local"}, "ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "pos": {"$ref": "comun.schema.json#/$defs/coordenada"}, "w": {"type": "integer", "minimum": 1}, "h": {"type": "integer", "minimum": 1}, "altura": {"enum": ["alto", "bajo"]}, "revelado": {"type": "boolean"}, "trampa": {"anyOf": [{"$ref": "comun.schema.json#/$defs/id_local"}, {"type": "null"}]}, "contenido": {"type": "object"}}, "additionalProperties": false}},
+    "casillas_bloqueadas": {"type": "array", "items": {"type": "object", "required": ["pos"], "properties": {"id": {"$ref": "comun.schema.json#/$defs/id_local"}, "pos": {"$ref": "comun.schema.json#/$defs/coordenada"}, "w": {"type": "integer", "minimum": 1}, "h": {"type": "integer", "minimum": 1}, "revelada": {"type": "boolean"}}, "additionalProperties": false}},
+    "trampas": {"type": "array", "items": {"type": "object", "required": ["id", "ref", "pos"], "properties": {"id": {"$ref": "comun.schema.json#/$defs/id_local"}, "ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "pos": {"$ref": "comun.schema.json#/$defs/coordenada"}, "descubierta": {"type": "boolean"}, "activada": {"type": "boolean"}, "ficha": {"type": "boolean", "description": "Hay ficha física en el tablero."}, "desactivada": {"type": "boolean"}, "mueble": {"$ref": "comun.schema.json#/$defs/id_local"}}, "additionalProperties": false}},
+    "escalera": {"type": "object", "required": ["pos"], "properties": {"pos": {"$ref": "comun.schema.json#/$defs/coordenada"}, "w": {"type": "integer", "minimum": 1}, "h": {"type": "integer", "minimum": 1}}, "additionalProperties": false},
+    "entrada": {"type": "object", "required": ["pos", "borde"], "properties": {"pos": {"$ref": "comun.schema.json#/$defs/coordenada"}, "borde": {"$ref": "comun.schema.json#/$defs/direccion"}}, "additionalProperties": false},
+    "salida": {"type": "object", "required": ["pos", "borde"], "properties": {"pos": {"$ref": "comun.schema.json#/$defs/coordenada"}, "borde": {"$ref": "comun.schema.json#/$defs/direccion"}}, "additionalProperties": false},
+    "objetos_suelo": {"type": "array", "items": {"type": "object", "required": ["id", "ref", "pos"], "properties": {"id": {"$ref": "comun.schema.json#/$defs/id_local"}, "ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "pos": {"$ref": "comun.schema.json#/$defs/coordenada"}}, "additionalProperties": false}},
+    "reveladas": {"type": "object", "properties": {"habitaciones": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_sala"}}, "casillas": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/rango"}}}, "additionalProperties": false, "description": "Niebla de guerra: lo que los héroes ya han visto."}
+   },
+   "additionalProperties": false
+  },
+  "turno": {
+   "type": "object",
+   "required": ["fase"],
+   "properties": {
+    "ronda": {"type": "integer", "minimum": 1},
+    "fase": {"enum": ["preparacion", "heroes", "zargon", "fin"]},
+    "actor": {"anyOf": [{"$ref": "comun.schema.json#/$defs/id_local"}, {"type": "null"}]},
+    "orden": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}},
+    "jugaron": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}},
+    "monstruos_activados": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}},
+    "movimiento": {"type": "object", "properties": {"total": {"anyOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]}, "restante": {"type": "integer", "minimum": 0}, "casillas_gastadas": {"type": "integer", "minimum": 0}, "estado": {"enum": ["sin_empezar", "en_curso", "terminado"]}}, "additionalProperties": false},
+    "accion_usada": {"type": "boolean"},
+    "accion": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+    "declaraciones": {"type": "array", "items": {"type": "object", "required": ["tipo"], "properties": {"tipo": {"enum": ["desactivacion", "busqueda_tesoro", "busqueda_trampas", "busqueda_puertas_secretas"]}, "objetivo": {"$ref": "comun.schema.json#/$defs/ref_elemento"}}, "additionalProperties": false}}
+   },
+   "additionalProperties": false
+  },
+  "pendiente": {
+   "type": "object",
+   "required": ["tipo", "para", "actor"],
+   "properties": {
+    "tipo": {"enum": ["tirada", "eleccion"]},
+    "para": {"$ref": "vocabulario.schema.json#/$defs/para_pendiente"},
+    "actor": {"$ref": "comun.schema.json#/$defs/id_local"},
+    "dados": {"$ref": "comun.schema.json#/$defs/dados_pedidos"},
+    "opciones": {"type": "array", "items": {"type": "object", "required": ["id"], "properties": {"id": {"type": "string", "minLength": 1}, "etiqueta": {"type": "string"}}, "additionalProperties": false}},
+    "contexto": {"type": "object", "description": "Datos internos del motor para reanudar la resolución; la UI no los lee."}
+   },
+   "additionalProperties": false
+  },
+  "mazos": {
+   "type": "object",
+   "patternProperties": {"^[a-z][a-z0-9_]*$": {"type": "object", "properties": {"robo": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "description": "La primera es la de arriba."}, "descarte": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_catalogo"}}, "barajado": {"type": "boolean"}}, "additionalProperties": false}},
+   "additionalProperties": false
+  },
+  "fin": {
+   "type": "object",
+   "required": ["resultado", "motivo"],
+   "properties": {
+    "resultado": {"enum": ["victoria", "derrota", "abandono"]},
+    "motivo": {"type": "string", "minLength": 1},
+    "heroes_vivos": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}},
+    "heroes_muertos": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}},
+    "heroes_salidos": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}},
+    "cobran": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}},
+    "sin_recompensa": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}},
+    "supervivientes": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}},
+    "hallazgos": {"type": "array", "items": {"type": "object", "required": ["heroe", "estado", "oro", "objetos"], "properties": {"heroe": {"$ref": "comun.schema.json#/$defs/id_local"}, "estado": {"enum": ["dentro", "salio", "muerto"]}, "oro": {"type": "integer", "minimum": 0}, "objetos": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_catalogo"}}, "perdido": {"type": "boolean"}}, "additionalProperties": false}},
+    "reparto_oro": {"enum": ["cada_uno", "equitativo"]},
+    "cerrada": {"type": "boolean"},
+    "recompensa_sugerida": {"type": "object"}
+   },
+   "additionalProperties": false
+  }
+ }
+}

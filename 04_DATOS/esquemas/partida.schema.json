@@ -1,0 +1,52 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://deshero.local/esquemas/partida.schema.json",
+ "title": "partida",
+ "description": "Contenedor de una partida guardada: estado inicial + registro de acciones con sus eventos (+ la semilla, que va dentro del estado). Da guardado, deshacer (se repite el registro menos la última), repetición y depuración.",
+ "type": "object",
+ "required": ["formato", "version", "id", "paquete_id", "estado_inicial", "registro", "estado"],
+ "properties": {
+  "formato": {"const": "deshero_partida"},
+  "version": {"const": 1},
+  "id": {"$ref": "comun.schema.json#/$defs/id_local"},
+  "nombre": {"type": "string", "minLength": 1, "maxLength": 120},
+  "paquete_id": {"$ref": "comun.schema.json#/$defs/id_local"},
+  "creada": {"$ref": "comun.schema.json#/$defs/fecha"},
+  "modificada": {"$ref": "comun.schema.json#/$defs/fecha"},
+  "base": {"type": "integer", "minimum": 0, "description": "Partida rebasada (A8t): nº de acciones del registro que ya no se repiten porque estado_inicial es el estado justo después de ellas; siguen como historial pero no se pueden deshacer."},
+ "repeticion_compat": {"type": "integer", "minimum": 0, "description": "Versión de compatibilidad de la repetición con la que se verificó esta partida (A8t)."},
+ "estado_inicial": {"$ref": "estado_partida.schema.json#/$defs/completo"},
+  "registro": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["n", "accion", "eventos"],
+    "properties": {
+     "n": {"type": "integer", "minimum": 1},
+     "accion": {"$ref": "accion.schema.json"},
+     "eventos": {"type": "array", "items": {"$ref": "evento.schema.json"}},
+     "manual": {"type": "boolean"},
+     "rng_antes": {
+       "type": "integer",
+       "minimum": 0,
+       "description": "Punto de la secuencia de dados (rng.contador) en el que se aplicó esta acción. Al repetir la partida se vuelve a fijar, así lo ya jugado se reproduce idéntico aunque tras deshacer los dados cambien (A8s). Las partidas antiguas no lo traen."
+     },
+     "deshecha": {"type": "boolean"}
+    },
+    "additionalProperties": false
+   }
+  },
+  "estado": {"$ref": "estado_partida.schema.json#/$defs/completo"},
+  "personajes": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}, "description": "Ids de los personajes (hojas) que juegan; las hojas viven aparte."}
+  ,"campana": {
+   "type": "object",
+   "required": ["libro", "mision"],
+   "properties": {
+    "libro": {"$ref": "comun.schema.json#/$defs/id_local"},
+    "mision": {"type": "integer", "minimum": 1}
+   },
+   "additionalProperties": false
+  }
+ },
+ "additionalProperties": false
+}

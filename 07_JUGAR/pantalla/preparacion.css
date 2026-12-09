@@ -1,0 +1,814 @@
+/* ==========================================================================
+   07_JUGAR/pantalla/preparacion.css
+   Estilos visuales para el paso «Elegir hechizos» de la preparación de la misión (A3g · E2a).
+   Lista vertical de ancho completo (sin scroll lateral), botones grandes (>= 44 px),
+   contraste >= 4,5:1 y soporte completo para modo oscuro.
+   ========================================================================== */
+
+/* Contenedor principal de la sección de magia */
+[data-jugar="raiz"] [data-zona="magia-preparacion"],
+[data-jugar="raiz"] .magia-preparacion,
+.magia-preparacion {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: var(--j-texto, #1f2937);
+  font-family: inherit;
+}
+
+/* Título de la sección */
+[data-jugar="raiz"] [data-zona="magia-preparacion"] h3,
+.magia-preparacion h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--j-texto, #1f2937);
+}
+
+/* Frase explicativa */
+[data-jugar="raiz"] [data-zona="magia-explica"],
+.magia-preparacion [data-zona="magia-explica"] {
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--j-subtexto, #64748b);
+}
+
+/* Tarjeta por cada héroe */
+[data-jugar="raiz"] .magia-heroe,
+.magia-heroe {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-tarjeta, #ffffff);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Nombre del héroe */
+[data-jugar="raiz"] .magia-heroe h4,
+.magia-heroe h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--j-texto, #1f2937);
+}
+
+/* Texto del cupo asignado */
+[data-jugar="raiz"] [data-valor="cupo"],
+.magia-heroe [data-valor="cupo"] {
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0;
+  color: var(--j-subtexto, #64748b);
+}
+
+/* Texto cuando el héroe ya tiene la magia confirmada */
+[data-jugar="raiz"] [data-valor="magia-elegida"],
+.magia-heroe [data-valor="magia-elegida"] {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+/* Listas verticales de grupos y sueltos (sin scroll lateral) */
+[data-jugar="raiz"] [data-lista="magia-grupos"],
+[data-jugar="raiz"] [data-lista="magia-sueltos"],
+.magia-lista-grupos,
+.magia-lista-sueltos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Botones de opción (grupos y hechizos sueltos) */
+[data-jugar="raiz"] .magia-boton-grupo,
+[data-jugar="raiz"] .magia-boton-suelto,
+.magia-boton-grupo,
+.magia-boton-suelto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-tarjeta, #ffffff);
+  color: var(--j-texto, #1f2937);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  touch-action: manipulation;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Hover en botones elegibles */
+[data-jugar="raiz"] .magia-boton-grupo:hover:not(:disabled),
+[data-jugar="raiz"] .magia-boton-suelto:hover:not(:disabled),
+.magia-boton-grupo:hover:not(:disabled),
+.magia-boton-suelto:hover:not(:disabled) {
+  background-color: var(--j-fondo-suave, #f8fafc);
+  border-color: #94a3b8;
+}
+
+/* Estado: marcado (pendiente de confirmar por este héroe) */
+[data-jugar="raiz"] .magia-boton-grupo[data-estado="marcado"],
+[data-jugar="raiz"] .magia-boton-suelto[data-estado="marcado"],
+.magia-boton-grupo[data-estado="marcado"],
+.magia-boton-suelto[data-estado="marcado"] {
+  border-color: #2563eb !important;
+  background-color: #eff6ff !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+  color: #1e3a8a;
+}
+
+/* Estado: elegido (confirmado definitivamente) */
+[data-jugar="raiz"] .magia-boton-grupo[data-estado="elegido"],
+[data-jugar="raiz"] .magia-boton-suelto[data-estado="elegido"],
+.magia-boton-grupo[data-estado="elegido"],
+.magia-boton-suelto[data-estado="elegido"] {
+  border-color: #16a34a !important;
+  background-color: #f0fdf4 !important;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.25);
+  color: #14532d;
+}
+
+/* Estado: bloqueado (deshabilitado con motivo) */
+[data-jugar="raiz"] .magia-boton-grupo:disabled,
+[data-jugar="raiz"] .magia-boton-suelto:disabled,
+[data-jugar="raiz"] .magia-boton-grupo[data-estado="bloqueado"],
+[data-jugar="raiz"] .magia-boton-suelto[data-estado="bloqueado"],
+.magia-boton-grupo:disabled,
+.magia-boton-suelto:disabled,
+.magia-boton-grupo[data-estado="bloqueado"],
+.magia-boton-suelto[data-estado="bloqueado"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: var(--j-fondo-suave, #f8fafc) !important;
+  border-color: var(--j-borde, #e2e8f0) !important;
+  box-shadow: none !important;
+}
+
+/* Tipografía dentro de los botones */
+.magia-grupo-nombre,
+.magia-suelto-nombre {
+  font-size: 15px;
+  font-weight: 700;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.magia-check {
+  font-weight: 800;
+  color: #16a34a;
+}
+
+[data-estado="marcado"] .magia-check {
+  color: #2563eb;
+}
+
+.magia-grupo-hechizos,
+.magia-suelto-escuela {
+  font-size: 12px;
+  color: var(--j-subtexto, #64748b);
+  line-height: 1.3;
+}
+
+[data-estado="marcado"] .magia-grupo-hechizos,
+[data-estado="marcado"] .magia-suelto-escuela {
+  color: #1e40af;
+}
+
+[data-estado="elegido"] .magia-grupo-hechizos,
+[data-estado="elegido"] .magia-suelto-escuela {
+  color: #166534;
+}
+
+.magia-grupo-motivo,
+.magia-suelto-motivo {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--j-destacado, #991b1b);
+  margin-top: 2px;
+}
+
+/* Botón de confirmar magia */
+[data-jugar="raiz"] [data-accion="confirmar-magia"],
+.magia-boton-confirmar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  height: 48px;
+  padding: 8px 16px;
+  margin-top: 4px;
+  border-radius: 8px;
+  background-color: var(--j-boton, #2563eb);
+  color: #ffffff;
+  border: 1px solid #1d4ed8;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-sizing: border-box;
+  user-select: none;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+[data-jugar="raiz"] [data-accion="confirmar-magia"]:hover:not(:disabled),
+.magia-boton-confirmar:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+[data-jugar="raiz"] [data-accion="confirmar-magia"]:disabled,
+.magia-boton-confirmar:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background-color: var(--j-fondo-suave, #94a3b8);
+  border-color: #cbd5e1;
+  color: #ffffff;
+}
+
+/* Párrafo resumen final */
+[data-jugar="raiz"] [data-zona="magia-resumen"],
+.magia-preparacion [data-zona="magia-resumen"] {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 4px 0 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-tarjeta, #ffffff);
+  color: var(--j-texto, #1f2937);
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] [data-zona="magia-resumen"][data-completo="true"],
+.magia-preparacion [data-zona="magia-resumen"][data-completo="true"] {
+  background-color: #f0fdf4;
+  border-color: #86efac;
+  color: #166534;
+}
+
+/* ==========================================================================
+   MODO OSCURO
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  [data-jugar="raiz"] [data-zona="magia-preparacion"],
+  [data-jugar="raiz"] .magia-preparacion,
+  .magia-preparacion {
+    color: var(--j-texto, #f3f4f6);
+  }
+
+  [data-jugar="raiz"] [data-zona="magia-preparacion"] h3,
+  .magia-preparacion h3,
+  [data-jugar="raiz"] .magia-heroe h4,
+  .magia-heroe h4 {
+    color: var(--j-texto, #f3f4f6);
+  }
+
+  [data-jugar="raiz"] [data-zona="magia-explica"],
+  .magia-preparacion [data-zona="magia-explica"],
+  [data-jugar="raiz"] [data-valor="cupo"],
+  .magia-heroe [data-valor="cupo"] {
+    color: var(--j-subtexto, #94a3b8);
+  }
+
+  [data-jugar="raiz"] .magia-heroe,
+  .magia-heroe {
+    background-color: var(--j-tarjeta, #1e293b);
+    border-color: var(--j-borde, #475569);
+  }
+
+  [data-jugar="raiz"] [data-valor="magia-elegida"],
+  .magia-heroe [data-valor="magia-elegida"] {
+    background-color: #14532d;
+    border-color: #166534;
+    color: #bbf7d0;
+  }
+
+  [data-jugar="raiz"] .magia-boton-grupo,
+  [data-jugar="raiz"] .magia-boton-suelto,
+  .magia-boton-grupo,
+  .magia-boton-suelto {
+    background-color: var(--j-tarjeta, #1e293b);
+    border-color: var(--j-borde, #475569);
+    color: var(--j-texto, #f3f4f6);
+  }
+
+  [data-jugar="raiz"] .magia-boton-grupo:hover:not(:disabled),
+  [data-jugar="raiz"] .magia-boton-suelto:hover:not(:disabled),
+  .magia-boton-grupo:hover:not(:disabled),
+  .magia-boton-suelto:hover:not(:disabled) {
+    background-color: #334155;
+    border-color: #64748b;
+  }
+
+  [data-jugar="raiz"] .magia-boton-grupo[data-estado="marcado"],
+  [data-jugar="raiz"] .magia-boton-suelto[data-estado="marcado"],
+  .magia-boton-grupo[data-estado="marcado"],
+  .magia-boton-suelto[data-estado="marcado"] {
+    background-color: #1e3a8a !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+    color: #eff6ff;
+  }
+
+  [data-jugar="raiz"] .magia-boton-grupo[data-estado="elegido"],
+  [data-jugar="raiz"] .magia-boton-suelto[data-estado="elegido"],
+  .magia-boton-grupo[data-estado="elegido"],
+  .magia-boton-suelto[data-estado="elegido"] {
+    background-color: #14532d !important;
+    border-color: #22c55e !important;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.4);
+    color: #f0fdf4;
+  }
+
+  [data-jugar="raiz"] .magia-boton-grupo:disabled,
+  [data-jugar="raiz"] .magia-boton-suelto:disabled,
+  [data-jugar="raiz"] .magia-boton-grupo[data-estado="bloqueado"],
+  [data-jugar="raiz"] .magia-boton-suelto[data-estado="bloqueado"],
+  .magia-boton-grupo:disabled,
+  .magia-boton-suelto:disabled,
+  .magia-boton-grupo[data-estado="bloqueado"],
+  .magia-boton-suelto[data-estado="bloqueado"] {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+    color: #64748b;
+  }
+
+  .magia-check {
+    color: #4ade80;
+  }
+
+  [data-estado="marcado"] .magia-check {
+    color: #60a5fa;
+  }
+
+  .magia-grupo-hechizos,
+  .magia-suelto-escuela {
+    color: #94a3b8;
+  }
+
+  [data-estado="marcado"] .magia-grupo-hechizos,
+  [data-estado="marcado"] .magia-suelto-escuela {
+    color: #bfdbfe;
+  }
+
+  [data-estado="elegido"] .magia-grupo-hechizos,
+  [data-estado="elegido"] .magia-suelto-escuela {
+    color: #bbf7d0;
+  }
+
+  .magia-grupo-motivo,
+  .magia-suelto-motivo {
+    color: #f87171;
+  }
+
+  [data-jugar="raiz"] [data-zona="magia-resumen"],
+  .magia-preparacion [data-zona="magia-resumen"] {
+    background-color: var(--j-tarjeta, #1e293b);
+    border-color: var(--j-borde, #475569);
+    color: var(--j-texto, #f3f4f6);
+  }
+
+  [data-jugar="raiz"] [data-zona="magia-resumen"][data-completo="true"],
+  .magia-preparacion [data-zona="magia-resumen"][data-completo="true"] {
+    background-color: #14532d;
+    border-color: #22c55e;
+    color: #bbf7d0;
+  }
+}
+
+/* ==========================================================================
+   A3h · Orden de la mesa en preparación
+   ========================================================================== */
+
+[data-jugar="raiz"] [data-zona="orden-mesa"],
+.orden-mesa-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-tarjeta, #ffffff);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  color: var(--j-texto, #1f2937);
+}
+
+[data-jugar="raiz"] [data-zona="orden-mesa"] h3,
+.orden-mesa-bloque h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--j-texto, #1f2937);
+}
+
+.orden-mesa-explica {
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--j-subtexto, #64748b);
+}
+
+.orden-mesa-lista {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+@media (max-width: 420px) {
+  .orden-mesa-lista {
+    flex-wrap: wrap;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .orden-carta-item { min-width: 0; }
+}
+
+.orden-carta-item {
+  width: 84px;
+  min-width: 84px;
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-tarjeta, #ffffff);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  position: relative;
+  box-sizing: border-box;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+@media (min-width: 720px) {
+  .orden-carta-item {
+    width: 110px;
+    min-width: 110px;
+    min-height: 154px;
+    padding: 8px;
+  }
+}
+
+.orden-carta-item img,
+.orden-carta-item canvas {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.orden-carta-item:focus-visible {
+  outline: 3px solid var(--j-destacado, #991b1b);
+  outline-offset: 2px;
+}
+
+.orden-carta-item[data-arrastrando="true"],
+.orden-carta-item.orden-carta-arrastrando {
+  cursor: grabbing;
+  z-index: 50;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  opacity: 0.95;
+}
+
+.orden-carta-puesto {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--j-destacado, #991b1b);
+  margin-bottom: 4px;
+  line-height: 1;
+}
+
+.orden-carta-miniatura-contenedor {
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 48px;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--j-fondo-suave, #f1f5f9);
+  border: 1px solid var(--j-borde, #cbd5e1);
+  box-sizing: border-box;
+}
+
+.orden-carta-miniatura-contenedor img,
+.orden-carta-miniatura-contenedor .orden-carta-imagen,
+.orden-carta-miniatura-contenedor .avatar {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.orden-carta-miniatura-contenedor .carta-generada {
+  width: 100%;
+  height: auto;
+}
+
+.orden-carta-respaldo {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--j-texto, #1f2937);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orden-carta-nombre {
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 4px;
+  color: var(--j-texto, #1f2937);
+  width: 100%;
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+.orden-carta-aliado {
+  cursor: default;
+  opacity: 0.65;
+  border-style: dashed;
+}
+
+.orden-carta-etiqueta-aliado {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--j-subtexto, #64748b);
+  text-align: center;
+  margin-bottom: 4px;
+  line-height: 1.1;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-jugar="raiz"] [data-zona="orden-mesa"],
+  .orden-mesa-bloque {
+    background-color: var(--j-tarjeta, #1e293b);
+    border-color: var(--j-borde, #475569);
+    color: var(--j-texto, #f3f4f6);
+  }
+
+  [data-jugar="raiz"] [data-zona="orden-mesa"] h3,
+  .orden-mesa-bloque h3 {
+    color: var(--j-texto, #f3f4f6);
+  }
+
+  .orden-mesa-explica {
+    color: var(--j-subtexto, #94a3b8);
+  }
+
+  .orden-carta-item {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: #f3f4f6;
+  }
+
+  .orden-carta-item:focus-visible {
+    outline-color: #f87171;
+  }
+
+  .orden-carta-puesto {
+    color: #f87171;
+  }
+
+  .orden-carta-miniatura-contenedor {
+    background-color: #1e293b;
+    border-color: #475569;
+  }
+
+  .orden-carta-nombre {
+    color: #f3f4f6;
+  }
+
+  .orden-carta-respaldo {
+    color: #f3f4f6;
+  }
+
+  .orden-carta-etiqueta-aliado {
+    color: #94a3b8;
+  }
+}
+
+/* ==========================================================================
+   A9b2 · Bloques de texto de la misión («Para los jugadores» y «Para el Zargon»)
+   Móvil primero (375 px), tocables >= 44 px, claro/oscuro con variables.
+   ========================================================================== */
+
+[data-jugar="bloques-textos"],
+.bloques-textos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 12px 0;
+}
+
+[data-jugar="bloque-jugadores"],
+[data-jugar="bloque-zargon"],
+.bloque-jugadores,
+.bloque-zargon {
+  border: 1px solid var(--j-borde, var(--color-borde, #d1d5db));
+  border-radius: 8px;
+  background-color: var(--j-tarjeta, var(--color-superficie, #ffffff));
+  color: var(--j-texto, var(--color-texto, #1f2937));
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+[data-jugar="bloque-zargon"] {
+  border-color: var(--color-acento-dorado, #d97706);
+}
+
+[data-jugar="bloque-jugadores"] > summary,
+[data-jugar="bloque-zargon"] > summary,
+.bloque-resumen {
+  min-height: 44px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.4;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  background-color: rgba(0, 0, 0, 0.03);
+  color: inherit;
+  box-sizing: border-box;
+  list-style-position: inside;
+}
+
+[data-jugar="bloque-zargon"] > summary {
+  color: var(--color-acento-dorado, #b45309);
+}
+
+.bloque-contenido-jugadores,
+.bloque-contenido-zargon {
+  padding: 12px 14px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bloque-rotulo {
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-acento-dorado, #b45309);
+  margin: 0;
+}
+
+.bloque-aviso-zargon {
+  font-size: 13px;
+  font-style: italic;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background-color: rgba(245, 158, 11, 0.12);
+  border-left: 3px solid var(--color-ambar, #f59e0b);
+  color: var(--j-texto, #1f2937);
+}
+
+.bloque-parrafo {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 14px;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.bloque-reglas-especiales {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.bloque-subtitulo {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--j-texto, #1f2937);
+}
+
+.bloque-notas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.bloque-nota {
+  padding: 8px 12px;
+  background-color: rgba(0, 0, 0, 0.03);
+  border-radius: 6px;
+  border-left: 3px solid var(--color-acento-dorado, #d97706);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bloque-nota-letra {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--color-acento-dorado, #b45309);
+}
+
+.bloque-cierre {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (min-width: 1100px) {
+  [data-jugar="bloques-textos"],
+  .bloques-textos {
+    max-width: 760px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-jugar="bloque-jugadores"],
+  [data-jugar="bloque-zargon"],
+  .bloque-jugadores,
+  .bloque-zargon {
+    background-color: var(--color-superficie, #1e293b);
+    border-color: var(--color-borde, #334155);
+    color: var(--color-texto, #f3f4f6);
+  }
+
+  [data-jugar="bloque-jugadores"] > summary,
+  [data-jugar="bloque-zargon"] > summary,
+  .bloque-resumen {
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+
+  [data-jugar="bloque-zargon"] > summary {
+    color: var(--color-acento-dorado, #fbbf24);
+  }
+
+  .bloque-rotulo {
+    color: var(--color-acento-dorado, #fbbf24);
+  }
+
+  .bloque-aviso-zargon {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: #fef3c7;
+  }
+
+  .bloque-subtitulo {
+    color: #f3f4f6;
+  }
+
+  .bloque-nota {
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+
+  .bloque-nota-letra {
+    color: var(--color-acento-dorado, #fbbf24);
+  }
+}

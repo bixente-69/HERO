@@ -1,0 +1,767 @@
+{
+  "peligros": [
+    {
+      "nombre_en_libro": "Cerradura Explosiva",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "cerradura explosiva",
+        "Trampa con una cerradura explosiva"
+      ],
+      "misiones": [
+        "M10"
+      ],
+      "paginas": "p27",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": "trampa_cofre_mobiliario",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Si un Héroe busca el Tesoro antes de que la Trampa haya sido desactivada.",
+      "dano": {
+        "pc_fijo": 3,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Si un Héroe busca el Tesoro antes de que la Trampa haya sido desactivada, pierde 3 Puntos Corporales."
+      },
+      "desactivable": "Búsqueda y desactivación de trampas (herramientas, enano)",
+      "saltable": "No",
+      "queda_en_tablero": "El cofre permanece en la sala",
+      "reglas": [
+        "El Cofre contiene 250 Monedas de Oro y tiene una trampa con cerradura explosiva.",
+        "Si un Héroe busca el Tesoro antes de que la Trampa haya sido desactivada, pierde 3 Puntos Corporales."
+      ],
+      "cita": "una Trampa con una cerradura explosiva. Si un Héroe ",
+      "notas": "Trampa en el cofre de la Misión 10 (nota B). Causa 3 Puntos Corporales de daño fijo al héroe que busque el tesoro sin desactivarla previamente."
+    },
+    {
+      "nombre_en_libro": "Gran Bola de Piedra",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "gran piedra",
+        "Ficha Gran Bola de Piedra",
+        "Ficha de Gran Bola de Piedra",
+        "Trampa de la Gran Bola de Piedra"
+      ],
+      "misiones": [
+        "M03"
+      ],
+      "paginas": "p05, p13",
+      "tipo_propuesto": "trampa",
+      "ambito": "pasillo",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Cuando el último Héroe pase por la Casilla marcada como \"A\", caerá una gran piedra del techo.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": 5,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Dile a cada Héroe golpeado por la Gran Bola de Piedra que tire 5 Dados de Combate. Por cada Calavera, el Héroe pierde 1 Punto Corporal. (No se tiran Dados de Defensa)."
+      },
+      "desactivable": "No (la Trampa de la Gran Bola de Piedra no puede ser buscada ni desactivada)",
+      "saltable": "No",
+      "queda_en_tablero": "La Gran Bola de Piedra se estrella contra la pared al final del pasillo en la casilla de la estrella, y el pasillo queda bloqueado para el resto de la misión.",
+      "reglas": [
+        "Cuando el último Héroe pasa por la casilla marcada como 'A', cae una gran piedra del techo y se coloca la Ficha Gran Bola de Piedra en dicha casilla.",
+        "En los siguientes turnos de Zargon, tira 2 Dados Rojos para ver hasta dónde rueda por el pasillo (hacia los Héroes, a la derecha).",
+        "Dicha Piedra acaba estrellándose contra la Pared al final del Pasillo en la casilla de la esquina marcada con una estrella, bloqueando el pasillo para el resto de la misión.",
+        "Cada Héroe golpeado por la Gran Bola de Piedra tira 5 Dados de Combate y pierde 1 Punto Corporal por cada Calavera (no se tiran dados de defensa).",
+        "La Trampa de la Gran Bola de Piedra no puede ser buscada ni desactivada."
+      ],
+      "cita": "La Trampa de la Gran Bola de Piedra no puede ser ",
+      "notas": "Se activa únicamente tras pasar el último héroe por la casilla A. Rueda 2 dados rojos por turno de Zargon en dirección a los héroes hasta estrellarse en la casilla marcada con estrella."
+    },
+    {
+      "nombre_en_libro": "La Forja de los Enanos",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Forja de Armas",
+        "fragua",
+        "brasas ardientes"
+      ],
+      "misiones": [
+        "M04"
+      ],
+      "paginas": "p05, p15",
+      "tipo_propuesto": "terreno",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cualquier Héroe (excepto el Enano) que termine su movimiento en la Habitación de la Forja.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": 1,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Cualquier Héroe (excepto el Enano) que termine su movimiento en su Habitación debe tirar inmediatamente 1 Dado de Combate. Si sale una Calavera, el Héroe pierde 1 Punto Corporal."
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Ficha de Forja de Armas permanente en la sala",
+      "reglas": [
+        "El calor de la fragua es intenso y las brasas arden con un fuego mágico traído de las profundidades de la tierra.",
+        "Las brasas ardientes salen disparadas de la fragua amenazando a cualquier Héroe de la sala, excepto al Enano.",
+        "Cualquier Héroe (excepto el Enano) que termine su movimiento en su Habitación debe tirar inmediatamente 1 Dado de Combate; si sale una Calavera, pierde 1 Punto Corporal."
+      ],
+      "cita": "su Habitación debe tirar inmediatamente 1 Dado de ",
+      "notas": "El Enano es totalmente inmune a este peligro por su naturaleza. Afecta únicamente a los demás héroes que finalicen su movimiento dentro de la habitación."
+    },
+    {
+      "nombre_en_libro": "Nube de Terror",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "cegadora Nube de Terror",
+        "misteriosa nube púrpura",
+        "Ficha de Nube de Terror"
+      ],
+      "misiones": [
+        "M10"
+      ],
+      "paginas": "p05, p27",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "sala",
+      "parecido_a_id": "mecanismo_nube_teletransporte",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Al entrar un Héroe en la habitación invadida por la Nube de Terror.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": 1,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Si un Héroe saca un 6, la Nube de Terror ataca y el Héroe debe tirar 1 Dado de Combate. Si sale una Calavera, él y cualquier otro Héroe en la Habitación pierden 1 Punto Corporal."
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Permanece en la sala durante la misión",
+      "reglas": [
+        "Cualquier Héroe que entre no puede ver las Puertas ocres de la sala (no se colocan en el tablero de inicio).",
+        "Los Monstruos no pueden entrar en la habitación.",
+        "Si un Héroe entra, debe detenerse y tirar 1 Dado Rojo:",
+        "Con 1 o 2: acaba de nuevo en el Pasillo, en la Casilla marcada como '1/2'.",
+        "Con 3, 4 o 5: se coloca una Puerta en la posición indicada junto a la Casilla con el número correspondiente y se mueve al Héroe a través de la Puerta hasta dicho número; si la Casilla está ocupada, vuelve a entrar como si hubiera sacado un 6.",
+        "Con 6: la Nube de Terror ataca y el Héroe tira 1 Dado de Combate; si sale Calavera, él y cualquier otro Héroe en la habitación pierden 1 Punto Corporal."
+      ],
+      "cita": "A.  Esta Habitación está invadida por la cegadora Nube de ",
+      "notas": "Mecanismo de teletransporte y daño aleatorio al entrar a la sala. Los monstruos tienen prohibida la entrada."
+    },
+    {
+      "nombre_en_libro": "Trampillas",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Fichas de Trampilla",
+        "Túnel de conexión"
+      ],
+      "misiones": [
+        "M08"
+      ],
+      "paginas": "p05, p23",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "casilla",
+      "parecido_a_id": "trampa_trampillas",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cualquier Héroe o Monstruo que caiga (entre) en una de las dos Casillas de Trampilla.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": 1,
+        "defensa_permitida": false,
+        "termina_turno": true,
+        "regla_dano": "Cualquier Héroe que lo atraviese debe tirar 1 Dado de Combate. Si sale una Calavera, pierde 1 Punto Corporal."
+      },
+      "desactivable": "No",
+      "saltable": "desconocido",
+      "queda_en_tablero": "Permanecen en el tablero uniendo ambas habitaciones",
+      "reglas": [
+        "Ambas Trampillas están unidas por un Túnel invisible que conecta dos habitaciones incomunicadas.",
+        "Cualquier Héroe o Monstruo que caiga en una de estas Casillas se mueve inmediatamente a la otra Casilla de la Trampilla.",
+        "El Túnel de conexión es peligroso: cualquier Héroe que lo atraviese debe tirar 1 Dado de Combate; si sale una Calavera, pierde 1 Punto Corporal.",
+        "Después de pasar de una Casilla de la Trampilla a la otra, el turno del Héroe o del Monstruo ha terminado."
+      ],
+      "cita": "El Túnel de conexión es peligroso y cualquier Héroe que ",
+      "notas": "El desplazamiento instantáneo y la finalización de turno se aplican tanto a héroes como a monstruos, pero la tirada de daño con dado de combate se especifica solo para héroes."
+    },
+    {
+      "nombre_en_libro": "Cofre con trampa de dardo envenenado",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Trampa con un dardo envenenado",
+        "dardo envenenado"
+      ],
+      "misiones": [
+        "M04"
+      ],
+      "paginas": "p15",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": "trampa_cofre_proyectil",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Si un Héroe busca Tesoros antes de desactivar la Trampa.",
+      "dano": {
+        "pc_fijo": 2,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Si un Héroe busca Tesoros antes de desactivar la Trampa, pierde 2 Puntos Corporales."
+      },
+      "desactivable": "Búsqueda y desactivación de trampas (herramientas, enano)",
+      "saltable": "No",
+      "queda_en_tablero": "El cofre permanece en la sala",
+      "reglas": [
+        "El Cofre tiene una Trampa con un dardo envenenado.",
+        "Si un Héroe busca Tesoros antes de desactivar la Trampa, pierde 2 Puntos Corporales.",
+        "El Cofre está vacío pero contiene una parte del Mapa de Piedra de Grin."
+      ],
+      "cita": "E. El Cofre tiene una Trampa con un dardo envenenado. Si ",
+      "notas": "Variante de trampa de cofre con daño corporal fijo de 2 puntos."
+    },
+    {
+      "nombre_en_libro": "Cofres con trampa de gas venenoso",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Trampas de gas venenoso",
+        "gas venenoso"
+      ],
+      "misiones": [
+        "M08"
+      ],
+      "paginas": "p23",
+      "tipo_propuesto": "trampa",
+      "ambito": "sala",
+      "parecido_a_id": "trampa_cofres_acumulativa",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Si un Héroe busca el Tesoro antes de que las tres Trampas hayan sido desactivadas (de una en una).",
+      "dano": {
+        "pc_fijo": 2,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Si un Héroe busca el Tesoro antes de que las tres Trampas hayan sido desactivadas (de una en una), todos los Héroes de la sala pierden 2 Puntos Corporales."
+      },
+      "desactivable": "Búsqueda y desactivación de trampas (deben desactivarse las tres de una en una)",
+      "saltable": "No",
+      "queda_en_tablero": "Los tres cofres permanecen en la sala (cada uno con 200 Monedas de Oro)",
+      "reglas": [
+        "Los tres Cofres de esta sala tienen Trampas de gas venenoso.",
+        "Las trampas deben desactivarse de una en una.",
+        "Si un Héroe busca el Tesoro antes de que las tres Trampas hayan sido desactivadas (de una en una), todos los Héroes de la sala pierden 2 Puntos Corporales."
+      ],
+      "cita": "Trampas de gas venenoso. Si un Héroe busca el ",
+      "notas": "Trampa de cofre acumulativa en la Misión 8 (nota A). Exige desactivar individualmente los tres cofres antes de poder registrar sin peligro."
+    },
+    {
+      "nombre_en_libro": "Puerta de la Gran Ciudadela",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Puerta cerrada durante muchos años"
+      ],
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p19",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": null,
+      "ficha_fisica": "desconocido",
+      "oculta": false,
+      "activacion": "Cuando un Héroe se sitúa junto a la puerta e intenta abrirla.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": true,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "Tirar 2 Dados Rojos y sacar menos que el Número Inicial de Puntos Corporales del héroe",
+      "saltable": "No",
+      "queda_en_tablero": "Se abre si se supera la tirada; permanece cerrada si se falla",
+      "reglas": [
+        "Esta Puerta ha estado cerrada durante muchos años.",
+        "Para abrirla, un Héroe debe situarse junto a ella y tirar 2 Dados Rojos.",
+        "Si saca menos que su Número Inicial de Puntos Corporales, la Puerta se abre.",
+        "Si no consigue abrirla, su turno termina."
+      ],
+      "cita": "abrirla, un Héroe debe situarse junto a ella y tirar 2 Dados ",
+      "notas": "Obstáculo mecánico de puerta atrancada. El intento fallido provoca la finalización inmediata del turno del héroe."
+    },
+    {
+      "nombre_en_libro": "Puerta Oriental bloqueada mágicamente",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Puerta Oriental",
+        "magia especial de los Enanos"
+      ],
+      "misiones": [
+        "M09"
+      ],
+      "paginas": "p25",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": null,
+      "ficha_fisica": "desconocido",
+      "oculta": false,
+      "activacion": "Cuando cualquier Héroe intenta atravesar la Puerta Oriental.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": true,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "Tirar Dados Rojos y sacar un total igual o menor que los Puntos Mentales actuales (2 dados para cualquier héroe, 1 dado para el Enano)",
+      "saltable": "No",
+      "queda_en_tablero": "Se abre si se supera la tirada; permanece cerrada si se falla",
+      "reglas": [
+        "La magia especial de los Enanos bloqueó la Puerta Oriental hace muchos años.",
+        "Cualquier Héroe, excepto el Enano, debe tirar 2 Dados Rojos y pasar solo si el total es igual o menor que su número actual de Puntos Mentales.",
+        "El Enano solo necesita tirar 1 dado rojo al conocer la magia empleada.",
+        "Si el Héroe no consigue abrir la Puerta, su turno termina."
+      ],
+      "cita": "cualquier Héroe, excepto el Enano, intente atravesar la ",
+      "notas": "Mecanismo mágico de apertura con prueba de Puntos Mentales. El Enano disfruta de ventaja al tirar un único dado."
+    },
+    {
+      "nombre_en_libro": "Partida de guerra",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "partida de guerra enviada tras vosotros"
+      ],
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p17",
+      "tipo_propuesto": "regla_de_mision",
+      "ambito": "pasillo",
+      "parecido_a_id": "peligro_oleada_invocacion",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Cuando el primer Héroe pase por la Casilla marcada como \"A\".",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Generación continua de monstruos que entran por la Puerta de Hierro",
+      "reglas": [
+        "Cuando el primer Héroe pasa por la casilla 'A', se activa la partida de guerra.",
+        "A partir de ese turno de Zargon (y en cada uno de sus futuros turnos), Zargon tira 1 Dado Rojo para ver cuántos Monstruos entran en el Pasillo por la Puerta de Hierro.",
+        "Zargon puede elegir cualquier monstruo excepto el Hechicero del Terror, la Gárgola, un Zombi, cuatro Esqueletos y tres Goblins."
+      ],
+      "cita": "futuros turnos), tira 1 Dado Rojo para ver cuántos ",
+      "notas": "Regla especial de refuerzos constantes por la retaguardia de los héroes en la Misión 5 (nota A)."
+    },
+    {
+      "nombre_en_libro": "Puertas Secretas controladas mágicamente",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Puertas Secretas controladas mágicamente"
+      ],
+      "misiones": [
+        "M01"
+      ],
+      "paginas": "p09",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": "trampa_puerta_secreta_emboscada",
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Al principio de cualquiera de los turnos de Zargon, cuando éste decide colocar una o más puertas en el tablero.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No (no se pueden encontrar mediante una búsqueda normal)",
+      "saltable": "No",
+      "queda_en_tablero": "Las puertas quedan abiertas y los monstruos se despliegan en el tablero",
+      "reglas": [
+        "Están controladas mágicamente y no se pueden encontrar mediante una búsqueda normal.",
+        "Zargon puede colocar una o más de estas puertas en el tablero al principio de cualquiera de sus turnos.",
+        "Al hacerlo, Zargon declara inmediatamente que están abiertas, coloca en el tablero los monstruos de ambos lados y puede moverlos durante su turno."
+      ],
+      "cita": "B. Estas tres Puertas Secretas están controladas ",
+      "notas": "Mecanismo de emboscada mágica gestionado por Zargon en la Misión 1 (nota B)."
+    },
+    {
+      "nombre_en_libro": "Emboscada de los Reyes Enanos",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Puertas sincronizadas del panteón"
+      ],
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p17",
+      "tipo_propuesto": "regla_de_mision",
+      "ambito": "sala",
+      "parecido_a_id": "trampa_emboscada_sincronizada",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Cuando se abre una de las Puertas con un Esqueleto detrás.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Todas las puertas de la sala se abren simultáneamente y los monstruos se colocan en el tablero",
+      "reglas": [
+        "Cuando se abre una de las puertas con un Esqueleto detrás, todas las demás puertas de la sala se abren al mismo tiempo.",
+        "Todos los monstruos detrás de las puertas se colocan en el tablero.",
+        "El Zombi se mueve y ataca en el siguiente turno de Zargon; los Esqueletos no se mueven ni atacan hasta que uno de ellos sea atacado (tienen características mejoradas: Mov 6, Atq 3, Def 4, PC 2, PM 0)."
+      ],
+      "cita": "B. Cuando se abre una de las Puertas con un Esqueleto ",
+      "notas": "Mecanismo de apertura sincronizada de puertas que desencadena una emboscada en el panteón de la Misión 5 (nota B)."
+    },
+    {
+      "nombre_en_libro": "Puerta de Salida falsa",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Salida falsa de madera"
+      ],
+      "misiones": [
+        "M03"
+      ],
+      "paginas": "p13",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": "mecanismo_puerta_falsa",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cuando los Héroes intentan usar la Puerta de Salida de Madera creyendo que es una salida.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Permanece en el tablero como engaño",
+      "reglas": [
+        "Coloca la Puerta de Salida de Madera aquí para engañar a los Héroes y hacerles creer que se trata de una Salida."
+      ],
+      "cita": "C. Coloca la Puerta de Salida de Madera aquí para ",
+      "notas": "Elemento de engaño en la Misión 3 (nota C); la verdadera salida de la misión es la escalera de caracol (nota D)."
+    },
+    {
+      "nombre_en_libro": "Puerta que no cede",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Puerta sellada"
+      ],
+      "misiones": [
+        "M07"
+      ],
+      "paginas": "p21",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": "mecanismo_puerta_falsa",
+      "ficha_fisica": "desconocido",
+      "oculta": false,
+      "activacion": "Cuando un Héroe intente abrir esta Puerta.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Permanece cerrada e infranqueable",
+      "reglas": [
+        "Cuando un Héroe intente abrir esta Puerta, dile que la Puerta no cede."
+      ],
+      "cita": "B.  Cuando un Héroe intente abrir esta Puerta, dile que la ",
+      "notas": "Puerta inamovible en la Misión 7 (nota B)."
+    },
+    {
+      "nombre_en_libro": "Puerta de Salida cerrada mágicamente hasta matar a la Gárgola",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Puerta de Salida cerrada mágicamente"
+      ],
+      "misiones": [
+        "M10"
+      ],
+      "paginas": "p27",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": "mecanismo_puerta_falsa",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cuando los Héroes intentan abrir la puerta de salida antes de abatir al Guardián del Risco de Grin.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "Derrotar a la Gárgola (Guardián del Risco de Grin)",
+      "saltable": "No",
+      "queda_en_tablero": "Se abre una vez muerta la Gárgola",
+      "reglas": [
+        "Esta Puerta de Salida de Madera está cerrada mágicamente y no se abre hasta que la Gárgola esté muerta."
+      ],
+      "cita": "D.  Esta Puerta de Salida de Madera está cerrada ",
+      "notas": "Bloqueo mágico condicionado a la eliminación del jefe en la Misión 10 (nota D)."
+    },
+    {
+      "nombre_en_libro": "Trampas de pasillo encadenadas",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Trampas de los Pasillos marcadas con la letra B"
+      ],
+      "misiones": [
+        "M03"
+      ],
+      "paginas": "p13",
+      "tipo_propuesto": "regla_de_mision",
+      "ambito": "pasillo",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Al buscar trampas en el pasillo marcado con 'B'.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "Búsqueda y desactivación secuencial (solo se detecta la más cercana cada vez)",
+      "saltable": "desconocido",
+      "queda_en_tablero": "Permite encontrar la siguiente tras activar o desactivar la anterior",
+      "reglas": [
+        "Están tan bien escondidas que cualquier Héroe que busque Trampas solo encontrará una, la más cercana a él.",
+        "Después de que una Trampa descubierta haya sido activada o desactivada, se puede encontrar la siguiente Trampa si se busca.",
+        "Los Héroes tienen que descubrir esto por su cuenta."
+      ],
+      "cita": "letra \"B\" están tan bien escondidas que cualquier ",
+      "notas": "Regla especial de detección secuencial de trampas en pasillos en la Misión 3 (nota B)."
+    },
+    {
+      "nombre_en_libro": "Cofre con trampa de Gárgola durmiente",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Gárgola estatua inerte"
+      ],
+      "misiones": [
+        "M01"
+      ],
+      "paginas": "p09",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": "trampa_estatua_gargola",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Si un Héroe busca Tesoros antes de desactivar la Trampa.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "La Gárgola cobra vida y ataca inmediatamente."
+      },
+      "desactivable": "Búsqueda y desactivación de trampas antes de buscar tesoros",
+      "saltable": "No",
+      "queda_en_tablero": "La Gárgola cobra vida y permanece activa en combate; el cofre contiene 200 Monedas de Oro",
+      "reglas": [
+        "La Gárgola parece una estatua de piedra inerte y es invulnerable mientras no se haya movido o haya atacado a un Héroe.",
+        "El Cofre del Tesoro contiene 200 Monedas de Oro.",
+        "Si un Héroe busca Tesoros antes de desactivar la Trampa, la Gárgola cobra vida y ataca inmediatamente.",
+        "Si un Héroe desactiva la Trampa primero, descubre lo que habría ocurrido."
+      ],
+      "cita": "un Héroe busca Tesoros antes de desactivar la ",
+      "notas": "Trampa de cofre que activa una figura en la sala en la Misión 1 (nota C)."
+    }
+  ],
+  "hechizos": [
+    {
+      "nombre": "Genio",
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p29",
+      "texto_literal": "Genio: Este Hechizo conjura un Genio que podrá hacer una de las siguientes opciones: Abrir cualquier Puerta del Tablero, mostrando todo el contenido de la Habitación (incluido Trampas) o atacar a cualquier Monstruo que se encuentre en la Línea de Visión con 5 Dados de Combate. El Pergamino se desintegra después de utilizarse.",
+      "quien_lo_lanza": "Cualquier Héroe que encuentre el Pergamino de Hechizo",
+      "efecto_resumido": "Conjura un Genio para abrir cualquier puerta del tablero mostrando todo el contenido de la habitación (incluidas trampas) o atacar a un monstruo visible con 5 dados de combate. El pergamino se desintegra tras usarse.",
+      "cita": "Genio: Este Hechizo conjura un ",
+      "notas": "Pergamino de Hechizo impreso en la sección de referencia de cartas de la p. 29. Los pergaminos pueden ser utilizados por cualquier héroe que los encuentre y se roban al azar del mazo."
+    },
+    {
+      "nombre": "Piel de Roca",
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p29",
+      "texto_literal": "Piel de Roca: Este Hechizo puede lanzarse sobre cualquier Héroe, incluido tú mismo. Ese Héroe puede tirar 1 Dado de Combate adicional al defenderse. El Hechizo se rompe cuando el Héroe sufre 1 daño de Punto Corporal. El Pergamino se desintegra después de utilizarse.",
+      "quien_lo_lanza": "Cualquier Héroe que encuentre el Pergamino de Hechizo",
+      "efecto_resumido": "El héroe objetivo tira 1 dado de combate adicional al defenderse; se rompe cuando sufre 1 daño de punto corporal. El pergamino se desintegra tras usarse.",
+      "cita": "Piel de Roca: Este Hechizo ",
+      "notas": "Pergamino de Hechizo impreso en la p. 29. Puede ser lanzado sobre cualquier héroe, incluido el propio lanzador."
+    },
+    {
+      "nombre": "Dormir",
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p29",
+      "texto_literal": "Dormir: Este Hechizo dormirá a un Monstruo en un sueño profundo para que no pueda moverse, atacar o defenderse. El Hechizo puede romperse de inmediato o en un turno posterior. El Monstruo tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si se saca un 6, el Hechizo se rompe. No puede utilizarse contra Momias, Zombis o Esqueletos. El Pergamino se desintegra después de utilizarse.",
+      "quien_lo_lanza": "Cualquier Héroe que encuentre el Pergamino de Hechizo",
+      "efecto_resumido": "Duerme a un monstruo impidiendo que se mueva, ataque o defienda; tira 1 dado rojo por punto mental y rompe el hechizo con un 6. Ineficaz contra momias, zombis o esqueletos. El pergamino se desintegra.",
+      "cita": "Dormir: Este Hechizo dormirá a un ",
+      "notas": "Pergamino de Hechizo impreso en la p. 29. No afecta a no-muertos (momias, zombis o esqueletos)."
+    },
+    {
+      "nombre": "Fuego de la Ira",
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p29",
+      "texto_literal": "Fuego de la Ira: Este Hechizo puede lanzarse sobre cualquier Monstruo, envolviéndolo en llamas. Causará 1 Punto de Daño Corporal, a menos que el Monstruo inmediatamente saque un 5 o un 6 con 1 Dado Rojo. El Pergamino se desintegra después de utilizarse.",
+      "quien_lo_lanza": "Cualquier Héroe que encuentre el Pergamino de Hechizo",
+      "efecto_resumido": "Causa 1 punto de daño corporal a un monstruo, salvo que saque inmediatamente un 5 o un 6 con 1 dado rojo. El pergamino se desintegra tras usarse.",
+      "cita": "Fuego de la Ira: Este Hechizo ",
+      "notas": "Pergamino de Hechizo impreso en la p. 29."
+    },
+    {
+      "nombre": "Valentía",
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p29",
+      "texto_literal": "Valentía: Este Hechizo puede ser lanzado sobre cualquier Héroe, incluido tú mismo. En los siguientes turnos del Héroe, éste podrá tirar 2 Dados extra de Combate. El Hechizo se rompe cuando no hay Monstruos en la Línea de Visión del Héroe. El Pergamino se desintegra después de utilizarse.",
+      "quien_lo_lanza": "Cualquier Héroe que encuentre el Pergamino de Hechizo",
+      "efecto_resumido": "El héroe objetivo tira 2 dados extra de combate en sus siguientes turnos; se rompe cuando no haya monstruos en su línea de visión. El pergamino se desintegra tras usarse.",
+      "cita": "Valentía: Este Hechizo puede ",
+      "notas": "Pergamino de Hechizo impreso en la p. 29."
+    },
+    {
+      "nombre": "Bola de Fuego",
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p29",
+      "texto_literal": "Bola de Fuego: Este Hechizo puede lanzarse sobre cualquier Monstruo, envolviéndole en una Bola de Fuego. Causará 2 Puntos de Daño Corporal. El Monstruo tira 2 Dados Rojos. por cada 5 o 6 que saque, el daño se reduce 1 Punto. El Pergamino se desintegra después de utilizarse.",
+      "quien_lo_lanza": "Cualquier Héroe que encuentre el Pergamino de Hechizo",
+      "efecto_resumido": "Causa 2 puntos de daño corporal a un monstruo; el monstruo tira 2 dados rojos y reduce el daño en 1 punto por cada 5 o 6 obtenido. El pergamino se desintegra tras usarse.",
+      "cita": "Bola de Fuego: Este Hechizo ",
+      "notas": "Pergamino de Hechizo impreso en la p. 29."
+    },
+    {
+      "nombre": "Tempestad",
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p29",
+      "texto_literal": "Tempestad: Este Hechizo crea una pequeña Tempestad que rodea a un Monstruo de tu elección. Ese Monstruo pierde su siguiente turno. El Pergamino se desintegra después de utilizarse.",
+      "quien_lo_lanza": "Cualquier Héroe que encuentre el Pergamino de Hechizo",
+      "efecto_resumido": "Rodea a un monstruo elegido haciendo que pierda su siguiente turno. El pergamino se desintegra tras usarse.",
+      "cita": "Tempestad: Este Hechizo ",
+      "notas": "Pergamino de Hechizo impreso en la p. 29."
+    },
+    {
+      "nombre": "Cura Corporal",
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p29",
+      "texto_literal": "Cura Corporal:  Este Hechizo puede lanzarse sobre cualquier Héroe, incluido tú mismo. Su poder mágico restaura inmediatamente hasta 4 Puntos Corporales, sin sobrepasar el Número Inicial de Puntos Corporales del Héroe. El Pergamino se desintegra después de utilizarse.",
+      "quien_lo_lanza": "Cualquier Héroe que encuentre el Pergamino de Hechizo",
+      "efecto_resumido": "Restaura inmediatamente hasta 4 puntos corporales al héroe objetivo, sin sobrepasar su número inicial de puntos corporales. El pergamino se desintegra tras usarse.",
+      "cita": "Cura Corporal:  Este Hechizo ",
+      "notas": "Pergamino de Hechizo impreso en la p. 29."
+    },
+    {
+      "nombre": "Oxidación",
+      "misiones": [
+        "M04",
+        "M06"
+      ],
+      "paginas": "p15, p19",
+      "texto_literal": "",
+      "quien_lo_lanza": "Monstruo (Abominación en M04, Gragor en M06)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Terror Oxidación. (Mira la Carta del Hechizo de Terror en ",
+      "notas": "Solo se nombra en la Misión 4 (nota B, donde la Abominación puede lanzarlo en tres turnos distintos) y en la Misión 6 (nota E, conocido por Gragor). Remite a la carta de Hechizo de Terror del Sistema de Juego HeroQuest."
+    },
+    {
+      "nombre": "Invocar Orcos",
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p19",
+      "texto_literal": "",
+      "quien_lo_lanza": "Monstruo (Gragor, Hechicero del Terror)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Invocar Orcos, Miedo, Oxidación, Bola en Llamas y Rayo ",
+      "notas": "Solo se nombra en la Misión 6 (nota E), como uno de los hechizos de Terror que conoce Gragor. Remite a la carta del Sistema de Juego HeroQuest."
+    },
+    {
+      "nombre": "Miedo",
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p19",
+      "texto_literal": "",
+      "quien_lo_lanza": "Monstruo (Gragor, Hechicero del Terror)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Invocar Orcos, Miedo, Oxidación, Bola en Llamas y Rayo ",
+      "notas": "Solo se nombra en la Misión 6 (nota E), como uno de los hechizos de Terror que conoce Gragor. Remite a la carta del Sistema de Juego HeroQuest."
+    },
+    {
+      "nombre": "Bola en Llamas",
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p19",
+      "texto_literal": "",
+      "quien_lo_lanza": "Monstruo (Gragor, Hechicero del Terror)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Invocar Orcos, Miedo, Oxidación, Bola en Llamas y Rayo ",
+      "notas": "Solo se nombra en la Misión 6 (nota E), como uno de los hechizos de Terror que conoce Gragor. Remite a la carta del Sistema de Juego HeroQuest."
+    },
+    {
+      "nombre": "Rayo Mortífero",
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p19",
+      "texto_literal": "",
+      "quien_lo_lanza": "Monstruo (Gragor, Hechicero del Terror)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Invocar Orcos, Miedo, Oxidación, Bola en Llamas y Rayo ",
+      "notas": "Solo se nombra en la Misión 6 (nota E), como uno de los hechizos de Terror que conoce Gragor. Remite a la carta del Sistema de Juego HeroQuest."
+    },
+    {
+      "nombre": "Poder mágico de Borokk (ataque mental)",
+      "misiones": [
+        "M09"
+      ],
+      "paginas": "p25",
+      "texto_literal": "En cada uno de sus turnos, ataca la mente de cualquier Héroe que se encuentre en la misma Habitación o Pasillo y en su Línea de Visión. Estos ataques afectan a la sabiduría, la inteligencia y la resistencia a la inﬂuencia mágica del Héroe. Para ello, Borokk tira 2 Dados de Combate. Por cada Calavera que tire, el Objetivo del ataque pierde 1 Punto Mental.",
+      "quien_lo_lanza": "Monstruo (Borokk, Hechicero del Terror)",
+      "efecto_resumido": "En cada turno, Borokk ataca la mente de un héroe visible en su sala o pasillo tirando 2 dados de combate; por cada calavera, el objetivo pierde 1 punto mental.",
+      "cita": "tiene un poder mágico letal y muy especial. En cada uno ",
+      "notas": "Poder mágico especial impreso en las notas de la Misión 9 (nota B). Afecta directamente a los Puntos Mentales del héroe atacado."
+    }
+  ]
+}

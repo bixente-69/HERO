@@ -1,0 +1,84 @@
+{
+ "formato": "deshero_accesos",
+ "version": 1,
+ "descripcion": "Lo que ofrece el paso 2 de cada juego activo (clave = id de juegos.json). principales = tarjetas grandes; pequenos = accesos pequeños. destino: 'area' o 'area/vista' del hash (#jugar/nueva) o una pantalla del nucleo (ajustes, piezas). estado: activo | en_construccion (un acceso en construccion no se abre y lleva la cinta; necesita tema_pendiente). solo_desarrollo = solo se ve con el modo desarrollo. icono = nombre de un icono de /generador/icons/ (sin .png); avatar = id de una miniatura de /catalogos/miniaturas/.",
+ "juegos": {
+  "deshero": {
+   "titulo": "¿Qué quieres hacer?",
+   "volver": {
+    "texto": "‹ Cambiar de juego",
+    "destino": "inicio"
+   },
+   "principales": [
+    {
+     "id": "nueva",
+     "titulo": "Partida nueva",
+     "texto": "Elige una misión y empieza a jugar.",
+     "icono": "escalera",
+     "estado": "activo",
+     "destino": "jugar/nueva"
+    },
+    {"id":"generar","titulo":"Crear una misión","texto":"Inventa una misión nueva: al azar o a tu gusto.","icono":"escalera","estado":"activo","destino":"generar"},
+    {
+     "id": "continuar",
+     "titulo": "Continuar una partida guardada",
+     "texto": "Retoma una partida que dejaste a medias.",
+     "texto_una_partida": "Tienes 1 partida guardada: «{nombre}», ronda {ronda}.",
+     "texto_varias_partidas": "Tienes {n} partidas guardadas. La última: «{nombre}», ronda {ronda}.",
+     "texto_sin_partidas": "Todavía no has guardado ninguna partida.",
+     "icono": "llave",
+     "estado": "activo",
+     "destino": "jugar/continuar"
+    },
+    {
+     "id": "campanas",
+     "titulo": "Campañas",
+     "texto": "Las campañas oficiales y las de las expansiones, ya preparadas para jugar.",
+     "icono": "calavera",
+     "estado": "activo",
+     "destino": "campanas"
+    },
+    {
+     "id": "campanas_fans",
+     "titulo": "Campañas de fans",
+     "texto": "Hechas por la comunidad; no tienen la misma calidad que las oficiales.",
+     "icono": "cofre",
+     "estado": "en_construccion",
+     "tema_pendiente": "Campañas de fans"
+    }
+   ],
+   "pequenos": [
+    {
+     "id": "personajes",
+     "titulo": "Mis héroes",
+     "texto": "Crea y revisa tus personajes",
+     "avatar": "brynn",
+     "estado": "activo",
+     "destino": "personajes"
+    },
+    {
+     "id": "base_de_datos",
+     "titulo": "Base de datos",
+     "texto": "Figuras, muebles, hechizos y más",
+     "estado": "activo",
+     "destino": "base_de_datos"
+    },
+    {
+     "id": "ajustes",
+     "titulo": "Ajustes",
+     "texto": "Dónde se guarda, dados…",
+     "estado": "activo",
+     "destino": "ajustes"
+    },
+    {
+     "id": "piezas",
+     "titulo": "Piezas",
+     "texto": "Solo para quien desarrolla",
+     "estado": "activo",
+     "destino": "piezas",
+     "solo_desarrollo": true
+    }
+   ]
+  }
+ }
+}

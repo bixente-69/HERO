@@ -1,0 +1,122 @@
+{
+  "hoja": "sueltas_02.jpg",
+  "cartas": [
+    {
+      "recorte": "carta_bardo",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Bardo",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 5, "mente": 4},
+      "movimiento_texto": "2 Dados Rojos",
+      "arma_inicial": "Estoque",
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_bruja",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Bruja",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 4, "mente": 5},
+      "movimiento_texto": "2 Dados Rojos",
+      "arma_inicial": "Varita",
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_brynn_anverso",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "BARBARO",
+      "cifras": {"movimiento": null, "ataque": 4, "defensa": 2, "cuerpo": 9, "mente": 2},
+      "movimiento_texto": "2 Dados Rojos",
+      "arma_inicial": "ESPADA ANCHA",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_brynn_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_caballera",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Caballera",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 3, "cuerpo": 7, "mente": 2},
+      "movimiento_texto": "2 Dados Rojos",
+      "arma_inicial": "Espada Corta",
+      "armadura_inicial": "Escudo",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_caballero",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Caballero",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 3, "cuerpo": 7, "mente": 2},
+      "movimiento_texto": "2 Dados Rojos",
+      "arma_inicial": "Espada Corta",
+      "armadura_inicial": "Escudo",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_chance_anverso",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "PICARO",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 2, "cuerpo": 5, "mente": 4},
+      "movimiento_texto": "2 Dados Rojos",
+      "arma_inicial": "DAGA",
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": "La carta no incluye una línea de Armadura Inicial; debajo de Arma Inicial aparece la línea «EQUIPO: DAGA Y BANDOLERA», para la que no hay un campo específico."
+    },
+    {
+      "recorte": "carta_chance_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "PICARO",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_clerigo",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Clérigo",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 2, "cuerpo": 4, "mente": 6},
+      "movimiento_texto": "2 Dados Rojos",
+      "arma_inicial": "Martillo Sagrado",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    }
+  ]
+}

@@ -1,0 +1,5504 @@
+{
+ "formato": "deshero_paquete",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "campana_ejemplo_mision_02",
+ "titulo": "Misión 2",
+ "orden": 2,
+ "de": 3,
+ "campana_id": "campana_ejemplo",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "kehli"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 39541,
+  "jefe": null,
+  "protagonista": "kehli",
+  "arrastra": [
+   "arco"
+  ],
+  "mapa": "distribuido",
+  "estilo": "oficial"
+ },
+ "tablero": {
+  "cols": 26,
+  "rows": 19,
+  "hwalls": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    9,
+    1
+   ],
+   [
+    10,
+    1
+   ],
+   [
+    11,
+    1
+   ],
+   [
+    12,
+    1
+   ],
+   [
+    13,
+    1
+   ],
+   [
+    14,
+    1
+   ],
+   [
+    15,
+    1
+   ],
+   [
+    16,
+    1
+   ],
+   [
+    17,
+    1
+   ],
+   [
+    18,
+    1
+   ],
+   [
+    19,
+    1
+   ],
+   [
+    20,
+    1
+   ],
+   [
+    21,
+    1
+   ],
+   [
+    22,
+    1
+   ],
+   [
+    23,
+    1
+   ],
+   [
+    24,
+    1
+   ],
+   [
+    25,
+    1
+   ],
+   [
+    26,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    8,
+    2
+   ],
+   [
+    9,
+    2
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    11,
+    2
+   ],
+   [
+    12,
+    2
+   ],
+   [
+    15,
+    2
+   ],
+   [
+    16,
+    2
+   ],
+   [
+    17,
+    2
+   ],
+   [
+    18,
+    2
+   ],
+   [
+    19,
+    2
+   ],
+   [
+    20,
+    2
+   ],
+   [
+    21,
+    2
+   ],
+   [
+    22,
+    2
+   ],
+   [
+    23,
+    2
+   ],
+   [
+    24,
+    2
+   ],
+   [
+    25,
+    2
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    7,
+    5
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    9,
+    5
+   ],
+   [
+    18,
+    6
+   ],
+   [
+    19,
+    6
+   ],
+   [
+    20,
+    6
+   ],
+   [
+    21,
+    6
+   ],
+   [
+    22,
+    6
+   ],
+   [
+    23,
+    6
+   ],
+   [
+    24,
+    6
+   ],
+   [
+    25,
+    6
+   ],
+   [
+    10,
+    7
+   ],
+   [
+    11,
+    7
+   ],
+   [
+    12,
+    7
+   ],
+   [
+    15,
+    7
+   ],
+   [
+    16,
+    7
+   ],
+   [
+    17,
+    7
+   ],
+   [
+    11,
+    8
+   ],
+   [
+    12,
+    8
+   ],
+   [
+    13,
+    8
+   ],
+   [
+    14,
+    8
+   ],
+   [
+    15,
+    8
+   ],
+   [
+    16,
+    8
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    18,
+    10
+   ],
+   [
+    19,
+    10
+   ],
+   [
+    20,
+    10
+   ],
+   [
+    21,
+    10
+   ],
+   [
+    22,
+    10
+   ],
+   [
+    23,
+    10
+   ],
+   [
+    24,
+    10
+   ],
+   [
+    25,
+    10
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    3,
+    11
+   ],
+   [
+    4,
+    11
+   ],
+   [
+    5,
+    11
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    18,
+    11
+   ],
+   [
+    19,
+    11
+   ],
+   [
+    20,
+    11
+   ],
+   [
+    21,
+    11
+   ],
+   [
+    22,
+    11
+   ],
+   [
+    23,
+    11
+   ],
+   [
+    24,
+    11
+   ],
+   [
+    25,
+    11
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    13,
+    13
+   ],
+   [
+    14,
+    13
+   ],
+   [
+    15,
+    13
+   ],
+   [
+    16,
+    13
+   ],
+   [
+    6,
+    14
+   ],
+   [
+    7,
+    14
+   ],
+   [
+    8,
+    14
+   ],
+   [
+    9,
+    14
+   ],
+   [
+    10,
+    14
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    12,
+    14
+   ],
+   [
+    15,
+    14
+   ],
+   [
+    16,
+    14
+   ],
+   [
+    17,
+    14
+   ],
+   [
+    18,
+    14
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    3,
+    15
+   ],
+   [
+    4,
+    15
+   ],
+   [
+    5,
+    15
+   ],
+   [
+    19,
+    15
+   ],
+   [
+    20,
+    15
+   ],
+   [
+    21,
+    15
+   ],
+   [
+    22,
+    15
+   ],
+   [
+    23,
+    15
+   ],
+   [
+    24,
+    15
+   ],
+   [
+    25,
+    15
+   ],
+   [
+    2,
+    19
+   ],
+   [
+    3,
+    19
+   ],
+   [
+    4,
+    19
+   ],
+   [
+    5,
+    19
+   ],
+   [
+    6,
+    19
+   ],
+   [
+    7,
+    19
+   ],
+   [
+    8,
+    19
+   ],
+   [
+    9,
+    19
+   ],
+   [
+    10,
+    19
+   ],
+   [
+    11,
+    19
+   ],
+   [
+    12,
+    19
+   ],
+   [
+    15,
+    19
+   ],
+   [
+    16,
+    19
+   ],
+   [
+    17,
+    19
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    19,
+    19
+   ],
+   [
+    20,
+    19
+   ],
+   [
+    21,
+    19
+   ],
+   [
+    22,
+    19
+   ],
+   [
+    23,
+    19
+   ],
+   [
+    24,
+    19
+   ],
+   [
+    25,
+    19
+   ],
+   [
+    1,
+    20
+   ],
+   [
+    2,
+    20
+   ],
+   [
+    3,
+    20
+   ],
+   [
+    4,
+    20
+   ],
+   [
+    5,
+    20
+   ],
+   [
+    6,
+    20
+   ],
+   [
+    7,
+    20
+   ],
+   [
+    8,
+    20
+   ],
+   [
+    9,
+    20
+   ],
+   [
+    10,
+    20
+   ],
+   [
+    11,
+    20
+   ],
+   [
+    12,
+    20
+   ],
+   [
+    13,
+    20
+   ],
+   [
+    14,
+    20
+   ],
+   [
+    15,
+    20
+   ],
+   [
+    16,
+    20
+   ],
+   [
+    17,
+    20
+   ],
+   [
+    18,
+    20
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    20,
+    20
+   ],
+   [
+    21,
+    20
+   ],
+   [
+    22,
+    20
+   ],
+   [
+    23,
+    20
+   ],
+   [
+    24,
+    20
+   ],
+   [
+    25,
+    20
+   ],
+   [
+    26,
+    20
+   ]
+  ],
+  "vwalls": [
+   [
+    1,
+    1
+   ],
+   [
+    27,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    13,
+    2
+   ],
+   [
+    15,
+    2
+   ],
+   [
+    18,
+    2
+   ],
+   [
+    22,
+    2
+   ],
+   [
+    26,
+    2
+   ],
+   [
+    27,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    10,
+    3
+   ],
+   [
+    13,
+    3
+   ],
+   [
+    15,
+    3
+   ],
+   [
+    18,
+    3
+   ],
+   [
+    22,
+    3
+   ],
+   [
+    26,
+    3
+   ],
+   [
+    27,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    10,
+    4
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    15,
+    4
+   ],
+   [
+    18,
+    4
+   ],
+   [
+    22,
+    4
+   ],
+   [
+    26,
+    4
+   ],
+   [
+    27,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    10,
+    5
+   ],
+   [
+    13,
+    5
+   ],
+   [
+    15,
+    5
+   ],
+   [
+    18,
+    5
+   ],
+   [
+    22,
+    5
+   ],
+   [
+    26,
+    5
+   ],
+   [
+    27,
+    5
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    13,
+    6
+   ],
+   [
+    15,
+    6
+   ],
+   [
+    18,
+    6
+   ],
+   [
+    22,
+    6
+   ],
+   [
+    26,
+    6
+   ],
+   [
+    27,
+    6
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    10,
+    7
+   ],
+   [
+    18,
+    7
+   ],
+   [
+    22,
+    7
+   ],
+   [
+    26,
+    7
+   ],
+   [
+    27,
+    7
+   ],
+   [
+    1,
+    8
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    10,
+    8
+   ],
+   [
+    11,
+    8
+   ],
+   [
+    17,
+    8
+   ],
+   [
+    18,
+    8
+   ],
+   [
+    22,
+    8
+   ],
+   [
+    26,
+    8
+   ],
+   [
+    27,
+    8
+   ],
+   [
+    1,
+    9
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    10,
+    9
+   ],
+   [
+    11,
+    9
+   ],
+   [
+    17,
+    9
+   ],
+   [
+    18,
+    9
+   ],
+   [
+    22,
+    9
+   ],
+   [
+    26,
+    9
+   ],
+   [
+    27,
+    9
+   ],
+   [
+    1,
+    10
+   ],
+   [
+    11,
+    10
+   ],
+   [
+    17,
+    10
+   ],
+   [
+    27,
+    10
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    11,
+    11
+   ],
+   [
+    17,
+    11
+   ],
+   [
+    18,
+    11
+   ],
+   [
+    22,
+    11
+   ],
+   [
+    26,
+    11
+   ],
+   [
+    27,
+    11
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    6,
+    12
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    17,
+    12
+   ],
+   [
+    18,
+    12
+   ],
+   [
+    22,
+    12
+   ],
+   [
+    26,
+    12
+   ],
+   [
+    27,
+    12
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    2,
+    13
+   ],
+   [
+    6,
+    13
+   ],
+   [
+    8,
+    13
+   ],
+   [
+    10,
+    13
+   ],
+   [
+    18,
+    13
+   ],
+   [
+    22,
+    13
+   ],
+   [
+    26,
+    13
+   ],
+   [
+    27,
+    13
+   ],
+   [
+    1,
+    14
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    6,
+    14
+   ],
+   [
+    10,
+    14
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    15,
+    14
+   ],
+   [
+    19,
+    14
+   ],
+   [
+    22,
+    14
+   ],
+   [
+    26,
+    14
+   ],
+   [
+    27,
+    14
+   ],
+   [
+    1,
+    15
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    6,
+    15
+   ],
+   [
+    10,
+    15
+   ],
+   [
+    13,
+    15
+   ],
+   [
+    15,
+    15
+   ],
+   [
+    19,
+    15
+   ],
+   [
+    22,
+    15
+   ],
+   [
+    26,
+    15
+   ],
+   [
+    27,
+    15
+   ],
+   [
+    1,
+    16
+   ],
+   [
+    2,
+    16
+   ],
+   [
+    6,
+    16
+   ],
+   [
+    10,
+    16
+   ],
+   [
+    13,
+    16
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    19,
+    16
+   ],
+   [
+    22,
+    16
+   ],
+   [
+    26,
+    16
+   ],
+   [
+    27,
+    16
+   ],
+   [
+    1,
+    17
+   ],
+   [
+    2,
+    17
+   ],
+   [
+    6,
+    17
+   ],
+   [
+    10,
+    17
+   ],
+   [
+    13,
+    17
+   ],
+   [
+    15,
+    17
+   ],
+   [
+    19,
+    17
+   ],
+   [
+    22,
+    17
+   ],
+   [
+    26,
+    17
+   ],
+   [
+    27,
+    17
+   ],
+   [
+    1,
+    18
+   ],
+   [
+    2,
+    18
+   ],
+   [
+    6,
+    18
+   ],
+   [
+    10,
+    18
+   ],
+   [
+    13,
+    18
+   ],
+   [
+    15,
+    18
+   ],
+   [
+    19,
+    18
+   ],
+   [
+    22,
+    18
+   ],
+   [
+    26,
+    18
+   ],
+   [
+    27,
+    18
+   ],
+   [
+    1,
+    19
+   ],
+   [
+    27,
+    19
+   ]
+  ],
+  "cell_type": [
+   "CCCCCCCCCCCCCCCCCCCCCCCCCC",
+   "CRRRRRRRRRRRCCRRRRRRRRRRRC",
+   "CRRRRRRRRRRRCCRRRRRRRRRRRC",
+   "CRRRRRRRRRRRCCRRRRRRRRRRRC",
+   "CRRRRRRRRRRRCCRRRRRRRRRRRC",
+   "CRRRRRRRRRRRCCRRRRRRRRRRRC",
+   "CRRRRRRRRCCCCCCCCRRRRRRRRC",
+   "CRRRRRRRRCRRRRRRCRRRRRRRRC",
+   "CRRRRRRRRCRRRRRRCRRRRRRRRC",
+   "CCCCCCCCCCRRRRRRCCCCCCCCCC",
+   "CRRRRRRRRCRRRRRRCRRRRRRRRC",
+   "CRRRRRRRRCRRRRRRCRRRRRRRRC",
+   "CRRRRRRRRCCCCCCCCRRRRRRRRC",
+   "CRRRRRRRRRRRCCRRRRRRRRRRRC",
+   "CRRRRRRRRRRRCCRRRRRRRRRRRC",
+   "CRRRRRRRRRRRCCRRRRRRRRRRRC",
+   "CRRRRRRRRRRRCCRRRRRRRRRRRC",
+   "CRRRRRRRRRRRCCRRRRRRRRRRRC",
+   "CCCCCCCCCCCCCCCCCCCCCCCCCC"
+  ],
+  "rooms": [
+   {
+    "id": "S1",
+    "c1": 2,
+    "r1": 2,
+    "c2": 5,
+    "r2": 4
+   },
+   {
+    "id": "S2",
+    "c1": 6,
+    "r1": 2,
+    "c2": 9,
+    "r2": 4
+   },
+   {
+    "id": "S3",
+    "c1": 10,
+    "r1": 2,
+    "c2": 12,
+    "r2": 6
+   },
+   {
+    "id": "S4",
+    "c1": 15,
+    "r1": 2,
+    "c2": 17,
+    "r2": 6
+   },
+   {
+    "id": "S5",
+    "c1": 18,
+    "r1": 2,
+    "c2": 21,
+    "r2": 5
+   },
+   {
+    "id": "S6",
+    "c1": 22,
+    "r1": 2,
+    "c2": 25,
+    "r2": 5
+   },
+   {
+    "id": "S7",
+    "c1": 2,
+    "r1": 5,
+    "c2": 5,
+    "r2": 9
+   },
+   {
+    "id": "S8",
+    "c1": 6,
+    "r1": 5,
+    "c2": 9,
+    "r2": 9
+   },
+   {
+    "id": "S9",
+    "c1": 18,
+    "r1": 6,
+    "c2": 21,
+    "r2": 9
+   },
+   {
+    "id": "S10",
+    "c1": 22,
+    "r1": 6,
+    "c2": 25,
+    "r2": 9
+   },
+   {
+    "id": "S11",
+    "c1": 11,
+    "r1": 8,
+    "c2": 16,
+    "r2": 12
+   },
+   {
+    "id": "S12",
+    "c1": 2,
+    "r1": 11,
+    "c2": 5,
+    "r2": 14
+   },
+   {
+    "id": "S13",
+    "c1": 6,
+    "r1": 11,
+    "c2": 7,
+    "r2": 13
+   },
+   {
+    "id": "S14",
+    "c1": 8,
+    "r1": 11,
+    "c2": 9,
+    "r2": 13
+   },
+   {
+    "id": "S15",
+    "c1": 18,
+    "r1": 11,
+    "c2": 21,
+    "r2": 14
+   },
+   {
+    "id": "S16",
+    "c1": 22,
+    "r1": 11,
+    "c2": 25,
+    "r2": 14
+   },
+   {
+    "id": "S17",
+    "c1": 6,
+    "r1": 14,
+    "c2": 9,
+    "r2": 18
+   },
+   {
+    "id": "S18",
+    "c1": 10,
+    "r1": 14,
+    "c2": 12,
+    "r2": 18
+   },
+   {
+    "id": "S19",
+    "c1": 15,
+    "r1": 14,
+    "c2": 18,
+    "r2": 18
+   },
+   {
+    "id": "S20",
+    "c1": 2,
+    "r1": 15,
+    "c2": 5,
+    "r2": 18
+   },
+   {
+    "id": "S21",
+    "c1": 19,
+    "r1": 15,
+    "c2": 21,
+    "r2": 18
+   },
+   {
+    "id": "S22",
+    "c1": 22,
+    "r1": 15,
+    "c2": 25,
+    "r2": 18
+   }
+  ]
+ },
+ "quest": {
+  "id": "mision_02",
+  "title": "",
+  "rock": [
+   "F2:I2",
+   "F3:I3",
+   "F4:I4",
+   "J2:L2",
+   "J3:L3",
+   "J4:L4",
+   "J5:L5",
+   "J6:L6",
+   "O2:Q2",
+   "O3:Q3",
+   "O4:Q4",
+   "O5:Q5",
+   "O6:Q6",
+   "F5:I5",
+   "F6:I6",
+   "F7:I7",
+   "F8:I8",
+   "F9:I9",
+   "V6:Y6",
+   "V7:Y7",
+   "V8:Y8",
+   "V9:Y9",
+   "F11:G11",
+   "F12:G12",
+   "F13:G13",
+   "H11:I11",
+   "H12:I12",
+   "H13:I13",
+   "R11:U11",
+   "R12:U12",
+   "R13:U13",
+   "S14:U14",
+   "J14:L14",
+   "J15:L15",
+   "J16:L16",
+   "J17:L17",
+   "J18:L18",
+   "O14:R14",
+   "O15:R15",
+   "O16:R16",
+   "O17:R17",
+   "O18:R18",
+   "M2",
+   "N2",
+   "M3",
+   "N3",
+   "M4",
+   "N4",
+   "M5",
+   "N5",
+   "M6",
+   "N6",
+   "J7",
+   "K7",
+   "L7",
+   "M7",
+   "N7",
+   "O7",
+   "P7",
+   "Q7",
+   "J8",
+   "Q8",
+   "J9",
+   "A12",
+   "A13",
+   "A14",
+   "N14",
+   "A15",
+   "N15",
+   "A16",
+   "N16",
+   "A17",
+   "N17",
+   "A18",
+   "N18",
+   "A19",
+   "B19",
+   "C19",
+   "N19",
+   "O19",
+   "P19",
+   "Q19",
+   "R19",
+   "S19",
+   "T19"
+  ],
+  "doors": [
+   {
+    "at": "F18",
+    "edge": "S",
+    "type": "open"
+   },
+   {
+    "at": "B2",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P12",
+    "edge": "S",
+    "type": "open"
+   },
+   {
+    "at": "Y18",
+    "edge": "S",
+    "type": "open"
+   },
+   {
+    "at": "Y2",
+    "edge": "E",
+    "type": "open"
+   },
+   {
+    "at": "Y11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T9",
+    "edge": "S",
+    "type": "open"
+   },
+   {
+    "at": "U18",
+    "edge": "S",
+    "type": "open"
+   },
+   {
+    "at": "D18",
+    "edge": "S",
+    "type": "open"
+   },
+   {
+    "at": "B9",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B11",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R5",
+    "edge": "S",
+    "type": "open"
+   },
+   {
+    "at": "B14",
+    "edge": "S",
+    "type": "open"
+   },
+   {
+    "at": "P9",
+    "edge": "E",
+    "type": "open"
+   },
+   {
+    "at": "F15",
+    "edge": "W",
+    "type": "secret"
+   }
+  ],
+  "stairs": {
+   "at": "R8",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "mesa",
+    "at": "M9",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "tumba",
+    "at": "B5",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "chimenea",
+    "at": "V12",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "alacena",
+    "at": "B16",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "V2",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "G17",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "biblioteca",
+    "at": "U2",
+    "w": 1,
+    "h": 3
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "V17"
+   },
+   {
+    "kind": "foso",
+    "at": "W14"
+   },
+   {
+    "kind": "lanza",
+    "at": "A7"
+   },
+   {
+    "kind": "bloque",
+    "at": "A4"
+   }
+  ],
+  "blocked": [],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "orco",
+    "at": "V15"
+   },
+   {
+    "kind": "goblin",
+    "at": "K8"
+   },
+   {
+    "kind": "abominacion",
+    "at": "P8"
+   },
+   {
+    "kind": "momia",
+    "at": "K12"
+   },
+   {
+    "kind": "goblin",
+    "at": "E5"
+   },
+   {
+    "kind": "goblin",
+    "at": "E4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "X14"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C15"
+   },
+   {
+    "kind": "goblin",
+    "at": "V5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "I14"
+   },
+   {
+    "kind": "goblin",
+    "at": "U5"
+   },
+   {
+    "kind": "goblin",
+    "at": "E14"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S15"
+   },
+   {
+    "kind": "abominacion",
+    "at": "W10"
+   },
+   {
+    "kind": "momia",
+    "at": "W19"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "R8"
+   },
+   {
+    "letter": "B",
+    "at": "W10"
+   },
+   {
+    "letter": "C",
+    "at": "S15"
+   },
+   {
+    "letter": "D",
+    "at": "U5"
+   },
+   {
+    "letter": "E",
+    "at": "K8"
+   },
+   {
+    "letter": "F",
+    "at": "V5"
+   },
+   {
+    "letter": "G",
+    "at": "V15"
+   },
+   {
+    "letter": "H",
+    "at": "X14"
+   },
+   {
+    "letter": "I",
+    "at": "I14"
+   },
+   {
+    "letter": "J",
+    "at": "W19"
+   },
+   {
+    "letter": "K",
+    "at": "E5"
+   },
+   {
+    "letter": "L",
+    "at": "E14"
+   },
+   {
+    "letter": "M",
+    "at": "E4"
+   },
+   {
+    "letter": "N",
+    "at": "C15"
+   }
+  ],
+  "texts": [
+   {
+    "at": "B12",
+    "text": "INICIO"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "donde": "R8",
+   "descripcion": "Llegar a la escalera antes de que los monstruos los alcancen."
+  },
+  "salas": [
+   {
+    "id": "S1",
+    "rol": "combate",
+    "puertas": [
+     "B2"
+    ]
+   },
+   {
+    "id": "S5",
+    "rol": "combate",
+    "puertas": [
+     "S2",
+     "R5"
+    ]
+   },
+   {
+    "id": "S6",
+    "rol": "combate",
+    "puertas": [
+     "Y2"
+    ]
+   },
+   {
+    "id": "S7",
+    "rol": "combate",
+    "puertas": [
+     "B9"
+    ]
+   },
+   {
+    "id": "S9",
+    "rol": "inicio",
+    "puertas": [
+     "T9",
+     "R5"
+    ]
+   },
+   {
+    "id": "S11",
+    "rol": "combate",
+    "puertas": [
+     "P12",
+     "P9"
+    ]
+   },
+   {
+    "id": "S12",
+    "rol": "combate",
+    "puertas": [
+     "B11",
+     "B14"
+    ]
+   },
+   {
+    "id": "S16",
+    "rol": "combate",
+    "puertas": [
+     "Y11"
+    ]
+   },
+   {
+    "id": "S17",
+    "rol": "combate",
+    "puertas": [
+     "F18",
+     "F15"
+    ]
+   },
+   {
+    "id": "S20",
+    "rol": "combate",
+    "puertas": [
+     "D18",
+     "B14",
+     "F15"
+    ]
+   },
+   {
+    "id": "S21",
+    "rol": "combate",
+    "puertas": [
+     "U18"
+    ]
+   },
+   {
+    "id": "S22",
+    "rol": "combate",
+    "puertas": [
+     "Y18"
+    ]
+   }
+  ],
+  "zonas": [
+   {
+    "at": "R8",
+    "sala": "S9",
+    "clase": "especial",
+    "contenido": {
+     "objetivo": "huir"
+    },
+    "letra": "A"
+   },
+   {
+    "at": "W10",
+    "sala": "pasillo",
+    "clase": "enemigos",
+    "contenido": {
+     "ids": [
+      "abominacion"
+     ]
+    },
+    "letra": "B"
+   },
+   {
+    "at": "S15",
+    "sala": "S21",
+    "clase": "enemigos",
+    "contenido": {
+     "ids": [
+      "esqueleto"
+     ]
+    },
+    "letra": "C"
+   },
+   {
+    "at": "U5",
+    "sala": "S5",
+    "clase": "enemigos",
+    "contenido": {
+     "ids": [
+      "goblin"
+     ]
+    },
+    "letra": "D"
+   },
+   {
+    "at": "K8",
+    "sala": "S11",
+    "clase": "enemigos",
+    "contenido": {
+     "ids": [
+      "goblin",
+      "abominacion",
+      "momia"
+     ]
+    },
+    "letra": "E"
+   },
+   {
+    "at": "V5",
+    "sala": "S6",
+    "clase": "enemigos",
+    "contenido": {
+     "ids": [
+      "goblin"
+     ]
+    },
+    "letra": "F"
+   },
+   {
+    "at": "V15",
+    "sala": "S22",
+    "clase": "enemigos",
+    "contenido": {
+     "ids": [
+      "orco"
+     ]
+    },
+    "letra": "G"
+   },
+   {
+    "at": "X14",
+    "sala": "S16",
+    "clase": "enemigos",
+    "contenido": {
+     "ids": [
+      "esqueleto"
+     ]
+    },
+    "letra": "H"
+   },
+   {
+    "at": "I14",
+    "sala": "S17",
+    "clase": "enemigos",
+    "contenido": {
+     "ids": [
+      "esqueleto"
+     ]
+    },
+    "letra": "I"
+   },
+   {
+    "at": "W19",
+    "sala": "pasillo",
+    "clase": "enemigos",
+    "contenido": {
+     "ids": [
+      "momia"
+     ]
+    },
+    "letra": "J"
+   },
+   {
+    "at": "E5",
+    "sala": "S7",
+    "clase": "enemigos",
+    "contenido": {
+     "ids": [
+      "goblin"
+     ]
+    },
+    "letra": "K"
+   },
+   {
+    "at": "E14",
+    "sala": "S12",
+    "clase": "enemigos",
+    "contenido": {
+     "ids": [
+      "goblin"
+     ]
+    },
+    "letra": "L"
+   },
+   {
+    "at": "E4",
+    "sala": "S1",
+    "clase": "enemigos",
+    "contenido": {
+     "ids": [
+      "goblin"
+     ]
+    },
+    "letra": "M"
+   },
+   {
+    "at": "C15",
+    "sala": "S20",
+    "clase": "enemigos",
+    "contenido": {
+     "ids": [
+      "esqueleto"
+     ]
+    },
+    "letra": "N"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 2,
+    "coste_unidad": 7,
+    "stats": {
+     "movimiento": 6,
+     "ataque": 3,
+     "defensa": 3,
+     "cuerpo": 2,
+     "mente": 3
+    },
+    "zonas": [
+     "B",
+     "E"
+    ]
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 4,
+    "coste_unidad": 5,
+    "stats": {
+     "movimiento": 6,
+     "ataque": 2,
+     "defensa": 2,
+     "cuerpo": 1,
+     "mente": 0
+    },
+    "zonas": [
+     "C",
+     "H",
+     "I",
+     "N"
+    ]
+   },
+   {
+    "id": "goblin",
+    "cantidad": 6,
+    "coste_unidad": 4,
+    "stats": {
+     "movimiento": 10,
+     "ataque": 2,
+     "defensa": 1,
+     "cuerpo": 1,
+     "mente": 1
+    },
+    "zonas": [
+     "D",
+     "E",
+     "F",
+     "K",
+     "L",
+     "M"
+    ]
+   },
+   {
+    "id": "momia",
+    "cantidad": 2,
+    "coste_unidad": 8,
+    "stats": {
+     "movimiento": 4,
+     "ataque": 3,
+     "defensa": 4,
+     "cuerpo": 2,
+     "mente": 0
+    },
+    "zonas": [
+     "E",
+     "J"
+    ]
+   },
+   {
+    "id": "orco",
+    "cantidad": 1,
+    "coste_unidad": 6,
+    "stats": {
+     "movimiento": 8,
+     "ataque": 3,
+     "defensa": 2,
+     "cuerpo": 1,
+     "mente": 2
+    },
+    "zonas": [
+     "G"
+    ]
+   }
+  ],
+  "presupuesto": {
+   "limite": 85,
+   "usado": 80,
+   "formula": "ver datos/distribucion.json y datos/presupuesto.json",
+   "progreso": 0.5,
+   "limite_base": 73,
+   "objetivo_monstruos": 14,
+   "coste_medio_reserva": 6.1,
+   "coste_max_unidad": 8.5
+  },
+  "inicio": {
+   "modo": "sala",
+   "at": "B12"
+  },
+  "monstruo_errante": {
+   "id": "zombi"
+  },
+  "puertas_secretas": [
+   "F15"
+  ],
+  "recompensa": {
+   "oro": 180,
+   "objetos": [
+    "arco"
+   ],
+   "arrastra": [
+    "pocion_fuerza_gelida_horror",
+    "pista_2"
+   ]
+  },
+  "examinar_mueble": [
+   {
+    "mueble": "mesa",
+    "at": "M9",
+    "carta": "carta_mob_mesa_2"
+   },
+   {
+    "mueble": "tumba",
+    "at": "B5",
+    "carta": "carta_mob_tumba_3"
+   },
+   {
+    "mueble": "chimenea",
+    "at": "V12",
+    "carta": "carta_mob_chimenea_3"
+   },
+   {
+    "mueble": "alacena",
+    "at": "B16",
+    "carta": "carta_mob_armario_2"
+   },
+   {
+    "mueble": "estante_armas",
+    "at": "V2",
+    "carta": "carta_mob_armeria_3"
+   },
+   {
+    "mueble": "mesa",
+    "at": "G17",
+    "carta": "carta_mob_mesa_3"
+   },
+   {
+    "mueble": "biblioteca",
+    "at": "U2",
+    "carta": "carta_mob_biblioteca_1"
+   }
+  ],
+  "leyenda": {
+   "heroe": "kehli",
+   "habilidad": "Carga Imparable",
+   "momento": "A"
+  },
+  "mecanicas_tags": [
+   "escape_contra_reloj"
+  ],
+  "patrones": [
+   "forthyn_m4_la_pira_de_indris",
+   "horda_m10_huida_a_la_superficie",
+   "hq_m06_el_legado_del_caudillo_orco",
+   "hq_m09_la_carrera_contra_el_tiempo",
+   "kellar_m03_el_pasaje_en_espiral"
+  ],
+  "topologia": {
+   "rocas_pasillo": [
+    "M2",
+    "N2",
+    "M3",
+    "N3",
+    "M4",
+    "N4",
+    "M5",
+    "N5",
+    "M6",
+    "N6",
+    "J7",
+    "K7",
+    "L7",
+    "M7",
+    "N7",
+    "O7",
+    "P7",
+    "Q7",
+    "J8",
+    "Q8",
+    "J9",
+    "A12",
+    "A13",
+    "A14",
+    "N14",
+    "A15",
+    "N15",
+    "A16",
+    "N16",
+    "A17",
+    "N17",
+    "A18",
+    "N18",
+    "A19",
+    "B19",
+    "C19",
+    "N19",
+    "O19",
+    "P19",
+    "Q19",
+    "R19",
+    "S19",
+    "T19"
+   ],
+   "rocas_rodeo": [],
+   "zonas_selladas": [
+    [
+     "M2",
+     "N2",
+     "M3",
+     "N3",
+     "M4",
+     "N4",
+     "M5",
+     "N5",
+     "M6",
+     "N6",
+     "J7",
+     "K7",
+     "L7",
+     "M7",
+     "N7",
+     "O7",
+     "P7",
+     "Q7",
+     "J8",
+     "Q8",
+     "J9"
+    ],
+    [
+     "A12",
+     "A13",
+     "A14",
+     "A15",
+     "A16",
+     "A17",
+     "A18",
+     "A19",
+     "B19",
+     "C19"
+    ],
+    [
+     "N14",
+     "N15",
+     "N16",
+     "N17",
+     "N18",
+     "N19",
+     "O19",
+     "P19",
+     "Q19",
+     "R19",
+     "S19",
+     "T19"
+    ]
+   ],
+   "sellado_pct": 29.05,
+   "salas_puente": [],
+   "puertas_repetidas_excepcion": 1,
+   "puertas_entre_salas": 3,
+   "rodeo": 1.0
+  },
+  "distribucion": {
+   "salas": {
+    "min": 9,
+    "max": 13
+   },
+   "contiguas": 2,
+   "rocas_max": 2,
+   "desvio_min": 1.1,
+   "densidad_puertas": 0.4,
+   "patrullas": {
+    "min": 1,
+    "max": 2
+   },
+   "trampas_pasillo": {
+    "min": 1,
+    "max": 2
+   },
+   "muebles_extra": 6,
+   "sellado_pasillo": {
+    "pct_min": 1.621621,
+    "pct_max": 62.162162
+   },
+   "monstruos": {
+    "por_4_heroes": 22,
+    "variacion_pct": 15
+   },
+   "puertas_secretas": {
+    "pct_min": 0.0,
+    "pct_max": 25.0
+   },
+   "reparto_enemigos": {
+    "concentracion": 0.2
+   },
+   "estilo": "oficial",
+   "roles": {
+    "vacia": 0.1,
+    "mobiliario": 0.1,
+    "especial": 0.1
+   },
+   "ocupacion_max_sala": 0.35,
+   "salas_usadas": 12,
+   "puertas_secretas_pct_sorteado": 11.155988,
+   "sellado_objetivo_pct": 39.34,
+   "sellado_alcanzado_pct": 29.05
+  },
+  "app": {
+   "version": 1,
+   "claves_quest": {
+    "furniture": {
+     "alacena": "alacena",
+     "biblioteca": "biblioteca",
+     "chimenea": "chimenea",
+     "estante_armas": "estante_armas",
+     "mesa": "mesa",
+     "tumba": "tumba"
+    },
+    "monsters": {
+     "abominacion": "abominacion",
+     "esqueleto": "esqueleto",
+     "goblin": "goblin",
+     "momia": "momia",
+     "orco": "orco"
+    },
+    "traps": {
+     "bloque": "trampa_bloque_movedizo",
+     "foso": "trampa_foso",
+     "lanza": "trampa_lanza"
+    },
+    "estructurales": {
+     "doors": {
+      "open": "puerta",
+      "secret": "puerta_secreta"
+     },
+     "stairs": "escalera"
+    }
+   },
+   "heroes": {
+    "brynn": {
+     "equipo": [
+      "escudo",
+      "espada_larga"
+     ]
+    },
+    "kehli": {
+     "equipo": [
+      "kit_herramientas",
+      "martillo_guerra"
+     ]
+    }
+   },
+   "mazos": {
+    "alquimia": [
+     "carta_alquimia_veneno"
+    ],
+    "mobiliario": [
+     "carta_mob_armario_2",
+     "carta_mob_armeria_3",
+     "carta_mob_biblioteca_1",
+     "carta_mob_chimenea_3",
+     "carta_mob_mesa_2",
+     "carta_mob_mesa_3",
+     "carta_mob_tumba_3"
+    ],
+    "tesoro": [
+     "tesoro_gema_35",
+     "tesoro_joyas_50",
+     "tesoro_monstruo_errante",
+     "tesoro_nada",
+     "tesoro_oro_15",
+     "tesoro_oro_25",
+     "tesoro_peligro_agujero",
+     "tesoro_peligro_flecha",
+     "tesoro_pocion_curativa",
+     "tesoro_pocion_defensa",
+     "tesoro_pocion_fuerza",
+     "tesoro_pocion_heroica"
+    ]
+   },
+   "tablero_extra": {
+    "S15": {
+     "cells": [
+      [
+       18,
+       11
+      ],
+      [
+       19,
+       11
+      ],
+      [
+       20,
+       11
+      ],
+      [
+       21,
+       11
+      ],
+      [
+       18,
+       12
+      ],
+      [
+       19,
+       12
+      ],
+      [
+       20,
+       12
+      ],
+      [
+       21,
+       12
+      ],
+      [
+       18,
+       13
+      ],
+      [
+       19,
+       13
+      ],
+      [
+       20,
+       13
+      ],
+      [
+       21,
+       13
+      ],
+      [
+       19,
+       14
+      ],
+      [
+       20,
+       14
+      ],
+      [
+       21,
+       14
+      ]
+     ]
+    }
+   },
+   "campana": {
+    "id": "campana_ejemplo",
+    "titulo": "Campaña de ejemplo",
+    "arco": {
+     "orden": 2,
+     "rol": "giro",
+     "tipo": "huida",
+     "lugar": null,
+     "jefe": null,
+     "protagonista": "kehli",
+     "arrastra_de": [
+      "arco"
+     ],
+     "giro": true
+    }
+   }
+  }
+ },
+ "texto": {
+  "historia": null,
+  "pergamino": null,
+  "notas": {
+   "A": null,
+   "B": null,
+   "C": null,
+   "D": null,
+   "E": null,
+   "F": null,
+   "G": null,
+   "H": null,
+   "I": null,
+   "J": null,
+   "K": null,
+   "L": null,
+   "M": null,
+   "N": null
+  },
+  "reglas_especiales": null,
+  "cierre": null
+ },
+ "catalogo": {
+  "enemigos": {
+   "abominacion": {
+    "id": "abominacion",
+    "nombre": "Abominación",
+    "tipo": "enemigo",
+    "rol": "monstruo",
+    "origen": "heroquest",
+    "w": 1,
+    "h": 1,
+    "cantidad": 3,
+    "en_caja_base": true,
+    "miniatura": "miniaturas/abominacion.png",
+    "miniatura_estado": "oficial_ficha",
+    "descripcion": "Enorme humanoide anfibio usado por Zargon; muy peligroso incluso en solitario.",
+    "stats": {
+     "movimiento": 6,
+     "ataque": 3,
+     "defensa": 3,
+     "cuerpo": 2,
+     "mente": 3,
+     "verificado": true,
+     "fuente": "Carta de monstruo de la caja base (JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3), leída por dos IAs y comprobada a ojo; decisión del usuario del 19/11/2026: mandan las cartas"
+    },
+    "estado": "verificado",
+    "fuente": "Carta de monstruo de la caja base (JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3), leída por dos IAs y comprobada a ojo; decisión del usuario del 19/11/2026: mandan las cartas",
+    "notas": "Cantidad: el reglamento dice 3; la hoja de símbolos muestra 2. Cifras corregidas el 19/11/2026 con la carta (antes, de memoria: 6/3/3/1/2).",
+    "carta": "imagenes/cartas/carta_abominacion_anverso.jpg",
+    "carta_reverso": "imagenes/cartas/reverso_monstruo.jpg",
+    "carta_estado": "oficial",
+    "carta_fuente": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3, fila 1, columna 3",
+    "carta_cifras": {
+     "movimiento": 6,
+     "ataque": 3,
+     "defensa": 3,
+     "cuerpo": 2,
+     "mente": 3
+    },
+    "carta_coincide": true,
+    "carta_discrepancias": []
+   },
+   "esqueleto": {
+    "id": "esqueleto",
+    "nombre": "Esqueleto",
+    "tipo": "enemigo",
+    "rol": "monstruo",
+    "origen": "heroquest",
+    "w": 1,
+    "h": 1,
+    "cantidad": 4,
+    "en_caja_base": true,
+    "miniatura": "miniaturas/esqueleto.png",
+    "miniatura_estado": "oficial_ficha",
+    "descripcion": "Resto animado de un guerrero muerto; forma el grueso de los ejércitos de muertos vivientes. Lento pero implacable.",
+    "stats": {
+     "movimiento": 6,
+     "ataque": 2,
+     "defensa": 2,
+     "cuerpo": 1,
+     "mente": 0,
+     "verificado": false,
+     "fuente": "memoria del modelo (HeroQuest 2021); confirmar con la Pantalla del Controlador o las cartas de monstruo"
+    },
+    "estado": "sin_verificar",
+    "fuente": "memoria del modelo (HeroQuest 2021); confirmar con la Pantalla del Controlador o las cartas de monstruo",
+    "carta": "imagenes/cartas/carta_esqueleto_anverso.jpg",
+    "carta_reverso": "imagenes/cartas/reverso_monstruo.jpg",
+    "carta_estado": "oficial",
+    "carta_fuente": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3, fila 2, columna 2",
+    "carta_cifras": {
+     "movimiento": 6,
+     "ataque": 2,
+     "defensa": 2,
+     "cuerpo": 1,
+     "mente": 0
+    },
+    "carta_coincide": true,
+    "carta_discrepancias": []
+   },
+   "goblin": {
+    "id": "goblin",
+    "nombre": "Goblin",
+    "tipo": "enemigo",
+    "rol": "monstruo",
+    "origen": "heroquest",
+    "w": 1,
+    "h": 1,
+    "cantidad": 6,
+    "en_caja_base": true,
+    "miniatura": "miniaturas/goblin.png",
+    "miniatura_estado": "oficial_ficha",
+    "descripcion": "Criatura pequeña, rápida y de piel verde; poco fuerte pero peligrosa.",
+    "stats": {
+     "movimiento": 10,
+     "ataque": 2,
+     "defensa": 1,
+     "cuerpo": 1,
+     "mente": 1,
+     "verificado": false,
+     "fuente": "memoria del modelo (HeroQuest 2021); confirmar con la Pantalla del Controlador o las cartas de monstruo"
+    },
+    "estado": "sin_verificar",
+    "fuente": "memoria del modelo (HeroQuest 2021); confirmar con la Pantalla del Controlador o las cartas de monstruo",
+    "notas": "Cantidad: el reglamento dice 6 goblins; la hoja de símbolos muestra 8.",
+    "carta": "imagenes/cartas/carta_goblin_anverso.jpg",
+    "carta_reverso": "imagenes/cartas/reverso_monstruo.jpg",
+    "carta_estado": "oficial",
+    "carta_fuente": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3, fila 1, columna 1",
+    "carta_cifras": {
+     "movimiento": 10,
+     "ataque": 2,
+     "defensa": 1,
+     "cuerpo": 1,
+     "mente": 1
+    },
+    "carta_coincide": true,
+    "carta_discrepancias": []
+   },
+   "momia": {
+    "id": "momia",
+    "nombre": "Momia",
+    "tipo": "enemigo",
+    "rol": "monstruo",
+    "origen": "heroquest",
+    "w": 1,
+    "h": 1,
+    "cantidad": 2,
+    "en_caja_base": true,
+    "miniatura": "miniaturas/momia.png",
+    "miniatura_estado": "oficial_ficha",
+    "descripcion": "Cuerpo embalsamado y animado por una magia más poderosa que la de zombis y esqueletos; difícil de vencer en solitario.",
+    "stats": {
+     "movimiento": 4,
+     "ataque": 3,
+     "defensa": 4,
+     "cuerpo": 2,
+     "mente": 0,
+     "verificado": true,
+     "fuente": "Carta de monstruo de la caja base (JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3), leída por dos IAs y comprobada a ojo; decisión del usuario del 19/11/2026: mandan las cartas"
+    },
+    "estado": "verificado",
+    "fuente": "Carta de monstruo de la caja base (JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3), leída por dos IAs y comprobada a ojo; decisión del usuario del 19/11/2026: mandan las cartas",
+    "notas": "Cifras corregidas el 19/11/2026 con la carta (antes, de memoria: 4/3/4/1/0).",
+    "carta": "imagenes/cartas/carta_momia_anverso.jpg",
+    "carta_reverso": "imagenes/cartas/reverso_monstruo.jpg",
+    "carta_estado": "oficial",
+    "carta_fuente": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3, fila 2, columna 3",
+    "carta_cifras": {
+     "movimiento": 4,
+     "ataque": 3,
+     "defensa": 4,
+     "cuerpo": 2,
+     "mente": 0
+    },
+    "carta_coincide": true,
+    "carta_discrepancias": []
+   },
+   "orco": {
+    "id": "orco",
+    "nombre": "Orco",
+    "tipo": "enemigo",
+    "rol": "monstruo",
+    "origen": "heroquest",
+    "w": 1,
+    "h": 1,
+    "cantidad": 8,
+    "en_caja_base": true,
+    "miniatura": "miniaturas/orco.png",
+    "miniatura_estado": "oficial_ficha",
+    "descripcion": "Más grande y poderoso que el goblin; forma las huestes de Zargon.",
+    "stats": {
+     "movimiento": 8,
+     "ataque": 3,
+     "defensa": 2,
+     "cuerpo": 1,
+     "mente": 2,
+     "verificado": true,
+     "fuente": "Carta de monstruo de la caja base (JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3), leída por dos IAs y comprobada a ojo; decisión del usuario del 19/11/2026: mandan las cartas"
+    },
+    "estado": "verificado",
+    "fuente": "Carta de monstruo de la caja base (JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3), leída por dos IAs y comprobada a ojo; decisión del usuario del 19/11/2026: mandan las cartas",
+    "notas": "Cantidad: el reglamento dice 8 orcos; la hoja de símbolos muestra 6. Cifras corregidas el 19/11/2026 con la carta (antes, de memoria: 8/3/2/1/1).",
+    "carta": "imagenes/cartas/carta_orco_anverso.jpg",
+    "carta_reverso": "imagenes/cartas/reverso_monstruo.jpg",
+    "carta_estado": "oficial",
+    "carta_fuente": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3, fila 1, columna 2",
+    "carta_cifras": {
+     "movimiento": 8,
+     "ataque": 3,
+     "defensa": 2,
+     "cuerpo": 1,
+     "mente": 2
+    },
+    "carta_coincide": true,
+    "carta_discrepancias": []
+   },
+   "zombi": {
+    "id": "zombi",
+    "nombre": "Zombi",
+    "tipo": "enemigo",
+    "rol": "monstruo",
+    "origen": "heroquest",
+    "w": 1,
+    "h": 1,
+    "cantidad": 2,
+    "en_caja_base": true,
+    "miniatura": "miniaturas/zombi.png",
+    "miniatura_estado": "oficial_ficha",
+    "descripcion": "Cadáver animado que aún conserva restos de carne; lento y torpe.",
+    "stats": {
+     "movimiento": 5,
+     "ataque": 2,
+     "defensa": 3,
+     "cuerpo": 1,
+     "mente": 0,
+     "verificado": false,
+     "fuente": "memoria del modelo (HeroQuest 2021); confirmar con la Pantalla del Controlador o las cartas de monstruo"
+    },
+    "estado": "sin_verificar",
+    "fuente": "memoria del modelo (HeroQuest 2021); confirmar con la Pantalla del Controlador o las cartas de monstruo",
+    "carta": "imagenes/cartas/carta_zombi_anverso.jpg",
+    "carta_reverso": "imagenes/cartas/reverso_monstruo.jpg",
+    "carta_estado": "oficial",
+    "carta_fuente": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3, fila 2, columna 1",
+    "carta_cifras": {
+     "movimiento": 5,
+     "ataque": 2,
+     "defensa": 3,
+     "cuerpo": 1,
+     "mente": 0
+    },
+    "carta_coincide": true,
+    "carta_discrepancias": []
+   }
+  },
+  "equipo": {
+   "arco": {
+    "origen": "propia",
+    "w": null,
+    "h": null,
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/arco.png",
+    "miniatura_estado": "adaptada",
+    "tienda": null,
+    "coste_oro": null,
+    "ataque_dados": null,
+    "defensa_dados": null,
+    "expansion": null,
+    "sistemas": [
+     "deshero"
+    ],
+    "id": "arco",
+    "nombre": "Arco",
+    "cantidad_en_caja": null,
+    "fuente": "DESHERO RULES.pdf (08/01/2026), sección 8: cartas de héroe, equipo inicial",
+    "fiabilidad": "documento_usuario",
+    "categoria": "arma",
+    "alcance": "distancia",
+    "equipo_inicial_de": [
+     "galaden"
+    ],
+    "parecido_a": [
+     "ballesta"
+    ],
+    "texto_carta": "Arco o espada corta (elige uno al inicio). El arco es un arma de distancia.",
+    "cantidad": null,
+    "no_adyacente": true,
+    "de_serie": true,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_arco_ajustada.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null,
+     "fuente": "Ilustración generada por IA (Codex, 26/11/2026) en el estilo de las ilustraciones del usuario"
+    }
+   },
+   "escudo": {
+    "origen": "heroquest",
+    "w": null,
+    "h": null,
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/escudo.png",
+    "miniatura_estado": "adaptada",
+    "tienda": "armeria",
+    "coste_oro": 150,
+    "ataque_dados": null,
+    "defensa_dados": 1,
+    "expansion": "caja_base",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "escudo",
+    "nombre": "Escudo",
+    "texto_carta": "Armadura: Esta Armadura te otorga 1 Dado de Defensa adicional. No puede ser combinada con el Hacha de Batalla ni con el Bastón. No puede ser utilizada por el Mago.",
+    "etiqueta_carta": "Armadura",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+    "pagina_pdf": 17,
+    "fiabilidad": "texto_pdf",
+    "categoria": "armadura",
+    "pieza": "escudo",
+    "cantidad_en_caja": 3,
+    "clases_excluidas": [
+     "mago"
+    ],
+    "incompatible_con": [
+     "hacha_batalla",
+     "baston"
+    ],
+    "usable_por_monje": false,
+    "efectos": [
+     "defensa_extra"
+    ],
+    "equipo_inicial_de": [
+     "brynn",
+     "caballero",
+     "caballera"
+    ],
+    "cantidad": 3,
+    "nota_deshero": "En DesHero, el «Escudo pequeño» de Brynn (+1 dado de defensa al usarlo) se trata como este escudo.",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_escudo.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "aparece_en": [
+     "camp_hq_horror_congelado",
+     "camp_hq_tormento_reina_espiritus",
+     "horror_m01_el_paso_de_xanon",
+     "tormento_m03_la_tumba_de_nelath",
+     "camp_hq_junglas_de_delthrak"
+    ]
+   },
+   "espada_larga": {
+    "origen": "heroquest",
+    "w": null,
+    "h": null,
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/espada_larga.png",
+    "miniatura_estado": "adaptada",
+    "tienda": "armeria",
+    "coste_oro": 350,
+    "ataque_dados": 3,
+    "defensa_dados": null,
+    "expansion": "caja_base",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "espada_larga",
+    "nombre": "Espada Larga",
+    "texto_carta": "Arma: Esta Espada otorga una Fuerza de Ataque de 3 Dados de Combate. Debido a su longitud, te permite atacar en diagonal. No puede ser utilizada por el Mago.",
+    "etiqueta_carta": "Arma",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+    "pagina_pdf": 19,
+    "fiabilidad": "texto_pdf",
+    "categoria": "arma",
+    "cantidad_en_caja": 2,
+    "alcance": "cuerpo_a_cuerpo",
+    "ataca_en_diagonal": true,
+    "clases_excluidas": [
+     "mago"
+    ],
+    "usable_por_monje": false,
+    "efectos": [
+     "diagonal"
+    ],
+    "equipo_inicial_de": [
+     "brynn"
+    ],
+    "cantidad": 2,
+    "nota_deshero": "En DesHero, la «Espada larga (cuerpo a cuerpo)» de Brynn se trata como esta arma (el documento DesHero no da dados al equipo inicial: manda la carta del héroe).",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_espada_larga_ajustada.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null,
+     "fuente": "Ilustración aportada por el usuario (carpeta 10_imagenes, 21/11/2026)"
+    },
+    "aparece_en": [
+     "camp_hq_horror_congelado",
+     "camp_hq_tormento_reina_espiritus",
+     "horror_m01_el_paso_de_xanon",
+     "horror_m06_el_camino_congelado",
+     "online_m06_terror_en_el_horizonte",
+     "tormento_m03_la_tumba_de_nelath",
+     "camp_hq_junglas_de_delthrak"
+    ]
+   },
+   "kit_herramientas": {
+    "origen": "propia",
+    "w": null,
+    "h": null,
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/kit_herramientas.png",
+    "miniatura_estado": "adaptada",
+    "tienda": null,
+    "coste_oro": null,
+    "ataque_dados": null,
+    "defensa_dados": null,
+    "expansion": null,
+    "sistemas": [
+     "deshero"
+    ],
+    "id": "kit_herramientas",
+    "nombre": "Kit de herramientas",
+    "cantidad_en_caja": null,
+    "fuente": "DESHERO RULES.pdf (08/01/2026), sección 8: cartas de héroe, equipo inicial",
+    "fiabilidad": "documento_usuario",
+    "categoria": "herramienta",
+    "equipo_inicial_de": [
+     "kehli"
+    ],
+    "parecido_a": [
+     "conjunto_herramientas"
+    ],
+    "efectos": [
+     "bono_narrativo_trampas_mecanismos"
+    ],
+    "texto_carta": "Kit de herramientas (bono narrativo para trampas y mecanismos).",
+    "cantidad": null,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_kit_herramientas_ajustada.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null,
+     "fuente": "Ilustración generada por IA (Codex, 26/11/2026) en el estilo de las ilustraciones del usuario"
+    }
+   },
+   "martillo_guerra": {
+    "origen": "propia",
+    "w": null,
+    "h": null,
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/martillo_guerra.png",
+    "miniatura_estado": "adaptada",
+    "tienda": null,
+    "coste_oro": null,
+    "ataque_dados": null,
+    "defensa_dados": null,
+    "expansion": null,
+    "sistemas": [
+     "deshero"
+    ],
+    "id": "martillo_guerra",
+    "nombre": "Martillo de guerra",
+    "cantidad_en_caja": null,
+    "fuente": "DESHERO RULES.pdf (08/01/2026), sección 8: cartas de héroe, equipo inicial",
+    "fiabilidad": "documento_usuario",
+    "categoria": "arma",
+    "alcance": "cuerpo_a_cuerpo",
+    "equipo_inicial_de": [
+     "kehli"
+    ],
+    "parecido_a": [
+     "hacha_batalla"
+    ],
+    "texto_carta": "Martillo de guerra (cuerpo a cuerpo).",
+    "cantidad": null,
+    "de_serie": true,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_martillo_guerra_ajustada.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null,
+     "fuente": "Ilustración generada por IA (Codex, 23/11/2026) en el estilo de las ilustraciones del usuario"
+    }
+   },
+   "pocion_fuerza_gelida_horror": {
+    "id": "pocion_fuerza_gelida_horror",
+    "nombre": "Poción de Fuerza Gélida (Horror Congelado)",
+    "origen": "heroquest",
+    "w": null,
+    "h": null,
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/pocion_fuerza_gelida_horror.png",
+    "miniatura_estado": "adaptada",
+    "tienda": "alquimista",
+    "coste_oro": 200,
+    "ataque_dados": null,
+    "defensa_dados": null,
+    "expansion": "horror_congelado",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "texto_carta": "Esta espumosa anaranjada sustancia otorga al Bárbaro una fuerza sobrehumana por un turno. Después de que el Bárbaro beba esta Poción, su siguiente ataque causa el doble de los Puntos Corporales de daño que saque en los Dados de Combate. Ningún otro Héroe puede utilizar esta Poción. Precio: 200 Monedas de Oro",
+    "nombre_en_carta": "Poción de Fuerza Gélida",
+    "fuente": "El Horror Congelado, hoja de cartas «08.2 Cartas» (transcrita por agy en N3: cartas_n3/horror_cartas_p3.md)",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/El Horror Congelado/08.2 - El Horror Congelado - Cartas.pdf",
+    "pagina_pdf": 3,
+    "fiabilidad": "transcripcion_ia",
+    "categoria": "pocion",
+    "uso": "una_vez",
+    "momento": "cualquier_momento",
+    "cantidad": null,
+    "clases_exclusivas": [
+     "barbaro",
+     "barbara"
+    ],
+    "efectos": [
+     "dano_doble_siguiente_ataque",
+     "consumible"
+    ],
+    "parecido_a": [
+     "pocion_fuerza_gelida_luna"
+    ],
+    "usos_en_historias": [
+     {
+      "nombre": "Poción de Fuerza Gélida",
+      "que_es": "Poción de la Tienda del Alquimista exclusiva para el Bárbaro que duplica el daño corporal causado en su siguiente ataque.",
+      "efecto": "Esta espumosa anaranjada sustancia otorga al Bárbaro una fuerza sobrehumana por un turno. Después de que el Bárbaro beba esta Poción, su siguiente ataque causa el doble de los Puntos Corporales de daño que saque en los Dados de Combate. Ningún otro Héroe puede utilizar esta Poción.",
+      "donde": "Tienda del Alquimista (comprable entre misiones).",
+      "cifras": {
+       "multiplicador_dano": 2,
+       "precio_oro": 200
+      },
+      "paginas": "p03"
+     }
+    ],
+    "aparece_en": [
+     "camp_hq_horror_congelado"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_pocion_fuerza_gelida_horror.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null,
+     "fuente": "Arte recortado de la carta: El Horror Congelado, 08.2 Cartas, hoja 3, fila 1 columna 3"
+    }
+   }
+  },
+  "mobiliario_tesoros_elementos": {
+   "alacena": {
+    "id": "alacena",
+    "nombre": "Armario (alacena)",
+    "categoria": "mobiliario",
+    "w": 3,
+    "h": 1,
+    "cantidad": 1,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": true,
+    "bloquea_paso": true,
+    "miniatura": "miniaturas/alacena.png",
+    "miniatura_estado": "oficial_ficha",
+    "puede_tener_trampa": true,
+    "carta_mobiliario_2023": "Armario",
+    "fuente": "Reglamento HeroQuest 2021 p. 4 (cantidad); tamaño medido en el mapa de La Prueba y confirmado por el usuario con la Tumba (3x2)",
+    "notas": null,
+    "bloquea_proyectiles": true,
+    "bloquea_hechizos": true,
+    "altura": "alto",
+    "excepciones_paso": [],
+    "regla_casa": "R1 (12/10/2026): bloquea el paso y los proyectiles (flechas, lanzas, armas arrojadizas); algún hechizo permite atravesarlo. Ver 03_reglas/reglas_de_la_casa.md.",
+    "aparece_en": [
+     "camp_hq_cripta_oscuridad_perpetua",
+     "camp_hq_profecia_de_telor",
+     "cripta_m02_la_fuga",
+     "cripta_m05_la_ciudad_hundida_de_buubhealxea",
+     "telor_m01_retorno_al_laberinto_de_melar",
+     "camp_hq_el_despertar"
+    ],
+    "usos_en_historias": [
+     {
+      "nombre": "Almacenamiento astuto",
+      "mision": "camp_hq_el_despertar",
+      "que_es": "Regla propia de El Despertar para este elemento.",
+      "efecto": "El primer Héroe que saque una carta de Tesoro en una Habitación con una alacena roba dos cartas de Tesoro en su lugar. Compensa las cartas en el orden en que se sacaron.",
+      "donde": "El Despertar, Libro de Misiones (Heval), página 7",
+      "paginas": "p7"
+     }
+    ]
+   },
+   "antigua_reliquia_enana": {
+    "id": "antigua_reliquia_enana",
+    "nombre": "Antigua Reliquia Enana",
+    "categoria": "carta",
+    "subtipo": "carta_tesoro",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "colocable_en_mapa": false,
+    "mazo": "tesoro",
+    "se_devuelve_al_mazo": false,
+    "efectos": [
+     "oro"
+    ],
+    "bonus": {
+     "oro": 50
+    },
+    "texto_carta": "¡Descubres uno de los Tesoros olvidados de Delthrak! Esta elegante obra de arte Enana vale 50 Monedas de Oro. No devuelvas esta Carta al fondo del mazo de Tesoros.",
+    "cita": "Esta elegante obra de arte Enana vale 50 Monedas de Oro. No devuelvas esta Carta al fondo del mazo de Tesoros.",
+    "origen": "heroquest",
+    "expansion": "junglas_de_delthrak",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "aparece_en": [
+     "camp_hq_junglas_de_delthrak"
+    ],
+    "fuente": "Las Junglas de Delthrak, Libro de Misiones (Heval), p. 50",
+    "fiabilidad": "transcripcion_ia",
+    "en_caja_base": false,
+    "estado_catalogo": "idea",
+    "pagina_pdf": 50,
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/Las Junglas de Delthrak/Libreto_de_Misiones_Las_Junglas_de_Delthrak_HQ21_Español_Heval.pdf",
+    "miniatura": "miniaturas/antigua_reliquia_enana.png",
+    "miniatura_estado": "adaptada",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/ficha_antigua_reliquia_enana.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "biblioteca": {
+    "id": "biblioteca",
+    "nombre": "Librería",
+    "categoria": "mobiliario",
+    "w": 3,
+    "h": 1,
+    "cantidad": 2,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": true,
+    "bloquea_paso": true,
+    "miniatura": "miniaturas/biblioteca.png",
+    "miniatura_estado": "oficial_ficha",
+    "puede_tener_trampa": true,
+    "carta_mobiliario_2023": "Biblioteca",
+    "fuente": "Reglamento HeroQuest 2021 p. 4 (cantidad); tamaño medido en el mapa de La Prueba y confirmado por el usuario con la Tumba (3x2)",
+    "notas": "Cantidad: el reglamento dice 2 librerías; la hoja de símbolos muestra 1.",
+    "bloquea_proyectiles": true,
+    "bloquea_hechizos": true,
+    "altura": "alto",
+    "excepciones_paso": [],
+    "regla_casa": "R1 (12/10/2026): bloquea el paso y los proyectiles (flechas, lanzas, armas arrojadizas); algún hechizo permite atravesarlo. Ver 03_reglas/reglas_de_la_casa.md.",
+    "alias": [
+     "estantería"
+    ],
+    "aparece_en": [
+     "camp_hq_profecia_de_telor",
+     "horror_m04_la_puerta_glacial",
+     "horror_m08_la_busqueda_del_cetro",
+     "horror_m09_el_corazon_de_hielo",
+     "telor_m01_retorno_al_laberinto_de_melar",
+     "camp_hq_horror_congelado"
+    ],
+    "usos_en_historias": [
+     {
+      "nombre": "estantería",
+      "mision": "M04, M08, M10",
+      "que_es": "Mueble de almacenaje donde los héroes pueden encontrar pergaminos de hechizos o pociones curativas al buscar tesoros.",
+      "efecto": "Al buscar tesoros en la habitación que contiene la estantería, permite encontrar pergaminos de hechizos al azar o pociones curativas según las notas de la misión.",
+      "donde": "Misión 4 (Habitación C), Misión 8 (Habitación B) y Misión 10 (Habitación J).",
+      "paginas": "p12, p16, p18",
+      "nota_equivalencia": "Mueble de almacenaje con pergaminos y pociones: la Biblioteca (estantería) del juego base."
+     }
+    ]
+   },
+   "carta_alquimia_veneno": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": false,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/carta_alquimia_veneno.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "carta_alquimia_veneno",
+    "nombre": "¡Veneno!",
+    "texto_carta": "Probarlo hace que se te retuerza la garganta... ¡Es veneno!\nLanza 1 Dado de Combate. Si sacas una Calavera, perderás 1 Punto Mental. Si sacas cualquier otro resultado, no sufrirás ningún daño. Devuelve esta Carta al fondo del mazo.",
+    "nombre_en_carta": "¡Veneno!",
+    "etiqueta_carta": null,
+    "ambientacion": "Probarlo hace que se te retuerza la garganta... ¡Es veneno!",
+    "expansion": "luna_del_terror",
+    "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p03», transcrita por agy",
+    "fiabilidad": "transcripcion_ia",
+    "pagina_pdf": 3,
+    "notas_transcripcion": null,
+    "subtipo": "carta_alquimia",
+    "mazo": "alquimia",
+    "clase": "peligro",
+    "efectos": [
+     "riesgo_mental"
+    ],
+    "tiradas": [
+     "dado_combate"
+    ],
+    "bonus": {
+     "pm_riesgo": -1
+    },
+    "se_devuelve_al_mazo": true,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_carta_alquimia_veneno.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "carta_mob_armario_2": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": false,
+    "origen": "fan:mobiliario_2023",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/carta_mob_armario_2.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "carta_mob_armario_2",
+    "nombre": "Armario (2 de 3)",
+    "subtipo": "carta_mobiliario",
+    "mazo": "mobiliario",
+    "expansion": "mobiliario_2023",
+    "ambito": "especifica",
+    "mueble": "alacena",
+    "mueble_en_carta": "Armario",
+    "numeros_carta": [
+     5
+    ],
+    "texto_carta": "Un Armario antiguo que parece exclamar sonidos. Al acercarte descubres que algo desde dentro es lo que los produce. Abres la puerta con precaución y descubres que alguien había escondido a su mejor amigo para protegerlo. Te haces cargo de él sin dudarlo y te acompaña durante este reto. Coge la carta Acompañante \"Perro\".",
+    "resultados": [
+     "aliado"
+    ],
+    "tiradas": [],
+    "se_devuelve_al_mazo": null,
+    "afecta_a": null,
+    "oro": null,
+    "invoca": [],
+    "entrega": [
+     {
+      "nombre": "Acompañante «Perro»",
+      "id": null
+     }
+    ],
+    "notas": null,
+    "fuente": "Expansión comunitaria «Mobiliario 1 conjunta» (2022/2023), mazo de Mobiliario, cartas 5",
+    "fuente_pdf": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf",
+    "fiabilidad": "transcripcion_ia_sin_revisar",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_carta_mob_armario_2.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "carta_mob_armeria_3": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": false,
+    "origen": "fan:mobiliario_2023",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/carta_mob_armeria_3.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "carta_mob_armeria_3",
+    "nombre": "Armería (3 de 3)",
+    "subtipo": "carta_mobiliario",
+    "mazo": "mobiliario",
+    "expansion": "mobiliario_2023",
+    "ambito": "especifica",
+    "mueble": "estante_armas",
+    "mueble_en_carta": "Armería",
+    "numeros_carta": [
+     9
+    ],
+    "texto_carta": "Buscando entre las armas algo de valor, das muestras de tu torpeza haciendo que vuelque la Armería y te caiga encima. Miras a tu alrededor esperando que nadie te haya visto. Pierdes 1 Punto de Cuerpo, y si hay mas Héroes en la habitación, perderás también 1 Punto de Mente. Tu turno acaba.",
+    "resultados": [
+     "dano_cuerpo",
+     "dano_mente",
+     "termina_turno"
+    ],
+    "tiradas": [],
+    "se_devuelve_al_mazo": null,
+    "afecta_a": null,
+    "oro": null,
+    "invoca": [],
+    "entrega": [],
+    "notas": null,
+    "fuente": "Expansión comunitaria «Mobiliario 1 conjunta» (2022/2023), mazo de Mobiliario, cartas 9",
+    "fuente_pdf": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf",
+    "fiabilidad": "transcripcion_ia_sin_revisar",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_carta_mob_armeria_3.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "carta_mob_biblioteca_1": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": false,
+    "origen": "fan:mobiliario_2023",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/carta_mob_biblioteca_1.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "carta_mob_biblioteca_1",
+    "nombre": "Biblioteca (1 de 3)",
+    "subtipo": "carta_mobiliario",
+    "mazo": "mobiliario",
+    "expansion": "mobiliario_2023",
+    "ambito": "especifica",
+    "mueble": "biblioteca",
+    "mueble_en_carta": "Biblioteca",
+    "numeros_carta": [
+     13
+    ],
+    "texto_carta": "Ojeas todos y cada uno de los libros de la Biblioteca, hasta que das con uno que te llama la atención. Al cogerlo una cuchilla afilada va directa a tus manos. Tira 2 Dados de Combate. Perderás un Punto de Cuerpo por cada Calavera que saques.",
+    "resultados": [
+     "dano_cuerpo",
+     "azar"
+    ],
+    "tiradas": [
+     "dado_combate"
+    ],
+    "se_devuelve_al_mazo": null,
+    "afecta_a": null,
+    "oro": null,
+    "invoca": [],
+    "entrega": [],
+    "notas": null,
+    "fuente": "Expansión comunitaria «Mobiliario 1 conjunta» (2022/2023), mazo de Mobiliario, cartas 13",
+    "fuente_pdf": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf",
+    "fiabilidad": "transcripcion_ia_sin_revisar",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_carta_mob_biblioteca_1.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "carta_mob_chimenea_3": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": false,
+    "origen": "fan:mobiliario_2023",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/carta_mob_chimenea_3.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "carta_mob_chimenea_3",
+    "nombre": "Chimenea (3 de 3)",
+    "subtipo": "carta_mobiliario",
+    "mazo": "mobiliario",
+    "expansion": "mobiliario_2023",
+    "ambito": "especifica",
+    "mueble": "chimenea",
+    "mueble_en_carta": "Chimenea",
+    "numeros_carta": [
+     18
+    ],
+    "texto_carta": "Observas la Chimenea y ves que hay cenizas dentro. Entre ellas notas que algo brilla. Rebuscando encuentras 50 Monedas de Oro. ¿Quién tira monedas al fuego? ¿Se trata de algún tipo de ritual? Anota la cantidad en tu Hoja de Personaje",
+    "resultados": [
+     "oro"
+    ],
+    "tiradas": [],
+    "se_devuelve_al_mazo": null,
+    "afecta_a": null,
+    "oro": 50,
+    "invoca": [],
+    "entrega": [],
+    "notas": null,
+    "fuente": "Expansión comunitaria «Mobiliario 1 conjunta» (2022/2023), mazo de Mobiliario, cartas 18",
+    "fuente_pdf": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf",
+    "fiabilidad": "transcripcion_ia_sin_revisar",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_carta_mob_chimenea_3.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "carta_mob_mesa_2": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": false,
+    "origen": "fan:mobiliario_2023",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/carta_mob_mesa_2.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "carta_mob_mesa_2",
+    "nombre": "Mesa (2 de 3)",
+    "subtipo": "carta_mobiliario",
+    "mazo": "mobiliario",
+    "expansion": "mobiliario_2023",
+    "ambito": "especifica",
+    "mueble": "mesa",
+    "mueble_en_carta": "Mesa",
+    "numeros_carta": [
+     23
+    ],
+    "texto_carta": "Encuentras sobre la mesa un auténtico manjar. Sólo ver su aspecto, hace que salives. Coge la carta de Tesoro \"Tortilla de Patata\".",
+    "resultados": [
+     "objeto"
+    ],
+    "tiradas": [],
+    "se_devuelve_al_mazo": null,
+    "afecta_a": null,
+    "oro": null,
+    "invoca": [],
+    "entrega": [
+     {
+      "nombre": "Carta de Tesoro «Tortilla de Patata»",
+      "id": "tortilla_patata"
+     }
+    ],
+    "notas": null,
+    "fuente": "Expansión comunitaria «Mobiliario 1 conjunta» (2022/2023), mazo de Mobiliario, cartas 23",
+    "fuente_pdf": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf",
+    "fiabilidad": "transcripcion_ia_sin_revisar",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_carta_mob_mesa_2.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "carta_mob_mesa_3": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": false,
+    "origen": "fan:mobiliario_2023",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/carta_mob_mesa_3.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "carta_mob_mesa_3",
+    "nombre": "Mesa (3 de 3)",
+    "subtipo": "carta_mobiliario",
+    "mazo": "mobiliario",
+    "expansion": "mobiliario_2023",
+    "ambito": "especifica",
+    "mueble": "mesa",
+    "mueble_en_carta": "Mesa",
+    "numeros_carta": [
+     24
+    ],
+    "texto_carta": "Tropiezas con una calavera y al caer al suelo observas que debajo de la mesa hay un trozo de mapa. Aunque desgastado y borroso, te permite observar una habitación del tablero a tu elección. El MB deberá mostrarte el contenido de la misma. Si no hubiera nada, no se podrá volver a elegir otra habitación. Continúa tu turno y descarta esta carta.",
+    "resultados": [
+     "informacion"
+    ],
+    "tiradas": [],
+    "se_devuelve_al_mazo": false,
+    "afecta_a": null,
+    "oro": null,
+    "invoca": [],
+    "entrega": [],
+    "notas": null,
+    "fuente": "Expansión comunitaria «Mobiliario 1 conjunta» (2022/2023), mazo de Mobiliario, cartas 24",
+    "fuente_pdf": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf",
+    "fiabilidad": "transcripcion_ia_sin_revisar",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_carta_mob_mesa_3.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "carta_mob_tumba_3": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": false,
+    "origen": "fan:mobiliario_2023",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/carta_mob_tumba_3.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "carta_mob_tumba_3",
+    "nombre": "Tumba (3 de 3)",
+    "subtipo": "carta_mobiliario",
+    "mazo": "mobiliario",
+    "expansion": "mobiliario_2023",
+    "ambito": "especifica",
+    "mueble": "tumba",
+    "mueble_en_carta": "Tumba",
+    "numeros_carta": [
+     33
+    ],
+    "texto_carta": "Buscas desesperado y desolado dentro de la tumba los posibles restos de un antepasado. Para tu sorpresa, no sólo no era su cadáver, sino que, además, encuentras 150 Monedas de Oro.",
+    "resultados": [
+     "oro"
+    ],
+    "tiradas": [],
+    "se_devuelve_al_mazo": null,
+    "afecta_a": null,
+    "oro": 150,
+    "invoca": [],
+    "entrega": [],
+    "notas": null,
+    "fuente": "Expansión comunitaria «Mobiliario 1 conjunta» (2022/2023), mazo de Mobiliario, cartas 33",
+    "fuente_pdf": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf",
+    "fiabilidad": "transcripcion_ia_sin_revisar",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_carta_mob_tumba_3.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "chimenea": {
+    "id": "chimenea",
+    "nombre": "Chimenea",
+    "categoria": "mobiliario",
+    "w": 3,
+    "h": 1,
+    "cantidad": 1,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": true,
+    "bloquea_paso": true,
+    "miniatura": "miniaturas/chimenea.png",
+    "miniatura_estado": "oficial_ficha",
+    "puede_tener_trampa": true,
+    "carta_mobiliario_2023": "Chimenea",
+    "fuente": "Reglamento HeroQuest 2021 p. 4 (cantidad); tamaño medido en el mapa de La Prueba y confirmado por el usuario con la Tumba (3x2)",
+    "notas": null,
+    "bloquea_proyectiles": true,
+    "bloquea_hechizos": true,
+    "altura": "alto",
+    "excepciones_paso": [],
+    "regla_casa": "R1 (12/10/2026): bloquea el paso y los proyectiles (flechas, lanzas, armas arrojadizas); algún hechizo permite atravesarlo. Ver 03_reglas/reglas_de_la_casa.md.",
+    "aparece_en": [
+     "camp_hq_cripta_oscuridad_perpetua",
+     "camp_hq_profecia_de_telor",
+     "camp_hq_tormento_reina_espiritus",
+     "cripta_m01_la_taberna_la_rata_y_la_vela",
+     "cripta_m02_la_fuga",
+     "cripta_m05_la_ciudad_hundida_de_buubhealxea",
+     "online_m07_el_regreso_de_la_reina_bruja",
+     "telor_m11_melar_desatado",
+     "telor_m12_el_resurgir_de_fellmarak",
+     "tormento_m08_las_catacumbas_inundadas",
+     "camp_hq_el_despertar"
+    ],
+    "usos_en_historias": [
+     {
+      "nombre": "Hogar de sanación",
+      "mision": "camp_hq_el_despertar",
+      "que_es": "Regla propia de El Despertar para este elemento.",
+      "efecto": "Cuando un Héroe saca una carta de Tesoro en una Habitación con una chimenea, puede usarla para curarse un Punto Corporal.",
+      "donde": "El Despertar, Libro de Misiones (Heval), página 7",
+      "paginas": "p7"
+     }
+    ]
+   },
+   "corazon_esmeralda_delthrak": {
+    "id": "corazon_esmeralda_delthrak",
+    "nombre": "Corazón Esmeralda de Delthrak",
+    "categoria": "carta",
+    "subtipo": "carta_tesoro",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "colocable_en_mapa": false,
+    "mazo": "tesoro",
+    "se_devuelve_al_mazo": false,
+    "efectos": [
+     "oro",
+     "gema"
+    ],
+    "bonus": {
+     "oro": 75
+    },
+    "texto_carta": "Los habitantes de Delthrak valoran mucho esta extraña gema, que tiene un valor de 75 Monedas de Oro. No devuelvas esta Carta al fondo del mazo de Tesoros.",
+    "cita": "Los habitantes de Delthrak valoran mucho esta extraña gema, que tiene un valor de 75 Monedas de Oro. No devuelvas esta Carta al fondo del mazo de Tesoros.",
+    "origen": "heroquest",
+    "expansion": "junglas_de_delthrak",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "aparece_en": [
+     "camp_hq_junglas_de_delthrak"
+    ],
+    "fuente": "Las Junglas de Delthrak, Libro de Misiones (Heval), p. 50",
+    "fiabilidad": "transcripcion_ia",
+    "en_caja_base": false,
+    "estado_catalogo": "idea",
+    "pagina_pdf": 50,
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/Las Junglas de Delthrak/Libreto_de_Misiones_Las_Junglas_de_Delthrak_HQ21_Español_Heval.pdf",
+    "miniatura": "miniaturas/corazon_esmeralda_delthrak.png",
+    "miniatura_estado": "adaptada",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/ficha_corazon_esmeralda_delthrak.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "escalera": {
+    "id": "escalera",
+    "nombre": "Escalera",
+    "categoria": "ficha",
+    "w": 2,
+    "h": 2,
+    "cantidad": 1,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": true,
+    "miniatura": "miniaturas/escalera.png",
+    "miniatura_estado": "oficial_ficha",
+    "descripcion": "Habitación de inicio y de salida: se completa la misión volviendo a ella. Los héroes pueden compartir casilla en la escalera.",
+    "fuente": "Reglamento HeroQuest 2021 p. 4 y hoja de símbolos del Libro de Misiones (p. 33)",
+    "notas": "La transcripción del reglamento (p. 7) la describe de 1 casilla, pero en el mapa de La Prueba y en la hoja de símbolos ocupa 2x2.",
+    "aparece_en": [
+     "camp_hq_horror_congelado",
+     "camp_hq_profecia_de_telor",
+     "camp_hq_torre_de_kellar",
+     "horror_m03_el_rescate",
+     "horror_m09_el_corazon_de_hielo",
+     "kellar_m03_el_pasaje_en_espiral",
+     "online_m06_terror_en_el_horizonte",
+     "telor_m02_huida_del_laberinto_de_melar",
+     "telor_m03_la_gran_escalera",
+     "telor_m05_las_camaras_de_melar",
+     "telor_m09_salones_de_los_grandes_magos",
+     "camp_hq_el_despertar",
+     "horda_m09_la_fortaleza_del_senor_de_los_ogros",
+     "horda_m10_huida_a_la_superficie"
+    ],
+    "alias": [
+     "Escalera de Caracol",
+     "Ficha de Escalera de Caracol"
+    ]
+   },
+   "estante_armas": {
+    "id": "estante_armas",
+    "nombre": "Estante de Armas",
+    "categoria": "mobiliario",
+    "w": 3,
+    "h": 1,
+    "cantidad": 1,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": true,
+    "bloquea_paso": true,
+    "miniatura": "miniaturas/estante_armas.png",
+    "miniatura_estado": "oficial_ficha",
+    "puede_tener_trampa": true,
+    "carta_mobiliario_2023": "Armería (equivalencia inferida)",
+    "fuente": "Reglamento HeroQuest 2021 p. 4 (cantidad); tamaño medido en el mapa de La Prueba y confirmado por el usuario con la Tumba (3x2)",
+    "notas": null,
+    "bloquea_proyectiles": true,
+    "bloquea_hechizos": true,
+    "altura": "alto",
+    "excepciones_paso": [],
+    "regla_casa": "R1 (12/10/2026): bloquea el paso y los proyectiles (flechas, lanzas, armas arrojadizas); algún hechizo permite atravesarlo. Ver 03_reglas/reglas_de_la_casa.md.",
+    "alias": [
+     "armería"
+    ],
+    "aparece_en": [
+     "camp_hq_cripta_oscuridad_perpetua",
+     "camp_hq_horror_congelado",
+     "camp_hq_tormento_reina_espiritus",
+     "cripta_m02_la_fuga",
+     "horror_m01_el_paso_de_xanon",
+     "horror_m03_el_rescate",
+     "horror_m06_el_camino_congelado",
+     "neef_m04_las_ruinas_de_way",
+     "neef_m12_el_misterio_del_lago_estrella",
+     "poltergeist_poltergeist",
+     "tormento_m01_ruinas_de_la_fortaleza_del_wyvern_planta",
+     "tormento_m03_la_tumba_de_nelath",
+     "tormento_m09_el_exilio_del_sabio"
+    ],
+    "usos_en_historias": [
+     {
+      "nombre": "armería",
+      "mision": "M04, M12, M13",
+      "que_es": "Pieza de mobiliario (estante de armas) colocada en mazmorras donde los héroes pueden encontrar armas o artefactos al buscar tesoro. También hace referencia a la fase entre misiones donde los héroes compran equipo con su oro.",
+      "efecto": "Al buscar tesoro en la habitación con la armería: en M04 se encuentra un Escudo que aún puede utilizarse; en M12 se encuentra el Filo Plateado; en M13 se encuentra una réplica del Filo Plateado valorada en 350 monedas de oro. Como regla entre misiones, permite gastar oro para comprar equipo tras la Misión 3 y antes de la Misión 4.",
+      "donde": "Habitación A de la Misión 4, habitación D de la Misión 12 y habitación B de la Misión 13; también disponible como tienda entre las misiones 3 y 4.",
+      "cifras": {
+       "oro_replica_m13": "350"
+      },
+      "paginas": "p04, p13, p29, p31, p37",
+      "nota_equivalencia": "Mismo elemento que esta entrada (variante de nombre en la historia)."
+     },
+     {
+      "nombre": "armería",
+      "mision": "poltergeist_poltergeist, neef_m04_las_ruinas_de_way, neef_m12_el_misterio_del_lago_estrella",
+      "que_es": "Mueble de armero o estante de armas que en la misión Poltergeist cobra vida como enemigo animado poseído por un espíritu maligno.",
+      "efecto": "Como mueble enemigo animado tiene Movimiento 3, Ataque Físico de 4 dados (Hacha de Batalla), Ataque a Distancia de 3 dados (Ballesta), Defensa de 3 dados, 3 Puntos de Cuerpo y ocupa 3 casillas. Si es reanimado por el hechizo Reanimar Mueble del Poltergeist (resultado de 11 en 2 dados rojos), tiene 1 Punto de Cuerpo y mueve inmediatamente.",
+      "donde": "En la posada de Corel, en la habitación norte del mapa de Poltergeist; también puede ser reanimado en la sala central por el Poltergeist.",
+      "cifras": {
+       "movimiento": 3,
+       "ataque_fisico": 4,
+       "ataque_distancia": 3,
+       "defensa": 3,
+       "puntos_de_cuerpo": 3,
+       "casillas_ocupadas": 3
+      },
+      "paginas": "p02, p04",
+      "nota_equivalencia": "En Poltergeist la armeria tambien aparece como mueble animado (enemigo)."
+     }
+    ]
+   },
+   "mesa": {
+    "id": "mesa",
+    "nombre": "Mesa",
+    "categoria": "mobiliario",
+    "w": 3,
+    "h": 2,
+    "cantidad": 2,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": true,
+    "bloquea_paso": true,
+    "miniatura": "miniaturas/mesa.png",
+    "miniatura_estado": "oficial_ficha",
+    "puede_tener_trampa": true,
+    "carta_mobiliario_2023": "Mesa",
+    "fuente": "Reglamento HeroQuest 2021 p. 4 (cantidad); tamaño medido en el mapa de La Prueba y confirmado por el usuario con la Tumba (3x2)",
+    "notas": null,
+    "bloquea_proyectiles": false,
+    "bloquea_hechizos": false,
+    "altura": "bajo",
+    "excepciones_paso": [],
+    "regla_casa": "R1 (12/10/2026): bloquea el paso y los proyectiles (flechas, lanzas, armas arrojadizas); algún hechizo permite atravesarlo. Ver 03_reglas/reglas_de_la_casa.md.",
+    "alias": [
+     "escritorio"
+    ],
+    "aparece_en": [
+     "camp_hq_cripta_oscuridad_perpetua",
+     "camp_hq_profecia_de_telor",
+     "camp_hq_tormento_reina_espiritus",
+     "camp_hq_torre_de_kellar",
+     "cripta_m01_la_taberna_la_rata_y_la_vela",
+     "kellar_m06_la_gran_ciudadela",
+     "kellar_m07_el_pasaje_del_este",
+     "somos_somos_o_no_somos",
+     "tormento_m02_el_cuartel_de_los_bandidos",
+     "tormento_m12_la_torre_del_aire"
+    ],
+    "usos_en_historias": [
+     {
+      "nombre": "escritorio",
+      "mision": "somos_somos_o_no_somos",
+      "que_es": "Mueble de escritorio en una de las habitaciones de la mansión donde se encuentran notas quemadas con una pista para resolver la misión.",
+      "efecto": "El primer héroe que busque en la habitación encuentra sobre el escritorio unas viejas notas quemadas con un trozo de frase legible: '...y atravesarlo todos juntos a la vez...'. No tiene reglas de combate ni estadísticas propias.",
+      "donde": "En la habitación E de la Mansión del Guardián de la Puerta (misión ¿Somos o no somos?).",
+      "paginas": "p06, p07",
+      "nota_equivalencia": "Se representa con la pieza Mesa (no hay pieza propia de escritorio)."
+     }
+    ]
+   },
+   "pocion_curativa": {
+    "id": "pocion_curativa",
+    "nombre": "Poción curativa",
+    "categoria": "tesoro",
+    "subtipo": "poción",
+    "w": null,
+    "h": null,
+    "cantidad": null,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/pocion_curativa.png",
+    "miniatura_estado": "adaptada",
+    "descripcion": "Restaura 2 o 4 PC al beberla según la misión; beber no gasta acción. También se compra en la Tienda del Alquimista.",
+    "fuente": "Libro de Misiones original y reglamento",
+    "texto_carta": null,
+    "uso": "una_vez",
+    "momento": "cualquier_momento",
+    "efectos": [
+     "cura_cuerpo",
+     "consumible"
+    ],
+    "ver_carta": "tesoro_pocion_curativa",
+    "nota_carta": "La carta de tesoro sMigol dice que restaura tantos PC como una tirada de 1 Dado Rojo (sin pasar del máximo); el «2 o 4 PC según la misión» de la descripción viene de los textos de misión.",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_pocion_curativa.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "alias": [
+     "pócimas de curación"
+    ],
+    "aparece_en": [
+     "camp_hq_cripta_oscuridad_perpetua",
+     "camp_hq_horror_congelado",
+     "camp_hq_profecia_de_telor",
+     "camp_hq_torre_de_kellar",
+     "cripta_m02_la_fuga",
+     "cripta_m06_la_tumba_del_odio",
+     "cripta_m10_la_cripta_de_la_oscuridad_perpetua",
+     "empires_bastion_of_volkstein",
+     "horror_m05_las_letales_profundidades",
+     "horror_m06_el_camino_congelado",
+     "horror_m07_los_salones_de_kelvinos",
+     "horror_m08_la_busqueda_del_cetro",
+     "horror_m09_el_corazon_de_hielo",
+     "kellar_m06_la_gran_ciudadela",
+     "telor_m01_retorno_al_laberinto_de_melar",
+     "telor_m03_la_gran_escalera",
+     "telor_m07_los_archivos_de_arborenis",
+     "telor_m10_la_arena_de_misildia",
+     "telor_m13_la_llama_de_zargon"
+    ],
+    "usos_en_historias": [
+     {
+      "nombre": "pócimas de curación",
+      "paginas": "desconocido",
+      "nota_equivalencia": "Mismo elemento que esta entrada (variante de nombre en la historia)."
+     }
+    ]
+   },
+   "puerta": {
+    "id": "puerta",
+    "nombre": "Puerta de mazmorra",
+    "categoria": "puerta",
+    "w": 1,
+    "h": 1,
+    "cantidad": 21,
+    "cerradas": 5,
+    "abiertas": 16,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": true,
+    "miniatura": "miniaturas/puerta.png",
+    "miniatura_estado": "oficial_ficha",
+    "reglas": [
+     "Todas las puertas empiezan cerradas; abrirla no gasta acción y, una vez abierta, nunca se cierra.",
+     "Se entra en las habitaciones solo por las puertas. Los monstruos no abren ni cierran puertas.",
+     "Los hechizos y la línea de visión no atraviesan una puerta cerrada."
+    ],
+    "fuente": "Reglamento HeroQuest 2021 p. 4 y p. 12",
+    "notas": "Las puertas se colocan sobre una arista de pared gruesa entre dos casillas.",
+    "aparece_en": [
+     "camp_hq_tormento_reina_espiritus",
+     "tormento_m06_huida_peligrosa"
+    ]
+   },
+   "puerta_secreta": {
+    "id": "puerta_secreta",
+    "nombre": "Puerta secreta",
+    "categoria": "ficha",
+    "w": 1,
+    "h": 1,
+    "cantidad": 4,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": true,
+    "miniatura": "miniaturas/puerta_secreta.png",
+    "miniatura_estado": "oficial_ficha",
+    "descripcion": "Ficha que Zargon coloca al descubrirla; no se considera abierta hasta que un héroe se mueve junto a ella y la abre.",
+    "fuente": "Reglamento HeroQuest 2021 p. 4 y hoja de símbolos del Libro de Misiones (p. 33)",
+    "notas": "Cantidad según la hoja de símbolos.",
+    "alias": [
+     "acceso oculto"
+    ],
+    "aparece_en": [
+     "camp_hq_cripta_oscuridad_perpetua",
+     "camp_hq_profecia_de_telor",
+     "camp_hq_torre_de_kellar",
+     "cripta_m01_la_taberna_la_rata_y_la_vela",
+     "cripta_m03_el_pantano_de_las_penas",
+     "cripta_m06_la_tumba_del_odio",
+     "kellar_m02_los_salones_de_los_guerreros",
+     "kellar_m07_el_pasaje_del_este",
+     "online_m05_caida_del_caballero",
+     "online_m07_el_regreso_de_la_reina_bruja",
+     "telor_m01_retorno_al_laberinto_de_melar",
+     "telor_m02_huida_del_laberinto_de_melar",
+     "telor_m04_la_torre_de_turekk_tor",
+     "telor_m06_las_ruinas_del_templo_de_gilgarreth",
+     "telor_m11_melar_desatado"
+    ],
+    "usos_en_historias": [
+     {
+      "nombre": "acceso oculto",
+      "mision": "online_m05_caida_del_caballero",
+      "que_es": "Puerta secreta ya abierta al fondo de la prisión por donde han escapado Sir Ragnar y Skulmar hacia un túnel, permitiendo a los héroes huir y concluir la misión.",
+      "efecto": "Se coloca en el mapa ya abierta al entrar los héroes en la sala J; tras derrotar a los últimos enemigos, permite escapar por el túnel concluyendo la misión.",
+      "donde": "Sala J (y pasillo trasero) en la Misión Online 3 (Caída del Caballero).",
+      "paginas": "p19",
+      "nota_equivalencia": "Puerta secreta ya abierta al empezar la sala."
+     }
+    ]
+   },
+   "tesoro_escondido_maga": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": false,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/tesoro_escondido_maga.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "tesoro_escondido_maga",
+    "nombre": "¡Tesoro Escondido!",
+    "texto_carta": "Debajo de una losa suelta en el suelo descubres un pequeño Cofre. ¡Encuentras 300 Monedas de Oro adentro! Anota el dinero en tu Hoja de Personaje. No devuelvas esta carta al mazo.",
+    "nombre_en_carta": "¡Tesoro Escondido!",
+    "etiqueta_carta": null,
+    "ambientacion": null,
+    "expansion": "maga_del_espejo",
+    "fuente": "La Maga del Espejo (HEROQUEST/MATERIAL OFICIAL/LA MAGA DEL ESPEJO/Tesoro y Equipo Maga.pdf), transcrita por agy",
+    "fiabilidad": "transcripcion_ia",
+    "pagina_pdf": 1,
+    "notas_transcripcion": "Carta de Tesoro. No indica precio de compra (el texto otorga 300 Monedas de Oro).",
+    "subtipo": "carta_tesoro",
+    "mazo": "tesoro",
+    "clase": "oro",
+    "bonus": {
+     "oro": 300
+    },
+    "efectos": [
+     "oro"
+    ],
+    "se_devuelve_al_mazo": false,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_tesoro_escondido_maga.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "tesoro_gema_35": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 2,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/tesoro_gema_35.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "tesoro_gema_35",
+    "nombre": "Gema! (35 monedas)",
+    "subtipo": "carta_tesoro",
+    "mazo": "tesoro",
+    "texto_carta": "Escondida en la puntera de una vieja bota encuentras una pequeña Gema que vale 35 Monedas de Oro. Anota el dinero en tu hoja de Personaje. No devuelvas esta Carta al mazo.",
+    "nombre_en_carta": "Gema!",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+    "pagina_pdf": 11,
+    "fiabilidad": "texto_pdf",
+    "clase": "oro",
+    "bonus": {
+     "oro": 35
+    },
+    "efectos": [
+     "oro",
+     "gema"
+    ],
+    "se_devuelve_al_mazo": false,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_tesoro_gema_35.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "alias": [
+     "gema"
+    ],
+    "aparece_en": [
+     "neef_m09_el_valle_del_espiritu"
+    ],
+    "usos_en_historias": [
+     {
+      "nombre": "gema",
+      "mision": "M09",
+      "que_es": "Piedra preciosa escondida en las cajoneras de una habitación del Valle del Espíritu que otorga una recompensa en oro al héroe.",
+      "efecto": "Otorga 200 monedas de oro al héroe que la encuentra al buscar tesoro ('Esta joya tiene un valor de 200 monedas de oro').",
+      "donde": "Escondida en las cajoneras de la habitación C de la Misión 9 (El Valle del Espíritu).",
+      "cifras": {
+       "oro": "200"
+      },
+      "paginas": "p23",
+      "nota_equivalencia": "Gema de tesoro generica; en Neef M09 vale 200 monedas de oro."
+     }
+    ]
+   },
+   "tesoro_joyas_50": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 2,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/tesoro_joyas_50.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "tesoro_joyas_50",
+    "nombre": "Joyas! (50 monedas)",
+    "subtipo": "carta_tesoro",
+    "mazo": "tesoro",
+    "texto_carta": "Encuentras un pequeño cofre de madera. Tiene un aspecto sencillo y antiguo. Descubres que esta forrado de terciopelo y que contiene Joyas muy pequeñas por valor de 50 Monedas de Oro. Anota el dinero en tu Hoja de Personaje. No devuelvas esta Carta al mazo.",
+    "nombre_en_carta": "Joyas!",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+    "pagina_pdf": 13,
+    "fiabilidad": "texto_pdf",
+    "clase": "oro",
+    "bonus": {
+     "oro": 50
+    },
+    "efectos": [
+     "oro",
+     "joyas"
+    ],
+    "se_devuelve_al_mazo": false,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_tesoro_joyas_50.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "alias": [
+     "joya"
+    ],
+    "aparece_en": [
+     "neef_m02_el_fuerte_de_digos",
+     "neef_m04_las_ruinas_de_way",
+     "neef_m12_el_misterio_del_lago_estrella"
+    ],
+    "usos_en_historias": [
+     {
+      "nombre": "joya",
+      "mision": "M02, M04, M12",
+      "que_es": "Objeto de valor de tesoro encontrado en cofres o cajoneras a lo largo de varias misiones que proporciona oro a quien lo encuentra.",
+      "efecto": "Otorga monedas de oro a quien la encuentra: 100 monedas de oro en la Misión 2 (en el cofre con la nota de la Princesa), 200 monedas de oro en la Misión 4 (junto al pergamino de profecía) y 500 monedas de oro en la Misión 12 (en las cajoneras).",
+      "donde": "Cofre E de la Misión 2, habitación D de la Misión 4 y cajoneras de la habitación C de la Misión 12.",
+      "cifras": {
+       "oro_m02": "100",
+       "oro_m04": "200",
+       "oro_m12": "500"
+      },
+      "paginas": "p09, p13, p29",
+      "nota_equivalencia": "Joya de tesoro generica; el valor en oro lo fija cada mision."
+     }
+    ]
+   },
+   "tesoro_monstruo_errante": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 6,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/tesoro_monstruo_errante.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "tesoro_monstruo_errante",
+    "nombre": "Monstruo Errante",
+    "subtipo": "carta_tesoro",
+    "mazo": "tesoro",
+    "texto_carta": "Mientras exploras, un Monstruo te acecha y ataca. Zargon coloca al Monstruo Errante (indicado en el Libro de Misiones) en cualquier Casilla junto a ti. El Monstruo te ataca inmediatamente. Devuelve esta Carta al final del mazo.",
+    "nombre_en_carta": "Monstruo Errante",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+    "pagina_pdf": 15,
+    "fiabilidad": "texto_pdf",
+    "clase": "monstruo_errante",
+    "efectos": [
+     "monstruo_errante",
+     "ataque_inmediato"
+    ],
+    "se_devuelve_al_mazo": true,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_tesoro_monstruo_errante.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "tesoro_nada": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/tesoro_nada.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "tesoro_nada",
+    "nombre": "Nada!",
+    "subtipo": "carta_tesoro",
+    "mazo": "tesoro",
+    "texto_carta": "A pesar de tu búsqueda minuciosa, no encuentras nada.",
+    "nombre_en_carta": "Nada!",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+    "pagina_pdf": 15,
+    "fiabilidad": "texto_pdf",
+    "clase": "nada",
+    "efectos": [
+     "nada"
+    ],
+    "se_devuelve_al_mazo": null,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_tesoro_nada.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "tesoro_oro_15": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 2,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/tesoro_oro_15.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "tesoro_oro_15",
+    "nombre": "Oro! (15 monedas)",
+    "subtipo": "carta_tesoro",
+    "mazo": "tesoro",
+    "texto_carta": "Entre viejos trapos, andrajosas túnicas y sucias mantas, encuentras 15 Monedas de Oro. Anota el dinero en tu Hoja de Personaje. No devuelvas esta Carta al Mazo.",
+    "nombre_en_carta": "Oro!",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+    "pagina_pdf": 11,
+    "fiabilidad": "texto_pdf",
+    "clase": "oro",
+    "bonus": {
+     "oro": 15
+    },
+    "efectos": [
+     "oro"
+    ],
+    "se_devuelve_al_mazo": false,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_tesoro_oro_15.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "tesoro_oro_25": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 2,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/tesoro_oro_25.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "tesoro_oro_25",
+    "nombre": "Oro! (25 monedas)",
+    "subtipo": "carta_tesoro",
+    "mazo": "tesoro",
+    "texto_carta": "Encuentras una piedra suelta y la arrancas de la pared. Detrás de ella descubres una pequeña bolsa de cuero envuelta en un viejo trapo. Al abrirla, encuentras 25 monedas de Oro. Anota el dinero en tu Hoja de Personaje. No devuelvas esta Carta al mazo.",
+    "nombre_en_carta": "Oro!",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+    "pagina_pdf": 11,
+    "fiabilidad": "texto_pdf",
+    "clase": "oro",
+    "bonus": {
+     "oro": 25
+    },
+    "efectos": [
+     "oro"
+    ],
+    "se_devuelve_al_mazo": false,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_tesoro_oro_25.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "tesoro_peligro_agujero": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 2,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/tesoro_peligro_agujero.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "tesoro_peligro_agujero",
+    "nombre": "Peligro! (suelo que cede)",
+    "subtipo": "carta_tesoro",
+    "mazo": "tesoro",
+    "texto_carta": "De repente, el suelo bajo tus pies cede. Caes en un agujero poco profundo, perdiendo 1 Punto Corporal y terminando tu turno. Puedes salir y moverte normalmente en tu próximo turno. Devuelve esta Carta al final del mazo.",
+    "nombre_en_carta": "Peligro!",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+    "pagina_pdf": 13,
+    "fiabilidad": "texto_pdf",
+    "clase": "peligro",
+    "bonus": {
+     "pc": -1
+    },
+    "efectos": [
+     "dano_cuerpo",
+     "termina_turno",
+     "agujero"
+    ],
+    "se_devuelve_al_mazo": true,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_tesoro_peligro_agujero.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "tesoro_peligro_flecha": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 2,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/tesoro_peligro_flecha.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "tesoro_peligro_flecha",
+    "nombre": "Peligro! (flecha oculta)",
+    "subtipo": "carta_tesoro",
+    "mazo": "tesoro",
+    "texto_carta": "Mientras buscas, una flecha oculta sale disparada de la pared y te impacta. Pierdes 1 Punto Corporal y tu turno termina. Devuelve esta Carta al final del mazo.",
+    "nombre_en_carta": "Peligro!",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+    "pagina_pdf": 13,
+    "fiabilidad": "texto_pdf",
+    "clase": "peligro",
+    "bonus": {
+     "pc": -1
+    },
+    "efectos": [
+     "dano_cuerpo",
+     "termina_turno"
+    ],
+    "se_devuelve_al_mazo": true,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_tesoro_peligro_flecha.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "tesoro_pocion_calidez_horror": {
+    "id": "tesoro_pocion_calidez_horror",
+    "nombre": "Poción de Calidez",
+    "categoria": "carta",
+    "subtipo": "carta_tesoro",
+    "mazo": "tesoro",
+    "w": null,
+    "h": null,
+    "cantidad": 2,
+    "en_caja_base": false,
+    "origen": "heroquest",
+    "expansion": "horror_congelado",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/tesoro_pocion_calidez_horror.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "texto_carta": "Esta pequeña vasija es cálida al tacto. Beber la Poción inmediatamente después de sufrir daño de los Hechizos de Tormenta de Hielo o Escalofrío, o de las Bóvedas de Hielo o los Ríos Helados, restaura 2 Puntos Corporales perdidos. Beberla en cualquier otro momento solo restaura 1 Punto Corporal perdido. Esta Poción solo puede utilizarse una vez.",
+    "nombre_en_carta": "Poción de Calidez",
+    "fuente": "El Horror Congelado, hoja de cartas «08.2 Cartas» (transcrita por agy en N3: cartas_n3/horror_cartas_p3.md)",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/El Horror Congelado/08.2 - El Horror Congelado - Cartas.pdf",
+    "pagina_pdf": 3,
+    "fiabilidad": "transcripcion_ia",
+    "clase": "pocion",
+    "uso": "una_vez",
+    "momento": "despues_de_dano_de_hielo",
+    "bonus": {
+     "pc": 2,
+     "pc_en_otro_momento": 1
+    },
+    "efectos": [
+     "cura_cuerpo",
+     "consumible"
+    ],
+    "se_devuelve_al_mazo": false,
+    "usos_en_historias": [
+     {
+      "nombre": "Poción de Calidez",
+      "mision": "M02",
+      "que_es": "Poción encontrada por el Bárbaro en la mesa del hechicero perteneciente al mazo de cartas de tesoro de la expansión.",
+      "efecto": "desconocido",
+      "donde": "Misión 2 (La Prueba de Hielo), Habitación C, sobre la mesa del Hechicero.",
+      "paginas": "p10"
+     }
+    ],
+    "aparece_en": [
+     "camp_hq_horror_congelado",
+     "horror_m02_la_prueba_de_hielo"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_tesoro_pocion_calidez_horror.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null,
+     "fuente": "Arte recortado de la carta: El Horror Congelado, 08.2 Cartas, hoja 3, fila 2 columna 3"
+    }
+   },
+   "tesoro_pocion_curativa": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 3,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/tesoro_pocion_curativa.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "tesoro_pocion_curativa",
+    "nombre": "Poción Curativa",
+    "subtipo": "carta_tesoro",
+    "mazo": "tesoro",
+    "texto_carta": "En un fardo de harapos, encuentras una pequeña botella de líquido azulado. Puedes beber esta Poción en cualquier momento, restaurando un número de Puntos Corporales igual a una tirada de 1 Dado Rojo. Sin embargo, no puedes superar tu número inicial de Puntos. Solo se puede utilizar una vez. No devuelvas esta Carta al mazo.",
+    "nombre_en_carta": "Poción Curativa",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+    "pagina_pdf": 13,
+    "fiabilidad": "texto_pdf",
+    "clase": "pocion",
+    "uso": "una_vez",
+    "momento": "cualquier_momento",
+    "bonus": {
+     "pc_curados": "1 Dado Rojo"
+    },
+    "efectos": [
+     "cura_cuerpo",
+     "consumible"
+    ],
+    "se_devuelve_al_mazo": false,
+    "objeto_id": "pocion_curativa",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_tesoro_pocion_curativa.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "aparece_en": [
+     "camp_hq_el_despertar",
+     "camp_hq_horda_del_ogro",
+     "despertar_m08_los_tesoros_del_rey_forgrin",
+     "horda_m06_guarida_de_la_horda_de_los_ogros",
+     "horda_m07_pasillos_tumultuosos"
+    ],
+    "alias": [
+     "Poción de Curación"
+    ]
+   },
+   "tesoro_pocion_defensa": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/tesoro_pocion_defensa.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "tesoro_pocion_defensa",
+    "nombre": "Poción de Defensa",
+    "subtipo": "carta_tesoro",
+    "mazo": "tesoro",
+    "texto_carta": "Entre una colección de botellas viejas, encuentras un pequeño frasco que contiene un líquido transparente. Puedes beber esta Poción en cualquier momento y te dará 2 Dados de Combate adicionales la próxima vez que te defiendas. Solo se puede utilizar una vez. No devuelvas esta Carta al mazo.",
+    "nombre_en_carta": "Poción de Defensa",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+    "pagina_pdf": 11,
+    "fiabilidad": "texto_pdf",
+    "clase": "pocion",
+    "uso": "una_vez",
+    "momento": "cualquier_momento",
+    "bonus": {
+     "dados_defensa_extra": 2
+    },
+    "efectos": [
+     "dados_defensa_extra",
+     "consumible"
+    ],
+    "se_devuelve_al_mazo": false,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_tesoro_pocion_defensa.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "aparece_en": [
+     "camp_hq_cripta_oscuridad_perpetua",
+     "cripta_m03_el_pantano_de_las_penas",
+     "camp_hq_el_despertar"
+    ]
+   },
+   "tesoro_pocion_fuerza": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/tesoro_pocion_fuerza.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "tesoro_pocion_fuerza",
+    "nombre": "Poción de Fuerza",
+    "subtipo": "carta_tesoro",
+    "mazo": "tesoro",
+    "texto_carta": "Encuentras un pequeño frasco púrpura. Puedes beber este líquido de extraño olor en cualquier momento. Te permite tirar 2 Dados de Combate adicionales la próxima vez que ataques. Sólo se puede utilizar una vez. No devuelvas esta Carta al mazo.",
+    "nombre_en_carta": "Poción de Fuerza",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+    "pagina_pdf": 11,
+    "fiabilidad": "texto_pdf",
+    "clase": "pocion",
+    "uso": "una_vez",
+    "momento": "cualquier_momento",
+    "bonus": {
+     "dados_ataque_extra": 2
+    },
+    "efectos": [
+     "dados_ataque_extra",
+     "consumible"
+    ],
+    "se_devuelve_al_mazo": false,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_tesoro_pocion_fuerza.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "aparece_en": [
+     "camp_hq_el_despertar"
+    ]
+   },
+   "tesoro_pocion_heroica": {
+    "categoria": "carta",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/tesoro_pocion_heroica.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "tesoro_pocion_heroica",
+    "nombre": "Poción Heroica",
+    "subtipo": "carta_tesoro",
+    "mazo": "tesoro",
+    "texto_carta": "Encuentras una Bolsa de cuero colgada en la pared. Si bebes la Poción que contiene antes de atacar, puedes hacer dos ataques en lugar de uno. Solo puede utilizarse una vez. No devuelvas esta Carta al mazo.",
+    "nombre_en_carta": "Poción Heroica",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+    "pagina_pdf": 11,
+    "fiabilidad": "texto_pdf",
+    "clase": "pocion",
+    "uso": "una_vez",
+    "momento": "antes_de_atacar",
+    "bonus": {
+     "ataques_extra": 1
+    },
+    "efectos": [
+     "doble_ataque",
+     "consumible"
+    ],
+    "se_devuelve_al_mazo": false,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_tesoro_pocion_heroica.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "alias": [
+     "Heroic Brews"
+    ],
+    "aparece_en": [
+     "empires_bastion_of_volkstein",
+     "camp_hq_el_despertar"
+    ],
+    "usos_en_historias": [
+     {
+      "nombre": "Heroic Brews",
+      "paginas": "desconocido",
+      "nota_equivalencia": "Heroic Brew = Pocion Heroica (nombre ingles)."
+     }
+    ]
+   },
+   "tesoro_pocion_resistencia_magica_horror": {
+    "id": "tesoro_pocion_resistencia_magica_horror",
+    "nombre": "Poción de Resistencia mágica",
+    "categoria": "carta",
+    "subtipo": "carta_tesoro",
+    "mazo": "tesoro",
+    "w": null,
+    "h": null,
+    "cantidad": 2,
+    "en_caja_base": false,
+    "origen": "heroquest",
+    "expansion": "horror_congelado",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/tesoro_pocion_resistencia_magica_horror.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "texto_carta": "La Poción que contiene esta pequeña botella azul anula los efectos de cualquier hechizo y serás inmune a sus efectos. Solo se aplica al Héroe que bebe la Poción. Esta Poción solo puede utilizarse una vez.",
+    "nombre_en_carta": "Poción de Resistencia mágica",
+    "fuente": "El Horror Congelado, hoja de cartas «08.2 Cartas» (transcrita por agy en N3: cartas_n3/horror_cartas_p3.md)",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/El Horror Congelado/08.2 - El Horror Congelado - Cartas.pdf",
+    "pagina_pdf": 3,
+    "fiabilidad": "transcripcion_ia",
+    "clase": "pocion",
+    "uso": "una_vez",
+    "momento": "cualquier_momento",
+    "efectos": [
+     "inmune_a_hechizo",
+     "consumible"
+    ],
+    "se_devuelve_al_mazo": false,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_tesoro_pocion_resistencia_magica_horror.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null,
+     "fuente": "Arte recortado de la carta: El Horror Congelado, 08.2 Cartas, hoja 3, fila 3 columna 1"
+    }
+   },
+   "tesoro_veneno_horror": {
+    "id": "tesoro_veneno_horror",
+    "nombre": "¡Veneno!",
+    "categoria": "carta",
+    "subtipo": "carta_tesoro",
+    "mazo": "tesoro",
+    "w": null,
+    "h": null,
+    "cantidad": 2,
+    "en_caja_base": false,
+    "origen": "heroquest",
+    "expansion": "horror_congelado",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/tesoro_veneno_horror.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "texto_carta": "Descubres un frasco marrón lleno de líquido. Tu garganta se estrecha al probarlo y te das cuenta de que has tragado veneno. Tira 1 Dado de Combate, si sacas una Calavera, pierdes 1 Punto Mental. No sufres daño si sacas otra cosa. Devuelve esta carta al fondo del mazo.",
+    "nombre_en_carta": "¡Veneno!",
+    "fuente": "El Horror Congelado, hoja de cartas «08.2 Cartas» (transcrita por agy en N3: cartas_n3/horror_cartas_p5.md)",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/El Horror Congelado/08.2 - El Horror Congelado - Cartas.pdf",
+    "pagina_pdf": 5,
+    "fiabilidad": "transcripcion_ia",
+    "clase": "peligro",
+    "efectos": [
+     "riesgo_mental"
+    ],
+    "tiradas": [
+     "dado_combate"
+    ],
+    "bonus": {
+     "pm_riesgo": -1
+    },
+    "se_devuelve_al_mazo": true,
+    "variante_de": "carta_alquimia_veneno",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_tesoro_veneno_horror.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null,
+     "fuente": "Arte recortado de la carta: El Horror Congelado, 08.2 Cartas, hoja 5, fila 1 columna 1"
+    }
+   },
+   "tortilla_patata": {
+    "categoria": "tesoro",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": false,
+    "origen": "fan:mobiliario_2023",
+    "colocable_en_mapa": false,
+    "miniatura_estado": "pendiente",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "tortilla_patata",
+    "nombre": "Tortilla de Patata",
+    "subtipo": "objeto_sin_carta",
+    "expansion": "mobiliario_2023",
+    "texto_carta": "Encuentras un manjar con una nota, “No tocar, para Morcar”. Descarta esta carta para recuperar todos tus Puntos Corporales ó 2 Puntos Corporales a todos los Héroes a la vista. Después lanza 1 Dado rojo. Con 5 ó 6 ¡Morcar lo sabe!. Cada vez que aparezca un Monstruo Errante, apareceran el doble de estos.",
+    "citada_por": "Mesa (carta 2 de 3)",
+    "fiabilidad": "texto_carta_mythic",
+    "notas": "Texto de la carta tomado de Cartas Extra (pack Mythic, comunidad), p. 5: el PDF de Mobiliario no la traía. La carta que la nombra en el mazo de Mobiliario sigue siendo «Mesa (carta 2 de 3)».",
+    "nombre_en_carta": "Tortilla de Patata",
+    "efectos": [
+     "cura_cuerpo",
+     "duplica_monstruos_errantes"
+    ],
+    "fuente_carta": "Cartas Extra.pdf (pack Mythic, comunidad), p. 5 (la carta lleva el crédito «©2022 La Guarida de Morcar»), transcrita por agy, contrastada con una segunda lectura (Gemini) y a ojo"
+   },
+   "tumba": {
+    "id": "tumba",
+    "nombre": "Tumba",
+    "categoria": "mobiliario",
+    "w": 3,
+    "h": 2,
+    "cantidad": 1,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": true,
+    "bloquea_paso": true,
+    "miniatura": "miniaturas/tumba.png",
+    "miniatura_estado": "oficial_ficha",
+    "puede_tener_trampa": true,
+    "carta_mobiliario_2023": "Tumba",
+    "fuente": "Reglamento HeroQuest 2021 p. 4 (cantidad); tamaño medido en el mapa de La Prueba y confirmado por el usuario con la Tumba (3x2)",
+    "notas": null,
+    "bloquea_proyectiles": false,
+    "bloquea_hechizos": false,
+    "altura": "bajo",
+    "excepciones_paso": [],
+    "regla_casa": "R1 (12/10/2026): bloquea el paso y los proyectiles (flechas, lanzas, armas arrojadizas); algún hechizo permite atravesarlo. Ver 03_reglas/reglas_de_la_casa.md.",
+    "aparece_en": [
+     "camp_hq_horror_congelado",
+     "camp_hq_profecia_de_telor",
+     "camp_hq_torre_de_kellar",
+     "horror_m01_el_paso_de_xanon",
+     "horror_m04_la_puerta_glacial",
+     "kellar_m05_el_panteon_de_los_reyes_enanos",
+     "kellar_m06_la_gran_ciudadela",
+     "online_m06_terror_en_el_horizonte",
+     "online_m07_el_regreso_de_la_reina_bruja",
+     "telor_m08_la_tumba_de_telor",
+     "telor_m12_el_resurgir_de_fellmarak"
+    ]
+   }
+  },
+  "personajes": {
+   "brynn": {
+    "id": "brynn",
+    "nombre": "Brynn",
+    "titulo": "la Rompeespadas",
+    "tipo": "personaje",
+    "origen": "descent",
+    "juego": "Descent: Leyendas de las Tinieblas",
+    "en_juego": "DesHero",
+    "clase_hq": "Bárbaro",
+    "especie": "Humana",
+    "w": 1,
+    "h": 1,
+    "cantidad": 1,
+    "miniatura": "miniaturas/brynn.png",
+    "miniatura_estado": "adaptada",
+    "miniatura_base": "imagenes/arte_brynn.jpg",
+    "imagenes": {
+     "arte": "imagenes/arte_brynn.jpg",
+     "carta_anverso": "imagenes/carta_brynn_anverso.jpg",
+     "carta_reverso": "imagenes/carta_brynn_reverso.jpg"
+    },
+    "stats": [
+     {
+      "fuente": "carta_impresa_2024",
+      "ataque": 4,
+      "defensa": 2,
+      "pc": 9,
+      "pm": 2,
+      "movimiento": "2 dados rojos",
+      "arma": "Espada ancha",
+      "armadura": "Ninguna",
+      "verificado": "a ojo sobre la imagen",
+      "sistema": "deshero"
+     },
+     {
+      "fuente": "deshero_2026",
+      "ataque": 3,
+      "defensa": 2,
+      "pc": 8,
+      "pm": 2,
+      "movimiento": "2 dados rojos",
+      "arma": "Espada larga",
+      "armadura": "Escudo pequeño (+1 dado de defensa al usarlo)",
+      "verificado": "leído del PDF",
+      "sistema": "deshero"
+     }
+    ],
+    "stats_vigentes": "carta_impresa_2024",
+    "habilidad": {
+     "nombre": "Hoja del Destino",
+     "texto": "Si Brynn bloquea todo el daño de un ataque enemigo (daño final 0), puede hacer un ataque inmediato contra ese mismo enemigo, justo después de la defensa y antes de que siga la activación del Director."
+    },
+    "magia": null,
+    "equipo_deshero_2026": [
+     "Espada larga (cuerpo a cuerpo)",
+     "Escudo pequeño (+1 dado de defensa al usarlo)"
+    ],
+    "trasfondo": "Heredera de una rama menor de una familia noble. Se unió a los Alguaciles de la Ciudadela, que fueron emboscados y aniquilados por los Uthuk Y'llan durante su entrenamiento. Su tía la llama ahora a casa como heredera de la baronía de Forthyn. (Resumen propio del reverso de la carta.)",
+    "fuente": "DESHERO RULES.pdf (08/01/2026); hojas de personaje impresas (2024); reverso de la carta",
+    "estado": "parcial",
+    "notas": "En la carta impresa la delantera no lleva la cartela azul con el nombre que sí tienen las demás. Decision del usuario (13/10/2026): de momento mandan las cartas impresas de 2024 (stats_vigentes = carta_impresa_2024). El usuario no esta seguro de por que el documento DesHero 2026 dice otra cosa; sospecha que podria sumar el equipo inicial (cotas de malla, armas...). Comprobado: DESHERO RULES.pdf (secc. 7 y 11) dice lo contrario, que Ataque/Defensa son BASE y el equipo se lista aparte. Decision revisable.",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/arte_brynn.jpg",
+     "estilo": "heroe",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "sistemas": [
+     "deshero"
+    ],
+    "carta": "imagenes/carta_brynn_anverso.jpg",
+    "carta_reverso": "imagenes/carta_brynn_reverso.jpg",
+    "carta_estado": "oficial",
+    "carta_fuente": "fichero existente: imagenes/carta_brynn_anverso.jpg",
+    "carta_cifras": {
+     "ataque": 4,
+     "defensa": 2,
+     "cuerpo": 9,
+     "mente": 2
+    },
+    "carta_coincide": true,
+    "carta_discrepancias": [],
+    "carta_nota": "Carta impresa DesHero 2024 (hoja del usuario). Resolución baja (225x321): es la única que hay; la plantilla .psd está en HEROQUEST\\HOJAS DE PERSONAJE DESCENT. La cartela de la carta dice «Bárbaro» (la clase), no «Brynn»."
+   },
+   "kehli": {
+    "id": "kehli",
+    "nombre": "Kehli Deepfire",
+    "titulo": "la Ingeniera Enana",
+    "tipo": "personaje",
+    "origen": "descent",
+    "juego": "Descent: Leyendas de las Tinieblas",
+    "en_juego": "DesHero",
+    "clase_hq": "Enano",
+    "especie": "Enana",
+    "w": 1,
+    "h": 1,
+    "cantidad": 1,
+    "miniatura": "miniaturas/kehli.png",
+    "miniatura_estado": "adaptada",
+    "miniatura_base": "imagenes/arte_kehli.png",
+    "imagenes": {
+     "arte": "imagenes/arte_kehli.png",
+     "carta_anverso": "imagenes/carta_kehli_anverso.jpg",
+     "carta_reverso": "imagenes/carta_kehli_reverso.jpg"
+    },
+    "stats": [
+     {
+      "fuente": "carta_impresa_2024",
+      "ataque": 2,
+      "defensa": 2,
+      "pc": 7,
+      "pm": 3,
+      "movimiento": "2 dados rojos",
+      "arma": "Espada corta",
+      "armadura": "Ninguna",
+      "verificado": "leído por agy de la imagen",
+      "sistema": "deshero"
+     },
+     {
+      "fuente": "deshero_2026",
+      "ataque": 2,
+      "defensa": 2,
+      "pc": 7,
+      "pm": 3,
+      "movimiento": "2 dados rojos",
+      "arma": "Martillo de guerra",
+      "armadura": "Ninguna",
+      "verificado": "leído del PDF",
+      "sistema": "deshero"
+     }
+    ],
+    "stats_vigentes": "carta_impresa_2024",
+    "habilidad": {
+     "nombre": "Carga Imparable",
+     "texto": "Kehli puede atravesar una casilla ocupada por un enemigo durante su movimiento. Si lo hace, empuja a ese enemigo 1 casilla en la dirección opuesta (si es posible) y le inflige 1 PC de daño adicional (además del combate normal, si lo hubiera)."
+    },
+    "magia": null,
+    "equipo_deshero_2026": [
+     "Martillo de guerra (cuerpo a cuerpo)",
+     "Kit de herramientas (bono narrativo para trampas y mecanismos)"
+    ],
+    "trasfondo": "Quiere ser una gran heroína como las de los cuentos de su padre. Es maestra del Gremio de Herreros y de la Liga de Alquimistas de Dunwarr, a los que pertenece en secreto a la vez: si se descubre, la expulsarían de ambos. Combina forja y alquimia para hacer cosas que nadie más puede. (Resumen propio del reverso de la carta.)",
+    "fuente": "DESHERO RULES.pdf (08/01/2026); hojas de personaje impresas (2024); reverso de la carta",
+    "estado": "parcial",
+    "notas": "La carta impresa dice espada corta aunque la ilustración lleva martillo. Reutiliza los números del Enano de HeroQuest. Decision del usuario (13/10/2026): de momento mandan las cartas impresas de 2024 (stats_vigentes = carta_impresa_2024). El usuario no esta seguro de por que el documento DesHero 2026 dice otra cosa; sospecha que podria sumar el equipo inicial (cotas de malla, armas...). Comprobado: DESHERO RULES.pdf (secc. 7 y 11) dice lo contrario, que Ataque/Defensa son BASE y el equipo se lista aparte. Decision revisable.",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/arte_kehli.png",
+     "estilo": "heroe",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "sistemas": [
+     "deshero"
+    ],
+    "carta": "imagenes/carta_kehli_anverso.jpg",
+    "carta_reverso": "imagenes/carta_kehli_reverso.jpg",
+    "carta_estado": "oficial",
+    "carta_fuente": "fichero existente: imagenes/carta_kehli_anverso.jpg",
+    "carta_cifras": {
+     "ataque": 2,
+     "defensa": 2,
+     "cuerpo": 7,
+     "mente": 3
+    },
+    "carta_coincide": true,
+    "carta_discrepancias": [],
+    "carta_nota": "Carta impresa DesHero 2024 (hoja del usuario). Resolución baja (225x321): es la única que hay; la plantilla .psd está en HEROQUEST\\HOJAS DE PERSONAJE DESCENT. Cifras leídas por una sola IA (agy) o con discrepancia entre lecturas."
+   }
+  },
+  "trampas": {
+   "trampa_bloque_movedizo": {
+    "id": "trampa_bloque_movedizo",
+    "nombre": "Trampa de bloque movedizo",
+    "categoria": "trampa",
+    "estado_catalogo": "oficial",
+    "origen": "heroquest",
+    "inspirado_en": null,
+    "w": 1,
+    "h": 1,
+    "colocable_en_mapa": true,
+    "recurrente": true,
+    "ficha_fisica": true,
+    "cantidad_fichas": null,
+    "en_caja_base": true,
+    "miniatura": "miniaturas/trampa_bloque_movedizo.png",
+    "miniatura_estado": "oficial_ficha",
+    "activacion": "Al entrar un héroe en la casilla.",
+    "oculta": true,
+    "dano": {
+     "pc_fijo": null,
+     "dados_combate": 3,
+     "defensa_permitida": false,
+     "termina_turno": true,
+     "regla_dano": "1 PC por cada calavera"
+    },
+    "desactivable": "Sí, mientras no se haya activado.",
+    "saltable": "Solo antes de activarse.",
+    "queda_en_tablero": "La casilla queda bloqueada para siempre (muro de piedra); el héroe avanza o retrocede a una casilla vacía.",
+    "reglas": [
+     "Al activarla: 3 dados de combate, cada calavera = 1 PC; sin dado de defensa.",
+     "Una vez activada no se puede desactivar ni saltar: la casilla es un obstáculo permanente.",
+     "Buscar: «Busco trampas» (solo si no hay monstruos visibles); Zargon señala las casillas sin poner ficha y la trampa sigue oculta. Desactivar: Conjunto de Herramientas (1 dado de combate: calavera = cae, escudo = desactivada) o el Enano (escudo negro = cae)."
+    ],
+    "referencia": "03_reglas/por_temas/05_trampas_y_puertas_secretas.md",
+    "fuente": "Reglamento HeroQuest 2021 p. 16-20",
+    "notas": "Fichas de cartón: la hoja de símbolos muestra 8; el reglamento no da la cantidad.",
+    "tipo_peligro": "trampa",
+    "aparece_en": [
+     "camp_hq_el_despertar",
+     "horda_m10_huida_a_la_superficie"
+    ]
+   },
+   "trampa_foso": {
+    "id": "trampa_foso",
+    "nombre": "Trampa de foso",
+    "categoria": "trampa",
+    "estado_catalogo": "oficial",
+    "origen": "heroquest",
+    "inspirado_en": null,
+    "w": 1,
+    "h": 1,
+    "colocable_en_mapa": true,
+    "recurrente": true,
+    "ficha_fisica": true,
+    "cantidad_fichas": null,
+    "en_caja_base": true,
+    "miniatura": "miniaturas/trampa_foso.png",
+    "miniatura_estado": "oficial_ficha",
+    "activacion": "Al entrar un héroe en la casilla.",
+    "oculta": true,
+    "dano": {
+     "pc_fijo": 1,
+     "dados_combate": null,
+     "defensa_permitida": false,
+     "termina_turno": true
+    },
+    "desactivable": "Sí, mientras no se haya activado.",
+    "saltable": "Sí (también después de activada).",
+    "queda_en_tablero": "Ficha de foso: casilla normal pero peligrosa; no se quita una vez activada.",
+    "reglas": [
+     "Al caer: 1 PC de daño y termina el turno; la ficha se pone debajo de la figura.",
+     "En el foso se ataca y defiende con 1 dado de combate menos (mínimo 1 para héroes).",
+     "Los monstruos la saltan sin riesgo y no sufren daño si entran voluntariamente.",
+     "Buscar: «Busco trampas» (solo si no hay monstruos visibles); Zargon señala las casillas sin poner ficha y la trampa sigue oculta. Desactivar: Conjunto de Herramientas (1 dado de combate: calavera = cae, escudo = desactivada) o el Enano (escudo negro = cae)."
+    ],
+    "referencia": "03_reglas/por_temas/05_trampas_y_puertas_secretas.md",
+    "fuente": "Reglamento HeroQuest 2021 p. 16-20",
+    "notas": "Fichas de cartón: la hoja de símbolos muestra 4; el reglamento no da la cantidad.",
+    "tipo_peligro": "trampa",
+    "aparece_en": [
+     "camp_hq_el_despertar"
+    ]
+   },
+   "trampa_lanza": {
+    "id": "trampa_lanza",
+    "nombre": "Trampa de lanza",
+    "categoria": "trampa",
+    "estado_catalogo": "oficial",
+    "origen": "heroquest",
+    "inspirado_en": null,
+    "w": 1,
+    "h": 1,
+    "colocable_en_mapa": true,
+    "recurrente": true,
+    "ficha_fisica": false,
+    "cantidad_fichas": 0,
+    "en_caja_base": true,
+    "miniatura": "miniaturas/trampa_lanza.png",
+    "miniatura_estado": "simbolo_mapa",
+    "activacion": "Al entrar un héroe en la casilla.",
+    "oculta": true,
+    "dano": {
+     "pc_fijo": null,
+     "dados_combate": 1,
+     "defensa_permitida": false,
+     "termina_turno": true,
+     "regla_dano": "calavera = 1 PC; escudo blanco o negro = la esquiva"
+    },
+    "desactivable": "Sí.",
+    "saltable": "Sí.",
+    "queda_en_tablero": "Nada: la trampa desaparece para siempre y la casilla se puede cruzar.",
+    "reglas": [
+     "Al pisarla: 1 dado de combate; calavera = 1 PC y termina el turno; escudo (blanco o negro) = la esquiva y puede seguir moviéndose.",
+     "Buscar: «Busco trampas» (solo si no hay monstruos visibles); Zargon señala las casillas sin poner ficha y la trampa sigue oculta. Desactivar: Conjunto de Herramientas (1 dado de combate: calavera = cae, escudo = desactivada) o el Enano (escudo negro = cae)."
+    ],
+    "referencia": "03_reglas/por_temas/05_trampas_y_puertas_secretas.md",
+    "fuente": "Reglamento HeroQuest 2021 p. 16-20",
+    "notas": "«No hay fichas de trampas de lanza» (reglamento, p. 18): solo existe el símbolo del mapa; la hoja de símbolos lo muestra 8 veces como símbolo.",
+    "tipo_peligro": "trampa"
+   }
+  }
+ },
+ "miniaturas": {
+  "abominacion": "miniaturas/abominacion.png",
+  "alacena": "miniaturas/alacena.png",
+  "antigua_reliquia_enana": "miniaturas/antigua_reliquia_enana.png",
+  "arco": "miniaturas/arco.png",
+  "biblioteca": "miniaturas/biblioteca.png",
+  "brynn": "miniaturas/brynn.png",
+  "carta_alquimia_veneno": "miniaturas/carta_alquimia_veneno.png",
+  "carta_mob_armario_2": "miniaturas/carta_mob_armario_2.png",
+  "carta_mob_armeria_3": "miniaturas/carta_mob_armeria_3.png",
+  "carta_mob_biblioteca_1": "miniaturas/carta_mob_biblioteca_1.png",
+  "carta_mob_chimenea_3": "miniaturas/carta_mob_chimenea_3.png",
+  "carta_mob_mesa_2": "miniaturas/carta_mob_mesa_2.png",
+  "carta_mob_mesa_3": "miniaturas/carta_mob_mesa_3.png",
+  "carta_mob_tumba_3": "miniaturas/carta_mob_tumba_3.png",
+  "chimenea": "miniaturas/chimenea.png",
+  "corazon_esmeralda_delthrak": "miniaturas/corazon_esmeralda_delthrak.png",
+  "escalera": "miniaturas/escalera.png",
+  "escudo": "miniaturas/escudo.png",
+  "espada_larga": "miniaturas/espada_larga.png",
+  "esqueleto": "miniaturas/esqueleto.png",
+  "estante_armas": "miniaturas/estante_armas.png",
+  "goblin": "miniaturas/goblin.png",
+  "kehli": "miniaturas/kehli.png",
+  "kit_herramientas": "miniaturas/kit_herramientas.png",
+  "martillo_guerra": "miniaturas/martillo_guerra.png",
+  "mesa": "miniaturas/mesa.png",
+  "momia": "miniaturas/momia.png",
+  "orco": "miniaturas/orco.png",
+  "pocion_curativa": "miniaturas/pocion_curativa.png",
+  "pocion_fuerza_gelida_horror": "miniaturas/pocion_fuerza_gelida_horror.png",
+  "puerta": "miniaturas/puerta.png",
+  "puerta_secreta": "miniaturas/puerta_secreta.png",
+  "tesoro_escondido_maga": "miniaturas/tesoro_escondido_maga.png",
+  "tesoro_gema_35": "miniaturas/tesoro_gema_35.png",
+  "tesoro_joyas_50": "miniaturas/tesoro_joyas_50.png",
+  "tesoro_monstruo_errante": "miniaturas/tesoro_monstruo_errante.png",
+  "tesoro_nada": "miniaturas/tesoro_nada.png",
+  "tesoro_oro_15": "miniaturas/tesoro_oro_15.png",
+  "tesoro_oro_25": "miniaturas/tesoro_oro_25.png",
+  "tesoro_peligro_agujero": "miniaturas/tesoro_peligro_agujero.png",
+  "tesoro_peligro_flecha": "miniaturas/tesoro_peligro_flecha.png",
+  "tesoro_pocion_calidez_horror": "miniaturas/tesoro_pocion_calidez_horror.png",
+  "tesoro_pocion_curativa": "miniaturas/tesoro_pocion_curativa.png",
+  "tesoro_pocion_defensa": "miniaturas/tesoro_pocion_defensa.png",
+  "tesoro_pocion_fuerza": "miniaturas/tesoro_pocion_fuerza.png",
+  "tesoro_pocion_heroica": "miniaturas/tesoro_pocion_heroica.png",
+  "tesoro_pocion_resistencia_magica_horror": "miniaturas/tesoro_pocion_resistencia_magica_horror.png",
+  "tesoro_veneno_horror": "miniaturas/tesoro_veneno_horror.png",
+  "trampa_bloque_movedizo": "miniaturas/trampa_bloque_movedizo.png",
+  "trampa_foso": "miniaturas/trampa_foso.png",
+  "trampa_lanza": "miniaturas/trampa_lanza.png",
+  "tumba": "miniaturas/tumba.png",
+  "zombi": "miniaturas/zombi.png"
+ },
+ "ajustes": {
+  "dados_heroes": "mesa",
+  "zargon_auto": true,
+  "zargon_persigue_tras_atacar": true
+ },
+ "guia_mesa": {
+  "pasos": [
+   {
+    "orden": 1,
+    "tipo": "montar_tablero",
+    "texto": "Zargon coloca el tablero horizontalmente sobre una mesa. El logotipo de HeroQuest debe quedar a la derecha del tablero y orientado hacia Zargon."
+   },
+   {
+    "orden": 2,
+    "tipo": "repartir_hojas",
+    "texto": "Extiende las cuatro Cartas de Personaje boca arriba sobre la mesa de juego. Entrega a cada jugador Héroe: una Hoja del Bloc de Hojas de Personaje, algo para escribir, la Carta de Personaje de su Héroe y su Figura de Héroe."
+   },
+   {
+    "orden": 3,
+    "tipo": "clasificar_piezas",
+    "texto": "Separa las Puertas, los Muebles, los Monstruos y todas las Fichas del juego en cuatro montones."
+   },
+   {
+    "orden": 4,
+    "tipo": "piezas_sala_inicio",
+    "texto": "Consulta el Mapa de la Misión y coloca en el Tablero solo las Piezas que van en la Habitación de Inicio (normalmente la que tiene la Escalera).",
+    "zona": "S12"
+   },
+   {
+    "orden": 5,
+    "tipo": "preparar_mazos",
+    "texto": "Ordena las Cartas en nueve montones distintos: Equipos, Tesoros, Artefactos, Monstruos, Hechizos de Terror, Hechizos de Aire, Hechizos de Fuego, Hechizos de Agua y Hechizos de Tierra. Mezcla las Cartas de Tesoro y colócalas boca abajo en un montón al alcance de todos los jugadores."
+   },
+   {
+    "orden": 6,
+    "tipo": "cartas_de_monstruo",
+    "texto": "Extiende las ocho Cartas de Monstruos y ponlas boca arriba cerca del Tablero para que los jugadores Héroes puedan consultarlas fácilmente."
+   },
+   {
+    "orden": 7,
+    "tipo": "dados",
+    "texto": "Pon tres Dados Blancos de Combate y los dos Dados Rojos cerca del Tablero de Juego al alcance de los Héroes. Zargon guarda los otros tres Dados Blancos de Combate para sí."
+   },
+   {
+    "orden": 8,
+    "tipo": "fichas_y_equipo",
+    "texto": "Se requieren fichas o contadores (que pueden ser genéricos) para llevar el registro de PC, PM, pócimas y oro. Cada héroe comienza con el equipo inicial indicado. Cada héroe comienza con sus PC y PM al máximo."
+   },
+   {
+    "orden": 9,
+    "tipo": "leer_pergamino",
+    "texto": "La sección del Texto del Pergamino siempre se lee en voz alta a los Héroes al principio de la partida."
+   }
+  ]
+ },
+ "avisos": [
+  "mueble mesa: colocacion no declarada; se infiere 'centro'",
+  "mueble mesa: colocacion no declarada; se infiere 'centro'",
+  "mueble tumba: colocacion no declarada; se infiere 'centro'",
+  "mueble chimenea: colocacion no declarada; se infiere 'pared'",
+  "mueble alacena: colocacion no declarada; se infiere 'pared'",
+  "mueble estante_armas: colocacion no declarada; se infiere 'pared'",
+  "mueble biblioteca: colocacion no declarada; se infiere 'pared'",
+  "entradas sin miniatura (clave miniatura omitida): tortilla_patata"
+ ],
+ "procedencia": {
+  "generado": "2026-11-07",
+  "motor": 2,
+  "semilla": 39541,
+  "catalogos": {
+   "enemigos": 10,
+   "equipo": 5,
+   "hechizos": 6,
+   "historias": 3,
+   "losetas": 1,
+   "mobiliario_tesoros_elementos": 10,
+   "personajes": 8,
+   "trampas": 6
+  },
+  "origen": "mision_02.json",
+  "puente": 1
+ }
+}

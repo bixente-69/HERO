@@ -1,0 +1,2428 @@
+[data-zona="escena"] {
+  /* Paleta propia de la escena (A8k2): no usa las variables del tema de la app, que solo tiene tema oscuro y daba texto claro sobre cartas claras. */
+  --e-panel:#fffaf0;
+  --e-tinta:#2a2118;
+  --e-suave:#6b5d4b;
+  --e-borde:#d9ccb4;
+  --e-oro:#b8862b;
+  --e-peligro:#b3261e;
+  --e-carta:#fbf6ea;
+  --e-velo:rgba(26,17,6,.985);
+  --e-sombra:0 6px 20px rgba(40,25,5,.24);
+  position:fixed;
+  inset:0;
+  z-index:200000;
+  display:flex;
+  flex-direction:column;
+  box-sizing:border-box;
+  overflow:hidden;
+  color:var(--e-tinta);
+  background:var(--e-velo);
+  font:16px/1.3 system-ui,"Segoe UI",sans-serif
+}
+@media(prefers-color-scheme:dark) {
+  [data-zona="escena"] {
+    --e-panel:#221b13;
+    --e-tinta:#f1e8d6;
+    --e-suave:#c3b59c;
+    --e-borde:#584a36;
+    --e-carta:#2b2218;
+    --e-velo:rgba(0,0,0,.985);
+    --e-sombra:0 6px 22px rgba(0,0,0,.62);
+  }
+}
+[data-zona="escena"] * {
+  box-sizing:border-box
+}
+.escena-marco {
+  margin:auto;
+  width:min(100%,760px);
+  height:100%;
+  max-height:920px;
+  padding:10px 12px 0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:7px;
+  overflow:hidden
+}
+.escena-contenido {
+  min-height:0;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:7px
+}
+.escena-progreso {
+  color:#fff7e6;
+  text-align:right;
+  font-size:13px;
+  opacity:.9
+}
+.escena-titulo {
+  margin:0;
+  text-align:center;
+  font-size:clamp(28px,8vw,52px);
+  font-weight:900;
+  letter-spacing:.12em;
+  line-height:1;
+  color:#fff7e6;
+  text-shadow:0 2px rgba(0,0,0,.48)
+}
+.escena-ataque .escena-titulo {
+  color:#ffb4a8
+}
+.escena-defensa .escena-titulo {
+  color:#a9d0ff
+}
+/* Las imágenes de la escena no llevan fondo: otras hojas de la pantalla de Jugar pintan `[data-jugar="raiz"] img` de azul oscuro (más específico), de ahí el !important. */
+[data-zona="escena"] img {
+  background: none !important;
+}
+.escena-cartas {
+  position:relative;
+  min-height:0;
+  flex:0 0 auto;
+  display:grid;
+  grid-template-columns:minmax(140px,1fr) minmax(140px,1fr);
+  align-items:start;
+  gap:12px
+}
+.escena-carta {
+  position:relative;
+  min-width:0;
+  min-height:0;
+  padding:7px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  overflow:hidden;
+  background:var(--e-carta);
+  border:3px solid var(--e-oro);
+  border-radius:16px;
+  box-shadow:var(--e-sombra);
+  transition:transform .25s,box-shadow .25s
+}
+.escena-carta[data-bando="monstruo"] {
+  border-color:var(--e-peligro)
+}
+.escena-carta[data-activo="true"] {
+  transform:translateY(-3px) scale(1.01);
+  box-shadow:0 0 0 3px var(--e-oro),var(--e-sombra)
+}
+.escena-vs {
+  position:absolute;
+  z-index:4;
+  left:50%;
+  top:35%;
+  transform:translate(-50%,-50%);
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border:2px solid #fff7e6;
+  border-radius:50%;
+  background:var(--e-oro);
+  color:#fff;
+  font-weight:900;
+  box-shadow:var(--e-sombra)
+}
+.escena-carta-imagen {
+  position:relative;
+  flex:1 1 auto;
+  min-height:72px;
+  height:clamp(72px,22vh,220px);
+  max-height:26vh;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border-radius:10px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--e-oro) 45%,#51462f),#2e2616)
+}
+.escena-miniatura {
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain
+}
+.escena-figura-respaldo {
+  width:min(60%,112px);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  border:3px solid #ead7a7;
+  border-radius:50%;
+  color:#fff7e6;
+  background:rgba(0,0,0,.35);
+  font-size:clamp(28px,8vw,58px);
+  font-weight:900
+}
+.escena-chip-bando {
+  position:absolute;
+  left:6px;
+  top:6px;
+  padding:2px 7px;
+  border-radius:99px;
+  background:rgba(0,0,0,.62);
+  color:#fff;
+  font-size:10px;
+  font-weight:700
+}
+.escena-carta-nombre {
+  font-size:clamp(14px,4vw,19px);
+  font-weight:800;
+  line-height:1.1;
+  text-align:center;
+  overflow-wrap:anywhere
+}
+.escena-cifras {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:3px;
+  color:var(--e-suave);
+  font-size:11px
+}
+.escena-cifras span {
+  padding:2px 5px;
+  white-space:nowrap;
+  border-radius:7px;
+  background:color-mix(in srgb,var(--e-oro) 15%,transparent)
+}
+.escena-cifras b {
+  color:var(--e-tinta)
+}
+.escena-pc-fila {
+  display:flex;
+  align-items:center;
+  gap:6px
+}
+.escena-pc-num {
+  min-width:6.2ch;
+  font-weight:900;
+  font-size:clamp(14px,3.7vw,20px);
+  font-variant-numeric:tabular-nums
+}
+.escena-pc-barra {
+  flex:1;
+  height:14px;
+  overflow:hidden;
+  border:1px solid var(--e-borde);
+  border-radius:99px;
+  background:color-mix(in srgb,var(--e-oro) 18%,transparent)
+}
+.escena-pc-barra i {
+  display:block;
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,#d94b3d,#e8803a);
+  transition:width .6s ease-out
+}
+.escena-pc-barra i.sube {
+  background:linear-gradient(90deg,#2e7d32,#75b879)
+}
+.escena-delta {
+  position:absolute;
+  z-index:3;
+  right:10px;
+  top:42%;
+  opacity:0;
+  color:#ff9d94;
+  font-size:30px;
+  font-weight:900;
+  text-shadow:0 2px rgba(0,0,0,.55);
+  pointer-events:none
+}
+.escena-delta.ver {
+  animation:escena-subir 1.1s ease-out forwards
+}
+.escena-carta.golpeada {
+  animation:escena-sacudir .45s
+}
+.escena-mesa {
+  flex:0 0 auto;
+  min-height:92px;
+  padding:7px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;
+  background:rgba(0,0,0,.30)
+}
+.escena-dados {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:7px;
+  min-height:0
+}
+.escena-dado {
+  width:clamp(42px,11vw,58px);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  border:2px solid #3b2f1f;
+  border-radius:14%;
+  background:#fffdf6;
+  box-shadow:0 3px rgba(0,0,0,.45)
+}
+.escena-dado svg {
+  width:76%;
+  height:76%
+}
+.escena-dado.rodando {
+  animation:escena-rodar .32s linear infinite
+}
+.escena-dado.cae {
+  animation:escena-cae .3s ease-out
+}
+/* En pantallas bajas el recuento de dados no cabe: menos aire y letra más pequeña para que la frase final no salga cortada. */
+@media (max-height: 820px) {
+  .escena-mesa { gap: 3px !important; padding: 4px !important; }
+  .escena-resultado { font-size: 18px !important; }
+  .escena-mesa .escena-dado { zoom: .85; }
+}
+.escena-resultado {
+  flex-shrink:0;
+  min-height:1.2em;
+  color:#fff7e6;
+  font-size:clamp(18px,5vw,27px);
+  font-weight:900;
+  text-align:center;
+  text-shadow:0 2px rgba(0,0,0,.45)
+}
+.escena-aviso {
+  min-height:1.1em;
+  color:#ffd2cc;
+  font-weight:800;
+  text-align:center
+}
+.escena-pie {
+  flex:0 0 auto;
+  position:sticky;
+  bottom:0;
+  padding:8px 0 10px;
+  background:linear-gradient(transparent,var(--e-velo) 30%)
+}
+.escena-continuar {
+  width:100%;
+  min-height:56px;
+  border:0;
+  border-radius:14px;
+  background:var(--e-oro);
+  color:#fff;
+  box-shadow:var(--e-sombra);
+  font:inherit;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:.04em;
+  cursor:pointer
+}
+.escena-continuar:disabled {
+  opacity:.55;
+  cursor:wait
+}
+[data-zona="escena"][data-modal="false"] {
+  inset:auto 0 0;
+  overflow:visible;
+  background:transparent;
+}
+.escena-franja {
+  width:min(100%,760px);
+  margin:0 auto;
+  padding:10px 12px;
+  display:grid;
+  grid-template-columns:1fr minmax(140px,auto);
+  align-items:center;
+  gap:10px;
+  border-top:3px solid var(--e-oro);
+  background:var(--e-panel);
+  box-shadow:0 -6px 20px rgba(0,0,0,.32)
+}
+.escena-franja .escena-contenido {
+  display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:center
+}
+.escena-franja .escena-progreso {
+  color:var(--e-suave);
+  text-align:left
+}
+.escena-franja .escena-titulo,.escena-franja .escena-dados,.escena-franja .escena-aviso {
+  display:none
+}
+.escena-franja .escena-mesa {
+  min-height:auto;
+  padding:0;
+  border:0;
+  background:transparent
+}
+.escena-franja .escena-resultado {
+  color:var(--e-tinta);
+  font-size:17px;
+  text-shadow:none
+}
+.escena-franja .escena-pie {
+  padding:0;
+  background:none
+}
+@keyframes escena-rodar {
+  0% {
+  transform:rotate(0) translateY(0)
+}
+25% {
+  transform:rotate(90deg) translateY(-5px)
+}
+50% {
+  transform:rotate(180deg)
+}
+75% {
+  transform:rotate(270deg) translateY(-5px)
+}
+100% {
+  transform:rotate(360deg)
+}
+
+}
+@keyframes escena-cae {
+  from {
+  transform:scale(1.25)
+}
+to {
+  transform:scale(1)
+}
+
+}
+@keyframes escena-subir {
+  0% {
+  opacity:0;
+  transform:translateY(10px) scale(.7)
+}
+20% {
+  opacity:1;
+  transform:scale(1.15)
+}
+100% {
+  opacity:0;
+  transform:translateY(-34px)
+}
+
+}
+@keyframes escena-sacudir {
+  0%,100% {
+  transform:translateX(0)
+}
+20% {
+  transform:translateX(-7px) rotate(-1deg)
+}
+40% {
+  transform:translateX(7px) rotate(1deg)
+}
+60% {
+  transform:translateX(-5px)
+}
+80% {
+  transform:translateX(5px)
+}
+
+}
+@media(max-width:430px) {
+  .escena-marco {
+  padding-inline:7px
+}
+
+.escena-cartas {
+  gap:7px
+}
+.escena-carta {
+  padding:5px
+}
+.escena-vs {
+  width:34px;
+  height:34px;
+  font-size:12px
+}
+
+}
+@media(min-width:900px) {
+  .escena-marco {
+  max-width:900px
+}
+.escena-carta-imagen {
+  max-height:30vh
+}
+
+}
+@media(prefers-reduced-motion:reduce) {
+  .escena-dado.rodando,.escena-dado.cae,.escena-carta.golpeada,.escena-delta.ver {
+  animation:none
+}
+.escena-pc-barra i,.escena-carta {
+  transition:none
+}
+
+}
+@media(max-width:480px) {
+  .escena-franja {
+  grid-template-columns:1fr
+}
+.escena-franja .escena-contenido {
+  grid-template-columns:1fr;
+  gap:2px
+}
+
+}
+.escena-marco {
+  background-size:cover;
+  background-position:center
+}
+.escena-contenido {
+  overflow-y:auto;
+  overflow-x:hidden
+}
+.escena-cartas {
+  grid-template-columns:minmax(140px,1fr) minmax(140px,1fr);
+  justify-items:center
+}
+.escena-carta {
+  width:min(100%,calc(38vh * 5 / 7));
+  overflow:visible
+}
+.escena-abrir-carta {
+  display:block;
+  width:100%;
+  padding:0;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:inherit;
+  cursor:pointer;
+  aspect-ratio:5/7;
+  overflow:hidden
+}
+.escena-carta-entera {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain
+}
+.escena-cifras {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:2px;
+  width:100%
+}
+.escena-cifra {
+  min-width:0;
+  padding:3px 1px!important;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  white-space:normal!important;
+  text-align:center
+}
+.escena-cifra-etiqueta,.escena-cifra-unidad {
+  font-size:12px;
+  line-height:1
+}
+.escena-cifra-valor {
+  font-size:max(16px,4cqw);
+  line-height:1.05
+}
+.escena-cifra-icono {
+  width:22px;
+  height:22px;
+  object-fit:contain
+}
+.escena-cifra[data-resalte="true"] {
+  outline:3px solid #ffd54f;
+  background:color-mix(in srgb,#ffd54f 35%,transparent)
+}
+.escena-tiradas {
+  color:#fff7e6;
+  font-size:clamp(16px,4vw,22px);
+  font-weight:800;
+  text-align:center
+}
+.escena-vs img {
+  width:100%;
+  height:100%;
+  object-fit:contain
+}
+.escena-dado.con-imagen {
+  width:clamp(56px,16vw,88px);
+  border:0;
+  background:transparent;
+  box-shadow:none
+}
+.escena-dado.con-imagen img {
+  width:100%;
+  height:100%;
+  object-fit:contain
+}
+.escena-visor {
+  position:fixed;
+  z-index:20;
+  inset:0;
+  display:grid;
+  place-items:center;
+  padding:8px;
+  background:rgba(15,10,5,.96)
+}
+.escena-visor[hidden] {
+  display:none
+}
+.escena-visor-panel {
+  width:min(96vw,560px);
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  color:#fff7e6
+}
+.escena-visor-carta {
+  min-height:0;
+  flex:1;
+  width:min(100%,calc((100vh - 150px)*5/7));
+  display:grid;
+  place-items:center
+}
+.escena-visor-carta>* {
+  max-width:100%;
+  max-height:100%
+}
+.escena-visor-panel h3 {
+  margin:0;
+  font-size:20px
+}
+.escena-visor-panel .escena-cifras {
+  max-width:520px
+}
+.escena-cerrar-carta {
+  width:100%;
+  min-height:52px;
+  border:0;
+  border-radius:12px;
+  background:var(--e-oro);
+  color:#fff;
+  font:inherit;
+  font-weight:800
+}
+.escena-carta[data-visor-abierto="true"] {
+  z-index:30
+}
+.escena-pie {
+  z-index:10
+}
+@media(max-width:430px) {
+  .escena-carta {
+  border-width:2px
+}
+.escena-cifras {
+  gap:1px
+}
+.escena-cifra-etiqueta,.escena-cifra-unidad {
+  font-size:12px
+}
+.escena-cifra-icono {
+  width:18px;
+  height:18px
+}
+
+}
+.escena-cifras {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  overflow: hidden;
+}
+.escena-cifra {
+  grid-column: span 2;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.escena-cifra[data-cifra="pc"],.escena-cifra[data-cifra="pm"] {
+  grid-column: span 3;
+}
+.escena-cifra-cabecera {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.visualmente-oculta {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.escena-cifra-etiqueta {
+  min-width: 0;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.escena-cifra-valor {
+  font-size: clamp(18px, 4.8cqw, 20px);
+}
+.escena-cifra-unidad {
+  min-height: 10px;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.escena-dado.con-imagen {
+  width: clamp(56px, 16vw, 88px);
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.escena-dado.con-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0,.45));
+}
+.escena-cifra-icono,.escena-vs.con-imagen,.escena-vs.con-imagen img,.escena-dado.con-imagen,.escena-dado.con-imagen img {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.escena-vs.con-imagen {
+  width: clamp(48px, 14vw, 56px);
+  height: clamp(48px, 14vw, 56px);
+  border-radius: 0;
+  color: transparent;
+}
+.escena-vs.con-imagen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.escena-cartas > .escena-carta:only-child {
+  grid-column: 1 / -1;
+}
+.escena-visor {
+  position: fixed;
+  z-index: 200010;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  padding: 8px;
+}
+.escena-visor-panel {
+  max-height: 100dvh;
+}
+.escena-visor-carta {
+  flex: 0 1 auto;
+  width: min(96vw, calc((100dvh - 250px) * 5 / 7));
+  height: auto;
+  max-height: calc(100dvh - 250px);
+  aspect-ratio: 5 / 7;
+}
+.escena-visor-carta > * {
+  width: 100%;
+  max-height: calc(100dvh - 250px);
+  object-fit: contain;
+}
+.escena-cerrar-carta {
+  flex: 0 0 auto;
+  min-height: 52px;
+}
+
+/* C4: escena completa en tres columnas para ventanas anchas y bajas. */
+.escena-carta {
+  width: min(100%, calc(33vh * 5 / 7));
+}
+
+.escena-cifra-icono {
+  width: 26px;
+  height: 26px;
+}
+
+@media (min-width: 700px) and (orientation: landscape) {
+  .escena-marco {
+    width: min(100%, 1100px);
+    max-width: 1100px;
+    padding-inline: 14px;
+  }
+
+  .escena-contenido {
+    display: grid;
+    grid-template-areas:
+      "progreso progreso progreso"
+      "titulo titulo titulo"
+      "atacante mesa defensor";
+    grid-template-columns: minmax(0, 3fr) minmax(220px, 4fr) minmax(0, 3fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 5px;
+    overflow: hidden;
+  }
+
+  .escena-progreso {
+    grid-area: progreso;
+  }
+
+  .escena-titulo {
+    grid-area: titulo;
+    font-size: clamp(28px, 5vh, 42px);
+  }
+
+  .escena-cartas {
+    display: contents;
+  }
+
+  .escena-cartas > .escena-carta:first-child {
+    grid-area: atacante;
+    justify-self: end;
+  }
+
+  .escena-cartas > .escena-carta:nth-child(2) {
+    grid-area: defensor;
+    justify-self: start;
+  }
+
+  .escena-carta {
+    width: min(100%, 300px, calc(52vh * 5 / 7));
+    max-height: 100%;
+    align-self: center;
+  }
+
+  .escena-vs {
+    position: relative;
+    grid-area: mesa;
+    align-self: start;
+    justify-self: center;
+    top: 5px;
+    left: auto;
+    transform: none;
+  }
+
+  .escena-mesa {
+    grid-area: mesa;
+    width: 100%;
+    max-height: 100%;
+    padding: 64px 8px 8px;
+    align-self: stretch;
+    overflow: hidden;
+  }
+
+  .escena-dado.con-imagen {
+    width: clamp(48px, 6vw, 68px);
+  }
+
+  .escena-tiradas {
+    font-size: clamp(16px, 2vw, 20px);
+  }
+
+  .escena-resultado {
+    font-size: clamp(18px, 2.4vw, 27px);
+  }
+
+  .escena-cartas > .escena-carta:only-child {
+    grid-area: mesa;
+    width: min(300px, calc(52vh * 5 / 7));
+    justify-self: center;
+  }
+
+  .escena-contenido:has(.escena-cartas > .escena-carta:only-child) .escena-mesa {
+    display: none;
+  }
+}
+
+@media (max-width: 430px) {
+  .escena-cifra-icono {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* A8k2: botones de la escena. La pantalla de Jugar tiene una regla global de botones
+   (fondo blanco, borde y relleno) más específica que las clases de la escena. */
+[data-zona="escena"] button.escena-abrir-carta {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 9px;
+  box-shadow: none;
+  color: inherit;
+  min-height: 0;
+}
+
+[data-zona="escena"] button.escena-continuar {
+  background: var(--e-oro);
+  color: #fff;
+  border: 0;
+  border-radius: 14px;
+  min-height: 56px;
+}
+
+[data-zona="escena"] button.escena-cerrar-carta {
+  background: var(--e-oro);
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  min-height: 52px;
+}
+
+/* A3f P3: Arma y modalidad entre las cartas (compatibilidad) */
+[data-zona="escena"] .escena-arma-modalidad,
+[data-zona="escena"] .escena-hechizo-info {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: calc(35% + 28px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
+}
+[data-zona="escena"] .escena-modalidad {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: var(--e-panel);
+  border: 1px solid var(--e-oro);
+  color: var(--e-tinta);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0,0,0,.35);
+}
+[data-zona="escena"] .escena-modalidad.con-imagen {
+  padding: 2px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+[data-zona="escena"] .escena-modalidad-icono {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+}
+[data-zona="escena"] .escena-arma {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(0,0,0,.68);
+  color: #fff7e6;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: .03em;
+  box-shadow: 0 2px 6px rgba(0,0,0,.35);
+}
+[data-zona="escena"] .escena-escuela,
+[data-zona="escena"] .escena-area {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--e-oro);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: capitalize;
+  box-shadow: 0 2px 6px rgba(0,0,0,.35);
+}
+[data-zona="escena"] .escena-area {
+  background: #6a1b9a;
+}
+[data-zona="escena"] .escena-objetivos-area {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px 6px;
+}
+[data-zona="escena"] .escena-objetivo-area {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255,255,255,.15);
+  color: #fff7e6;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   A3f P3 Ronda 2: 1. Banner de Arma y Modalidad
+   ========================================================================== */
+[data-zona="escena"] [data-escena="banner-arma"],
+.escena-banner-arma {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border: 2px solid var(--e-oro);
+  border-radius: 14px;
+  background: rgba(26, 17, 6, 0.78);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+}
+[data-zona="escena"] [data-escena="banner-arma-icono"],
+.banner-arma-icono {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 7vw, 72px);
+  height: clamp(56px, 7vw, 72px);
+}
+[data-zona="escena"] [data-escena="banner-arma-icono"] svg,
+[data-zona="escena"] [data-escena="banner-arma-icono"] img,
+.banner-arma-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.banner-arma-info {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+[data-zona="escena"] [data-escena="banner-arma-nombre"],
+.banner-arma-nombre {
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff7e6;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+[data-zona="escena"] [data-escena="banner-arma-modalidad"],
+.banner-arma-modalidad {
+  font-size: 16px;
+  color: #ffd54f;
+  font-weight: 600;
+  line-height: 1.2;
+}
+@media (max-width: 480px), (max-width: 375px) {
+  [data-zona="escena"] [data-escena="banner-arma-icono"],
+  .banner-arma-icono {
+    width: 56px;
+    height: 56px;
+  }
+}
+@media (min-width: 900px), (min-width: 1100px) {
+  [data-zona="escena"] [data-escena="banner-arma-icono"],
+  .banner-arma-icono {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* ==========================================================================
+   A3f P3 Ronda 2: 2. Trayectoria de Ataque
+   ========================================================================== */
+[data-zona="escena"] [data-escena="trayectoria"],
+.escena-trayectoria {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  pointer-events: none;
+  box-sizing: border-box;
+  position: relative;
+  min-height: 48px;
+}
+.trayectoria-marcador {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff7e6;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.trayectoria-carril {
+  flex: 1 1 auto;
+  position: relative;
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+.trayectoria-estela {
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 2px;
+  border-bottom: 2px dotted rgba(255, 213, 79, 0.65);
+  transform: translateY(-50%);
+}
+[data-zona="escena"] [data-escena="trayectoria-proyectil"],
+.trayectoria-proyectil {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  animation-duration: 1.1s;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: forwards;
+}
+.trayectoria-proyectil .proyectil-icono {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+.trayectoria-proyectil svg,
+.trayectoria-proyectil img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.trayectoria-modo-contacto [data-escena="trayectoria-proyectil"] {
+  animation-name: anim-trayectoria-contacto;
+  animation-duration: 1.0s;
+}
+@keyframes anim-trayectoria-contacto {
+  0% { left: 0%; transform: translateY(-50%) scale(0.8); opacity: 1; }
+  75% { left: 85%; transform: translateY(-50%) scale(1.2); opacity: 1; }
+  100% { left: 88%; transform: translateY(-50%) scale(1); opacity: 0.5; }
+}
+.trayectoria-modo-diagonal [data-escena="trayectoria-proyectil"] {
+  animation-name: anim-trayectoria-diagonal;
+  animation-duration: 1.1s;
+}
+@keyframes anim-trayectoria-diagonal {
+  0% { left: 0%; transform: translateY(-20%) rotate(-15deg); opacity: 1; }
+  50% { left: 45%; transform: translateY(-80%) rotate(0deg); opacity: 1; }
+  100% { left: 88%; transform: translateY(-50%) rotate(15deg); opacity: 0.5; }
+}
+.trayectoria-modo-distancia [data-escena="trayectoria-proyectil"] {
+  animation-name: anim-trayectoria-distancia;
+  animation-duration: 0.9s;
+}
+@keyframes anim-trayectoria-distancia {
+  0% { left: 0%; opacity: 1; }
+  85% { left: 85%; opacity: 1; }
+  100% { left: 88%; opacity: 0.5; }
+}
+.trayectoria-modo-arrojada [data-escena="trayectoria-proyectil"] {
+  animation-name: anim-trayectoria-arrojada;
+  animation-duration: 1.2s;
+}
+@keyframes anim-trayectoria-arrojada {
+  0% { left: 0%; transform: translateY(-50%) rotate(0deg); opacity: 1; }
+  100% { left: 88%; transform: translateY(-50%) rotate(720deg); opacity: 0.5; }
+}
+.trayectoria-modo-rapido [data-escena="trayectoria-proyectil"] {
+  animation-name: anim-trayectoria-contacto;
+  animation-duration: 0.9s;
+}
+[data-zona="escena"] [data-escena="trayectoria-impacto"],
+.trayectoria-impacto-final {
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 64px;
+  height: 64px;
+  opacity: 0;
+  animation: anim-impacto-defensor 0.4s ease-out 0.85s forwards;
+}
+[data-zona="escena"] [data-escena="trayectoria-impacto"] .escena-efecto {
+  width: 64px;
+  height: 64px;
+}
+@keyframes anim-impacto-defensor {
+  0% { opacity: 0; transform: translateY(-50%) scale(0.5); }
+  50% { opacity: 1; transform: translateY(-50%) scale(1.25); }
+  100% { opacity: 0.5; transform: translateY(-50%) scale(1); }
+}
+
+/* ==========================================================================
+   A3f P3 Ronda 2: 3. Emparejado y Cuadrícula de Duelos
+   ========================================================================== */
+[data-zona="escena"] .escena-emparejado,
+[data-zona="escena"] [data-escena="emparejado"] {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+[data-zona="escena"] .escena-emparejado-cuentas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+[data-zona="escena"] .escena-cuenta,
+[data-zona="escena"] [data-cuenta] {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(0,0,0,.45);
+  color: #fff7e6;
+}
+[data-zona="escena"] .cuenta-golpes {
+  border: 1px solid #d32f2f;
+  color: #ffcdd2;
+}
+[data-zona="escena"] .cuenta-parados {
+  border: 1px solid #1976d2;
+  color: #bbdefb;
+}
+[data-zona="escena"] .cuenta-dano {
+  border: 1px solid #f57c00;
+  color: #ffe0b2;
+}
+.escena-duelos-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 6px 0;
+}
+[data-zona="escena"] [data-escena="duelo"],
+.escena-duelo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  animation: duelo-aparecer 0.35s ease-out both;
+}
+@keyframes duelo-aparecer {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+[data-zona="escena"] [data-escena="duelo"] .duelo-dado.escena-dado {
+  width: clamp(48px, 6vw, 64px);
+  height: clamp(48px, 6vw, 64px);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+@media (max-width: 480px), (max-width: 375px) {
+  [data-zona="escena"] [data-escena="duelo"] .duelo-dado.escena-dado {
+    width: 48px;
+    height: 48px;
+  }
+}
+@media (min-width: 900px), (min-width: 1100px) {
+  [data-zona="escena"] [data-escena="duelo"] .duelo-dado.escena-dado {
+    width: 64px;
+    height: 64px;
+  }
+}
+[data-zona="escena"] [data-escena="duelo"] .aro-verde {
+  outline: 3px solid #4caf50;
+  box-shadow: 0 0 12px #4caf50;
+  border-radius: 12px;
+}
+[data-zona="escena"] [data-escena="duelo"] .resplandor-rojo {
+  outline: 3px solid #e53935;
+  box-shadow: 0 0 16px #e53935;
+  border-radius: 12px;
+}
+.duelo-flecha {
+  font-size: 20px;
+  color: #ffd54f;
+  font-weight: 900;
+}
+.duelo-efecto-superpuesto {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.duelo-efecto-superpuesto.efecto-escudo-para .escena-efecto {
+  width: 56px;
+  height: 56px;
+}
+.duelo-efecto-superpuesto.efecto-impacto .escena-efecto {
+  width: 56px;
+  height: 56px;
+}
+.duelo-vacio {
+  width: clamp(48px, 6vw, 64px);
+  height: clamp(48px, 6vw, 64px);
+  display: grid;
+  place-items: center;
+  position: relative;
+  border: 2px dashed rgba(229, 57, 53, 0.6);
+  border-radius: 12px;
+  background: rgba(229, 57, 53, 0.15);
+}
+@media (max-width: 480px), (max-width: 375px) {
+  .duelo-vacio {
+    width: 48px;
+    height: 48px;
+  }
+}
+@media (min-width: 900px), (min-width: 1100px) {
+  .duelo-vacio {
+    width: 64px;
+    height: 64px;
+  }
+}
+.duelo-etiqueta {
+  font-size: 14px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.etiqueta-parado {
+  background: #2e7d32;
+  color: #e8f5e9;
+  border: 1px solid #4caf50;
+}
+.etiqueta-dano {
+  background: #c62828;
+  color: #ffebee;
+  border: 1px solid #ef5350;
+}
+.etiqueta-sobra {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff7e6;
+}
+[data-zona="escena"] [data-escena="duelo"].atenuado {
+  opacity: 0.45;
+}
+[data-zona="escena"] [data-escena="duelo-resumen"],
+.escena-duelo-resumen {
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff7e6;
+  text-align: center;
+  margin-top: 6px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================================================================
+   A3f P3 Ronda 2: 4. Hechizo Panel y Resplandor
+   ========================================================================== */
+[data-zona="escena"] [data-escena="hechizo-panel"],
+.escena-hechizo-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 2px solid var(--e-oro);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  box-sizing: border-box;
+}
+.escuela-fuego {
+  background: linear-gradient(135deg, rgba(255, 87, 34, 0.35), rgba(183, 28, 28, 0.55));
+}
+.escuela-hielo {
+  background: linear-gradient(135deg, rgba(0, 188, 212, 0.35), rgba(1, 87, 155, 0.55));
+}
+.escuela-rayo, .escuela-aire {
+  background: linear-gradient(135deg, rgba(255, 235, 59, 0.35), rgba(245, 127, 23, 0.55));
+}
+.escuela-curacion {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.35), rgba(27, 94, 32, 0.55));
+}
+.escuela-sueno {
+  background: linear-gradient(135deg, rgba(156, 39, 176, 0.35), rgba(74, 20, 140, 0.55));
+}
+.escuela-neutro {
+  background: linear-gradient(135deg, rgba(184, 134, 43, 0.35), rgba(60, 40, 15, 0.55));
+}
+[data-zona="escena"] [data-escena="hechizo-efecto"] .escena-efecto,
+.efecto-112px {
+  width: 112px;
+  height: 112px;
+}
+.efecto-pulso {
+  animation: pulso-efecto-escuela 1.6s ease-in-out infinite;
+}
+@keyframes pulso-efecto-escuela {
+  0% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255,255,255,0.4)); }
+  50% { transform: scale(1.1); filter: drop-shadow(0 0 18px currentColor); }
+  100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255,255,255,0.4)); }
+}
+[data-zona="escena"] [data-escena="hechizo-nombre"],
+.hechizo-panel-nombre {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0;
+  color: #fff7e6;
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+.hechizo-panel-pastillas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+[data-zona="escena"] [data-escena="hechizo-escuela"],
+.hechizo-panel-escuela {
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--e-oro);
+  color: #ffd54f;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+[data-zona="escena"] [data-escena="hechizo-area-insignia"],
+.hechizo-panel-area-insignia {
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #6a1b9a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  border: 1px solid #ab47bc;
+  box-shadow: 0 0 10px rgba(171, 71, 188, 0.5);
+}
+[data-zona="escena"][data-escena-area="true"] {
+  background: radial-gradient(circle at 50% 40%, rgba(255, 213, 79, 0.3) 0%, rgba(26, 17, 6, 0.985) 75%);
+}
+[data-zona="escena"][data-escuela="fuego"][data-escena-area="true"] {
+  background: radial-gradient(circle at 50% 40%, rgba(255, 87, 34, 0.45) 0%, rgba(26, 17, 6, 0.985) 75%);
+}
+[data-zona="escena"][data-escuela="hielo"][data-escena-area="true"] {
+  background: radial-gradient(circle at 50% 40%, rgba(0, 188, 212, 0.45) 0%, rgba(26, 17, 6, 0.985) 75%);
+}
+[data-zona="escena"][data-escuela="rayo"][data-escena-area="true"],
+[data-zona="escena"][data-escuela="aire"][data-escena-area="true"] {
+  background: radial-gradient(circle at 50% 40%, rgba(255, 235, 59, 0.45) 0%, rgba(26, 17, 6, 0.985) 75%);
+}
+[data-zona="escena"][data-escuela="curacion"][data-escena-area="true"] {
+  background: radial-gradient(circle at 50% 40%, rgba(76, 175, 80, 0.45) 0%, rgba(26, 17, 6, 0.985) 75%);
+}
+[data-zona="escena"][data-escuela="sueno"][data-escena-area="true"] {
+  background: radial-gradient(circle at 50% 40%, rgba(156, 39, 176, 0.45) 0%, rgba(26, 17, 6, 0.985) 75%);
+}
+
+/* ==========================================================================
+   A3f P3 Ronda 2: 5. Mini-Carta del Hechizo
+   ========================================================================== */
+[data-zona="escena"] [data-escena="carta-hechizo"],
+.escena-carta-hechizo {
+  width: 170px;
+  height: 238px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  border: 2px solid var(--e-oro);
+  position: relative;
+  background: #fbf6ea;
+  color: #2a2118;
+}
+@media (max-width: 480px), (max-width: 375px) {
+  [data-zona="escena"] [data-escena="carta-hechizo"],
+  .escena-carta-hechizo {
+    width: 136px;
+    height: 190px;
+  }
+}
+@media (min-width: 900px), (min-width: 1100px) {
+  [data-zona="escena"] [data-escena="carta-hechizo"],
+  .escena-carta-hechizo {
+    width: 170px;
+    height: 238px;
+  }
+}
+[data-zona="escena"] [data-escena="carta-hechizo"].con-imagen img,
+.carta-hechizo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.carta-hechizo-pergamino {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #f5ebd7;
+  border: 1px solid #d4c29d;
+  box-sizing: border-box;
+  position: relative;
+}
+.carta-hechizo-nombre {
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  color: #2a2118;
+  border-bottom: 1px solid #d4c29d;
+  padding-bottom: 2px;
+}
+.carta-hechizo-escuela {
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #8d6e63;
+  text-transform: uppercase;
+}
+.carta-hechizo-texto {
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: #3e2723;
+  flex: 1 1 auto;
+  overflow: hidden;
+  margin: 4px 0;
+}
+[data-zona="escena"] [data-escena="carta-hechizo-gema"] {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #80d8ff, #0288d1, #01579b);
+  border: 1.5px solid #e1f5fe;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   A3f P3 Ronda 2: 6. Resaltado de Objetivos del Hechizo
+   ========================================================================== */
+.escena-carta[data-objetivo-hechizo="true"],
+[data-objetivo-hechizo="true"] {
+  position: relative;
+  animation: halo-objetivo-hechizo 1.2s ease-in-out infinite alternate;
+}
+@keyframes halo-objetivo-hechizo {
+  0% { box-shadow: 0 0 8px rgba(255, 213, 79, 0.5), var(--e-sombra); }
+  100% { box-shadow: 0 0 24px rgba(255, 213, 79, 0.95), 0 0 8px #fff, var(--e-sombra); }
+}
+.escena-carta[data-objetivo-hechizo="true"][data-escuela="fuego"] {
+  border-color: #ff5722;
+  animation-name: halo-fuego;
+}
+@keyframes halo-fuego {
+  0% { box-shadow: 0 0 8px rgba(255, 87, 34, 0.5); }
+  100% { box-shadow: 0 0 26px rgba(255, 87, 34, 0.95), 0 0 8px #ffb74d; }
+}
+.escena-carta[data-objetivo-hechizo="true"][data-escuela="hielo"] {
+  border-color: #00bcd4;
+  animation-name: halo-hielo;
+}
+@keyframes halo-hielo {
+  0% { box-shadow: 0 0 8px rgba(0, 188, 212, 0.5); }
+  100% { box-shadow: 0 0 26px rgba(0, 188, 212, 0.95), 0 0 8px #b2ebf2; }
+}
+.escena-carta[data-objetivo-hechizo="true"][data-escuela="rayo"],
+.escena-carta[data-objetivo-hechizo="true"][data-escuela="aire"] {
+  border-color: #ffeb3b;
+  animation-name: halo-rayo;
+}
+@keyframes halo-rayo {
+  0% { box-shadow: 0 0 8px rgba(255, 235, 59, 0.5); }
+  100% { box-shadow: 0 0 26px rgba(255, 235, 59, 0.95), 0 0 8px #fff9c4; }
+}
+.escena-carta[data-objetivo-hechizo="true"][data-escuela="curacion"] {
+  border-color: #4caf50;
+  animation-name: halo-curacion;
+}
+@keyframes halo-curacion {
+  0% { box-shadow: 0 0 8px rgba(76, 175, 80, 0.5); }
+  100% { box-shadow: 0 0 26px rgba(76, 175, 80, 0.95), 0 0 8px #c8e6c9; }
+}
+.escena-carta[data-objetivo-hechizo="true"][data-escuela="sueno"] {
+  border-color: #9c27b0;
+  animation-name: halo-sueno;
+}
+@keyframes halo-sueno {
+  0% { box-shadow: 0 0 8px rgba(156, 39, 176, 0.5); }
+  100% { box-shadow: 0 0 26px rgba(156, 39, 176, 0.95), 0 0 8px #e1bee7; }
+}
+[data-zona="escena"] [data-escena="objetivo-efecto-esquina"],
+.objetivo-efecto-esquina {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  z-index: 6;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+}
+[data-zona="escena"] [data-escena="objetivo-efecto-esquina"] .escena-efecto,
+.efecto-72px {
+  width: 72px;
+  height: 72px;
+}
+
+/* ==========================================================================
+   A3f P3: Efectos y dados
+   ========================================================================== */
+[data-zona="escena"] .escena-efecto {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+}
+[data-zona="escena"] .escena-efecto svg {
+  width: 100%;
+  height: 100%;
+}
+[data-zona="escena"] .escena-efecto.con-imagen {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+[data-zona="escena"] .escena-efecto-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (min-width: 700px) and (orientation: landscape) {
+  [data-zona="escena"] .escena-arma-modalidad,
+  [data-zona="escena"] .escena-hechizo-info {
+    position: relative;
+    grid-area: mesa;
+    align-self: start;
+    justify-self: center;
+    left: auto;
+    top: 52px;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-zona="escena"] .escena-pareja,
+  [data-zona="escena"] .escena-efecto,
+  [data-escena="trayectoria-proyectil"],
+  [data-escena="trayectoria-impacto"],
+  [data-escena="duelo"],
+  .efecto-pulso,
+  .escena-carta[data-objetivo-hechizo="true"],
+  [data-objetivo-hechizo="true"] {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-escena="trayectoria-proyectil"] {
+    opacity: 0.5 !important;
+    left: 88% !important;
+  }
+  [data-escena="trayectoria-impacto"] {
+    opacity: 0.5 !important;
+  }
+}
+
+
+/* A3f · ajustes visuales tras mirar la escena en un navegador real (20/11/2026): el banner de arma sustituye al rótulo antiguo del medallón y los dados grandes no pisan las cuentas */
+[data-zona="escena"] [data-escena="arma-modalidad"] { display: none !important; }
+[data-zona="escena"] .escena-dados { min-height: 76px !important; margin-bottom: 12px !important; align-items: center; }
+
+/* ==========================================================================
+   A3g · magia: animación de hechizo y paso de resistencia con dados rojos
+   ========================================================================== */
+.escena-resistencia .escena-titulo {
+  color: #ffb4a8;
+}
+
+/* Aura del lanzador */
+[data-zona="escena"] [data-escena="aura"],
+.escena-hechizo-aura {
+  position: absolute;
+  inset: -6px;
+  border-radius: 18px;
+  pointer-events: none;
+  z-index: 5;
+  box-shadow: 0 0 18px 4px var(--color-escuela, var(--e-oro));
+  animation: aura-lanzador 0.6s ease-out forwards;
+}
+@keyframes aura-lanzador {
+  0% { opacity: 0; transform: scale(0.96); box-shadow: 0 0 0 0 var(--color-escuela, var(--e-oro)); }
+  50% { opacity: 1; transform: scale(1.02); box-shadow: 0 0 24px 8px var(--color-escuela, var(--e-oro)); }
+  100% { opacity: 0.8; transform: scale(1); box-shadow: 0 0 16px 4px var(--color-escuela, var(--e-oro)); }
+}
+[data-zona="escena"] .escuela-fuego { --color-escuela: #ff5722; }
+[data-zona="escena"] .escuela-hielo { --color-escuela: #00bcd4; }
+[data-zona="escena"] .escuela-rayo, [data-zona="escena"] .escuela-aire { --color-escuela: #ffeb3b; }
+[data-zona="escena"] .escuela-curacion { --color-escuela: #4caf50; }
+[data-zona="escena"] .escuela-sueno { --color-escuela: #9c27b0; }
+
+/* Vuelo del efecto (proyectil / sube / onda / aura) */
+[data-zona="escena"] [data-escena="proyectil"],
+.escena-hechizo-proyectil {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+}
+[data-zona="escena"] [data-escena="proyectil"].vuelo-proyectil {
+  left: 25%;
+  top: 35%;
+  transform: translate(-50%, -50%);
+  animation: proyectil-vuela 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.6s both;
+}
+@keyframes proyectil-vuela {
+  0% { left: 25%; transform: translate(-50%, -50%) scale(0.7); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 75%; transform: translate(-50%, -50%) scale(1.2); opacity: 0.9; }
+}
+[data-zona="escena"] [data-escena="proyectil"].vuelo-sube {
+  left: 75%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  animation: efecto-sube 0.7s ease-out 0.6s both;
+}
+@keyframes efecto-sube {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
+  50% { opacity: 1; transform: translate(-50%, -20px) scale(1.1); }
+  100% { opacity: 0.9; transform: translate(-50%, -40px) scale(1); }
+}
+[data-zona="escena"] [data-escena="proyectil"].vuelo-onda {
+  left: 50%;
+  top: 35%;
+  transform: translate(-50%, -50%);
+  animation: efecto-onda 0.7s ease-out 0.6s both;
+}
+@keyframes efecto-onda {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+  40% { opacity: 1; }
+  100% { opacity: 0.3; transform: translate(-50%, -50%) scale(2.4); }
+}
+[data-zona="escena"] [data-escena="proyectil"].vuelo-aura {
+  left: 25%;
+  top: 35%;
+  transform: translate(-50%, -50%);
+  animation: efecto-aura-propia 0.7s ease-in-out 0.6s both;
+}
+@keyframes efecto-aura-propia {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
+  100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Impacto sobre el objetivo */
+[data-zona="escena"] [data-escena="impacto"],
+.escena-hechizo-impacto {
+  position: absolute;
+  inset: -4px;
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  animation: destello-impacto 0.7s ease-out 1.3s both;
+}
+@keyframes destello-impacto {
+  0% { opacity: 0; background: transparent; }
+  30% { opacity: 0.85; background: color-mix(in srgb, var(--color-escuela, #ff5722) 40%, transparent); box-shadow: 0 0 25px var(--color-escuela, #ff5722); }
+  100% { opacity: 0; background: transparent; box-shadow: none; }
+}
+
+/* Temblor de carta impactada */
+.escena-carta.objetivo-hechizo {
+  animation: temblor-hechizo 0.5s ease-in-out 1.3s both, halo-objetivo-hechizo 1.2s ease-in-out infinite alternate;
+}
+@keyframes temblor-hechizo {
+  0%, 100% { transform: translateY(0); }
+  20% { transform: translate(-4px, 2px); }
+  40% { transform: translate(4px, -2px); }
+  60% { transform: translate(-3px, 1px); }
+  80% { transform: translate(3px, -1px); }
+}
+
+/* Número flotante */
+[data-zona="escena"] [data-escena="numero-flotante"],
+.escena-numero-flotante {
+  position: absolute;
+  left: 50%;
+  top: 25%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  font-size: clamp(26px, 6vw, 38px);
+  font-weight: 900;
+  pointer-events: none;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 4px rgba(0, 0, 0, 0.9);
+  animation: flotar-numero-hechizo 0.7s ease-out 1.3s both;
+}
+.flotante-dano,
+[data-signo="dano"] {
+  color: #ff5252;
+}
+.flotante-curacion,
+[data-signo="curacion"] {
+  color: #69f0ae;
+}
+@keyframes flotar-numero-hechizo {
+  0% { opacity: 0; transform: translate(-50%, 12px) scale(0.6); }
+  40% { opacity: 1; transform: translate(-50%, -8px) scale(1.25); }
+  100% { opacity: 1; transform: translate(-50%, -24px) scale(1); }
+}
+
+/* Pastilla de PM en el lanzador */
+[data-zona="escena"] [data-escena="pastilla-pm"],
+.escena-pastilla-pm {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  z-index: 6;
+  background: #1565c0;
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  animation: aparecer-pastilla-pm 0.4s ease-out forwards;
+}
+@keyframes aparecer-pastilla-pm {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Dados rojos de resistencia */
+[data-zona="escena"] [data-escena="dados-resistencia"],
+.escena-dados-resistencia {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  margin: 6px 0 12px;
+}
+[data-zona="escena"] [data-escena="dado-rojo"],
+.escena-dado-rojo {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s, box-shadow 0.25s, opacity 0.25s;
+}
+[data-zona="escena"] [data-escena="dado-rojo"].rodando {
+  animation: rodar-dado-rojo 0.7s cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+}
+@keyframes rodar-dado-rojo {
+  0% { transform: rotate(-720deg) scale(0.6); opacity: 0.3; }
+  70% { transform: rotate(30deg) scale(1.1); opacity: 1; }
+  100% { transform: rotate(0deg) scale(1); opacity: 1; }
+}
+[data-zona="escena"] [data-escena="dado-rojo"][data-exito="true"],
+.escena-dado-rojo.dado-exito {
+  box-shadow: 0 0 0 3px #ffd54f, 0 0 14px rgba(255, 213, 79, 0.75);
+  transform: scale(1.06);
+}
+[data-zona="escena"] [data-escena="dado-rojo"][data-exito="false"],
+.escena-dado-rojo.dado-fallo {
+  opacity: 0.5;
+  filter: grayscale(40%);
+}
+.dado-rojo-check {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffd54f;
+  color: #1c1812;
+  font-size: 13px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+.dado-rojo-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dado-rojo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-zona="escena"] [data-escena="aura"],
+  [data-zona="escena"] [data-escena="proyectil"],
+  [data-zona="escena"] [data-escena="impacto"],
+  [data-zona="escena"] [data-escena="numero-flotante"],
+  [data-zona="escena"] [data-escena="pastilla-pm"],
+  [data-zona="escena"] [data-escena="dado-rojo"],
+  .escena-carta.objetivo-hechizo {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-zona="escena"] [data-escena="proyectil"] {
+    opacity: 1 !important;
+  }
+  [data-zona="escena"] [data-escena="proyectil"].vuelo-proyectil {
+    left: 75% !important;
+  }
+  [data-zona="escena"] [data-escena="proyectil"].vuelo-sube {
+    top: 25% !important;
+  }
+  [data-zona="escena"] [data-escena="numero-flotante"] {
+    opacity: 1 !important;
+    transform: translate(-50%, -15px) !important;
+  }
+}
+
+/* ==========================================================================
+   A3g · trampas: salto, desactivación y trampa que se dispara
+   ========================================================================== */
+
+/* Carta de la trampa */
+.escena-carta-trampa {
+  border: 1px solid var(--e-borde, #d9ccb4);
+  background: var(--e-carta, #fbf6ea);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--e-sombra, 0 6px 20px rgba(40, 25, 5, 0.24));
+}
+
+@media (prefers-color-scheme: dark) {
+  .escena-carta-trampa {
+    background: var(--e-carta, #2b2218);
+    border-color: var(--e-borde, #584a36);
+  }
+}
+
+.carta-trampa-cabecera {
+  border-bottom: 1px solid var(--e-borde, #d9ccb4);
+  padding-bottom: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .carta-trampa-cabecera {
+    border-color: var(--e-borde, #584a36);
+  }
+}
+
+.carta-trampa-nombre {
+  margin: 0;
+  font-size: clamp(14px, 3.5vw, 18px);
+  font-weight: 800;
+  color: var(--e-peligro, #b3261e);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.carta-trampa-cuerpo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 90px;
+  flex: 1;
+}
+
+.carta-trampa-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: clamp(28px, 6vw, 44px);
+}
+
+.trampa-simbolo-alerta {
+  color: var(--e-peligro, #b3261e);
+}
+
+.carta-trampa-img {
+  max-width: 100%;
+  max-height: 120px;
+  object-fit: contain;
+}
+
+/* Regla y veredicto */
+.escena-regla {
+  text-align: center;
+  font-size: clamp(12px, 3vw, 14px);
+  color: var(--e-suave, #6b5d4b);
+  background: rgba(184, 134, 43, 0.12);
+  border: 1px dashed var(--e-oro, #b8862b);
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin: 4px 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .escena-regla {
+    color: var(--e-suave, #c3b59c);
+    background: rgba(184, 134, 43, 0.18);
+  }
+}
+
+.escena-veredicto {
+  text-align: center;
+  font-size: clamp(15px, 4vw, 20px);
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin: 4px 0;
+}
+
+.veredicto-exito,
+.escena-veredicto[data-exito="true"] {
+  color: #2e7d32;
+  background: rgba(46, 125, 50, 0.12);
+  border: 1px solid #2e7d32;
+}
+
+.veredicto-fallo,
+.escena-veredicto[data-exito="false"] {
+  color: var(--e-peligro, #b3261e);
+  background: rgba(179, 38, 30, 0.12);
+  border: 1px solid var(--e-peligro, #b3261e);
+}
+
+@media (prefers-color-scheme: dark) {
+  .veredicto-exito,
+  .escena-veredicto[data-exito="true"] {
+    color: #81c784;
+    background: rgba(129, 199, 132, 0.16);
+    border-color: #81c784;
+  }
+  .veredicto-fallo,
+  .escena-veredicto[data-exito="false"] {
+    color: #ff8a80;
+    background: rgba(255, 138, 128, 0.16);
+    border-color: #ff8a80;
+  }
+}
+
+/* Dado que decide fallo */
+.escena-dado[data-falla="true"] {
+  box-shadow: 0 0 0 3px var(--e-peligro, #b3261e), 0 0 12px rgba(179, 38, 30, 0.6);
+  transform: scale(1.08);
+}
+
+.escena-dado[data-falla="false"] {
+  opacity: 0.85;
+}
+
+/* Animaciones */
+/* 1. Prueba de trampa: salto con éxito arco */
+[data-animacion="prueba_trampa"][data-exito="true"] .escena-carta[data-escena="atacante"] {
+  animation: salto-arco 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes salto-arco {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-30px) scale(1.04); }
+  100% { transform: translateY(0); }
+}
+
+/* Prueba de trampa: fallo late en rojo */
+[data-animacion="prueba_trampa"][data-exito="false"] [data-escena="carta-trampa"] {
+  animation: trampa-late-rojo 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes trampa-late-rojo {
+  0% { box-shadow: 0 0 0 1px var(--e-peligro, #b3261e); }
+  100% { box-shadow: 0 0 16px 4px var(--e-peligro, #b3261e); }
+}
+
+/* 2. Trampa activada: foso abre suelo, carta héroe se hunde */
+[data-animacion="trampa"][data-tipo-trampa="foso"] .escena-carta[data-escena="defensor"] {
+  animation: trampa-hunde 0.8s ease-in-out forwards;
+}
+
+@keyframes trampa-hunde {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(22px) scale(0.92); opacity: 0.7; }
+  75% { transform: translateY(22px) scale(0.92); opacity: 0.7; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Trampa activada: lanza cruza de lado a lado */
+[data-animacion="trampa"][data-tipo-trampa="lanza"] [data-escena="carta-trampa"] {
+  animation: lanza-sacudida 0.5s ease-in-out forwards;
+}
+
+@keyframes lanza-sacudida {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-15px); }
+  50% { transform: translateX(10px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+/* Trampa activada: bloque cae desde arriba con sacudida */
+[data-animacion="trampa"][data-tipo-trampa="bloque"] [data-escena="carta-trampa"] {
+  animation: bloque-cae 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bloque-cae {
+  0% { transform: translateY(-35px); opacity: 0.3; }
+  60% { transform: translateY(6px); opacity: 1; }
+  80% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+
+/* Trampa activada: otra destello rojo */
+[data-animacion="trampa"][data-tipo-trampa="otra"] [data-escena="carta-trampa"] {
+  animation: trampa-destello 0.6s ease-out forwards;
+}
+
+@keyframes trampa-destello {
+  0% { background-color: var(--e-peligro, #b3261e); }
+  100% { background-color: var(--e-carta, #fbf6ea); }
+}
+
+/* Móvil estrecho de 400px sin desbordes */
+@media (max-width: 440px) {
+  .escena-cartas {
+    gap: 6px;
+  }
+  .escena-carta {
+    padding: 5px;
+  }
+  .carta-trampa-nombre {
+    font-size: 13px;
+  }
+  .carta-trampa-icono {
+    font-size: 24px;
+  }
+  .escena-regla {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  .escena-veredicto {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+}
+
+/* prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-animacion="prueba_trampa"] .escena-carta,
+  [data-animacion="prueba_trampa"] [data-escena="carta-trampa"],
+  [data-animacion="trampa"] .escena-carta,
+  [data-animacion="trampa"] [data-escena="carta-trampa"],
+  .escena-dado[data-falla="true"] {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* A3g · trampas · ajuste visual tras verlo en el navegador real (21/11/2026):
+   la carta de la trampa iguala el alto de la del héroe, su icono de respaldo es grande y el veredicto no se repite con el resultado. */
+.escena-prueba_trampa .escena-cartas,
+.escena-trampa .escena-cartas {
+  align-items: stretch;
+}
+.escena-carta-trampa {
+  justify-content: center;
+}
+.carta-trampa-icono {
+  font-size: clamp(52px, 16vw, 84px);
+  line-height: 1;
+}
+.escena-prueba_trampa [data-escena="resultado"] {
+  display: none;
+}
+
+/* ==========================================================================
+   A8q · escenas de trampas más vistosas (22/11/2026). El usuario: «la secuencia y la imagen muy feas… bastante triste».
+   La trampa pasa a ser PROTAGONISTA: una carta ancha con su ilustración (paisaje 3:2, una por trampa: `trampa.<id>` en graficos.json) y un
+   listón con su nombre; el centro deja de ser un recuadro oscuro vacío (dado grande y veredicto como sello); el medallón «VS» de las espadas
+   sobra en una trampa. Sin ilustración la carta usa un fondo de piedra con brillo del color del peligro.
+   ========================================================================== */
+.escena-prueba_trampa .escena-vs,
+.escena-trampa .escena-vs {
+  display: none;
+}
+
+.escena-prueba_trampa .escena-mesa,
+.escena-trampa .escena-mesa {
+  background: transparent;
+  border: 0;
+  gap: 12px;
+  justify-content: center;
+}
+
+.escena-prueba_trampa .escena-carta.escena-carta-trampa,
+.escena-trampa .escena-carta.escena-carta-trampa {
+  width: min(100%, 440px);
+  padding: 6px;
+  gap: 6px;
+  border: 3px solid var(--e-oro);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #2a1d12, #150e08);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), var(--e-sombra);
+  align-self: center;
+}
+
+.escena-carta-trampa .carta-trampa-cabecera {
+  border: 0;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f3e3bd, #d9bf86);
+  box-shadow: inset 0 0 0 1px rgba(90, 60, 20, 0.45);
+}
+
+.escena-carta-trampa .carta-trampa-nombre {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(14px, 2.4vw, 20px);
+  line-height: 1.15;
+  color: #7d1a12;
+}
+
+.escena-carta-trampa .carta-trampa-cuerpo {
+  min-height: 0;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  flex: 0 0 auto;
+  background:
+    radial-gradient(ellipse at 50% 62%, rgba(214, 88, 40, 0.55), rgba(40, 20, 12, 0.9) 58%, #120b07 100%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 46px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 64px);
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.75);
+}
+
+.escena-carta-trampa .carta-trampa-cuerpo.con-imagen {
+  background: #120b07;
+  box-shadow: none;
+}
+
+.escena-carta-trampa .carta-trampa-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+}
+
+.escena-carta-trampa .carta-trampa-icono {
+  font-size: clamp(56px, 11vw, 104px);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+}
+
+/* centro: ayuda discreta, dado grande, veredicto como sello */
+.escena-prueba_trampa .escena-regla {
+  order: 3;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  font-style: italic;
+  font-size: clamp(12px, 1.5vw, 14px);
+  opacity: 0.8;
+}
+
+.escena-prueba_trampa .escena-tiradas,
+.escena-trampa .escena-tiradas {
+  font-size: clamp(15px, 1.8vw, 19px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.escena-prueba_trampa .escena-dado,
+.escena-trampa .escena-dado {
+  width: clamp(72px, 9vw, 104px);
+  height: clamp(72px, 9vw, 104px);
+}
+
+.escena-prueba_trampa .escena-dado.con-imagen,
+.escena-trampa .escena-dado.con-imagen {
+  width: clamp(72px, 9vw, 104px);
+}
+
+.escena-prueba_trampa .escena-veredicto {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(19px, 2.6vw, 30px);
+  line-height: 1.15;
+  padding: 10px 18px;
+  border-width: 3px;
+  border-radius: 10px;
+  transform: rotate(-2deg);
+  text-shadow: 0 2px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.escena-prueba_trampa .escena-veredicto[data-exito="true"] {
+  background: linear-gradient(180deg, rgba(46, 125, 50, 0.85), rgba(27, 94, 32, 0.9));
+  color: #eaffea;
+  border-color: #a5d6a7;
+}
+
+.escena-prueba_trampa .escena-veredicto[data-exito="false"] {
+  background: linear-gradient(180deg, rgba(183, 28, 28, 0.88), rgba(110, 15, 15, 0.92));
+  color: #fff0ee;
+  border-color: #ff8a80;
+}
+
+.escena-prueba_trampa .escena-veredicto::before {
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.escena-prueba_trampa .escena-veredicto[data-exito="true"]::before {
+  content: '✔';
+}
+
+.escena-prueba_trampa .escena-veredicto[data-exito="false"]::before {
+  content: '✖';
+}
+
+/* pantalla ancha: la trampa ocupa más que el héroe */
+@media (min-width: 700px) and (orientation: landscape) {
+  .escena-prueba_trampa .escena-contenido,
+  .escena-trampa .escena-contenido {
+    grid-template-columns: minmax(0, 3fr) minmax(200px, 3fr) minmax(0, 5fr);
+  }
+
+  .escena-prueba_trampa .escena-cartas > .escena-carta-trampa,
+  .escena-trampa .escena-cartas > .escena-carta-trampa {
+    grid-area: defensor;
+    justify-self: start;
+    width: min(100%, 460px, calc(52vh * 5 / 7 * 1.9));
+  }
+
+  .escena-prueba_trampa .escena-mesa,
+  .escena-trampa .escena-mesa {
+    padding-top: 8px;
+  }
+}
+
+/* móvil: la carta de la trampa a todo el ancho bajo el héroe */
+@media (max-width: 699px), (orientation: portrait) {
+  .escena-prueba_trampa .escena-cartas,
+  .escena-trampa .escena-cartas {
+    grid-template-columns: minmax(120px, 1fr) minmax(0, 1.6fr);
+    align-items: center;
+  }
+}
+/* A8v-A · tirada breve de movimiento sobre el tablero. */
+[data-zona="tirada-movimiento"] { position:fixed; inset:0; z-index:1200; display:grid; place-items:center; padding:16px; background:rgba(20,14,9,.28); color:#24170d; cursor:pointer; }
+.tirada-movimiento-panel {
+  width:min(100%,430px); box-sizing:border-box; overflow:hidden; text-align:center;
+  padding:clamp(18px,5vw,30px); border:2px solid #a92c25; border-radius:20px;
+  background:rgba(255,249,235,.96); box-shadow:0 14px 45px rgba(0,0,0,.38);
+}
+.tirada-movimiento-titulo { margin:0 0 16px; font-size:clamp(19px,5vw,26px); line-height:1.2; }
+.tirada-movimiento-dados { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+.tirada-movimiento-dado {
+  width:76px; height:76px; flex:0 0 76px; display:grid;
+  grid-template:repeat(3,1fr)/repeat(3,1fr); padding:10px; box-sizing:border-box;
+  border-radius:15px; background:linear-gradient(145deg,#d83b32,#8e1715);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.32),0 6px 12px rgba(70,10,8,.35);
+}
+.tirada-movimiento-dado .punto { width:12px; height:12px; place-self:center; border-radius:50%; background:transparent; }
+.tirada-movimiento-dado[data-dado-movimiento="1"] .punto-5,
+.tirada-movimiento-dado[data-dado-movimiento="2"] .punto-1,.tirada-movimiento-dado[data-dado-movimiento="2"] .punto-9,
+.tirada-movimiento-dado[data-dado-movimiento="3"] .punto-1,.tirada-movimiento-dado[data-dado-movimiento="3"] .punto-5,.tirada-movimiento-dado[data-dado-movimiento="3"] .punto-9,
+.tirada-movimiento-dado[data-dado-movimiento="4"] .punto-1,
+.tirada-movimiento-dado[data-dado-movimiento="4"] .punto-3,
+.tirada-movimiento-dado[data-dado-movimiento="4"] .punto-7,
+.tirada-movimiento-dado[data-dado-movimiento="4"] .punto-9,
+.tirada-movimiento-dado[data-dado-movimiento="5"] .punto-1,
+.tirada-movimiento-dado[data-dado-movimiento="5"] .punto-3,
+.tirada-movimiento-dado[data-dado-movimiento="5"] .punto-5,
+.tirada-movimiento-dado[data-dado-movimiento="5"] .punto-7,
+.tirada-movimiento-dado[data-dado-movimiento="5"] .punto-9,
+.tirada-movimiento-dado[data-dado-movimiento="6"] .punto-1,
+.tirada-movimiento-dado[data-dado-movimiento="6"] .punto-3,
+.tirada-movimiento-dado[data-dado-movimiento="6"] .punto-4,
+.tirada-movimiento-dado[data-dado-movimiento="6"] .punto-6,
+.tirada-movimiento-dado[data-dado-movimiento="6"] .punto-7,
+.tirada-movimiento-dado[data-dado-movimiento="6"] .punto-9 {
+  background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.45);
+}
+.tirada-movimiento-total { display:block; margin-top:18px; color:#9e211c; font-size:clamp(25px,7vw,36px); line-height:1.1; }
+.tirada-movimiento-pista { display:block; min-height:44px; padding-top:12px; font-size:13px; color:#67594c; }
+.tirada-movimiento-dado.rodando { animation:tirada-movimiento .6s cubic-bezier(.2,.8,.35,1); }
+@keyframes tirada-movimiento {
+  0% { transform:rotate(-30deg) translate(-8px,-8px) }
+  35% { transform:rotate(210deg) translate(8px,3px) scale(.9) }
+  70% { transform:rotate(345deg) translate(-3px,2px) scale(1.08) }
+  100% { transform:rotate(360deg) }
+}
+@media (prefers-color-scheme:dark) { .tirada-movimiento-panel{color:#fff8e9;background:rgba(38,29,22,.97);border-color:#ff746b}.tirada-movimiento-total{color:#ff8b82}.tirada-movimiento-pista{color:#d8c8b6} }
+@media (max-width:375px) { [data-zona="tirada-movimiento"]{padding:10px}.tirada-movimiento-panel{padding:18px 10px}.tirada-movimiento-dado{width:68px;height:68px;flex-basis:68px} }
+@media (prefers-reduced-motion:reduce) { .tirada-movimiento-dado.rodando{animation:none!important} }
+
+
+/* Campo misión 4 (01/12/2026): escena de INTERACCIÓN (coger/sacar el arcón): una sola carta (el héroe) y, a su lado o
+   debajo, el texto y el hueco de imagen. La regla general oculta la mesa cuando solo hay una carta; aquí hace falta. */
+.escena-interaccion .escena-contenido .escena-mesa,
+.escena-contenido:has(.escena-cartas > .escena-carta:only-child) .escena-interaccion .escena-mesa {
+  display: block !important;
+  padding: 8px;
+  max-height: none;
+}
+.escena-interaccion .escena-cartas { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.escena-interaccion .escena-cartas > .escena-carta:only-child,
+.escena-interaccion .escena-cartas > .escena-carta { grid-area: auto; }
+.escena-interaccion .escena-interaccion-img { max-width: min(420px, 90%); max-height: 46vh; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.6); }
+.escena-interaccion .escena-resultado { text-align: center; }
+
+/* C1 · relato ilustrado. La capa de texto vive abajo y nunca cubre el foco
+   superior de la ilustración; sin JPG queda una mazmorra de piedra propia. */
+.momento-historia { position:fixed; inset:0; z-index:1400; min-height:100dvh; overflow:auto; color:#fff7e2; background:#100c08; }
+.momento-imagen {
+  position:absolute; inset:0; background-position:center; background-size:cover;
+  background-color:#18130e;
+  background-image:radial-gradient(circle at 18% 28%,rgba(255,157,48,.25),transparent 16%),linear-gradient(135deg,#30271e 0 12%,#17120e 12% 25%,#241c15 25% 38%,#100c09 38%);
+}
+.momento-imagen::after { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at center,transparent 25%,rgba(5,3,2,.42) 75%); }
+.momento-velo { position:relative; min-height:100dvh; display:flex; align-items:flex-end; background:linear-gradient(to bottom,transparent 20%,rgba(8,5,3,.12) 48%,rgba(8,5,3,.92) 78%,#080503 100%); }
+.momento-contenido { width:min(820px,100%); margin:0 auto; padding:clamp(110px,28vh,260px) clamp(20px,6vw,64px) max(24px,env(safe-area-inset-bottom)); text-align:center; box-sizing:border-box; }
+.momento-ceja { margin:0 0 8px; color:#e7bd65; text-transform:uppercase; letter-spacing:.2em; font:700 12px/1.2 system-ui,sans-serif; }
+.momento-titulo { margin:0; color:#ffe09a; font:700 clamp(32px,8vw,64px)/1.02 Georgia,serif; text-shadow:0 3px 14px #000; }
+.momento-texto { margin:16px auto 0; max-width:42rem; font:clamp(17px,3.8vw,22px)/1.55 Georgia,serif; text-wrap:balance; }
+.momento-mesa {
+  display:flex; gap:12px; align-items:flex-start; max-width:38rem; margin:18px auto 0;
+  padding:14px 16px; text-align:left; border:1px solid rgba(231,189,101,.62); border-radius:12px;
+  background:rgba(28,20,12,.84); box-shadow:inset 0 0 20px rgba(0,0,0,.4);
+}
+.momento-mesa-titulo { flex:none; color:#e7bd65; text-transform:uppercase; font:800 12px/1.5 system-ui,sans-serif; }
+.momento-mesa-texto { font:15px/1.45 system-ui,sans-serif; }
+.momento-continuar {
+  min-width:min(260px,100%); min-height:52px; margin-top:22px; border:1px solid #ffe09a;
+  border-radius:9px; color:#211407; background:linear-gradient(#f7d986,#bd8128);
+  font:800 17px/1 system-ui,sans-serif; box-shadow:0 6px 24px #000; cursor:pointer;
+}
+.momento-continuar:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+@media (max-width:375px) { .momento-contenido{padding-left:16px;padding-right:16px}.momento-mesa{display:block}.momento-mesa-titulo{display:block;margin-bottom:5px} }

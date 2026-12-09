@@ -1,0 +1,691 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_12",
+ "titulo": "Barak Tor: La Tumba del Señor de los Brujos",
+ "orden": 12,
+ "de": 14,
+ "campana_id": "libro_original",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8012,
+  "jefe": "senor_de_los_brujos",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 12",
+   "enemigos": [
+    "esqueleto",
+    "gargola",
+    "momia",
+    "senor_de_los_brujos",
+    "zombi"
+   ],
+   "jefes": [
+    "senor_de_los_brujos"
+   ],
+   "pnj": [],
+   "muebles": [
+    "biblioteca",
+    "mesa",
+    "tumba"
+   ],
+   "trampas": [
+    "bloque",
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 6,
+    "max": 6
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 5
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "momia",
+     "cantidad": 2
+    },
+    {
+     "id": "senor_de_los_brujos",
+     "cantidad": 1
+    },
+    {
+     "id": "zombi",
+     "cantidad": 5
+    }
+   ],
+   "muebles": [
+    "biblioteca",
+    "mesa",
+    "tumba"
+   ],
+   "recompensa_oro": 200,
+   "monstruo_errante": "esqueleto"
+  }
+ },
+ "quest": {
+  "id": "mision_12",
+  "title": "Barak Tor: La Tumba del Señor de los Brujos",
+  "rock": [
+   "O2:R2",
+   "T2:V2",
+   "X2:Y2",
+   "O3:Y6",
+   "B5:I9",
+   "R7:Y7",
+   "R8:X8",
+   "R9:Y9",
+   "R11:Y13",
+   "O14:Y18",
+   "B19:I19"
+  ],
+  "doors": [
+   {
+    "at": "D2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "W2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M5",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "M8",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P8",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "Z8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "G11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "H13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F17",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "J17",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "B18",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K19",
+    "edge": "N",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "B15",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "mesa",
+    "at": "M9",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "tumba",
+    "at": "B12",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "biblioteca",
+    "at": "G14",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "G18",
+    "w": 3,
+    "h": 1
+   }
+  ],
+  "traps": [
+   {
+    "kind": "bloque",
+    "at": "A1"
+   },
+   {
+    "kind": "lanza",
+    "at": "P1"
+   },
+   {
+    "kind": "lanza",
+    "at": "R1"
+   },
+   {
+    "kind": "lanza",
+    "at": "U1"
+   },
+   {
+    "kind": "foso",
+    "at": "Z7"
+   },
+   {
+    "kind": "foso",
+    "at": "Q13"
+   }
+  ],
+  "blocked": [
+   "J1",
+   "K7",
+   "O7",
+   "Z9",
+   "B10",
+   "Q11",
+   "A19",
+   "J19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M4",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "momia",
+    "at": "D3"
+   },
+   {
+    "kind": "zombi",
+    "at": "F3"
+   },
+   {
+    "kind": "zombi",
+    "at": "H3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "I3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "H4"
+   },
+   {
+    "kind": "zombi",
+    "at": "L10"
+   },
+   {
+    "kind": "zombi",
+    "at": "D11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "I11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "I12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "F13"
+   },
+   {
+    "kind": "zombi",
+    "at": "D14"
+   },
+   {
+    "kind": "momia",
+    "at": "H16"
+   },
+   {
+    "kind": "gargola",
+    "at": "M16"
+   },
+   {
+    "kind": "senor_de_los_brujos",
+    "at": "C11"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "C",
+    "at": "B1"
+   },
+   {
+    "letter": "A",
+    "at": "S2"
+   },
+   {
+    "letter": "A",
+    "at": "W2"
+   },
+   {
+    "letter": "A",
+    "at": "Y8"
+   },
+   {
+    "letter": "X",
+    "at": "B11"
+   },
+   {
+    "letter": "B",
+    "at": "L11"
+   },
+   {
+    "letter": "D",
+    "at": "B14"
+   },
+   {
+    "letter": "E",
+    "at": "F18"
+   }
+  ],
+  "texts": [
+   {
+    "text": "SENOR DE LOS BRUJOS",
+    "at": "C11"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Recuperar la Estrella de Occidente y huir con vida de Barak Tor esquivando al Señor de los Brujos.",
+   "donde": "L11"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "B15"
+  },
+  "zonas": [
+   {
+    "letra": "C",
+    "at": "B1",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Mecanismo de desprendimiento de bloque. "
+    }
+   },
+   {
+    "letra": "A",
+    "at": "S2",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estos accesos son imitaciones de mampostería completamente macizas que no pueden ser franqueadas de ningún modo."
+    },
+    "sala": "S5"
+   },
+   {
+    "letra": "A",
+    "at": "W2",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estos accesos son imitaciones de mampostería completamente macizas que no pueden ser franqueadas de ningún modo."
+    },
+    "sala": "S6"
+   },
+   {
+    "letra": "A",
+    "at": "Y8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estos accesos son imitaciones de mampostería completamente macizas que no pueden ser franqueadas de ningún modo."
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "X",
+    "at": "B11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casilla reservada en la tumba donde se sitúa la miniatura del Señor de los Brujos tras quebrantarse el sello arcano de la estancia (ver nota D)."
+    },
+    "sala": "S12"
+   },
+   {
+    "letra": "B",
+    "at": "L11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El zombi apostado en esta posición sujeta firmemente en su mano la reliquia conocida como la Estrella de Occidente. "
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "D",
+    "at": "B14",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En este aposento se alza el sepulcro del Señor de los Brujos. "
+    },
+    "sala": "S12"
+   },
+   {
+    "letra": "E",
+    "at": "F18",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El primer aventurero que realice una búsqueda de tesoros en esta habitación encontrará el Báculo Mágico oculto tras los anaqueles de la biblioteca. "
+    },
+    "sala": "S17"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 5
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "momia",
+    "cantidad": 2
+   },
+   {
+    "id": "senor_de_los_brujos",
+    "cantidad": 1
+   },
+   {
+    "id": "zombi",
+    "cantidad": 5
+   }
+  ],
+  "recompensa": {
+   "oro": 200,
+   "objetos": [
+    "baculo_magico"
+   ],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "busqueda_de_reliquia",
+   "bloque_que_cierra_salida",
+   "puertas_falsas",
+   "jefe_vulnerable_solo_a_objeto"
+  ],
+  "momentos": [
+   {
+    "id": "m12_puertas_falsas",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": null,
+    "texto": "",
+    "mesa": null,
+    "imagen": null,
+    "efectos": [
+     {
+      "tipo": "sellar",
+      "puertas": [
+       {
+        "at": "S2",
+        "borde": "N"
+       },
+       {
+        "at": "W2",
+        "borde": "N"
+       },
+       {
+        "at": "Z8",
+        "borde": "W"
+       }
+      ],
+      "hasta": null,
+      "motivo": "Es una puerta falsa tallada en roca maciza; no se puede abrir."
+     }
+    ]
+   },
+   {
+    "id": "m12_paso_colapsado",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "B1",
+      "C1"
+     ]
+    },
+    "repite": false,
+    "titulo": "Techo resquebrajado",
+    "texto": "Un crujido sordo recorre la bóveda del pasadizo detrás de vosotros. El bloque suspendido sobre el corredor aguarda el paso del último compañero para desplomarse.",
+    "mesa": "Esta trampa no se activa con los primeros pasos: espera a que cruce el último héroe y entonces derrumba el túnel, impidiendo regresar por ahí a la escalera.",
+    "imagen": "escena.original.bloque",
+    "efectos": []
+   },
+   {
+    "id": "m12_cripta_estrella",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "L10",
+      "L11"
+     ]
+    },
+    "repite": false,
+    "titulo": "El brillo en la penumbra",
+    "texto": "En la cámara central, un zombi aferra entre sus dedos rígidos una gema blanca de fulgor cegador. ¡La Estrella de Occidente está ante vosotros!",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m12_estrella_occidente",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "L10",
+      "L11"
+     ]
+    },
+    "repite": false,
+    "titulo": "La Estrella de Occidente",
+    "texto": "Con el guardián abatido, desprendéis la antigua joya de su mano yerma. Su luz fría ilumina las paredes verdosas de Barak Tor.",
+    "mesa": null,
+    "imagen": "escena.original.estrella",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "objetos": [
+       "estrella_occidente"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m12_despertar_brujo",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "B11",
+      "C11",
+      "D11",
+      "E11",
+      "E12",
+      "E13",
+      "B14",
+      "C14",
+      "D14",
+      "E14"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡El Señor de los Brujos despierta!",
+    "texto": "Al pisar la cripta rompéis el sello arcano de su prisión. Entre humo verdoso se alza el Señor de los Brujos: ningún acero ni conjuro común puede herirlo; solo el Filo del Espíritu lo daña. ¡Huid!",
+    "mesa": "Aquí es invulnerable. Avanza 1 casilla por turno, ataca con 2 dados y dispone de cuatro hechizos: Bola en Llamas, Miedo, Dominación e Invocar Muertos Vivientes.",
+    "imagen": "escena.original.senor_brujos",
+    "efectos": []
+   },
+   {
+    "id": "m12_baculo_magico",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "F18",
+      "G18",
+      "H18",
+      "I18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Tras la librería",
+    "texto": "Al apartar los viejos anaqueles polvorientos aparece un bastón oculto bajo la piedra: el Báculo Mágico descansa ahora en vuestras manos.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "objetos": [
+       "baculo_magico"
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.original.m12",
+   "jefe": "escena.original.senor_brujos",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "senor_de_los_brujos",
+   "figura": "senor_de_los_brujos",
+   "at": "C11",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 10,
+    "ataque": 5,
+    "defensa": 6,
+    "cuerpo": 4,
+    "mente": 6,
+    "verificado": true,
+    "fuente": "Libro de Misiones original, Misión 14 (tabla leída del texto extraído; confirmar con el libro físico)"
+   }
+  },
+  "monstruo_errante": {
+   "id": "esqueleto"
+  }
+ },
+ "texto": {
+  "historia": "Bajo el túmulo de Barak Tor reposan los vestigios de una era sombría donde la magia oscura amenazó con sepultar el Reino. Los sellos protectores debilitados por el tiempo convierten este santuario en una trampa mortal para cualquier intruso. Los aventureros deben actuar con presteza antes de que las sombras del sepulcro despierten de su letargo.",
+  "pergamino": "Una contienda a gran escala amenaza las fronteras y Su Majestad precisa agrupar a las baronías mediante un emblema de legitimidad legendaria. Vuestro cometido consiste en rescatar la Estrella de Occidente, un diamante ancestral custodiado en la milenaria cripta de Barak Tor. La corona gratificará con 200 monedas de oro, a repartir en partes iguales entre la partida, a quien traiga a salvo la joya. En esas mismas bóvedas yace sepultado el temido Señor de los Brujos, abatido hace eras con el Filo del Espíritu, la única hoja capaz de quebrantar su esencia.",
+  "notas": {
+   "A": "Estos accesos son imitaciones de mampostería completamente macizas que no pueden ser franqueadas de ningún modo.",
+   "B": "El zombi apostado en esta posición sujeta firmemente en su mano la reliquia conocida como la Estrella de Occidente. Al abatir a la criatura, el personaje que la registre se hace con la gema.",
+   "C": "Mecanismo de desprendimiento de bloque. Esta trampa especial no se detona al entrar en la casilla, sino que se desploma de forma automática en cuanto cruza el último héroe del grupo, cegando permanentemente el pasaje de regreso a la escalera inicial.",
+   "D": "En este aposento se alza el sepulcro del Señor de los Brujos. En cuanto el primer héroe franquea la entrada, la barrera mágica que contenía al soberano oscuro se desvanece y este despierta en la casilla de su sepulcro. Zargon debe advertir a los jugadores que sus filos y sortilegios ordinarios son ineficaces contra él, ya que únicamente el Filo del Espíritu es capaz de dañarle, por lo que deben apresurarse a huir con la Estrella de Occidente. El Señor de los Brujos avanza a razón de 1 casilla por turno, acomete en combate con 2 dados de ataque y conoce cuatro hechizos del Terror: Bola en Llamas, Dominación, Miedo y el conjuro de Invocar Muertos Vivientes.",
+   "E": "El primer aventurero que realice una búsqueda de tesoros en esta habitación encontrará el Báculo Mágico oculto tras los anaqueles de la biblioteca. Se entrega al jugador la carta de artefacto correspondiente.",
+   "X": "Casilla reservada en la tumba donde se sitúa la miniatura del Señor de los Brujos tras quebrantarse el sello arcano de la estancia (ver nota D)."
+  },
+  "reglas_especiales": "El Señor de los Brujos actúa como jefe invulnerable en esta misión: ninguna arma ni sortilegio ordinario puede dañarle, pues solo el Filo del Espíritu tiene efecto contra él. Al despertar, se desplaza únicamente 1 casilla por turno, acomete con 2 dados de combate y dispone de cuatro conjuros del Terror: Dominación, Miedo, Bola en Llamas y la invocación de muertos vivientes. Los aventureros deben esquivarle y huir con la Estrella de Occidente.",
+  "cierre": "Con la Estrella de Occidente en su poder y el temible Señor de los Brujos pisándoles los talones, los aventureros logran escapar de la cripta por los pasadizos derrumbados. La reliquia imperial queda a salvo, pero la resurrección del villano anuncia una amenaza inminente para todo el Reino."
+ },
+ "avisos": [
+  "Trampa de bloque movedizo de la nota C que cae tras pasar el último héroe → opción simple: Zargon coloca el bloque en el tablero tras el paso del último aventurero.",
+  "El Señor de los Brujos consta como jefe pero es invulnerable en este reto (solo vulnerable al Filo del Espíritu) y conoce cuatro hechizos del Terror → opción simple: regla de mesa al despertar en la tumba D mientras el objetivo activo es hallar la Estrella de Occidente.",
+  "El Señor de los Brujos carece de símbolo propio en el mapa; la aplicación sitúa su miniatura propia en la casilla asignada.",
+  "miniaturas pendientes (sin fichero): senor_de_los_brujos"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "hq_m12_barak_tor_la_tumba_del_senor_de_los_bruj",
+  "resumen": "Los héroes descienden a la cripta de Barak Tor para rescatar la reliquia real Estrella de Occidente. Al romper el sello despiertan al invulnerable Señor de los Brujos y deben emprender una huida desesperada.",
+  "fuente": {
+   "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+   "paginas": "26-27"
+  }
+ }
+}

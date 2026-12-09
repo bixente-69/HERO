@@ -1,0 +1,175 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 2,
+  "ficha": "luna_02",
+  "historia_id": "luna_m02_la_guarida_de_los_contrabandistas",
+  "titulo": "La Guarida de los Contrabandistas",
+  "lugar": "Ciudad subterránea",
+  "rol": "introduccion",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Recuperar la llave del escondite y reunir allí a todos los héroes.",
+    "donde": "W12"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "B17"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "goblin",
+  "dificultad": "facil",
+  "texto": {
+    "historia": "Bajo Elethorn prospera una ciudad clandestina llena de refugiados, comerciantes y patrullas nerviosas.",
+    "pergamino": "Mezclaos con la población, recuperad fuerzas y averiguad cómo entrar en el escondite secreto.",
+    "notas": {
+      "A": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "B": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "C": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "D": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "E": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "F": "Consulta el momento o la regla especial correspondiente a la zona F; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "G": "Consulta el momento o la regla especial correspondiente a la zona G; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "H": "Consulta el momento o la regla especial correspondiente a la zona H; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "reglas_especiales": "Los disfraces evitan algunas alarmas y permiten neutralizar en silencio a ciertos vigilantes.",
+    "cierre": "Con la llave recuperada, la compañía cierra la puerta del refugio y descansa lejos de las patrullas."
+  },
+  "resumen": "Una misión social y de sigilo: conseguir una llave y alcanzar el escondite.",
+  "pendientes": [
+    "Las cartas de monstruo errante representan a un ladrón que quita 25 monedas salvo a un héroe disfrazado; el motor no modifica el mazo según estado.",
+    "Disfraces, inactividad de guardias y eliminaciones silenciosas se controlan en mesa porque no existen efectos de estado o retirada de monstruos.",
+    "El Guardia Mágico de D rechaza al héroe disfrazado y cierra la puerta; se resuelve en mesa.",
+    "En F pueden donarse 200 monedas para ganar reputación y desbloquear un mercenario; reputación, pagos y desbloqueos no tienen efecto compatible.",
+    "El escondite permite curación y búsquedas especiales según las reglas generales de campaña; se gestiona en mesa."
+  ],
+  "fuente": {
+    "pdf": "11.1 - Luna Del Terror - Libro de Misiones.pdf",
+    "paginas": "17"
+  },
+  "imagenes": {
+    "entrada": "escena.luna.m02",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m02_disfraces",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Rostros prestados",
+      "texto": "Un ciudadano ofrece ropas locales. Cada héroe puede comenzar disfrazado y pasar por un vecino más.",
+      "mesa": "Quien acepte toma una ficha de disfraz. Conservadla hasta romper las restricciones de armas, armadura o magia.",
+      "imagen": "escena.luna.informante",
+      "efectos": []
+    },
+    {
+      "id": "m02_botin_b",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "D12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Golpe silencioso",
+      "texto": "Tras el puesto del guardia hay dinero y material para continuar ocultos.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 100,
+          "repartir": false,
+          "objetos": [
+            "bomba_humo_luna",
+            "bomba_humo_luna",
+            "pocion_curacion_luna",
+            "yelmo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02_trampa",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "J10"
+        ]
+      },
+      "repite": false,
+      "titulo": "El vigía goblin",
+      "texto": "Un goblin custodia el mecanismo del corredor. Si reconoce a un intruso, hará caer el bloque.",
+      "mesa": "Si quien entra en su línea de visión no está disfrazado, activa el bloque móvil del mapa. Un héroe disfrazado adyacente puede retirar al goblin sin acción.",
+      "imagen": "escena.general.trampa",
+      "efectos": []
+    },
+    {
+      "id": "m02_llave",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "P17"
+        ]
+      },
+      "repite": false,
+      "titulo": "La llave robada",
+      "texto": "Entre las monedas del arcón aparece la llave del escondite.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 200,
+          "repartir": false,
+          "objetos": [
+            "llave_escondite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02_zerese",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "W16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Zerese, vieja aliada",
+      "texto": "La mercader revela dónde se oculta el refugio, aunque su llave fue robada.",
+      "mesa": "Aquí puede usarse el Mercado Negro. Buscar tesoro en esta sala no entrega nada.",
+      "imagen": "escena.luna.informante",
+      "efectos": []
+    },
+    {
+      "id": "m02_refugio",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "W12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Refugio seguro",
+      "texto": "La puerta del escondite cede ante la llave recuperada. Dentro, por fin, hay calma.",
+      "mesa": "Solo se entra con la llave. La misión termina cuando estén dentro todos los héroes.",
+      "imagen": "escena.general.victoria",
+      "efectos": []
+    }
+  ]
+}

@@ -1,0 +1,520 @@
+// guion.js — convierte los eventos del motor en un GUION de pasos para la pantalla de enfrentamiento (A8k).
+// Contrato: ../ESPECIFICACION_A8k.md §3 (tabla de pasos y «Reglas exactas de lectura»). Módulo PURO: sin DOM, sin motor, sin estado propio.
+// El controlador añade a cada paso `id`, `indice` y `total`; aquí se calcula todo lo demás (incluido `grupo`).
+
+const CAMBIO_PC = new Set(['dano_infligido', 'pc_recuperados']);
+const COLA_DE_ATAQUE = new Set(['dano_infligido', 'ficha_calavera_colocada', 'figura_muerta', 'figura_retirada', 'heroe_a_cero', 'posesiones_reclamadas']);
+const ORIGEN_DANO_SUELTO = new Set(['trampa', 'habilidad', 'corporal', 'sistema']);
+const ORIGEN_CURA_SUELTA = new Set(['pocion', 'habilidad']);
+// A3g: la tirada de resistencia de un hechizo de daño (p. ej. Bola de Fuego: 2 dados rojos, 5 o 6 reducen el daño) la emite el motor como `tirada` con estos `para`
+// Campo misión 2 (29/11/2026): la de Dormir (romper el sueño con un 6 por Punto Mental) llega con `para: 'otra'` y no se enseñaba
+const PARA_RESISTENCIA = new Set(['trampa', 'trampa_dados', 'resistencia', 'otra', 'mente', 'tirada_de_mente']);
+const FRONTERA_HECHIZO = new Set(['hechizo_lanzado', 'ataque_declarado', 'monstruo_activado', 'habilidad_activada', 'fase_cambiada', 'trampa_activada']);
+const FRONTERA_TRAMPA = new Set(['trampa_activada', 'movimiento_realizado', 'salto_resuelto', 'desactivacion_resuelta', 'ataque_declarado', 'hechizo_lanzado', 'monstruo_activado', 'habilidad_activada', 'fase_cambiada']);
+
+const esFronteraDeHechizo = (e) => FRONTERA_HECHIZO.has(e.tipo) || String(e.tipo).startsWith('turno_');
+const esFronteraPruebaTrampa = (e) => e.tipo === 'movimiento_realizado' || e.tipo === 'ataque_declarado' || e.tipo === 'hechizo_lanzado' || e.tipo === 'monstruo_activado' || e.tipo === 'fase_cambiada' || String(e.tipo).startsWith('turno_');
+const esCambioPc = (e) => CAMBIO_PC.has(e.tipo);
+
+/**
+ * @param {Array<object>} eventos eventos del motor, en orden (el buffer de una o más acciones)
+ * @param {{figura:(id:string)=>object|null, nombreHechizo?:(id:string)=>string}} lector lectura del estado FINAL
+ * @returns {Array<object>} pasos, en el orden en que deben enseñarse
+ */
+export function construirGuion(eventos, lector) {
+  if (!Array.isArray(eventos) || !lector || typeof lector.figura !== 'function') return [];
+  const EV = eventos.filter((e) => e && typeof e === 'object' && typeof e.tipo === 'string');
+  const n = EV.length;
+  const consumido = new Set();
+  const salida = []; // { pos, orden, paso }
+  let grupo = 0;
+  let enActivacion = false;
+  let atacaronEnActivacion = new Set();
+
+  // PC de una figura «en un punto» del buffer (regla de §3): último pc_despues anterior; si no, primer pc_antes posterior; si no, el del estado final.
+  const pcEn = (id, idx) => {
+    for (let j = idx - 1; j >= 0; j--) if (esCambioPc(EV[j]) && EV[j].figura === id) return EV[j].pc_despues;
+    for (let j = idx; j < n; j++) if (esCambioPc(EV[j]) && EV[j].figura === id) return EV[j].pc_antes;
+    const f = lector.figura(id);
+    return f && f.pc != null ? f.pc : null;
+  };
+
+  const combatiente = (id, pcAntes, pcDespues) => {
+    const f = lector.figura(id);
+    return {
+      id,
+      nombre: f?.nombre ?? String(id),
+      bando: f?.bando ?? null,
+      ref: f?.ref ?? null,
+      pc_antes: pcAntes,
+      pc_despues: pcDespues,
+      pc_max: f?.pc_max ?? null,
+      ataque_dados: f?.ataque_dados ?? null,
+      defensa_dados: f?.defensa_dados ?? null,
+    };
+  };
+  const poner = (pos, orden, paso) => salida.push({ pos, orden, paso: { ...paso, grupo } });
+
+  for (let i = 0; i < n; i++) {
+    const ev = EV[i];
+    switch (ev.tipo) {
+      case 'momento': {
+        if (ev.titulo == null) break;
+        grupo += 1;
+        poner(i, -1, {
+          tipo: 'momento', momento_id: ev.id ?? '', titulo: ev.titulo,
+          texto: ev.texto ?? '', mesa: ev.mesa ?? null, imagen: ev.imagen ?? null,
+          efectos: Array.isArray(ev.efectos) ? structuredClone(ev.efectos) : [],
+          dados: Array.isArray(ev.dados) ? structuredClone(ev.dados) : [],
+        });
+        break;
+      }
+      // C1: forzar una puerta atrancada y la gran bola que rueda se cuentan como un momento de la historia.
+      case 'prueba_de_puerta': {
+        if (!ev.actor || !Array.isArray(ev.dados)) break;
+        const quien = lector.figura(ev.actor)?.nombre ?? 'El héroe';
+        const suma = ev.dados.reduce((a, b) => a + b, 0);
+        const cifra = ev.cifra === 'mente' ? 'Mente' : 'Cuerpo';
+        grupo += 1;
+        poner(i, -1, {
+          tipo: 'momento', momento_id: 'puerta_atrancada',
+          titulo: ev.resultado ? '¡La puerta cede!' : 'La puerta no se mueve',
+          texto: `${quien} empuja con todas sus fuerzas. Dados: ${ev.dados.join(' + ')} = ${suma}, y su ${cifra} es ${ev.valor}. ${ev.resultado ? 'La puerta se abre de golpe.' : 'No lo consigue y ha gastado su acción.'}`,
+          mesa: ev.resultado ? 'Abrid la puerta en el tablero.' : null,
+          imagen: 'escena.general.trampa', efectos: [], dados: structuredClone(ev.dados),
+        });
+        break;
+      }
+      case 'avance': {
+        const rueda = (ev.dados ?? []).reduce((a, b) => a + b, 0);
+        const golpes = (ev.golpeados ?? []).map((g) => {
+          const nombre = lector.figura(g.heroe)?.nombre ?? 'Un héroe';
+          return g.dano > 0 ? `${nombre} pierde ${g.dano} de Cuerpo.` : `${nombre} se aparta a tiempo.`;
+        });
+        grupo += 1;
+        poner(i, -1, {
+          tipo: 'momento', momento_id: 'avance',
+          titulo: ev.terminado ? 'La gran bola se estrella' : 'La gran bola sigue rodando',
+          texto: [`Rueda ${rueda} casillas por el corredor.`, ...golpes].join(' '),
+          mesa: ev.terminado ? 'Retirad la bola del tablero.' : `Moved la bola hasta la casilla marcada en el mapa${ev.casilla ? ` (${ev.casilla})` : ''}.`,
+          imagen: 'escena.general.trampa', efectos: [], dados: structuredClone(ev.dados ?? []),
+        });
+        break;
+      }
+
+      case 'monstruo_activado':
+        enActivacion = true;
+        grupo += 1;
+        atacaronEnActivacion = new Set();
+        break;
+
+      // Campo misión 4 (01/12/2026): interacción narrativa héroe-misión (coger el arcón). `clave` = hueco de imagen
+      // (`interaccion.<clave>` en graficos.json); sin imagen se ve la carta del héroe y el texto.
+      case 'carga_cogida':
+      case 'carga_entregada': {
+        const pc = pcEn(ev.actor, i);
+        const cogida = ev.tipo === 'carga_cogida';
+        poner(i, 0, {
+          tipo: 'interaccion',
+          clave: cogida ? 'coger_carga' : 'sacar_carga',
+          atacante: combatiente(ev.actor, pc, pc),
+          pieza: ev.pieza ?? null,
+          ref: ev.ref ?? null,
+          momento: cogida ? 'coger' : 'sacar',
+          dados_carga: lector.dadosCarga ?? null,
+        });
+        break;
+      }
+
+      case 'objetivo_elegido': {
+        const pcA = pcEn(ev.monstruo, i);
+        const pcD = pcEn(ev.objetivo, i);
+        poner(i, 0, { tipo: 'objetivo', atacante: combatiente(ev.monstruo, pcA, pcA), defensor: combatiente(ev.objetivo, pcD, pcD), criterio: ev.criterio });
+        break;
+      }
+
+      case 'monstruo_inactivo': {
+        const pcA = pcEn(ev.monstruo, i);
+        poner(i, 0, { tipo: 'inactivo', atacante: combatiente(ev.monstruo, pcA, pcA), motivo: ev.motivo });
+        break;
+      }
+
+      case 'movimiento_realizado': {
+        const f = lector.figura(ev.actor);
+        if (!f || f.bando !== 'monstruo') break; // los héroes se mueven tocando: sin paso
+        const pcA = pcEn(ev.actor, i);
+        poner(i, 0, {
+          tipo: 'movimiento',
+          atacante: combatiente(ev.actor, pcA, pcA),
+          desde: ev.desde,
+          hasta: ev.hasta,
+          ruta: ev.ruta,
+          gastadas: ev.gastadas,
+          motivo: atacaronEnActivacion.has(ev.actor) ? 'apartarse' : 'acercarse',
+        });
+        break;
+      }
+
+      case 'tirada': {
+        if (ev.para === 'movimiento') {
+          const figura = lector.figura(ev.actor);
+          if (ev.origen === 'mesa' || !figura || (figura.bando !== 'heroe' && figura.bando !== 'aliado')) break;
+          const dadosMovimiento = Array.isArray(ev.dados)
+            ? ev.dados.map((d) => Number(d?.resultado)).filter(Number.isFinite)
+            : [];
+          let asignado = null;
+          for (let k = i + 1; k < n; k++) {
+            if (EV[k].tipo === 'tirada' || EV[k].tipo === 'monstruo_activado' || EV[k].tipo === 'ataque_declarado') break;
+            if (EV[k].tipo === 'movimiento_asignado' && EV[k].actor === ev.actor && !consumido.has(k)) {
+              asignado = EV[k];
+              consumido.add(k);
+              break;
+            }
+          }
+          if (!enActivacion) grupo += 1;
+          const pc = pcEn(ev.actor, i);
+          poner(i, 0, {
+            tipo: 'tirada_movimiento', actor: combatiente(ev.actor, pc, pc), dados: dadosMovimiento,
+            casillas: Number.isFinite(Number(asignado?.casillas)) ? Number(asignado.casillas) : dadosMovimiento.reduce((s, valor) => s + valor, 0),
+          });
+          break;
+        }
+        if (ev.para !== 'salto' && ev.para !== 'desactivacion') break;
+        let j = -1;
+        for (let k = i + 1; k < n; k++) {
+          if (esFronteraPruebaTrampa(EV[k])) break;
+          if (ev.para === 'salto' && EV[k].tipo === 'salto_resuelto' && EV[k].actor === ev.actor) {
+            j = k;
+            break;
+          }
+          if (ev.para === 'desactivacion' && EV[k].tipo === 'desactivacion_resuelta' && EV[k].actor === ev.actor) {
+            j = k;
+            break;
+          }
+        }
+        if (j < 0) break;
+
+        const resuelto = EV[j];
+        if (!enActivacion) grupo += 1;
+
+        const pcActor = pcEn(ev.actor, i);
+        const trampaId = resuelto.trampa ?? null;
+        let refTrampa = null;
+        let posTrampa = null;
+        if (trampaId) {
+          for (let k = i + 1; k < n; k++) {
+            if (EV[k].tipo === 'trampa_activada' && EV[k].trampa === trampaId) {
+              refTrampa = EV[k].tipo_trampa ?? null;
+              posTrampa = EV[k].pos ?? null;
+              break;
+            }
+          }
+          if (!refTrampa || !posTrampa) {
+            const tr = typeof lector.trampa === 'function' ? lector.trampa(trampaId) : null;
+            if (tr) {
+              if (!refTrampa) refTrampa = tr.ref ?? tr.tipo_trampa ?? tr.tipo ?? null;
+              if (!posTrampa) posTrampa = tr.pos ?? null;
+            }
+          }
+        }
+        const nombreTrampa = (refTrampa && typeof lector.nombreTrampa === 'function' ? lector.nombreTrampa(refTrampa) : null) ?? refTrampa ?? 'Trampa';
+
+        const dadosCopia = Array.isArray(ev.dados) ? ev.dados.map((d) => ({ ...d })) : [];
+        const fallaCon = (ev.para === 'desactivacion' && resuelto.con === 'intuicion') ? 'escudo_negro' : 'calavera';
+
+        poner(i, 0, {
+          tipo: 'prueba_trampa',
+          prueba: ev.para,
+          atacante: combatiente(ev.actor, pcActor, pcActor),
+          defensor: null,
+          trampa: {
+            id: trampaId,
+            ref: refTrampa,
+            nombre: nombreTrampa,
+            pos: posTrampa,
+          },
+          con: ev.para === 'desactivacion' ? (resuelto.con ?? null) : null,
+          dados_n: dadosCopia.length,
+          dados: dadosCopia,
+          falla_con: fallaCon,
+          exito: Boolean(resuelto.exito),
+          destino: ev.para === 'salto' ? (resuelto.destino ?? null) : null,
+          gastadas: ev.para === 'salto' ? (resuelto.casillas_gastadas ?? null) : null,
+          origen_dados: ev.origen ?? 'app',
+        });
+        break;
+      }
+
+      case 'trampa_activada': {
+        if (!enActivacion) grupo += 1;
+        const recogidos = [];
+        for (let k = i + 1; k < n; k++) {
+          if (FRONTERA_TRAMPA.has(EV[k].tipo)) break;
+          recogidos.push({ ev: EV[k], idx: k });
+        }
+
+        let tiradaTrampa = null;
+        for (const item of recogidos) {
+          const e = item.ev;
+          if (e.tipo === 'tirada' && (!e.actor || e.actor === ev.actor) && (e.para === 'trampa' || e.para === 'trampa_dados')) {
+            tiradaTrampa = e;
+            break;
+          }
+        }
+        const dadosTrampa = Array.isArray(tiradaTrampa?.dados) ? tiradaTrampa.dados.map((d) => ({ ...d })) : [];
+
+        const danosTrampa = [];
+        for (const item of recogidos) {
+          const e = item.ev;
+          if (e.tipo === 'dano_infligido' && e.figura === ev.actor && e.origen === 'trampa') {
+            danosTrampa.push(e);
+            consumido.add(item.idx);
+          }
+        }
+        const sumaDano = danosTrampa.reduce((acc, d) => acc + (typeof d.cantidad === 'number' ? d.cantidad : 0), 0);
+
+        let pcDefAntes, pcDefDespues;
+        if (danosTrampa.length > 0) {
+          pcDefAntes = danosTrampa[0].pc_antes;
+          pcDefDespues = danosTrampa[danosTrampa.length - 1].pc_despues;
+        } else {
+          const p = pcEn(ev.actor, i);
+          pcDefAntes = p;
+          pcDefDespues = p;
+        }
+
+        const refTrampa = ev.tipo_trampa ?? null;
+        const nombreTrampa = (refTrampa && typeof lector.nombreTrampa === 'function' ? lector.nombreTrampa(refTrampa) : null) ?? refTrampa ?? 'Trampa';
+
+        const golpes = dadosTrampa.filter((d) => d.resultado === 'calavera').length;
+        const esquivada = recogidos.some((item) => item.ev.tipo === 'trampa_esquivada');
+        const caeEnFoso = recogidos.some((item) =>
+          (item.ev.tipo === 'ficha_trampa_colocada' && String(item.ev.ficha || '').includes('foso')) ||
+          (item.ev.tipo === 'movimiento_detenido' && (!item.ev.actor || item.ev.actor === ev.actor) && item.ev.motivo === 'foso')
+        );
+        const desaparece = recogidos.some((item) => item.ev.tipo === 'trampa_eliminada');
+        const movDet = recogidos.find((item) => item.ev.tipo === 'movimiento_detenido' && (!item.ev.actor || item.ev.actor === ev.actor));
+        const detiene = movDet?.ev.motivo ?? null;
+        const terminaTurno = recogidos.some((item) => item.ev.tipo === 'turno_heroe_terminado' && (!item.ev.heroe || item.ev.heroe === ev.actor));
+        const muere = recogidos.some((item) => item.ev.tipo === 'figura_muerta' && item.ev.figura === ev.actor);
+        const aCero = recogidos.some((item) => item.ev.tipo === 'heroe_a_cero' && item.ev.figura === ev.actor);
+
+        poner(i, 0, {
+          tipo: 'trampa',
+          atacante: null,
+          defensor: combatiente(ev.actor, pcDefAntes, pcDefDespues),
+          trampa: {
+            id: ev.trampa ?? null,
+            ref: refTrampa,
+            nombre: nombreTrampa,
+            pos: ev.pos ?? null,
+          },
+          causa: ev.causa ?? null,
+          dados_n: dadosTrampa.length,
+          dados: dadosTrampa,
+          golpes,
+          esquivada,
+          dano: sumaDano,
+          cae_en_foso: caeEnFoso,
+          desaparece,
+          detiene,
+          termina_turno: terminaTurno,
+          muere,
+          a_cero: aCero,
+          origen_dados: tiradaTrampa?.origen ?? 'app',
+        });
+        break;
+      }
+
+      case 'ataque_declarado': {
+        if (!enActivacion) grupo += 1;
+        atacaronEnActivacion.add(ev.actor);
+        let j = -1;
+        for (let k = i + 1; k < n; k++) {
+          if (EV[k].tipo === 'ataque_resuelto' && EV[k].actor === ev.actor && EV[k].objetivo === ev.objetivo) { j = k; break; }
+        }
+        if (j < 0) break; // jugada aún abierta: no hay pasos (se completará con los eventos siguientes)
+        const resuelto = EV[j];
+
+        const penalizaciones = [];
+        for (let k = i - 1; k >= 0 && EV[k].tipo === 'penalizacion_aplicada'; k--) penalizaciones.unshift(EV[k]);
+
+        let tirAtaque = null;
+        let tirDefensa = null;
+        for (let k = i + 1; k < j; k++) {
+          if (EV[k].tipo !== 'tirada') continue;
+          if (!tirAtaque && EV[k].para === 'ataque' && EV[k].actor === ev.actor) tirAtaque = EV[k];
+          else if (!tirDefensa && EV[k].para === 'defensa' && EV[k].actor === ev.objetivo) tirDefensa = EV[k];
+        }
+        const dadosAtaque = Array.isArray(tirAtaque?.dados) ? tirAtaque.dados.map((d) => ({ ...d })) : [];
+        const dadosDefensa = Array.isArray(tirDefensa?.dados) ? tirDefensa.dados.map((d) => ({ ...d })) : [];
+
+        const cola = [];
+        for (let k = j + 1; k < n && COLA_DE_ATAQUE.has(EV[k].tipo); k++) {
+          cola.push(EV[k]);
+          if (EV[k].tipo === 'dano_infligido') consumido.add(k);
+        }
+        const dano = cola.find((e) => e.tipo === 'dano_infligido' && e.figura === ev.objetivo && e.origen === 'ataque');
+
+        const pcAtacante = pcEn(ev.actor, i);
+        const pcDefensorAntes = pcEn(ev.objetivo, i);
+        poner(i, 1, {
+          tipo: 'ataque',
+          atacante: combatiente(ev.actor, pcAtacante, pcAtacante),
+          defensor: combatiente(ev.objetivo, pcDefensorAntes, pcDefensorAntes),
+          arma: ev.arma ?? null,
+          modalidad: ev.modalidad,
+          dados_n: dadosAtaque.length,
+          dados: dadosAtaque,
+          golpes: resuelto.golpes,
+          origen_dados: tirAtaque?.origen ?? 'app',
+          penalizaciones: penalizaciones.map((p) => ({ ...p })),
+        });
+
+        if (resuelto.golpes > 0) {
+          const defensorFigura = lector.figura(ev.objetivo);
+          const antes = dano ? dano.pc_antes : pcEn(ev.objetivo, j);
+          const despues = dano ? dano.pc_despues : antes;
+          poner(i, 2, {
+            tipo: 'defensa',
+            atacante: combatiente(ev.actor, pcAtacante, pcAtacante),
+            defensor: combatiente(ev.objetivo, antes, despues),
+            arma: ev.arma ?? null,
+            modalidad: ev.modalidad,
+            dados_n: dadosDefensa.length,
+            dados: dadosDefensa,
+            golpes: resuelto.golpes,
+            escudos: resuelto.escudos,
+            escudos_tipo: defensorFigura && (defensorFigura.bando === 'heroe' || defensorFigura.bando === 'aliado') ? 'blanco' : 'negro',
+            dano: resuelto.dano,
+            origen_dados: tirDefensa?.origen ?? 'app',
+            muere: cola.some((e) => e.tipo === 'figura_muerta' && e.figura === ev.objetivo),
+            a_cero: cola.some((e) => e.tipo === 'heroe_a_cero' && e.figura === ev.objetivo),
+          });
+        }
+        break;
+      }
+
+      case 'hechizo_lanzado': {
+        if (!enActivacion) grupo += 1;
+        const recogidos = [];
+        for (let k = i + 1; k < n && !esFronteraDeHechizo(EV[k]); k++) {
+          const e = EV[k];
+          if ((esCambioPc(e) && e.origen === 'hechizo') || (e.tipo === 'pm_cambiados' && e.motivo === 'hechizo')) {
+            recogidos.push(e);
+            if (esCambioPc(e)) consumido.add(k);
+          }
+        }
+        const ids = (Array.isArray(ev.objetivos) ? ev.objetivos : []).filter((id) => typeof id === 'string' && lector.figura(id));
+        const objetivos = ids.map((id) => {
+          const mios = recogidos.filter((e) => esCambioPc(e) && e.figura === id);
+          if (mios.length) return combatiente(id, mios[0].pc_antes, mios[mios.length - 1].pc_despues);
+          const v = pcEn(id, i);
+          return combatiente(id, v, v);
+        });
+        const pcL = pcEn(ev.actor, i);
+        const lanzador = combatiente(ev.actor, pcL, pcL);
+        const pm = recogidos.find((e) => e.tipo === 'pm_cambiados' && e.figura === ev.actor);
+        if (pm) {
+          lanzador.pm_antes = pm.pm_antes;
+          lanzador.pm_despues = pm.pm_despues;
+          const fl = lector.figura(ev.actor);
+          lanzador.pm_max = fl?.pm_max ?? null;
+        }
+        const pasoHechizo = {
+          tipo: 'hechizo',
+          atacante: lanzador,
+          defensor: objetivos.length ? objetivos[0] : null,
+          objetivos,
+          hechizo: ev.hechizo,
+          nombre_hechizo: typeof lector.nombreHechizo === 'function' ? lector.nombreHechizo(ev.hechizo) : String(ev.hechizo),
+          desde: ev.desde ?? null,
+          dados: [],
+        };
+        if (ev.escuela != null) pasoHechizo.escuela = ev.escuela;
+        else if (typeof lector.escuelaHechizo === 'function') pasoHechizo.escuela = lector.escuelaHechizo(ev.hechizo);
+        if (ev.efecto != null) pasoHechizo.efecto = ev.efecto;
+        else if (typeof lector.efectoHechizo === 'function') {
+          const efectoVisual = lector.efectoHechizo(ev.hechizo);
+          if (efectoVisual) pasoHechizo.efecto = efectoVisual;
+        }
+        if (ev.area != null) pasoHechizo.area = ev.area;
+        else if (typeof lector.areaHechizo === 'function') pasoHechizo.area = lector.areaHechizo(ev.hechizo);
+        // A3g: la tirada de resistencia del objetivo se enseña como su propio paso (dados, éxitos, daño que se reduce), como la defensa de un ataque
+        const resis = typeof lector.resistenciaHechizo === 'function' ? lector.resistenciaHechizo(ev.hechizo) : null;
+        const conResistencia = new Set();
+        if (resis) {
+          for (let k = i + 1; k < n && !esFronteraDeHechizo(EV[k]); k++) {
+            if (EV[k].tipo === 'tirada' && ids.includes(EV[k].actor) && PARA_RESISTENCIA.has(EV[k].para)) conResistencia.add(EV[k].actor);
+          }
+        }
+        if (conResistencia.size > 0) {
+          // en el paso del lanzamiento la barra de PC de esos objetivos aún NO baja: baja en el paso de resistencia
+          const sinBajar = (o) => (o && conResistencia.has(o.id) ? { ...o, pc_despues: o.pc_antes } : o);
+          pasoHechizo.objetivos = pasoHechizo.objetivos.map(sinBajar);
+          pasoHechizo.defensor = sinBajar(pasoHechizo.defensor);
+          pasoHechizo.con_resistencia = true;
+        }
+        poner(i, 0, pasoHechizo);
+        if (resis) {
+          const listaExitos = Array.isArray(resis.exitos) ? resis.exitos : [5, 6];
+          for (let k = i + 1; k < n && !esFronteraDeHechizo(EV[k]); k++) {
+            const t = EV[k];
+            if (t.tipo !== 'tirada' || !ids.includes(t.actor) || !PARA_RESISTENCIA.has(t.para)) continue;
+            const dadosRes = Array.isArray(t.dados) ? t.dados.map((d) => ({ ...d })) : [];
+            const exitos = dadosRes.filter((d) => listaExitos.includes(d.resultado)).length;
+            const danoEv = recogidos.find((e) => e.tipo === 'dano_infligido' && e.figura === t.actor);
+            const objetivo = objetivos.find((o) => o.id === t.actor) ?? combatiente(t.actor, pcEn(t.actor, i), pcEn(t.actor, i));
+            let muere = false;
+            for (let m = i + 1; m < n && !esFronteraDeHechizo(EV[m]); m++) if (EV[m].tipo === 'figura_muerta' && EV[m].figura === t.actor) muere = true;
+            poner(i, 1, {
+              tipo: 'resistencia',
+              atacante: lanzador,
+              defensor: objetivo,
+              objetivos,
+              hechizo: ev.hechizo,
+              nombre_hechizo: pasoHechizo.nombre_hechizo,
+              escuela: pasoHechizo.escuela ?? null,
+              efecto: pasoHechizo.efecto ?? null,
+              dados_n: dadosRes.length,
+              dados: dadosRes,
+              exitos_valores: listaExitos,
+              exitos,
+              resultado: resis.resultado ?? null,
+              dano_base: typeof resis.cantidad === 'number' ? resis.cantidad : null,
+              dano: danoEv ? danoEv.cantidad : 0,
+              origen_dados: t.origen ?? 'app',
+              muere,
+            });
+          }
+        }
+        break;
+      }
+
+      case 'dano_infligido':
+      case 'pc_recuperados': {
+        if (consumido.has(i)) break;
+        const esDano = ev.tipo === 'dano_infligido' && ORIGEN_DANO_SUELTO.has(ev.origen);
+        const esCura = ev.tipo === 'pc_recuperados' && ORIGEN_CURA_SUELTA.has(ev.origen);
+        if (!esDano && !esCura) break;
+        if (!enActivacion) grupo += 1;
+        poner(i, 0, {
+          tipo: 'efecto',
+          atacante: null,
+          defensor: combatiente(ev.figura, ev.pc_antes, ev.pc_despues),
+          origen: ev.origen,
+          fuente: ev.fuente ?? null,
+          cantidad: ev.cantidad,
+          signo: esDano ? 'dano' : 'curacion',
+        });
+        break;
+      }
+
+      default:
+        break;
+    }
+  }
+
+  salida.sort((a, b) => (a.pos - b.pos) || (a.orden - b.orden));
+  return salida.map((s) => s.paso);
+}

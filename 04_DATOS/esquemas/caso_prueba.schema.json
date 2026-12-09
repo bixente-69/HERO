@@ -1,0 +1,50 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://deshero.local/esquemas/caso_prueba.schema.json",
+ "title": "caso_prueba",
+ "description": "Formato DEFINITIVO de un caso de prueba (sustituye al provisional de A1). dado → cuando → entonces. ambito: partida = lo ejecuta el motor (estado + acción → eventos y estado); personaje = lo ejecuta la hoja (personaje + operación); datos = lo comprueba el verificador de datos (inventarios, catálogos, paquete); mesa = procedimiento físico de la mesa que solo se muestra como guía. Tiradas siempre fijas (rng.forzadas).",
+ "type": "object",
+ "required": ["id", "reglas", "titulo", "tipo", "ambito", "dado", "cuando", "entonces"],
+ "properties": {
+  "id": {"type": "string", "pattern": "^[A-Z]+-C[0-9]+$"},
+  "reglas": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Z]+-[0-9]+$"}},
+  "titulo": {"type": "string", "minLength": 10},
+  "tipo": {"enum": ["positivo", "negativo", "borde"]},
+  "ambito": {"enum": ["partida", "personaje", "datos", "mesa"]},
+  "nota_duda": {"type": "string", "minLength": 1},
+  "dado": {"type": "object"},
+  "cuando": {"type": ["object", "array"]},
+  "entonces": {
+   "type": "object",
+   "required": ["resultado"],
+   "properties": {
+    "resultado": {"enum": ["aceptada", "rechazada"]},
+    "motivo": {"$ref": "vocabulario.schema.json#/$defs/motivo_rechazo"},
+    "eventos": {"type": "array", "items": {"$ref": "evento_parcial.schema.json"}, "description": "Eventos que deben aparecer, en este orden (pueden aparecer otros entre medias)."},
+    "sin_eventos": {"type": "array", "uniqueItems": true, "items": {"$ref": "vocabulario.schema.json#/$defs/tipo_evento"}, "description": "Tipos de evento que NO deben aparecer."},
+    "estado": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/asercion"}, "description": "Aserciones sobre el estado resultante (ambito partida)."},
+    "personaje": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/asercion"}, "description": "Aserciones sobre la hoja resultante (ambito personaje)."},
+    "comprobaciones": {"type": "array", "minItems": 1, "items": {"$ref": "comun.schema.json#/$defs/asercion"}, "description": "Aserciones sobre dado.datos (ambito datos) o sobre dado.guia (ambito mesa)."}
+   },
+   "allOf": [
+    {"if": {"required": ["resultado"], "properties": {"resultado": {"const": "rechazada"}}}, "then": {"required": ["motivo"]}}
+   ],
+   "additionalProperties": false
+  }
+ },
+ "allOf": [
+  {
+   "if": {"required": ["ambito"], "properties": {"ambito": {"const": "partida"}}},
+   "then": {"properties": {"dado": {"$ref": "estado_partida.schema.json"}, "cuando": {"oneOf": [{"$ref": "accion.schema.json"}, {"type": "array", "minItems": 2, "items": {"$ref": "accion.schema.json"}}]}, "entonces": {"properties": {"personaje": false, "comprobaciones": false}}}}
+  },
+  {
+   "if": {"required": ["ambito"], "properties": {"ambito": {"const": "personaje"}}},
+   "then": {"properties": {"dado": {"type": "object", "required": ["personaje"], "properties": {"personaje": {"$ref": "personaje.schema.json"}, "catalogo": {"$ref": "comun.schema.json#/$defs/catalogo_extracto"}}, "additionalProperties": false}, "cuando": {"$ref": "op_personaje.schema.json"}, "entonces": {"properties": {"estado": false, "comprobaciones": false}}}}
+  },
+  {
+   "if": {"required": ["ambito"], "properties": {"ambito": {"enum": ["datos", "mesa"]}}},
+   "then": {"properties": {"dado": {"type": "object", "minProperties": 1}, "cuando": {"type": "object", "required": ["tipo"], "properties": {"tipo": {"type": "string", "minLength": 1}}}, "entonces": {"required": ["comprobaciones"], "properties": {"estado": false, "personaje": false, "eventos": false}}}}
+  }
+ ],
+ "additionalProperties": false
+}

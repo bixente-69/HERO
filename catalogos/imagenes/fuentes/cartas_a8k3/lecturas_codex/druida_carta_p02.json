@@ -1,0 +1,100 @@
+{
+  "hoja": "druida_carta_p02.jpg",
+  "cartas": [
+    {
+      "recorte": "druida_carta_p02_f1c2",
+      "cara": "reverso",
+      "tipo_carta": "equipo",
+      "nombre": null,
+      "cifras": {
+        "movimiento": null,
+        "ataque": null,
+        "defensa": null,
+        "cuerpo": null,
+        "mente": null
+      },
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "druida_carta_p02_f1c3",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Druida",
+      "cifras": {
+        "movimiento": null,
+        "ataque": null,
+        "defensa": null,
+        "cuerpo": null,
+        "mente": null
+      },
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Guardiana y sanadora del bosque. Eres una poderosa combatiente física mientras usas tu hechizo Cambio de Forma, pero puedes ser débil cuando tus recursos se agotan. La Druida no puede usar armaduras de metal.",
+      "dudas": null
+    },
+    {
+      "recorte": "druida_carta_p02_f2c1",
+      "cara": "anverso",
+      "tipo_carta": "hechizo",
+      "nombre": "Cambio de Forma",
+      "cifras": {
+        "movimiento": null,
+        "ataque": null,
+        "defensa": null,
+        "cuerpo": null,
+        "mente": null
+      },
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Cambio de Forma te otorga 1 Dado de Defensa y 1 Dado de Combate adicionales cuando atacas a un Monstruo al que estás adyacente. El Hechizo se rompe cuando la Druida sufre 1 Punto de Daño Corporal. Recupera este Hechizo cuando tus Puntos Corporales vuelvan a su número inicial.",
+      "dudas": null
+    },
+    {
+      "recorte": "druida_carta_p02_f2c2",
+      "cara": "anverso",
+      "tipo_carta": "hechizo",
+      "nombre": "Fuerza Vital",
+      "cifras": {
+        "movimiento": null,
+        "ataque": null,
+        "defensa": null,
+        "cuerpo": null,
+        "mente": null
+      },
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Este Hechizo puede ser lanzado sobre cualquier Héroe, incluido tú mismo. Su poder mágico cura inmediatamente hasta 4 Puntos Corporales, sin sobrepasar el número inicial de Puntos del Héroe.",
+      "dudas": null
+    },
+    {
+      "recorte": "druida_carta_p02_f2c3",
+      "cara": "anverso",
+      "tipo_carta": "hechizo",
+      "nombre": "Hada",
+      "cifras": {
+        "movimiento": null,
+        "ataque": null,
+        "defensa": null,
+        "cuerpo": null,
+        "mente": null
+      },
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Este Hechizo conjura un Hada que puede hacer una de las siguientes opciones: Restaurar hasta 2 Puntos Corporales perdidos a un Héroe o Buscar. El Hada revela todas las Trampas y Puertas Secretas en cualquier Habitación o Pasillo que puedas ver.",
+      "dudas": null
+    }
+  ]
+}

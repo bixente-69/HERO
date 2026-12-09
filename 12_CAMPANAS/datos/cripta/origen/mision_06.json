@@ -1,0 +1,651 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_06",
+ "titulo": "La Tumba del Odio",
+ "orden": 6,
+ "de": 10,
+ "campana_id": "cripta",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8006,
+  "jefe": "rey_archaloneus",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 06",
+   "enemigos": [
+    "esqueleto",
+    "guerrero_terror",
+    "momia",
+    "rey_archaloneus",
+    "zombi"
+   ],
+   "jefes": [
+    "rey_archaloneus"
+   ],
+   "pnj": [],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa_hechicero",
+    "potro_tortura",
+    "tumba"
+   ],
+   "trampas": [
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 11,
+    "max": 11
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 16
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 4
+    },
+    {
+     "id": "momia",
+     "cantidad": 1
+    },
+    {
+     "id": "rey_archaloneus",
+     "cantidad": 1
+    },
+    {
+     "id": "zombi",
+     "cantidad": 6
+    }
+   ],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa_hechicero",
+    "potro_tortura",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "momia"
+  },
+  "expansion": "la_cripta_de_la_oscuridad_perpetua"
+ },
+ "quest": {
+  "id": "mision_06",
+  "title": "La Tumba del Odio",
+  "rock": [
+   "P1:W1",
+   "F2:L6",
+   "O2:Y6",
+   "F7:K7",
+   "R7:Y9",
+   "F8:J8",
+   "F9:I9",
+   "B11:I11",
+   "B12:J12",
+   "B13:L18",
+   "D19:K19"
+  ],
+  "doors": [
+   {
+    "at": "O13",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "D2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "B9",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "T15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "T19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "O19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z10",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "Q17",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "tumba",
+    "at": "M9",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "S11",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "potro_tortura",
+    "at": "X11",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "O18"
+   },
+   {
+    "kind": "biblioteca",
+    "at": "B5",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "B2",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "chimenea",
+    "at": "C9",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "P14",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "estante_armas",
+    "at": "V15",
+    "w": 1,
+    "h": 3
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "A1"
+   },
+   {
+    "kind": "foso",
+    "at": "A5"
+   },
+   {
+    "kind": "foso",
+    "at": "M6"
+   },
+   {
+    "kind": "foso",
+    "at": "N6"
+   },
+   {
+    "kind": "foso",
+    "at": "A8"
+   },
+   {
+    "kind": "foso",
+    "at": "Z9"
+   },
+   {
+    "kind": "lanza",
+    "at": "B10"
+   },
+   {
+    "kind": "lanza",
+    "at": "C10"
+   },
+   {
+    "kind": "lanza",
+    "at": "I10"
+   },
+   {
+    "kind": "foso",
+    "at": "Z11"
+   },
+   {
+    "kind": "foso",
+    "at": "A19"
+   }
+  ],
+  "blocked": [
+   "O1",
+   "X1",
+   "J9",
+   "J11",
+   "C19",
+   "L19",
+   "L7",
+   "V12",
+   "P13"
+  ],
+  "double_blocked": [
+   {
+    "at": "M13",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "esqueleto",
+    "at": "M1"
+   },
+   {
+    "kind": "zombi",
+    "at": "Y1"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C2"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "N2"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "E3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "E5"
+   },
+   {
+    "kind": "zombi",
+    "at": "C6"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "K8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "P8"
+   },
+   {
+    "kind": "rey_archaloneus",
+    "at": "O10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "K12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "P12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "W12"
+   },
+   {
+    "kind": "momia",
+    "at": "T13"
+   },
+   {
+    "kind": "zombi",
+    "at": "M14"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S14"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "U14"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "X14"
+   },
+   {
+    "kind": "zombi",
+    "at": "N15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "W15"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "U16"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "S17"
+   },
+   {
+    "kind": "zombi",
+    "at": "A18"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "M18"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "X18"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "N19"
+   },
+   {
+    "kind": "zombi",
+    "at": "D8"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "B",
+    "at": "P10"
+   },
+   {
+    "letter": "A",
+    "at": "R12"
+   },
+   {
+    "letter": "C",
+    "at": "O17"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Abrirte paso por las galerías gélidas frente a las hordas del Rey Archaloneus y alcanzar la escalera descendente hacia las catacumbas.",
+   "donde": "Q17"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "Z10",
+   "borde": "E"
+  },
+  "zonas": [
+   {
+    "letra": "B",
+    "at": "P10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Esta momia es el Rey Archaloneus (6 movimiento, 4 ataque, 4 defensa, 4 Cuerpo, 3 Mente), señor embalsamado capaz de lanzar Dormir, Oxidación y Dominación."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "A",
+    "at": "R12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El primer aventurero que registre esta estancia consigue un pergamino de Tempestad y otro de Rayo Mortífero."
+    },
+    "sala": "S15"
+   },
+   {
+    "letra": "C",
+    "at": "O17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Quien busque primero tesoro en esta sala halla 300 monedas de oro a repartir y una Poción curativa en el cofre. "
+    },
+    "sala": "S19"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 16
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 4
+   },
+   {
+    "id": "momia",
+    "cantidad": 1
+   },
+   {
+    "id": "rey_archaloneus",
+    "cantidad": 1
+   },
+   {
+    "id": "zombi",
+    "cantidad": 6
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "bloque_que_cierra_salida"
+  ],
+  "momentos": [
+   {
+    "id": "m06_manos_espectrales",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Cerrojo espectral",
+    "texto": "Un frío sepulcral congela vuestro aliento mientras manos translúcidas cierran de golpe la puerta de hierro a vuestras espaldas. No hay marcha atrás: la única salida espera abajo.",
+    "mesa": null,
+    "imagen": "escena.cripta.m06",
+    "efectos": [
+     {
+      "tipo": "sellar",
+      "puertas": [
+       {
+        "at": "Z10",
+        "borde": "E"
+       }
+      ],
+      "hasta": null,
+      "motivo": "Unas manos fantasmales echaron el cerrojo desde fuera; la puerta de hierro no puede abrirse."
+     }
+    ]
+   },
+   {
+    "id": "m06_pergaminos_a",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "R12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Pergaminos funerarios",
+    "texto": "Sobre la mesa de brujería reposan dos rollos sellados con cera negra, listos para desencadenar tormentas y descargas letales.",
+    "mesa": "Uno es el pergamino de Tempestad y el otro el de Rayo Mortífero (ambos se consumen tras un único uso).",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pergamino_hechizo_artefactos",
+       "pergamino_hechizo_artefactos"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m06_rey_archaloneus",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "O10",
+      "P10"
+     ]
+    },
+    "repite": false,
+    "titulo": "El Rey Archaloneus",
+    "texto": "Envuelto en vendajes milenarios y joyas oxidadas, el señor de las momias alza los brazos entre volutas de bruma gélida dispuesto a quebrar vuestra voluntad.",
+    "mesa": "Archaloneus (6 mov, 4 atk, 4 def, 4 PC, 3 Mente) dispone de los hechizos Dormir, Oxidación y Dominación.",
+    "imagen": "escena.cripta.archaloneus",
+    "efectos": []
+   },
+   {
+    "id": "m06_cofre_escalera",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "O17"
+     ]
+    },
+    "repite": false,
+    "titulo": "Ofrendas de la tumba",
+    "texto": "El cofre junto al descenso guarda 300 monedas de oro antiguas para repartir entre todos y un frasco de curación intacto.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 300,
+      "repartir": true,
+      "objetos": [
+       "pocion_curativa"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m06_escaleras_inferiores",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "Q17"
+     ]
+    },
+    "repite": false,
+    "titulo": "Hacia las catacumbas",
+    "texto": "Al pie de la cámara se abre la escalera de caracol que desciende a los niveles más sombríos de la necrópolis.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.cripta.m06",
+   "jefe": "escena.cripta.archaloneus",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "rey_archaloneus",
+   "figura": "momia",
+   "at": "O10",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 6,
+    "ataque": 4,
+    "defensa": 4,
+    "cuerpo": 4,
+    "mente": 3,
+    "verificado": true,
+    "fuente": "La Cripta de la Oscuridad Perpetua, libro de misiones (12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF, PDF con texto), p. 9 del PDF; cifras de la tabla MOVIMIENTO/ATAQUE/DEFENSA/CUERPO/MENTE leídas por posición de columna y comprobadas con el texto"
+   }
+  },
+  "monstruo_errante": {
+   "id": "momia"
+  }
+ },
+ "texto": {
+  "historia": "Apenas el grupo cruza el umbral hacia la Tumba del Odio, unas manos fantasmales cierran y aseguran desde fuera la pesada puerta de hierro. Atrapados en pasillos helados y húmedos, deben derrotar al rey momia Archaloneus y hallar el descenso a las catacumbas.",
+  "pergamino": "Un escalofrío recorre vuestra piel y enseguida os golpea un vaho helado impregnado de podredumbre. Nada más desenvainar las armas, unas manos espectrales empujan la pesada puerta de hierro a vuestras espaldas y corren el cerrojo desde el otro lado. Algo antiguo os aguarda delante y ya sabe que habéis entrado: cruzad estos pasadizos sin demora.",
+  "notas": {
+   "A": "El primer aventurero que registre esta estancia consigue un pergamino de Tempestad y otro de Rayo Mortífero.",
+   "B": "Esta momia es el Rey Archaloneus (6 movimiento, 4 ataque, 4 defensa, 4 Cuerpo, 3 Mente), señor embalsamado capaz de lanzar Dormir, Oxidación y Dominación.",
+   "C": "Quien busque primero tesoro en esta sala halla 300 monedas de oro a repartir y una Poción curativa en el cofre. La escalera conduce al nivel inferior."
+  },
+  "reglas_especiales": "Los héroes entran por la puerta de hierro del borde este, que queda sellada mágicamente sin posibilidad de retirada. Las 300 monedas del cofre C se reparten entre los héroes supervivientes.",
+  "cierre": "Vencido el soberano embalsamado y asegurado el botín de su cámara funeraria, descendéis por los peldaños de piedra hacia las catacumbas inferiores mientras los lamentos retumban a lo lejos."
+ },
+ "avisos": [
+  "Los hechizos de Terror del Rey Archaloneus en O10 (Dormir, Oxidación y Dominación) se gestionan en la mesa.",
+  "Los dos pergaminos de la sala A (R12) corresponden específicamente a Tempestad y Rayo Mortífero del mazo de artefactos."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "cripta_m06_la_tumba_del_odio",
+  "resumen": "Encierro en la necrópolis helada tras sellarse la puerta de hierro, donde el grupo se enfrenta al Rey Archaloneus hasta alcanzar la escalera descendente.",
+  "fuente": {
+   "pdf": "12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF",
+   "paginas": "9"
+  }
+ }
+}

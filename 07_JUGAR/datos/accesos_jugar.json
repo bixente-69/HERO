@@ -1,0 +1,13 @@
+{
+ "formato": "deshero_accesos_jugar",
+ "version": 1,
+ "descripcion": "Accesos propios de las pantallas de Jugar (paso 3). Lo que aun no existe va con estado en_construccion y su tema_pendiente (se comprueba con 05_NUCLEO/herramientas/listar_pendientes.py). A9a: «inventar» ya está activo y abre el área Generar.",
+ "inventar": {
+  "id": "inventar",
+  "titulo": "Inventar una misión nueva",
+  "texto": "Elige una misión al azar o a tu gusto y juégala enseguida.",
+  "boton": "Crear una misión",
+  "estado": "activo",
+  "destino": "generar"
+ }
+}

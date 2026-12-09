@@ -1,0 +1,625 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_02",
+ "titulo": "Los Salones de los Guerreros",
+ "orden": 2,
+ "de": 10,
+ "campana_id": "kellar",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8002,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 02",
+   "enemigos": [
+    "abominacion",
+    "armaduras_encantadas",
+    "esqueleto",
+    "goblin",
+    "momia",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "estante_armas"
+   ],
+   "trampas": [
+    "bloque",
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 16,
+    "max": 16
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 4
+    },
+    {
+     "id": "armaduras_encantadas",
+     "cantidad": 4
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 8
+    },
+    {
+     "id": "goblin",
+     "cantidad": 4
+    },
+    {
+     "id": "momia",
+     "cantidad": 2
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "estante_armas"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "abominacion"
+  },
+  "expansion": "torre_de_kellar"
+ },
+ "quest": {
+  "id": "mision_02",
+  "title": "Los Salones de los Guerreros",
+  "rock": [
+   "A1:I9",
+   "R1:Z9",
+   "M3:N5",
+   "A10:A18",
+   "Z10:Z18",
+   "H11:I13",
+   "R11:U13",
+   "F14:L18",
+   "O14:U18",
+   "A19:B19",
+   "Y19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "F12",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "K2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "C11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "X11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "C15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "X15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "D19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "W19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "N1",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "N19",
+    "edge": "S",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "estante_armas",
+    "at": "G11",
+    "w": 1,
+    "h": 3
+   }
+  ],
+  "traps": [
+   {
+    "kind": "bloque",
+    "at": "J4"
+   },
+   {
+    "kind": "bloque",
+    "at": "L4"
+   },
+   {
+    "kind": "foso",
+    "at": "O4"
+   },
+   {
+    "kind": "foso",
+    "at": "P4"
+   },
+   {
+    "kind": "foso",
+    "at": "Q4"
+   },
+   {
+    "kind": "bloque",
+    "at": "K5"
+   },
+   {
+    "kind": "foso",
+    "at": "K9"
+   },
+   {
+    "kind": "lanza",
+    "at": "L9"
+   },
+   {
+    "kind": "lanza",
+    "at": "N9"
+   },
+   {
+    "kind": "lanza",
+    "at": "O10"
+   },
+   {
+    "kind": "lanza",
+    "at": "V10"
+   },
+   {
+    "kind": "lanza",
+    "at": "L11"
+   },
+   {
+    "kind": "foso",
+    "at": "P11"
+   },
+   {
+    "kind": "bloque",
+    "at": "X11"
+   },
+   {
+    "kind": "lanza",
+    "at": "E19"
+   },
+   {
+    "kind": "lanza",
+    "at": "V19"
+   }
+  ],
+  "blocked": [
+   "J1",
+   "Q1",
+   "B10",
+   "Y10",
+   "J12",
+   "Q12",
+   "C19",
+   "X19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M2",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M6",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "goblin",
+    "at": "K6"
+   },
+   {
+    "kind": "goblin",
+    "at": "P6"
+   },
+   {
+    "kind": "armaduras_encantadas",
+    "at": "K8"
+   },
+   {
+    "kind": "armaduras_encantadas",
+    "at": "P8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "D10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "W10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "X10"
+   },
+   {
+    "kind": "goblin",
+    "at": "C12"
+   },
+   {
+    "kind": "armaduras_encantadas",
+    "at": "K12"
+   },
+   {
+    "kind": "armaduras_encantadas",
+    "at": "P12"
+   },
+   {
+    "kind": "abominacion",
+    "at": "J13"
+   },
+   {
+    "kind": "abominacion",
+    "at": "K13"
+   },
+   {
+    "kind": "abominacion",
+    "at": "P13"
+   },
+   {
+    "kind": "abominacion",
+    "at": "Q13"
+   },
+   {
+    "kind": "goblin",
+    "at": "W14"
+   },
+   {
+    "kind": "zombi",
+    "at": "B15"
+   },
+   {
+    "kind": "zombi",
+    "at": "E15"
+   },
+   {
+    "kind": "momia",
+    "at": "V15"
+   },
+   {
+    "kind": "momia",
+    "at": "Y15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "D16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "W16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "X16"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "L8"
+   },
+   {
+    "letter": "A",
+    "at": "O8"
+   },
+   {
+    "letter": "B",
+    "at": "F12"
+   },
+   {
+    "letter": "B",
+    "at": "L12"
+   },
+   {
+    "letter": "A",
+    "at": "O12"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Superar las pruebas marciales y trampas de los antiguos salones enanos hasta cruzar la puerta de salida de madera.",
+   "donde": "N19"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "N1",
+   "borde": "N"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "L8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las cuatro figuras acorazadas del complejo central son en realidad armaduras encantadas forjadas siglos atrás para instruir en el combate a los guerreros enanos; combaten con idéntico vigor que un Guerrero del Terror."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "A",
+    "at": "O8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las cuatro figuras acorazadas del complejo central son en realidad armaduras encantadas forjadas siglos atrás para instruir en el combate a los guerreros enanos; combaten con idéntico vigor que un Guerrero del Terror."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "B",
+    "at": "F12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Detrás de una puerta secreta se oculta la armería confidencial de los enanos. "
+    },
+    "sala": "S13"
+   },
+   {
+    "letra": "B",
+    "at": "L12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Detrás de una puerta secreta se oculta la armería confidencial de los enanos. "
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "A",
+    "at": "O12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las cuatro figuras acorazadas del complejo central son en realidad armaduras encantadas forjadas siglos atrás para instruir en el combate a los guerreros enanos; combaten con idéntico vigor que un Guerrero del Terror."
+    },
+    "sala": "S11"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 4
+   },
+   {
+    "id": "armaduras_encantadas",
+    "cantidad": 4
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 8
+   },
+   {
+    "id": "goblin",
+    "cantidad": 4
+   },
+   {
+    "id": "momia",
+    "cantidad": 2
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "estatua_que_cobra_vida"
+  ],
+  "salida": {
+   "at": "N19",
+   "borde": "S"
+  },
+  "momentos": [
+   {
+    "id": "m02_corredor_pruebas",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "J4",
+      "O4",
+      "P4"
+     ]
+    },
+    "repite": false,
+    "titulo": "El umbral de las pruebas",
+    "texto": "Los muros exhiben relieves de antiguas batallas enanas, pero el suelo agrietado delata trampas y fosos pensados para castigar al descuidado.",
+    "mesa": null,
+    "imagen": "escena.general.trampa",
+    "efectos": []
+   },
+   {
+    "id": "m02_armaduras_encantadas",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "K8",
+      "P8",
+      "K12",
+      "P12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Las armaduras cobran vida",
+    "texto": "Con un chirrido metálico, cuatro armaduras encantadas se alzan de sus pedestales y empuñan hachas pesadas. Durante siglos sirvieron para forjar el acero de los guerreros enanos.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m02_armeria_secreta",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "F12",
+      "G11"
+     ]
+    },
+    "repite": false,
+    "titulo": "Armería secreta de los enanos",
+    "texto": "Tras el muro oculto descubrís un armero intacto. Entre viejos estandartes descansan dos dagas mágicas arrojadizas de filo plateado.",
+    "mesa": "Las dos dagas pueden repartirse entre dos héroes.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "daga_magica_arrojadiza",
+       "daga_magica_arrojadiza"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m02_criptas_laterales",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "C10",
+      "W10",
+      "B15",
+      "V15"
+     ]
+    },
+    "repite": false,
+    "titulo": "Vigilantes de ultratumba",
+    "texto": "Al abrir los flancos del salón surgen esqueletos, zombis y momias que custodian los corredores laterales desde tiempos remotos.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   },
+   {
+    "id": "m02_abominaciones_sur",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "J13",
+      "P13"
+     ]
+    },
+    "repite": false,
+    "titulo": "Guardia del pasaje sur",
+    "texto": "Cuatro abominaciones corpulentas bloquean el acceso hacia el extremo meridional, rugiendo bajo las bóvedas mientras alzan sus armas.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.kellar.m02",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "abominacion"
+  }
+ },
+ "texto": {
+  "historia": "Tras atravesar la Gran Puerta, los cuatro campeones penetran en las galerías ceremoniales consagradas a la memoria de los héroes enanos. Estos salones de adiestramiento fueron concebidos para poner a prueba la pericia y el arrojo de cada recluta, y sus mecanismos aún siguen activos.",
+  "pergamino": "Una nueva puerta de hierro marca vuestro avance hacia los Salones de los Guerreros, antiguas estancias donde quedaron grabadas en la roca las hazañas de los defensores enanos. Avanzad con cautela: estas cámaras fueron trazadas para medir el valor y la destreza de los más bravos. Cuidaos de las trampas y los enemigos mientras buscáis la puerta de salida de madera.",
+  "notas": {
+   "A": "Las cuatro figuras acorazadas del complejo central son en realidad armaduras encantadas forjadas siglos atrás para instruir en el combate a los guerreros enanos; combaten con idéntico vigor que un Guerrero del Terror.",
+   "B": "Detrás de una puerta secreta se oculta la armería confidencial de los enanos. Quien registre primero esta estancia hallará dos dagas mágicas arrojadizas que pueden repartirse entre dos compañeros."
+  },
+  "reglas_especiales": "Las cuatro armaduras animadas del complejo central defienden su recinto con atributos equivalentes a Guerreros del Terror, y la armería secreta alberga dos dagas mágicas arrojadizas.",
+  "cierre": "Derrotadas las pruebas marciales de los ancestros y saqueada su armería oculta, la compañía traspasa la salida de madera hacia las galerías descendentes."
+ },
+ "avisos": [],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "kellar_m02_los_salones_de_los_guerreros",
+  "resumen": "Travesía por los Salones de los Guerreros, plagados de trampas y no muertos. Los campeones enfrentan cuatro armaduras encantadas y hallan una armería secreta con dagas mágicas.",
+  "fuente": {
+   "pdf": "03.1 - La Torre De Kellar - Libro de Misiones.pdf",
+   "paginas": "11"
+  }
+ }
+}

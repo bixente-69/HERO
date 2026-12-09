@@ -1,0 +1,734 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_04",
+ "titulo": "El Prospector Élfico",
+ "orden": 4,
+ "de": 10,
+ "campana_id": "maga",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8004,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 04",
+   "enemigos": [
+    "abominacion",
+    "goblin",
+    "guerrero_terror",
+    "lobo_gigante",
+    "ogro",
+    "orco"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "trono"
+   ],
+   "trampas": [
+    "foso",
+    "lanza",
+    "trampa_monstruo_errante"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 4,
+    "max": 4
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 12
+    },
+    {
+     "id": "goblin",
+     "cantidad": 2
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 11
+    },
+    {
+     "id": "lobo_gigante",
+     "cantidad": 1
+    },
+    {
+     "id": "ogro",
+     "cantidad": 3
+    },
+    {
+     "id": "orco",
+     "cantidad": 12
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "trono"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "guerrero_terror"
+  },
+  "expansion": "maga_del_espejo"
+ },
+ "quest": {
+  "id": "mision_04",
+  "title": "El Prospector Élfico",
+  "rock": [
+   "B2:L4",
+   "O2:U5",
+   "F5:L6",
+   "O6:Q6",
+   "F7:I9",
+   "B11:G13",
+   "R11:Y11",
+   "R12:Z13",
+   "B14:E14",
+   "O14:Z19"
+  ],
+  "doors": [
+   {
+    "at": "X2",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "R7",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "E10",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "B6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "X6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M8",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P8",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "I11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "N13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B18",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "A19",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z1",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "chimenea",
+    "at": "B5",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "E6",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "trono",
+    "at": "B7"
+   },
+   {
+    "kind": "mesa",
+    "at": "X7",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "B8"
+   },
+   {
+    "kind": "alacena",
+    "at": "L9",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "N9",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "S9",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "N19"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_monstruo_errante",
+    "at": "L1"
+   },
+   {
+    "kind": "lanza",
+    "at": "P7"
+   },
+   {
+    "kind": "lanza",
+    "at": "Q7"
+   },
+   {
+    "kind": "foso",
+    "at": "E10"
+   }
+  ],
+  "blocked": [
+   "V1",
+   "J7",
+   "O7",
+   "A10",
+   "R10",
+   "Z11",
+   "J12",
+   "Q12",
+   "E16",
+   "J17",
+   "L17",
+   "M19"
+  ],
+  "double_blocked": [
+   {
+    "at": "B16",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "abominacion",
+    "at": "V2"
+   },
+   {
+    "kind": "abominacion",
+    "at": "Y2"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "W3"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "X3"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "W4"
+   },
+   {
+    "kind": "abominacion",
+    "at": "C6"
+   },
+   {
+    "kind": "orco",
+    "at": "S6"
+   },
+   {
+    "kind": "abominacion",
+    "at": "T6"
+   },
+   {
+    "kind": "orco",
+    "at": "V6"
+   },
+   {
+    "kind": "orco",
+    "at": "Y6"
+   },
+   {
+    "kind": "orco",
+    "at": "S7"
+   },
+   {
+    "kind": "abominacion",
+    "at": "T7"
+   },
+   {
+    "kind": "goblin",
+    "at": "C8"
+   },
+   {
+    "kind": "abominacion",
+    "at": "L8"
+   },
+   {
+    "kind": "abominacion",
+    "at": "N8"
+   },
+   {
+    "kind": "orco",
+    "at": "S8"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "W8"
+   },
+   {
+    "kind": "goblin",
+    "at": "D9"
+   },
+   {
+    "kind": "ogro",
+    "at": "J9"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "M9",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "kind": "orco",
+    "at": "O9"
+   },
+   {
+    "kind": "orco",
+    "at": "V9"
+   },
+   {
+    "kind": "abominacion",
+    "at": "G10"
+   },
+   {
+    "kind": "abominacion",
+    "at": "H10"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "V10"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "W10"
+   },
+   {
+    "kind": "abominacion",
+    "at": "X10"
+   },
+   {
+    "kind": "abominacion",
+    "at": "Y10"
+   },
+   {
+    "kind": "orco",
+    "at": "N12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "J14"
+   },
+   {
+    "kind": "ogro",
+    "at": "C15"
+   },
+   {
+    "kind": "ogro",
+    "at": "D15"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "I15"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "L15"
+   },
+   {
+    "kind": "orco",
+    "at": "M15"
+   },
+   {
+    "kind": "orco",
+    "at": "N15"
+   },
+   {
+    "kind": "abominacion",
+    "at": "F16"
+   },
+   {
+    "kind": "orco",
+    "at": "M16"
+   },
+   {
+    "kind": "orco",
+    "at": "N16"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "G17"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "H17"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "C",
+    "at": "D7"
+   },
+   {
+    "letter": "D",
+    "at": "U8"
+   },
+   {
+    "letter": "B",
+    "at": "K15"
+   },
+   {
+    "letter": "A",
+    "at": "E17"
+   }
+  ],
+  "texts": [
+   {
+    "text": "PRO",
+    "at": "K18"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Encuentra al Prospector Real tras el rastrillo, consigue la Llave de Cobre para liberarlo y escapa junto a él hacia la salida de madera.",
+   "donde": "Z1"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A19",
+   "borde": "W"
+  },
+  "zonas": [
+   {
+    "letra": "C",
+    "at": "D7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Quien examine primero el cofre obtiene 800 monedas de oro para repartir, un pergamino arcano benigno (sin maldición) y la Llave de Cobre."
+    },
+    "sala": "S7"
+   },
+   {
+    "letra": "D",
+    "at": "U8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este estante solo contiene armas oxidadas e inservibles sin ningún valor."
+    },
+    "sala": "S9"
+   },
+   {
+    "letra": "B",
+    "at": "K15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El Prospector aguarda tras un rastrillo cerrado que solo cede con la Llave de Cobre. "
+    },
+    "sala": "S18"
+   },
+   {
+    "letra": "A",
+    "at": "E17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Puerta con trampa: si se abre sin desactivarla antes, se alza el rastrillo cercano y los ogros cargan junto a los guardianes contiguos en el turno de Zargon."
+    },
+    "sala": "S20"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 12
+   },
+   {
+    "id": "goblin",
+    "cantidad": 2
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 11
+   },
+   {
+    "id": "lobo_gigante",
+    "cantidad": 1
+   },
+   {
+    "id": "ogro",
+    "cantidad": 3
+   },
+   {
+    "id": "orco",
+    "cantidad": 12
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "rescate_de_pnj",
+   "escolta_de_pnj",
+   "llave_y_rastrillo",
+   "emboscada"
+  ],
+  "salida": {
+   "at": "Z1",
+   "borde": "E"
+  },
+  "momentos": [
+   {
+    "id": "m04_trampa_rastrillo",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "F17",
+      "borde": "W"
+     }
+    },
+    "repite": false,
+    "titulo": "¡El rastrillo se alza!",
+    "texto": "Un chasquido metálico resuena al abrir la puerta: la trampa libera las cadenas de la sala vecina y el rastrillo de hierro sube de golpe, dejando paso a dos enormes ogros.",
+    "mesa": "Retira el rastrillo norte de esta sala; si habías desactivado antes la trampa de la puerta, el rastrillo permanece cerrado.",
+    "imagen": "escena.maga.ogro",
+    "efectos": []
+   },
+   {
+    "id": "m04_ver_prospector",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "K15",
+      "K16",
+      "K17"
+     ]
+    },
+    "repite": false,
+    "titulo": "El Prospector tras las rejas",
+    "texto": "Al otro lado de una recia verja de hierro vislumbráis al viejo Prospector Real. Os hace señas apremiantes: sin la Llave de Cobre resulta imposible alzar ese rastrillo.",
+    "mesa": "Coloca la ficha del Prospector en su celda. Cuando tengáis la Llave de Cobre, regresad y entrad en la celda para rescatarlo.",
+    "imagen": "escena.maga.prospector",
+    "efectos": []
+   },
+   {
+    "id": "m04_llave_cobre_c",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "D7",
+      "B8"
+     ]
+    },
+    "repite": false,
+    "titulo": "Llave de Cobre y tesoro",
+    "texto": "Al abrir el cofre de la cámara halláis un pergamino arcano intacto, la ansiada Llave de Cobre y un brillante botín de 800 monedas de oro.",
+    "mesa": "El oro se reparte entre los héroes vivos. Si debéis volver más tarde a recuperar la llave tras caer el escolta, el pergamino ya no estará.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 800,
+      "repartir": true,
+      "objetos": [
+       "llave_cobre",
+       "pergamino_hechizo_tesoro"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m04_armero_oxidado_d",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "U8"
+     ]
+    },
+    "repite": false,
+    "titulo": "Armero inservible",
+    "texto": "Examináis las hojas del estante, pero el salitre y el abandono han quebrado cada empuñadura y corroído los filos hasta volverlos polvo.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m04_liberar_prospector",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "K17",
+      "K18",
+      "J18",
+      "L18"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Prospector liberado!",
+    "texto": "La Llave de Cobre gira con firmeza en la cerradura y el rastrillo sube entre rechinidos. El anciano sale a vuestro encuentro dispuesto a seguir el ritmo de la compañía hasta la salida.",
+    "mesa": "Solo si ya tenéis la Llave de Cobre: entregad la llave, asignad la ficha del Prospector al portador y escoltadlo fuera. Si cae, regresa aquí con 2 Guerreros del Terror.",
+    "imagen": "escena.maga.prospector",
+    "efectos": [
+     {
+      "tipo": "cumplir_objetivo"
+     }
+    ]
+   },
+   {
+    "id": "m04_cofre_corredor",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "N19"
+     ]
+    },
+    "repite": false,
+    "titulo": "Cofre olvidado en la galería",
+    "texto": "Al fondo de este corredor sin salida yace un cofre élfico intacto. Dentro tintinean 200 monedas de oro que repartís al instante.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 200,
+      "repartir": true,
+      "objetos": []
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.maga.m04",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "guerrero_terror"
+  }
+ },
+ "texto": {
+  "historia": "Con su valía probada en las tres pruebas en solitario, Galaden se reúne de nuevo con Brynn, Kehli y Syrus. Su primer objetivo conjunto es rescatar al Prospector Real, retenido en una vieja mina por las tropas de Zargon.",
+  "pergamino": "Vuestros compañeros regresan a tu lado para iniciar la primera etapa del rescate de la Princesa Millandriel. La soberana precisa que liberéis al Prospector Real, prisionero en una antigua explotación minera tomada por Zargon, pues solo él sabe distinguir el auténtico Lunarium. Entrad por la Puerta de Hierro, sacadlo de su encierro y huid con él hacia el portón de salida de madera.",
+  "notas": {
+   "A": "Puerta con trampa: si se abre sin desactivarla antes, se alza el rastrillo cercano y los ogros cargan junto a los guardianes contiguos en el turno de Zargon.",
+   "B": "El Prospector aguarda tras un rastrillo cerrado que solo cede con la Llave de Cobre. El héroe que la porte recibe la ficha del Prospector al liberarlo (entregando la llave). Si ese héroe cae, ambos regresan a sus puestos y dos nuevos Guerreros del Terror custodian la celda.",
+   "C": "Quien examine primero el cofre obtiene 800 monedas de oro para repartir, un pergamino arcano benigno (sin maldición) y la Llave de Cobre.",
+   "D": "Este estante solo contiene armas oxidadas e inservibles sin ningún valor."
+  },
+  "reglas_especiales": "Primera misión grupal (se permite contratar mercenarios). Los monstruos errantes surgen en parejas (2 Guerreros del Terror). Si el héroe que escolta al Prospector muere, habrá que rescatarlo otra vez con la Llave de Cobre.",
+  "cierre": "Tras abrirse paso entre ogros y guerreros del Terror, los cuatro héroes alcanzan la puerta de madera junto al anciano Prospector. Con el único conocedor del Lunarium a salvo, ya pueden preparar la incursión al laboratorio del alquimista."
+ },
+ "avisos": [
+  "Los monstruos errantes son 2 Guerreros del Terror; la app coloca 1 por defecto y el segundo se añade en mesa.",
+  "El rastrillo de la celda del Prospector (nota B) requiere la Llave de Cobre y la ficha de aliado se pasa en mesa; si su portador cae, vuelve a la celda con la llave y 2 nuevos Guerreros del Terror."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "maga_m04_el_prospector_elfico",
+  "resumen": "Primera incursión grupal en unas minas tomadas por el Terror. El grupo halla la Llave de Cobre, libera al Prospector Real y huye por la salida de madera.",
+  "fuente": {
+   "pdf": "LA MAGA DEL ESPEJO.pdf",
+   "paginas": "12"
+  }
+ }
+}

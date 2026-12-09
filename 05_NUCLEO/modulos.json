@@ -1,0 +1,260 @@
+{
+ "formato": "deshero_modulos",
+ "version": 1,
+ "app": {
+  "nombre": "HERO",
+  "version": "0.25.0"
+ },
+ "contratos": [
+  {
+   "id": "nucleo",
+   "version": 1,
+   "descripcion": "iniciar(raiz, opciones) -> app"
+  },
+  {
+   "id": "estado",
+   "version": 1,
+   "esquema": "estado_partida.schema.json",
+   "descripcion": "Estado serializable de la partida"
+  },
+  {
+   "id": "accion",
+   "version": 1,
+   "esquema": "accion.schema.json",
+   "descripcion": "Lo que se pide al motor"
+  },
+  {
+   "id": "evento",
+   "version": 1,
+   "esquema": "evento.schema.json",
+   "descripcion": "Lo que emite el motor"
+  },
+  {
+   "id": "paquete",
+   "version": 1,
+   "esquema": "paquete_mision.schema.json",
+   "descripcion": "Mision lista para jugar"
+  },
+  {
+   "id": "personaje",
+   "version": 1,
+   "esquema": "personaje.schema.json",
+   "descripcion": "Hoja del jugador"
+  },
+  {
+   "id": "hoja",
+   "version": 1,
+   "descripcion": "Pieza visual: la carta del personaje (montar)"
+  },
+  {
+   "id": "motor",
+   "version": 1,
+   "descripcion": "aplicar(estado, accion) -> {estado, eventos}"
+  },
+  {
+   "id": "dados",
+   "version": 1,
+   "descripcion": "Pieza visual: dibuja eventos tirada y recoge dados de la mesa"
+  },
+  {
+   "id": "mapa",
+   "version": 1,
+   "descripcion": "Pieza visual: tablero con niebla"
+  },
+  {
+   "id": "jugar",
+   "version": 1,
+   "descripcion": "Pieza visual: la pantalla de la partida (A7); iniciar(api), area=jugar, montar(raiz, ctx)"
+  },
+  {
+   "id": "campanas",
+   "version": 1,
+   "descripcion": "Campañas y héroe como cuenta (A8g); iniciar(api), area=campanas, montar(raiz, ctx)"
+  },
+  {
+   "id": "generar",
+   "version": 1,
+   "descripcion": "Generar una misión desde la app (A9a); iniciar(api), area=generar, montar(raiz, ctx), generarPaquete(peticion)"
+  },
+  {
+   "id": "basedatos",
+   "version": 1,
+   "descripcion": "Base de datos viva (A10): ver y añadir figuras, héroes, muebles, trampas, hechizos, equipo y losetas; iniciar(api), area=base_de_datos, montar(raiz, ctx)"
+  },
+  {
+   "id": "catalogos",
+   "version": 1,
+   "descripcion": "Catálogos VIVOS (A10b): catalogoExtracto() -> {catalogo:{id:entrada}} con el kit y lo que el usuario edita; mismo objeto siempre y refrescar() lo actualiza en sitio"
+  }
+ ],
+ "modulos": [
+  {
+   "id": "nucleo",
+   "ruta": "05_NUCLEO",
+   "version": "0.1.0",
+   "punto_entrada": "src/index.js",
+   "ayudas": "datos/ayudas.json",
+   "depende_de": [],
+   "cumple": [
+    {
+     "contrato": "nucleo",
+     "version": 1
+    }
+   ],
+   "descripcion": "El general: arranca, conecta, guarda, navega, PWA."
+  },
+  {
+   "id": "motor",
+   "ruta": "03_MOTOR",
+   "version": "0.1.0",
+   "punto_entrada": "index.js",
+   "depende_de": [],
+   "cumple": [
+    {
+     "contrato": "motor",
+     "version": 1
+    }
+   ],
+   "descripcion": "El motor del juego (A3a-A3d, motor@1). Antes: 05_NUCLEO/piezas_de_prueba/motor_falso, que queda como pieza de prueba del nucleo."
+  },
+  {
+   "id": "jugar_dados",
+   "ruta": "05_NUCLEO/piezas_de_prueba/dados_a",
+   "version": "0.1.0",
+   "punto_entrada": "index.js",
+   "depende_de": [],
+   "cumple": [
+    {
+     "contrato": "dados",
+     "version": 1
+    }
+   ],
+   "descripcion": "Pieza de prueba: dados A. Futura: 07_JUGAR/dados."
+  },
+  {
+   "id": "jugar_dados_v2",
+   "ruta": "05_NUCLEO/piezas_de_prueba/dados_b",
+   "version": "0.1.0",
+   "punto_entrada": "index.js",
+   "depende_de": [],
+   "cumple": [
+    {
+     "contrato": "dados",
+     "version": 1
+    }
+   ],
+   "activo": false,
+   "sustituye": "jugar_dados",
+   "descripcion": "Pieza de prueba: dados B. Poner activo a true (una linea) para sustituir a jugar_dados."
+  },
+  {
+   "id": "base_de_datos",
+   "ruta": "09_BASE_DE_DATOS",
+   "version": "0.1.0",
+   "punto_entrada": "index.js",
+   "ayudas": "datos/ayudas.json",
+   "depende_de": [],
+   "cumple": [
+    {
+     "contrato": "basedatos",
+     "version": 1
+    },
+    {
+     "contrato": "catalogos",
+     "version": 1
+    }
+   ],
+   "descripcion": "Base de datos viva (A10): catálogos del kit más lo que añade el usuario; formulario generado desde el esquema."
+  },
+  {
+   "id": "personajes",
+   "ruta": "06_PERSONAJES",
+   "version": "0.1.0",
+   "punto_entrada": "index.js",
+   "ayudas": "datos/ayudas.json",
+   "depende_de": [],
+   "cumple": [
+    {
+     "contrato": "personaje",
+     "version": 1
+    },
+    {
+     "contrato": "hoja",
+     "version": 1
+    }
+   ],
+   "descripcion": "Hoja digital del jugador (A6): carta, equipo, recálculo, archivo exportable."
+  },
+  {
+   "id": "jugar",
+   "ruta": "07_JUGAR",
+   "version": "0.1.0",
+   "punto_entrada": "index.js",
+   "ayudas": "datos/ayudas.json",
+   "depende_de": [
+    "motor",
+    "personajes"
+   ],
+   "cumple": [
+    {
+     "contrato": "jugar",
+     "version": 1
+    }
+   ],
+   "descripcion": "Jugar (A7): controlador de partida + pantalla con mapa, niebla, dados, Zargon y registro."
+  },
+  {
+   "id": "jugar_mapa",
+   "ruta": "07_JUGAR/mapa",
+   "version": "0.1.0",
+   "punto_entrada": "index.js",
+   "depende_de": [
+    "motor"
+   ],
+   "cumple": [
+    {
+     "contrato": "mapa",
+     "version": 1
+    }
+   ],
+   "activo": false,
+   "descripcion": "Marcador: tajo A7."
+  },
+  {
+   "id": "campanas",
+   "ruta": "12_CAMPANAS",
+   "version": "0.1.0",
+   "punto_entrada": "index.js",
+   "ayudas": "datos/ayudas.json",
+   "depende_de": [
+    "personajes",
+    "motor",
+    "jugar"
+   ],
+   "cumple": [
+    {
+     "contrato": "campanas",
+     "version": 1
+    }
+   ],
+   "descripcion": "Campañas (A8g): libro de campaña, héroes vinculados, avance y pueblo."
+  },
+  {
+   "id": "generar",
+   "ruta": "08_GENERAR",
+   "version": "0.1.0",
+   "punto_entrada": "index.js",
+   "ayudas": "datos/ayudas.json",
+   "depende_de": [
+    "jugar"
+   ],
+   "cumple": [
+    {
+     "contrato": "generar",
+     "version": 1
+    }
+   ],
+   "descripcion": "Generar una misión suelta desde la app (A9a): sorpréndeme y misión a mi gusto, vista previa y guardado."
+  }
+ ]
+}

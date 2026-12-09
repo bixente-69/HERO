@@ -1,0 +1,18 @@
+{
+  "hoja": "megaconjunta_fan_p745.jpg",
+  "cartas": [
+    {
+      "recorte": "megaconjunta_fan_p745_f1c1",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Espectro",
+      "cifras": {"movimiento": 8, "ataque": 3, "defensa": 3, "cuerpo": 1, "mente": 0},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "* Muerto viviente.\n* Etéreo.\n* Canalizar Terror. Hechizo. Lanza 1d6 y suma +1 por Espectro o Cultista. Con 4-5 la vícitima pierde 1PC. Con 6, pierde 2PC.",
+      "dudas": null
+    }
+  ]
+}

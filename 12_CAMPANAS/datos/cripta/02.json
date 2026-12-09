@@ -1,0 +1,235 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 2,
+  "ficha": "cripta_02",
+  "historia_id": "cripta_m02_la_fuga",
+  "titulo": "La Fuga",
+  "lugar": "La prisión de la ciudad ocupada",
+  "rol": "introduccion",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Asaltar el presidio urbano, localizar y liberar al erudito elfo Vander y escoltarlo vivo de regreso hasta la escalera del escondite.",
+    "donde": "D5"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "X2"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [],
+  "imagenes": {
+    "entrada": "escena.cripta.m02",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "orco",
+  "dificultad": "media",
+  "texto": {
+    "historia": "Al estudiar el pergamino recuperado, Brynn, Galaden, Kehli y Syrus descubren que sus runas están escritas en un élfico tan antiguo que nadie del grupo logra descifrarlo. Su amigo Vander, erudito en lenguas olvidadas, languidece preso en los calabozos de la ciudad tras robar víveres a la guarnición.",
+    "pergamino": "Al fin habéis podido examinar el mapa a resguardo y comprobáis que está redactado en un dialecto élfico perdido hace siglos. Solo un viejo conocido vuestro sabría interpretarlo, pero las tropas de Zargon lo apresaron acusado de sustraerles suministros. Debéis irrumpir en la cárcel urbana, rescatar a Vander y traerlo ileso de vuelta al refugio para averiguar adónde conduce realmente este pergamino.",
+    "notas": {
+      "A": "El grupo parte desde la casilla de la escalera en su escondite subterráneo.",
+      "B": "Al registrar la habitación, el primer héroe sorprende en el armario a un ratoncillo intentando abrir una lata de galletas. Si acepta ayudarle a comer una, se coloca una miniatura de rata y el animal revela por telepatía que es un familiar de mago: en una misión posterior podrá soltarse ante cualquier puerta cerrada para descubrir qué monstruos y muebles aguardan detrás antes de partir.",
+      "C": "El armero está repleto de filos cortos herrumbrosos y garrotes toscos de los goblins; nada merece aprovecharse.",
+      "D": "Quien busque primero tesoro en esta estancia hallará dos Pociones curativas capaces de sanar hasta 4 Puntos de Cuerpo cada una.",
+      "E": "En las cenizas de la chimenea aparece un dedo óseo calcinado con una sortija que conserva una carga del hechizo Fuego de Ira. Tras lanzarse, el anillo pierde para siempre su poder.",
+      "X": "En esta celda retiene la guardia del Terror a Vander. El primer héroe que se acerque podrá liberarlo: el elfo herido conserva 2 Puntos de Cuerpo, defiende con 2 dados, no puede atacar y se mueve tirando 1 dado rojo tras el turno de quien lo liberó. Además, el primer registro en la sala revela una ballesta."
+    },
+    "reglas_especiales": "Vander carece de ataque, posee 2 Puntos de Cuerpo y defiende con 2 dados de combate. Después de que quien lo liberó complete su turno normal, lanza 1 dado rojo para desplazar al elfo herido. Todos los héroes vivos y Vander deben regresar a la escalera del escondite.",
+    "cierre": "Aunque magullado y sin fuerzas, Vander consigue cruzar el umbral del refugio sostenido por sus compañeros. Al calor de las velas despliega el viejo pergamino y traduce las runas élficas que señalan el camino hacia el Pantano de las Penas."
+  },
+  "resumen": "Incursión de rescate en la prisión de la ciudad ocupada para liberar al erudito Vander y escoltarlo sano y salvo hasta el escondite.",
+  "pendientes": [
+    "Escolta física de Vander en el tablero (sala X, D5): 2 Puntos de Cuerpo, 2 dados de defensa, sin ataque, mueve 1 dado rojo tras el turno de quien lo liberó; debe sobrevivir y llegar a la escalera.",
+    "Familiar de mago (sala B, T4): si el héroe le da una galleta, en una misión futura puede soltar la rata ante una puerta cerrada para revelar monstruos y muebles ocultos antes de abrirla (un solo uso).",
+    "Anillo con hechizo Fuego de Ira (sala E, C14): su único uso inflige 1 Punto de Cuerpo a un monstruo salvo que saque 5 o 6 en 1 dado rojo."
+  ],
+  "momentos": [
+    {
+      "id": "m02_inicio_refugio",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Rumbo al presidio",
+      "texto": "Dejáis el mapa sobre la mesa del escondite y subís hacia las galerías de la prisión. Conviene actuar con rapidez: la guardia del Terror no tardará en notar vuestra irrupción.",
+      "mesa": null,
+      "imagen": "escena.cripta.consejo",
+      "efectos": []
+    },
+    {
+      "id": "m02_raton_armario",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T4"
+        ]
+      },
+      "repite": false,
+      "titulo": "Un pequeño aliado",
+      "texto": "Entre las tablas del armario un ratón pugna con una lata de galletas. Si le ayudáis, una voz diminuta resuena en vuestras mentes: es el familiar de un mago dispuesto a espiar tras una puerta.",
+      "mesa": "Si decides ayudarle con la galleta, coloca una miniatura de rata. Podrás soltarla una sola vez ante una puerta cerrada de otra misión para ver qué hay dentro.",
+      "imagen": "escena.cripta.raton",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "familiar_de_mago"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02_armero_oxidado",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "S8"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hierros inservibles",
+      "texto": "El armero solo guarda espadas cortas comidas por el óxido y garrotes astillados de manufactura goblin. No hay ni una pieza útil entre la chatarra.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m02_pociones_prision",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "V18"
+        ]
+      },
+      "repite": false,
+      "titulo": "Botica olvidada",
+      "texto": "Ocultos tras los soportes de armas encontráis dos viales de cristal intactos. Su cálido brillo carmesí promete aliviar las heridas del combate.",
+      "mesa": "Cada Poción curativa restaura hasta 4 Puntos de Cuerpo perdidos.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_curativa",
+            "pocion_curativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02_anillo_chimenea",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "C14"
+        ]
+      },
+      "repite": false,
+      "titulo": "Sortija entre las cenizas",
+      "texto": "Al remover el hollín de la chimenea palpáis unos huesos calcinados. En el dedo huesudo aún reluce un anillo cargado de magia ígnea.",
+      "mesa": "El anillo almacena un único uso del hechizo Fuego de Ira (1 punto de daño salvo 5 o 6 con 1 dado rojo); tras usarlo pierde su magia.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "dedo_con_anillo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02_guardias_celda",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "M6",
+          "N6",
+          "D7"
+        ]
+      },
+      "repite": false,
+      "titulo": "La guardia del Terror",
+      "texto": "Los pasos pesados de la guardia resuenan frente a los barrotes. Guerreros de armadura negra custodian los accesos a la celda donde retienen a vuestro amigo.",
+      "mesa": null,
+      "imagen": "escena.cripta.guerrero_terror",
+      "efectos": []
+    },
+    {
+      "id": "m02_liberar_vander",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "C5",
+          "D5",
+          "E5",
+          "C6",
+          "D6",
+          "E6"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Vander ha sido liberado!",
+      "texto": "Descorrido el cerrojo, ayudáis al erudito elfo a ponerse en pie. Está débil y no podrá empuñar armas, pero os guiará si lográis devolverlo vivo hasta la escalera del refugio.",
+      "mesa": "Colocad una figura para Vander (2 PC, 2 dados defensa, sin ataque). Quien lo liberó mueve al elfo con 1 dado rojo tras su turno. Escoltadlo hasta la escalera.",
+      "imagen": "escena.cripta.m02",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    },
+    {
+      "id": "m02_ballesta_celda",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "D5"
+        ]
+      },
+      "repite": false,
+      "titulo": "Arma confiscada",
+      "texto": "En un rincón de la celda de Vander halláis una sólida ballesta confiscada por los carceleros, lista para disparar con precisión a distancia.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "ballesta"
+          ]
+        }
+      ]
+    }
+  ],
+  "fuente": {
+    "pdf": "12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF",
+    "paginas": "5"
+  }
+}

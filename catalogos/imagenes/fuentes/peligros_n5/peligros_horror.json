@@ -1,0 +1,1028 @@
+{
+  "peligros": [
+    {
+      "nombre_en_libro": "Cornisa de Hielo",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "saliente de hielo"
+      ],
+      "misiones": [
+        "M04",
+        "M06",
+        "M08"
+      ],
+      "paginas": "p04, p12, p14, p16",
+      "tipo_propuesto": "terreno",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cuando un héroe entra por una puerta a su primera casilla en esta sala, y al inicio de cualquier turno mientras permanezca en la habitación.",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": true,
+        "regla_dano": "1 punto corporal de daño al sacar un escudo negro en 1 dado de combate; si a continuación saca un segundo escudo negro se precipita en la grieta y desaparece para siempre. Con cualquier otro resultado vuelve a la casilla donde entró a la sala y su turno termina."
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Permanece en el tablero (es una ficha de sala que cubre la habitación).",
+      "reglas": [
+        "Al entrar por una puerta a la primera casilla de la sala, el héroe tira 1 dado de combate.",
+        "Con calavera o escudo blanco está a salvo y continúa moviéndose.",
+        "Con escudo negro comienza a caer y sufre 1 punto corporal de daño.",
+        "Tras sufrir el daño, tira inmediatamente otro dado de combate: si sale otro escudo negro se precipita en la grieta y desaparece para siempre.",
+        "Cualquier otro resultado en la segunda tirada devuelve al héroe a la casilla donde entró y su turno termina.",
+        "Al inicio de cualquier turno, si un héroe está en la habitación, debe repetir la tirada para determinar si cae en la grieta."
+      ],
+      "cita": "Esta resbaladiza Cornisa rodea una profunda grieta en la",
+      "notas": "Ficha de cartón de habitación grande que rodea una grieta profunda. Las notas de M06 y M08 remiten a las reglas de la M04 (letra E). Solo afecta a los héroes."
+    },
+    {
+      "nombre_en_libro": "Trampa de Estalactita",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "Estalactita"
+      ],
+      "misiones": [
+        "Reglas"
+      ],
+      "paginas": "p07",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Cuando el primer héroe se desplaza a la casilla de la trampa sin haberla buscado y desarmado previamente.",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Causa 1 punto de daño corporal al primer héroe que se desplace a la casilla."
+      },
+      "desactivable": "Se puede buscar y desarmar como una trampa normal.",
+      "saltable": "desconocido",
+      "queda_en_tablero": "Nada (no tiene ficha física; solo afecta al primer héroe y luego se agota).",
+      "reglas": [
+        "No tiene ficha física en el tablero.",
+        "Cuelga del techo de las cavernas heladas.",
+        "A menos que se busque y desarme, cae sobre el primer héroe que entre a la casilla.",
+        "Causa 1 punto de daño corporal.",
+        "Los monstruos no pueden activar las trampas de estalactita."
+      ],
+      "cita": "Estalactita cae sobre el primer Héroe que se desplace a la",
+      "notas": "Trampa de un solo uso que afecta únicamente al primer héroe. Los monstruos no la activan. Conceptualmente análoga a la trampa de lanza pero con 1 PC fijo."
+    },
+    {
+      "nombre_en_libro": "Trampa de Hacha Oscilante",
+      "de_la_lista": true,
+      "variantes_de_nombre": [],
+      "misiones": [
+        "Reglas"
+      ],
+      "paginas": "p07",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Cuando un héroe se mueve a esta casilla.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": 2,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "El héroe debe tirar 2 dados de combate y pierde 1 punto corporal por cada calavera que saque. No puede tirar dados de defensa."
+      },
+      "desactivable": "Puede ser buscada y desarmada.",
+      "saltable": "desconocido",
+      "queda_en_tablero": "Permanece activa en la casilla afectando a todos los héroes que la pisen hasta que sea desarmada (no tiene ficha física).",
+      "reglas": [
+        "No tiene ficha física.",
+        "Un enorme hacha sale de un compartimento oculto del techo.",
+        "El héroe tira 2 dados de combate y pierde 1 punto corporal por cada calavera.",
+        "El héroe no puede tirar dados de defensa.",
+        "Puede ser buscada y desarmada.",
+        "Hasta que no sea desarmada, afecta a todos los héroes que pisen la casilla.",
+        "Los monstruos no pueden activar las trampas de hacha oscilante."
+      ],
+      "cita": "Defensa. Una Trampa de Hacha Oscilante puede ser buscada y",
+      "notas": "Trampa continua en techo: permanece activa tras saltar y sigue dañando a todo héroe que entre hasta ser desarmada. Los monstruos no la activan."
+    },
+    {
+      "nombre_en_libro": "Tobogán de Hielo",
+      "de_la_lista": true,
+      "variantes_de_nombre": [],
+      "misiones": [
+        "Reglas"
+      ],
+      "paginas": "p03",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Cuando un héroe pisa la primera casilla del tobogán.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": 1,
+        "defensa_permitida": false,
+        "termina_turno": true,
+        "regla_dano": "Tira 1 dado de combate y pierde 1 punto corporal si saca un escudo blanco."
+      },
+      "desactivable": "No (está oculto y no puede ser encontrado ni desarmado como una trampa).",
+      "saltable": "No",
+      "queda_en_tablero": "Se coloca la ficha en el tablero al pisar la primera casilla y permanece allí.",
+      "reglas": [
+        "No se coloca la ficha en el tablero hasta que un héroe pise la primera casilla.",
+        "El héroe es arrastrado inmediatamente en la dirección indicada por la flecha hasta la última casilla del tobogán.",
+        "Más de un héroe puede ocupar la casilla de salida.",
+        "Termina el turno del héroe inmediatamente.",
+        "Está oculto y no puede ser encontrado ni desarmado.",
+        "Al deslizarse, tira 1 dado de combate y pierde 1 punto corporal si saca un escudo blanco.",
+        "Los monstruos no pueden moverse a las casillas del tobogán de hielo.",
+        "Los héroes no pueden moverse por el tobogán en la dirección opuesta a la indicada."
+      ],
+      "cita": "El Tobogán está oculto y no puede ser encontrado ni desarmado",
+      "notas": "Ficha de cartón alargada. Indetectable e indesarmable. Arrastra hasta la última casilla y termina el turno. Los monstruos no pueden entrar en sus casillas."
+    },
+    {
+      "nombre_en_libro": "Hielo Resbaladizo",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "Casilla de Hielo Resbaladizo",
+        "Ficha de Hielo Resbaladizo"
+      ],
+      "misiones": [
+        "Reglas"
+      ],
+      "paginas": "p03",
+      "tipo_propuesto": "terreno",
+      "ambito": "casilla",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Siempre que un héroe se mueva a una casilla de hielo resbaladizo (la ficha se coloca cuando un héroe la pisa por primera vez).",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": 1,
+        "defensa_permitida": false,
+        "termina_turno": true,
+        "regla_dano": "sin dano; con un escudo blanco en 1 dado de combate, el héroe cae, su turno termina inmediatamente y no puede realizar acciones ni defenderse de ataques hasta su siguiente turno."
+      },
+      "desactivable": "No (no se puede encontrar buscando ni se puede desactivar).",
+      "saltable": "Sí, una vez colocada en el tablero de juego se puede saltar como si fuera un foso.",
+      "queda_en_tablero": "Se coloca la ficha de hielo resbaladizo en la casilla y permanece en el tablero.",
+      "reglas": [
+        "No se coloca la ficha hasta que un héroe pisa la casilla correspondiente.",
+        "Cada vez que un héroe entra en la casilla, tira 1 dado de combate.",
+        "Si sale un escudo blanco, el héroe cae y su turno termina inmediatamente.",
+        "Un héroe caído no puede realizar ninguna acción ni defenderse de los ataques hasta su siguiente turno.",
+        "Con cualquier otro resultado puede continuar moviéndose si le quedan movimientos.",
+        "Los monstruos no se ven afectados por el hielo resbaladizo.",
+        "No se puede encontrar buscando ni se puede desactivar.",
+        "Una vez colocada en el tablero, se puede saltar como si fuera un foso.",
+        "El artefacto Raquetas de Nieve de Velocidad anula los efectos del hielo resbaladizo."
+      ],
+      "cita": "1 Dado de Combate. Si sale un Escudo Blanco, el Héroe cae y su",
+      "notas": "Ficha de cartón 1x1. No daña puntos corporales directamente pero derriba al héroe, finaliza su turno y lo deja completamente indefenso ante ataques hasta su próximo turno. Los monstruos lo ignoran."
+    },
+    {
+      "nombre_en_libro": "Hielo Mágico",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "fichas de Hielo Mágico",
+        "Hielo Mágico Bloques"
+      ],
+      "misiones": [
+        "Reglas"
+      ],
+      "paginas": "p03, p19",
+      "tipo_propuesto": "terreno",
+      "ambito": "casilla",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Se colocan en el tablero cuando se lanza el pergamino de hechizo Puente de Hielo o el hechizo de Terror Muro de Hielo.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Permanece en el tablero formando un puente permanente o muro de hielo.",
+      "reglas": [
+        "Fichas especiales de cartón.",
+        "Se utilizan con el pergamino de hechizo Puente de Hielo y el hechizo de Terror Muro de Hielo.",
+        "Con Puente de Hielo crea un puente permanente que permite a los héroes cruzar cualquier foso, trampa, abismo, grieta o casilla helada."
+      ],
+      "cita": "Puente de Hielo y el Hechizo de Terror Muro de Hielo.",
+      "notas": "Fichas físicas de cartón utilizadas como componentes mágicos para crear pasos o bloqueos en el tablero."
+    },
+    {
+      "nombre_en_libro": "Túneles de Hielo",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "Túnel de Hielo",
+        "entradas de Túnel"
+      ],
+      "misiones": [
+        "M02",
+        "M05",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "paginas": "p03, p10, p13, p16, p17, p18",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "casilla",
+      "parecido_a_id": "peligro_tuneles_helados",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cualquier héroe o monstruo que caiga o entre en una de las entradas de túnel.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": true,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "desconocido",
+      "queda_en_tablero": "Permanece en el tablero conectando permanentemente las dos habitaciones.",
+      "reglas": [
+        "Un par de entradas de túnel conectan dos habitaciones a través de un túnel invisible.",
+        "Cualquier héroe o monstruo que caiga en una de las entradas se desplaza inmediatamente a la otra entrada conectada.",
+        "Después de pasar de una entrada a la otra, el turno del héroe o del monstruo ha terminado.",
+        "Afecta por igual a héroes y a monstruos."
+      ],
+      "cita": "Cualquier Héroe o Monstruo que caiga en una de estas entradas",
+      "notas": "Fichas de cartón emparejadas con letras idénticas. Teletransportan a la casilla comunicada y terminan inmediatamente el turno. Afecta a figuras amigas y enemigas."
+    },
+    {
+      "nombre_en_libro": "Trampa de Monstruo Errante",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "Trampas de Monstruo Errante"
+      ],
+      "misiones": [
+        "Reglas"
+      ],
+      "paginas": "p06, p07",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": "trampa_monstruo_errante",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Cuando un héroe se mueve a una casilla con el símbolo de trampa de monstruo errante.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": true,
+        "termina_turno": false,
+        "regla_dano": "sin dano; aparecen inmediatamente los monstruos errantes de la misión y atacan al héroe, quien se defiende."
+      },
+      "desactivable": "No (están tan ocultas que los héroes no pueden detectarlas al buscar trampas).",
+      "saltable": "No",
+      "queda_en_tablero": "Nada (no tiene ficha física; una vez activada se ignora).",
+      "reglas": [
+        "No tiene ficha física.",
+        "Al pisar la casilla, el héroe debe detenerse inmediatamente.",
+        "Aparecen los monstruos listados como monstruos errantes de la misión en casillas adyacentes o tan cerca como sea posible.",
+        "Los monstruos atacan inmediatamente y el héroe se defiende.",
+        "Si el héroe no ha realizado acción en ese turno, puede realizarla después de defenderse; si ya actuó, el turno termina.",
+        "Cada trampa solo se activa una vez; luego se ignora.",
+        "Los monstruos no pueden activarla.",
+        "Los héroes no pueden detectarla al buscar trampas."
+      ],
+      "cita": "Errante solo puede activarse una vez; luego, puede ignorarse.",
+      "notas": "Trampa indetectable de un solo uso que genera una emboscada con ataque inmediato del monstruo errante de la misión. Los monstruos no la activan."
+    },
+    {
+      "nombre_en_libro": "Río Helado",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "arroyos subterráneos"
+      ],
+      "misiones": [
+        "Reglas"
+      ],
+      "paginas": "p05",
+      "tipo_propuesto": "terreno",
+      "ambito": "casilla",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cada vez que un héroe entra en una casilla de río helado, o gasta movimiento en ella.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": 1,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Pierde 1 punto corporal por el frío si saca un escudo blanco en 1 dado de combate."
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Permanece en el tablero (es una ficha de terreno permanente).",
+      "reglas": [
+        "Cada casilla de río helado cuenta como 2 casillas de movimiento.",
+        "Cada vez que un héroe entra en una casilla de río helado, tira 1 dado de combate.",
+        "Pierde 1 punto corporal por el frío si saca un escudo blanco.",
+        "Los monstruos no sufren limitaciones de movimiento ni daños por el río helado.",
+        "El Anillo de Calidez y el Brazalete de Hielo otorgan inmunidad a sus efectos y daño."
+      ],
+      "cita": "en una casilla de Río Helado, tira 1 Dado de Combate.",
+      "notas": "Ficha de cartón alargada. Ralentiza el movimiento (cuesta doble) y daña a los héroes por frío. Los monstruos son completamente inmunes."
+    },
+    {
+      "nombre_en_libro": "Bóveda de Hielo",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Habitación de la Bóveda de Hielo"
+      ],
+      "misiones": [
+        "M06",
+        "M07",
+        "M09"
+      ],
+      "paginas": "p05, p14, p15, p17",
+      "tipo_propuesto": "terreno",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Por cada turno en el que un héroe entre o permanezca en esta habitación.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": 1,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "El héroe tira 1 dado de combate y pierde 1 punto corporal si saca una calavera."
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Permanece en el tablero (es una ficha de sala permanente).",
+      "reglas": [
+        "Esta gélida habitación absorbe el calor de los héroes.",
+        "Por cada turno que un héroe entre o permanezca en la habitación, tira 1 dado de combate.",
+        "Pierde 1 punto corporal si saca una calavera.",
+        "Los monstruos no se ven afectados por el efecto gélido de esta habitación.",
+        "El Anillo de Calidez y el Brazalete de Hielo otorgan inmunidad a su daño."
+      ],
+      "cita": "Por cada turno en el que un Héroe entre o permanezca",
+      "notas": "Ficha de cartón de sala con frío ambiental letal. Daña continuamente turno a turno a cualquier héroe en su interior salvo si posee artefactos térmicos."
+    },
+    {
+      "nombre_en_libro": "Habitación de Niebla Viviente",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Habitación de la Niebla Viviente"
+      ],
+      "misiones": [
+        "M07",
+        "M09"
+      ],
+      "paginas": "p05, p15, p17",
+      "tipo_propuesto": "terreno",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cada vez que un héroe ataca a un monstruo dentro de la habitación.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano; si saca un escudo negro o una calavera en 1 dado de combate el héroe ataca a la niebla y pierde su ataque."
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Permanece en el tablero (es una ficha de sala permanente).",
+      "reglas": [
+        "Habitación impregnada de niebla movediza e ilusiones.",
+        "Cada vez que un héroe ataca a un monstruo, tira primero 1 dado de combate.",
+        "Si saca escudo negro o calavera, se confunde, ataca a la niebla y pierde su ataque.",
+        "Solo con escudo blanco enfrenta a un monstruo real y realiza su ataque normal.",
+        "Los monstruos siempre ven a los héroes y atacan con normalidad."
+      ],
+      "cita": "ataca a un Monstruo, tira primero un Dado de Combate",
+      "notas": "Ficha de cartón de sala con efecto ilusorio continuo. Los monstruos ven siempre sin penalización."
+    },
+    {
+      "nombre_en_libro": "Habitación del Abismo Insondable",
+      "de_la_lista": false,
+      "variantes_de_nombre": [],
+      "misiones": [
+        "Reglas"
+      ],
+      "paginas": "p05",
+      "tipo_propuesto": "terreno",
+      "ambito": "sala",
+      "parecido_a_id": "trampa_foso",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Al intentar saltar la grieta que divide la habitación o caer en ella.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": true,
+        "regla_dano": "Muerte definitiva; cualquier héroe que caiga en la grieta se perderá para siempre."
+      },
+      "desactivable": "No",
+      "saltable": "Se puede saltar como un pozo (foso).",
+      "queda_en_tablero": "Permanece en el tablero (ficha de sala permanente).",
+      "reglas": [
+        "Ficha de habitación dividida por una profunda grieta.",
+        "La grieta se puede saltar como un pozo.",
+        "Cualquier héroe que caiga en ella se perderá para siempre."
+      ],
+      "cita": "La grieta que divide esta Habitación se puede saltar",
+      "notas": "Ficha de sala. A diferencia del foso estándar de HeroQuest que causa 1 PC de daño, la caída en este abismo supone la pérdida permanente e irrecuperable del héroe."
+    },
+    {
+      "nombre_en_libro": "Habitación de la Cripta Congelada",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Cripta Congelada"
+      ],
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p05, p13",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "sala",
+      "parecido_a_id": "trampa_bloque_de_hielo",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cuando un héroe abre la puerta correspondiente (puerta C en la Misión 5).",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": true,
+        "termina_turno": false,
+        "regla_dano": "sin dano; el hielo que cubre al monstruo se agrieta y salta para atacar en el turno de Zargon."
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Permanece en el tablero; las casillas con imágenes de monstruos se consideran espacios vacíos una vez que salen.",
+      "reglas": [
+        "Los sirvientes del Horror Congelado están encerrados en un grueso hielo dentro de esta habitación.",
+        "Se liberan cuando un héroe abre la puerta correspondiente.",
+        "Al abrir la puerta, el hielo se agrieta y el monstruo salta para atacar en el turno de Zargon.",
+        "Las casillas con imágenes de monstruos se consideran espacios vacíos una vez que salen de ellas."
+      ],
+      "cita": "Los monstruosos sirvientes del Horror Congelado están",
+      "notas": "Ficha de cartón de sala con monstruos atrapados en hielo impreso en las casillas. Se descongelan al abrir la puerta."
+    },
+    {
+      "nombre_en_libro": "Puertas que se cierran y desaparecen",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Puertas marcadas como 'B'"
+      ],
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p13",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": "trampa_sala_sellada",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "En cuanto todos los héroes entren en esta habitación.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Las puertas se retiran del tablero de juego; no aparece la puerta C hasta que B hayan desaparecido.",
+      "reglas": [
+        "En cuanto todos los héroes entran en la habitación, las dos puertas marcadas como B se cierran y desaparecen.",
+        "Se retiran las puertas del tablero de juego.",
+        "La puerta C no aparece en el tablero hasta que las puertas B hayan desaparecido."
+      ],
+      "cita": "las dos Puertas marcadas como \"B\" se cierran y",
+      "notas": "Mecanismo de trampa de sala sellada en Misión 5 (nota B). Encierra al grupo completo y da paso a la aparición de la puerta de la Cripta Congelada."
+    },
+    {
+      "nombre_en_libro": "Cofre con Trampa con una Aguja Envenenada (Misión 3)",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Trampa con una Aguja Envenenada"
+      ],
+      "misiones": [
+        "M03"
+      ],
+      "paginas": "p11",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": "trampa_cofre_proyectil",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Si el héroe busca tesoros antes de desactivar la trampa.",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "El héroe pierde 1 punto corporal."
+      },
+      "desactivable": "Se desactiva buscando y desarmando trampas antes de buscar tesoros.",
+      "saltable": "No",
+      "queda_en_tablero": "El cofre permanece en la habitación (contiene 150 monedas de oro).",
+      "reglas": [
+        "Cofre con trampa de aguja envenenada.",
+        "Si el Bárbaro busca tesoros antes de desactivar la trampa, pierde 1 punto corporal.",
+        "El cofre contiene ciento cincuenta monedas de oro."
+      ],
+      "cita": "D.  Este Cofre tiene una Trampa con una Aguja Envenenada.",
+      "notas": "Variante de cofre con trampa en Misión 3 (nota D) con daño fijado en 1 PC."
+    },
+    {
+      "nombre_en_libro": "Cofre con Trampa Explosiva (Misión 4)",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Trampa Explosiva"
+      ],
+      "misiones": [
+        "M04"
+      ],
+      "paginas": "p12",
+      "tipo_propuesto": "trampa",
+      "ambito": "sala",
+      "parecido_a_id": "trampa_cofre_mobiliario",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Si un héroe busca tesoros antes de desactivar la trampa.",
+      "dano": {
+        "pc_fijo": 2,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Todos los héroes en la habitación pierden 2 puntos corporales."
+      },
+      "desactivable": "Se desactiva buscando y desarmando trampas antes de buscar tesoros.",
+      "saltable": "No",
+      "queda_en_tablero": "El cofre permanece en la habitación (contiene 600 monedas de oro).",
+      "reglas": [
+        "Cofre con trampa explosiva.",
+        "Si un héroe busca tesoros antes de desactivar la trampa, todos los héroes en la habitación pierden 2 puntos corporales.",
+        "El cofre contiene 600 monedas de oro."
+      ],
+      "cita": "Tesoros antes de desactivar la Trampa, todos los Héroes en la",
+      "notas": "Trampa explosiva en cofre de área en Misión 4 (nota D). Daña a todos los héroes presentes en la sala con 2 PC sin tirada de defensa."
+    },
+    {
+      "nombre_en_libro": "Cofre con Trampa con gas tóxico (Misión 6)",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Trampa con gas tóxico"
+      ],
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p14",
+      "tipo_propuesto": "trampa",
+      "ambito": "sala",
+      "parecido_a_id": "trampa_cofre_gas",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Si un héroe busca tesoros antes de desactivar la trampa.",
+      "dano": {
+        "pc_fijo": 2,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Todos los héroes de la habitación pierden 2 puntos corporales."
+      },
+      "desactivable": "Se desactiva buscando y desarmando trampas antes de buscar tesoros.",
+      "saltable": "No",
+      "queda_en_tablero": "El cofre permanece en la habitación (está vacío).",
+      "reglas": [
+        "Cofre situado en una Bóveda de Hielo.",
+        "Tiene una trampa con gas tóxico.",
+        "Si un héroe busca tesoros antes de desactivar la trampa, todos los héroes de la habitación pierden 2 puntos corporales.",
+        "El cofre está vacío."
+      ],
+      "cita": "la Trampa, todos los Héroes de la Habitación pierden 2",
+      "notas": "Variante de cofre con gas tóxico en Misión 6 (nota F) con daño de 2 PC a todos los héroes de la habitación."
+    },
+    {
+      "nombre_en_libro": "Cofre con Trampa con una Aguja Envenenada (2 PC)",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Trampa con una Aguja Envenenada"
+      ],
+      "misiones": [
+        "M08",
+        "M10"
+      ],
+      "paginas": "p16, p18",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": "trampa_cofre_proyectil",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Si un héroe busca tesoros antes de desactivar la trampa.",
+      "dano": {
+        "pc_fijo": 2,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Ese héroe pierde 2 puntos corporales."
+      },
+      "desactivable": "Se desactiva buscando y desarmando trampas antes de buscar tesoros.",
+      "saltable": "No",
+      "queda_en_tablero": "El cofre permanece en la casilla (contiene botín según la misión).",
+      "reglas": [
+        "Cofre con trampa de aguja envenenada.",
+        "Si un héroe busca tesoros antes de desactivar la trampa, pierde 2 puntos corporales.",
+        "En M08 (nota C) contiene 200 monedas de oro y 2 pociones curativas.",
+        "En M10 (nota M) contiene la Llave de Cristal y 1 poción curativa."
+      ],
+      "cita": "Si un Héroe busca Tesoros antes de desactivar la",
+      "notas": "Variante más dañina de la trampa de aguja envenenada (2 PC en vez de 1 PC) presente en Misiones 8 y 10."
+    },
+    {
+      "nombre_en_libro": "Explosión del Cetro de la Majestad Glacial",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Cetro de la Majestad Glacial"
+      ],
+      "misiones": [
+        "M08"
+      ],
+      "paginas": "p16",
+      "tipo_propuesto": "regla_de_mision",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Cuando un héroe situado junto al cetro lo ataca y saca al menos una calavera en el dado de combate.",
+      "dano": {
+        "pc_fijo": 2,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Inflige 2 puntos corporales de daño a todos en la habitación cuando se destruye."
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "El cetro se destruye y desaparece tras la explosión.",
+      "reglas": [
+        "El cetro está congelado en la pared en la esquina superior derecha y no puede moverse ni usarse.",
+        "Para destruirlo, un héroe debe situarse junto a él, atacarlo y sacar al menos una calavera en el dado de combate.",
+        "El cetro explota cuando se destruye.",
+        "Inflige 2 puntos corporales de daño a todos en la habitación.",
+        "Zargon no debe decir esto a los héroes hasta que ocurra."
+      ],
+      "cita": "una Calavera en el Dado de Combate. El Cetro explota",
+      "notas": "Evento letal al destruir el artefacto de misión en la Sala del Cetro (M08, nota G). Daño inevitable a todos los presentes."
+    },
+    {
+      "nombre_en_libro": "Cofre con Trampa de Cerrojo Explosivo (Misión 9)",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Trampa de Cerrojo Explosivo"
+      ],
+      "misiones": [
+        "M09"
+      ],
+      "paginas": "p17",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": "trampa_cofre_mobiliario",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Si un héroe busca tesoros antes de desactivar la trampa.",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Ese héroe pierde 1 punto corporal."
+      },
+      "desactivable": "Se desactiva buscando y desarmando trampas antes de buscar tesoros.",
+      "saltable": "No",
+      "queda_en_tablero": "El cofre permanece en la habitación (contiene 400 monedas de oro y 2 pociones curativas).",
+      "reglas": [
+        "Cofre situado en la Bóveda de Hielo de la Misión 9.",
+        "Tiene una trampa de cerrojo explosivo.",
+        "Si un héroe busca tesoros antes de desactivarla, pierde 1 punto corporal.",
+        "Contiene 400 monedas de oro y 2 pociones curativas."
+      ],
+      "cita": "Trampa de Cerrojo Explosivo. Si un Héroe busca Tesoros",
+      "notas": "Variante de cofre con trampa en Misión 9 (nota D). Daña individualmente al buscador con 1 PC."
+    },
+    {
+      "nombre_en_libro": "Puerta de la Habitación de la Sede del Poder",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Puerta de la Sede del Poder"
+      ],
+      "misiones": [
+        "M09"
+      ],
+      "paginas": "p05, p17",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": "mecanismo_puerta_falsa",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cuando un héroe intenta abrirla sin la Llave de Cristal.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "Se abre colocándose junto a ella con la Llave de Cristal.",
+      "saltable": "No",
+      "queda_en_tablero": "Permanece cerrada en el tablero hasta que se utiliza la Llave de Cristal para abrirla.",
+      "reglas": [
+        "La puerta no se abrirá hasta que un héroe con la Llave de Cristal se coloque junto a ella y la abra.",
+        "Bloquea el acceso a la cámara donde espera el Horror Congelado."
+      ],
+      "cita": "abrirá hasta que un Héroe con la Llave de Cristal se",
+      "notas": "Puerta protegida por cerradura mágica especial. Requiere recuperar la Llave de Cristal en las Catacumbas (M10)."
+    },
+    {
+      "nombre_en_libro": "Habitación Enjaulada",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "jaula cerrada"
+      ],
+      "misiones": [
+        "M04"
+      ],
+      "paginas": "p05, p12",
+      "tipo_propuesto": "regla_de_mision",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Cuando un héroe anuncia que va a liberar al Gremlin de Hielo y se mueve junto a la jaula.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano; el Gremlin liberado roba inmediatamente un objeto al héroe y escapa por un agujero en el suelo."
+      },
+      "desactivable": "No liberando al Gremlin de Hielo.",
+      "saltable": "No",
+      "queda_en_tablero": "La jaula queda vacía en el tablero y la figura del Gremlin se retira.",
+      "reglas": [
+        "Jaula cerrada en el centro de la habitación con un Gremlin de Hielo dentro suplicando liberación.",
+        "Si un héroe anuncia que va a liberarlo y se mueve junto a la jaula, ésta se abre.",
+        "El Gremlin salta y roba un objeto al héroe (a elección del Gremlin, excluyendo armadura o escudo en uso, y arma empuñada).",
+        "El objeto robado se tacha de la hoja de personaje.",
+        "El Gremlin desaparece inmediatamente por un agujero en el suelo y se retira su figura del tablero."
+      ],
+      "cita": "junto a la jaula, ésta se abre. El Gremlin de Hielo salta y roba un",
+      "notas": "Ficha de sala con jaula trampa/evento en M04 (nota B). Trampa narrativa donde liberar al prisionero causa la pérdida de un objeto valioso."
+    },
+    {
+      "nombre_en_libro": "Escalera de Caracol de Transición (Misiones 9 y 10)",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Escalera de Caracol"
+      ],
+      "misiones": [
+        "M09",
+        "M10"
+      ],
+      "paginas": "p17, p18",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "casilla",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cuando los héroes se mueven hacia la escalera para cambiar de misión en la misión doble.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": true,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Se reinicia el tablero de juego para la otra misión sin restaurar puntos corporales ni mentales.",
+      "reglas": [
+        "Conecta la habitación A de la Misión 9 con la habitación G de la Misión 10.",
+        "Al moverse a la escalera, se retira la figura del héroe del tablero.",
+        "Los héroes no pueden entrar en la siguiente misión hasta que todos hayan entrado en la escalera.",
+        "Una vez que todos los héroes han subido, se retira la configuración del tablero y se reinicia para la otra misión.",
+        "Los puntos corporales y mentales no se restauran al cambiar entre misiones.",
+        "Los monstruos eliminados previamente no vuelven a aparecer."
+      ],
+      "cita": "ese Héroe del Tablero. Dile a los jugadores que no",
+      "notas": "Mecanismo de transición entre las dos fases de la misión doble (M09 y M10). Requiere reunir a todos los héroes y preserva el daño acumulado."
+    }
+  ],
+  "hechizos": [
+    {
+      "nombre": "Calidez",
+      "misiones": [
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "paginas": "p19",
+      "texto_literal": "Calidez: Este Hechizo conﬁere una cálida curación al Héroe que lo lance o a cualquier Héroe que éste elija. La Calidez restaura hasta 3 Puntos Corporales perdidos. El Pergamino se convierte en polvo tras ser utilizado.",
+      "quien_lo_lanza": "Cualquier héroe que encuentre el pergamino",
+      "efecto_resumido": "Restaura hasta 3 puntos corporales perdidos al héroe que lo lanza o a cualquier héroe que elija.",
+      "cita": "elija. La Calidez restaura",
+      "notas": "Pergamino de Hechizo (artefacto de un solo uso). Cualquier héroe puede utilizarlo, no solo el Mago y la Elfa. Se convierte en polvo tras ser utilizado."
+    },
+    {
+      "nombre": "Patinar",
+      "misiones": [
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "paginas": "p19, p20",
+      "texto_literal": "Patinar: Este Hechizo permite a quien lo lance moverse rápidamente por Cavernas y Pasillos Helados. Añade 6 a sus Tiradas de Movimiento con los dados rojos y puede atravesar Héroes y Monstruos durante el movimiento. El Hechizo solo dura un turno. El Pergamino se convierte en polvo tras ser utilizado.",
+      "quien_lo_lanza": "Héroe (mediante pergamino) o El Horror Congelado (Hechizo de Terror)",
+      "efecto_resumido": "Añade 6 a las tiradas de movimiento con dados rojos y permite atravesar héroes y monstruos durante ese turno.",
+      "cita": "Patinar: Este Hechizo permite",
+      "notas": "Existe como pergamino de hechizo de un solo uso para héroes (pág. 19) y como Hechizo de Terror que puede lanzar el Horror Congelado (pág. 20)."
+    },
+    {
+      "nombre": "Recuperación Psíquica",
+      "misiones": [
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "paginas": "p19",
+      "texto_literal": "Recuperación Psíquica: Este Hechizo restaura todos los Puntos Mentales al Héroe que lo lance o a cualquier Héroe que elija. El Pergamino se convierte en polvo tras ser utilizado.",
+      "quien_lo_lanza": "Cualquier héroe que encuentre el pergamino",
+      "efecto_resumido": "Restaura todos los puntos mentales al héroe que lo lanza o a cualquier héroe que elija.",
+      "cita": "todos los Puntos Mentales",
+      "notas": "Pergamino de Hechizo de un solo uso. Restaura completamente los puntos mentales perdidos de un héroe."
+    },
+    {
+      "nombre": "Puente de Hielo",
+      "misiones": [
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "paginas": "p04, p19",
+      "texto_literal": "Puente de Hielo: Este Hechizo crea un puente permanente de ﬁchas de Hielo Mágico que permite a los Héroes cruzar cualquier Foso, Trampa, Abismo, Grieta o Casilla Helada. El Pergamino se convierte en polvo una vez utilizado.",
+      "quien_lo_lanza": "Cualquier héroe que encuentre el pergamino",
+      "efecto_resumido": "Crea un puente permanente de fichas de hielo mágico para cruzar fosos, trampas, abismos, grietas o casillas heladas.",
+      "cita": "Puente de Hielo: Este",
+      "notas": "Pergamino de Hechizo de un solo uso. Despliega las fichas físicas de Hielo Mágico para salvar cualquier obstáculo o peligro del suelo."
+    },
+    {
+      "nombre": "Tormenta de Hielo",
+      "misiones": [
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "paginas": "p13, p19, p20",
+      "texto_literal": "Tormenta de Hielo: Este Hechizo crea una ventisca de hielo que afecta un área de 2 casillas de ancho por 2 casillas de largo. Quien lance el Hechizo ataca a cada Monstruo y Héroe en esa área con 3 Dados de Combate. Los atacados no pueden defenderse. Este Hechizo no puede utilizarse en los pasillos. El Pergamino se convierte en polvo tras ser utilizado.",
+      "quien_lo_lanza": "Héroe (mediante pergamino), Vilor (misión 5) o El Horror Congelado (Hechizo de Terror)",
+      "efecto_resumido": "Ataca a cada monstruo y héroe en un área de 2x2 casillas con 3 dados de combate sin defensa permitida (no se puede usar en pasillos).",
+      "cita": "Tormenta de Hielo: Este",
+      "notas": "Aparece impreso como pergamino de hechizo en la pág. 19. Además, es un Hechizo de Terror que conocen el brujo Vilor (M05) y el Horror Congelado (pág. 20). El Brazalete de Hielo reduce su daño en 1 punto a su portador."
+    },
+    {
+      "nombre": "Escalofrío",
+      "misiones": [
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "paginas": "p13, p19, p20",
+      "texto_literal": "Escalofrío: Este Hechizo causa 1 Punto de Daño Corporal a cualquier Monstruo Adyacente de quien lo lance (no es adyacente si está en diagonal). La víctima no puede defenderse del ataque. El Pergamino se convierte en polvo tras ser utilizado.",
+      "quien_lo_lanza": "Héroe (mediante pergamino), Vilor (misión 5) o El Horror Congelado (Hechizo de Terror)",
+      "efecto_resumido": "Causa 1 punto de daño corporal sin posibilidad de defensa a un monstruo adyacente (no en diagonal).",
+      "cita": "Escalofrío: Este Hechizo causa 1",
+      "notas": "Aparece impreso como pergamino de hechizo en la pág. 19 y como Hechizo de Terror que conocen Vilor (M05) y el Horror Congelado (pág. 20). El Anillo de Calidez y el Brazalete de Hielo otorgan inmunidad a este hechizo."
+    },
+    {
+      "nombre": "Muro de Hielo",
+      "misiones": [
+        "M09",
+        "M10"
+      ],
+      "paginas": "p04, p20",
+      "texto_literal": "",
+      "quien_lo_lanza": "El Horror Congelado (Hechizo de Terror)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Puente de Hielo y el Hechizo de Terror Muro de Hielo.",
+      "notas": "Solo se nombra en el libro. Es un Hechizo de Terror del Horror Congelado (pág. 20) que utiliza las fichas de Hielo Mágico (pág. 4)."
+    },
+    {
+      "nombre": "Congelación Mental",
+      "misiones": [
+        "M09",
+        "M10"
+      ],
+      "paginas": "p19, p20",
+      "texto_literal": "",
+      "quien_lo_lanza": "El Horror Congelado (Hechizo de Terror)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Hechizos Congelación Mental y",
+      "notas": "Solo se nombra en el libro. Es un Hechizo de Terror del Horror Congelado (pág. 20). El artefacto Brazalete de Hielo otorga inmunidad contra él (pág. 19)."
+    },
+    {
+      "nombre": "Calma",
+      "misiones": [
+        "M09",
+        "M10"
+      ],
+      "paginas": "p20",
+      "texto_literal": "",
+      "quien_lo_lanza": "El Horror Congelado (Hechizo de Terror)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "y Calma. Zargon puede elegir otros seis Hechizos de Terror",
+      "notas": "Solo se nombra en el libro. Es un Hechizo de Terror que puede lanzar el Horror Congelado (pág. 20)."
+    },
+    {
+      "nombre": "Rayo mortífero",
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p13",
+      "texto_literal": "",
+      "quien_lo_lanza": "Vilor, el Brujo del Terror",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Tormenta de Hielo, Rayo mortífero, Dormir y Tempestad.",
+      "notas": "Solo se nombra en las notas de la Misión 5 (pág. 13). Es un Hechizo de Terror del Sistema de Juego básico utilizado por Vilor."
+    },
+    {
+      "nombre": "Dormir",
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p13",
+      "texto_literal": "",
+      "quien_lo_lanza": "Vilor, el Brujo del Terror",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Tormenta de Hielo, Rayo mortífero, Dormir y Tempestad.",
+      "notas": "Solo se nombra en las notas de la Misión 5 (pág. 13). Es un Hechizo de Terror del Sistema de Juego básico utilizado por Vilor."
+    },
+    {
+      "nombre": "Tempestad",
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p13",
+      "texto_literal": "",
+      "quien_lo_lanza": "Vilor, el Brujo del Terror",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Tormenta de Hielo, Rayo mortífero, Dormir y Tempestad.",
+      "notas": "Solo se nombra en las notas de la Misión 5 (pág. 13). Es un Hechizo de Terror del Sistema de Juego básico utilizado por Vilor."
+    },
+    {
+      "nombre": "Huida Fugaz",
+      "misiones": [
+        "M09",
+        "M10"
+      ],
+      "paginas": "p20",
+      "texto_literal": "",
+      "quien_lo_lanza": "Zargon (mencionado como excepción no elegible)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "excepción del Hechizo Huida Fugaz.",
+      "notas": "Solo se nombra en la pág. 20 como el único Hechizo de Terror del Sistema de Juego que Zargon no puede seleccionar para el Horror Congelado."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+ "formato": "deshero_ayudas",
+ "version": 1,
+ "pieza": "campanas",
+ "por_accion": {
+  "abrir-hoja-completa": "Abre la hoja completa de este héroe en la sección de personajes.",
+  "anotar": "Guarda el resultado, el oro y los premios de la misión, y lleva a los héroes al pueblo.",
+  "anotar-mision": "Abre el resumen para repartir los premios y guardar el resultado de la misión.",
+  "asignar-premio": "Entrega este premio al héroe elegido antes de guardar el resultado de la misión.",
+  "borrar-campana": "Pide confirmación para borrar esta partida de campaña.",
+  "borrar-propia": "Pide confirmación para borrar esta campaña creada por ti.",
+  "cancelar-borrar": "Conserva esta partida de campaña y cierra la pregunta de borrado.",
+  "cancelar-borrar-propia": "Conserva tu campaña y cierra la pregunta de borrado.",
+  "confirmar-borrar": "Borra para siempre esta partida de campaña y todos sus avances.",
+  "confirmar-borrar-propia": "Borra para siempre esta campaña creada por ti y vuelve a la lista.",
+  "continuar-campana": "Abre el libro de esta partida para seguir la campaña donde la dejaste.",
+  "continuar-partida": "Reanuda la partida que está en curso para continuar la misión actual.",
+  "copiar-heroe": "Guarda una copia de este héroe superviviente en tu colección de héroes.",
+  "empezar-campana": "Crea una partida con el nombre escrito y abre su libro de campaña.",
+  "exportar-fichero": "Descarga una copia de esta campaña para guardarla fuera del juego.",
+  "importar-campana": "Abre tus archivos para elegir y recuperar una campaña guardada.",
+  "ir-pueblo": "Lleva a los héroes al pueblo después de descansar y recuperar cuerpo y mente.",
+  "ir-tiendas": "Abre el pueblo para que los héroes compren o vendan equipo entre misiones.",
+  "jugar-mision": "Prepara una partida nueva con la misión actual de esta campaña.",
+  "partida-no-existe": "Deshace el inicio de la partida perdida para poder lanzar de nuevo la misión.",
+  "redactar-textos": "Abre la zona donde puedes escribir y completar los textos de esta campaña.",
+  "seguir-mision": "Cierra la visita al pueblo y deja preparada la siguiente misión de la campaña.",
+  "terminar-campana": "Abre el final de la campaña para leer el epílogo y ver a los héroes.",
+  "ver-campana": "Abre la portada de esta campaña para conocerla o empezar una partida.",
+  "ver-final": "Abre el final de la campaña con su epílogo, resumen y héroes participantes.",
+  "ver-heroe": "Abre la ficha de este héroe con su oro, equipo e historial en la campaña.",
+  "ver-libro-imprimir": "Abre el libro completo de la campaña para revisarlo o imprimirlo.",
+  "volver-campanas": "Regresa a la lista general de campañas.",
+  "volver-libro": "Regresa al libro de esta campaña sin cambiar sus avances.",
+  "volver-lista": "Regresa a la lista de campañas disponibles y partidas guardadas."
+ },
+ "por_atributo": {
+  "data-campo=nombre-partida": "Escribe el nombre que quieres ponerle a esta partida de campaña para encontrarla luego."
+ }
+}

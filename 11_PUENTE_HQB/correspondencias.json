@@ -1,0 +1,67 @@
+{
+  "_meta": {
+    "version": 1,
+    "fecha": "2026-11-14",
+    "descripcion": "Tabla de correspondencias entre las piezas de nuestro quest.json (generador) y las de hQuestBuilder (.hqb). Son DATOS: el conversor no lleva ningun id escrito en el codigo. Lo que no esta aqui no tiene correspondencia comprobada y el conversor lo comunica en su informe en vez de inventarlo.",
+    "fuente_paleta": "ids leidos de la paleta de https://www.hquestbuilder.com/ el 2026-11-14",
+    "formas": "1x1 | 3x1 (tres casillas en linea: estanteria, alacena, chimenea, estante de armas) | 3x2 (mesa y similares). Las huellas y los anclajes exactos estan en LEEME.md (medidos en el navegador y comprobados con 85 piezas de 6 misiones de la comunidad)."
+  },
+  "criaturas": {
+    "abominacion": "abomination",
+    "esqueleto": "skeleton",
+    "gargola": "gargoyle",
+    "goblin": "goblin",
+    "guerrero_terror": "dreadwarrior",
+    "hechicero": "chaossorcerer",
+    "momia": "mummy",
+    "orco": "orc",
+    "zombi": "zombie",
+    "ogro": "motm-ogre",
+    "guerrero_elfico": "motm-elvenwarrior",
+    "arquero_elfico": "motm-elvenarcher",
+    "asesina": "rotdm-assassin",
+    "guardia_magico": "rotdm-magusguard",
+    "sectario_terror": "rotdm-dreadcultist",
+    "espectro": "rotdm-specter",
+    "sir_ragnar": "rotdm-sirragnar"
+  },
+  "criaturas_alias_de_entrada": {
+    "abominationAlt": "abominacion"
+  },
+  "mobiliario": {
+    "cofre": {"tipo": "chest", "forma": "1x1"},
+    "trono": {"tipo": "throne", "forma": "1x1"},
+    "biblioteca": {"tipo": "bookcase", "forma": "3x1"},
+    "alacena": {"tipo": "cupboard", "forma": "3x1"},
+    "chimenea": {"tipo": "fireplace", "forma": "3x1"},
+    "estante_armas": {"tipo": "weaponsrack", "forma": "3x1"},
+    "mesa": {"tipo": "table", "forma": "3x2"},
+    "banco_alquimista": {"tipo": "alchemistsbench", "forma": "3x2"},
+    "potro_tortura": {"tipo": "rack", "forma": "3x2"},
+    "tumba": {"tipo": "tomb", "forma": "3x2"},
+    "mesa_hechicero": {"tipo": "sorcererstable", "forma": "3x2"}
+  },
+  "mobiliario_alias_de_entrada": {
+    "chesttrap": {"nuestro": "cofre", "aviso": "cofre con trampa en hQuestBuilder; en nuestro mapa es un cofre normal (la trampa se pierde)"}
+  },
+  "trampas": {
+    "foso": "pittrap",
+    "lanza": "speartrap",
+    "bloque": "rocktrap"
+  },
+  "puertas": {
+    "normal": "door",
+    "secreta": "secretdoor",
+    "escalera": "staircase",
+    "tipo_nuestro_por_defecto_al_importar": "closed"
+  },
+  "fichas": {
+    "casilla_bloqueada": "blockedwall",
+    "casilla_doble_bloqueada": "blockedwalldouble"
+  },
+  "roca": "rock",
+  "marcas_letra": "letter{LETRA}",
+  "marcas_sin_correspondencia_en_nuestro_formato": ["number1..number20", "arrow*", "fancyarrow*", "inOut*", "externalArrow*", "fl-*", "motm-mir/sin/mil/pro"],
+  "estilo": "hq21",
+  "tablero": "defaultMap"
+}

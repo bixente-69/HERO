@@ -1,0 +1,261 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 4,
+  "ficha": "kellar_04",
+  "historia_id": "kellar_m04_la_forja_de_los_enanos",
+  "titulo": "La Forja de los Enanos",
+  "lugar": "Salones de Belorn — La Forja de los Enanos",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Localizar la fragua legendaria de los enanos, recuperar la primera pieza del mapa de piedra de Grin y sacarla por la puerta de salida de madera.",
+    "donde": "C5"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A1",
+    "borde": "W"
+  },
+  "salida": {
+    "at": "Z1",
+    "borde": "E"
+  },
+  "transporte": {
+    "pieza": "mapa_piedra_grin_parte_1",
+    "at": "C5",
+    "cantidad": 1,
+    "dados_movimiento": 2,
+    "nombre": "el primer fragmento del mapa de Grin"
+  },
+  "cambios_mapa": [
+    {
+      "quitar_mueble": "B5"
+    },
+    {
+      "quitar_marcador": "B8"
+    }
+  ],
+  "imagenes": {
+    "entrada": "escena.kellar.m04",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "abominacion",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "En lo más hondo de estas galerías arde todavía la mítica herrería donde los enanos templaron sus mejores hojas. Aunque las patrullas orcas merodean por la zona, ignoran la puerta secreta que resguarda la fragua y el primer trozo de la losa de Grin.",
+    "pergamino": "Aunque las bandas orcas ocupan hoy estos corredores, todavía no han dado con la forja encantada donde nuestros herreros moldearon armas legendarias en el albor de los tiempos. Hallad la fragua, pues los textos señalan que junto a ella aguarda parte del Mapa de Piedra de Grin. Una vez conseguido el fragmento, buscad la puerta de salida de madera.",
+    "notas": {
+      "A": "Al morir el orco apostado en el pasillo norte, su alarido alerta a la guarnición y abre de golpe la puerta que vigilaba.",
+      "B": "La abominación de esta estancia domina el hechizo Oxidación y puede lanzarlo hasta en tres turnos diferentes; bajo la mesa se oculta un ópalo de fuego valorado en cien monedas de oro.",
+      "C": "El cofre de esta cámara oculta el Anillo de Fuego.",
+      "D": "Las brasas mágicas de la fragua despiden un calor implacable: todo héroe salvo Kehli que acabe su turno en la estancia tira un dado de combate y sufre un punto corporal si sale calavera.",
+      "E": "Un dardo envenenado protege el cofre de la forja y quita dos puntos corporales si se busca tesoro sin desarmarlo antes; dentro reposa la primera pieza de la losa de Grin.",
+      "F": "El cofre escondido tras el pasaje bloqueado contiene trescientas monedas de oro."
+    },
+    "reglas_especiales": "El calor de la fragua castiga al final de cada turno a todos los héroes excepto a Kehli, el grito del centinela norte abre la cámara contigua y el primer fragmento del mapa de piedra debe salir con el grupo por la puerta de madera.",
+    "cierre": "Con el calor de las brasas aún en el rostro y el primer fragmento del mapa de piedra bien guardado, el grupo logra abrirse paso hasta la puerta de salida oriental."
+  },
+  "resumen": "Búsqueda de la Forja de los Enanos para rescatar la primera pieza del mapa de Grin, sorteando el calor abrasador de las brasas, una alarma orca y un cofre con dardo venenoso.",
+  "pendientes": [
+    "El cofre de la fragua se pone junto a la letra E, no delante de la puerta secreta: si no, no se podría entrar en el cuartito escondido.",
+    "La abominación de la cámara sur (nota B en P18) puede lanzar el hechizo Oxidación hasta en tres turnos distintos; la app la trata como abominación ordinaria salvo que los jugadores apliquen el conjuro en mesa.",
+    "La aguja envenenada del cofre de la fragua salta sola al buscar tesoro en esa sala. Si alguien la desactiva antes, no apliquéis ese daño."
+  ],
+  "fuente": {
+    "pdf": "03.1 - La Torre De Kellar - Libro de Misiones.pdf",
+    "paginas": "15"
+  },
+  "momentos": [
+    {
+      "id": "m04_orco_alarma",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "J1"
+      },
+      "repite": false,
+      "titulo": "¡Alarma en el pasillo!",
+      "texto": "Con su último aliento, el orco centinela lanza un bramido que retumba en la piedra. La puerta que custodiaba se abre de golpe ante vosotros.",
+      "mesa": null,
+      "imagen": "escena.kellar.alarma",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "K2",
+              "borde": "N"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m04_abominacion_hechicera",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "P18",
+          "P15"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hechicería entre las sombras",
+      "texto": "Una abominación de ojos amarillentos entona cánticos corrosivos tras la mesa de piedra, amenazando con quebrar el temple de vuestras armas.",
+      "mesa": "Según el libro, mientras siga viva puede lanzar el hechizo de Terror Oxidación en tres turnos distintos. La app no lo lanza sola: si queréis jugarlo, aplicadlo vosotros en la mesa.",
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m04_opalo_fuego",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "P15",
+          "P18"
+        ]
+      },
+      "repite": false,
+      "titulo": "Ópalo de fuego bajo la mesa",
+      "texto": "Al inspeccionar debajo de los tablones cubiertos de hollín, vuestros dedos tropiezan con una gema anaranjada de talla enana.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 100,
+          "repartir": false,
+          "objetos": [
+            "opalo_de_fuego"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m04_anillo_fuego",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "H11",
+          "I11"
+        ]
+      },
+      "repite": false,
+      "titulo": "El Anillo de Fuego",
+      "texto": "En el fondo del arcón reluce un anillo de oro forjado con runas ígneas cuyo tacto irradia una cálida protección.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "anillo_fuego"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m04_forja_descubierta",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "C6",
+          "C7"
+        ]
+      },
+      "repite": false,
+      "titulo": "La Forja de los Enanos",
+      "texto": "Una bocanada de aire ardiente os envuelve al entrar: las brasas mágicas de la fragua siguen vivas, arrojando chispas que solo una enana herrera como Kehli puede soportar sin quemarse.",
+      "mesa": null,
+      "imagen": "escena.kellar.fuego",
+      "efectos": []
+    },
+    {
+      "id": "m04_calor_forja",
+      "cuando": {
+        "tipo": "fin_turno_en",
+        "casillas": [
+          "B6",
+          "B7",
+          "B8",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "E8",
+          "E9"
+        ]
+      },
+      "repite": true,
+      "titulo": "Brasas de la forja",
+      "texto": "El fuego antiguo escupe ascuas sobre quien se demora en la cámara. Kehli reconoce el peligro y queda fuera de su alcance.",
+      "mesa": null,
+      "imagen": null,
+      "efectos": [
+        {
+          "tipo": "dano",
+          "dados": 1,
+          "cifra": "cuerpo",
+          "a": "heroe",
+          "excepto": [
+            "kehli"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m04_trampa_dardo_mapa",
+      "cuando": {
+        "tipo": "coger_pieza",
+        "pieza": "mapa_piedra_grin_parte_1"
+      },
+      "repite": false,
+      "titulo": "Dardo oculto y losa de Grin",
+      "texto": "Al abrir el cofre salta un resorte con una aguja envenenada desde la cerradura. Dentro, envuelta en cuero reseco, yace la primera pieza del mapa de piedra.",
+      "mesa": "El héroe carga con el fragmento: llevadlo hasta la salida.",
+      "imagen": "escena.kellar.mapa",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 2,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        }
+      ]
+    },
+    {
+      "id": "m04_cofre_300_oro",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "A4",
+          "A5"
+        ]
+      },
+      "repite": false,
+      "titulo": "Tesoro tras el muro secreto",
+      "texto": "En el pasadizo sellado por antiguos derrumbes encontráis un arcón intacto repleto de monedas de oro enanas.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 300,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    }
+  ]
+}

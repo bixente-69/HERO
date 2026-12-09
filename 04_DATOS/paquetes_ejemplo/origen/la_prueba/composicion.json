@@ -1,0 +1,85 @@
+{
+ "hq_m01_la_prueba": {
+  "nota": "Composicion leida a ojo del mapa de la pagina 4 del Libro de Misiones original (14/10/2026) y de las notas A-E de la pagina 5.",
+  "trampas": {
+   "min": 0,
+   "max": 0
+  },
+  "presupuesto": "libre",
+  "jefe_ficha": "figura_base",
+  "enemigos": [
+   {
+    "id": "goblin",
+    "cantidad": 5
+   },
+   {
+    "id": "orco",
+    "cantidad": 6
+   },
+   {
+    "id": "abominacion",
+    "cantidad": 1
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 4
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   },
+   {
+    "id": "momia",
+    "cantidad": 1
+   },
+   {
+    "id": "momia_fellmarg",
+    "cantidad": 1,
+    "donde": "con_mueble:tumba"
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 3
+   }
+  ],
+  "muebles": [
+   "estante_armas",
+   "tumba"
+  ],
+  "cofres": [
+   {
+    "oro": 0
+   },
+   {
+    "oro": 84
+   },
+   {
+    "oro": 120
+   }
+  ],
+  "recompensa_oro": 0,
+  "monstruo_errante": "orco",
+  "fichas": {
+   "momia_fellmarg": {
+    "base": "momia",
+    "ajustes": {
+     "ataque": 4
+    },
+    "origen": "Libro de Misiones original, mision 1, nota C: tira 4 dados de ataque en lugar de 3"
+   }
+  },
+  "zonas_extra": [
+   {
+    "clave": "estante_inservible",
+    "clase": "mueble",
+    "mueble": "estante_armas",
+    "contenido": {
+     "nota": "armas astilladas, oxidadas y rotas: sin valor"
+    }
+   }
+  ],
+  "sin_carta": [
+   "estante_armas"
+  ]
+ }
+}

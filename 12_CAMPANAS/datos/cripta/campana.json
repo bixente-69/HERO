@@ -1,0 +1,23 @@
+{
+  "formato": "deshero_libro_original_campana",
+  "version": 1,
+  "id": "cripta",
+  "expansion": "la_cripta_de_la_oscuridad_perpetua",
+  "corpus_prefijo": "cripta",
+  "titulo": "La Cripta de la Oscuridad Perpetua",
+  "relato": "Vuestra ciudad natal ha caído bajo el yugo de Zargon. Como una oleada imparable de hierro y acero, sus legiones de orcos y goblins han ocupado las calles, confiscado los negocios y arrojado a prisión o al patíbulo a cualquiera que osara resistirse. Tras reponer fuerzas en vuestro refugio clandestino, decidís acercaros juntos a vuestra taberna de siempre, «La Rata y la Vela», en busca de un poco de aliento y noticias frescas. Allí, el posadero Toni corre apurado sirviendo jarras a los soldados invasores. Entre el alboroto del local, un gnomo anciano pasado de copas presume a voces de cierto pergamino recién hallado que señala el camino hacia una reliquia legendaria, oculta en la tumba de un adalid no muerto bajo una ciénaga maldita. Todos conocéis viejas historias sobre aventureros y parientes que perdieron la vida buscando ese sepulcro olvidado. Si aquel mapa conduce de verdad al túmulo perdido de Kedrick Gilbane, jamás deberá caer en poder de los ejércitos de Zargon: el porvenir de toda la comarca pende de un hilo.",
+  "epilogo": "Habéis superado la empresa más ardua hasta el momento, aunque no siempre con elegancia, pero por suerte nadie reparte medallas al estilo bajo tierra. Con la caída de Kedrick Gilbane, la derrota del dragón Venim y la recuperación de las reliquias ocultas en las profundidades, habéis impedido que los esbirros de Zargon se apoderen de un poder devastador. Sin embargo, las noches siguientes no traen sosiego. Cada vez que cerráis los ojos os asaltan pesadillas idénticas: un erial volcánico reseco bajo un cielo ceniciento y una imponente torre de obsidiana alzándose en la lejanía. Quien empuña y ciñe la Corona de las Sombras siente esas visiones con un dolor cada día más agudo. Pronto comprendéis que la corona encierra una mácula oscura que deberá ser destruida, ligada de algún modo a aquella fortaleza remota. No hay descanso duradero para quienes defienden el reino: apenas termina una campaña, otra amenaza ya aguarda en el horizonte.",
+  "villano": "kedrick_gilbane",
+  "dificultad": "dificil",
+  "heroes_sugeridos": [
+    "brynn",
+    "galaden",
+    "kehli",
+    "syrus"
+  ],
+  "imagenes": {
+    "portada": "escena.cripta.portada",
+    "prologo": "escena.cripta.consejo",
+    "epilogo": "escena.cripta.epilogo"
+  }
+}

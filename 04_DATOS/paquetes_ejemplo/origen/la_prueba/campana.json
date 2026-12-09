@@ -1,0 +1,67 @@
+{
+  "formato": "deshero_campana",
+  "version": 1,
+  "sistema": "deshero",
+  "id": "adaptacion_hq_m01_la_prueba",
+  "titulo": null,
+  "peticion": {
+    "modo": "adaptacion",
+    "heroes": [
+      "brynn",
+      "galaden",
+      "kehli",
+      "syrus"
+    ],
+    "heroes_por_mision": {},
+    "dificultad": "dificil",
+    "n_misiones": 1,
+    "tema": "mixto",
+    "semilla": 141,
+    "mapa": "distribuido"
+  },
+  "arco": [
+    {
+      "orden": 1,
+      "rol": "climax",
+      "tipo": "jefe",
+      "lugar": null,
+      "jefe": "verag",
+      "protagonista": "brynn",
+      "arrastra_de": [],
+      "giro": false
+    }
+  ],
+  "misiones": [
+    "mision_01.json"
+  ],
+  "pnj": [],
+  "villano": "verag",
+  "localizaciones": [
+    {
+      "orden": 1,
+      "id": null,
+      "nombre": null
+    }
+  ],
+  "reglas_campana": [],
+  "texto": {
+    "relato": null,
+    "epilogo": null,
+    "pnj": {}
+  },
+  "avisos": [
+    "mueble sin existencias ignorado: oro",
+    "ficha de jefe = la de su figura base (gargola): el libro no le da ficha propia: verag",
+    "mueble estante_armas: colocacion no declarada; se infiere 'pared'",
+    "mueble tumba: colocacion no declarada; se infiere 'centro'",
+    "mueble cofre: colocacion no declarada; se infiere 'centro'"
+  ],
+  "adaptacion": {
+    "historia_id": "hq_m01_la_prueba",
+    "nombre": "La Prueba",
+    "resumen": "Mentor guía a los aventureros a las catacumbas donde yace la tumba de Fellmarg para completar su adiestramiento inicial. La partida debe explorar los pasadizos y enfrentarse al poderoso guardián momia que custodia la cripta. Tras colaborar estrechamente para sobrevivir a las hostilidades, acaban con la gárgola Verag.",
+    "objetivo": "Eliminar a la gárgola Verag en las catacumbas.",
+    "jefe": "Verag (gárgola despiadada oculta en la tumba)",
+    "tono": "exploracion inicial, prueba de fuego"
+  }
+}

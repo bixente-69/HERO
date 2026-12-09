@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Persona",
+  "type": "object",
+  "properties": {
+    "nombre": {
+      "type": "string",
+      "minLength": 2
+    },
+    "edad": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "figuras": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pos": {
+            "$ref": "auxiliar.schema.json#/$defs/coordenada"
+          }
+        },
+        "required": ["pos"]
+      }
+    }
+  },
+  "required": ["nombre", "edad"]
+}

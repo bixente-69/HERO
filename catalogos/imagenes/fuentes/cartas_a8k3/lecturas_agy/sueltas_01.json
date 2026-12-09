@@ -1,0 +1,122 @@
+{
+  "hoja": "sueltas_01.jpg",
+  "cartas": [
+    {
+      "recorte": "carta_aliado_cuervo",
+      "cara": "anverso",
+      "tipo_carta": "aliado",
+      "nombre": "Cuervo",
+      "cifras": {"movimiento": 12, "ataque": 1, "defensa": 1, "cuerpo": 1, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "* Un cuervo puede pasar entre enemigos y huir tras atacar.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_aliado_leon",
+      "cara": "anverso",
+      "tipo_carta": "aliado",
+      "nombre": "León",
+      "cifras": {"movimiento": 8, "ataque": 3, "defensa": 2, "cuerpo": 5, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "* Un León puede mover, atacar y mover.",
+      "dudas": "En la cifra de movimiento pone 8 (6 si carga un Héroe)."
+    },
+    {
+      "recorte": "carta_aliado_lobo",
+      "cara": "anverso",
+      "tipo_carta": "aliado",
+      "nombre": "Lobo",
+      "cifras": {"movimiento": 10, "ataque": 3, "defensa": 2, "cuerpo": 5, "mente": 1},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "* Un lobo puede atacar diagonalmente",
+      "dudas": "El ataque tiene un asterisco (3*)."
+    },
+    {
+      "recorte": "carta_aliado_mono",
+      "cara": "anverso",
+      "tipo_carta": "aliado",
+      "nombre": "Mono",
+      "cifras": {"movimiento": 7, "ataque": 1, "defensa": 1, "cuerpo": 2, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "* Un Mono puede buscar trampas y desactivarlas.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_aliado_murcielago",
+      "cara": "anverso",
+      "tipo_carta": "aliado",
+      "nombre": "Murciélago",
+      "cifras": {"movimiento": 12, "ataque": 1, "defensa": 1, "cuerpo": 2, "mente": 1},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "* Por cada daño, suma 1 Pto de Cuerpo hasta 5. * Puede mover después de atacar.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_aliado_perro",
+      "cara": "anverso",
+      "tipo_carta": "aliado",
+      "nombre": "Perro",
+      "cifras": {"movimiento": 10, "ataque": 2, "defensa": 1, "cuerpo": 2, "mente": 1},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Un perro puede atacar en diagonal. Puede llevar hasta 3 objetos del dueño.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_aliado_raton",
+      "cara": "anverso",
+      "tipo_carta": "aliado",
+      "nombre": "Ratón",
+      "cifras": {"movimiento": 12, "ataque": 1, "defensa": 1, "cuerpo": 1, "mente": 1},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "* Puede pasar debajo de puertas cerradas, enemigos y muebles.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_aliado_tigre",
+      "cara": "anverso",
+      "tipo_carta": "aliado",
+      "nombre": "Tigre",
+      "cifras": {"movimiento": 8, "ataque": 3, "defensa": 2, "cuerpo": 5, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "* Un Tigre puede saltar trampas",
+      "dudas": "En la cifra de movimiento pone 8 (6 si carga un Héroe)."
+    },
+    {
+      "recorte": "carta_barbara",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Bárbara",
+      "cifras": {"movimiento": null, "ataque": 3, "defensa": 2, "cuerpo": 8, "mente": 2},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Espada Ancha",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    }
+  ]
+}

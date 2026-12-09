@@ -1,0 +1,16 @@
+{
+  "formato": "deshero_peticion_imagen",
+  "version": 1,
+  "estilo_dibujo": "Ilustración original para un juego de mesa de fantasía, de formas claras y contorno oscuro grueso. Colores cálidos de pergamino y hierro con luz suave desde arriba a la izquierda, sin copiar el arte de ningún juego comercial.",
+  "estilo_carta": "Ilustración original de juego de mesa de fantasía con formas claras, contorno oscuro grueso y luz suave desde arriba a la izquierda. Tonos cálidos de pergamino envejecido y hierro forjado, sin copiar el arte de ningún juego comercial.",
+  "dibujo": "Crea una ilustración cuadrada (formato 1:1) para la ficha de un juego de mesa de fantasía.\n\nRequisitos de la imagen:\n- Imagen cuadrada 1:1, con el sujeto centrado y entero.\n- Deja un margen vacío alrededor de aproximadamente un 12 % por todos los lados.\n- Fondo liso o transparente, sin escenario recargado.\n- Silueta clara para que se reconozca bien aunque se vea muy pequeño.\n- Sin letras, sin números, sin marcos y sin marcas de agua.\n\nDatos de la ficha:\nTipo: {tipo}\nNombre: {nombre}\nDescripción: {descripcion}\nEstilo: {estilo}",
+  "carta": "Crea la imagen completa de una carta vertical para un juego de mesa de fantasía.\n\nRequisitos de la carta:\n- Formato vertical con proporción de carta de juego de 63 × 88 mm (750 × 1050 píxeles).\n- Una sola carta vista de frente, completamente recta y ocupando toda la imagen, sin mesa, fondo ni manos alrededor.\n- Aspecto de pergamino envejecido con borde color óxido.\n- Arriba, el nombre dentro de una cinta de pergamino.\n- En el centro, la ilustración del elemento descrito abajo.\n- Abajo, las cifras de combate y el texto de la regla (solo si se incluyen en los datos de abajo), escritos EXACTAMENTE tal como se dan, en castellano y sin faltas.\n\nDatos de la carta:\nTipo: {tipo}\nNombre: {nombre}\nDescripción: {descripcion}\nCifras de combate: {cifras}\nTexto de la regla: {texto}\nEstilo: {estilo}",
+  "tipos": {
+    "enemigos": "un monstruo o enemigo",
+    "personajes": "un héroe o personaje",
+    "hechizos": "un hechizo",
+    "equipo": "un objeto de equipo",
+    "trampas": "una trampa",
+    "mobiliario_tesoros_elementos": "un mueble, tesoro o elemento de tablero"
+  }
+}

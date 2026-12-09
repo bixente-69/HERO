@@ -1,0 +1,754 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_04",
+ "titulo": "La Forja de los Enanos",
+ "orden": 4,
+ "de": 10,
+ "campana_id": "kellar",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8004,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 04",
+   "enemigos": [
+    "abominacion",
+    "goblin",
+    "orco"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mapa_piedra_grin_parte_1",
+    "mesa"
+   ],
+   "trampas": [
+    "foso"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 1,
+    "max": 1
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 6
+    },
+    {
+     "id": "goblin",
+     "cantidad": 8
+    },
+    {
+     "id": "orco",
+     "cantidad": 7
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mapa_piedra_grin_parte_1",
+    "mesa"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "abominacion"
+  },
+  "expansion": "torre_de_kellar"
+ },
+ "quest": {
+  "id": "mision_04",
+  "title": "La Forja de los Enanos",
+  "rock": [
+   "M1:T1",
+   "B2:I4",
+   "M2:N2",
+   "R2:U6",
+   "Z4:Z9",
+   "F5:I9",
+   "M6:N6",
+   "A7:A9",
+   "L7:U7",
+   "K8:U9",
+   "A10:C10",
+   "H10",
+   "K10:S10",
+   "Y10:Z10",
+   "A11:E13",
+   "K11:Q12",
+   "V11:Z14",
+   "L13:Q13",
+   "A14:I18",
+   "M14:N14",
+   "S15:Z18",
+   "M18:N18",
+   "A19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "B5",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "H13",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "K2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "E10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "W10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "U11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "A1",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z1",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "biblioteca",
+    "at": "O2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "A3"
+   },
+   {
+    "kind": "mesa",
+    "at": "D5",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "O6",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "chimenea",
+    "at": "Y6",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "B9",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "H11"
+   },
+   {
+    "kind": "alacena",
+    "at": "S14",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "J16",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "P16",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "mapa_piedra_grin_parte_1",
+    "at": "C5"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "V10"
+   }
+  ],
+  "blocked": [
+   "L1",
+   "U1",
+   "A2",
+   "Z3",
+   "A6",
+   "K7",
+   "D10",
+   "G10",
+   "I10",
+   "T10",
+   "X10",
+   "K13"
+  ],
+  "double_blocked": [
+   {
+    "at": "M3",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M5",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M15",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M17",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "orco",
+    "at": "J1"
+   },
+   {
+    "kind": "goblin",
+    "at": "L2"
+   },
+   {
+    "kind": "abominacion",
+    "at": "Z2"
+   },
+   {
+    "kind": "orco",
+    "at": "J3"
+   },
+   {
+    "kind": "orco",
+    "at": "K3"
+   },
+   {
+    "kind": "goblin",
+    "at": "L3"
+   },
+   {
+    "kind": "abominacion",
+    "at": "K5"
+   },
+   {
+    "kind": "goblin",
+    "at": "V6"
+   },
+   {
+    "kind": "goblin",
+    "at": "X6"
+   },
+   {
+    "kind": "goblin",
+    "at": "W7"
+   },
+   {
+    "kind": "goblin",
+    "at": "V8"
+   },
+   {
+    "kind": "goblin",
+    "at": "X8"
+   },
+   {
+    "kind": "abominacion",
+    "at": "H12"
+   },
+   {
+    "kind": "orco",
+    "at": "K14"
+   },
+   {
+    "kind": "abominacion",
+    "at": "J15"
+   },
+   {
+    "kind": "abominacion",
+    "at": "K15"
+   },
+   {
+    "kind": "goblin",
+    "at": "O17"
+   },
+   {
+    "kind": "orco",
+    "at": "O18"
+   },
+   {
+    "kind": "abominacion",
+    "at": "P18"
+   },
+   {
+    "kind": "orco",
+    "at": "Q18"
+   },
+   {
+    "kind": "orco",
+    "at": "R18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "K1"
+   },
+   {
+    "letter": "F",
+    "at": "A4"
+   },
+   {
+    "letter": "E",
+    "at": "C5"
+   },
+   {
+    "letter": "D",
+    "at": "C7"
+   },
+   {
+    "letter": "C",
+    "at": "I11"
+   },
+   {
+    "letter": "B",
+    "at": "P15"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Localizar la fragua legendaria de los enanos, recuperar la primera pieza del mapa de piedra de Grin y sacarla por la puerta de salida de madera.",
+   "donde": "C5",
+   "transporte": {
+    "pieza": "mapa_piedra_grin_parte_1",
+    "cantidad": 1,
+    "destino": "escalera",
+    "dados_movimiento": 2,
+    "nombre": "el primer fragmento del mapa de Grin",
+    "gasta_accion": true
+   }
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A1",
+   "borde": "W"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "K1",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al morir el orco apostado en el pasillo norte, su alarido alerta a la guarnición y abre de golpe la puerta que vigilaba."
+    }
+   },
+   {
+    "letra": "F",
+    "at": "A4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El cofre escondido tras el pasaje bloqueado contiene trescientas monedas de oro."
+    }
+   },
+   {
+    "letra": "E",
+    "at": "C5",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Un dardo envenenado protege el cofre de la forja y quita dos puntos corporales si se busca tesoro sin desarmarlo antes; dentro reposa la primera pieza de la losa de Grin."
+    },
+    "sala": "S7"
+   },
+   {
+    "letra": "D",
+    "at": "C7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las brasas mágicas de la fragua despiden un calor implacable: todo héroe salvo Kehli que acabe su turno en la estancia tira un dado de combate y sufre un punto corporal si sale calavera."
+    },
+    "sala": "S7"
+   },
+   {
+    "letra": "C",
+    "at": "I11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El cofre de esta cámara oculta el Anillo de Fuego."
+    },
+    "sala": "S14"
+   },
+   {
+    "letra": "B",
+    "at": "P15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La abominación de esta estancia domina el hechizo Oxidación y puede lanzarlo hasta en tres turnos diferentes; bajo la mesa se oculta un ópalo de fuego valorado en cien monedas de oro."
+    },
+    "sala": "S19"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 6
+   },
+   {
+    "id": "goblin",
+    "cantidad": 8
+   },
+   {
+    "id": "orco",
+    "cantidad": 7
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "terreno_peligroso",
+   "alarma_general",
+   "cofre_trampa"
+  ],
+  "salida": {
+   "at": "Z1",
+   "borde": "E"
+  },
+  "momentos": [
+   {
+    "id": "m04_orco_alarma",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "J1"
+    },
+    "repite": false,
+    "titulo": "¡Alarma en el pasillo!",
+    "texto": "Con su último aliento, el orco centinela lanza un bramido que retumba en la piedra. La puerta que custodiaba se abre de golpe ante vosotros.",
+    "mesa": null,
+    "imagen": "escena.kellar.alarma",
+    "efectos": [
+     {
+      "tipo": "abrir_puertas",
+      "puertas": [
+       {
+        "at": "K2",
+        "borde": "N"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m04_abominacion_hechicera",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "P18",
+      "P15"
+     ]
+    },
+    "repite": false,
+    "titulo": "Hechicería entre las sombras",
+    "texto": "Una abominación de ojos amarillentos entona cánticos corrosivos tras la mesa de piedra, amenazando con quebrar el temple de vuestras armas.",
+    "mesa": "Según el libro, mientras siga viva puede lanzar el hechizo de Terror Oxidación en tres turnos distintos. La app no lo lanza sola: si queréis jugarlo, aplicadlo vosotros en la mesa.",
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m04_opalo_fuego",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "P15",
+      "P18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Ópalo de fuego bajo la mesa",
+    "texto": "Al inspeccionar debajo de los tablones cubiertos de hollín, vuestros dedos tropiezan con una gema anaranjada de talla enana.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 100,
+      "repartir": false,
+      "objetos": [
+       "opalo_de_fuego"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m04_anillo_fuego",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "H11",
+      "I11"
+     ]
+    },
+    "repite": false,
+    "titulo": "El Anillo de Fuego",
+    "texto": "En el fondo del arcón reluce un anillo de oro forjado con runas ígneas cuyo tacto irradia una cálida protección.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "anillo_fuego"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m04_forja_descubierta",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "C6",
+      "C7"
+     ]
+    },
+    "repite": false,
+    "titulo": "La Forja de los Enanos",
+    "texto": "Una bocanada de aire ardiente os envuelve al entrar: las brasas mágicas de la fragua siguen vivas, arrojando chispas que solo una enana herrera como Kehli puede soportar sin quemarse.",
+    "mesa": null,
+    "imagen": "escena.kellar.fuego",
+    "efectos": []
+   },
+   {
+    "id": "m04_calor_forja",
+    "cuando": {
+     "tipo": "fin_turno_en",
+     "casillas": [
+      "B6",
+      "B7",
+      "B8",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "E8",
+      "E9"
+     ]
+    },
+    "repite": true,
+    "titulo": "Brasas de la forja",
+    "texto": "El fuego antiguo escupe ascuas sobre quien se demora en la cámara. Kehli reconoce el peligro y queda fuera de su alcance.",
+    "mesa": null,
+    "imagen": null,
+    "efectos": [
+     {
+      "tipo": "dano",
+      "dados": 1,
+      "cifra": "cuerpo",
+      "a": "heroe",
+      "excepto": [
+       "kehli"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m04_trampa_dardo_mapa",
+    "cuando": {
+     "tipo": "coger_pieza",
+     "pieza": "mapa_piedra_grin_parte_1"
+    },
+    "repite": false,
+    "titulo": "Dardo oculto y losa de Grin",
+    "texto": "Al abrir el cofre salta un resorte con una aguja envenenada desde la cerradura. Dentro, envuelta en cuero reseco, yace la primera pieza del mapa de piedra.",
+    "mesa": "El héroe carga con el fragmento: llevadlo hasta la salida.",
+    "imagen": "escena.kellar.mapa",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 2,
+      "cifra": "cuerpo",
+      "a": "heroe"
+     }
+    ]
+   },
+   {
+    "id": "m04_cofre_300_oro",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "A4",
+      "A5"
+     ]
+    },
+    "repite": false,
+    "titulo": "Tesoro tras el muro secreto",
+    "texto": "En el pasadizo sellado por antiguos derrumbes encontráis un arcón intacto repleto de monedas de oro enanas.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 300,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.kellar.m04",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "abominacion"
+  }
+ },
+ "texto": {
+  "historia": "En lo más hondo de estas galerías arde todavía la mítica herrería donde los enanos templaron sus mejores hojas. Aunque las patrullas orcas merodean por la zona, ignoran la puerta secreta que resguarda la fragua y el primer trozo de la losa de Grin.",
+  "pergamino": "Aunque las bandas orcas ocupan hoy estos corredores, todavía no han dado con la forja encantada donde nuestros herreros moldearon armas legendarias en el albor de los tiempos. Hallad la fragua, pues los textos señalan que junto a ella aguarda parte del Mapa de Piedra de Grin. Una vez conseguido el fragmento, buscad la puerta de salida de madera.",
+  "notas": {
+   "A": "Al morir el orco apostado en el pasillo norte, su alarido alerta a la guarnición y abre de golpe la puerta que vigilaba.",
+   "B": "La abominación de esta estancia domina el hechizo Oxidación y puede lanzarlo hasta en tres turnos diferentes; bajo la mesa se oculta un ópalo de fuego valorado en cien monedas de oro.",
+   "C": "El cofre de esta cámara oculta el Anillo de Fuego.",
+   "D": "Las brasas mágicas de la fragua despiden un calor implacable: todo héroe salvo Kehli que acabe su turno en la estancia tira un dado de combate y sufre un punto corporal si sale calavera.",
+   "E": "Un dardo envenenado protege el cofre de la forja y quita dos puntos corporales si se busca tesoro sin desarmarlo antes; dentro reposa la primera pieza de la losa de Grin.",
+   "F": "El cofre escondido tras el pasaje bloqueado contiene trescientas monedas de oro."
+  },
+  "reglas_especiales": "El calor de la fragua castiga al final de cada turno a todos los héroes excepto a Kehli, el grito del centinela norte abre la cámara contigua y el primer fragmento del mapa de piedra debe salir con el grupo por la puerta de madera.",
+  "cierre": "Con el calor de las brasas aún en el rostro y el primer fragmento del mapa de piedra bien guardado, el grupo logra abrirse paso hasta la puerta de salida oriental."
+ },
+ "avisos": [
+  "El cofre de la fragua se pone junto a la letra E, no delante de la puerta secreta: si no, no se podría entrar en el cuartito escondido.",
+  "La abominación de la cámara sur (nota B en P18) puede lanzar el hechizo Oxidación hasta en tres turnos distintos; la app la trata como abominación ordinaria salvo que los jugadores apliquen el conjuro en mesa.",
+  "La aguja envenenada del cofre de la fragua salta sola al buscar tesoro en esa sala. Si alguien la desactiva antes, no apliquéis ese daño.",
+  "entradas sin miniatura (clave miniatura omitida): mapa_piedra_grin_parte_1"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "kellar_m04_la_forja_de_los_enanos",
+  "resumen": "Búsqueda de la Forja de los Enanos para rescatar la primera pieza del mapa de Grin, sorteando el calor abrasador de las brasas, una alarma orca y un cofre con dardo venenoso.",
+  "fuente": {
+   "pdf": "03.1 - La Torre De Kellar - Libro de Misiones.pdf",
+   "paginas": "15"
+  }
+ }
+}

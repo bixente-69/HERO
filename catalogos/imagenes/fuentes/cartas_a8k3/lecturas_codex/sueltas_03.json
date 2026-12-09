@@ -1,0 +1,122 @@
+{
+  "hoja": "sueltas_03.jpg",
+  "cartas": [
+    {
+      "recorte": "carta_clerigo_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Clérigo",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Un guerrero creyente y experto contra los No Muertos (los Escudos Negros contarán como Calaveras cuando ataques a uno de ellos). Además dispones de varios Hechizos de Fe. Deberás poner ambos en disposición del grupo si quieres triunfar.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_druida",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Druida",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 2, "cuerpo": 6, "mente": 4},
+      "movimiento_texto": "2 Dados Rojos",
+      "arma_inicial": "Daga",
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_elfo",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Elfo",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 6, "mente": 4},
+      "movimiento_texto": "2 Dados Rojos",
+      "arma_inicial": "Espada Corta",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_enana",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Enana",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 7, "mente": 3},
+      "movimiento_texto": "2 Dados Rojos",
+      "arma_inicial": "Hacha Ligera",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_enana_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Enana",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres una gran guerrera y tienes la habilidad única de desarmar Trampas sin un Conjunto de Herramientas. Para conseguirlo, no puedes sacar un Escudo Negro en un Dado de Combate.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_enano_mobiliario",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Enano",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 7, "mente": 3},
+      "movimiento_texto": "2 Dados Rojos",
+      "arma_inicial": "Hacha Ligera",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_enano_mobiliario_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Enano",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres un gran guerrero y tienes la habilidad única de desarmar Trampas sin un Conjunto de Herramientas. Para conseguirlo, no puedes sacar un Escudo Negro en un Dado de Combate.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_galaden_anverso",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "GALADEN",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 6, "mente": 4},
+      "movimiento_texto": "2 Dados Rojos",
+      "arma_inicial": "Arco de Largo alcance",
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Cualquier enemigo que se pueda ver. Enemigos adyacentes 1 solo dado (daga)",
+      "dudas": "La casilla de Dados de Ataque muestra «2/1»; se registra 2 y la nota impresa aclara que contra enemigos adyacentes se usa 1 solo dado (daga)."
+    },
+    {
+      "recorte": "carta_galaden_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "GALADEN tiene una larga historia familiar de servicio y sufrimiento. Era miembro de una banda de élite de guardabosques que cazaban y desafiaban a los Uthuk lejos del territorio de los elfos. Desafortunadamente, la compañía de Galaden fue emboscada y asesinada, dejando a Galaden como el único sobreviviente. Ahora atormentado por pesadillas y el dolor de perder a sus compañeros, Galaden busca venganza contra los Uthuk. Galaden es miembro del linaje Evenarllam de los Verdelam, los elfos Latari de «sangre verde». Como la mayoría de los miembros de su familia, es sordo. Ha ido practicando para perfeccionar sus otros sentidos y habilidades, además de leer los labios puede actuar como diplomático.",
+      "dudas": null
+    }
+  ]
+}

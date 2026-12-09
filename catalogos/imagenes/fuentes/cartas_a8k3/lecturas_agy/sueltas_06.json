@@ -1,0 +1,44 @@
+{
+  "hoja": "sueltas_06.jpg",
+  "cartas": [
+    {
+      "recorte": "carta_vaerix_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Vaerix",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Vaerix una vez sirvió a los señores de los dragones.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_vikingo",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Vikingo",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 3, "cuerpo": 7, "mente": 3},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Hacha de M. Vik.",
+      "armadura_inicial": "Escudo Vikingo",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_vikingo_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Vikingo",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres el Vikingo, un maestro en la defensa, y hábil en las técnicas de combate.",
+      "dudas": null
+    }
+  ]
+}

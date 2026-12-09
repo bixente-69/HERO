@@ -1,0 +1,793 @@
+{
+  "formato": "deshero_mision",
+  "version": 1,
+  "sistema": "deshero",
+  "id": "mision_01",
+  "titulo": null,
+  "orden": 1,
+  "de": 1,
+  "campana_id": null,
+  "peticion": {
+    "tipo": "rescate",
+    "heroes": [
+      "brynn",
+      "galaden"
+    ],
+    "dificultad": "media",
+    "tema": "no_muertos",
+    "semilla": 7,
+    "jefe": null,
+    "protagonista": null,
+    "arrastra": [],
+    "mapa": "distribuido",
+    "estilo": "oficial"
+  },
+  "quest": {
+    "id": "mision_01",
+    "title": "",
+    "rock": [
+      "J2:L2",
+      "J3:L3",
+      "J4:L4",
+      "J5:L5",
+      "J6:L6",
+      "R2:U2",
+      "R3:U3",
+      "R4:U4",
+      "R5:U5",
+      "V2:Y2",
+      "V3:Y3",
+      "V4:Y4",
+      "V5:Y5",
+      "F5:I5",
+      "F6:I6",
+      "F7:I7",
+      "F8:I8",
+      "F9:I9",
+      "R6:U6",
+      "R7:U7",
+      "R8:U8",
+      "R9:U9",
+      "K8:P8",
+      "K9:P9",
+      "K10:P10",
+      "K11:P11",
+      "K12:P12",
+      "F11:G11",
+      "F12:G12",
+      "F13:G13",
+      "H11:I11",
+      "H12:I12",
+      "H13:I13",
+      "R11:U11",
+      "R12:U12",
+      "R13:U13",
+      "S14:U14",
+      "V11:Y11",
+      "V12:Y12",
+      "V13:Y13",
+      "V14:Y14",
+      "O14:R14",
+      "O15:R15",
+      "O16:R16",
+      "O17:R17",
+      "O18:R18",
+      "M2",
+      "N2",
+      "M3",
+      "N3",
+      "M4",
+      "N4",
+      "M5",
+      "N5",
+      "M6",
+      "N6"
+    ],
+    "doors": [
+      {
+        "at": "L16",
+        "edge": "E",
+        "type": "open"
+      },
+      {
+        "at": "E18",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "Q6",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "V18",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "Y6",
+        "edge": "E",
+        "type": "open"
+      },
+      {
+        "at": "G18",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "B12",
+        "edge": "W",
+        "type": "open"
+      },
+      {
+        "at": "E9",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "F2",
+        "edge": "N",
+        "type": "open"
+      },
+      {
+        "at": "T18",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "B3",
+        "edge": "W",
+        "type": "open"
+      },
+      {
+        "at": "F16",
+        "edge": "W",
+        "type": "open"
+      },
+      {
+        "at": "E14",
+        "edge": "E",
+        "type": "open"
+      },
+      {
+        "at": "B5",
+        "edge": "W",
+        "type": "open"
+      },
+      {
+        "at": "U17",
+        "edge": "E",
+        "type": "closed"
+      }
+    ],
+    "stairs": {
+      "at": "B5",
+      "w": 2,
+      "h": 2
+    },
+    "furniture": [
+      {
+        "kind": "mesa_hechicero",
+        "at": "G15",
+        "w": 3,
+        "h": 2
+      },
+      {
+        "kind": "cofre",
+        "at": "J17",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "kind": "chimenea",
+        "at": "V6",
+        "w": 1,
+        "h": 3
+      },
+      {
+        "kind": "biblioteca",
+        "at": "Y15",
+        "w": 1,
+        "h": 3
+      },
+      {
+        "kind": "estante_armas",
+        "at": "B11",
+        "w": 3,
+        "h": 1
+      },
+      {
+        "kind": "biblioteca",
+        "at": "S15",
+        "w": 3,
+        "h": 1
+      }
+    ],
+    "traps": [
+      {
+        "kind": "foso",
+        "at": "Z4"
+      },
+      {
+        "kind": "lanza",
+        "at": "I19"
+      }
+    ],
+    "blocked": [],
+    "double_blocked": [],
+    "monsters": [
+      {
+        "kind": "espectro",
+        "at": "E2"
+      },
+      {
+        "kind": "espectro",
+        "at": "I14"
+      },
+      {
+        "kind": "esqueleto",
+        "at": "F15"
+      },
+      {
+        "kind": "espectro",
+        "at": "J14"
+      },
+      {
+        "kind": "zombi",
+        "at": "V9"
+      },
+      {
+        "kind": "espectro",
+        "at": "Y9"
+      },
+      {
+        "kind": "sir_ragnar",
+        "at": "X15"
+      },
+      {
+        "kind": "esqueleto",
+        "at": "Y18"
+      },
+      {
+        "kind": "espectro",
+        "at": "O2"
+      },
+      {
+        "kind": "esqueleto",
+        "at": "E11"
+      },
+      {
+        "kind": "zombi",
+        "at": "I4"
+      },
+      {
+        "kind": "esqueleto",
+        "at": "U16"
+      },
+      {
+        "kind": "espectro",
+        "at": "A10"
+      }
+    ],
+    "markers": [
+      {
+        "letter": "A",
+        "at": "A10"
+      },
+      {
+        "letter": "B",
+        "at": "E2"
+      },
+      {
+        "letter": "C",
+        "at": "I4"
+      },
+      {
+        "letter": "D",
+        "at": "E11"
+      },
+      {
+        "letter": "E",
+        "at": "I14"
+      },
+      {
+        "letter": "F",
+        "at": "O2"
+      },
+      {
+        "letter": "G",
+        "at": "J14"
+      },
+      {
+        "letter": "H",
+        "at": "J17"
+      },
+      {
+        "letter": "I",
+        "at": "V9"
+      },
+      {
+        "letter": "J",
+        "at": "U16"
+      },
+      {
+        "letter": "K",
+        "at": "X15"
+      },
+      {
+        "letter": "L",
+        "at": "Y18"
+      }
+    ],
+    "texts": []
+  },
+  "plan": {
+    "objetivo": {
+      "tipo": "rescatar",
+      "donde": "X15",
+      "descripcion": "Encontrar a Sir Ragnar y llevarlo con vida hasta la escalera."
+    },
+    "salas": [
+      {
+        "id": "S1",
+        "rol": "combate",
+        "puertas": [
+          "B3"
+        ]
+      },
+      {
+        "id": "S2",
+        "rol": "combate",
+        "puertas": [
+          "F2"
+        ]
+      },
+      {
+        "id": "S4",
+        "rol": "combate",
+        "puertas": [
+          "Q6"
+        ]
+      },
+      {
+        "id": "S7",
+        "rol": "inicio",
+        "puertas": [
+          "E9",
+          "B5"
+        ]
+      },
+      {
+        "id": "S10",
+        "rol": "combate",
+        "puertas": [
+          "Y6"
+        ]
+      },
+      {
+        "id": "S12",
+        "rol": "combate",
+        "puertas": [
+          "B12",
+          "E14"
+        ]
+      },
+      {
+        "id": "S17",
+        "rol": "combate",
+        "puertas": [
+          "G18",
+          "F16",
+          "E14"
+        ]
+      },
+      {
+        "id": "S18",
+        "rol": "combate",
+        "puertas": [
+          "L16"
+        ]
+      },
+      {
+        "id": "S20",
+        "rol": "vacia",
+        "puertas": [
+          "E18",
+          "F16"
+        ]
+      },
+      {
+        "id": "S21",
+        "rol": "combate",
+        "puertas": [
+          "T18",
+          "U17"
+        ]
+      },
+      {
+        "id": "S22",
+        "rol": "pnj",
+        "puertas": [
+          "V18",
+          "U17"
+        ]
+      }
+    ],
+    "zonas": [
+      {
+        "at": "A10",
+        "sala": "pasillo",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "espectro"
+          ]
+        },
+        "letra": "A"
+      },
+      {
+        "at": "E2",
+        "sala": "S1",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "espectro"
+          ]
+        },
+        "letra": "B"
+      },
+      {
+        "at": "I4",
+        "sala": "S2",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "zombi"
+          ]
+        },
+        "letra": "C"
+      },
+      {
+        "at": "E11",
+        "sala": "S12",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "esqueleto"
+          ]
+        },
+        "letra": "D"
+      },
+      {
+        "at": "I14",
+        "sala": "S17",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "espectro",
+            "esqueleto"
+          ]
+        },
+        "letra": "E"
+      },
+      {
+        "at": "O2",
+        "sala": "S4",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "espectro"
+          ]
+        },
+        "letra": "F"
+      },
+      {
+        "at": "J14",
+        "sala": "S18",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "espectro"
+          ]
+        },
+        "letra": "G"
+      },
+      {
+        "at": "J17",
+        "sala": "S18",
+        "clase": "tesoro",
+        "contenido": {
+          "oro": 90,
+          "trampa": false
+        },
+        "letra": "H"
+      },
+      {
+        "at": "V9",
+        "sala": "S10",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "zombi",
+            "espectro"
+          ]
+        },
+        "letra": "I"
+      },
+      {
+        "at": "U16",
+        "sala": "S21",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "esqueleto"
+          ]
+        },
+        "letra": "J"
+      },
+      {
+        "at": "X15",
+        "sala": "S22",
+        "clase": "pnj",
+        "contenido": {
+          "id": "sir_ragnar"
+        },
+        "letra": "K"
+      },
+      {
+        "at": "Y18",
+        "sala": "S22",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "esqueleto"
+          ]
+        },
+        "letra": "L"
+      }
+    ],
+    "enemigos": [
+      {
+        "id": "espectro",
+        "cantidad": 6,
+        "coste_unidad": 7,
+        "stats": {
+          "movimiento": 8,
+          "ataque": 3,
+          "defensa": 3,
+          "cuerpo": 1,
+          "mente": 0
+        },
+        "zonas": [
+          "A",
+          "B",
+          "E",
+          "F",
+          "G",
+          "I"
+        ]
+      },
+      {
+        "id": "esqueleto",
+        "cantidad": 4,
+        "coste_unidad": 5,
+        "stats": {
+          "movimiento": 6,
+          "ataque": 2,
+          "defensa": 2,
+          "cuerpo": 1,
+          "mente": 0
+        },
+        "zonas": [
+          "D",
+          "E",
+          "J",
+          "L"
+        ]
+      },
+      {
+        "id": "zombi",
+        "cantidad": 2,
+        "coste_unidad": 6,
+        "stats": {
+          "movimiento": 5,
+          "ataque": 2,
+          "defensa": 3,
+          "cuerpo": 1,
+          "mente": 0
+        },
+        "zonas": [
+          "C",
+          "I"
+        ]
+      }
+    ],
+    "presupuesto": {
+      "limite": 79,
+      "usado": 74,
+      "formula": "ver datos/distribucion.json y datos/presupuesto.json",
+      "progreso": 0,
+      "limite_base": 79,
+      "objetivo_monstruos": 12,
+      "coste_medio_reserva": 6.6,
+      "coste_max_unidad": 7
+    },
+    "inicio": {
+      "modo": "escalera",
+      "at": "B5"
+    },
+    "pnj": {
+      "id": "sir_ragnar",
+      "at": "X15",
+      "modo": "encerrado"
+    },
+    "jefe": null,
+    "monstruo_errante": {
+      "id": "esqueleto"
+    },
+    "puertas_secretas": [],
+    "recompensa": {
+      "oro": 180,
+      "objetos": [],
+      "arrastra": []
+    },
+    "examinar_mueble": [
+      {
+        "mueble": "mesa_hechicero",
+        "at": "G15",
+        "carta": "carta_mob_altar_1"
+      },
+      {
+        "mueble": "chimenea",
+        "at": "V6",
+        "carta": "carta_mob_chimenea_1"
+      },
+      {
+        "mueble": "biblioteca",
+        "at": "Y15",
+        "carta": "carta_mob_biblioteca_2"
+      },
+      {
+        "mueble": "estante_armas",
+        "at": "B11",
+        "carta": "carta_mob_armeria_2"
+      },
+      {
+        "mueble": "biblioteca",
+        "at": "S15",
+        "carta": "carta_mob_biblioteca_3"
+      }
+    ],
+    "leyenda": null,
+    "mecanicas_tags": [
+      "rescate_de_pnj"
+    ],
+    "patrones": [
+      "cripta_m02_la_fuga",
+      "despertar_m03_el_oraculo_de_morlenis",
+      "empires_bastion_of_volkstein",
+      "horror_m03_el_rescate",
+      "hq_m02_el_rescate_de_sir_ragnar"
+    ],
+    "topologia": {
+      "rocas_pasillo": [
+        "M2",
+        "N2",
+        "M3",
+        "N3",
+        "M4",
+        "N4",
+        "M5",
+        "N5",
+        "M6",
+        "N6"
+      ],
+      "rocas_rodeo": [],
+      "zonas_selladas": [
+        [
+          "M2",
+          "N2",
+          "M3",
+          "N3",
+          "M4",
+          "N4",
+          "M5",
+          "N5",
+          "M6",
+          "N6"
+        ]
+      ],
+      "sellado_pct": 6.76,
+      "salas_puente": [],
+      "puertas_repetidas_excepcion": 1,
+      "puertas_entre_salas": 3,
+      "rodeo": 1.0
+    },
+    "distribucion": {
+      "salas": {
+        "min": 9,
+        "max": 13
+      },
+      "contiguas": 2,
+      "rocas_max": 2,
+      "desvio_min": 1.1,
+      "densidad_puertas": 0.4,
+      "patrullas": {
+        "min": 1,
+        "max": 2
+      },
+      "trampas_pasillo": {
+        "min": 1,
+        "max": 2
+      },
+      "muebles_extra": 6,
+      "sellado_pasillo": {
+        "pct_min": 1.621621,
+        "pct_max": 62.162162
+      },
+      "monstruos": {
+        "por_4_heroes": 22,
+        "variacion_pct": 15
+      },
+      "puertas_secretas": {
+        "pct_min": 0.0,
+        "pct_max": 25.0
+      },
+      "reparto_enemigos": {
+        "concentracion": 0.2
+      },
+      "estilo": "oficial",
+      "roles": {
+        "vacia": 0.1,
+        "mobiliario": 0.1,
+        "especial": 0.1
+      },
+      "ocupacion_max_sala": 0.35,
+      "salas_usadas": 11,
+      "puertas_secretas_pct_sorteado": 3.226418,
+      "sellado_objetivo_pct": 40.92,
+      "sellado_alcanzado_pct": 6.76
+    }
+  },
+  "texto": {
+    "historia": null,
+    "pergamino": null,
+    "notas": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "D": null,
+      "E": null,
+      "F": null,
+      "G": null,
+      "H": null,
+      "I": null,
+      "J": null,
+      "K": null,
+      "L": null
+    },
+    "reglas_especiales": null,
+    "cierre": null
+  },
+  "avisos": [
+    "mueble mesa_hechicero: colocacion no declarada; se infiere 'centro'",
+    "mueble cofre: colocacion no declarada; se infiere 'centro'",
+    "mueble chimenea: colocacion no declarada; se infiere 'pared'",
+    "mueble biblioteca: colocacion no declarada; se infiere 'pared'",
+    "mueble biblioteca: colocacion no declarada; se infiere 'pared'",
+    "mueble estante_armas: colocacion no declarada; se infiere 'pared'"
+  ],
+  "procedencia": {
+    "catalogos": {
+      "enemigos": 7,
+      "equipo": 4,
+      "hechizos": 5,
+      "historias": 3,
+      "mobiliario_tesoros_elementos": 9,
+      "personajes": 6,
+      "trampas": 5
+    },
+    "generado": "2026-11-07",
+    "motor": 2
+  }
+}

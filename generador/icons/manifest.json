@@ -1,0 +1,245 @@
+[
+  {
+    "nombre": "goblin",
+    "grupo": "monstruos",
+    "ancho_puntos": 27.085,
+    "alto_puntos": 22.413,
+    "caja_original_ancho_puntos": 22.5,
+    "caja_original_alto_puntos": 23.75,
+    "elementos": 24
+  },
+  {
+    "nombre": "orco",
+    "grupo": "monstruos",
+    "ancho_puntos": 24.101,
+    "alto_puntos": 23.228,
+    "caja_original_ancho_puntos": 22.5,
+    "caja_original_alto_puntos": 23.125,
+    "elementos": 27
+  },
+  {
+    "nombre": "esqueleto",
+    "grupo": "monstruos",
+    "ancho_puntos": 22.109,
+    "alto_puntos": 23.231,
+    "caja_original_ancho_puntos": 22.5,
+    "caja_original_alto_puntos": 23.125,
+    "elementos": 21
+  },
+  {
+    "nombre": "zombi",
+    "grupo": "monstruos",
+    "ancho_puntos": 21.874,
+    "alto_puntos": 23.652,
+    "caja_original_ancho_puntos": 22.5,
+    "caja_original_alto_puntos": 23.125,
+    "elementos": 36
+  },
+  {
+    "nombre": "abominacion",
+    "grupo": "monstruos",
+    "ancho_puntos": 23.669,
+    "alto_puntos": 25.386,
+    "caja_original_ancho_puntos": 22.5,
+    "caja_original_alto_puntos": 23.125,
+    "elementos": 53
+  },
+  {
+    "nombre": "momia",
+    "grupo": "monstruos",
+    "ancho_puntos": 22.903,
+    "alto_puntos": 25.219,
+    "caja_original_ancho_puntos": 22.5,
+    "caja_original_alto_puntos": 23.125,
+    "elementos": 30
+  },
+  {
+    "nombre": "guerrero_terror",
+    "grupo": "monstruos",
+    "ancho_puntos": 25.488,
+    "alto_puntos": 23.197,
+    "caja_original_ancho_puntos": 22.5,
+    "caja_original_alto_puntos": 23.75,
+    "elementos": 23
+  },
+  {
+    "nombre": "gargola",
+    "grupo": "monstruos",
+    "ancho_puntos": 23.447,
+    "alto_puntos": 24.643,
+    "caja_original_ancho_puntos": 22.5,
+    "caja_original_alto_puntos": 23.75,
+    "elementos": 31
+  },
+  {
+    "nombre": "trampa_bloque_movedizo",
+    "grupo": "fichas",
+    "ancho_puntos": 25.196,
+    "alto_puntos": 24.873,
+    "caja_original_ancho_puntos": 25.0,
+    "caja_original_alto_puntos": 23.75,
+    "elementos": 281
+  },
+  {
+    "nombre": "casilla_bloqueada",
+    "grupo": "fichas",
+    "ancho_puntos": 24.412,
+    "alto_puntos": 24.46,
+    "caja_original_ancho_puntos": 25.0,
+    "caja_original_alto_puntos": 24.375,
+    "elementos": 433
+  },
+  {
+    "nombre": "casilla_doble_bloqueada",
+    "grupo": "fichas",
+    "ancho_puntos": 48.463,
+    "alto_puntos": 24.16,
+    "caja_original_ancho_puntos": 48.75,
+    "caja_original_alto_puntos": 23.75,
+    "elementos": 275
+  },
+  {
+    "nombre": "puerta_secreta",
+    "grupo": "fichas",
+    "ancho_puntos": 28.8083,
+    "alto_puntos": 22.8302,
+    "caja_original_ancho_puntos": 27.5,
+    "caja_original_alto_puntos": 23.75,
+    "elementos": 92
+  },
+  {
+    "nombre": "escalera",
+    "grupo": "fichas",
+    "ancho_puntos": 47.868,
+    "alto_puntos": 47.2278,
+    "caja_original_ancho_puntos": 47.5,
+    "caja_original_alto_puntos": 46.25,
+    "elementos": 449
+  },
+  {
+    "nombre": "trampa_lanza",
+    "grupo": "fichas",
+    "ancho_puntos": 18.644,
+    "alto_puntos": 23.66,
+    "caja_original_ancho_puntos": 16.25,
+    "caja_original_alto_puntos": 21.25,
+    "elementos": 43
+  },
+  {
+    "nombre": "trampa_foso",
+    "grupo": "fichas",
+    "ancho_puntos": 24.842,
+    "alto_puntos": 25.0998,
+    "caja_original_ancho_puntos": 23.75,
+    "caja_original_alto_puntos": 25.0,
+    "elementos": 372
+  },
+  {
+    "nombre": "puerta",
+    "grupo": "fichas",
+    "ancho_puntos": 26.953,
+    "alto_puntos": 12.3266,
+    "caja_original_ancho_puntos": 27.5,
+    "caja_original_alto_puntos": 12.5,
+    "elementos": 163
+  },
+  {
+    "nombre": "mesa",
+    "grupo": "mobiliario",
+    "ancho_puntos": 62.138,
+    "alto_puntos": 38.973,
+    "caja_original_ancho_puntos": 62.5,
+    "caja_original_alto_puntos": 38.75,
+    "elementos": 257
+  },
+  {
+    "nombre": "cofre",
+    "grupo": "mobiliario",
+    "ancho_puntos": 22.9452,
+    "alto_puntos": 17.359,
+    "caja_original_ancho_puntos": 23.125,
+    "caja_original_alto_puntos": 17.5,
+    "elementos": 357
+  },
+  {
+    "nombre": "biblioteca",
+    "grupo": "mobiliario",
+    "ancho_puntos": 63.9224,
+    "alto_puntos": 22.3152,
+    "caja_original_ancho_puntos": 63.75,
+    "caja_original_alto_puntos": 22.5,
+    "elementos": 149
+  },
+  {
+    "nombre": "mesa_hechicero",
+    "grupo": "mobiliario",
+    "ancho_puntos": 58.799,
+    "alto_puntos": 37.138,
+    "caja_original_ancho_puntos": 59.375,
+    "caja_original_alto_puntos": 36.25,
+    "elementos": 482
+  },
+  {
+    "nombre": "banco_alquimista",
+    "grupo": "mobiliario",
+    "ancho_puntos": 63.4016,
+    "alto_puntos": 39.1203,
+    "caja_original_ancho_puntos": 63.75,
+    "caja_original_alto_puntos": 38.125,
+    "elementos": 261
+  },
+  {
+    "nombre": "trono",
+    "grupo": "mobiliario",
+    "ancho_puntos": 25.3499,
+    "alto_puntos": 25.275,
+    "caja_original_ancho_puntos": 26.25,
+    "caja_original_alto_puntos": 23.75,
+    "elementos": 599
+  },
+  {
+    "nombre": "chimenea",
+    "grupo": "mobiliario",
+    "ancho_puntos": 63.397,
+    "alto_puntos": 23.9834,
+    "caja_original_ancho_puntos": 63.75,
+    "caja_original_alto_puntos": 23.125,
+    "elementos": 197
+  },
+  {
+    "nombre": "alacena",
+    "grupo": "mobiliario",
+    "ancho_puntos": 61.383,
+    "alto_puntos": 21.4942,
+    "caja_original_ancho_puntos": 62.5,
+    "caja_original_alto_puntos": 20.625,
+    "elementos": 133
+  },
+  {
+    "nombre": "tumba",
+    "grupo": "mobiliario",
+    "ancho_puntos": 58.5286,
+    "alto_puntos": 36.411,
+    "caja_original_ancho_puntos": 59.375,
+    "caja_original_alto_puntos": 36.25,
+    "elementos": 734
+  },
+  {
+    "nombre": "potro_tortura",
+    "grupo": "mobiliario",
+    "ancho_puntos": 65.2893,
+    "alto_puntos": 39.1154,
+    "caja_original_ancho_puntos": 65.625,
+    "caja_original_alto_puntos": 35.625,
+    "elementos": 566
+  },
+  {
+    "nombre": "estante_armas",
+    "grupo": "mobiliario",
+    "ancho_puntos": 65.2776,
+    "alto_puntos": 26.5264,
+    "caja_original_ancho_puntos": 66.875,
+    "caja_original_alto_puntos": 25.625,
+    "elementos": 350
+  }
+]

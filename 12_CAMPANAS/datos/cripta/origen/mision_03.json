@@ -1,0 +1,623 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_03",
+ "titulo": "El Pantano de las Penas",
+ "orden": 3,
+ "de": 10,
+ "campana_id": "cripta",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8003,
+  "jefe": "bruja_del_pantano",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 03",
+   "enemigos": [
+    "abominacion",
+    "bruja_del_pantano",
+    "esqueleto",
+    "guerrero_terror",
+    "momia",
+    "zombi"
+   ],
+   "jefes": [
+    "bruja_del_pantano"
+   ],
+   "pnj": [],
+   "muebles": [
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura"
+   ],
+   "trampas": [
+    "trampa_bloque_movedizo"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 2,
+    "max": 2
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 3
+    },
+    {
+     "id": "bruja_del_pantano",
+     "cantidad": 1
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 8
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 2
+    },
+    {
+     "id": "momia",
+     "cantidad": 2
+    },
+    {
+     "id": "zombi",
+     "cantidad": 5
+    }
+   ],
+   "muebles": [
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "abominacion"
+  },
+  "expansion": "la_cripta_de_la_oscuridad_perpetua"
+ },
+ "quest": {
+  "id": "mision_03",
+  "title": "El Pantano de las Penas",
+  "rock": [
+   "A1:G1",
+   "A2:E4",
+   "O2:Y2",
+   "M3:Y7",
+   "A5:I7",
+   "A8:J8",
+   "Q8:Y9",
+   "B9:J9",
+   "G10:J10",
+   "Q10:Z11",
+   "F11:J11",
+   "F12:I13",
+   "R12:Z13",
+   "S14:Z14",
+   "B15:E18",
+   "V15:Z18",
+   "P19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "I2",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "J4",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "K13",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "J14",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "K14",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "K7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B11",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K8",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z8",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "H17",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "mesa_hechicero",
+    "at": "O9",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "potro_tortura",
+    "at": "Q16",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "S17",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "chimenea",
+    "at": "J18",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "F4",
+    "w": 1,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "B12",
+    "w": 1,
+    "h": 3
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "K1"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "R1"
+   }
+  ],
+  "blocked": [
+   "J7",
+   "L7",
+   "A9",
+   "F10",
+   "J12",
+   "Q12",
+   "O19",
+   "H1"
+  ],
+  "double_blocked": [
+   {
+    "at": "M2",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "abominacion",
+    "at": "V1"
+   },
+   {
+    "kind": "zombi",
+    "at": "K3"
+   },
+   {
+    "kind": "zombi",
+    "at": "K5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "K8"
+   },
+   {
+    "kind": "momia",
+    "at": "N8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "A10"
+   },
+   {
+    "kind": "bruja_del_pantano",
+    "at": "N10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C11"
+   },
+   {
+    "kind": "zombi",
+    "at": "D12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "K12"
+   },
+   {
+    "kind": "momia",
+    "at": "N12"
+   },
+   {
+    "kind": "zombi",
+    "at": "D14"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "I14"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "O14"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "R14"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G15"
+   },
+   {
+    "kind": "zombi",
+    "at": "K16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G17"
+   },
+   {
+    "kind": "abominacion",
+    "at": "N17"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "P17"
+   },
+   {
+    "kind": "abominacion",
+    "at": "M18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "B",
+    "at": "I1"
+   },
+   {
+    "letter": "A",
+    "at": "W1"
+   },
+   {
+    "letter": "C",
+    "at": "N9"
+   },
+   {
+    "letter": "D",
+    "at": "C13"
+   },
+   {
+    "letter": "X",
+    "at": "H16"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Cruzar las ciénagas malditas bajo la luna nueva, sobrevivir al acoso de los muertos y la bruja, y alcanzar la escalera que desciende a las minas.",
+   "donde": "H17"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "Z8",
+   "borde": "E"
+  },
+  "zonas": [
+   {
+    "letra": "B",
+    "at": "I1",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Esta puerta secreta es visible desde el comienzo. "
+    }
+   },
+   {
+    "letra": "A",
+    "at": "W1",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las trampas señaladas en los lindes del pantano son trampas de enredaderas tan ocultas que, al buscarlas, solo se revela la más cercana al héroe. "
+    }
+   },
+   {
+    "letra": "C",
+    "at": "N9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La figura del hechicero encarna a la Bruja del Pantano (4 de movimiento, 2 ataque, 3 defensa, 2 Puntos de Cuerpo y 3 de Mente), armada con seis conjuros del Terror: Tempestad, Dormir, Oxidación, Dominación, Rayo Mortífero y, para escapar hacia la estancia X, Huida Fugaz."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "D",
+    "at": "C13",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El primer aventurero que registre la librería en busca de tesoros descubre una Poción de Defensa."
+    },
+    "sala": "S12"
+   },
+   {
+    "letra": "X",
+    "at": "H16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Sala de las escaleras descendentes hacia las minas perdidas y destino al que escapa la bruja si lanza Huida Fugaz."
+    },
+    "sala": "S17"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 3
+   },
+   {
+    "id": "bruja_del_pantano",
+    "cantidad": 1
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 8
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 2
+   },
+   {
+    "id": "momia",
+    "cantidad": 2
+   },
+   {
+    "id": "zombi",
+    "cantidad": 5
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "invocacion_continua"
+  ],
+  "momentos": [
+   {
+    "id": "m03_inicio_pantano",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Bajo la luna nueva",
+    "texto": "La luz negra recorta un farallón cubierto de musgo entre la bruma del lodazal. La puerta secreta del norte ya está a la vista, pero zarcillos traicioneros acechan bajo el fango.",
+    "mesa": "La puerta secreta I2 norte es visible desde el inicio. Las trampas de enredaderas (A) solo revelan la más próxima al buscar.",
+    "imagen": "escena.cripta.pantano",
+    "efectos": []
+   },
+   {
+    "id": "m03_enredaderas_w1",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "W1"
+     ]
+    },
+    "repite": true,
+    "titulo": "¡Enredaderas espinosas!",
+    "texto": "Raíces vivas brotan de golpe desde la piedra húmeda e intentan ceñir tus tobillos para arrastrarte al suelo.",
+    "mesa": "Si sufres daño (calavera en 1 dado), quedas inmovilizado y termina tu turno hasta que tú o un aliado contiguo gastéis 1 acción en cortar las zarzas.",
+    "imagen": "escena.cripta.enredaderas",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "dados": 1,
+      "cifra": "cuerpo",
+      "a": "heroe"
+     }
+    ]
+   },
+   {
+    "id": "m03_zombis_pasaje",
+    "cuando": {
+     "tipo": "turno_zargon",
+     "desde_ronda": 1
+    },
+    "repite": false,
+    "titulo": "Los muertos se alzan",
+    "texto": "Unos zombis salen arrastrándose del pasaje secreto iluminado por la luna nueva y avanzan tambaleándose entre la niebla.",
+    "mesa": "En la mesa, mientras ningún héroe haya llegado hasta la puerta secreta del norte (I2) y la abra, coloca 1 zombi en I1 al inicio de cada turno de Zargon.",
+    "imagen": "escena.general.batalla",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "zombi",
+      "cantidad": 1,
+      "en": "I1",
+      "tope": 4
+     }
+    ]
+   },
+   {
+    "id": "m03_bruja_pantano",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "N10"
+     ]
+    },
+    "repite": false,
+    "titulo": "La Bruja del Pantano",
+    "texto": "En la cámara húmeda os aguarda una hechicera de ojos encendidos. Sus manos chisporrotean con energía azulada lista para fulminar a quienes profanan su ciénaga.",
+    "mesa": "Conjuros disponibles: Tempestad, Dormir, Oxidación, Dominación, Rayo Mortífero y Huida Fugaz (se retira a la sala X de la escalera).",
+    "imagen": "escena.cripta.bruja",
+    "efectos": []
+   },
+   {
+    "id": "m03_pocion_estanteria",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "C13"
+     ]
+    },
+    "repite": false,
+    "titulo": "Frasco tras los legajos",
+    "texto": "Entre viejos tomos empapados por la humedad de la biblioteca descubrís un pequeño frasco de líquido cristalino.",
+    "mesa": "Esta Poción de Defensa otorga 2 dados de defensa adicionales una sola vez.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "tesoro_pocion_defensa"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m03_entrada_minas",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "H16",
+      "H17"
+     ]
+    },
+    "repite": false,
+    "titulo": "El acceso a las minas",
+    "texto": "Al abrir la última estancia descubrís la hendidura excavada en la roca. Unos peldaños desgastados se hunden hacia las profundidades bajo el pantano.",
+    "mesa": null,
+    "imagen": "escena.cripta.pantano",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.cripta.m03",
+   "jefe": "escena.cripta.bruja",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "bruja_del_pantano",
+   "figura": "bruja_del_pantano",
+   "at": "N10",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 4,
+    "ataque": 2,
+    "defensa": 3,
+    "cuerpo": 2,
+    "mente": 3,
+    "verificado": true,
+    "fuente": "La Cripta de la Oscuridad Perpetua, libro de misiones (12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF, PDF con texto), p. 6 del PDF; cifras de la tabla MOVIMIENTO/ATAQUE/DEFENSA/CUERPO/MENTE leídas por posición de columna y comprobadas con el texto"
+   }
+  },
+  "monstruo_errante": {
+   "id": "abominacion"
+  }
+ },
+ "texto": {
+  "historia": "Siguiendo la traducción de Vander, Brynn, Galaden, Kehli y Syrus se internan durante la luna nueva en el Pantano de las Penas. Entre raíces retorcidas y brumas fétidas, una hechicera oculta en la ciénaga comanda muertos vivientes que no dejan de brotar de un pasadizo entre las rocas.",
+  "pergamino": "Vander descifra al fin los caracteres antiguos y os lee en voz baja: «Cuando el resplandor sombrío de la luna nueva bañe el gran farallón del Pantano de las Penas, se abrirá el umbral hacia las minas goblins perdidas de Buubhealxea». Ese será el primer tramo de la senda que os llevará hasta la última morada del caballero de la muerte Kedrick Gilbane.",
+  "notas": {
+   "A": "Las trampas señaladas en los lindes del pantano son trampas de enredaderas tan ocultas que, al buscarlas, solo se revela la más cercana al héroe. Quien pise una tira 1 dado de combate: si obtiene calavera pierde 1 Punto de Cuerpo, queda inmovilizado y termina su turno hasta que él o un aliado contiguo gasten una acción en cortar los tallos.",
+   "B": "Esta puerta secreta es visible desde el comienzo. Al empezar cada turno de Zargon surge un zombi en esta casilla mientras ningún héroe haya alcanzado y abierto la puerta.",
+   "C": "La figura del hechicero encarna a la Bruja del Pantano (4 de movimiento, 2 ataque, 3 defensa, 2 Puntos de Cuerpo y 3 de Mente), armada con seis conjuros del Terror: Tempestad, Dormir, Oxidación, Dominación, Rayo Mortífero y, para escapar hacia la estancia X, Huida Fugaz.",
+   "D": "El primer aventurero que registre la librería en busca de tesoros descubre una Poción de Defensa.",
+   "X": "Sala de las escaleras descendentes hacia las minas perdidas y destino al que escapa la bruja si lanza Huida Fugaz."
+  },
+  "reglas_especiales": "Los héroes acceden por la puerta de hierro del borde este. La puerta secreta B comienza revelada y genera zombis cada turno de Zargon hasta abrirse. Las trampas A son enredaderas de detección limitada al ejemplar más próximo.",
+  "cierre": "Contenida la marea de cadáveres reanimados y sorteados los zarcillos del lodazal, la hendidura entre las rocas revela al fin unos peldaños húmedos. El grupo desciende con cautela hacia las antiguas galerías enanas bajo el pantano."
+ },
+ "avisos": [
+  "Generación continua de zombis en B (I1): la aplicación invoca los primeros refuerzos en el turno de Zargon, pero no detiene automáticamente un bucle al abrir I2 norte; si I2 sigue cerrada tras la primera oleada, colocad 1 zombi en I1 cada turno de Zargon hasta abrirla.",
+  "Trampas de enredaderas (marcadores A) en el perímetro del pantano: solo revelan la más cercana al buscar; si sale calavera en 1 dado de combate, el héroe pierde 1 PC y queda atrapado hasta gastar una acción (propia o de aliado contiguo) en cortarlo.",
+  "La Bruja del Pantano (N10) emplea en mesa los sortilegios Tempestad, Dormir, Oxidación, Dominación, Rayo Mortífero y Huida Fugaz (escapando hacia X en H16)."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "cripta_m03_el_pantano_de_las_penas",
+  "resumen": "Travesía por el Pantano de las Penas bajo la luna nueva, acosados por zombis incesantes, enredaderas ocultas y la Bruja del Pantano hasta la entrada a las minas.",
+  "fuente": {
+   "pdf": "12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF",
+   "paginas": "6"
+  }
+ }
+}

@@ -1,0 +1,658 @@
+/* ==========================================================================
+   06_PERSONAJES · carta.css
+   Estilos de la carta de personaje viva y compacta (HeroQuest / Descent).
+   Ámbito estricto: solo bajo [data-zona="carta-viva"] y [data-zona="carta-compacta"].
+   ========================================================================== */
+
+/* Regla [hidden] dentro de su ámbito */
+[data-zona="carta-viva"] [hidden],
+[data-zona="carta-compacta"] [hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1. CARTA VIVA [data-zona="carta-viva"]
+   ========================================================================== */
+[data-zona="carta-viva"] {
+  --cv-pergamino: #f1e4c3;
+  --cv-borde-oscuro: #5a3b1e;
+  --cv-dorado: #c9a227;
+  --cv-dorado-brillante: #e5c158;
+  --cv-texto: #2c221e;
+  --cv-placa-bg-1: #1f3a6b;
+  --cv-placa-bg-2: #142548;
+  --cv-placa-texto: #f1e4c3;
+  --cv-pc: #c0392b;
+  --cv-pm: #2e86de;
+  --cv-oro: #d4ac0d;
+  --cv-sombra: rgba(0, 0, 0, 0.28);
+  --cv-rotulo-bg: rgba(20, 15, 10, 0.78);
+
+  width: min(100%, 360px);
+  margin: 0 auto;
+  position: relative;
+  perspective: 1000px;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--cv-texto);
+  line-height: 1.4;
+  container-type: inline-size;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-zona="carta-viva"] {
+    --cv-pergamino: #2b251d;
+    --cv-borde-oscuro: #1b120a;
+    --cv-dorado: #d4af37;
+    --cv-dorado-brillante: #f3d46f;
+    --cv-texto: #e8e2d9;
+    --cv-placa-bg-1: #12213d;
+    --cv-placa-bg-2: #0b1526;
+    --cv-placa-texto: #e8e2d9;
+    --cv-sombra: rgba(0, 0, 0, 0.65);
+    --cv-rotulo-bg: rgba(10, 8, 5, 0.88);
+  }
+}
+
+/* Escenario con proporción fija 225 / 340 y giro 3D */
+[data-zona="carta-viva"] .carta-escenario {
+  width: 100%;
+  aspect-ratio: 225 / 340;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+[data-zona="carta-viva"][data-lado="reverso"] .carta-escenario {
+  transform: rotateY(180deg);
+}
+
+/* Caras de la carta: anverso y reverso */
+[data-zona="carta-viva"] .carta-cara {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cv-pergamino);
+  border: 4px double var(--cv-borde-oscuro);
+  box-shadow: inset 0 0 0 2px var(--cv-dorado), 0 6px 18px var(--cv-sombra);
+}
+
+[data-zona="carta-viva"] .carta-cara-anverso {
+  transform: rotateY(0deg);
+  z-index: 2;
+}
+
+[data-zona="carta-viva"] .carta-cara-reverso {
+  transform: rotateY(180deg);
+  z-index: 1;
+}
+
+/* Respeto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-zona="carta-viva"] .carta-escenario {
+    transition: none !important;
+    transform: none !important;
+  }
+  [data-zona="carta-viva"] .carta-cara {
+    transition: opacity 0.15s ease, visibility 0.15s ease;
+  }
+  [data-zona="carta-viva"][data-lado="anverso"] .carta-cara-anverso {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+    transform: none !important;
+  }
+  [data-zona="carta-viva"][data-lado="anverso"] .carta-cara-reverso {
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1;
+    transform: none !important;
+  }
+  [data-zona="carta-viva"][data-lado="reverso"] .carta-cara-anverso {
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1;
+    transform: none !important;
+  }
+  [data-zona="carta-viva"][data-lado="reverso"] .carta-cara-reverso {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+    transform: none !important;
+  }
+}
+
+/* Cara Anverso: Contenedor de arte / imagen recortada */
+[data-zona="carta-viva"] .carta-imagen-contenedor {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: #0d0b09;
+  flex-shrink: 0;
+}
+
+[data-zona="carta-viva"] .carta-imagen-contenedor img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+/* Carta propia del usuario: imagen entera sin recortar y tabla de cifras debajo */
+[data-zona="carta-viva"][data-carta-propia="si"] .carta-escenario {
+  aspect-ratio: auto;
+}
+
+[data-zona="carta-viva"][data-carta-propia="si"] .carta-cara-anverso {
+  position: relative;
+  height: auto;
+}
+
+[data-zona="carta-viva"][data-carta-propia="si"] .carta-imagen-contenedor {
+  aspect-ratio: auto;
+}
+
+[data-zona="carta-viva"][data-carta-propia="si"] .carta-imagen-contenedor img[data-img="carta-propia"] {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+[data-zona="carta-viva"][data-carta-propia="si"] .carta-cara-anverso .carta-respaldo {
+  aspect-ratio: 5 / 7;
+}
+
+[data-zona="carta-viva"][data-carta-propia="si"] [data-zona="carta-valores"] {
+  flex: 0 0 auto;
+}
+
+/* Placa con nombre si no hay carta impresa original */
+[data-zona="carta-viva"] .carta-placa-nombre {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.4rem 0.6rem;
+  background: linear-gradient(0deg, rgba(10, 8, 5, 0.92) 0%, rgba(10, 8, 5, 0.4) 80%, transparent 100%);
+  color: #fff;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+[data-zona="carta-viva"] .carta-placa-titulo {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: bold;
+  font-size: 1.15rem;
+  color: var(--cv-dorado-brillante);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  line-height: 1.2;
+}
+
+[data-zona="carta-viva"] .carta-placa-clase {
+  font-size: 0.8rem;
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #f1e4c3;
+}
+
+/* Cara Anverso: Zona de valores vivos */
+[data-zona="carta-viva"] [data-zona="carta-valores"] {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, var(--cv-placa-bg-1) 0%, var(--cv-placa-bg-2) 100%);
+  color: var(--cv-placa-texto);
+  padding: 0.35rem 0.5rem 0.4rem 0.5rem;
+  box-sizing: border-box;
+  border-top: 2px solid var(--cv-dorado);
+  font-variant-numeric: tabular-nums;
+  gap: 0.25rem;
+}
+
+/* Fila 1: Rejilla Ataque · Defensa · Movimiento · Oro */
+[data-zona="carta-viva"] .carta-fila-basicos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.2rem;
+  text-align: center;
+}
+
+[data-zona="carta-viva"] .carta-casilla {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 6px;
+  padding: 0.15rem 0.1rem;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+[data-zona="carta-viva"] .carta-etiqueta {
+  white-space: nowrap;
+  font-size: 9px;
+  font-size: clamp(8px, 2.9cqw, 11px);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  opacity: 0.88;
+  line-height: 1.1;
+}
+
+[data-zona="carta-viva"] .carta-numero {
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+/* Fila 2: PC y PM con barras */
+[data-zona="carta-viva"] .carta-fila-barras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+}
+
+[data-zona="carta-viva"] .carta-casilla-barra {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  background-color: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 6px;
+  padding: 0.2rem 0.35rem;
+  box-sizing: border-box;
+}
+
+[data-zona="carta-viva"] .carta-casilla-barra .carta-numero {
+  font-size: 17px;
+  text-align: center;
+}
+
+[data-zona="carta-viva"] [data-carta-valor="pc"] {
+  color: #ff9d94;
+}
+
+[data-zona="carta-viva"] [data-carta-valor="pm"] {
+  color: #9eccff;
+}
+
+[data-zona="carta-viva"] .carta-barra-fondo {
+  width: 100%;
+  height: 7px;
+  background-color: rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+[data-zona="carta-viva"] .carta-barra-relleno {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+[data-zona="carta-viva"] .carta-barra-pc {
+  background-color: var(--cv-pc);
+}
+
+[data-zona="carta-viva"] .carta-barra-pm {
+  background-color: var(--cv-pm);
+}
+
+/* Fila 3: Equipado */
+[data-zona="carta-viva"] .carta-equipado {
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0.15rem 0.35rem;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  color: #f1e4c3;
+  opacity: 0.95;
+  box-sizing: border-box;
+  margin-bottom: 2px;
+}
+
+/* Cara Reverso */
+[data-zona="carta-viva"] .carta-reverso-contenedor {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+}
+
+[data-zona="carta-viva"] img[data-img="carta-reverso"] {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Pergamino reverso / Respaldo */
+[data-zona="carta-viva"] .carta-respaldo {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--cv-pergamino);
+  color: var(--cv-texto);
+  font-weight: bold;
+  font-size: 2.4rem;
+  letter-spacing: 2px;
+}
+
+[data-zona="carta-viva"] .carta-respaldo-reverso {
+  padding: 1.5rem 1.2rem;
+  overflow-y: auto;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.8rem;
+  font-size: 0.95rem;
+  font-weight: normal;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+[data-zona="carta-viva"] .carta-reverso-titulo {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: var(--cv-dorado);
+  border-bottom: 1px solid var(--cv-dorado);
+  padding-bottom: 0.3rem;
+  width: 100%;
+}
+
+[data-zona="carta-viva"] .carta-reverso-habilidad-nombre {
+  font-weight: bold;
+  font-size: 1.05rem;
+  color: var(--cv-texto);
+}
+
+[data-zona="carta-viva"] .carta-reverso-habilidad-texto {
+  font-size: 0.9rem;
+  color: var(--cv-texto);
+}
+
+/* Botón voltear transparente que cubre toda la carta */
+[data-zona="carta-viva"] .carta-boton-voltear {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  border-radius: 14px;
+}
+
+[data-zona="carta-viva"] .carta-boton-voltear:focus-visible {
+  outline: 3px solid var(--cv-dorado-brillante);
+  outline-offset: -3px;
+}
+
+/* Rótulo visible «Girar ↻» */
+[data-zona="carta-viva"] .carta-rotulo-girar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: var(--cv-rotulo-bg);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--cv-dorado);
+  pointer-events: none;
+  z-index: 11;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Estados: Muerto / Retirado */
+[data-zona="carta-viva"][data-estado="muerto"] .carta-escenario {
+  filter: grayscale(1);
+}
+
+[data-zona="carta-viva"][data-estado="retirado"] .carta-escenario {
+  filter: opacity(0.6) saturate(0.4);
+}
+
+[data-zona="carta-viva"] .carta-banda {
+  position: absolute;
+  top: 42%;
+  left: -8%;
+  width: 116%;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  padding: 0.5rem 0;
+  transform: rotate(-14deg);
+  z-index: 8;
+  pointer-events: none;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.55);
+}
+
+[data-zona="carta-viva"] .carta-banda-muerto {
+  background-color: rgba(185, 25, 25, 0.92);
+  color: #ffffff;
+  border-top: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+
+[data-zona="carta-viva"] .carta-banda-retirado {
+  background-color: rgba(60, 60, 60, 0.92);
+  color: #e5e5e5;
+  border-top: 2px solid #aaaaaa;
+  border-bottom: 2px solid #aaaaaa;
+}
+
+/* ==========================================================================
+   2. CARTA COMPACTA [data-zona="carta-compacta"]
+   ========================================================================== */
+/* OJO (Claude, A8c): el selector va DOBLE para ganar en especificidad a `[data-jugar="raiz"] button` de 07_JUGAR (display:inline-flex, relleno, centrado), que si no deshacía la rejilla de la tira. */
+[data-zona="carta-compacta"][data-zona="carta-compacta"] {
+  --cc-fondo: #fffdf9;
+  --cc-texto: #2c221e;
+  --cc-borde: #d4c5b9;
+  --cc-dorado: #c9a227;
+  --cc-pc: #c0392b;
+  --cc-pm: #2e86de;
+  --cc-pastilla-bg: #f2ece0;
+  --cc-pastilla-txt: #2c221e;
+  --cc-pastilla-borde: #d8c8b4;
+
+  min-height: 56px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 0.6rem;
+  row-gap: 0.35rem;
+  padding: 0.4rem 0.6rem;
+  box-sizing: border-box;
+  background-color: var(--cc-fondo);
+  color: var(--cc-texto);
+  border: 1px solid var(--cc-borde);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.25;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-zona="carta-compacta"][data-zona="carta-compacta"] {
+    --cc-fondo: #262320;
+    --cc-texto: #e8e2d9;
+    --cc-borde: #443c35;
+    --cc-dorado: #d4af37;
+    --cc-pastilla-bg: #35302c;
+    --cc-pastilla-txt: #e8e2d9;
+    --cc-pastilla-borde: #504840;
+  }
+}
+
+/* Si es botón interactivo */
+[data-zona="carta-compacta"][data-zona="carta-compacta"][type="button"],
+button[data-zona="carta-compacta"][data-zona="carta-compacta"] {
+  width: 100%;
+  justify-content: normal;
+  min-height: 56px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+[data-zona="carta-compacta"][type="button"]:focus-visible,
+button[data-zona="carta-compacta"]:focus-visible {
+  outline: 3px solid var(--cc-dorado);
+  outline-offset: 2px;
+}
+
+/* Miniatura redonda 48px con borde dorado (Fila 1, Columna 1) */
+[data-zona="carta-compacta"] .carta-compacta-media {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--cc-dorado);
+  overflow: hidden;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  background-color: var(--cc-pastilla-bg);
+  position: relative;
+}
+
+[data-zona="carta-compacta"] img[data-img] {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+[data-zona="carta-compacta"] [data-respaldo="miniatura"] {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: var(--cc-pastilla-txt);
+  background-color: var(--cc-pastilla-bg);
+}
+
+/* Info del héroe: Fila 1, Columna 2: Nombre en negrita y Clase debajo */
+[data-zona="carta-compacta"] .carta-compacta-info {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+[data-zona="carta-compacta"] .carta-compacta-nombre {
+  font-weight: bold;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+[data-zona="carta-compacta"] .carta-compacta-clase {
+  font-size: 0.8rem;
+  opacity: 0.78;
+  color: #666666;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-zona="carta-compacta"] .carta-compacta-clase {
+    color: #aaaaaa;
+  }
+}
+
+/* Indicador de acordeón ▸ / ▾ a la derecha (Fila 1, Columna 3) */
+[data-zona="carta-compacta"] .carta-compacta-indicador {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+  font-size: 1.15rem;
+  margin-left: 0.25rem;
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+/* Fila 2, a todo el ancho: Pastillas de cifras (PC, PM, Ataque, Defensa, Movimiento) */
+[data-zona="carta-compacta"] .carta-compacta-pastillas {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.4rem;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+[data-zona="carta-compacta"] .carta-compacta-pill {
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--cc-pastilla-bg);
+  color: var(--cc-pastilla-txt);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid var(--cc-pastilla-borde);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+[data-zona="carta-compacta"] .carta-compacta-pc {
+  border-color: var(--cc-pc);
+  color: var(--cc-pc);
+  font-weight: bold;
+}
+
+[data-zona="carta-compacta"] .carta-compacta-pm {
+  border-color: var(--cc-pm);
+  color: var(--cc-pm);
+  font-weight: bold;
+}

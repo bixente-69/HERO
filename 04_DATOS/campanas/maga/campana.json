@@ -1,0 +1,187 @@
+{
+ "formato": "deshero_campana_app",
+ "version": 1,
+ "id": "maga",
+ "titulo": "La Maga del Espejo",
+ "grupo": "oficial",
+ "descripcion": "El Reino de los Elfos atraviesa sus horas más sombrías. La malvada Archimaga Sinestra, hermana traidora de la Reina Terrellia, ha secuestrado a la pequeña Princesa Millandriel, de apenas cinco años, y exige la abdicación de la soberana para devolverla con vida.",
+ "relato": "El Reino de los Elfos atraviesa sus horas más sombrías. La malvada Archimaga Sinestra, hermana traidora de la Reina Terrellia, ha secuestrado a la pequeña Princesa Millandriel, de apenas cinco años, y exige la abdicación de la soberana para devolverla con vida. Detrás de este chantaje se percibe la oscura influencia de Zargon, ansioso por someter a todo el pueblo élfico. Antes de autorizar una incursión completa hacia la fortaleza enemiga, Terrellia exige que Galaden supere en solitario tres pruebas de coraje y destreza. Una vez demostrada su valía, Brynn, Kehli y Syrus se reunirán con él para rescatar al Prospector Real, destilar Lunarium y cruzar al Reino del Reflejo.",
+ "epilogo": "Con la derrota de Sinestra y la caída de su círculo oscuro, la superficie del gran espejo se apaga para siempre y el Reino del Reflejo queda sellado. En el salón real bañado por una cálida luz dorada, la pequeña Princesa Millandriel corre a abrazar a su madre, la Reina Terrellia, mientras los cuatro héroes alzan sus armas en señal de triunfo. El Arco Élfico de la Venganza regresa al tesoro de la corona y Mentor agradece el coraje del grupo con un espléndido botín de gratitud. La paz vuelve, al fin, a las tierras élficas.",
+ "villano": "sinestra",
+ "heroes_sugeridos": [
+  "brynn",
+  "galaden",
+  "kehli",
+  "syrus"
+ ],
+ "dificultad": "dificil",
+ "imagenes": {
+  "portada": "escena.maga.portada",
+  "prologo": "escena.maga.consejo",
+  "epilogo": "escena.maga.epilogo"
+ },
+ "misiones": [
+  {
+   "orden": 1,
+   "paquete": "mision_01.json",
+   "paquete_id": "maga_mision_01",
+   "titulo": "El Regreso de la Espada Soberana",
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Fortaleza Fronteriza del Sur",
+   "resumen": "Como primer examen en solitario, la Reina Terrellia encomienda a Galaden infiltrarse en un antiguo bastión cercano a la linde meridional del reino.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [
+     "cota_malla_elfica_magica"
+    ],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 2,
+   "paquete": "mision_02.json",
+   "paquete_id": "maga_mision_02",
+   "titulo": "En Tierra Sagrada",
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Cavernas Subterráneas Sagradas",
+   "resumen": "Superada la primera prueba, la Reina Terrellia encomienda a Galaden su segunda misión en solitario: descender a unas grutas al sur del reino donde dos sirvientes de la corte han sido apresados por las fuerzas del Terror.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 150,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 3,
+   "paquete": "mision_03.json",
+   "paquete_id": "maga_mision_03",
+   "titulo": "El Laberinto de Terrellia",
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Laberinto de Terrellia",
+   "resumen": "Como última prueba antes de concederle el mando de la expedición, la Reina Terrellia conduce a Galaden hasta un laberinto subterráneo diseñado por ella misma.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 4,
+   "paquete": "mision_04.json",
+   "paquete_id": "maga_mision_04",
+   "titulo": "El Prospector Élfico",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Antigua Mina",
+   "resumen": "Con su valía probada en las tres pruebas en solitario, Galaden se reúne de nuevo con Brynn, Kehli y Syrus. Su primer objetivo conjunto es rescatar al Prospector Real, retenido en una vieja mina por las tropas de Zargon.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 5,
+   "paquete": "mision_05.json",
+   "paquete_id": "maga_mision_05",
+   "titulo": "El Laboratorio del Alquimista",
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Laboratorio del Gran Alquimista",
+   "resumen": "Con el Prospector Real, los héroes marchan a la frontera occidental, donde un hechicero renegado, el Gran Alquimista, destila el último depósito conocido de Lunarium.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 6,
+   "paquete": "mision_06.json",
+   "paquete_id": "maga_mision_06",
+   "titulo": "Los Huéspedes de Tormuk",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Castillo de Tormuk",
+   "resumen": "Antes de marchar hacia la ciénaga donde aguarda Sinestra, los héroes deben acudir al rescate de dos arqueros de élite de la guardia real, cuya voluntad ha sido quebrada por la nigromancia de Tormuk.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 7,
+   "paquete": "mision_07.json",
+   "paquete_id": "maga_mision_07",
+   "titulo": "El Pantano de Gliness",
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Pantano de Gliness (Nivel 1)",
+   "resumen": "Los héroes se internan en las brumas del Pantano de Gliness y descienden al primer nivel del castillo de Sinestra.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 8,
+   "paquete": "mision_08.json",
+   "paquete_id": "maga_mision_08",
+   "titulo": "Se avecina la Tormenta",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Nivel Subterráneo Medio del Castillo",
+   "resumen": "Alertada de la intrusión, Sinestra ha reforzado el segundo nivel subterráneo bajo su castillo. Entre estancias mohosas y suelos húmedos aguarda una enorme cámara partida por arenas movedizas.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 9,
+   "paquete": "mision_09.json",
+   "paquete_id": "maga_mision_09",
+   "titulo": "La Guarida de Sinestra",
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Guarida de Sinestra",
+   "resumen": "Primera mitad de la aventura doble final. Los héroes descienden hasta los aposentos privados de Sinestra, donde aguarda la archimaga en su Sanctasanctórum y se alza el gran espejo que comunica con el Reino del Reflejo.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 10,
+   "paquete": "mision_10.json",
+   "paquete_id": "maga_mision_10",
+   "titulo": "El Reino del Reflejo",
+   "rol": "introduccion",
+   "tipo": "matar_jefe",
+   "lugar": "Reino del Reflejo",
+   "resumen": "Segunda mitad de la aventura doble final. Al otro lado del espejo oscurecido, en la dimensión especular del Reino del Reflejo, esperan la pequeña Princesa Millandriel entre rejas y el sagrado Arco Élfico de la Venganza.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 2000,
+    "objetos": [],
+    "arrastra": []
+   }
+  }
+ ]
+}

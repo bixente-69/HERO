@@ -1,0 +1,2292 @@
+{
+    "formato": "deshero_vocabulario",
+    "version": 1,
+    "_ayuda": "FUENTE ÚNICA del vocabulario del motor: acciones, eventos, motivos de rechazo, operaciones de personaje, pendientes y mensajes. generar_esquemas.py lo convierte en accion/evento/evento_parcial/op_personaje .schema.json y en VOCABULARIO.md: no se editan a mano. Campos: clave con '!' = obligatorio; valor = nombre de tipo común (comun.schema.json $defs), abreviatura (cadena, entero, natural, positivo, numero, bool, objeto, cualquiera), '[X]' = lista de X, 'a|b|c' = enumerado, 'X?' = X o null, o un esquema JSON completo.",
+    "actores": [
+        "heroe",
+        "monstruo",
+        "aliado",
+        "pnj",
+        "zargon",
+        "sistema",
+        "jugador"
+    ],
+    "actores_especiales": [
+        "zargon",
+        "sistema",
+        "jugador"
+    ],
+    "motivos_rechazo": {
+        "no_es_su_turno": "El actor no es quien tiene el turno.",
+        "fuera_de_fase": "La acción no cabe en la fase actual (héroes / Zargon / fin / preparación).",
+        "accion_ya_usada": "El héroe ya gastó su acción del turno.",
+        "movimiento_terminado": "El movimiento ya terminó (mover, actuar y volver a mover no vale) o ya se movió y actuó.",
+        "sin_movimiento": "No quedan casillas de movimiento (o no se ha tirado el movimiento).",
+        "ruta_invalida": "La ruta no es continua, tiene diagonales, sale del tablero o es vacía.",
+        "camino_bloqueado": "Pared, roca, mueble, casilla bloqueada, puerta cerrada o monstruo en el camino.",
+        "casilla_ocupada": "La casilla destino está ocupada por otra figura.",
+        "entrada_sin_puerta": "Solo se entra en una habitación por sus puertas.",
+        "no_adyacente": "El objetivo no está adyacente (o en la diagonal permitida por el arma).",
+        "fuera_de_alcance": "El objetivo está fuera del alcance de la acción.",
+        "sin_linea_de_vision": "No hay línea de visión al objetivo.",
+        "monstruos_a_la_vista": "Hay monstruos a la vista: no se puede buscar.",
+        "sala_ya_explorada": "El héroe ya buscó en esa habitación.",
+        "fuera_de_sala": "Hay que estar físicamente dentro de la habitación o pasillo que se busca.",
+        "declaracion_requerida": "Falta la declaración previa obligatoria («busco trampas», «voy a desactivar»…).",
+        "no_permitido_a_figura": "Este tipo de figura no puede hacer esto (monstruos no abren puertas ni buscan, etc.).",
+        "no_puede_equipar": "La clase o el equipo actual no permite ese objeto.",
+        "arma_no_permitida": "La clase, exclusividad o equipo actual no permite usar esa arma.",
+        "objetivo_no_afectado": "El efecto no actúa contra ese objetivo.",
+        "objeto_no_poseido": "La figura no tiene ese objeto.",
+        "sin_hechizo": "La figura no tiene ese hechizo.",
+        "hechizo_ya_usado": "Cada hechizo se lanza una sola vez por misión.",
+        "hechizos_sin_elegir": "A algún héroe con magia aún le faltan hechizos por elegir antes de empezar la misión (A3g, H36).",
+        "hechizo_ya_repartido": "Ese hechizo (o grupo) ya lo tiene otro héroe: cada carta de hechizo existe una sola vez en el reparto (A3g).",
+        "cupo_de_magia_superado": "El héroe no puede tener más grupos o hechizos sueltos de los que le permite su magia (A3g).",
+        "pm_insuficientes": "No hay puntos de mente suficientes.",
+        "objetivo_invalido": "El objetivo no es válido para esta acción (no existe, no es visible, muerto…).",
+        "puerta_no_cerrada": "La puerta ya está abierta.",
+        "puerta_sellada": "La puerta está sellada; el detalle contiene el motivo para el jugador.",
+        "puerta_no_cerrable": "Una puerta abierta no se puede cerrar.",
+        "sin_herramientas": "Faltan las herramientas (o ser el Enano) para desactivar.",
+        "trampa_no_descubierta": "La trampa no ha sido descubierta.",
+        "requisitos_salto": "No se cumplen los requisitos de salto (2 casillas de movimiento y casilla libre al otro lado).",
+        "trampa_no_saltable": "Esa trampa no se puede saltar en su estado actual.",
+        "trampa_no_desactivable": "Esa trampa no se puede desactivar en su estado actual.",
+        "pendiente_sin_resolver": "Hay una tirada o elección pendiente: solo se admite aportar_tirada o elegir.",
+        "nada_pendiente": "No hay nada pendiente que responder.",
+        "solo_zargon": "Información reservada a Zargon.",
+        "partida_terminada": "La misión ya terminó.",
+        "figura_muerta": "La figura está muerta o fuera del tablero.",
+        "ya_actuo": "El héroe ya actuó este turno (p. ej. no puede curarse con hechizo tras actuar).",
+        "no_encontrado": "El id indicado no existe en el estado.",
+        "recompensa_no_automatica": "La app nunca da recompensas por su cuenta: las aplica el jugador.",
+        "oro_insuficiente": "No hay oro suficiente.",
+        "articulo_no_disponible": "El artículo no está disponible en la tienda.",
+        "articulo_no_vendible": "El artículo no se puede vender.",
+        "version_no_soportada": "La versión del archivo no se puede importar ni migrar.",
+        "personaje_invalido": "El personaje no cumple el esquema.",
+        "personaje_muerto": "El personaje está marcado como muerto y no puede seguir en campaña.",
+        "valor_fuera_de_rango": "El valor pedido queda fuera de los límites (se recorta o se rechaza según la operación).",
+        "duplicado": "El elemento ya existe.",
+        "no_hay_nada_que_deshacer": "No hay acciones que deshacer.",
+        "heroe_sin_posicion": "El héroe no tiene una posición válida para empezar la misión.",
+        "escalera_sin_sitio": "No hay sitio libre en la escalera para el primer héroe."
+    },
+    "para_pendiente": [
+        "movimiento",
+        "ataque",
+        "defensa",
+        "salto",
+        "desactivacion",
+        "trampa_dados",
+        "destino_tras_trampa",
+        "salvar_heroe",
+        "objetivo",
+        "habilidad",
+        "duda_regla",
+        "destino_salto",
+        "aparicion",
+        "despertar"
+    ],
+    "transversales": [
+        "accion_rechazada",
+        "tirada",
+        "tirada_pedida",
+        "dano_infligido",
+        "pc_recuperados",
+        "pm_cambiados",
+        "figura_muerta",
+        "heroe_a_cero",
+        "muerte_evitada",
+        "figura_retirada",
+        "ficha_calavera_colocada",
+        "efecto_aplicado",
+        "efecto_terminado",
+        "objetivo_avanzado",
+        "objetivo_cumplido",
+        "heroe_a_salvo",
+        "mision_terminada",
+        "recompensa_sugerida",
+        "habitacion_revelada",
+        "niebla_actualizada",
+        "elemento_colocado",
+        "monstruo_aparece",
+        "posesiones_reclamadas",
+        "trampa_activada",
+        "ficha_trampa_colocada",
+        "turno_heroe_terminado",
+        "turno_heroe_iniciado",
+        "fase_cambiada",
+        "ronda_iniciada",
+        "turno_zargon_iniciado",
+        "turno_zargon_terminado",
+        "texto_zona",
+        "penalizacion_aplicada",
+        "figura_reubicada",
+        "equipo_cambiado",
+        "tesoro_encontrado",
+        "carta_robada",
+        "carta_devuelta",
+        "mazo_barajado",
+        "peligro_resuelto",
+        "objeto_recogido",
+        "visibilidad_calculada",
+        "hechizo_descartado",
+        "figura_atravesada",
+        "figura_empujada",
+        "movimiento_detenido"
+    ],
+    "acciones": {
+        "iniciar_mision": {
+            "descripcion": "Pasa de preparación a misión en curso: coloca a los héroes en la habitación de la escalera, revela la sala inicial, fija el orden y emite el texto del pergamino.",
+            "actores": [
+                "sistema",
+                "jugador"
+            ],
+            "campos": {
+                "orden": "[id_local]"
+            },
+            "emite": [
+                "mision_iniciada",
+                "heroes_colocados"
+            ],
+            "alias_a1": [
+                "iniciar_mision",
+                "iniciar_partida",
+                "montar_mapa_mision",
+                "iniciar_seccion_mision",
+                "colocar_pieza_preparacion",
+                "leer_preparacion_mision"
+            ]
+        },
+        "asignar_hechizos": {
+            "descripcion": "Reparto de magia al empezar: grupos completos y/o hechizos sueltos para un héroe.",
+            "actores": [
+                "jugador",
+                "heroe"
+            ],
+            "campos": {
+                "heroe!": "id_local",
+                "grupos": "[id_grupo]",
+                "hechizos": "[id_catalogo]"
+            },
+            "emite": [
+                "hechizos_asignados"
+            ],
+            "alias_a1": [
+                "elegir_grupos_hechizos",
+                "elegir_grupo_hechizos",
+                "elegir_hechizo",
+                "asignar_grupo_hechizos",
+                "preparar_grupos_hechizos_heroicos",
+                "finalizar_reparto_hechizos",
+                "otorgar_hechizo_terror",
+                "preparar_hechizos_terror",
+                "incluir_hechizo_terror"
+            ]
+        },
+        "elegir_equipo": {
+            "descripcion": "Elige el equipo inicial (p. ej. arco o espada corta) de un héroe.",
+            "actores": [
+                "jugador",
+                "heroe"
+            ],
+            "campos": {
+                "heroe!": "id_local",
+                "objetos!": "[id_catalogo]"
+            },
+            "emite": [
+                "equipo_asignado",
+                "equipo_cambiado"
+            ],
+            "alias_a1": [
+                "elegir_equipo_inicial",
+                "asignar_equipo_inicial",
+                "asignar_armas_iniciales_desde_cartas"
+            ]
+        },
+        "empezar_turno": {
+            "descripcion": "El jugador indica qué héroe juega ahora (cualquiera que aún no haya jugado esta ronda).",
+            "actores": [
+                "jugador"
+            ],
+            "campos": {
+                "heroe!": "id_local"
+            },
+            "emite": [
+                "turno_heroe_iniciado"
+            ],
+            "alias_a1": [
+                "continuar_turno",
+                "iniciar_siguiente_turno"
+            ]
+        },
+        "tirar_movimiento": {
+            "descripcion": "Tirada de movimiento del héroe (2 dados rojos); asigna las casillas del turno.",
+            "actores": [
+                "heroe",
+                "aliado"
+            ],
+            "campos": {
+                "tiradas": "tiradas_dados"
+            },
+            "emite": [
+                "tirada",
+                "movimiento_asignado"
+            ],
+            "alias_a1": []
+        },
+        "mover": {
+            "descripcion": "Mueve una figura por una ruta de casillas contiguas (sin la casilla de origen). El motor valida cada paso y detiene el movimiento en trampas, foso, bloque movedizo o fin de casillas.",
+            "actores": [
+                "heroe",
+                "aliado",
+                "monstruo",
+                "pnj"
+            ],
+            "campos": {
+                "ruta!": "ruta"
+            },
+            "emite": [
+                "movimiento_realizado",
+                "movimiento_detenido",
+                "trampa_eliminada",
+                "trampa_esquivada"
+            ],
+            "alias_a1": [
+                "mover",
+                "continuar_movimiento",
+                "mover_y_mirar",
+                "saltar_y_continuar",
+                "iniciar_salto",
+                "elegir_casilla_fuera_bloque",
+                "resolver_bloque_movedizo",
+                "mover_M1"
+            ]
+        },
+        "terminar_movimiento": {
+            "descripcion": "El héroe da por terminado su movimiento (después podrá actuar pero ya no moverse).",
+            "actores": [
+                "heroe",
+                "aliado"
+            ],
+            "campos": {},
+            "emite": [],
+            "alias_a1": [
+                "terminar_movimiento"
+            ]
+        },
+        "terminar_turno": {
+            "descripcion": "Termina el turno del héroe, o la activación de un monstruo si el actor es un monstruo o Zargon.",
+            "actores": [
+                "heroe",
+                "aliado",
+                "monstruo",
+                "zargon",
+                "jugador"
+            ],
+            "campos": {},
+            "emite": [
+                "turno_heroe_terminado"
+            ],
+            "alias_a1": [
+                "terminar_turno",
+                "finalizar_turno",
+                "pasar_turno",
+                "finalizar_ataque",
+                "finalizar_ataque_errante"
+            ]
+        },
+        "abrir_puerta": {
+            "descripcion": "Abre una puerta cerrada adyacente (gratis). Revela lo que hay detrás.",
+            "actores": [
+                "heroe",
+                "aliado",
+                "monstruo"
+            ],
+            "campos": {
+                "puerta!": "ref_elemento"
+            },
+            "emite": [
+                "puerta_abierta"
+            ],
+            "alias_a1": [
+                "abrir_puerta",
+                "mirar_y_abrir_puerta"
+            ]
+        },
+        "cerrar_puerta": {
+            "descripcion": "Intento de cerrar una puerta: una puerta abierta nunca se cierra, así que siempre se rechaza (existe para tests, bots y la IA).",
+            "actores": [
+                "heroe",
+                "aliado",
+                "monstruo",
+                "zargon"
+            ],
+            "campos": {
+                "puerta!": "ref_elemento"
+            },
+            "emite": [],
+            "alias_a1": [
+                "cerrar_puerta",
+                "cerrar_puerta_secreta"
+            ]
+        },
+        "abrir_puerta_secreta": {
+            "descripcion": "Abre una puerta secreta ya descubierta, desde una casilla adyacente.",
+            "actores": [
+                "heroe",
+                "aliado"
+            ],
+            "campos": {
+                "puerta!": "ref_elemento"
+            },
+            "emite": [
+                "puerta_abierta"
+            ],
+            "alias_a1": [
+                "abrir_puerta_secreta"
+            ]
+        },
+        "mirar": {
+            "descripcion": "Mirar por un pasillo o por una puerta abierta (gratis): revela lo visible.",
+            "actores": [
+                "heroe",
+                "aliado"
+            ],
+            "campos": {
+                "direccion": "direccion",
+                "hacia": "coordenada"
+            },
+            "emite": [
+                "visibilidad_calculada"
+            ],
+            "alias_a1": [
+                "mirar",
+                "mirar_pasillo",
+                "comprobar_linea_vision",
+                "revelar_habitacion",
+                "entrar_habitacion"
+            ]
+        },
+        "atacar": {
+            "descripcion": "Ataque cuerpo a cuerpo, diagonal o a distancia. Con dados de mesa, las caras de ataque van en tiradas; la defensa del que defiende queda como tirada pendiente si es un héroe en modo mesa.",
+            "actores": [
+                "heroe",
+                "aliado",
+                "monstruo",
+                "pnj"
+            ],
+            "campos": {
+                "objetivo!": "id_local",
+                "arma": "id_catalogo",
+                "modalidad": "cuerpo_a_cuerpo|diagonal|distancia",
+                "tiradas": "tiradas_dados",
+                "origen": "normal|contraataque|ataque_adicional|habilidad|errante"
+            },
+            "emite": [
+                "ataque_declarado",
+                "ataque_resuelto"
+            ],
+            "alias_a1": [
+                "atacar",
+                "atacar_a_distancia",
+                "ataque_distancia",
+                "ataque_rapido",
+                "usar_arma",
+                "contraatacar",
+                "atacar_inmediatamente",
+                "atacar_al_otro_lado_foso",
+                "registrar_golpe",
+                "calcular_defensa",
+                "defender",
+                "elegir_objetivo",
+                "comprobar_ataque_distancia",
+                "ejecutar_secuencia"
+            ]
+        },
+        "lanzar_hechizo": {
+            "descripcion": "Lanza un hechizo (heroico o de Terror) sobre uno o varios objetivos o casillas. Gasta la acción; cada hechizo, una vez por misión. Un pergamino equivale a un hechizo.",
+            "actores": [
+                "heroe",
+                "aliado",
+                "monstruo"
+            ],
+            "campos": {
+                "hechizo!": "id_catalogo",
+                "objetivos": "[ref_elemento]",
+                "desde": "carta|pergamino|artefacto",
+                "tiradas": "tiradas_dados"
+            },
+            "emite": [
+                "hechizo_lanzado",
+                "proyectil_trazado"
+            ],
+            "alias_a1": [
+                "lanzar_hechizo",
+                "lanzar_hechizo_terror",
+                "usar_pergamino",
+                "rafaga_arcana",
+                "validar_objetivos_hechizo",
+                "resolver_alcance_objetivo",
+                "resolver_duda_hechizo",
+                "resolver_regla_abierta"
+            ]
+        },
+        "buscar_tesoro": {
+            "descripcion": "Busca tesoro en la habitación donde está el héroe (una vez por héroe y habitación, sin monstruos a la vista).",
+            "actores": [
+                "heroe",
+                "aliado"
+            ],
+            "campos": {
+                "declarada": "bool"
+            },
+            "emite": [
+                "busqueda_realizada",
+                "sala_explorada",
+                "tesoro_encontrado",
+                "artefacto_identificado",
+                "carga_cogida"
+            ],
+            "alias_a1": [
+                "buscar_tesoro",
+                "explorar",
+                "explorar_habitacion",
+                "resolver_exploracion",
+                "resolver_busqueda_tesoro",
+                "determinar_tesoro",
+                "leer_carta_tesoro",
+                "tomar_carta_tesoro",
+                "resolver_carta_tesoro",
+                "leer_carta",
+                "resolver_carta",
+                "registrar_tesoro",
+                "dar_tesoro",
+                "encontrar_artefacto",
+                "identificar_artefacto"
+            ]
+        },
+        "buscar_trampas": {
+            "descripcion": "Busca trampas en la habitación o pasillo donde está el héroe (sin monstruos a la vista). Zargon anuncia con la frase críptica de cada trampa; no coloca ficha.",
+            "actores": [
+                "heroe",
+                "aliado"
+            ],
+            "campos": {
+                "declarada": "bool"
+            },
+            "emite": [
+                "busqueda_realizada",
+                "trampa_descubierta"
+            ],
+            "alias_a1": [
+                "buscar_trampas",
+                "consultar_acciones_trampa",
+                "validar_ubicaciones_trampas"
+            ]
+        },
+        "buscar_puertas_secretas": {
+            "descripcion": "Busca puertas secretas en la habitación o pasillo donde está el héroe (sin monstruos a la vista).",
+            "actores": [
+                "heroe",
+                "aliado"
+            ],
+            "campos": {
+                "declarada": "bool"
+            },
+            "emite": [
+                "busqueda_realizada",
+                "puerta_secreta_descubierta"
+            ],
+            "alias_a1": [
+                "buscar_puertas_secretas"
+            ]
+        },
+        "declarar_desactivacion": {
+            "descripcion": "Declara, antes de moverse, que irá a la casilla de una trampa descubierta para desactivarla.",
+            "actores": [
+                "heroe",
+                "aliado"
+            ],
+            "campos": {
+                "trampa!": "ref_elemento"
+            },
+            "emite": [
+                "declaracion_registrada"
+            ],
+            "alias_a1": [
+                "declarar_desactivacion"
+            ]
+        },
+        "desactivar_trampa": {
+            "descripcion": "Resuelve la desactivación en la casilla de la trampa (herramientas o intuición del Enano): un dado de combate. Regla de la casa (A8t): si la trampa es un bloque movedizo ya caído, quien sabe desactivar lo DESPEJA junto a él, sin tirada.",
+            "actores": [
+                "heroe",
+                "aliado"
+            ],
+            "campos": {
+                "trampa!": "ref_elemento",
+                "tiradas": "tiradas_dados"
+            },
+            "emite": [
+                "tirada",
+                "desactivacion_resuelta",
+                "trampa_desactivada",
+                "trampa_eliminada",
+                "bloque_despejado"
+            ],
+            "alias_a1": [
+                "desactivar_trampa",
+                "resolver_desactivacion",
+                "desactivar_con_herramientas",
+                "activar_trampa",
+                "resolver_trampa",
+                "sufrir_trampa_foso",
+                "calcular_dados_foso"
+            ]
+        },
+        "saltar_trampa": {
+            "descripcion": "Intenta saltar una trampa descubierta (cuesta 2 casillas y pide casilla libre al otro lado).",
+            "actores": [
+                "heroe",
+                "aliado"
+            ],
+            "campos": {
+                "trampa!": "ref_elemento",
+                "destino": "coordenada",
+                "tiradas": "tiradas_dados"
+            },
+            "emite": [
+                "tirada",
+                "salto_resuelto"
+            ],
+            "alias_a1": [
+                "saltar_trampa",
+                "intentar_saltar_trampa",
+                "saltar_foso",
+                "solicitar_destinos_salto"
+            ]
+        },
+        "beber_pocion": {
+            "descripcion": "Bebe una poción propia (gratis, no gasta la acción) y aplica sus efectos a quien la bebe (o a un destinatario).",
+            "actores": [
+                "heroe",
+                "aliado"
+            ],
+            "campos": {
+                "pocion!": "id_catalogo",
+                "destinatario": "id_local"
+            },
+            "emite": [
+                "pocion_bebida"
+            ],
+            "alias_a1": [
+                "beber_pocion",
+                "beber_pociones",
+                "beber_pocion_al_llegar_a_cero",
+                "resolver_pocion",
+                "usar_consumible",
+                "dar_pocion",
+                "usar_curacion",
+                "sanacion_vital"
+            ]
+        },
+        "usar_objeto": {
+            "descripcion": "Usa un objeto o artefacto con efecto activo.",
+            "actores": [
+                "heroe",
+                "aliado"
+            ],
+            "campos": {
+                "objeto!": "id_catalogo",
+                "objetivos": "[ref_elemento]",
+                "parametros": "objeto"
+            },
+            "emite": [
+                "efecto_aplicado"
+            ],
+            "alias_a1": [
+                "usar_artefacto",
+                "dar_artefacto"
+            ]
+        },
+        "dar_objeto": {
+            "descripcion": "Da un objeto a otro héroe (solo en el turno de quien da).",
+            "actores": [
+                "heroe",
+                "aliado"
+            ],
+            "campos": {
+                "a!": "id_local",
+                "objeto!": "id_catalogo"
+            },
+            "emite": [
+                "objeto_transferido"
+            ],
+            "alias_a1": []
+        },
+        "recoger": {
+            "descripcion": "Recoge un objeto del suelo o las pertenencias de un héroe muerto (gratis).",
+            "actores": [
+                "heroe",
+                "aliado"
+            ],
+            "campos": {
+                "objeto": "id_catalogo",
+                "pos": "coordenada",
+                "de": "id_local"
+            },
+            "emite": [
+                "objeto_recogido"
+            ],
+            "alias_a1": [
+                "recoger",
+                "recoger_tesoro",
+                "recoger_pertenencias",
+                "reclamar_posesiones"
+            ]
+        },
+        "equipar": {
+            "descripcion": "Equipa o desequipa un objeto que ya se posee; recalcula dados de ataque y defensa.",
+            "actores": [
+                "heroe",
+                "aliado",
+                "jugador"
+            ],
+            "campos": {
+                "objeto!": "id_catalogo",
+                "equipado": "bool"
+            },
+            "emite": [
+                "equipo_cambiado"
+            ],
+            "alias_a1": [
+                "equipar",
+                "equipar_arma",
+                "aplicar_armadura"
+            ]
+        },
+        "descansar": {
+            "descripcion": "Descansar un turno completo: recupera 1 PM (sin pasar del máximo) y consume el turno.",
+            "actores": [
+                "heroe",
+                "aliado"
+            ],
+            "campos": {},
+            "emite": [
+                "pm_cambiados"
+            ],
+            "alias_a1": [
+                "descansar",
+                "recuperar_pm"
+            ]
+        },
+        "activar_habilidad": {
+            "descripcion": "Activa la habilidad propia de un héroe (Hoja del Destino, Carga Imparable, Tiro Rápido, Sanación Vital, Ráfaga Arcana, Golpe Relámpago…).",
+            "actores": [
+                "heroe",
+                "aliado"
+            ],
+            "campos": {
+                "habilidad!": "id_habilidad",
+                "objetivo": "ref_elemento",
+                "ruta": "ruta",
+                "parametros": "objeto"
+            },
+            "emite": [
+                "habilidad_activada",
+                "ataque_adicional_concedido",
+                "proyectil_trazado"
+            ],
+            "alias_a1": [
+                "activar_habilidad",
+                "activar_hoja_del_destino",
+                "activar_tiro_rapido",
+                "activar_golpe_relampago",
+                "activar"
+            ]
+        },
+        "activar_monstruo": {
+            "descripcion": "Zargon activa un monstruo: se mueve y ataca (o lanza hechizo de Terror). Sin plan, decide la IA; con plan, se hace lo indicado (Zargon humano, correcciones, tests).",
+            "actores": [
+                "zargon"
+            ],
+            "campos": {
+                "monstruo!": "id_local",
+                "plan": {
+                    "type": "object",
+                    "properties": {
+                        "ruta": {
+                            "$ref": "comun.schema.json#/$defs/ruta"
+                        },
+                        "objetivo": {
+                            "$ref": "comun.schema.json#/$defs/id_local"
+                        },
+                        "hechizo": {
+                            "$ref": "comun.schema.json#/$defs/id_catalogo"
+                        }
+                    },
+                    "additionalProperties": false
+                }
+            },
+            "emite": [
+                "monstruo_activado",
+                "objetivo_elegido",
+                "movimiento_realizado",
+                "ataque_resuelto",
+                "monstruo_inactivo"
+            ],
+            "alias_a1": [
+                "activar_monstruos",
+                "ordenar_activaciones",
+                "mover_monstruo",
+                "colocar_monstruo_errante",
+                "resolver_monstruo_errante"
+            ]
+        },
+        "ejecutar_zargon": {
+            "descripcion": "Ejecuta el turno completo de Zargon con la IA: activa todos los monstruos en el orden de la IA y cierra la fase.",
+            "actores": [
+                "zargon",
+                "sistema"
+            ],
+            "campos": {},
+            "emite": [
+                "turno_zargon_iniciado",
+                "monstruo_activado",
+                "turno_zargon_terminado"
+            ],
+            "alias_a1": []
+        },
+        "colocar_monstruo": {
+            "descripcion": "Zargon coloca un monstruo (errante junto al buscador, aparición por notas, refuerzo); respeta existencias y casillas libres.",
+            "actores": [
+                "zargon",
+                "sistema"
+            ],
+            "campos": {
+                "ref!": "id_catalogo",
+                "junto_a": "id_local",
+                "pos": "coordenada",
+                "motivo": "errante|notas|refuerzo"
+            },
+            "emite": [
+                "monstruo_aparece",
+                "elemento_colocado",
+                "figura_sustituta_usada"
+            ],
+            "alias_a1": [
+                "colocar_monstruo",
+                "colocar_monstruo_requerido"
+            ]
+        },
+        "aportar_tirada": {
+            "descripcion": "Responde a una tirada pendiente con los dados que salieron en la mesa.",
+            "actores": [
+                "jugador",
+                "heroe",
+                "aliado"
+            ],
+            "campos": {
+                "dados!": "tiradas_dados"
+            },
+            "emite": [
+                "tirada"
+            ],
+            "alias_a1": []
+        },
+        "elegir": {
+            "descripcion": "Responde a una elección pendiente (objetivo, casilla, usar la habilidad o no, criterio en una duda).",
+            "actores": [
+                "jugador",
+                "heroe",
+                "aliado",
+                "zargon"
+            ],
+            "campos": {
+                "opcion!": "cualquiera"
+            },
+            "emite": [],
+            "alias_a1": [
+                "seleccionar_objetivo",
+                "asignar_roles"
+            ]
+        },
+        "consultar": {
+            "descripcion": "Consulta información (notas de la misión, carta, descripción). No cambia el estado; lo reservado a Zargon se rechaza para los héroes.",
+            "actores": [
+                "jugador",
+                "heroe",
+                "aliado",
+                "zargon"
+            ],
+            "campos": {
+                "sobre!": "notas_mision|libro_misiones|mapa|carta|hechizo|trampa|figura|zona",
+                "id": "cadena"
+            },
+            "emite": [
+                "informacion_consultada",
+                "texto_zona"
+            ],
+            "alias_a1": [
+                "consultar_informacion_secreta",
+                "consultar_libro_misiones",
+                "consultar_informacion_mision",
+                "consultar_mapa_mision",
+                "leer_en_voz_alta",
+                "clasificar_zona",
+                "calcular_limites_habitacion",
+                "inicializar_estancia"
+            ]
+        },
+        "abandonar_mision": {
+            "descripcion": "Los héroes vivos regresan voluntariamente a la escalera y terminan la misión antes de tiempo.",
+            "actores": [
+                "jugador"
+            ],
+            "campos": {},
+            "emite": [
+                "mision_terminada",
+                "carga_entregada"
+            ],
+            "alias_a1": [
+                "retirarse_voluntariamente",
+                "finalizar_sesion"
+            ]
+        },
+        "cerrar_mision": {
+            "descripcion": "Cierra la misión terminada: fija el resultado final y la recompensa SUGERIDA (nunca aplicada).",
+            "actores": [
+                "sistema",
+                "jugador"
+            ],
+            "campos": {
+                "reparto_oro": "cada_uno|equitativo"
+            },
+            "emite": [
+                "mision_cerrada",
+                "recompensa_sugerida"
+            ],
+            "alias_a1": [
+                "finalizar_mision",
+                "declarar_mision_completada",
+                "cerrar_mision_exitosa",
+                "cerrar_mision_incompleta",
+                "repartir_recompensa",
+                "preparar_siguiente_mision",
+                "iniciar_siguiente_mision"
+            ]
+        },
+        "corregir": {
+            "descripcion": "Corrección manual de algo mal puesto en la mesa (posición, PC, estado de una puerta…). Queda marcada como manual en el registro.",
+            "actores": [
+                "jugador",
+                "zargon"
+            ],
+            "campos": {
+                "sobre!": {
+                    "type": "object",
+                    "required": [
+                        "clase",
+                        "id"
+                    ],
+                    "properties": {
+                        "clase": {
+                            "enum": [
+                                "figura",
+                                "puerta",
+                                "trampa",
+                                "mueble",
+                                "objeto",
+                                "turno",
+                                "mazo"
+                            ]
+                        },
+                        "id": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "cambios!": "objeto",
+                "motivo": "cadena"
+            },
+            "emite": [
+                "figura_corregida"
+            ],
+            "alias_a1": [
+                "aplicar_daño",
+                "aplicar_daño_corporal",
+                "registrar_golpe_manual"
+            ]
+        },
+        "deshacer": {
+            "descripcion": "Deshace la última acción del jugador. Lo resuelve el contenedor de partida (registro + semilla), no aplicar().",
+            "actores": [
+                "jugador"
+            ],
+            "campos": {},
+            "emite": [
+                "partida_deshecha"
+            ],
+            "alias_a1": []
+        },
+        "ajustar_dados": {
+            "descripcion": "Cambia el modo de los dados de los héroes (en la mesa o la app). Si hay una tirada pendiente en la mesa y se pasa a app, la resuelve.",
+            "actores": [
+                "jugador",
+                "zargon"
+            ],
+            "campos": {
+                "modo!": "mesa|app"
+            },
+            "emite": [
+                "ajuste_cambiado"
+            ],
+            "alias_a1": []
+        },
+        "salir_de_la_partida": {
+            "descripcion": "El héroe del turno sale de la partida desde la escalera.",
+            "actores": [
+                "jugador"
+            ],
+            "campos": {},
+            "emite": [
+                "heroe_sale",
+                "turno_heroe_terminado",
+                "heroe_entra",
+                "heroe_sin_sitio",
+                "turno_heroe_iniciado",
+                "mision_terminada",
+                "fase_cambiada",
+                "turno_zargon_iniciado",
+                "carga_entregada"
+            ],
+            "alias_a1": []
+        }
+    },
+    "operaciones_personaje": {
+        "crear": {
+            "descripcion": "Crea un personaje nuevo desde un héroe base del catálogo (y opcionalmente desde su carta).",
+            "campos": {
+                "heroe_base!": "id_catalogo",
+                "nombre": "cadena",
+                "jugador": "cadena",
+                "equipo_inicial": "[id_catalogo]",
+                "hechizos": "[id_catalogo]"
+            },
+            "emite": [
+                "personaje_creado"
+            ],
+            "alias_a1": [
+                "crear_heroe",
+                "crear_personaje_desde_carta",
+                "crear_nuevo_personaje",
+                "elegir_heroe_descent",
+                "inicializar_heroe_deshero",
+                "preparar_hoja",
+                "abrir_hoja_personaje",
+                "abrir_personaje_en_sesion",
+                "cargar_componentes_heroes"
+            ]
+        },
+        "ajustar": {
+            "descripcion": "Suma o resta a una característica actual (lo que salió en los dados: puntos corporales, mentales…). Recorta a [0, máximo].",
+            "campos": {
+                "campo!": "id_local",
+                "delta!": "entero",
+                "motivo": "cadena"
+            },
+            "emite": [
+                "personaje_ajustado"
+            ],
+            "alias_a1": [
+                "restar_resultado_dado",
+                "actualizar_pc",
+                "anotar_daño",
+                "restar_pc"
+            ]
+        },
+        "anotar_tesoro": {
+            "descripcion": "Anota un tesoro hallado (oro y/u objeto) en la hoja; el efecto del objeto se aplica solo.",
+            "campos": {
+                "objeto": "id_catalogo",
+                "oro": "natural",
+                "comentario": "cadena"
+            },
+            "emite": [
+                "personaje_ajustado",
+                "oro_cambiado",
+                "equipo_cambiado"
+            ],
+            "alias_a1": [
+                "anotar_tesoro",
+                "sumar_oro"
+            ]
+        },
+        "equipar": {
+            "descripcion": "Equipa o desequipa un objeto del inventario del personaje y recalcula sus características.",
+            "campos": {
+                "objeto!": "id_catalogo",
+                "equipado": "bool"
+            },
+            "emite": [
+                "equipo_cambiado"
+            ],
+            "alias_a1": [
+                "aplicar_equipo",
+                "calcular_caracteristicas"
+            ]
+        },
+        "comprar": {
+            "descripcion": "Compra artículos de la tienda con el oro del personaje (entre misiones).",
+            "campos": {
+                "articulos!": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "ref"
+                        ],
+                        "properties": {
+                            "ref": {
+                                "$ref": "comun.schema.json#/$defs/id_catalogo"
+                            },
+                            "cantidad": {
+                                "type": "integer",
+                                "minimum": 1
+                            }
+                        },
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "emite": [
+                "compra_realizada",
+                "oro_cambiado",
+                "equipo_cambiado"
+            ],
+            "alias_a1": [
+                "comprar",
+                "comprar_lote",
+                "gastar_monedas_oro"
+            ]
+        },
+        "vender": {
+            "descripcion": "Vende artículos del personaje a la tienda (entre misiones).",
+            "campos": {
+                "articulos!": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "ref"
+                        ],
+                        "properties": {
+                            "ref": {
+                                "$ref": "comun.schema.json#/$defs/id_catalogo"
+                            },
+                            "cantidad": {
+                                "type": "integer",
+                                "minimum": 1
+                            }
+                        },
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "emite": [
+                "venta_realizada",
+                "oro_cambiado",
+                "equipo_cambiado"
+            ],
+            "alias_a1": [
+                "vender",
+                "vender_lote",
+                "recibir_monedas_oro"
+            ]
+        },
+        "ajustar_oro": {
+            "descripcion": "Suma o resta oro a mano.",
+            "campos": {
+                "delta!": "entero",
+                "motivo": "cadena"
+            },
+            "emite": [
+                "oro_cambiado"
+            ],
+            "alias_a1": [
+                "restar_oro"
+            ]
+        },
+        "anotar_mision": {
+            "descripcion": "Marca una misión como hecha en la hoja.",
+            "campos": {
+                "mision!": "cadena",
+                "resultado": "victoria|derrota|abandono",
+                "oro_ganado": "natural"
+            },
+            "emite": [
+                "mision_anotada"
+            ],
+            "alias_a1": [
+                "marcar_mision"
+            ]
+        },
+        "aplicar_recompensa": {
+            "descripcion": "El jugador aplica a su hoja la recompensa (sugerida o la que él decida).",
+            "campos": {
+                "oro": "natural",
+                "objetos": "[id_catalogo]",
+                "hechizos": "[id_catalogo]"
+            },
+            "emite": [
+                "recompensa_aplicada",
+                "oro_cambiado",
+                "equipo_cambiado"
+            ],
+            "alias_a1": [
+                "reclamar_recompensa"
+            ]
+        },
+        "fijar_equipo": {
+            "descripcion": "Sustituye el inventario por el equipo con el que el héroe termina una misión, conservando los datos propios de las piezas que ya poseía.",
+            "campos": {
+                "equipo!": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "ref"
+                        ],
+                        "properties": {
+                            "ref": {
+                                "$ref": "comun.schema.json#/$defs/id_catalogo"
+                            },
+                            "equipado": {
+                                "type": "boolean"
+                            },
+                            "cantidad": {
+                                "type": "integer",
+                                "minimum": 1
+                            }
+                        },
+                        "additionalProperties": false
+                    }
+                }
+            },
+            "emite": [
+                "equipo_cambiado"
+            ],
+            "alias_a1": []
+        },
+        "restaurar": {
+            "descripcion": "Restaura PC, PM y/o hechizos al máximo (tras una misión completada).",
+            "campos": {
+                "que!": "pc|pm|hechizos|todo"
+            },
+            "emite": [
+                "recursos_restaurados"
+            ],
+            "alias_a1": [
+                "restaurar_hechizos"
+            ]
+        },
+        "marcar_muerto": {
+            "descripcion": "Marca el personaje como muerto: queda fuera de la campaña (puede reutilizarse el nombre en uno nuevo).",
+            "campos": {},
+            "emite": [
+                "personaje_muerto"
+            ],
+            "alias_a1": []
+        },
+        "renombrar": {
+            "descripcion": "Cambia el nombre del personaje.",
+            "campos": {
+                "nombre!": "cadena"
+            },
+            "emite": [
+                "personaje_renombrado"
+            ],
+            "alias_a1": [
+                "asignar_nombre"
+            ]
+        },
+        "borrar": {
+            "descripcion": "Borra el personaje activo de la hoja y del almacén (A8c). No se puede deshacer y solo se permite fuera de misión; la pantalla pide confirmación.",
+            "campos": {},
+            "emite": [
+                "personaje_borrado"
+            ],
+            "alias_a1": []
+        },
+        "borrar_historial": {
+            "descripcion": "Borra del historial del personaje la entrada con ese indice (posicion en la lista guardada, desde 0) o, sin indice, TODAS (A8c). No cambia ninguna cifra de la hoja, no se anota a si misma y no se puede deshacer; el deshacer solo alcanza a las entradas que queden.",
+            "campos": {
+                "indice": "natural"
+            },
+            "emite": [
+                "historial_borrado"
+            ],
+            "alias_a1": []
+        },
+        "sugerir_recompensa": {
+            "descripcion": "Calcula y muestra la recompensa sugerida de una misión; no cambia la hoja.",
+            "campos": {
+                "resultado!": "victoria|derrota|abandono",
+                "oro": "natural",
+                "objetos": "[id_catalogo]"
+            },
+            "emite": [
+                "recompensa_sugerida"
+            ],
+            "alias_a1": [
+                "mostrar_recompensa_sugerida"
+            ]
+        },
+        "exportar": {
+            "descripcion": "Exporta el personaje a un archivo con su versión de formato.",
+            "campos": {},
+            "emite": [
+                "personaje_exportado"
+            ],
+            "alias_a1": [
+                "exportar_e_importar_personaje",
+                "guardar_hoja"
+            ]
+        },
+        "importar": {
+            "descripcion": "Importa un archivo de personaje (valida y migra por versión).",
+            "campos": {
+                "archivo!": "objeto"
+            },
+            "emite": [
+                "personaje_importado"
+            ],
+            "alias_a1": [
+                "cargar_personaje_guardado"
+            ]
+        }
+    },
+    "eventos": {
+        "accion_rechazada": {
+            "descripcion": "La acción no se aplica y el estado no cambia (tampoco la semilla).",
+            "campos": {
+                "accion!": "cadena",
+                "actor": "id_local",
+                "motivo!": "motivo_rechazo",
+                "detalle": "cadena"
+            }
+        },
+        "ajuste_cambiado": {
+            "descripcion": "Cambia un ajuste de la partida (modo de dados, etc.).",
+            "campos": {
+                "clave!": "cadena",
+                "antes!": "cadena",
+                "despues!": "cadena"
+            }
+        },
+        "figura_corregida": {
+            "descripcion": "Corrección manual aplicada.",
+            "campos": {
+                "sobre!": "objeto",
+                "cambios!": "objeto",
+                "antes": "objeto"
+            }
+        },
+        "partida_deshecha": {
+            "descripcion": "El contenedor de partida deshizo acciones.",
+            "campos": {
+                "acciones_deshechas!": "positivo"
+            }
+        },
+        "informacion_consultada": {
+            "descripcion": "Respuesta a una consulta.",
+            "campos": {
+                "actor!": "id_local",
+                "sobre!": "cadena",
+                "id": "cadena",
+                "publico!": "bool",
+                "contenido": "cualquiera"
+            }
+        },
+        "texto_zona": {
+            "descripcion": "Texto que hay que leer o mostrar (pergamino, notas de zona, descripción de tesoro especial, peligro).",
+            "campos": {
+                "zona": "id_sala",
+                "letra": "cadena",
+                "clase!": "pergamino|notas|descripcion|carta|tesoro_especial|peligro",
+                "texto!": "cadena",
+                "publico!": "bool",
+                "leido_por": "id_local"
+            }
+        },
+        "mision_iniciada": {
+            "descripcion": "Empieza la misión.",
+            "campos": {
+                "mision": "cadena",
+                "heroes!": "[id_local]",
+                "ronda!": "positivo"
+            }
+        },
+        "heroes_colocados": {
+            "descripcion": "Héroes puestos en el tablero.",
+            "campos": {
+                "posiciones!": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "figura",
+                            "pos"
+                        ],
+                        "properties": {
+                            "figura": {
+                                "$ref": "comun.schema.json#/$defs/id_local"
+                            },
+                            "pos": {
+                                "$ref": "comun.schema.json#/$defs/coordenada"
+                            }
+                        },
+                        "additionalProperties": false
+                    }
+                }
+            }
+        },
+        "hechizos_asignados": {
+            "descripcion": "Reparto de magia hecho.",
+            "campos": {
+                "heroe!": "id_local",
+                "hechizos!": "[id_catalogo]",
+                "grupos": "[id_grupo]"
+            }
+        },
+        "equipo_asignado": {
+            "descripcion": "Equipo inicial entregado.",
+            "campos": {
+                "heroe!": "id_local",
+                "objetos!": "[id_catalogo]"
+            }
+        },
+        "elemento_colocado": {
+            "descripcion": "Una pieza (monstruo, mueble, puerta, trampa, ficha, objeto) aparece en el tablero de la app.",
+            "campos": {
+                "clase!": "monstruo|aliado|mueble|puerta|trampa|casilla_bloqueada|objeto|escalera|ficha|texto",
+                "id!": "id_local",
+                "ref": "id_catalogo",
+                "pos!": "coordenada",
+                "w": "positivo",
+                "h": "positivo",
+                "visible": "bool",
+                "oculto": "bool",
+                "motivo": "preparacion|revelado|aparicion|ficha_trampa|sustituto"
+            }
+        },
+        "habitacion_revelada": {
+            "descripcion": "La niebla se retira de una habitación o tramo.",
+            "campos": {
+                "habitacion!": "id_sala",
+                "casillas": "[rango]",
+                "por": "id_local",
+                "motivo!": "inicio|entrada|puerta_abierta|mirada|puerta_secreta"
+            }
+        },
+        "niebla_actualizada": {
+            "descripcion": "Casillas que dejan de estar en la niebla (para dibujar).",
+            "campos": {
+                "reveladas!": "[rango]"
+            }
+        },
+        "visibilidad_calculada": {
+            "descripcion": "Resultado de una línea de visión.",
+            "campos": {
+                "desde!": "coordenada",
+                "hacia": "coordenada",
+                "visible!": "bool",
+                "bloqueado_por": "pared|puerta_cerrada|figura|mueble_alto|casilla_bloqueada|ninguno",
+                "figuras_visibles": "[id_local]",
+                "elementos_visibles": "[id_local]"
+            }
+        },
+        "ronda_iniciada": {
+            "descripcion": "Nueva ronda.",
+            "campos": {
+                "ronda!": "positivo"
+            }
+        },
+        "turno_heroe_iniciado": {
+            "descripcion": "Empieza el turno de un héroe.",
+            "campos": {
+                "heroe!": "id_local"
+            }
+        },
+        "turno_heroe_terminado": {
+            "descripcion": "Acaba el turno de un héroe.",
+            "campos": {
+                "heroe!": "id_local",
+                "motivo!": "voluntario|trampa|foso|salto_fallido|bloque_movedizo|cofre_trampa|muerte|sin_acciones|salida"
+            }
+        },
+        "fase_cambiada": {
+            "descripcion": "Cambio de fase.",
+            "campos": {
+                "fase!": "preparacion|heroes|zargon|fin",
+                "ronda": "positivo"
+            }
+        },
+        "turno_zargon_iniciado": {
+            "descripcion": "Empieza Zargon.",
+            "campos": {
+                "ronda": "positivo"
+            }
+        },
+        "turno_zargon_terminado": {
+            "descripcion": "Acaba Zargon.",
+            "campos": {
+                "ronda": "positivo"
+            }
+        },
+        "tirada": {
+            "descripcion": "TODA tirada se anuncia con este evento, ya resuelta: la pieza de dados solo la dibuja. origen: mesa (tecleada), app (semilla) o forzada (cola de pruebas).",
+            "campos": {
+                "actor!": "id_local",
+                "para!": "movimiento|ataque|defensa|salto|desactivacion|trampa|aparicion|otra",
+                "dados!": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "comun.schema.json#/$defs/tirada_dado"
+                    }
+                },
+                "origen!": "mesa|app|forzada",
+                "resumen": {
+                    "type": "object",
+                    "properties": {
+                        "golpes": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "escudos_blancos": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "escudos_negros": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "total": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    },
+                    "additionalProperties": false
+                }
+            }
+        },
+        "tirada_pedida": {
+            "descripcion": "La app necesita dados de la mesa: la UI los pide y responde con aportar_tirada.",
+            "campos": {
+                "actor!": "id_local",
+                "para!": "para_pendiente",
+                "dados!": "dados_pedidos",
+                "motivo": "cadena"
+            }
+        },
+        "movimiento_asignado": {
+            "descripcion": "Casillas de movimiento del turno.",
+            "requiere_tirada": true,
+            "campos": {
+                "actor!": "id_local",
+                "casillas!": "natural"
+            }
+        },
+        "movimiento_realizado": {
+            "descripcion": "Una figura se movió.",
+            "campos": {
+                "actor!": "id_local",
+                "desde!": "coordenada",
+                "hasta!": "coordenada",
+                "ruta!": "ruta",
+                "gastadas!": "natural",
+                "restante": "natural"
+            }
+        },
+        "movimiento_detenido": {
+            "descripcion": "El movimiento se detiene en una casilla.",
+            "campos": {
+                "actor!": "id_local",
+                "en!": "coordenada",
+                "motivo!": "trampa|foso|bloque_movedizo|casilla_ocupada|puerta_cerrada|sin_movimiento|destino_bloqueado|desactivacion|otro"
+            }
+        },
+        "figura_atravesada": {
+            "descripcion": "Una figura pasa por encima de otra.",
+            "campos": {
+                "actor!": "id_local",
+                "figura!": "id_local",
+                "en!": "coordenada",
+                "metodo": "paso_de_heroes|niebla|carga_imparable|roca"
+            }
+        },
+        "figura_empujada": {
+            "descripcion": "Una figura es empujada.",
+            "campos": {
+                "figura!": "id_local",
+                "desde!": "coordenada",
+                "hasta!": "coordenada"
+            }
+        },
+        "figura_reubicada": {
+            "descripcion": "Una figura cambia de casilla fuera de un movimiento normal.",
+            "campos": {
+                "figura!": "id_local",
+                "desde!": "coordenada",
+                "hasta!": "coordenada",
+                "motivo!": "foso|bloque_movedizo|trampa|hechizo|correccion|muerte|otro"
+            }
+        },
+        "puerta_abierta": {
+            "descripcion": "Se abre una puerta.",
+            "campos": {
+                "actor!": "id_local",
+                "puerta!": "id_local",
+                "pos!": "coordenada",
+                "secreta": "bool"
+            }
+        },
+        "prueba_de_puerta": {
+            "descripcion": "Resultado de la prueba al intentar abrir una puerta.",
+            "campos": {"actor!": "id_local", "puerta!": "id_local", "dados!": "[positivo]", "cifra!": "cuerpo|mente", "valor!": "natural", "resultado!": "bool"}
+        },
+        "momento": {
+            "descripcion": "Momento de la historia resuelto por el motor.",
+            "campos": {"id!": "id_local", "titulo!": "cadena?", "texto!": "cadena", "mesa!": "cadena?", "imagen!": "cadena?", "efectos!": "[objeto]", "dados!": "[cualquiera]"}
+        },
+        "avance": {
+            "descripcion": "Un peligro de la historia avanza por su camino.",
+            "campos": {"id!": "id_local", "dados!": "[positivo]", "desde!": "natural", "hasta!": "natural", "casilla": "coordenada", "golpeados!": "[objeto]", "terminado!": "bool"}
+        },
+        "puerta_secreta_descubierta": {
+            "descripcion": "Una puerta secreta pasa a verse.",
+            "campos": {
+                "puerta!": "id_local",
+                "pos!": "coordenada",
+                "por": "id_local"
+            }
+        },
+        "busqueda_realizada": {
+            "descripcion": "Se hizo una búsqueda.",
+            "campos": {
+                "actor!": "id_local",
+                "que!": "tesoro|trampas|puertas_secretas",
+                "zona": "id_sala",
+                "hallazgos": "[id_local]"
+            }
+        },
+        "sala_explorada": {
+            "descripcion": "Queda anotado que el héroe ya buscó en esa habitación.",
+            "campos": {
+                "actor!": "id_local",
+                "habitacion!": "id_sala",
+                "busqueda!": "tesoro|trampas|puertas_secretas"
+            }
+        },
+        "declaracion_registrada": {
+            "descripcion": "Declaración previa aceptada.",
+            "campos": {
+                "actor!": "id_local",
+                "declaracion!": "desactivacion|busqueda_tesoro|busqueda_trampas|busqueda_puertas_secretas",
+                "objetivo": "ref_elemento"
+            }
+        },
+        "trampa_descubierta": {
+            "descripcion": "Una búsqueda halla una trampa (sin ficha: sigue oculta); anuncio = frase críptica.",
+            "campos": {
+                "trampa!": "id_local",
+                "pos!": "coordenada",
+                "tipo_trampa!": "id_catalogo",
+                "anuncio": "cadena"
+            }
+        },
+        "trampa_activada": {
+            "descripcion": "Se dispara una trampa.",
+            "campos": {
+                "trampa!": "id_local",
+                "actor!": "id_local",
+                "pos!": "coordenada",
+                "tipo_trampa!": "id_catalogo",
+                "causa!": "entrada|salto_fallido|desactivacion_fallida|busqueda_tesoro|abrir_cofre"
+            }
+        },
+        "trampa_desactivada": {
+            "descripcion": "Trampa desactivada (queda eliminada).",
+            "campos": {
+                "trampa!": "id_local",
+                "actor!": "id_local",
+                "con": "herramientas|intuicion"
+            }
+        },
+        "bloque_despejado": {
+            "descripcion": "Un bloque movedizo ya caído se despeja y la casilla queda libre (regla de la casa A8t: solo quien sabe desactivar trampas).",
+            "campos": {
+                "actor!": "id_local",
+                "trampa!": "id_local",
+                "pos!": "coordenada",
+                "con": "herramientas|intuicion"
+            }
+        },
+        "trampa_eliminada": {
+            "descripcion": "La trampa desaparece del tablero.",
+            "campos": {
+                "trampa!": "id_local",
+                "pos!": "coordenada"
+            }
+        },
+        "ficha_trampa_colocada": {
+            "descripcion": "Zargon coloca la ficha de la trampa (foso, bloque movedizo).",
+            "campos": {
+                "trampa!": "id_local",
+                "pos!": "coordenada",
+                "ficha": "id_catalogo"
+            }
+        },
+        "trampa_esquivada": {
+            "descripcion": "La trampa se esquiva (escudo en el dado de lanza).",
+            "campos": {
+                "trampa!": "id_local",
+                "actor!": "id_local"
+            }
+        },
+        "salto_resuelto": {
+            "descripcion": "Resultado de saltar una trampa.",
+            "requiere_tirada": true,
+            "campos": {
+                "actor!": "id_local",
+                "trampa!": "id_local",
+                "exito!": "bool",
+                "destino": "coordenada",
+                "casillas_gastadas": "natural"
+            }
+        },
+        "desactivacion_resuelta": {
+            "descripcion": "Resultado de desactivar una trampa.",
+            "requiere_tirada": true,
+            "campos": {
+                "actor!": "id_local",
+                "trampa!": "id_local",
+                "exito!": "bool",
+                "con": "herramientas|intuicion"
+            }
+        },
+        "ataque_declarado": {
+            "descripcion": "Un ataque empieza.",
+            "campos": {
+                "actor!": "id_local",
+                "objetivo!": "id_local",
+                "arma": "id_catalogo",
+                "modalidad!": "cuerpo_a_cuerpo|diagonal|distancia",
+                "dados_ataque!": "natural"
+            }
+        },
+        "ataque_resuelto": {
+            "descripcion": "Resultado del ataque (daño = golpes − escudos, mínimo 0). Los dados salieron en eventos tirada previos.",
+            "requiere_tirada": true,
+            "campos": {
+                "actor!": "id_local",
+                "objetivo!": "id_local",
+                "golpes!": "natural",
+                "escudos!": "natural",
+                "dano!": "natural"
+            }
+        },
+        "dano_infligido": {
+            "descripcion": "Una figura pierde PC.",
+            "campos": {
+                "figura!": "id_local",
+                "cantidad!": "natural",
+                "origen!": "ataque|trampa|hechizo|habilidad|corporal|sistema",
+                "fuente": "cadena",
+                "pc_antes!": "natural",
+                "pc_despues!": "natural"
+            }
+        },
+        "pc_recuperados": {
+            "descripcion": "Una figura gana PC.",
+            "campos": {
+                "figura!": "id_local",
+                "cantidad!": "natural",
+                "pc_antes!": "natural",
+                "pc_despues!": "natural",
+                "origen": "pocion|hechizo|habilidad|descanso|correccion"
+            }
+        },
+        "pm_cambiados": {
+            "descripcion": "Cambian los PM de una figura.",
+            "campos": {
+                "figura!": "id_local",
+                "delta!": "entero",
+                "pm_antes": "natural",
+                "pm_despues": "natural",
+                "motivo!": "hechizo|habilidad|descanso|pocion|correccion"
+            }
+        },
+        "ficha_calavera_colocada": {
+            "descripcion": "Marcador de daño de un monstruo con varios PC.",
+            "campos": {
+                "figura!": "id_local",
+                "total!": "natural"
+            }
+        },
+        "figura_muerta": {
+            "descripcion": "Una figura muere.",
+            "campos": {
+                "figura!": "id_local",
+                "bando!": "heroe|monstruo|aliado|pnj",
+                "causa": "cadena",
+                "posesiones": "[id_catalogo]"
+            }
+        },
+        "heroe_a_cero": {
+            "descripcion": "Un héroe llega a 0 PC: puede salvarse con poción o hechizo curativo antes de morir.",
+            "campos": {
+                "figura!": "id_local"
+            }
+        },
+        "muerte_evitada": {
+            "descripcion": "Un héroe a 0 PC se salva.",
+            "campos": {
+                "figura!": "id_local",
+                "con!": "pocion|hechizo",
+                "objeto": "id_catalogo",
+                "pc_restaurados!": "positivo"
+            }
+        },
+        "figura_retirada": {
+            "descripcion": "Se retira una figura del tablero.",
+            "campos": {
+                "figura!": "id_local",
+                "motivo": "cadena"
+            }
+        },
+        "ataque_adicional_concedido": {
+            "descripcion": "Una habilidad concede un ataque extra.",
+            "campos": {
+                "actor!": "id_local",
+                "origen!": "id_habilidad",
+                "objetivos_permitidos": "[id_local]",
+                "inmediato": "bool"
+            }
+        },
+        "penalizacion_aplicada": {
+            "descripcion": "Cambio de dados de ataque o defensa con mínimo.",
+            "campos": {
+                "figura!": "id_local",
+                "que!": "ataque_dados|defensa_dados",
+                "delta!": "entero",
+                "motivo!": "foso|hechizo|efecto",
+                "minimo": "natural"
+            }
+        },
+        "efecto_aplicado": {
+            "descripcion": "Un efecto (hechizo, poción, habilidad, artefacto) empieza a afectar.",
+            "campos": {
+                "sobre!": "id_local",
+                "efecto!": "id_catalogo",
+                "origen": "id_catalogo",
+                "duracion": "cadena",
+                "valores": "objeto"
+            }
+        },
+        "efecto_terminado": {
+            "descripcion": "Termina un efecto.",
+            "campos": {
+                "sobre!": "id_local",
+                "efecto!": "id_catalogo"
+            }
+        },
+        "proyectil_trazado": {
+            "descripcion": "Recorrido de un proyectil o rayo y dónde se detiene.",
+            "campos": {
+                "actor!": "id_local",
+                "desde!": "coordenada",
+                "direccion": "direccion",
+                "casillas!": "[coordenada]",
+                "detenido_en": "coordenada",
+                "motivo_parada": "pared|puerta_cerrada|mueble_alto|casilla_bloqueada|figura|alcance|ninguno",
+                "afectados": "[id_local]"
+            }
+        },
+        "hechizo_lanzado": {
+            "descripcion": "Un hechizo se lanza.",
+            "campos": {
+                "actor!": "id_local",
+                "hechizo!": "id_catalogo",
+                "objetivos!": "[ref_elemento]",
+                "desde": "carta|pergamino|artefacto",
+                "pm_gastados": "natural"
+            }
+        },
+        "hechizo_descartado": {
+            "descripcion": "El hechizo queda gastado para la misión.",
+            "campos": {
+                "actor!": "id_local",
+                "hechizo!": "id_catalogo",
+                "motivo": "usado|mision"
+            }
+        },
+        "habilidad_activada": {
+            "descripcion": "Una habilidad de héroe se activa.",
+            "campos": {
+                "actor!": "id_local",
+                "habilidad!": "id_habilidad",
+                "pm_gastados": "natural",
+                "objetivo": "ref_elemento"
+            }
+        },
+        "pocion_bebida": {
+            "descripcion": "Se bebe una poción.",
+            "campos": {
+                "actor!": "id_local",
+                "pocion!": "id_catalogo",
+                "destinatario": "id_local",
+                "efectos!": "[cadena]"
+            }
+        },
+        "objeto_recogido": {
+            "descripcion": "Se recoge un objeto.",
+            "campos": {
+                "actor!": "id_local",
+                "objeto!": "id_catalogo",
+                "desde": "suelo|figura_muerta|cofre|carta",
+                "pos": "coordenada"
+            }
+        },
+        "carga_cogida": {
+            "descripcion": "Un héroe coge una pieza que la misión manda transportar (p. ej. un arcón) y la carga.",
+            "campos": {
+                "actor!": "id_local",
+                "carga!": "id_local",
+                "ref": "id_catalogo",
+                "pos": "coordenada",
+                "pieza": "texto"
+            }
+        },
+        "carga_soltada": {
+            "descripcion": "La pieza transportada queda en una casilla (el portador ha muerto o la deja).",
+            "campos": {
+                "actor!": "id_local",
+                "carga!": "id_local",
+                "pos": "coordenada",
+                "motivo": "muerte|soltada",
+                "pieza": "texto"
+            }
+        },
+        "carga_entregada": {
+            "descripcion": "Un portador llega a la escalera con la pieza: cuenta para el objetivo.",
+            "campos": {
+                "actor!": "id_local",
+                "carga!": "id_local",
+                "pieza": "texto"
+            }
+        },
+        "objeto_transferido": {
+            "descripcion": "Un objeto pasa de una figura a otra.",
+            "campos": {
+                "de!": "id_local",
+                "a!": "id_local",
+                "objeto!": "id_catalogo"
+            }
+        },
+        "equipo_cambiado": {
+            "descripcion": "Cambia el equipo o las cifras derivadas de una figura o personaje.",
+            "campos": {
+                "figura": "id_local",
+                "equipado": "[id_catalogo]",
+                "arma": "id_catalogo?",
+                "ataque_dados": "natural",
+                "defensa_dados": "natural"
+            }
+        },
+        "carta_robada": {
+            "descripcion": "Se toma una carta de un mazo.",
+            "campos": {
+                "mazo!": "id_local",
+                "carta!": "id_catalogo",
+                "actor": "id_local"
+            }
+        },
+        "carta_devuelta": {
+            "descripcion": "Una carta vuelve a su mazo.",
+            "campos": {
+                "mazo!": "id_local",
+                "carta!": "id_catalogo",
+                "barajado!": "bool"
+            }
+        },
+        "mazo_barajado": {
+            "descripcion": "Se baraja un mazo.",
+            "campos": {
+                "mazo!": "id_local"
+            }
+        },
+        "tesoro_encontrado": {
+            "descripcion": "Resultado de buscar tesoro.",
+            "campos": {
+                "actor!": "id_local",
+                "zona": "id_sala",
+                "carta": "id_catalogo",
+                "hallazgo!": "oro|pocion|hechizo|artefacto|peligro|vacio|especial",
+                "oro": "natural",
+                "objeto": "id_catalogo",
+                "especial": "bool"
+            }
+        },
+        "artefacto_identificado": {
+            "descripcion": "Se revela un artefacto y su poder.",
+            "campos": {
+                "actor!": "id_local",
+                "objeto!": "id_catalogo",
+                "poder": "cadena"
+            }
+        },
+        "peligro_resuelto": {
+            "descripcion": "Efecto de una carta de peligro.",
+            "campos": {
+                "actor!": "id_local",
+                "carta!": "id_catalogo",
+                "efectos": "[cadena]"
+            }
+        },
+        "monstruo_aparece": {
+            "descripcion": "Aparece un monstruo (errante, notas, refuerzo).",
+            "campos": {
+                "monstruo!": "id_local",
+                "ref!": "id_catalogo",
+                "pos!": "coordenada",
+                "junto_a": "id_local",
+                "motivo!": "errante|notas|refuerzo|trampa"
+            }
+        },
+        "figura_sustituta_usada": {
+            "descripcion": "Se usa otra miniatura del mismo tipo cuando faltan.",
+            "campos": {
+                "ref!": "id_catalogo",
+                "sustituta!": "id_catalogo",
+                "pos": "coordenada"
+            }
+        },
+        "monstruo_activado": {
+            "descripcion": "Zargon activa un monstruo.",
+            "campos": {
+                "monstruo!": "id_local",
+                "orden": "positivo"
+            }
+        },
+        "objetivo_elegido": {
+            "descripcion": "La IA de Zargon elige objetivo y dice el criterio.",
+            "campos": {
+                "monstruo!": "id_local",
+                "objetivo!": "id_local",
+                "criterio!": "cadena"
+            }
+        },
+        "monstruo_inactivo": {
+            "descripcion": "Un monstruo no puede o no quiere actuar.",
+            "campos": {
+                "monstruo!": "id_local",
+                "motivo!": "sin_objetivo|sin_camino|inmovil|hechizo_usado"
+            }
+        },
+        "posesiones_reclamadas": {
+            "descripcion": "Un monstruo reclama las posesiones de un héroe muerto y desaparecen del juego.",
+            "campos": {
+                "monstruo!": "id_local",
+                "heroe!": "id_local",
+                "objetos!": "[id_catalogo]",
+                "eliminadas!": "bool"
+            }
+        },
+        "objetivo_avanzado": {
+            "descripcion": "Avanza un objetivo de la misión.",
+            "campos": {
+                "rol!": "principal|secundario",
+                "id": "id_local",
+                "objetivo!": "cadena",
+                "hecho!": "natural",
+                "total!": "natural",
+                "distancia": "natural"
+            }
+        },
+        "objetivo_cumplido": {
+            "descripcion": "Se cumple el objetivo de la misión.",
+            "campos": {
+                "objetivo": "cadena",
+                "rol!": "principal|secundario",
+                "id": "id_local"
+            }
+        },
+        "heroe_a_salvo": {
+            "descripcion": "Un héroe llega a la escalera.",
+            "campos": {
+                "heroe!": "id_local",
+                "en!": "coordenada"
+            }
+        },
+        "heroe_en_espera": {
+            "descripcion": "Un héroe espera fuera del tablero hasta que haya sitio en la escalera.",
+            "campos": {
+                "heroe!": "id_local"
+            }
+        },
+        "heroe_entra": {
+            "descripcion": "Un héroe entra al tablero por la escalera.",
+            "campos": {
+                "heroe!": "id_local",
+                "pos!": "coordenada"
+            }
+        },
+        "heroe_sin_sitio": {
+            "descripcion": "Un héroe no encuentra sitio libre en la escalera durante su turno.",
+            "campos": {
+                "heroe!": "id_local"
+            }
+        },
+        "heroe_sale": {
+            "descripcion": "Un héroe sale de la partida por la escalera.",
+            "campos": {
+                "heroe!": "id_local",
+                "cobra!": "bool"
+            }
+        },
+        "mision_terminada": {
+            "descripcion": "La misión acaba.",
+            "campos": {
+                "resultado!": "victoria|derrota|abandono",
+                "motivo!": "cadena",
+                "heroes_vivos": "[id_local]",
+                "heroes_muertos": "[id_local]",
+                "heroes_salidos": "[id_local]",
+                "cobran": "[id_local]",
+                "sin_recompensa": "[id_local]"
+            }
+        },
+        "recompensa_sugerida": {
+            "descripcion": "Recompensa SUGERIDA: la app nunca la aplica; la aplica el jugador a su hoja.",
+            "campos": {
+                "oro": "natural",
+                "objetos": "[id_catalogo]",
+                "hechizos": "[id_catalogo]",
+                "notas": "cadena",
+                "reparto": "libre|equitativo",
+                "heroes": "[id_local]",
+                "reparto_oro": "cada_uno|equitativo",
+                "por_heroe": {
+                    "type": "object",
+                    "propertyNames": {
+                        "$ref": "comun.schema.json#/$defs/id_local"
+                    },
+                    "additionalProperties": {
+                        "type": "object",
+                        "required": [
+                            "oro_hallado",
+                            "oro_recibido",
+                            "objetos"
+                        ],
+                        "properties": {
+                            "oro_hallado": {
+                                "type": "integer",
+                                "minimum": 0
+                            },
+                            "oro_recibido": {
+                                "type": "integer",
+                                "minimum": 0
+                            },
+                            "objetos": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "comun.schema.json#/$defs/id_catalogo"
+                                }
+                            }
+                        },
+                        "additionalProperties": false
+                    }
+                }
+            }
+        },
+        "mision_cerrada": {
+            "descripcion": "Misión cerrada con su resultado.",
+            "campos": {
+                "resultado": "victoria|derrota|abandono",
+                "recompensa_pendiente": "bool"
+            }
+        },
+        "personaje_creado": {
+            "descripcion": "Nuevo personaje.",
+            "campos": {
+                "personaje!": "id_local",
+                "heroe_base!": "id_catalogo",
+                "nombre": "cadena"
+            }
+        },
+        "personaje_ajustado": {
+            "descripcion": "Una característica cambió.",
+            "campos": {
+                "campo!": "id_local",
+                "antes!": "entero",
+                "despues!": "entero",
+                "delta!": "entero",
+                "recortado": "bool",
+                "motivo": "cadena"
+            }
+        },
+        "oro_cambiado": {
+            "descripcion": "Cambia el oro.",
+            "campos": {
+                "antes!": "natural",
+                "despues!": "natural",
+                "delta!": "entero",
+                "motivo": "cadena"
+            }
+        },
+        "compra_realizada": {
+            "descripcion": "Compra hecha.",
+            "campos": {
+                "articulos!": "[id_catalogo]",
+                "coste!": "natural"
+            }
+        },
+        "venta_realizada": {
+            "descripcion": "Venta hecha.",
+            "campos": {
+                "articulos!": "[id_catalogo]",
+                "ingreso!": "natural"
+            }
+        },
+        "mision_anotada": {
+            "descripcion": "Misión marcada en la hoja.",
+            "campos": {
+                "mision!": "cadena",
+                "resultado": "victoria|derrota|abandono"
+            }
+        },
+        "recompensa_aplicada": {
+            "descripcion": "El jugador aplicó una recompensa a su hoja.",
+            "campos": {
+                "oro": "natural",
+                "objetos": "[id_catalogo]",
+                "hechizos": "[id_catalogo]"
+            }
+        },
+        "recursos_restaurados": {
+            "descripcion": "PC, PM y/o hechizos restaurados.",
+            "campos": {
+                "que!": "pc|pm|hechizos|todo"
+            }
+        },
+        "personaje_muerto": {
+            "descripcion": "Personaje marcado como muerto.",
+            "campos": {
+                "personaje!": "id_local"
+            }
+        },
+        "personaje_borrado": {
+            "descripcion": "Personaje borrado de la hoja y del almacén (A8c).",
+            "campos": {
+                "personaje!": "id_local"
+            }
+        },
+        "historial_borrado": {
+            "descripcion": "Entradas del historial borradas (A8c).",
+            "campos": {
+                "personaje!": "id_local",
+                "cantidad!": "positivo"
+            }
+        },
+        "personaje_renombrado": {
+            "descripcion": "Nombre cambiado.",
+            "campos": {
+                "antes!": "cadena",
+                "despues!": "cadena"
+            }
+        },
+        "personaje_exportado": {
+            "descripcion": "Archivo de exportación generado.",
+            "campos": {
+                "personaje!": "id_local",
+                "version!": "positivo",
+                "archivo!": "objeto"
+            }
+        },
+        "personaje_importado": {
+            "descripcion": "Archivo importado (con migración si hacía falta).",
+            "campos": {
+                "personaje!": "id_local",
+                "version_origen!": "positivo",
+                "version_destino!": "positivo",
+                "migrado!": "bool"
+            }
+        }
+    },
+    "mensajes": {
+        "accion_solicitada": {
+            "emisor": "07_JUGAR / 08_GENERAR / bots",
+            "receptor": "05_NUCLEO → 03_MOTOR",
+            "payload": "accion.schema.json"
+        },
+        "eventos_emitidos": {
+            "emisor": "05_NUCLEO (tras aplicar)",
+            "receptor": "07_JUGAR (dados, mapa, registro, turno), 06_PERSONAJES",
+            "payload": "lista de evento.schema.json"
+        },
+        "estado_cambiado": {
+            "emisor": "05_NUCLEO",
+            "receptor": "07_JUGAR",
+            "payload": "estado_partida.schema.json"
+        },
+        "operacion_personaje": {
+            "emisor": "07_JUGAR / 06_PERSONAJES",
+            "receptor": "06_PERSONAJES",
+            "payload": "op_personaje.schema.json"
+        },
+        "personaje_cambiado": {
+            "emisor": "06_PERSONAJES",
+            "receptor": "05_NUCLEO (guardar), 07_JUGAR",
+            "payload": "personaje.schema.json"
+        },
+        "paquete_cargado": {
+            "emisor": "04_DATOS / 08_GENERAR",
+            "receptor": "05_NUCLEO → 03_MOTOR",
+            "payload": "paquete_mision.schema.json"
+        },
+        "partida_guardada": {
+            "emisor": "05_NUCLEO",
+            "receptor": "05_NUCLEO (almacén)",
+            "payload": "partida.schema.json"
+        },
+        "campana_heroes_unidos": {
+            "emisor": "07_JUGAR",
+            "receptor": "12_CAMPANAS",
+            "payload": "{libro, mision, partida, heroes:[{personaje, copiado_de|null}]} (esquema en contrato_nucleo.json)"
+        },
+        "campana_mision_cerrada": {
+            "emisor": "07_JUGAR",
+            "receptor": "12_CAMPANAS",
+            "payload": "payload de fin de misión de campaña (ESPECIFICACION_A8g.md §6; esquema en contrato_nucleo.json)"
+        },
+        "navegar": {
+            "emisor": "cualquier pantalla",
+            "receptor": "05_NUCLEO",
+            "payload": "{area: jugar|generar|personajes|base_de_datos, parametros?}"
+        },
+        "error_de_pieza": {
+            "emisor": "cualquier pieza",
+            "receptor": "05_NUCLEO",
+            "payload": "{pieza, mensaje, detalle?}"
+        }
+    }
+}

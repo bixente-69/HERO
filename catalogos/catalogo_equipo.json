@@ -1,0 +1,4876 @@
+{
+  "_meta": {
+    "catalogo": "equipo",
+    "descripcion": "Equipo que se compra, se fabrica o se lleva puesto: Armería, Tienda del Alquimista (pociones y reactivos de la caja base, el Retorno, La Luna del Terror y La Maga del Espejo), equipo de las expansiones y equipo inicial de los héroes de DesHero. Los artefactos, las cartas de tesoro y las cartas de Mobiliario están en catalogo_mobiliario_tesoros_elementos.json.",
+    "version": 5,
+    "actualizado": "2026-12-08",
+    "esquema": {
+      "version": 1,
+      "obligatorios": [
+        "origen",
+        "miniatura_estado",
+        "categoria",
+        "texto_carta",
+        "expansion"
+      ],
+      "tipos": {
+        "coste_oro": [
+          "int",
+          "null"
+        ],
+        "ataque_dados": [
+          "int",
+          "null"
+        ],
+        "defensa_dados": [
+          "int",
+          "null"
+        ],
+        "texto_carta": "texto",
+        "efectos": "list",
+        "sistemas": "list",
+        "cantidad_en_caja": [
+          "int",
+          "null"
+        ],
+        "dados_movimiento_max": "int",
+        "usable_por_monje": "bool",
+        "ataca_en_diagonal": "bool",
+        "arrojadiza": "bool",
+        "se_pierde_al_usar": "bool",
+        "no_adyacente": "bool",
+        "municion_ilimitada": "bool",
+        "elaborada": "bool",
+        "dos_manos": "bool",
+        "bonus": "dict",
+        "clases_excluidas": "list",
+        "clases_exclusivas": "list",
+        "combinable_con": "list",
+        "incompatible_con": "list",
+        "parecido_a": "list",
+        "equipo_inicial_de": "list",
+        "elabora": "list",
+        "se_elabora_con": "list",
+        "otras_cartas": "list",
+        "usos_maximos": "int",
+        "alias": "list",
+        "aparece_en": "list",
+        "usos_en_historias": "list",
+        "cifras": "dict",
+        "juegos": "list",
+        "juegos[]": "str",
+        "destinatarios": "list",
+        "destinatarios[]": "str"
+      },
+      "enums": {
+        "categoria": [
+          "arma",
+          "armadura",
+          "herramienta",
+          "objeto",
+          "pocion",
+          "reactivo"
+        ],
+        "juegos[]": [
+          "deshero",
+          "herodes"
+        ],
+        "destinatarios[]": [
+          "heroe",
+          "pnj",
+          "monstruo"
+        ],
+        "expansion": [
+          "caja_base",
+          "retorno_senor_de_los_brujos",
+          "maga_del_espejo",
+          "luna_del_terror",
+          "monje",
+          "mobiliario_2023",
+          "neef_isla",
+          "neef_online",
+          "compania_tenebrosa",
+          "empires_last_gleaming",
+          "somos_o_no_somos",
+          "poltergeist",
+          "horror_congelado",
+          "torre_de_kellar",
+          "profecia_de_telor",
+          "tormento_reina_espiritus",
+          "cripta_oscuridad_perpetua",
+          "misiones_online",
+          "picaro_heredero_elethorn",
+          "neef_compania_tenebrosa",
+          "el_despertar",
+          "horda_del_ogro",
+          "junglas_de_delthrak",
+          null
+        ]
+      },
+      "referencias": {
+        "combinable_con": "equipo",
+        "incompatible_con": "equipo",
+        "parecido_a": "equipo",
+        "equipo_inicial_de": "personajes",
+        "elabora": "*",
+        "se_elabora_con": "*"
+      },
+      "enums_abiertos": [
+        "expansion"
+      ]
+    },
+    "miniatura_estados": {
+      "oficial_ficha": "Ficha o figura oficial del juego.",
+      "simbolo_mapa": "Solo existe como símbolo dibujado en los mapas del libro.",
+      "adaptada": "Miniatura hecha por nosotros con crear_miniatura.py a partir del arte de la carta.",
+      "pendiente": "Aún no tiene miniatura."
+    },
+    "campos": {
+      "id": "identificador único (snake_case; único entre TODOS los catálogos). Las variantes de expansión llevan sufijo _luna / _maga",
+      "nombre": "nombre visible; entre paréntesis la expansión cuando el mismo nombre existe en varias",
+      "categoria": "arma | armadura | herramienta | objeto | pocion | reactivo",
+      "pieza": "armaduras: cuerpo | escudo | casco | brazos",
+      "tienda": "armeria | alquimista | null (null = no se compra: se encuentra, se elabora o es equipo inicial)",
+      "coste_oro": "precio en Monedas de Oro (null si no se vende)",
+      "ataque_dados": "dados de combate de ataque que da el arma",
+      "defensa_dados": "dados de defensa EXTRA que da la armadura",
+      "alcance": "cuerpo_a_cuerpo | distancia | arrojadiza",
+      "ataca_en_diagonal / arrojadiza / se_pierde_al_usar / no_adyacente / municion_ilimitada / dos_manos": "propiedades del arma (bool)",
+      "dados_movimiento_max": "tope de dados rojos de movimiento mientras se lleva (Coraza)",
+      "clases_excluidas / clases_exclusivas": "quién NO puede / SOLO puede usarlo (mago, elfa, enano…)",
+      "usable_por_monje": "el Monje solo puede empuñar Dagas, Ballestas, Hachas de Mano, Espadas Cortas y Bastones, sin armadura ni escudo",
+      "combinable_con / incompatible_con / parecido_a": "ids de equipo (el escudo no se combina con Hacha de Batalla ni Bastón)",
+      "uso": "permanente | una_vez | una_vez_por_mision | N_usos",
+      "momento": "cuándo se usa (cualquier_momento, antes_de_atacar…)",
+      "efectos": "etiquetas de efecto para el generador de misiones",
+      "bonus": "cifras del efecto (pc, pm, dados…) cuando la carta las da",
+      "texto_carta": "texto de la carta tal como lo lee la fuente (PDF con texto o transcripción de agy)",
+      "ambientacion": "frase de ambientación en cursiva (cartas de La Luna del Terror y La Maga del Espejo)",
+      "otras_cartas": "otras cartas que repiten este objeto (reimpresiones con otro nombre o expansión)",
+      "elabora / se_elabora_con": "reactivos → pociones que producen / pociones → reactivos que las producen (La Luna del Terror)",
+      "equipo_inicial_de": "ids de héroes de DesHero que empiezan con él (DESHERO RULES, sección 8)",
+      "nota_deshero": "cómo se aplica en DesHero",
+      "cantidad_en_caja": "copias que trae el mazo",
+      "expansion": "caja_base | retorno_senor_de_los_brujos | luna_del_terror | maga_del_espejo | mobiliario_2023 | picaro_heredero_elethorn | null (propia)",
+      "fiabilidad": "texto_pdf (texto extraído del PDF) | transcripcion_ia | transcripcion_ia_sin_revisar | documento_usuario",
+      "fuente / fuente_pdf / pagina_pdf": "de dónde sale cada dato",
+      "w,h / miniatura / miniatura_estado / miniatura_receta": "como en el resto de catálogos (el equipo no ocupa casillas: w,h = null)",
+      "juegos": "(opcional) lista de juegos para los que vale la entrada: deshero | herodes; si falta o va vacia vale para los dos"
+    },
+    "pendiente": [
+      "Confirmar con las cartas físicas el equipo de la caja base (el PDF «sMigol 2022» es una reproducción fan de las cartas oficiales).",
+      "Equipo y mercancías propias del usuario (pedirlas de una en una).",
+      "Equipo de las expansiones aún sin catalogar: Monje (no trae equipo), Caballero, Elfo, Arquero…",
+      "Miniaturas de las 4 entradas nuevas del tajo 10 y de las 8 piezas de equipo inicial de DesHero.",
+      "N4 (03/11/2026): la Lanza (Tormento, misión 9) no tiene perfil en el libro ni carta; el «Hacha» del Horror Congelado (misión 3) se asignó por equivalencia al Hacha Enana (sin confirmar). Miniaturas de las 9 entradas nuevas pendientes (Varita y Estoque son las armas iniciales de Bruja y Bardo)."
+    ],
+    "historial": [
+      {
+        "version": 1,
+        "fecha": "2026-10-13",
+        "cambio": "Catálogo nuevo (tajo 3): Armería, Tienda del Alquimista, equipo de expansiones y equipo inicial de DesHero."
+      },
+      {
+        "version": 2,
+        "fecha": "2026-10-13",
+        "cambio": "Tajo 10: 4 entradas nuevas (Brazales de cuero y de lobo de Neef Online, Cota de Malla Elfica Magica de La Maga del Espejo, Pocion de Curacion Mayor de La Compania Tenebrosa). Campos opcionales nuevos: alias, aparece_en, usos_en_historias, cifras. Ningun campo renombrado ni eliminado."
+      },
+      {
+        "version": 3,
+        "fecha": "2026-11-03",
+        "cambio": "Tajo N4: +9 entradas (4 pociones de la tienda del Horror Congelado, solo para el Barbaro o con otra redaccion que las de La Luna del Terror, Pocion de Curacion y de Magia de la Profecia de Telor, Lanza sin perfil, Varita de la Bruja y Estoque del Bardo, las armas iniciales de las hojas de personaje). equipo_inicial_de se amplia al final en Escudo y Espada Corta (Caballero y Caballera) y Daga (Druida): sus cartas coinciden con las existentes. Ningun campo renombrado ni eliminado."
+      },
+      {
+        "version": 4,
+        "fecha": "2026-11-05",
+        "cambio": "Tajos N4b y N4c (05/11/2026). N4b: miniaturas de 10 entradas de equipo (Varita, Estoque, Lanza, Escudo de Fenix, pociones de la tienda del Horror y de Telor), con el arte de las cartas del Horror Congelado y de Cartas Mythic/Extra (adaptada) y su miniatura_receta. N4c: +1 entrada (Escudo de Fenix, 150 monedas, de la Mision Online 0); Lanza recibe su perfil (2 dados, diagonal, arrojadiza, 300 monedas) y Brazales de cuero recibe alias «Brazaletes de la Llama», 550 monedas y su texto de carta (Cartas Extra, pack Mythic)."
+      },
+      {
+        "version": 4,
+        "fecha": "2026-11-05",
+        "cambio": "Tajo N6: reconciliacion determinista; 3 entradas modificadas."
+      },
+      {
+        "version": 5,
+        "fecha": "2026-12-08",
+        "cambio": "Tajo N11: El Despertar, La Horda del Ogro y Las Junglas de Delthrak; 5 fichas nuevas y 8 ampliadas. Se amplía el enum expansion con el_despertar, horda_del_ogro, junglas_de_delthrak."
+      }
+    ],
+    "ayuda_jugador": {
+      "id": {
+        "etiqueta": "Código interno",
+        "ayuda": "Nombre corto, sin espacios ni tildes, con el que la app reconoce esta pieza. No se puede repetir."
+      },
+      "nombre": {
+        "etiqueta": "Nombre en la carta",
+        "ayuda": "Es el nombre que verán los jugadores. Añade la expansión entre paréntesis si hay otra pieza con el mismo nombre."
+      },
+      "categoria": {
+        "etiqueta": "Tipo de equipo",
+        "ayuda": "Indica qué clase de pieza es para agruparla y mostrarla junto a otras parecidas.",
+        "opciones": {
+          "arma": "Arma",
+          "armadura": "Armadura",
+          "herramienta": "Herramienta",
+          "objeto": "Objeto",
+          "pocion": "Poción",
+          "reactivo": "Reactivo"
+        }
+      },
+      "expansion": {
+        "etiqueta": "Expansión de origen",
+        "ayuda": "Señala la caja o expansión a la que pertenece la pieza. Sirve para preparar partidas con el material disponible.",
+        "opciones": {
+          "caja_base": "Caja base",
+          "retorno_senor_de_los_brujos": "El Retorno del Señor de los Brujos",
+          "maga_del_espejo": "La Maga del Espejo",
+          "luna_del_terror": "La Luna del Terror",
+          "monje": "El Monje",
+          "mobiliario_2023": "Mobiliario de 2023",
+          "neef_isla": "Aventuras de la isla",
+          "neef_online": "Aventuras en línea",
+          "compania_tenebrosa": "La Compañía Tenebrosa",
+          "empires_last_gleaming": "El Último Destello del Imperio",
+          "somos_o_no_somos": "Somos o no somos",
+          "poltergeist": "Poltergeist",
+          "horror_congelado": "El Horror Congelado",
+          "torre_de_kellar": "La Torre de Kellar",
+          "profecia_de_telor": "La Profecía de Telor",
+          "tormento_reina_espiritus": "El Tormento de la Reina de los Espíritus",
+          "cripta_oscuridad_perpetua": "La Cripta de la Oscuridad Perpetua",
+          "misiones_online": "Misiones en línea",
+          "picaro_heredero_elethorn": "El Pícaro, heredero de Elethorn",
+          "neef_compania_tenebrosa": "La Compañía Tenebrosa (Neef)",
+          "el_despertar": "El Despertar",
+          "horda_del_ogro": "La Horda del Ogro",
+          "junglas_de_delthrak": "Las Junglas de Delthrak"
+        }
+      },
+      "origen": {
+        "etiqueta": "Juego de origen",
+        "ayuda": "Indica de qué juego procede la pieza. Ayuda a distinguir material de HeroQuest y de otros juegos.",
+        "opciones": {"propia": "Creación propia", "heroquest": "HeroQuest", "descent": "Descent", "mezo": "Mezo", "fan": "De aficionados"}
+      },
+      "texto_carta": {
+        "etiqueta": "Reglas de la carta",
+        "ayuda": "Copia lo que dice la carta sobre su uso y sus efectos. Es el texto que consultarán los jugadores durante la partida."
+      },
+      "alias": {
+        "etiqueta": "Otros nombres",
+        "ayuda": "Añade nombres alternativos con los que también se conoce la pieza. Así será más fácil encontrarla aunque una misión la llame de otra forma."
+      },
+      "aparece_en": {
+        "etiqueta": "Misiones donde aparece",
+        "ayuda": "Indica las campañas o misiones en las que sale esta pieza. Sirve para saber cuándo puede formar parte de una aventura."
+      },
+      "arrojadiza": {
+        "etiqueta": "Se puede lanzar",
+        "ayuda": "Marca si el arma se puede arrojar para atacar a distancia. Su uso exacto sigue lo escrito en la carta."
+      },
+      "ataca_en_diagonal": {
+        "etiqueta": "Ataque en diagonal",
+        "ayuda": "Marca si el arma permite atacar a un enemigo situado en una casilla diagonal."
+      },
+      "ataque_dados": {
+        "etiqueta": "Dados de ataque",
+        "ayuda": "Indica cuántos dados de combate se lanzan al atacar con esta arma."
+      },
+      "bonus": {
+        "etiqueta": "Mejoras que concede",
+        "ayuda": "Reúne las cantidades de sus efectos, como puntos de cuerpo curados o dados adicionales. Estas mejoras se aplican como indique la carta."
+      },
+      "cantidad_en_caja": {
+        "etiqueta": "Copias en la caja",
+        "ayuda": "Indica cuántas copias de esta carta incluye la caja o el mazo. Ayuda a preparar el material disponible."
+      },
+      "cifras": {
+        "etiqueta": "Cantidades de la regla",
+        "ayuda": "Reúne las cantidades mencionadas por la pieza, como dados, puntos u oro. Sirven para aplicar sus reglas durante la partida."
+      },
+      "clases_excluidas": {
+        "etiqueta": "Héroes que no pueden usarlo",
+        "ayuda": "Indica qué clases de héroe tienen prohibido usar esta pieza, como el Mago en algunas armaduras."
+      },
+      "clases_exclusivas": {
+        "etiqueta": "Héroes que pueden usarlo",
+        "ayuda": "Indica las únicas clases de héroe que pueden usar esta pieza. Las demás no podrán equipársela."
+      },
+      "combinable_con": {
+        "etiqueta": "Equipo que admite",
+        "ayuda": "Indica qué otras piezas se pueden llevar a la vez que esta. Por ejemplo, unos brazaletes pueden combinarse con yelmo y escudo."
+      },
+      "coste_oro": {
+        "etiqueta": "Precio en oro",
+        "ayuda": "Indica cuántas monedas de oro cuesta comprar la pieza. Si no está a la venta, se deja sin completar."
+      },
+      "dados_movimiento_max": {
+        "etiqueta": "Máximo de dados de movimiento",
+        "ayuda": "Indica el máximo de dados rojos de movimiento que puede lanzar el héroe mientras lleva esta pieza."
+      },
+      "defensa_dados": {
+        "etiqueta": "Dados extra de defensa",
+        "ayuda": "Indica cuántos dados de combate adicionales lanza el héroe al defenderse mientras lleva esta armadura."
+      },
+      "dos_manos": {
+        "etiqueta": "Necesita las dos manos",
+        "ayuda": "Marca si el arma ocupa ambas manos al usarse. Esto puede impedir llevar a la vez piezas como un escudo."
+      },
+      "efectos": {
+        "etiqueta": "Efectos de juego",
+        "ayuda": "Resume qué consigue la pieza, como mejorar la defensa. La app lo usa al preparar misiones adecuadas."
+      },
+      "elabora": {
+        "etiqueta": "Pociones que permite crear",
+        "ayuda": "Indica qué pociones se pueden preparar con este reactivo en La Luna del Terror."
+      },
+      "elaborada": {
+        "etiqueta": "Creada con reactivos",
+        "ayuda": "Marca si la poción se obtiene al mezclar reactivos. Ayuda a distinguirla de las pociones conseguidas de otra forma."
+      },
+      "equipo_inicial_de": {
+        "etiqueta": "Héroes que empiezan con él",
+        "ayuda": "Indica qué héroes comienzan sus aventuras llevando esta pieza como parte de su equipo inicial."
+      },
+      "incompatible_con": {
+        "etiqueta": "Equipo incompatible",
+        "ayuda": "Indica qué piezas no se pueden llevar o usar a la vez que esta. Por ejemplo, un escudo no se combina con ciertas armas."
+      },
+      "juegos": {
+        "etiqueta": "Juegos compatibles",
+        "ayuda": "Elige en qué juegos se puede usar esta pieza. Si no eliges ninguno, estará disponible en ambos.",
+        "opciones": {
+          "deshero": "DesHero",
+          "herodes": "Herodes"
+        }
+      },
+      "municion_ilimitada": {
+        "etiqueta": "Munición sin límite",
+        "ayuda": "Marca si el arma puede dispararse sin gastar munición. Podrá volver a usarse según indiquen sus reglas."
+      },
+      "no_adyacente": {
+        "etiqueta": "Solo ataca a distancia",
+        "ayuda": "Marca si el arma no puede atacar a enemigos de una casilla contigua. Se usa contra objetivos más alejados."
+      },
+      "otras_cartas": {
+        "etiqueta": "Versiones en otras cartas",
+        "ayuda": "Reúne las cartas que representan la misma pieza en otra expansión o con otro nombre, junto con su texto, precio y notas."
+      },
+      "parecido_a": {
+        "etiqueta": "Equipo parecido",
+        "ayuda": "Indica otras piezas similares para poder compararlas al elegir equipo. No significa que tengan exactamente las mismas reglas."
+      },
+      "se_elabora_con": {
+        "etiqueta": "Reactivos necesarios",
+        "ayuda": "Indica qué reactivos hacen falta para preparar esta poción en La Luna del Terror."
+      },
+      "se_pierde_al_usar": {
+        "etiqueta": "Se gasta al usarlo",
+        "ayuda": "Marca si la pieza desaparece del equipo después de utilizarla una vez, como ocurre con ciertos objetos arrojados."
+      },
+      "sistemas": {
+        "etiqueta": "Reglas compatibles",
+        "ayuda": "Indica con qué conjuntos de reglas puede usarse la pieza. Sirve para mostrarla solo en las partidas adecuadas."
+      },
+      "usable_por_monje": {
+        "etiqueta": "Permitido para el Monje",
+        "ayuda": "Marca si el Monje puede usar esta pieza. Este héroe solo empuña ciertas armas y no puede llevar armadura ni escudo."
+      },
+      "usos_en_historias": {
+        "etiqueta": "Papel en las misiones",
+        "ayuda": "Describe cómo aparece la pieza en cada misión: qué nombre recibe, dónde se encuentra, qué hace y qué notas aclaran su uso."
+      },
+      "usos_maximos": {
+        "etiqueta": "Número máximo de usos",
+        "ayuda": "Indica cuántas veces puede utilizarse la pieza antes de agotarse. Si no tiene límite, se deja sin completar."
+      },
+      "destinatarios": {
+        "etiqueta": "Para quién",
+        "ayuda": "Quién puede usarlo: los héroes, los aliados que mueve la mesa o los monstruos. Si no marcas nada, se usa lo habitual para este tipo.",
+        "opciones": {
+          "heroe": "Los héroes",
+          "pnj": "Los aliados (personajes que no juega nadie)",
+          "monstruo": "Los monstruos"
+        }
+      }
+    },
+    "destinatarios_por_defecto": {
+      "segun": null,
+      "valores": {},
+      "resto": [
+        "heroe",
+        "pnj"
+      ]
+    }
+  },
+  "entradas": [
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/brazaletes.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 550,
+      "ataque_dados": null,
+      "defensa_dados": 1,
+      "expansion": "caja_base",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "brazaletes",
+      "nombre": "Brazaletes",
+      "texto_carta": "Armadura: Estos Brazaletes de cuero reforzado te otorgan 1 Dado de Defensa adicional. Pueden combinarse con el Yelmo y/o el Escudo.",
+      "etiqueta_carta": "Armadura",
+      "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+      "pagina_pdf": 17,
+      "fiabilidad": "texto_pdf",
+      "categoria": "armadura",
+      "pieza": "brazos",
+      "cantidad_en_caja": 1,
+      "combinable_con": [
+        "yelmo",
+        "escudo"
+      ],
+      "usable_por_monje": false,
+      "efectos": [
+        "defensa_extra"
+      ],
+      "cantidad": 1,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_brazaletes.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/hacha_batalla.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 450,
+      "ataque_dados": 4,
+      "defensa_dados": null,
+      "expansion": "caja_base",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "hacha_batalla",
+      "nombre": "Hacha de Batalla",
+      "texto_carta": "Arma: Esta pesada Hacha de doble filo te otorga una Fuerza de Ataque de 4 Dados de Combate. No puedes utilizar un Escudo cuando lleves esta Arma. No puede ser utilizada por el Mago.",
+      "etiqueta_carta": "Arma",
+      "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+      "pagina_pdf": 17,
+      "fiabilidad": "texto_pdf",
+      "categoria": "arma",
+      "cantidad_en_caja": 2,
+      "alcance": "cuerpo_a_cuerpo",
+      "dos_manos": true,
+      "clases_excluidas": [
+        "mago"
+      ],
+      "incompatible_con": [
+        "escudo"
+      ],
+      "usable_por_monje": false,
+      "efectos": [
+        "no_escudo"
+      ],
+      "cantidad": 2,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_hacha_batalla_ajustada.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración aportada por el usuario (carpeta 10_imagenes, 21/11/2026)"
+      },
+      "aparece_en": [
+        "camp_hq_cripta_oscuridad_perpetua",
+        "cripta_m04_la_mina_perdida_de_tyjit_shaleaxe",
+        "camp_hq_junglas_de_delthrak",
+        "despertar_m07_la_tumba_del_rey_del_fuego",
+        "junglas_m02_puesto_de_vigilancia_de_durlan"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/escudo.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 150,
+      "ataque_dados": null,
+      "defensa_dados": 1,
+      "expansion": "caja_base",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "escudo",
+      "nombre": "Escudo",
+      "texto_carta": "Armadura: Esta Armadura te otorga 1 Dado de Defensa adicional. No puede ser combinada con el Hacha de Batalla ni con el Bastón. No puede ser utilizada por el Mago.",
+      "etiqueta_carta": "Armadura",
+      "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+      "pagina_pdf": 17,
+      "fiabilidad": "texto_pdf",
+      "categoria": "armadura",
+      "pieza": "escudo",
+      "cantidad_en_caja": 3,
+      "clases_excluidas": [
+        "mago"
+      ],
+      "incompatible_con": [
+        "hacha_batalla",
+        "baston"
+      ],
+      "usable_por_monje": false,
+      "efectos": [
+        "defensa_extra"
+      ],
+      "equipo_inicial_de": [
+        "brynn",
+        "caballero",
+        "caballera"
+      ],
+      "cantidad": 3,
+      "nota_deshero": "En DesHero, el «Escudo pequeño» de Brynn (+1 dado de defensa al usarlo) se trata como este escudo.",
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_escudo.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "aparece_en": [
+        "camp_hq_horror_congelado",
+        "camp_hq_tormento_reina_espiritus",
+        "horror_m01_el_paso_de_xanon",
+        "tormento_m03_la_tumba_de_nelath",
+        "camp_hq_junglas_de_delthrak"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/yelmo.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 125,
+      "ataque_dados": null,
+      "defensa_dados": 1,
+      "expansion": "caja_base",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "yelmo",
+      "nombre": "Yelmo",
+      "texto_carta": "Armadura: Este Casco te otorga 1 Dado de Defensa adicional. No puede ser utilizada por el Mago.",
+      "etiqueta_carta": "Armadura",
+      "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+      "pagina_pdf": 17,
+      "fiabilidad": "texto_pdf",
+      "categoria": "armadura",
+      "pieza": "casco",
+      "cantidad_en_caja": 3,
+      "clases_excluidas": [
+        "mago"
+      ],
+      "usable_por_monje": false,
+      "efectos": [
+        "defensa_extra"
+      ],
+      "cantidad": 3,
+      "otras_cartas": [
+        {
+          "nombre_en_carta": "Yelmo",
+          "expansion": "luna_del_terror",
+          "texto_carta": "Armadura: Este casco metálico protector te otorga 1 Dado de Defensa adicional. El mago no puede usarlo.",
+          "coste_oro": 125,
+          "nota": "Misma carta de equipo reimpresa en La Luna del Terror."
+        }
+      ],
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_yelmo.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "aparece_en": [
+        "camp_hq_horror_congelado",
+        "horror_m03_el_rescate"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/agua_bendita.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 400,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "caja_base",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "agua_bendita",
+      "nombre": "Agua Bendita",
+      "texto_carta": "Puedes utilizar el Agua Bendita en lugar de atacar. Mata a cualquier Muerto Viviente (Esqueletos, Zombies o Momias). La Carta se descarta después de utilizarse.",
+      "etiqueta_carta": null,
+      "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+      "pagina_pdf": 19,
+      "fiabilidad": "texto_pdf",
+      "categoria": "objeto",
+      "cantidad_en_caja": 1,
+      "uso": "una_vez",
+      "sustituye_al_ataque": true,
+      "se_pierde_al_usar": true,
+      "usable_por_monje": true,
+      "efectos": [
+        "mata_muertos_vivientes",
+        "consumible"
+      ],
+      "cantidad": 1,
+      "se_elabora_con": [
+        "planta_sagrada_luna"
+      ],
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_agua_bendita.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "aparece_en": [
+        "camp_hq_cripta_oscuridad_perpetua",
+        "camp_hq_profecia_de_telor",
+        "cripta_m07_salas_de_la_perdicion",
+        "online_m06_terror_en_el_horizonte",
+        "telor_m13_la_llama_de_zargon",
+        "camp_hq_junglas_de_delthrak"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/hacha_enana.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 200,
+      "ataque_dados": 2,
+      "defensa_dados": null,
+      "expansion": "caja_base",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "hacha_enana",
+      "nombre": "Hacha Enana",
+      "texto_carta": "Arma: Esta Hacha de mano te otorga 2 Dados de Combate en el Ataque. Puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada.",
+      "etiqueta_carta": "Arma",
+      "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+      "pagina_pdf": 19,
+      "fiabilidad": "texto_pdf",
+      "categoria": "arma",
+      "cantidad_en_caja": 1,
+      "alcance": "arrojadiza",
+      "arrojadiza": true,
+      "se_pierde_al_usar": true,
+      "usable_por_monje": true,
+      "efectos": [
+        "arrojadiza"
+      ],
+      "cantidad": 1,
+      "otras_cartas": [
+        {
+          "nombre_en_carta": "Hacha de Mano",
+          "expansion": "luna_del_terror",
+          "texto_carta": "Arma: Cuando uses esta Arma, tira 2 Dados de Ataque. También se puede lanzar a cualquier Monstruo que tengas en tu Línea de Visión, pero se pierde al lanzarla. El Mago no puede usarla.",
+          "coste_oro": 200,
+          "nota": "Carta de La Luna del Terror con otro nombre: «Hacha de Mano» (2 dados de ataque, arrojadiza, se pierde al lanzarla, el Mago no puede usarla). Mismo efecto que el «Hacha Enana» de la caja base."
+        }
+      ],
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_hacha_enana.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "alias": [
+        "Hacha",
+        "Hacha de mano"
+      ],
+      "aparece_en": [
+        "horror_m03_el_rescate",
+        "tormento_m09_el_exilio_del_sabio",
+        "camp_hq_horror_congelado",
+        "camp_hq_tormento_reina_espiritus"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "Hacha",
+          "mision": "M03",
+          "que_es": "Arma que el Bárbaro puede encontrar en un estante de armas durante su misión de rescate en solitario.",
+          "efecto": "desconocido",
+          "donde": "Misión 3 (El Rescate), Habitación A, en el Estante de Armas.",
+          "paginas": "p11",
+          "nota_equivalencia": "El libro dice «un Hacha» y remite a la Armería; la carta Hacha Enana se llama a sí misma «Hacha de mano». Equivalencia propuesta, sin confirmar (la otra hacha de la Armería es el Hacha de Batalla)."
+        },
+        {
+          "nombre": "Hacha de mano",
+          "mision": "M09",
+          "que_es": "Arma de combate del equipo básico de la armería que los héroes pueden encontrar al registrar el arsenal orco.",
+          "efecto": "desconocido",
+          "donde": "Misión 9 (El Exilio del Sabio), sala B (arsenal orco), al buscar tesoros por primera vez.",
+          "paginas": "p13",
+          "nota_equivalencia": "La carta Hacha Enana dice «Esta Hacha de mano…» y La Luna del Terror imprime la misma carta como «Hacha de Mano»."
+        }
+      ],
+      "equivalencias_sin_confirmar": [
+        "Hacha"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/daga.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 25,
+      "ataque_dados": 1,
+      "defensa_dados": null,
+      "expansion": "caja_base",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "daga",
+      "nombre": "Daga",
+      "texto_carta": "Arma: Este afilado cuchillo otorga una Fuerza de Ataque de 1 Dado de Combate. Una Daga También puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada.",
+      "etiqueta_carta": "Arma",
+      "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+      "pagina_pdf": 19,
+      "fiabilidad": "texto_pdf",
+      "categoria": "arma",
+      "cantidad_en_caja": 1,
+      "alcance": "arrojadiza",
+      "arrojadiza": true,
+      "se_pierde_al_usar": true,
+      "usable_por_monje": true,
+      "efectos": [
+        "arrojadiza"
+      ],
+      "equipo_inicial_de": [
+        "vaerix",
+        "druida",
+        "mago"
+      ],
+      "cantidad": 1,
+      "nota_deshero": "En DesHero, Vaerix empieza con una daga.",
+      "otras_cartas": [
+        {
+          "nombre_en_carta": "Daga",
+          "expansion": "picaro_heredero_elethorn",
+          "texto_carta": "Arma: Este afilado cuchillo te otorga una Fuerza de Ataque de 1 Dado de Combate. Una Daga también puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada.",
+          "coste_oro": 25,
+          "nota": "Carta de Daga que viene con el Pícaro."
+        },
+        {
+          "nombre_en_carta": "Daga",
+          "expansion": "picaro_heredero_elethorn",
+          "texto_carta": "Arma: Este afilado cuchillo te otorga una Fuerza de Ataque de 1 Dado de Combate. Una Daga también puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada.",
+          "coste_oro": 25,
+          "nota": "Carta de Daga que viene con el Pícaro."
+        }
+      ],
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_daga.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/espada_ancha.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 250,
+      "ataque_dados": 3,
+      "defensa_dados": null,
+      "expansion": "caja_base",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "espada_ancha",
+      "nombre": "Espada Ancha",
+      "texto_carta": "Arma: Esta Espada te Otorga una Fuerza de Ataque de 3 Dados de Combate. No puede ser utilizada por el Mago.",
+      "etiqueta_carta": "Arma",
+      "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+      "pagina_pdf": 19,
+      "fiabilidad": "texto_pdf",
+      "categoria": "arma",
+      "cantidad_en_caja": 1,
+      "alcance": "cuerpo_a_cuerpo",
+      "clases_excluidas": [
+        "mago"
+      ],
+      "usable_por_monje": false,
+      "cantidad": 1,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_espada_ancha.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "equipo_inicial_de": [
+        "barbaro",
+        "barbara"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/ballesta.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 350,
+      "ataque_dados": 3,
+      "defensa_dados": null,
+      "expansion": "caja_base",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "ballesta",
+      "nombre": "Ballesta",
+      "texto_carta": "Arma: Esta Arma de largo alcance te da una Fuerza de Ataque de 3 Dados de Combate. Puedes disparar a cualquier Monstruo que puedas ver. Sin embargo, no puedes disparar a un Monstruo que esté adyacente a tí. Tienes un suministro ilimitado de flechas. No puede ser utilizada por el Mago.",
+      "etiqueta_carta": "Arma",
+      "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+      "pagina_pdf": 19,
+      "fiabilidad": "texto_pdf",
+      "categoria": "arma",
+      "cantidad_en_caja": 2,
+      "alcance": "distancia",
+      "no_adyacente": true,
+      "municion_ilimitada": true,
+      "clases_excluidas": [
+        "mago"
+      ],
+      "usable_por_monje": true,
+      "efectos": [
+        "distancia",
+        "no_adyacente"
+      ],
+      "cantidad": 2,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_ballesta_ajustada.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración aportada por el usuario (carpeta 10_imagenes, 21/11/2026)"
+      },
+      "aparece_en": [
+        "camp_hq_cripta_oscuridad_perpetua",
+        "camp_hq_horror_congelado",
+        "camp_hq_profecia_de_telor",
+        "camp_hq_tormento_reina_espiritus",
+        "camp_hq_torre_de_kellar",
+        "cripta_m02_la_fuga",
+        "horror_m01_el_paso_de_xanon",
+        "horror_m06_el_camino_congelado",
+        "kellar_m06_la_gran_ciudadela",
+        "telor_m12_el_resurgir_de_fellmarak",
+        "tormento_m05_el_heroe_infiltrado",
+        "camp_hq_junglas_de_delthrak",
+        "despertar_m08_los_tesoros_del_rey_forgrin",
+        "despertar_m09_el_sonido_del_cuerno_de_los_forjados",
+        "junglas_m02_puesto_de_vigilancia_de_durlan"
+      ],
+      "alias": [
+        "Ballesta de Abraxus"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/cota_malla.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 500,
+      "ataque_dados": null,
+      "defensa_dados": 1,
+      "expansion": "caja_base",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "cota_malla",
+      "nombre": "Cota de Malla",
+      "texto_carta": "Armadura: Esta Armadura ligera te otorga 1 Dado de Defensa adicional. Puede combinarse con el Yelmo y/o el Escudo. No puede ser utilizada por el Mago.",
+      "etiqueta_carta": "Armadura",
+      "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+      "pagina_pdf": 19,
+      "fiabilidad": "texto_pdf",
+      "categoria": "armadura",
+      "pieza": "cuerpo",
+      "cantidad_en_caja": 1,
+      "clases_excluidas": [
+        "mago"
+      ],
+      "combinable_con": [
+        "yelmo",
+        "escudo"
+      ],
+      "usable_por_monje": false,
+      "efectos": [
+        "defensa_extra"
+      ],
+      "cantidad": 1,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_cota_malla.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "aparece_en": [
+        "camp_hq_junglas_de_delthrak",
+        "horda_m07_pasillos_tumultuosos"
+      ],
+      "alias": [
+        "Cota de Malla color rojo sangre"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/espada_larga.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 350,
+      "ataque_dados": 3,
+      "defensa_dados": null,
+      "expansion": "caja_base",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "espada_larga",
+      "nombre": "Espada Larga",
+      "texto_carta": "Arma: Esta Espada otorga una Fuerza de Ataque de 3 Dados de Combate. Debido a su longitud, te permite atacar en diagonal. No puede ser utilizada por el Mago.",
+      "etiqueta_carta": "Arma",
+      "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+      "pagina_pdf": 19,
+      "fiabilidad": "texto_pdf",
+      "categoria": "arma",
+      "cantidad_en_caja": 2,
+      "alcance": "cuerpo_a_cuerpo",
+      "ataca_en_diagonal": true,
+      "clases_excluidas": [
+        "mago"
+      ],
+      "usable_por_monje": false,
+      "efectos": [
+        "diagonal"
+      ],
+      "equipo_inicial_de": [
+        "brynn"
+      ],
+      "cantidad": 2,
+      "nota_deshero": "En DesHero, la «Espada larga (cuerpo a cuerpo)» de Brynn se trata como esta arma (el documento DesHero no da dados al equipo inicial: manda la carta del héroe).",
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_espada_larga_ajustada.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración aportada por el usuario (carpeta 10_imagenes, 21/11/2026)"
+      },
+      "aparece_en": [
+        "camp_hq_horror_congelado",
+        "camp_hq_tormento_reina_espiritus",
+        "horror_m01_el_paso_de_xanon",
+        "horror_m06_el_camino_congelado",
+        "online_m06_terror_en_el_horizonte",
+        "tormento_m03_la_tumba_de_nelath",
+        "camp_hq_junglas_de_delthrak"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/conjunto_herramientas.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 250,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "caja_base",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "conjunto_herramientas",
+      "nombre": "Conjunto de Herramientas",
+      "texto_carta": "Desactiva Trampas: Este Conjunto de Herramientas te otorga un 50% de probabilidad de desactivar cualquier Trampa que haya sido encontrada, siempre que no haya sido activada. (Mira \"Acción 6: Desactivar Trampas\" en el Libro de Reglas).",
+      "etiqueta_carta": null,
+      "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+      "pagina_pdf": 21,
+      "fiabilidad": "texto_pdf",
+      "categoria": "herramienta",
+      "cantidad_en_caja": 1,
+      "usable_por_monje": true,
+      "efectos": [
+        "desactivar_trampas_50"
+      ],
+      "probabilidad_desactivar_trampa": 0.5,
+      "cantidad": 1,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_conjunto_herramientas.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/baston.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 100,
+      "ataque_dados": 1,
+      "defensa_dados": null,
+      "expansion": "caja_base",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "baston",
+      "nombre": "Bastón",
+      "texto_carta": "Arma: Este largo y robusto Bastón de madera te otorga una Fuerza de Ataque de 1 Dado de Combate. Debido a su longitud, el Bastón te permite atacar en diagonal. No puedes utilizar un Escudo cuando lleves este Arma.",
+      "etiqueta_carta": "Arma",
+      "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+      "pagina_pdf": 21,
+      "fiabilidad": "texto_pdf",
+      "categoria": "arma",
+      "cantidad_en_caja": 1,
+      "alcance": "cuerpo_a_cuerpo",
+      "ataca_en_diagonal": true,
+      "incompatible_con": [
+        "escudo"
+      ],
+      "usable_por_monje": true,
+      "efectos": [
+        "diagonal",
+        "no_escudo"
+      ],
+      "equipo_inicial_de": [
+        "syrus"
+      ],
+      "cantidad": 1,
+      "nota_deshero": "En DesHero, Syrus empieza con un bastón.",
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_baston_ajustada.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración aportada por el usuario (carpeta 10_imagenes, 21/11/2026)"
+      },
+      "aparece_en": [
+        "online_m07_el_regreso_de_la_reina_bruja"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/espada_corta.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 150,
+      "ataque_dados": 2,
+      "defensa_dados": null,
+      "expansion": "caja_base",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "espada_corta",
+      "nombre": "Espada Corta",
+      "texto_carta": "Arma: Esta Espada te otorga la Fuerza de Ataque de 2 Dados de Combate. No puede ser utilizada por el Mago.",
+      "etiqueta_carta": "Arma",
+      "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+      "pagina_pdf": 21,
+      "fiabilidad": "texto_pdf",
+      "categoria": "arma",
+      "cantidad_en_caja": 1,
+      "alcance": "cuerpo_a_cuerpo",
+      "clases_excluidas": [
+        "mago"
+      ],
+      "usable_por_monje": true,
+      "equipo_inicial_de": [
+        "galaden",
+        "caballero",
+        "caballera",
+        "enano",
+        "elfa"
+      ],
+      "cantidad": 1,
+      "nota_deshero": "En DesHero, Galaden elige al inicio «arco o espada corta».",
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_espada_corta_ajustada.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración aportada por el usuario (carpeta 10_imagenes, 21/11/2026)"
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_velocidad.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 200,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "caja_base",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_velocidad",
+      "nombre": "Poción de Velocidad",
+      "texto_carta": "Puedes beber esta Poción en cualquier momento. Te permite tirar el doble de Dados la Próxima vez que te muevas. La Carta se descarta tras ser utilizada.",
+      "etiqueta_carta": null,
+      "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+      "pagina_pdf": 21,
+      "fiabilidad": "texto_pdf",
+      "categoria": "pocion",
+      "cantidad_en_caja": 1,
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "se_pierde_al_usar": true,
+      "usable_por_monje": true,
+      "efectos": [
+        "doble_dados_movimiento",
+        "consumible"
+      ],
+      "cantidad": 1,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_velocidad.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "aparece_en": [
+        "camp_hq_cripta_oscuridad_perpetua",
+        "cripta_m01_la_taberna_la_rata_y_la_vela"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/coraza.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 850,
+      "ataque_dados": null,
+      "defensa_dados": 2,
+      "expansion": "caja_base",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "coraza",
+      "nombre": "Coraza",
+      "texto_carta": "Armadura: Esta pesada Armadura de metal te otorga 2 Dados de Defensa adicionales. Sin embargo, al ser tan pesada, solo puedes tirar 1 Dado Rojo de Movimiento mientras la llevas puesta. Puede combinarse con el Yelmo y/o el Escudo. No puede ser utilizada por el Mago.",
+      "etiqueta_carta": "Armadura",
+      "fuente": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+      "pagina_pdf": 21,
+      "fiabilidad": "texto_pdf",
+      "categoria": "armadura",
+      "pieza": "cuerpo",
+      "cantidad_en_caja": 1,
+      "dados_movimiento_max": 1,
+      "clases_excluidas": [
+        "mago"
+      ],
+      "combinable_con": [
+        "yelmo",
+        "escudo"
+      ],
+      "usable_por_monje": false,
+      "efectos": [
+        "defensa_extra",
+        "movimiento_limitado"
+      ],
+      "cantidad": 1,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_coraza.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "aparece_en": [
+        "camp_hq_horror_congelado",
+        "horror_m06_el_camino_congelado",
+        "despertar_m08_los_tesoros_del_rey_forgrin"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/antidoto_venenos.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 300,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "retorno_senor_de_los_brujos",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "antidoto_venenos",
+      "nombre": "Antídoto contra Venenos",
+      "texto_carta": "Este brebaje burbujeante tiene un sabor asqueroso, pero cura hasta 2 Puntos de Daño Corporal causado por Agujas o Dardos venenosos.",
+      "cantidad_en_caja": null,
+      "fuente": "Cartas Exp El Retorno del Senor de los Brujos (sMigol 2022), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.2 - El Retorno Del Señor De Los Brujos - Cartas.pdf",
+      "pagina_pdf": 3,
+      "fiabilidad": "texto_pdf",
+      "usable_por_monje": true,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "cura_veneno",
+        "consumible"
+      ],
+      "bonus": {
+        "pc_curados_veneno": 2
+      },
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_antidoto_venenos.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "alias": [
+        "Antídoto de Veneno"
+      ],
+      "aparece_en": [
+        "camp_hq_cripta_oscuridad_perpetua",
+        "camp_hq_tormento_reina_espiritus",
+        "camp_hq_torre_de_kellar"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "Antídoto Contra Venenos",
+          "que_es": "Brebaje burbujeante de la tienda del alquimista que sana el daño provocado por trampas de agujas o dardos con veneno.",
+          "efecto": "Este brebaje burbujeante tiene un sabor asqueroso, pero cura hasta 2 Puntos de Daño Corporal causado por Agujas o Dardos venenosos. Coste: 300 monedas de oro.",
+          "donde": "Tienda del Alquimista (página 2), disponible entre misiones",
+          "cifras": {
+            "curacion_veneno_puntos_corporales": 2,
+            "precio_oro": 300
+          },
+          "paginas": "p02",
+          "nota_equivalencia": "Reimpresión de la carta del Retorno (texto idéntico)."
+        },
+        {
+          "nombre": "Antídoto de Veneno",
+          "que_es": "Poción burbujeante disponible en la tienda del alquimista que cura hasta 2 Puntos de Cuerpo de daño causado exclusivamente por agujas o dardos venenosos.",
+          "efecto": "Este brebaje burbujeante tiene un sabor repugnante, pero cura hasta 2 Puntos de Cuerpo del daño causado únicamente por agujas o dardos venenosos. Coste: 300 monedas de oro. (Estas pociones sólo se pueden comprar entre misiones).",
+          "donde": "Tienda del Alquimista (entre misiones).",
+          "cifras": {
+            "precio_oro": 300,
+            "cura_puntos_cuerpo": 2
+          },
+          "paginas": "p02",
+          "nota_equivalencia": "Mismo precio (300) y mismo efecto; redactado distinto."
+        },
+        {
+          "nombre": "Antídoto de Veneno",
+          "que_es": "Brebaje medicinal de sabor repugnante disponible en la tienda del alquimista. Sana el daño físico sufrido específicamente a causa de trampas de agujas o dardos envenenados.",
+          "efecto": "Este brebaje burbujeante tiene un sabor repugnante, pero cura hasta 2 Puntos de Cuerpo del daño causado únicamente por agujas o dardos venenosos.",
+          "donde": "Tienda del alquimista (disponible para comprar entre misiones por 300 monedas de oro).",
+          "cifras": {
+            "precio_oro": 300,
+            "puntos_cuerpo_curados": 2
+          },
+          "paginas": "p02",
+          "nota_equivalencia": "Mismo precio (300) y mismo efecto; redactado distinto."
+        }
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_destreza.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 100,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "retorno_senor_de_los_brujos",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_destreza",
+      "nombre": "Poción de Destreza",
+      "texto_carta": "Este líquido espumoso añade 5 Casillas de movimiento a tu próxima tirada de Dados o garantiza que saltes un Foso con éxito. Si compras más de una de estas Pociones, solo puedes usar una Poción por turno.",
+      "cantidad_en_caja": null,
+      "fuente": "Cartas Exp El Retorno del Senor de los Brujos (sMigol 2022), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.2 - El Retorno Del Señor De Los Brujos - Cartas.pdf",
+      "pagina_pdf": 3,
+      "fiabilidad": "texto_pdf",
+      "usable_por_monje": true,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "movimiento_extra",
+        "salta_foso",
+        "consumible"
+      ],
+      "bonus": {
+        "casillas_movimiento_extra": 5
+      },
+      "limite_por_turno": 1,
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_destreza.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "alias": [],
+      "aparece_en": [
+        "camp_hq_cripta_oscuridad_perpetua",
+        "camp_hq_tormento_reina_espiritus",
+        "camp_hq_torre_de_kellar",
+        "cripta_m09_el_trono_del_caballero_de_la_muerte",
+        "tormento_m01_ruinas_de_la_fortaleza_del_wyvern_planta"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "Poción de Destreza",
+          "que_es": "Líquido espumoso de la tienda del alquimista que incrementa el movimiento o asegura superar fosos con éxito.",
+          "efecto": "Este líquido espumoso añade 5 Casillas de movimiento a tu próxima tirada de Dados o garantiza que saltes un Foso con éxito. Si compras más de una de estas Pociones, solo puedes usar una Poción por turno. Coste: 100 monedas de oro.",
+          "donde": "Tienda del Alquimista (página 2), disponible entre misiones",
+          "cifras": {
+            "casillas_movimiento": 5,
+            "precio_oro": 100,
+            "uso_por_turno": 1
+          },
+          "paginas": "p02",
+          "nota_equivalencia": "Reimpresión de la carta del Retorno (texto idéntico)."
+        },
+        {
+          "nombre": "Poción de Destreza",
+          "mision": "M01",
+          "que_es": "Poción chispeante de la tienda del alquimista que añade casillas de movimiento o asegura el éxito al saltar un foso; también se encuentra como tesoro en la misión 1.",
+          "efecto": "Este líquido chispeante añade 5 casillas de movimiento a tu próxima tirada de dados o garantiza un salto de un foso con éxito. Si compras más de una de estas pociones, sólo podrás usar una poción por turno. Coste: 100 monedas de oro. (Estas pociones sólo se pueden comprar entre misiones).",
+          "donde": "Tienda del Alquimista (entre misiones); también en la Misión 1 (Ruinas de la Fortaleza del Wyvern - Planta Baja), en el cofre de la habitación secreta E.",
+          "cifras": {
+            "precio_oro": 100,
+            "movimiento_adicional": 5,
+            "limite_uso_por_turno": 1
+          },
+          "paginas": "p02, p04",
+          "nota_equivalencia": "Mismo precio (100) y mismo efecto; redactado distinto."
+        },
+        {
+          "nombre": "Poción de Destreza",
+          "mision": "M09",
+          "que_es": "Elixir chispeante que incrementa la velocidad de desplazamiento o asegura el franqueo de un foso. Puede comprarse en la tienda o hallarse como tesoro en la mazmorra.",
+          "efecto": "Este líquido chispeante añade 5 casillas de movimiento a tu próxima tirada de dados o garantiza un salto de un foso con éxito. Si compras más de una de estas pociones, sólo podrás usar una poción por turno.",
+          "donde": "Tienda del alquimista (disponible entre misiones por 100 monedas de oro) y en la Misión 9 (El Trono del Caballero de la Muerte), en el cofre de la habitación B.",
+          "cifras": {
+            "precio_oro": 100,
+            "movimiento_extra_casillas": 5
+          },
+          "paginas": "p02, p12",
+          "nota_equivalencia": "Mismo precio (100) y mismo efecto; redactado distinto."
+        }
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_batalla.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 200,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "retorno_senor_de_los_brujos",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_batalla",
+      "nombre": "Poción de Batalla",
+      "texto_carta": "Si tienes una tirada de Dados de Ataque muy floja, puedes beber esta Poción de color rojo sangre. Te permite repetir la tirada de tus Dados de Ataque 1 vez.",
+      "cantidad_en_caja": null,
+      "fuente": "Cartas Exp El Retorno del Senor de los Brujos (sMigol 2022), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.2 - El Retorno Del Señor De Los Brujos - Cartas.pdf",
+      "pagina_pdf": 3,
+      "fiabilidad": "texto_pdf",
+      "usable_por_monje": true,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "repite_tirada_ataque",
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_batalla.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "alias": [],
+      "aparece_en": [
+        "camp_hq_cripta_oscuridad_perpetua",
+        "camp_hq_profecia_de_telor",
+        "camp_hq_tormento_reina_espiritus",
+        "camp_hq_torre_de_kellar"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "Poción de Batalla",
+          "que_es": "Poción de color rojo sangre comprable en la tienda del alquimista que permite repetir una tirada de dados de ataque.",
+          "efecto": "Si tienes una tirada de Dados de Ataque muy ﬂoja, puedes beber esta Poción de color rojo sangre. Te permite repetir la tirada de tus Dados de Ataque 1 vez. Coste: 200 monedas de oro.",
+          "donde": "Tienda del Alquimista (página 2), disponible entre misiones",
+          "cifras": {
+            "precio_oro": 200,
+            "repeticion_tirada_ataque": 1
+          },
+          "paginas": "p02",
+          "nota_equivalencia": "Reimpresión de la carta del Retorno (texto idéntico)."
+        },
+        {
+          "nombre": "Poción de Batalla",
+          "que_es": "Poción de color rojo sangre disponible en la tienda del alquimista que permite repetir una tirada de dados de ataque.",
+          "efecto": "Si tienes una tirada de Dados de Ataque muy débil, puedes beber esta Poción de color rojo sangre. Te permite repetir una vez esa tirada de Dados de Ataque",
+          "donde": "Tienda del Alquimista (página 2); se puede comprar entre misiones.",
+          "cifras": {
+            "precio_oro": 200
+          },
+          "paginas": "p02",
+          "nota_equivalencia": "Mismo precio (200) y mismo efecto; redactado distinto en la traducción del libro."
+        },
+        {
+          "nombre": "Poción de Batalla",
+          "mision": "M04",
+          "que_es": "Poción de color rojo sangre comprable en la tienda del alquimista o hallable en brebajes que permite repetir una tirada de dados de ataque.",
+          "efecto": "Si tienes una tirada de dados de ataque muy débil, puedes beber esta poción de color rojo sangre. Te permite repetir una vez esa tirada de dados de ataque. Coste: 200 monedas de oro. (Estas pociones sólo se pueden comprar entre misiones).",
+          "donde": "Tienda del Alquimista (entre misiones); también en la Misión 4 (Las Madrigueras de los Goblins), sala B (mesa de brebajes al sacar calavera en 1 dado blanco).",
+          "cifras": {
+            "precio_oro": 200
+          },
+          "paginas": "p02, p07-p08",
+          "nota_equivalencia": "Mismo precio (200) y mismo efecto; redactado distinto en la traducción del libro."
+        },
+        {
+          "nombre": "Poción de Batalla",
+          "que_es": "Poción de color rojo sangre que se adquiere en la tienda del alquimista entre misiones. Permite a un héroe repetir una tirada de ataque desfavorable en combate.",
+          "efecto": "Si tienes una tirada de dados de ataque muy débil, puedes beber esta poción de color rojo sangre. Te permite repetir una vez esa tirada de dados de ataque",
+          "donde": "Tienda del alquimista (disponible para comprar entre misiones por 200 monedas de oro).",
+          "cifras": {
+            "precio_oro": 200,
+            "repeticiones_tirada": 1
+          },
+          "paginas": "p02",
+          "nota_equivalencia": "Mismo precio (200) y mismo efecto; redactado distinto."
+        }
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_restauracion.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 500,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "retorno_senor_de_los_brujos",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_restauracion",
+      "nombre": "Poción de Restauración",
+      "texto_carta": "Bebe este líquido oscuro y espumoso para restaurar 1 Punto Corporal y 1 Punto Mental perdidos. ¡Es refrescante después de una dura batalla!",
+      "cantidad_en_caja": null,
+      "fuente": "Cartas Exp El Retorno del Senor de los Brujos (sMigol 2022), texto del PDF",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.2 - El Retorno Del Señor De Los Brujos - Cartas.pdf",
+      "pagina_pdf": 3,
+      "fiabilidad": "texto_pdf",
+      "usable_por_monje": true,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "cura_cuerpo",
+        "cura_mente",
+        "consumible"
+      ],
+      "bonus": {
+        "pc": 1,
+        "pm": 1
+      },
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_restauracion.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "alias": [
+        "Poción de Restablecimiento"
+      ],
+      "aparece_en": [
+        "camp_hq_cripta_oscuridad_perpetua",
+        "camp_hq_profecia_de_telor",
+        "camp_hq_tormento_reina_espiritus",
+        "camp_hq_torre_de_kellar"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "Poción de Restauración",
+          "que_es": "Líquido revitalizante de la tienda del alquimista que recupera 1 punto corporal y 1 punto mental tras el combate.",
+          "efecto": "Bebe este líquido oscuro y espumoso para restaurar 1 Punto Corporal y 1 Punto Mental perdidos. ¡Es refrescante después de una dura batalla! Coste: 500 monedas de oro.",
+          "donde": "Tienda del Alquimista (página 2), disponible entre misiones",
+          "cifras": {
+            "precio_oro": 500,
+            "puntos_corporales_restaurados": 1,
+            "puntos_mentales_restaurados": 1
+          },
+          "paginas": "p02",
+          "nota_equivalencia": "Reimpresión de la carta del Retorno (texto idéntico)."
+        },
+        {
+          "nombre": "Poción de Restablecimiento",
+          "que_es": "Poción marrón y gaseosa de la tienda del alquimista que restaura 1 Punto de Cuerpo y 1 Punto de Mente perdidos.",
+          "efecto": "Beber este líquido marrón y gaseoso restaura 1 Punto de Cuerpo y 1 Punto de Mente perdidos. ¡Es muy refrescante después de una dura batalla!",
+          "donde": "Tienda del Alquimista (página 2); se puede comprar entre misiones.",
+          "cifras": {
+            "precio_oro": 500,
+            "puntos_cuerpo": 1,
+            "puntos_mente": 1
+          },
+          "paginas": "p02",
+          "nota_equivalencia": "Mismo precio (500) y mismo efecto (1 PC y 1 PM) que la Poción de Restauración del Retorno; el libro la llama «Restablecimiento». No es la «Poción de Restablecimiento» de La Luna del Terror (300 mo)."
+        },
+        {
+          "nombre": "Poción de Restablecimiento",
+          "mision": "M07, M09",
+          "que_es": "Poción refrescante marrón y gaseosa que restaura 1 Punto de Cuerpo y 1 Punto de Mente perdidos; se vende en la tienda del alquimista y se encuentra en varias misiones.",
+          "efecto": "Beber este líquido marrón y gaseoso restaura 1 Punto de Cuerpo y 1 Punto de Mente perdidos. ¡Es muy refrescante después de una dura batalla! Coste: 500 monedas de oro. (Estas pociones sólo se pueden comprar entre misiones).",
+          "donde": "Tienda del Alquimista (entre misiones); Misión 7 (El Templo Ahogado), sala C (2 pociones); Misión 9 (El Exilio del Sabio), sala A (1 poción).",
+          "cifras": {
+            "precio_oro": 500,
+            "restaura_puntos_cuerpo": 1,
+            "restaura_puntos_mente": 1
+          },
+          "paginas": "p02, p11, p13",
+          "nota_equivalencia": "Mismo precio (500) y efecto que la Poción de Restauración del Retorno; el libro la llama «Restablecimiento»."
+        },
+        {
+          "nombre": "Poción de Restablecimiento",
+          "mision": "M06",
+          "que_es": "Brebaje gaseoso y reconstituyente que recupera simultáneamente salud corporal y lucidez mental. Se vende en la tienda del alquimista y aparece como tesoro especial en las catacumbas.",
+          "efecto": "Beber este líquido marrón y gaseoso restaura 1 Punto de Cuerpo y 1 Punto de Mente perdidos. ¡Es muy refrescante después de una dura batalla! En la Misión 6 (habitación D) se encuentra una versión que restaura hasta 4 Puntos de Cuerpo y 1 Punto de Mente perdidos.",
+          "donde": "Tienda del alquimista (disponible entre misiones por 500 monedas de oro) y en la Misión 6 (La Tumba del Odio), en el escondite tras un ladrillo suelto en la habitación D.",
+          "cifras": {
+            "precio_oro": 500,
+            "puntos_cuerpo_restaurados": 1,
+            "puntos_mente_restaurados": 1,
+            "puntos_cuerpo_restaurados_mision_6": 4
+          },
+          "paginas": "p02, p10",
+          "nota_equivalencia": "Mismo precio (500) y efecto que la Poción de Restauración del Retorno; el libro la llama «Restablecimiento». En la misión 6 hay además una versión que restaura hasta 4 PC y 1 PM."
+        }
+      ]
+    },
+    {
+      "origen": "fan:mobiliario_2023",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/escudo_vikingo.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 500,
+      "ataque_dados": null,
+      "defensa_dados": 1,
+      "expansion": "mobiliario_2023",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "escudo_vikingo",
+      "nombre": "Escudo Vikingo",
+      "cantidad_en_caja": null,
+      "fuente": "Expansión comunitaria «Mobiliario 1 conjunta» (2022/2023), cartas de Equipo; texto literal leído por agy de la hoja p. 17",
+      "fuente_pdf": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (pág. 17)",
+      "fiabilidad": "transcripcion_ia_cotejada",
+      "categoria": "armadura",
+      "pieza": "escudo",
+      "numero_carta": 74,
+      "clases_excluidas": [
+        "mago"
+      ],
+      "efectos": [
+        "defensa_extra",
+        "penaliza_arma"
+      ],
+      "penalizacion_ataque_dados": 1,
+      "texto_carta": "Armadura: Este pesado escudo fabricado con madera de árboles místicos nórdicos, te permite tirar 3 Dados de Combate en la Defensa. Lastrará tu arma de ataque en 1 Dado siempre que la misma sea de 2 o más Dados, debido a su gran peso.\nNo utilizable por personajes mágicos.",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_escudo_vikingo.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "fan:mobiliario_2023",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/hacha_mano_vikinga.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 250,
+      "ataque_dados": 1,
+      "defensa_dados": null,
+      "expansion": "mobiliario_2023",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "hacha_mano_vikinga",
+      "nombre": "Hacha de Mano Vikinga",
+      "cantidad_en_caja": null,
+      "fuente": "Expansión comunitaria «Mobiliario 1 conjunta» (2022/2023), cartas de Equipo; texto literal leído por agy de la hoja p. 17",
+      "fuente_pdf": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (pág. 17)",
+      "fiabilidad": "transcripcion_ia_cotejada",
+      "categoria": "arma",
+      "numero_carta": 75,
+      "alcance": "arrojadiza",
+      "arrojadiza": true,
+      "alcance_max_casillas": 5,
+      "efectos": [
+        "ataca_antes_de_terminar_movimiento",
+        "arrojadiza",
+        "recuperable"
+      ],
+      "texto_carta": "Arma: Este pequeño hacha te permite atacar con 1 Dado de Combate en Ataque. Al ser tan ligera, puedes realizar el ataque antes de acabar tu movimiento, y luego terminarlo. Puedes lanzarla a distancia máxima de 5 y recogerla donde impactó al coste de una acción.",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_hacha_mano_vikinga.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "fan:mobiliario_2023",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/hacha_ligera_enana.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 200,
+      "ataque_dados": 2,
+      "defensa_dados": null,
+      "expansion": "mobiliario_2023",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "hacha_ligera_enana",
+      "nombre": "Hacha Ligera (Enana)",
+      "cantidad_en_caja": null,
+      "fuente": "Expansión comunitaria «Mobiliario 1 conjunta» (2022/2023), cartas de Equipo; texto literal leído por agy de la hoja p. 17",
+      "fuente_pdf": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (pág. 17)",
+      "fiabilidad": "transcripcion_ia_cotejada",
+      "categoria": "arma",
+      "numero_carta": 76,
+      "alcance": "cuerpo_a_cuerpo",
+      "clases_exclusivas": [
+        "enana"
+      ],
+      "texto_carta": "Arma: Este Hacha fabricada con el mejor y más ligero material encontrado en las minas enanas, te permite atacar con 2 Dados de Combate en el Ataque.\nSólo utilizable por la Enana",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_hacha_ligera_enana.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "fan:mobiliario_2023",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/hacha_ligera_enano.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 200,
+      "ataque_dados": 2,
+      "defensa_dados": null,
+      "expansion": "mobiliario_2023",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "hacha_ligera_enano",
+      "nombre": "Hacha Ligera (Enano)",
+      "cantidad_en_caja": null,
+      "fuente": "Expansión comunitaria «Mobiliario 1 conjunta» (2022/2023), cartas de Equipo; texto literal leído por agy de la hoja p. 17",
+      "fuente_pdf": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (pág. 17)",
+      "fiabilidad": "transcripcion_ia_cotejada",
+      "categoria": "arma",
+      "numero_carta": 77,
+      "alcance": "cuerpo_a_cuerpo",
+      "clases_exclusivas": [
+        "enano"
+      ],
+      "texto_carta": "Arma: Este Hacha fabricada con el mejor y más ligero material encontrado en las minas enanas, te permite atacar con 2 Dados de Combate en el Ataque.\nSólo utilizable por el Enano",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_hacha_ligera_enano.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "fan:mobiliario_2023",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/liquido_corrosivo.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 50,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "mobiliario_2023",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "liquido_corrosivo",
+      "nombre": "Líquido Corrosivo",
+      "cantidad_en_caja": null,
+      "fuente": "Expansión comunitaria «Mobiliario 1 conjunta» (2022/2023), cartas de Equipo; texto literal leído por agy de la hoja p. 17",
+      "fuente_pdf": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (pág. 17)",
+      "fiabilidad": "transcripcion_ia_cotejada",
+      "categoria": "arma",
+      "numero_carta": 78,
+      "alcance": "arrojadiza",
+      "arrojadiza": true,
+      "se_pierde_al_usar": true,
+      "uso": "una_vez",
+      "efectos": [
+        "dano_directo",
+        "consumible"
+      ],
+      "bonus": {
+        "dano_pc": 1
+      },
+      "texto_carta": "Arma — Este frasco contiene un líquido hecho de forma divina que hace que te duela el cuerpo sólo con olerlo. Lánzalo sobre cualquier adversario o Héroe y perderá automáticamente 1 Punto de Cuerpo.Retira la carta tras su uso.",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_liquido_corrosivo.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "fan:mobiliario_2023",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/martillo_sagrado.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 450,
+      "ataque_dados": 1,
+      "defensa_dados": null,
+      "expansion": "mobiliario_2023",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "martillo_sagrado",
+      "nombre": "Martillo Sagrado",
+      "cantidad_en_caja": null,
+      "fuente": "Expansión comunitaria «Mobiliario 1 conjunta» (2022/2023), cartas de Equipo; texto literal leído por agy de la hoja p. 17",
+      "fuente_pdf": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (pág. 17)",
+      "fiabilidad": "transcripcion_ia_cotejada",
+      "categoria": "arma",
+      "numero_carta": 79,
+      "alcance": "cuerpo_a_cuerpo",
+      "clases_exclusivas": [
+        "mago",
+        "personajes magicos"
+      ],
+      "efectos": [
+        "escudo_blanco_cuenta_como_calavera"
+      ],
+      "texto_carta": "Arma: El Martillo Sagrado te permite lanzar 1 Dado de Combate en el Ataque. Los Escudos Blancos serán considerados como Calaveras.\nSólo utilizable por personajes Mágicos.",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_martillo_sagrado.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/martillo_guerra.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "martillo_guerra",
+      "nombre": "Martillo de guerra",
+      "cantidad_en_caja": null,
+      "fuente": "DESHERO RULES.pdf (08/01/2026), sección 8: cartas de héroe, equipo inicial",
+      "fiabilidad": "documento_usuario",
+      "categoria": "arma",
+      "alcance": "cuerpo_a_cuerpo",
+      "equipo_inicial_de": [
+        "kehli"
+      ],
+      "parecido_a": [
+        "hacha_batalla"
+      ],
+      "texto_carta": "Martillo de guerra (cuerpo a cuerpo).",
+      "cantidad": null,
+      "de_serie": true,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_martillo_guerra_ajustada.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 23/11/2026) en el estilo de las ilustraciones del usuario"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/kit_herramientas.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "kit_herramientas",
+      "nombre": "Kit de herramientas",
+      "cantidad_en_caja": null,
+      "fuente": "DESHERO RULES.pdf (08/01/2026), sección 8: cartas de héroe, equipo inicial",
+      "fiabilidad": "documento_usuario",
+      "categoria": "herramienta",
+      "equipo_inicial_de": [
+        "kehli"
+      ],
+      "parecido_a": [
+        "conjunto_herramientas"
+      ],
+      "efectos": [
+        "bono_narrativo_trampas_mecanismos"
+      ],
+      "texto_carta": "Kit de herramientas (bono narrativo para trampas y mecanismos).",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_kit_herramientas_ajustada.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 26/11/2026) en el estilo de las ilustraciones del usuario"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/arco.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "arco",
+      "nombre": "Arco",
+      "cantidad_en_caja": null,
+      "fuente": "DESHERO RULES.pdf (08/01/2026), sección 8: cartas de héroe, equipo inicial",
+      "fiabilidad": "documento_usuario",
+      "categoria": "arma",
+      "alcance": "distancia",
+      "equipo_inicial_de": [
+        "galaden"
+      ],
+      "parecido_a": [
+        "ballesta"
+      ],
+      "texto_carta": "Arco o espada corta (elige uno al inicio). El arco es un arma de distancia.",
+      "cantidad": null,
+      "no_adyacente": true,
+      "de_serie": true,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_arco_ajustada.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 26/11/2026) en el estilo de las ilustraciones del usuario"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/capa_ligera.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "capa_ligera",
+      "nombre": "Capa ligera",
+      "cantidad_en_caja": null,
+      "fuente": "DESHERO RULES.pdf (08/01/2026), sección 8: cartas de héroe, equipo inicial",
+      "fiabilidad": "documento_usuario",
+      "categoria": "objeto",
+      "equipo_inicial_de": [
+        "galaden"
+      ],
+      "efectos": [
+        "rol_sin_efecto_numerico"
+      ],
+      "texto_carta": "Capa ligera (rol, sin efecto numérico).",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_capa_ligera_ajustada.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 26/11/2026) en el estilo de las ilustraciones del usuario"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/tunica.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "tunica",
+      "nombre": "Túnica",
+      "cantidad_en_caja": null,
+      "fuente": "DESHERO RULES.pdf (08/01/2026), sección 8: cartas de héroe, equipo inicial",
+      "fiabilidad": "documento_usuario",
+      "categoria": "objeto",
+      "equipo_inicial_de": [
+        "syrus"
+      ],
+      "efectos": [
+        "rol_sin_efecto_numerico"
+      ],
+      "texto_carta": "Túnica (rol, sin efecto numérico).",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_tunica_ajustada.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 26/11/2026) en el estilo de las ilustraciones del usuario"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/catalizador_arcano.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "catalizador_arcano",
+      "nombre": "Catalizador arcano",
+      "cantidad_en_caja": null,
+      "fuente": "DESHERO RULES.pdf (08/01/2026), sección 8: cartas de héroe, equipo inicial",
+      "fiabilidad": "documento_usuario",
+      "categoria": "objeto",
+      "equipo_inicial_de": [
+        "vaerix"
+      ],
+      "efectos": [
+        "permite_ataque_a_distancia"
+      ],
+      "alcance": "distancia",
+      "texto_carta": "Catalizador arcano (permite el ataque a distancia).",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_catalizador_arcano_ajustada.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 26/11/2026) en el estilo de las ilustraciones del usuario"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/dagas_gemelas.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "dagas_gemelas",
+      "nombre": "Dagas gemelas",
+      "cantidad_en_caja": null,
+      "fuente": "DESHERO RULES.pdf (08/01/2026), sección 8: cartas de héroe, equipo inicial",
+      "fiabilidad": "documento_usuario",
+      "categoria": "arma",
+      "alcance": "cuerpo_a_cuerpo",
+      "equipo_inicial_de": [
+        "chance"
+      ],
+      "parecido_a": [
+        "daga"
+      ],
+      "efectos": [
+        "ataque_rapido"
+      ],
+      "texto_carta": "Dagas gemelas (permite ataque rápido).",
+      "cantidad": null,
+      "de_serie": true,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_dagas_gemelas_ajustada.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 23/11/2026) en el estilo de las ilustraciones del usuario"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/capa_sigilo.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "capa_sigilo",
+      "nombre": "Capa de sigilo",
+      "cantidad_en_caja": null,
+      "fuente": "DESHERO RULES.pdf (08/01/2026), sección 8: cartas de héroe, equipo inicial",
+      "fiabilidad": "documento_usuario",
+      "categoria": "objeto",
+      "equipo_inicial_de": [
+        "chance"
+      ],
+      "efectos": [
+        "bono_narrativo_sigilo"
+      ],
+      "texto_carta": "Capa de sigilo (bono narrativo).",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_capa_sigilo_ajustada.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 26/11/2026) en el estilo de las ilustraciones del usuario"
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/bandolera.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 300,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "picaro_heredero_elethorn",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "bandolera",
+      "nombre": "Bandolera",
+      "cantidad_en_caja": 1,
+      "fuente": "Hero Collection «The Rogue Heir of Elethorn» (PICARO HOJA Y AÑADIDOS.pdf), carta Bandolera; en DesHero es el equipo inicial de Chance",
+      "fiabilidad": "transcripcion_ia",
+      "categoria": "herramienta",
+      "equipo_inicial_de": [
+        "chance"
+      ],
+      "parecido_a": [
+        "conjunto_herramientas"
+      ],
+      "efectos": [
+        "funciona_como_conjunto_de_herramientas",
+        "siempre_armado_con_daga"
+      ],
+      "texto_carta": "Funciona como un Conjunto de Herramientas para desactivar Trampas y además siempre estarás armado con una Daga. Solo puede ser utilizado por el Pícaro.",
+      "cantidad": 1,
+      "texto_carta_femenino": "Funciona como un Conjunto de Herramientas para desactivar Trampas y además siempre estarás armada con una Daga. Solo puede ser utilizado por la Pícara.",
+      "clases_exclusivas": [
+        "picaro",
+        "picara"
+      ],
+      "nota_deshero": "DESHERO RULES: Chance empieza con «Bandolera (conjunto de herramientas del Pícaro)»; coincide con esta carta del Pícaro.",
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_bandolera.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_combate_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 200,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_combate_luna",
+      "nombre": "Poción de Combate (Luna del Terror)",
+      "texto_carta": "Amarga, pero efectiva.\nBebe esta Poción para repetir tu tirada de Dados de Ataque.",
+      "nombre_en_carta": "Poción de Combate",
+      "etiqueta_carta": null,
+      "ambientacion": "Amarga, pero efectiva.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p01», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 1,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "repite_tirada_ataque",
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_combate_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_furia_combate_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 400,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_furia_combate_luna",
+      "nombre": "Poción de Furia de Combate (Luna del Terror)",
+      "texto_carta": "Un brebaje burbujeante de un color entre rojo y púrpura.\nBebe esta Poción para hacer dos ataques con Arma en lugar de uno siempre que sea tu turno.\nLos efectos de esta Poción terminan en el momento en que deje de haber Monstruos en tu Línea de Visión.",
+      "nombre_en_carta": "Poción de Furia de Combate",
+      "etiqueta_carta": null,
+      "ambientacion": "Un brebaje burbujeante de un color entre rojo y púrpura.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p01», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 1,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "dos_ataques_con_arma",
+        "consumible"
+      ],
+      "duracion": "hasta_que_no_haya_monstruos_en_linea_de_vision",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_furia_combate_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "aparece_en": [
+        "camp_hq_horror_congelado"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/celeridad_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "celeridad_luna",
+      "nombre": "Celeridad (Luna del Terror)",
+      "texto_carta": "Dulce como el arrope.\nBebe esta Poción para moverte directamente hasta 12 casillas durante tu turno en lugar de tirar los dados. Cuando ataques puedes hacer dos ataques con Arma en lugar de uno.\nLos efectos de esta Poción terminan si sufres cualquier daño.",
+      "nombre_en_carta": "Celeridad",
+      "etiqueta_carta": "Elaborada",
+      "ambientacion": "Dulce como el arrope.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p01», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 1,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "elaborada": true,
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "movimiento_12_casillas",
+        "dos_ataques_con_arma",
+        "consumible"
+      ],
+      "bonus": {
+        "casillas_movimiento": 12
+      },
+      "duracion": "hasta_sufrir_dano",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_celeridad_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_defensa_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_defensa_luna",
+      "nombre": "Poción de Defensa (Luna del Terror)",
+      "texto_carta": "Al fin y al cabo, la principal baza ofensiva de un Héroe es una buena defensa.\nBebe esta Poción para tirar 2 Dados adicionales la próxima vez que tires Dados de Defensa.",
+      "nombre_en_carta": "Poción de Defensa",
+      "etiqueta_carta": "Elaborada",
+      "ambientacion": "Al fin y al cabo, la principal baza ofensiva de un Héroe es una buena defensa.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p01», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 1,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "elaborada": true,
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "dados_defensa_extra",
+        "consumible"
+      ],
+      "bonus": {
+        "dados_defensa_extra": 2
+      },
+      "cantidad": null,
+      "se_elabora_con": [
+        "flor_misteriosa_luna"
+      ],
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_defensa_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_destreza_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 100,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_destreza_luna",
+      "nombre": "Poción de Destreza (Luna del Terror)",
+      "texto_carta": "Un líquido oscuro y gaseoso que hace que una descarga de energía te recorra todo el cuerpo.\nBebe esta Poción para añadir 5 casillas a tu próxima tirada de movimiento o bien obtén un éxito automático cuando vayas a saltar un Foso.\nNo puedes usar más de una de estas Pociones por turno.",
+      "nombre_en_carta": "Poción de Destreza",
+      "etiqueta_carta": null,
+      "ambientacion": "Un líquido oscuro y gaseoso que hace que una descarga de energía te recorra todo el cuerpo.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p01», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 1,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "movimiento_extra",
+        "salta_foso",
+        "consumible"
+      ],
+      "bonus": {
+        "casillas_movimiento_extra": 5
+      },
+      "limite_por_turno": 1,
+      "cantidad": null,
+      "se_elabora_con": [
+        "flor_misteriosa_luna"
+      ],
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_destreza_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_destino_imprevisible_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_destino_imprevisible_luna",
+      "nombre": "Poción de Destino Imprevisible (Luna del Terror)",
+      "texto_carta": "El color de este brebaje cambia continuamente.\nBebe esta Poción para coger una Carta al azar del mazo de Alquimia. Los efectos de esa Carta se aplican de inmediato.",
+      "nombre_en_carta": "Poción de Destino Imprevisible",
+      "etiqueta_carta": "Elaborada",
+      "ambientacion": "El color de este brebaje cambia continuamente.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p01», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 1,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "elaborada": true,
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "carta_alquimia_al_azar",
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_destino_imprevisible_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_piel_congelada_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 300,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_piel_congelada_luna",
+      "nombre": "Poción de Piel Congelada (Luna del Terror)",
+      "texto_carta": "Este frasco de un azul pálido tiene un tacto gélido.\nBebe esta Poción para tirar 2 Dados adicionales cuando tires Dados de Defensa.\nLos efectos de esta Poción terminan en el momento en que deje de haber Monstruos en tu Línea de Visión.",
+      "nombre_en_carta": "Poción de Piel Congelada",
+      "etiqueta_carta": null,
+      "ambientacion": "Este frasco de un azul pálido tiene un tacto gélido.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p01», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 1,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "dados_defensa_extra",
+        "consumible"
+      ],
+      "bonus": {
+        "dados_defensa_extra": 2
+      },
+      "duracion": "hasta_que_no_haya_monstruos_en_linea_de_vision",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_piel_congelada_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "aparece_en": [
+        "camp_hq_horror_congelado"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/grog_ogro_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 20,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "grog_ogro_luna",
+      "nombre": "Grog Ogro (Luna del Terror)",
+      "texto_carta": "Los coleccionistas lo consideran tan delicioso como infrecuente.\nBebe esta Poción y tira 1 Dado de Combate. Si sacas una Calavera, perderás 1 Punto Mental. Si sacas cualquier otro resultado, no sufrirás ningún daño.",
+      "nombre_en_carta": "Grog Ogro",
+      "etiqueta_carta": null,
+      "ambientacion": "Los coleccionistas lo consideran tan delicioso como infrecuente.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p01», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 1,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "riesgo_mental",
+        "consumible"
+      ],
+      "bonus": {
+        "pm_riesgo": -1
+      },
+      "tiradas": [
+        "dado_combate"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_grog_ogro_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_heroica_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_heroica_luna",
+      "nombre": "Poción Heroica (Luna del Terror)",
+      "texto_carta": "Refuerza tu espíritu de combate, valiente Héroe.\nBebe esta Poción antes de atacar para hacer dos ataques con Arma en vez de uno.",
+      "nombre_en_carta": "Poción Heroica",
+      "etiqueta_carta": "Elaborada",
+      "ambientacion": "Refuerza tu espíritu de combate, valiente Héroe.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p01», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 1,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "elaborada": true,
+      "uso": "una_vez",
+      "momento": "antes_de_atacar",
+      "efectos": [
+        "dos_ataques_con_arma",
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_heroica_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_curacion_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 500,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_curacion_luna",
+      "nombre": "Poción de Curación (Luna del Terror)",
+      "texto_carta": "Un elixir azul que emite un brillante resplándor y cuyo sabor evoca tu hogar.\nBebe esta Poción para tirar 1 Dado Rojo y recuperar ese número de Puntos Corporales (no puede ser mayor que el total de tus Puntos Corporales)",
+      "nombre_en_carta": "Poción de Curación",
+      "etiqueta_carta": null,
+      "ambientacion": "Un elixir azul que emite un brillante resplándor y cuyo sabor evoca tu hogar.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p02», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 2,
+      "notas_transcripcion": "En la carta impresa dice «resplándor» con tilde en la a, y la frase entre paréntesis no lleva punto final.",
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "cura_cuerpo",
+        "consumible"
+      ],
+      "bonus": {
+        "pc_curados": "1 Dado Rojo"
+      },
+      "tiradas": [
+        "dado_rojo"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_curacion_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "aparece_en": [
+        "camp_hq_junglas_de_delthrak",
+        "junglas_m01_bienvenidos_a_la_jungla",
+        "junglas_m06_las_camaras_de_kadum_thrak",
+        "junglas_m08_el_templo_en_ruinas",
+        "junglas_m09_la_necropolis",
+        "junglas_m15_camino_c_el_puente"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_fuerza_gelida_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 200,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_fuerza_gelida_luna",
+      "nombre": "Poción de Fuerza Gélida (Luna del Terror)",
+      "texto_carta": "Un brebaje burbujeante de color bermellón que sabe a canela y otras especias.\nBebe esta Poción para adquirir una fuerza sobrehumana. Durante tu próximo ataque con Arma, causa el doble de daño de Puntos Corporales de lo que indiquen tus Dados de Ataque.",
+      "nombre_en_carta": "Poción de Fuerza Gélida",
+      "etiqueta_carta": null,
+      "ambientacion": "Un brebaje burbujeante de color bermellón que sabe a canela y otras especias.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p02», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 2,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "doble_dano_proximo_ataque",
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_fuerza_gelida_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "aparece_en": [
+        "camp_hq_horror_congelado"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_curacion_menor_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 200,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_curacion_menor_luna",
+      "nombre": "Poción de Curación Menor (Luna del Terror)",
+      "texto_carta": "Un elixir azul que emite un leve resplandor y cuyo sabor evoca tu hogar.\nBebe esta Poción para recuperar un máximo de 2 Puntos Corporales.",
+      "nombre_en_carta": "Poción de Curación Menor",
+      "etiqueta_carta": null,
+      "ambientacion": "Un elixir azul que emite un leve resplandor y cuyo sabor evoca tu hogar.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p02», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 2,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "cura_cuerpo",
+        "consumible"
+      ],
+      "bonus": {
+        "pc_curados": 2
+      },
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_curacion_menor_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_magia_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_magia_luna",
+      "nombre": "Poción de Magia (Luna del Terror)",
+      "texto_carta": "Cuando de descorcha, surge un hilillo de humo que toma la forma de una runa arcana.\nBebe esta Poción para recuperar un máximo de 3 Hechizos que hayas lanzado durante esta Misión.",
+      "nombre_en_carta": "Poción de Magia",
+      "etiqueta_carta": "Elaborada",
+      "ambientacion": "Cuando de descorcha, surge un hilillo de humo que toma la forma de una runa arcana.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p02», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 2,
+      "notas_transcripcion": "En la carta impresa dice textualmente «Cuando de descorcha» (errata por «se»).",
+      "categoria": "pocion",
+      "elaborada": true,
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "recupera_hechizo",
+        "consumible"
+      ],
+      "bonus": {
+        "hechizos_recuperados": 3
+      },
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_magia_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "aparece_en": [
+        "camp_hq_profecia_de_telor"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_resistencia_magica_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_resistencia_magica_luna",
+      "nombre": "Poción de Resistencia Mágica (Luna del Terror)",
+      "texto_carta": "Cuando apuras el frasco, aparece ante ti una barrera etérea y resplandeciente.\nBebe esta Poción para cancelar un Hechizo que cause daño y te haya tomado por objetivo.",
+      "nombre_en_carta": "Poción de Resistencia Mágica",
+      "etiqueta_carta": "Elaborada",
+      "ambientacion": "Cuando apuras el frasco, aparece ante ti una barrera etérea y resplandeciente.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p02», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 2,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "elaborada": true,
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "cancela_hechizo_danino",
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_resistencia_magica_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_recuerdo_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 400,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_recuerdo_luna",
+      "nombre": "Poción del Recuerdo (Luna del Terror)",
+      "texto_carta": "Una disolución morada y vibrante que rezuma energía arcana.\nBebe esta Poción para recuperar 1 Hechizo que ya hayas lanzado durante esta Misión.",
+      "nombre_en_carta": "Poción del Recuerdo",
+      "etiqueta_carta": null,
+      "ambientacion": "Una disolución morada y vibrante que rezuma energía arcana.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p02», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 2,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "recupera_hechizo",
+        "consumible"
+      ],
+      "bonus": {
+        "hechizos_recuperados": 1
+      },
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_recuerdo_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_restablecimiento_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 300,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_restablecimiento_luna",
+      "nombre": "Poción de Restablecimiento (Luna del Terror)",
+      "texto_carta": "Su aroma a lavanda resulta abrumador.\nBebe esta Poción para recuperar 1 Punto Corporal y 1 Punto Mental.",
+      "nombre_en_carta": "Poción de Restablecimiento",
+      "etiqueta_carta": null,
+      "ambientacion": "Su aroma a lavanda resulta abrumador.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p02», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 2,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "cura_cuerpo",
+        "cura_mente",
+        "consumible"
+      ],
+      "bonus": {
+        "pc": 1,
+        "pm": 1
+      },
+      "cantidad": null,
+      "se_elabora_con": [
+        "planta_sagrada_luna"
+      ],
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_restablecimiento_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      },
+      "aparece_en": [
+        "camp_hq_cripta_oscuridad_perpetua",
+        "camp_hq_profecia_de_telor",
+        "camp_hq_tormento_reina_espiritus",
+        "cripta_m07_salas_de_la_perdicion",
+        "tormento_m08_las_catacumbas_inundadas",
+        "tormento_m09_el_exilio_del_sabio"
+      ]
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_velocidad_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 200,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_velocidad_luna",
+      "nombre": "Poción de Velocidad (Luna del Terror)",
+      "texto_carta": "Una tintura plateada efervescente.\nBebe esta Poción para tirar el doble de Dados de Movimiento durante tu próximo movimiento. No puedes usar más de una de estas Pociones por turno.",
+      "nombre_en_carta": "Poción de Velocidad",
+      "etiqueta_carta": null,
+      "ambientacion": "Una tintura plateada efervescente.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p02», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 2,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "doble_dados_movimiento",
+        "consumible"
+      ],
+      "limite_por_turno": 1,
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_velocidad_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_fuerza_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_fuerza_luna",
+      "nombre": "Poción de Fuerza (Luna del Terror)",
+      "texto_carta": "Que tu próximo golpe sea certero.\nBebe esta Poción para tirar 2 Dados adicionales la próxima vez que tires Dados de Ataque.",
+      "nombre_en_carta": "Poción de Fuerza",
+      "etiqueta_carta": "Elaborada",
+      "ambientacion": "Que tu próximo golpe sea certero.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p02», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 2,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "elaborada": true,
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "dados_ataque_extra",
+        "consumible"
+      ],
+      "bonus": {
+        "dados_ataque_extra": 2
+      },
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_fuerza_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_restauracion_superior_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 800,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_restauracion_superior_luna",
+      "nombre": "Poción de Restauración Superior (Luna del Terror)",
+      "texto_carta": "Tiene un fuerte sabor a medicina, pero cumple su función.\nBebe esta Poción para recuperar todos los Puntos Corporales y Mentales.\nEsta poción también puede usarse para curar a un Héroe que se haya convertido en Hombre Lobo.",
+      "nombre_en_carta": "Poción de Restauración Superior",
+      "etiqueta_carta": null,
+      "ambientacion": "Tiene un fuerte sabor a medicina, pero cumple su función.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p03», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 3,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "cura_cuerpo",
+        "cura_mente",
+        "cura_hombre_lobo",
+        "consumible"
+      ],
+      "bonus": {
+        "pc": "todos",
+        "pm": "todos"
+      },
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_restauracion_superior_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_vision_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 500,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_vision_luna",
+      "nombre": "Poción de la Visión (Luna del Terror)",
+      "texto_carta": "Se diría que el ojo dorado que adorna la botella te persigue.\nBebe esta Poción para ver todas las puertas secretas y trampas que haya en tu Línea de Visión y estén sombreadas en dorado en el Libro de Misiones.\nLos efectos de esta Poción terminan si sufres cualquier daño.",
+      "nombre_en_carta": "Poción de la Visión",
+      "etiqueta_carta": null,
+      "ambientacion": "Se diría que el ojo dorado que adorna la botella te persigue.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p03», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 3,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "revela_puertas_secretas_y_trampas",
+        "consumible"
+      ],
+      "duracion": "hasta_sufrir_dano",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_vision_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/flor_misteriosa_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "flor_misteriosa_luna",
+      "nombre": "Flor Misteriosa (Luna del Terror)",
+      "texto_carta": "Descubres una hermosa y muy poco frecuente planta Élfica que sabes que es comestible.\nPuedes consumirla en cualquier momento para recuperar 1 Punto Corporal. No devuelvas esta Carta al mazo hasta el final de la Misión.\nPuedes usarla como Reactivo para elaborar 1 Poción de Destreza o 1 Poción de Defensa.",
+      "nombre_en_carta": "Flor Misteriosa",
+      "etiqueta_carta": "Reactivo",
+      "ambientacion": "Descubres una hermosa y muy poco frecuente planta Élfica que sabes que es comestible.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p03», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 3,
+      "notas_transcripcion": null,
+      "categoria": "reactivo",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "cura_cuerpo",
+        "reactivo"
+      ],
+      "bonus": {
+        "pc": 1
+      },
+      "elabora": [
+        "pocion_destreza_luna",
+        "pocion_defensa_luna"
+      ],
+      "se_devuelve_al_mazo": false,
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_flor_misteriosa_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/planta_sagrada_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "planta_sagrada_luna",
+      "nombre": "Planta Sagrada (Luna del Terror)",
+      "texto_carta": "Los sanadores Élficos llevan siglos usando esta planta medicinal.\nPuedes consumirla en cualquier momento para recuperar 1 Punto Mental. No devuelvas esta Carta al mazo hasta el final de la Misión.\nPuedes usarla como Reactivo para elaborar 1 Poción de Restablecimiento o 1 Agua Bendita.",
+      "nombre_en_carta": "Planta Sagrada",
+      "etiqueta_carta": "Reactivo",
+      "ambientacion": "Los sanadores Élficos llevan siglos usando esta planta medicinal.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p03», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 3,
+      "notas_transcripcion": null,
+      "categoria": "reactivo",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "cura_mente",
+        "reactivo"
+      ],
+      "bonus": {
+        "pm": 1
+      },
+      "elabora": [
+        "pocion_restablecimiento_luna",
+        "agua_bendita"
+      ],
+      "se_devuelve_al_mazo": false,
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_planta_sagrada_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/ingrediente_desconocido_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "ingrediente_desconocido_luna",
+      "nombre": "Ingrediente Desconocido (Luna del Terror)",
+      "texto_carta": "Una esencia misteriosa molida hasta convertirla en un polvo muy fino.\nPuedes usarlo para elaborar Pociones. No devuelvas esta Carta al mazo hasta el final de la Misión.\nPuedes usarlo como Reactivo para elaborar 1 Poción al azar cogiendo una Carta del mazo de Alquimia.",
+      "nombre_en_carta": "Ingrediente Desconocido",
+      "etiqueta_carta": "Reactivo",
+      "ambientacion": "Una esencia misteriosa molida hasta convertirla en un polvo muy fino.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p03», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 3,
+      "notas_transcripcion": null,
+      "categoria": "reactivo",
+      "uso": "una_vez",
+      "efectos": [
+        "reactivo",
+        "pocion_al_azar"
+      ],
+      "elabora": [],
+      "elabora_al_azar": true,
+      "se_devuelve_al_mazo": false,
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_ingrediente_desconocido_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/abrojos_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 100,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "abrojos_luna",
+      "nombre": "Abrojos (Luna del Terror)",
+      "texto_carta": "Puedes usarlos en cualquier momento durante tu turno (hacerlo no requiere una acción). Coloca una Ficha de Abrojos en cualquier casilla por la que hayas pasado. Si cualquier ser se mueve a una casilla en la que haya una Ficha de Abrojos, deberá tirar un Dado de Combate. Si saca un Escudo Blanco, puede continuar su movimiento. Si saca cualquier otro resultado, su movimiento termina. Retira la Ficha del tablero si un ser termina su turno sobre ella.\nUna vez usados, los Abrojos se pierden.",
+      "nombre_en_carta": "Abrojos",
+      "etiqueta_carta": null,
+      "ambientacion": null,
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_equipo_p01», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 1,
+      "notas_transcripcion": null,
+      "categoria": "objeto",
+      "uso": "una_vez",
+      "momento": "durante_tu_turno_sin_accion",
+      "se_pierde_al_usar": true,
+      "efectos": [
+        "coloca_ficha",
+        "frena_movimiento"
+      ],
+      "ficha": "Ficha de Abrojos",
+      "tiradas": [
+        "dado_combate"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_abrojos_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/estuche_reactivos_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 400,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "estuche_reactivos_luna",
+      "nombre": "Estuche de Reactivos (Luna del Terror)",
+      "texto_carta": "Una caja de buena factura y perfectamente organizada, llena de fórmulas escritas con letra apresurada y utensilios para la alquimia.\nUsa este Objeto como una acción para transformar un Reactivo en una o varias Pociones tal como se indica en la Carta del Reactivo correspondiente. Debes estar adyacente a un Banco de Alquimista para usar este Objeto.\nEl Estuche de Reactivos se pierde una vez se haya usado 5 veces.",
+      "nombre_en_carta": "Estuche de Reactivos",
+      "etiqueta_carta": null,
+      "ambientacion": "Una caja de buena factura y perfectamente organizada, llena de fórmulas escritas con letra apresurada y utensilios para la alquimia.",
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_equipo_p01», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 1,
+      "notas_transcripcion": null,
+      "categoria": "herramienta",
+      "uso": "5_usos",
+      "usos_maximos": 5,
+      "efectos": [
+        "elabora_pociones"
+      ],
+      "requiere_adyacente_a": "banco_alquimista",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_estuche_reactivos_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/bomba_humo_luna.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 100,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "luna_del_terror",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "bomba_humo_luna",
+      "nombre": "Bomba de Humo (Luna del Terror)",
+      "texto_carta": "Usa este Objeto en cualquier momento durante tu movimiento. Una espesa nube de humo de colores envuelve al Monstruo adyacente a ti que elijas. Hasta el próximo turno de ese Monstruo, todos los Héroes pueden atravesar la casilla que ocupe sin ser vistos.\nUna vez usada, la Bomba de Humo se pierde.",
+      "nombre_en_carta": "Bomba de Humo",
+      "etiqueta_carta": null,
+      "ambientacion": null,
+      "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_equipo_p01», transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 1,
+      "notas_transcripcion": null,
+      "categoria": "objeto",
+      "uso": "una_vez",
+      "momento": "durante_tu_movimiento",
+      "se_pierde_al_usar": true,
+      "efectos": [
+        "atravesar_casilla_sin_ser_visto"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_bomba_humo_luna.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_recuerdo_maga.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 400,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "maga_del_espejo",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_recuerdo_maga",
+      "nombre": "Poción del Recuerdo (Maga del Espejo)",
+      "texto_carta": "Una elfa que beba esta mezcla verdosa podrá recuperar un Hechizo que ya haya lanzado durante la misma Misión. ¡Elige el Hechizo sabiamente!",
+      "nombre_en_carta": "Poción del Recuerdo",
+      "etiqueta_carta": null,
+      "ambientacion": null,
+      "fuente": "La Maga del Espejo (HEROQUEST/MATERIAL OFICIAL/LA MAGA DEL ESPEJO/Tesoro y Equipo Maga.pdf), transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 1,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "clases_exclusivas": [
+        "elfa",
+        "elfo"
+      ],
+      "efectos": [
+        "recupera_hechizo",
+        "consumible"
+      ],
+      "bonus": {
+        "hechizos_recuperados": 1
+      },
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_recuerdo_maga.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_velocidad_maga.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 500,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "maga_del_espejo",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_velocidad_maga",
+      "nombre": "Poción de Velocidad (Maga del Espejo)",
+      "texto_carta": "Cuando la elfa beba este espeso bálsamo, podrá moverse hasta 12 casillas por turno en vez de tirar el Dado Rojo. Podrá además atacar dos veces por turno. El efecto termina cuando el personaje elfo sufra al menos 1 Punto de Daño Corporal.",
+      "nombre_en_carta": "Poción de Velocidad",
+      "etiqueta_carta": null,
+      "ambientacion": null,
+      "fuente": "La Maga del Espejo (HEROQUEST/MATERIAL OFICIAL/LA MAGA DEL ESPEJO/Tesoro y Equipo Maga.pdf), transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 1,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "clases_exclusivas": [
+        "elfa",
+        "elfo"
+      ],
+      "efectos": [
+        "movimiento_12_casillas",
+        "dos_ataques",
+        "consumible"
+      ],
+      "bonus": {
+        "casillas_movimiento": 12
+      },
+      "duracion": "hasta_sufrir_dano",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_velocidad_maga.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_restauracion_superior_maga.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 800,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "maga_del_espejo",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_restauracion_superior_maga",
+      "nombre": "Poción de Restauración Superior (Maga del Espejo)",
+      "texto_carta": "Este refrescante brebaje hace que el Héroe recupere todos los Puntos Corporales y Mentales que haya perdido desde que empezó la Misión. Esta poción también puede usarse para curar a un Héroe que se hubiera convertido en Hombre Lobo.",
+      "nombre_en_carta": "Poción de Restauración Superior",
+      "etiqueta_carta": null,
+      "ambientacion": null,
+      "fuente": "La Maga del Espejo (HEROQUEST/MATERIAL OFICIAL/LA MAGA DEL ESPEJO/Tesoro y Equipo Maga.pdf), transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 1,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "cura_cuerpo",
+        "cura_mente",
+        "cura_hombre_lobo",
+        "consumible"
+      ],
+      "bonus": {
+        "pc": "todos_los_perdidos",
+        "pm": "todos_los_perdidos"
+      },
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_restauracion_superior_maga.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_vision_maga.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 500,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "maga_del_espejo",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "id": "pocion_vision_maga",
+      "nombre": "Poción de Visión (Maga del Espejo)",
+      "texto_carta": "Beber el contenido de esta botella transparente permite que la elfa vea todas las Puertas Secretas y Trampas (marcadas en dorado en los Mapas de Misión) que haya en su Línea de Visión. El efecto termina cuando el personaje elfo sufra al menos 1 Punto de Daño Corporal.",
+      "nombre_en_carta": "Poción de Visión",
+      "etiqueta_carta": null,
+      "ambientacion": null,
+      "fuente": "La Maga del Espejo (HEROQUEST/MATERIAL OFICIAL/LA MAGA DEL ESPEJO/Tesoro y Equipo Maga.pdf), transcrita por agy",
+      "fiabilidad": "transcripcion_ia",
+      "pagina_pdf": 1,
+      "notas_transcripcion": null,
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "clases_exclusivas": [
+        "elfa",
+        "elfo"
+      ],
+      "efectos": [
+        "revela_puertas_secretas_y_trampas",
+        "consumible"
+      ],
+      "duracion": "hasta_sufrir_dano",
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_vision_maga.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "id": "brazales_cuero",
+      "nombre": "Brazales de cuero",
+      "categoria": "armadura",
+      "origen": "fan:neef",
+      "expansion": "neef_online",
+      "miniatura": null,
+      "miniatura_estado": "pendiente",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "descripcion": "Juego de brazales de correas de cuero endurecido con símbolos de fuego grabados que lleva Zoryana; funciona como los brazales de la armería.",
+      "texto_carta": "Armadura: Estos Brazaletes de cuero endurecido tienen símbolos de fuego grabados y huelen levemente a azufre y ceniza. Otorgan 1 Dado de Defensa adicional. Pueden combinarse con el Yelmo y/o el Escudo.",
+      "donde_se_encuentra": "Lo lleva Zoryana (sala L) en la Misión Online 0 (Nuevos Comienzos); lo reclama el héroe tras derrotarla.",
+      "aparece_en": [
+        "online_m01_nuevos_comienzos"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "brazales de cuero",
+          "mision": "online_m01_nuevos_comienzos",
+          "que_es": "Juego de brazales de correas de cuero endurecido con símbolos de fuego grabados que lleva Zoryana; funciona como los brazales de la armería.",
+          "efecto": "Funciona exactamente como los brazales descritos en la armería; el texto de la misión no especifica estadísticas adicionales.",
+          "donde": "Lo lleva Zoryana (sala L) en la Misión Online 0 (Nuevos Comienzos); lo reclama el héroe tras derrotarla.",
+          "paginas": "p06"
+        }
+      ],
+      "fuente": "Lectura por IA (agy) del libro de la historia; ver usos_en_historias",
+      "fiabilidad": "lectura_ia_libro",
+      "parecido_a": [
+        "brazaletes"
+      ],
+      "defensa_dados": 1,
+      "ataque_dados": null,
+      "usable_por_monje": false,
+      "notas": "En la armería los brazales proporcionan defensa (+1 dado de defensa). El texto añade que sus correas de cuero endurecido tienen símbolos de fuego grabados y huelen levemente a azufre y ceniza. N4c (05/11/2026): la carta «Brazaletes de la Llama» de Cartas Extra (pack Mythic) es este objeto: 550 monedas de oro, 1 dado de defensa, combinables con el Yelmo y el Escudo.",
+      "alias": [
+        "Brazaletes de la Llama"
+      ],
+      "nombre_en_carta": "Brazaletes de la Llama",
+      "etiqueta_carta": "Armadura",
+      "tienda": "armeria",
+      "coste_oro": 550,
+      "pieza": "brazos",
+      "combinable_con": [
+        "yelmo",
+        "escudo"
+      ],
+      "efectos": [
+        "defensa_extra"
+      ],
+      "fuente_carta": "Cartas Extra.pdf (pack Mythic, comunidad), p. 3, transcrita por agy, contrastada con una segunda lectura (Gemini) y a ojo"
+    },
+    {
+      "id": "brazales_lobo",
+      "nombre": "Brazales de lobo",
+      "categoria": "armadura",
+      "origen": "fan:neef",
+      "expansion": "neef_online",
+      "miniatura": null,
+      "miniatura_estado": "pendiente",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "descripcion": "Juego de brazaletes con el relieve de un lobo hallado en una tumba; funciona como los brazales de la armería.",
+      "texto_carta": "Funciona como los brazales descritos en la armería ('ver este objeto en la armería'); el libro no detalla estadísticas adicionales en la misión.",
+      "donde_se_encuentra": "En la tumba de la sala D de la Misión Online 2 (En las Tierras del Norte), al buscar tesoro.",
+      "aparece_en": [
+        "online_m04_en_las_tierras_del_norte"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "Brazales de lobo",
+          "mision": "online_m04_en_las_tierras_del_norte",
+          "que_es": "Juego de brazaletes con el relieve de un lobo hallado en una tumba; funciona como los brazales de la armería.",
+          "efecto": "Funciona como los brazales descritos en la armería ('ver este objeto en la armería'); el libro no detalla estadísticas adicionales en la misión.",
+          "donde": "En la tumba de la sala D de la Misión Online 2 (En las Tierras del Norte), al buscar tesoro.",
+          "paginas": "p15"
+        }
+      ],
+      "fuente": "Lectura por IA (agy) del libro de la historia; ver usos_en_historias",
+      "fiabilidad": "lectura_ia_libro",
+      "parecido_a": [
+        "brazaletes"
+      ],
+      "defensa_dados": 1,
+      "ataque_dados": null,
+      "usable_por_monje": false,
+      "notas": "En el texto aparece como 'juego de Brazaletes con el dibujo de un lobo en relieve' y remite a la armería."
+    },
+    {
+      "id": "cota_malla_elfica_magica",
+      "nombre": "Cota de Malla Élfica Mágica",
+      "categoria": "armadura",
+      "origen": "heroquest",
+      "expansion": "maga_del_espejo",
+      "miniatura": null,
+      "miniatura_estado": "pendiente",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "descripcion": "Armadura mágica élfica otorgada como recompensa por la Reina Terrellia tras completar con éxito la primera prueba.",
+      "texto_carta": "Otorga a la elfa 2 Dados de Defensa adicionales. Puede ser combinada con un Yelmo y un Escudo.",
+      "donde_se_encuentra": "Misión 1 (El Regreso de la Espada Soberana), recompensa entregada por la Reina Terrellia al concluir la misión.",
+      "cifras": {
+        "dados_defensa_adicionales": 2
+      },
+      "aparece_en": [
+        "maga_m01_el_regreso_de_la_espada_soberana"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "Cota de Malla Élfica Mágica",
+          "mision": "M01",
+          "que_es": "Armadura mágica élfica otorgada como recompensa por la Reina Terrellia tras completar con éxito la primera prueba.",
+          "efecto": "Otorga a la elfa 2 Dados de Defensa adicionales. Puede ser combinada con un Yelmo y un Escudo.",
+          "donde": "Misión 1 (El Regreso de la Espada Soberana), recompensa entregada por la Reina Terrellia al concluir la misión.",
+          "cifras": {
+            "dados_defensa_adicionales": 2
+          },
+          "paginas": "p09"
+        }
+      ],
+      "fuente": "Lectura por IA (agy) del libro de la historia; ver usos_en_historias",
+      "fiabilidad": "lectura_ia_libro",
+      "defensa_dados": 2,
+      "bonus": {
+        "defensa_dados": 2
+      },
+      "combinable_con": [
+        "yelmo",
+        "escudo"
+      ],
+      "parecido_a": [
+        "cota_malla"
+      ],
+      "se_obtiene_en_mision": true,
+      "notas": "Recompensa de misión; no dispone de carta física en el mazo de artefactos, su descripción y bonificador constan en las notas de la misión."
+    },
+    {
+      "id": "pocion_curacion_mayor",
+      "nombre": "Poción de Curación Mayor",
+      "categoria": "pocion",
+      "origen": "fan:neef",
+      "expansion": "neef_compania_tenebrosa",
+      "miniatura": null,
+      "miniatura_estado": "pendiente",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "descripcion": "Poción rojiza con olor muy dulce que restaura hasta 4 puntos de cuerpo; se puede comprar en templos o hallar en cofres y estancias.",
+      "texto_carta": "Restaura hasta 4 Puntos Corporales perdidos cuando se consume. Se puede comprar en los Templos por 400 Monedas de Oro.",
+      "donde_se_encuentra": "Disponible para compra en los Templos (Sector 1 nota F y Sector 4 nota D). Además se encuentra en: Sector 2 habitación C (cofre), Sector 3 habitación A (cofre), Sector 3 habitación D (al buscar tesoro) y Sector 4 habitación E (escondida en la biblioteca).",
+      "cifras": {
+        "coste_oro": 400,
+        "puntos_corporales_restaurados": 4
+      },
+      "aparece_en": [
+        "tenebrosa_la_compania_tenebrosa"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "Poción de Curación Mayor",
+          "mision": "La Compañía Tenebrosa",
+          "que_es": "Poción rojiza con olor muy dulce que restaura hasta 4 puntos de cuerpo; se puede comprar en templos o hallar en cofres y estancias.",
+          "efecto": "Restaura hasta 4 Puntos Corporales perdidos cuando se consume. Se puede comprar en los Templos por 400 Monedas de Oro.",
+          "donde": "Disponible para compra en los Templos (Sector 1 nota F y Sector 4 nota D). Además se encuentra en: Sector 2 habitación C (cofre), Sector 3 habitación A (cofre), Sector 3 habitación D (al buscar tesoro) y Sector 4 habitación E (escondida en la biblioteca).",
+          "cifras": {
+            "coste_oro": 400,
+            "puntos_corporales_restaurados": 4
+          },
+          "paginas": "p02, p07, p09, p11, p13"
+        }
+      ],
+      "fuente": "Lectura por IA (agy) del libro de la historia; ver usos_en_historias",
+      "fiabilidad": "lectura_ia_libro",
+      "coste_oro": 400,
+      "efectos": [
+        "cura_cuerpo",
+        "consumible"
+      ],
+      "se_pierde_al_usar": true,
+      "bonus": {
+        "pc_restaurados": 4
+      },
+      "notas": "En la pág. 2 se describe su precio (400 Monedas de Oro) y que se vende en templos. A lo largo de la aventura aparece en múltiples salas y cofres."
+    },
+    {
+      "id": "pocion_furia_batalla_horror",
+      "nombre": "Poción de Furia de Batalla (Horror Congelado)",
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_furia_batalla_horror.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 400,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "horror_congelado",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "texto_carta": "Solo el Bárbaro puede beber este brebaje de color púrpura. Le otorga 2 ataques por turno mientras tenga Monstruos en su Línea de Visión. En cuanto no haya Monstruos en la Línea de Visión, el efecto de esta Poción desaparece. Precio: 400 Monedas de Oro",
+      "nombre_en_carta": "Poción Furia de Batalla",
+      "fuente": "El Horror Congelado, hoja de cartas «08.2 Cartas» (transcrita por agy en N3: cartas_n3/horror_cartas_p3.md)",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/El Horror Congelado/08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina_pdf": 3,
+      "fiabilidad": "transcripcion_ia",
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "cantidad": null,
+      "clases_exclusivas": [
+        "barbaro",
+        "barbara"
+      ],
+      "efectos": [
+        "dos_ataques_por_turno",
+        "consumible"
+      ],
+      "duracion": "hasta_que_no_haya_monstruos_en_linea_de_vision",
+      "parecido_a": [
+        "pocion_furia_combate_luna"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "Poción Furia de Batalla",
+          "que_es": "Poción de la Tienda del Alquimista exclusiva para el Bárbaro que le concede 2 ataques por turno mientras mantenga monstruos en línea de visión.",
+          "efecto": "Solo el Bárbaro puede beber este brebaje de color púrpura. Le otorga 2 ataques por turno siempre y cuando tenga Monstruos en su Línea de Visión. En cuanto no haya Monstruos en la Línea de Visión, el efecto de esta Poción desaparece.",
+          "donde": "Tienda del Alquimista (comprable entre misiones).",
+          "cifras": {
+            "ataques_por_turno": 2,
+            "precio_oro": 400
+          },
+          "paginas": "p03"
+        }
+      ],
+      "aparece_en": [
+        "camp_hq_horror_congelado"
+      ],
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_furia_batalla_horror.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Arte recortado de la carta: El Horror Congelado, 08.2 Cartas, hoja 3, fila 1 columna 2"
+      }
+    },
+    {
+      "id": "pocion_fuerza_gelida_horror",
+      "nombre": "Poción de Fuerza Gélida (Horror Congelado)",
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_fuerza_gelida_horror.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 200,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "horror_congelado",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "texto_carta": "Esta espumosa anaranjada sustancia otorga al Bárbaro una fuerza sobrehumana por un turno. Después de que el Bárbaro beba esta Poción, su siguiente ataque causa el doble de los Puntos Corporales de daño que saque en los Dados de Combate. Ningún otro Héroe puede utilizar esta Poción. Precio: 200 Monedas de Oro",
+      "nombre_en_carta": "Poción de Fuerza Gélida",
+      "fuente": "El Horror Congelado, hoja de cartas «08.2 Cartas» (transcrita por agy en N3: cartas_n3/horror_cartas_p3.md)",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/El Horror Congelado/08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina_pdf": 3,
+      "fiabilidad": "transcripcion_ia",
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "cantidad": null,
+      "clases_exclusivas": [
+        "barbaro",
+        "barbara"
+      ],
+      "efectos": [
+        "dano_doble_siguiente_ataque",
+        "consumible"
+      ],
+      "parecido_a": [
+        "pocion_fuerza_gelida_luna"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "Poción de Fuerza Gélida",
+          "que_es": "Poción de la Tienda del Alquimista exclusiva para el Bárbaro que duplica el daño corporal causado en su siguiente ataque.",
+          "efecto": "Esta espumosa anaranjada sustancia otorga al Bárbaro una fuerza sobrehumana por un turno. Después de que el Bárbaro beba esta Poción, su siguiente ataque causa el doble de los Puntos Corporales de daño que saque en los Dados de Combate. Ningún otro Héroe puede utilizar esta Poción.",
+          "donde": "Tienda del Alquimista (comprable entre misiones).",
+          "cifras": {
+            "multiplicador_dano": 2,
+            "precio_oro": 200
+          },
+          "paginas": "p03"
+        }
+      ],
+      "aparece_en": [
+        "camp_hq_horror_congelado"
+      ],
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_fuerza_gelida_horror.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Arte recortado de la carta: El Horror Congelado, 08.2 Cartas, hoja 3, fila 1 columna 3"
+      }
+    },
+    {
+      "id": "pocion_piel_congelada_horror",
+      "nombre": "Poción de Piel Congelada (Horror Congelado)",
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_piel_congelada_horror.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 300,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "horror_congelado",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "texto_carta": "Este brebaje solo afecta al Bárbaro y le permite tirar 2 Dados de Combate adicionales cuando se defiende de los ataques. En cuanto no haya Monstruos en la Línea de Visión del Bárbaro, el efecto de esta Poción desaparece. Precio: 300 Monedas de Oro",
+      "nombre_en_carta": "Poción de Piel Congelada",
+      "fuente": "El Horror Congelado, hoja de cartas «08.2 Cartas» (transcrita por agy en N3: cartas_n3/horror_cartas_p3.md)",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/El Horror Congelado/08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina_pdf": 3,
+      "fiabilidad": "transcripcion_ia",
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "cantidad": null,
+      "clases_exclusivas": [
+        "barbaro",
+        "barbara"
+      ],
+      "bonus": {
+        "dados_defensa_extra": 2
+      },
+      "efectos": [
+        "dados_defensa_extra",
+        "consumible"
+      ],
+      "duracion": "hasta_que_no_haya_monstruos_en_linea_de_vision",
+      "parecido_a": [
+        "pocion_piel_congelada_luna"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "Poción de Piel Congelada",
+          "que_es": "Poción de la Tienda del Alquimista exclusiva para el Bárbaro que aumenta sus dados de combate en defensa mientras tenga monstruos en línea de visión.",
+          "efecto": "Este brebaje solo afecta al Bárbaro y le permite tirar 2 Dados de Combate adicionales cuando se deﬁende de los ataques. En cuanto no haya Monstruos en la Línea de Visión del Bárbaro, el efecto de esta Poción desaparece.",
+          "donde": "Tienda del Alquimista (comprable entre misiones).",
+          "cifras": {
+            "dados_combate_defensa": 2,
+            "precio_oro": 300
+          },
+          "paginas": "p03"
+        }
+      ],
+      "aparece_en": [
+        "camp_hq_horror_congelado"
+      ],
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_piel_congelada_horror.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Arte recortado de la carta: El Horror Congelado, 08.2 Cartas, hoja 3, fila 2 columna 2"
+      }
+    },
+    {
+      "id": "pocion_rejuvenecimiento_horror",
+      "nombre": "Poción de Rejuvenecimiento (Horror Congelado)",
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pocion_rejuvenecimiento_horror.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "coste_oro": 500,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": "horror_congelado",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "texto_carta": "Cualquier Héroe que beba este líquido amarillo brillante recupera hasta 6 Puntos Corporales perdidos. Tira 1 dado rojo para determinar cuántos Puntos Corporales recupera el Héroe. Esta Poción no puede dar al Héroe más de su número inicial de Puntos Corporales. Precio: 500 Monedas de Oro",
+      "nombre_en_carta": "Poción de Rejuvenecimiento",
+      "fuente": "El Horror Congelado, hoja de cartas «08.2 Cartas» (transcrita por agy en N3: cartas_n3/horror_cartas_p3.md)",
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/El Horror Congelado/08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina_pdf": 3,
+      "fiabilidad": "transcripcion_ia",
+      "categoria": "pocion",
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "cantidad": null,
+      "bonus": {
+        "pc_max_por_tirada": 6
+      },
+      "efectos": [
+        "cura_cuerpo",
+        "consumible"
+      ],
+      "tiradas": [
+        "dado_rojo"
+      ],
+      "parecido_a": [
+        "pocion_curacion_luna"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "Poción de Rejuvenecimiento",
+          "que_es": "Poción de la Tienda del Alquimista que permite a cualquier héroe recuperar hasta 6 puntos corporales tirando un dado rojo.",
+          "efecto": "Cualquier Héroe que beba este líquido amarillo brillante recupera hasta 6 Puntos Corporales perdidos. Tira 1 dado rojo para determinar cuántos Puntos Corporales recupera el Héroe. Esta Poción no puede dar al Héroe más de su número inicial de Puntos Corporales.",
+          "donde": "Tienda del Alquimista (comprable entre misiones).",
+          "cifras": {
+            "precio_oro": 500,
+            "puntos_corporales_max": 6
+          },
+          "paginas": "p03"
+        }
+      ],
+      "aparece_en": [
+        "camp_hq_horror_congelado"
+      ],
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_rejuvenecimiento_horror.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Arte recortado de la carta: El Horror Congelado, 08.2 Cartas, hoja 3, fila 2 columna 1"
+      }
+    },
+    {
+      "id": "varita",
+      "nombre": "Varita",
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/varita.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 125,
+      "ataque_dados": 2,
+      "defensa_dados": null,
+      "expansion": "profecia_de_telor",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "texto_carta": "Arma: Esta Varita te otorga una Fuerza de Ataque de 2 Dados de Combate contra cualquier Monstruo que puedas ver. Solo puede ser utilizada por la Bruja.",
+      "nombre_en_carta": "Varita",
+      "fuente": "Hoja de personaje de la Bruja (La Profecía de Telor, 04.2); texto en catalogo_personajes.json (equipo_inicial_texto de «bruja», transcripción de N3)",
+      "fiabilidad": "transcripcion_ia",
+      "categoria": "arma",
+      "cantidad": null,
+      "equipo_inicial_de": [
+        "bruja"
+      ],
+      "aparece_en": [
+        "camp_hq_profecia_de_telor"
+      ],
+      "alcance": "distancia",
+      "clases_exclusivas": [
+        "bruja"
+      ],
+      "efectos": [
+        "ataque_a_distancia_linea_de_vision"
+      ],
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_varita.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Arte recortado de la carta de Cartas Mythic.pdf (pack Mythic, comunidad), p. 9"
+      }
+    },
+    {
+      "id": "estoque",
+      "nombre": "Estoque",
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/estoque.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 250,
+      "ataque_dados": 2,
+      "defensa_dados": null,
+      "expansion": "tormento_reina_espiritus",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "texto_carta": "Arma: Esta larga y delgada Espada te otorga una Fuerza de Ataque de 2 Dados de Combate y te permite atacar en diagonal. No puede ser utilizada por el Mago.",
+      "nombre_en_carta": "Estoque",
+      "fuente": "Hoja de personaje del Bardo (El Tormento de la Reina de los Espíritus, 05.2); texto en catalogo_personajes.json (equipo_inicial_texto de «bardo», transcripción de N3)",
+      "fiabilidad": "transcripcion_ia",
+      "categoria": "arma",
+      "cantidad": null,
+      "equipo_inicial_de": [
+        "bardo"
+      ],
+      "aparece_en": [
+        "camp_hq_tormento_reina_espiritus"
+      ],
+      "alcance": "cuerpo_a_cuerpo",
+      "ataca_en_diagonal": true,
+      "clases_excluidas": [
+        "mago"
+      ],
+      "efectos": [
+        "ataca_en_diagonal"
+      ],
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_estoque.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Arte recortado de la carta de Cartas Mythic.pdf (pack Mythic, comunidad), p. 9"
+      }
+    },
+    {
+      "id": "pocion_curacion_telor",
+      "nombre": "Poción de Curación (Profecía de Telor)",
+      "categoria": "pocion",
+      "origen": "heroquest",
+      "expansion": "profecia_de_telor",
+      "miniatura": "miniaturas/pocion_curacion_telor.png",
+      "miniatura_estado": "adaptada",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "descripcion": "Poción líquida de olor dulce de la tienda del alquimista que restaura hasta 2 Puntos de Cuerpo perdidos al ser consumida.",
+      "texto_carta": "Esta poción líquida de olor dulce restaura hasta 2 Puntos de Cuerpo perdidos cuando se consume.",
+      "donde_se_encuentra": "Tienda del Alquimista (página 2); también aparece como tesoro en la Misión 13 (habitación C) y como Poción Curativa en M01, M03, M07 y M10.",
+      "cifras": {
+        "precio_oro": 200,
+        "puntos_cuerpo": 2
+      },
+      "alias": [
+        "Poción de Curación"
+      ],
+      "aparece_en": [
+        "camp_hq_profecia_de_telor"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "Poción de Curación",
+          "que_es": "Poción líquida de olor dulce de la tienda del alquimista que restaura hasta 2 Puntos de Cuerpo perdidos al ser consumida.",
+          "efecto": "Esta poción líquida de olor dulce restaura hasta 2 Puntos de Cuerpo perdidos cuando se consume.",
+          "donde": "Tienda del Alquimista (página 2); también aparece como tesoro en la Misión 13 (habitación C) y como Poción Curativa en M01, M03, M07 y M10.",
+          "cifras": {
+            "precio_oro": 200,
+            "puntos_cuerpo": 2
+          },
+          "paginas": "p02"
+        }
+      ],
+      "fuente": "Lectura por IA (agy) del libro de la historia (camp_hq_profecia_de_telor); ver usos_en_historias",
+      "fiabilidad": "lectura_ia_libro",
+      "tienda": "alquimista",
+      "coste_oro": 200,
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "cura_cuerpo",
+        "consumible"
+      ],
+      "bonus": {
+        "pc": 2
+      },
+      "cantidad": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "parecido_a": [
+        "pocion_curacion_luna"
+      ],
+      "notas": "Poción estándar de la Tienda del Alquimista (p02, 200 de oro). En las notas de misión suele denominarse 'Poción Curativa' (M01, M03, M07, M10) o 'poción de curación' (M13).",
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_curacion_telor.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Arte recortado de la carta de Cartas Mythic.pdf (pack Mythic, comunidad), p. 9"
+      }
+    },
+    {
+      "id": "pocion_magia_telor",
+      "nombre": "Poción de Magia (Profecía de Telor)",
+      "categoria": "pocion",
+      "origen": "heroquest",
+      "expansion": "profecia_de_telor",
+      "miniatura": "miniaturas/pocion_magia_telor.png",
+      "miniatura_estado": "adaptada",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "descripcion": "Poción mágica a la venta en la tienda del alquimista que permite a un hechicero recuperar tres de los hechizos lanzados durante la misión.",
+      "texto_carta": "Cuando se consume, esta Poción permite que un lanzador de hechizos recupere tres de los hechizos que haya lanzado durante una Misión.",
+      "donde_se_encuentra": "Tienda del Alquimista (página 2); se puede comprar entre misiones.",
+      "cifras": {
+        "precio_oro": 400,
+        "hechizos": 3
+      },
+      "alias": [
+        "Poción de Magia"
+      ],
+      "aparece_en": [
+        "camp_hq_profecia_de_telor"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "Poción de Magia",
+          "que_es": "Poción mágica a la venta en la tienda del alquimista que permite a un hechicero recuperar tres de los hechizos lanzados durante la misión.",
+          "efecto": "Cuando se consume, esta Poción permite que un lanzador de hechizos recupere tres de los hechizos que haya lanzado durante una Misión.",
+          "donde": "Tienda del Alquimista (página 2); se puede comprar entre misiones.",
+          "cifras": {
+            "precio_oro": 400,
+            "hechizos": 3
+          },
+          "paginas": "p02"
+        }
+      ],
+      "fuente": "Lectura por IA (agy) del libro de la historia (camp_hq_profecia_de_telor); ver usos_en_historias",
+      "fiabilidad": "lectura_ia_libro",
+      "tienda": "alquimista",
+      "coste_oro": 400,
+      "uso": "una_vez",
+      "momento": "cualquier_momento",
+      "efectos": [
+        "recupera_hechizos_gastados",
+        "consumible"
+      ],
+      "bonus": {
+        "hechizos_recuperados": 3
+      },
+      "cantidad": null,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "parecido_a": [
+        "pocion_magia_luna"
+      ],
+      "notas": "Poción de la Tienda del Alquimista (página 2).",
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_magia_telor.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Arte recortado de la carta de Cartas Mythic.pdf (pack Mythic, comunidad), p. 9"
+      }
+    },
+    {
+      "id": "lanza",
+      "nombre": "Lanza",
+      "categoria": "arma",
+      "origen": "heroquest",
+      "expansion": "tormento_reina_espiritus",
+      "miniatura": "miniaturas/lanza.png",
+      "miniatura_estado": "adaptada",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "descripcion": "Arma de combate del equipo básico de la armería que los héroes pueden encontrar al registrar por segunda vez el arsenal orco.",
+      "texto_carta": "Arma: Esta Lanza te otorga una Fuerza de Ataque de 2 Dados de combate y te permite atacar en diagonal. Puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada.",
+      "donde_se_encuentra": "Misión 9 (El Exilio del Sabio), sala B (arsenal orco), al buscar tesoros por segunda vez.",
+      "aparece_en": [
+        "tormento_m09_el_exilio_del_sabio",
+        "camp_hq_tormento_reina_espiritus"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "Lanza",
+          "mision": "M09",
+          "que_es": "Arma de combate del equipo básico de la armería que los héroes pueden encontrar al registrar por segunda vez el arsenal orco.",
+          "efecto": "desconocido",
+          "donde": "Misión 9 (El Exilio del Sabio), sala B (arsenal orco), al buscar tesoros por segunda vez.",
+          "paginas": "p13"
+        }
+      ],
+      "fuente": "Lectura por IA (agy) del libro de la historia (camp_hq_tormento_reina_espiritus); ver usos_en_historias",
+      "fiabilidad": "texto_carta_mythic",
+      "tienda": "armeria",
+      "coste_oro": 300,
+      "cantidad": null,
+      "ataque_dados": 2,
+      "defensa_dados": null,
+      "alcance": "arrojadiza",
+      "sin_perfil_en_el_libro": true,
+      "notas": "Arma de la armería básica encontrada como tesoro en el arsenal orco. El libro de misiones no incluye su perfil de arma; el perfil (2 dados de ataque, diagonal, arrojadiza, 300 monedas de oro) sale de la carta «Lanza» de Cartas Extra (pack Mythic).",
+      "nombre_en_carta": "Lanza",
+      "etiqueta_carta": "Arma",
+      "arrojadiza": true,
+      "se_pierde_al_usar": true,
+      "ataca_en_diagonal": true,
+      "efectos": [
+        "ataca_en_diagonal",
+        "arrojadiza"
+      ],
+      "fuente_carta": "Cartas Extra.pdf (pack Mythic, comunidad), p. 3 (dos copias), transcrita por agy, contrastada con una segunda lectura (Gemini) y a ojo",
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_lanza_ajustada.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración aportada por el usuario (carpeta 10_imagenes, 21/11/2026)"
+      }
+    },
+    {
+      "id": "escudo_fenix",
+      "nombre": "Escudo de Fénix",
+      "origen": "heroquest",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/escudo_fenix.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "armeria",
+      "coste_oro": 150,
+      "ataque_dados": null,
+      "defensa_dados": 1,
+      "expansion": "misiones_online",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "descripcion": "Escudo blasonado con un fénix que los héroes encuentran en el estante de armas de la sala D de la Misión Online 0; funciona como el Escudo de la armería.",
+      "texto_carta": "Armadura: Este Escudo, blasonado con motivo de un Fénix, otorga 1 Dado de Defensa adicional. No puede ser combinada con el Hacha de Batalla ni el Bastón. No puede ser utilizada por el Mago.",
+      "nombre_en_carta": "Escudo de Fénix",
+      "etiqueta_carta": "Armadura",
+      "donde_se_encuentra": "Misión Online 0 (Nuevos Comienzos), sala D, en el estante de armas, al buscar tesoro el primer héroe.",
+      "aparece_en": [
+        "online_m01_nuevos_comienzos",
+        "camp_neef_misiones_online"
+      ],
+      "usos_en_historias": [
+        {
+          "nombre": "escudo blasonado con motivo de un fénix",
+          "mision": "online_m01_nuevos_comienzos",
+          "que_es": "Escudo exactamente como el descrito en la armería, blasonado con un fénix.",
+          "efecto": "Todos los objetos en este estante de armas se han deteriorado, sin embargo, el primer héroe que busque tesoro encontrará un escudo exactamente como el descrito en la armería. Este escudo está blasonado con motivo de un fénix y, además de una fina capa de polvo, no aparenta verse afectado por el paso del tiempo.",
+          "donde": "Sala D, estante de armas.",
+          "paginas": "p01"
+        }
+      ],
+      "fuente": "Misión Online 0 «Nuevos Comienzos» (00.0 - ONLINE - Nuevos Comienzos.pdf), p. 1, sala D; texto limpio del libreto A5 de misiones online (pack Mythic)",
+      "fuente_carta": "Cartas Extra.pdf (pack Mythic, comunidad), p. 3, transcrita por agy, contrastada con una segunda lectura (Gemini) y a ojo",
+      "fiabilidad": "texto_carta_mythic",
+      "categoria": "armadura",
+      "pieza": "escudo",
+      "cantidad": null,
+      "clases_excluidas": [
+        "mago"
+      ],
+      "incompatible_con": [
+        "hacha_batalla",
+        "baston"
+      ],
+      "usable_por_monje": false,
+      "efectos": [
+        "defensa_extra"
+      ],
+      "parecido_a": [
+        "escudo"
+      ],
+      "notas": "Mismo perfil que el Escudo de la caja base (150 monedas, 1 dado de defensa, no con Hacha de Batalla ni Bastón, no Mago) con otro dibujo. El libro dice «un escudo exactamente como el descrito en la armería».",
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_escudo_fenix.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Arte recortado de la carta de Cartas Extra.pdf (pack Mythic, comunidad), p. 3"
+      }
+    },
+    {
+      "id": "pocion_sabiduria_ancestral",
+      "nombre": "Poción de la Sabiduría Ancestral",
+      "alias": [
+        "Poción de Sabiduría Ancestral"
+      ],
+      "categoria": "pocion",
+      "tienda": "alquimista",
+      "coste_oro": 400,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "cantidad": 1,
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "se_pierde_al_usar": true,
+      "texto_carta": "Te calmas de inmediato. Sabes que puedes con esto. Bebe esta Poción para recuperar un hechizo o habilidad cualesquiera que hayas usado. Solo puedes usar una de estas pociones por Misión.",
+      "origen": "heroquest",
+      "expansion": "junglas_de_delthrak",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "aparece_en": [
+        "camp_hq_junglas_de_delthrak",
+        "junglas_m08_el_templo_en_ruinas",
+        "junglas_m13_camino_b_el_camposanto"
+      ],
+      "fuente": "Las Junglas de Delthrak, Libro de Misiones (Heval), p. 2, 27, 37",
+      "fiabilidad": "transcripcion_ia",
+      "en_caja_base": false,
+      "estado_catalogo": "idea",
+      "pagina_pdf": 2,
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/Las Junglas de Delthrak/Libreto_de_Misiones_Las_Junglas_de_Delthrak_HQ21_Español_Heval.pdf",
+      "miniatura": "miniaturas/pocion_sabiduria_ancestral.png",
+      "miniatura_estado": "adaptada",
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_sabiduria_ancestral.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "id": "elixir_pasos_de_arana",
+      "nombre": "Elixir de Pasos de Araña",
+      "alias": [
+        "Poción de Pasos de Araña"
+      ],
+      "categoria": "pocion",
+      "tienda": "alquimista",
+      "coste_oro": 100,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "cantidad": 1,
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "se_pierde_al_usar": true,
+      "texto_carta": "Hay algo oscuro dentro del frasco. Es mejor ni pensar en ello. Bebe esta Poción para desplazarte sin sufrir efectos por las casillas que contengan Trampas de Foso ya reveladas, Terrenos Peligrosos, Muebles y Monstruos. Los efectos de esta Poción terminan si sufres cualquier daño.",
+      "origen": "heroquest",
+      "expansion": "junglas_de_delthrak",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "aparece_en": [
+        "camp_hq_junglas_de_delthrak",
+        "junglas_m04_los_tumulos_de_la_maldicion"
+      ],
+      "fuente": "Las Junglas de Delthrak, Libro de Misiones (Heval), p. 2, 19",
+      "fiabilidad": "transcripcion_ia",
+      "en_caja_base": false,
+      "estado_catalogo": "idea",
+      "pagina_pdf": 2,
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/Las Junglas de Delthrak/Libreto_de_Misiones_Las_Junglas_de_Delthrak_HQ21_Español_Heval.pdf",
+      "miniatura": "miniaturas/elixir_pasos_de_arana.png",
+      "miniatura_estado": "adaptada",
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_elixir_pasos_de_arana.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "id": "pocion_sangre_de_serpiente",
+      "nombre": "Poción de Sangre de Serpiente",
+      "categoria": "pocion",
+      "tienda": "alquimista",
+      "coste_oro": 50,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "cantidad": 1,
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "se_pierde_al_usar": true,
+      "texto_carta": "Su consistencia te revuelve el estómago, pero su efecto es innegable. Bebe esta Poción para curar la parálisis causada por criaturas venenosas.",
+      "origen": "heroquest",
+      "expansion": "junglas_de_delthrak",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "aparece_en": [
+        "camp_hq_junglas_de_delthrak",
+        "junglas_m04_los_tumulos_de_la_maldicion"
+      ],
+      "fuente": "Las Junglas de Delthrak, Libro de Misiones (Heval), p. 2, 19",
+      "fiabilidad": "transcripcion_ia",
+      "en_caja_base": false,
+      "estado_catalogo": "idea",
+      "pagina_pdf": 2,
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/Las Junglas de Delthrak/Libreto_de_Misiones_Las_Junglas_de_Delthrak_HQ21_Español_Heval.pdf",
+      "miniatura": "miniaturas/pocion_sangre_de_serpiente.png",
+      "miniatura_estado": "adaptada",
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pocion_sangre_de_serpiente.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null
+      }
+    },
+    {
+      "id": "hacha_batalla_hueso",
+      "nombre": "Hacha de Batalla de Hueso",
+      "categoria": "arma",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": 4,
+      "defensa_dados": null,
+      "cantidad": 1,
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "parecido_a": [
+        "hacha_batalla"
+      ],
+      "alcance": "cuerpo_a_cuerpo",
+      "clases_excluidas": [
+        "mago"
+      ],
+      "dos_manos": true,
+      "texto_carta": "Las Armas hechas de hueso son idénticas a las Armas con los mismos nombres que se encuentran en la Armería, pero las Armas de Hueso no tienen ningún valor en Oro y no pueden comprarse ni venderse.",
+      "notas": "Las cifras son las del Hacha de Batalla: el libro dice que las armas de hueso son idénticas.",
+      "origen": "heroquest",
+      "expansion": "horda_del_ogro",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "aparece_en": [
+        "camp_hq_horda_del_ogro"
+      ],
+      "fuente": "La Horda del Ogro, Libro de Misiones (Heval), p. 8, 13",
+      "fiabilidad": "transcripcion_ia",
+      "en_caja_base": false,
+      "estado_catalogo": "idea",
+      "pagina_pdf": 8,
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/La Horda del Ogro/11.1-Libreto La Horda del Ogro HQ21 (Heval) (1).pdf",
+      "miniatura": null,
+      "miniatura_estado": "pendiente"
+    },
+    {
+      "id": "espada_larga_hueso",
+      "nombre": "Espada Larga de Hueso",
+      "categoria": "arma",
+      "tienda": null,
+      "coste_oro": null,
+      "ataque_dados": 3,
+      "defensa_dados": null,
+      "cantidad": 1,
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "parecido_a": [
+        "espada_larga"
+      ],
+      "alcance": "cuerpo_a_cuerpo",
+      "clases_excluidas": [
+        "mago"
+      ],
+      "ataca_en_diagonal": true,
+      "texto_carta": "Las Armas hechas de hueso son idénticas a las Armas con los mismos nombres que se encuentran en la Armería, pero las Armas de Hueso no tienen ningún valor en Oro y no pueden comprarse ni venderse.",
+      "notas": "Las cifras son las de la Espada Larga: el libro dice que las armas de hueso son idénticas.",
+      "origen": "heroquest",
+      "expansion": "horda_del_ogro",
+      "sistemas": [
+        "deshero",
+        "herodes",
+        "heroquest"
+      ],
+      "aparece_en": [
+        "camp_hq_horda_del_ogro",
+        "horda_m04_infiltracion_en_la_fortaleza_de_los_ogros"
+      ],
+      "fuente": "La Horda del Ogro, Libro de Misiones (Heval), p. 8, 27",
+      "fiabilidad": "transcripcion_ia",
+      "en_caja_base": false,
+      "estado_catalogo": "idea",
+      "pagina_pdf": 8,
+      "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/La Horda del Ogro/11.1-Libreto La Horda del Ogro HQ21 (Heval) (1).pdf",
+      "miniatura": null,
+      "miniatura_estado": "pendiente"
+    }
+  ]
+}

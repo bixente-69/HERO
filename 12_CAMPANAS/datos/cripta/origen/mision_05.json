@@ -1,0 +1,808 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_05",
+ "titulo": "La Ciudad Hundida de Buubhealxea",
+ "orden": 5,
+ "de": 10,
+ "campana_id": "cripta",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8005,
+  "jefe": "reina_goblin_buubhealxea",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 05",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "goblin",
+    "orco",
+    "reina_goblin_buubhealxea",
+    "zombi"
+   ],
+   "jefes": [
+    "reina_goblin_buubhealxea"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "tumba"
+   ],
+   "trampas": [
+    "bloque",
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 4,
+    "max": 4
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 8
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 4
+    },
+    {
+     "id": "goblin",
+     "cantidad": 8
+    },
+    {
+     "id": "orco",
+     "cantidad": 10
+    },
+    {
+     "id": "reina_goblin_buubhealxea",
+     "cantidad": 2
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "abominacion"
+  },
+  "expansion": "la_cripta_de_la_oscuridad_perpetua"
+ },
+ "quest": {
+  "id": "mision_05",
+  "title": "La Ciudad Hundida de Buubhealxea",
+  "rock": [
+   "B2:I4",
+   "R2:U5",
+   "Z3:Z9",
+   "B5:E9",
+   "S10:Z10",
+   "F11:I13",
+   "Z11:Z18",
+   "F14:L14",
+   "O14:R14",
+   "F15:U18",
+   "J19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "Y2",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "J6",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "R6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "H10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "X15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "A1",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "C1",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "L6",
+    "edge": "N",
+    "type": "secret"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "tumba",
+    "at": "V3",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "J4",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "F5"
+   },
+   {
+    "kind": "cofre",
+    "at": "K9"
+   },
+   {
+    "kind": "mesa",
+    "at": "R11",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "chimenea",
+    "at": "V11",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "F7",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "alacena",
+    "at": "R7",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "V9",
+    "w": 1,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "C11",
+    "w": 3,
+    "h": 1
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "G1"
+   },
+   {
+    "kind": "lanza",
+    "at": "X1"
+   },
+   {
+    "kind": "bloque",
+    "at": "N2"
+   },
+   {
+    "kind": "foso",
+    "at": "A19"
+   }
+  ],
+  "blocked": [
+   "B1",
+   "Z2",
+   "B10",
+   "R10",
+   "I19",
+   "K10",
+   "M14",
+   "N14",
+   "E17",
+   "V18"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "goblin",
+    "at": "L2"
+   },
+   {
+    "kind": "orco",
+    "at": "Q2"
+   },
+   {
+    "kind": "goblin",
+    "at": "K3"
+   },
+   {
+    "kind": "abominacion",
+    "at": "P3"
+   },
+   {
+    "kind": "orco",
+    "at": "O5"
+   },
+   {
+    "kind": "abominacion",
+    "at": "M6"
+   },
+   {
+    "kind": "abominacion",
+    "at": "N6"
+   },
+   {
+    "kind": "zombi",
+    "at": "T6"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "V6"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "X6"
+   },
+   {
+    "kind": "abominacion",
+    "at": "H7"
+   },
+   {
+    "kind": "orco",
+    "at": "N8"
+   },
+   {
+    "kind": "zombi",
+    "at": "S8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "W8"
+   },
+   {
+    "kind": "orco",
+    "at": "M9"
+   },
+   {
+    "kind": "orco",
+    "at": "P9"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Y9"
+   },
+   {
+    "kind": "reina_goblin_buubhealxea",
+    "at": "L10"
+   },
+   {
+    "kind": "orco",
+    "at": "M11"
+   },
+   {
+    "kind": "orco",
+    "at": "N11"
+   },
+   {
+    "kind": "goblin",
+    "at": "E12"
+   },
+   {
+    "kind": "orco",
+    "at": "P12"
+   },
+   {
+    "kind": "goblin",
+    "at": "X12"
+   },
+   {
+    "kind": "abominacion",
+    "at": "D13"
+   },
+   {
+    "kind": "goblin",
+    "at": "W13"
+   },
+   {
+    "kind": "goblin",
+    "at": "C14"
+   },
+   {
+    "kind": "orco",
+    "at": "C15"
+   },
+   {
+    "kind": "goblin",
+    "at": "D16"
+   },
+   {
+    "kind": "abominacion",
+    "at": "V16"
+   },
+   {
+    "kind": "goblin",
+    "at": "B17"
+   },
+   {
+    "kind": "orco",
+    "at": "D18"
+   },
+   {
+    "kind": "abominacion",
+    "at": "X18"
+   },
+   {
+    "kind": "abominacion",
+    "at": "G19"
+   },
+   {
+    "kind": "reina_goblin_buubhealxea",
+    "at": "L9"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "X",
+    "at": "C1"
+   },
+   {
+    "letter": "E",
+    "at": "M5"
+   },
+   {
+    "letter": "D",
+    "at": "L6"
+   },
+   {
+    "letter": "E",
+    "at": "L9"
+   },
+   {
+    "letter": "C",
+    "at": "S9"
+   },
+   {
+    "letter": "B",
+    "at": "W9"
+   },
+   {
+    "letter": "B",
+    "at": "V12"
+   },
+   {
+    "letter": "A",
+    "at": "D17"
+   },
+   {
+    "letter": "A",
+    "at": "V17"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Abrirte paso por las ruinas sumergidas, vencer a la reina goblin Buubhealxea para obtener la Llave esquelética y escapar por la puerta de salida norte.",
+   "donde": "C1"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A1",
+   "borde": "N"
+  },
+  "zonas": [
+   {
+    "letra": "X",
+    "at": "C1",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La puerta de salida está cerrada y solo cede ante la Llave esquelética del cofre de Buubhealxea."
+    }
+   },
+   {
+    "letra": "E",
+    "at": "M5",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La reina goblin Buubhealxea (8 movimiento, 3 ataque, 3 defensa, 3 Cuerpo, 2 Mente) lanza Dominación, Miedo y Huida Fugaz hacia la estancia X. "
+    }
+   },
+   {
+    "letra": "D",
+    "at": "L6",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al buscar puertas secretas, el banco de alquimista se aparta un espacio hacia el norte siguiendo la flecha marcada y destapa un acceso oculto detrás."
+    },
+    "sala": "S3"
+   },
+   {
+    "letra": "E",
+    "at": "L9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La reina goblin Buubhealxea (8 movimiento, 3 ataque, 3 defensa, 3 Cuerpo, 2 Mente) lanza Dominación, Miedo y Huida Fugaz hacia la estancia X. "
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "C",
+    "at": "S9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El primer registro de tesoro revela un ratón que intenta alcanzar queso añejo en lo alto del armario. "
+    },
+    "sala": "S9"
+   },
+   {
+    "letra": "B",
+    "at": "W9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al buscar puertas secretas aparece un angosto conducto por la chimenea hasta la puerta secreta de la sala B superior. "
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "B",
+    "at": "V12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al buscar puertas secretas aparece un angosto conducto por la chimenea hasta la puerta secreta de la sala B superior. "
+    },
+    "sala": "S16"
+   },
+   {
+    "letra": "A",
+    "at": "D17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al buscar puertas secretas se descubre un panel suelto en el muro que comunica mediante un gatera estrecha con la otra estancia marcada con A."
+    },
+    "sala": "S20"
+   },
+   {
+    "letra": "A",
+    "at": "V17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al buscar puertas secretas se descubre un panel suelto en el muro que comunica mediante un gatera estrecha con la otra estancia marcada con A."
+    },
+    "sala": "S22"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 8
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 4
+   },
+   {
+    "id": "goblin",
+    "cantidad": 8
+   },
+   {
+    "id": "orco",
+    "cantidad": 10
+   },
+   {
+    "id": "reina_goblin_buubhealxea",
+    "cantidad": 2
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "mecanismo_oculto",
+   "jefe_teletransportado",
+   "objeto_clave"
+  ],
+  "salida": {
+   "at": "C1",
+   "borde": "N"
+  },
+  "momentos": [
+   {
+    "id": "m05_inicio_hundida",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "La ciudad sepultada",
+    "texto": "Las aguas rezuman entre los arcos partidos de la antigua ciudad humana. Hacia el este, la puerta de salida aguarda sellada por un mecanismo que solo cederá ante la llave de la reina goblin.",
+    "mesa": null,
+    "imagen": "escena.cripta.m05",
+    "efectos": [
+     {
+      "tipo": "sellar",
+      "puertas": [
+       {
+        "at": "C1",
+        "borde": "N"
+       }
+      ],
+      "hasta": "derrotar:L9",
+      "motivo": "La puerta está cerrada; necesitáis vencer a Buubhealxea y tomar la Llave esquelética de su cofre."
+     }
+    ]
+   },
+   {
+    "id": "m05_panel_a_descubrir",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "D17"
+     ]
+    },
+    "repite": false,
+    "titulo": "Panel suelto en el muro",
+    "texto": "Una losa mal encajada deja entrever una estrecha gatera que horada la roca. Quien se arrastre por la marca del suelo saldrá al otro extremo de las ruinas.",
+    "mesa": "Pisar la casilla del pasaje (D17) traslada al héroe al otro lado de la ciudad hundida.",
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   },
+   {
+    "id": "m05_gatera_a",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "D17"
+     ]
+    },
+    "repite": true,
+    "titulo": "Por la gatera oculta",
+    "texto": "Te deslizas a rastras por el angosto conducto polvoriento hasta desembocar en una cámara lejana de la ciudad sepultada.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "V17"
+     }
+    ]
+   },
+   {
+    "id": "m05_chimenea_descubrir",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "V12"
+     ]
+    },
+    "repite": false,
+    "titulo": "El tiro de la chimenea",
+    "texto": "Un hilillo de agua se cuela bajo la puerta del este, claramente atrancada frente a un diluvio. En cambio, por la chimenea asciende un conducto estrecho hacia el nivel superior.",
+    "mesa": "La puerta este no puede abrirse. Pisar la casilla de la chimenea (V12) permite trepar hasta la sala B superior.",
+    "imagen": "escena.general.trampa",
+    "efectos": []
+   },
+   {
+    "id": "m05_chimenea_b",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "V12"
+     ]
+    },
+    "repite": true,
+    "titulo": "A través de la chimenea",
+    "texto": "Trepas por el conducto tiznado de hollín y sales tras la puerta secreta de la estancia superior.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "W9"
+     }
+    ]
+   },
+   {
+    "id": "m05_raton_queso",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "S9"
+     ]
+    },
+    "repite": false,
+    "titulo": "Un ratón goloso",
+    "texto": "En el estante alto del armario, un ratón pugna por alcanzar un trozo de queso añejo. Si le ayudas, se unirá al grupo como familiar capaz de espiar tras una puerta cerrada.",
+    "mesa": "Si ayudas al ratón con el queso, colócalo delante de cualquier puerta cerrada de otra misión para revelar monstruos y muebles una vez.",
+    "imagen": "escena.cripta.raton",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "familiar_de_mago"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m05_reina_buubhealxea",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "L9",
+      "L6"
+     ]
+    },
+    "repite": false,
+    "titulo": "La reina Buubhealxea",
+    "texto": "Entre frascos y mesas de alquimia os aguarda la soberana goblin junto a su arcón. Detrás del banco de trabajo, una flecha grabada apunta hacia un paso secreto.",
+    "mesa": "Buubhealxea (8 mov, 3 atk, 3 def, 3 PC) lanza Dominación, Miedo y Huida Fugaz hacia X. Buscad puerta secreta para apartar el banco hacia el norte.",
+    "imagen": "escena.cripta.buubhealxea",
+    "efectos": []
+   },
+   {
+    "id": "m05_cofre_reina",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "L9",
+      "K9"
+     ]
+    },
+    "repite": false,
+    "titulo": "El tesoro de la reina goblin",
+    "texto": "Dentro del cofre real yacen un fémur roído, 400 monedas de oro para todo el grupo y una mano ósea tallada cuyo índice hace las veces de llave.",
+    "mesa": "Con la Llave esquelética y Buubhealxea vencida, abrid la puerta de salida al norte.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 400,
+      "repartir": true,
+      "objetos": [
+       "llave_esqueletica"
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.cripta.m05",
+   "jefe": "escena.cripta.buubhealxea",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "reina_goblin_buubhealxea",
+   "figura": "goblin",
+   "at": "L10",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 8,
+    "ataque": 3,
+    "defensa": 3,
+    "cuerpo": 3,
+    "mente": 2,
+    "verificado": true,
+    "fuente": "La Cripta de la Oscuridad Perpetua, libro de misiones (12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF, PDF con texto), p. 8 del PDF; cifras de la tabla MOVIMIENTO/ATAQUE/DEFENSA/CUERPO/MENTE leídas por posición de columna y comprobadas con el texto"
+   }
+  },
+  "monstruo_errante": {
+   "id": "abominacion"
+  }
+ },
+ "texto": {
+  "historia": "Bajo las minas yace una antigua ciudad humana sepultada por un remoto terremoto. Allí se atrinchera la reina goblin Buubhealxea entre pasadizos anegados, conductos ocultos y muebles desplazables.",
+  "pergamino": "Al franquear la pesada puerta de hierro os golpea una bocanada de aire viciado y descubrís peldaños toscos que descienden aún más bajo la montaña. Conforme bajáis, el rumor de agua corriente crece en la penumbra: habéis dado con los vestigios de una metrópoli humana tragada por la tierra siglos atrás, hoy guarida de los esbirros de la reina goblin.",
+  "notas": {
+   "A": "Al buscar puertas secretas se descubre un panel suelto en el muro que comunica mediante un gatera estrecha con la otra estancia marcada con A.",
+   "B": "Al buscar puertas secretas aparece un angosto conducto por la chimenea hasta la puerta secreta de la sala B superior. La puerta del muro este rezuma agua y contiene un torrente: está atrancada y es imposible abrirla.",
+   "C": "El primer registro de tesoro revela un ratón que intenta alcanzar queso añejo en lo alto del armario. Quien decida ayudarle obtiene una miniatura de rata capaz de espiar tras una puerta cerrada en cualquier aventura futura antes de marcharse.",
+   "D": "Al buscar puertas secretas, el banco de alquimista se aparta un espacio hacia el norte siguiendo la flecha marcada y destapa un acceso oculto detrás.",
+   "E": "La reina goblin Buubhealxea (8 movimiento, 3 ataque, 3 defensa, 3 Cuerpo, 2 Mente) lanza Dominación, Miedo y Huida Fugaz hacia la estancia X. Su arcón guarda un fémur roído, 400 monedas de oro a repartir y la Llave esquelética.",
+   "X": "La puerta de salida está cerrada y solo cede ante la Llave esquelética del cofre de Buubhealxea."
+  },
+  "reglas_especiales": "Los héroes entran por el borde norte (A1) y deben salir por la puerta cerrada X (C1) tras derrotar a la reina y conseguir la Llave esquelética. Las 400 monedas del cofre real se reparten entre los supervivientes.",
+  "cierre": "Abatida la reina goblin y abierta la cerradura con la macabra llave de hueso, los aventureros cruzan el umbral antes de que las aguas retenidas inunden las galerías."
+ },
+ "avisos": [
+  "Los hechizos de Buubhealxea (Dominación, Miedo y Huida Fugaz hacia la zona de la salida X) se resuelven en la mesa.",
+  "La puerta del muro este de la sala B (V11:Y14) que contiene el agua es narrativa y no figura como puerta transitable en el tablero.",
+  "El ratón familiar hallado en la sala C (S9) permite espiar una sala cerrada en una misión posterior antes de marcharse.",
+  "En la aplicación, el paso oculto por el banco de alquimista se modela con una puerta secreta en L6 norte, y las gateras A y B trasladan al héroe que pisa sus casillas.",
+  "miniaturas pendientes (sin fichero): reina_goblin_buubhealxea"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "cripta_m05_la_ciudad_hundida_de_buubhealxea",
+  "resumen": "Persecución subterránea contra la reina goblin Buubhealxea por las ruinas sumergidas, atravesando gateras, chimeneas y pasadizos tras muebles.",
+  "fuente": {
+   "pdf": "12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF",
+   "paginas": "8"
+  }
+ }
+}

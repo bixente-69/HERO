@@ -1,0 +1,13 @@
+{
+  "base_cartas_p03_f1c1": {"nombre": "Goblin", "cara": "anverso", "cifras": {"movimiento": 10, "ataque": 2, "defensa": 1, "cuerpo": 1, "mente": 1}},
+  "base_cartas_p03_f3c1": {"nombre": "Guerrero del Terror", "cifras": {"movimiento": 7, "ataque": 4, "defensa": 4, "cuerpo": 3, "mente": 3}},
+  "base_cartas_p03_f3c2": {"nombre": "Gárgola", "cifras": {"movimiento": 6, "ataque": 4, "defensa": 5, "cuerpo": 3, "mente": 4}},
+  "base_cartas_p03_f3c3": {"nombre": "Fimir", "cifras": {"movimiento": 6, "ataque": 3, "defensa": 3, "cuerpo": 2, "mente": 3}},
+  "base_cartas_p01_f1c1": {"nombre": "Bárbaro", "cara": "anverso", "cifras": {"movimiento": null, "ataque": 3, "defensa": 2, "cuerpo": 8, "mente": 2}},
+  "base_cartas_p04_f1c1": {"cara": "reverso"},
+  "horror_cartas_p07_f2c3": {"nombre": "Oso de Guerra Polar", "cifras": {"movimiento": 6, "ataque": 4, "defensa": 3, "cuerpo": 6, "mente": 2}},
+  "horror_cartas_p07_f3c1": {"nombre": "Gremlin de Hielo", "cifras": {"movimiento": 10, "ataque": 2, "defensa": 3, "cuerpo": 3, "mente": 3}},
+  "horror_cartas_p07_f2c1": {"nombre": "El Espadachín", "cifras": {"movimiento": 5, "ataque": 4, "defensa": 5, "cuerpo": 2, "mente": 2}},
+  "luna_cartas_p02_f1c1": {"nombre": "Sectario del Terror", "cifras": {"movimiento": 7, "ataque": 2, "defensa": 2, "cuerpo": 1, "mente": 2}},
+  "luna_cartas_p01_f2c2": {"nombre": "Ballestera", "cifras": {"movimiento": 6, "ataque": 3, "defensa": 3, "cuerpo": 2, "mente": 2}}
+}

@@ -1,0 +1,557 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_04",
+ "titulo": "El Oro del Príncipe Magnus",
+ "orden": 4,
+ "de": 14,
+ "campana_id": "libro_original",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8004,
+  "jefe": "gulthor",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 04",
+   "enemigos": [
+    "abominacion",
+    "goblin",
+    "gulthor",
+    "orco"
+   ],
+   "jefes": [
+    "gulthor"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "potro_tortura"
+   ],
+   "trampas": [
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 7,
+    "max": 7
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 1
+    },
+    {
+     "id": "goblin",
+     "cantidad": 6
+    },
+    {
+     "id": "gulthor",
+     "cantidad": 1
+    },
+    {
+     "id": "orco",
+     "cantidad": 12
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "potro_tortura"
+   ],
+   "recompensa_oro": 240,
+   "monstruo_errante": "abominacion"
+  }
+ },
+ "quest": {
+  "id": "mision_04",
+  "title": "El Oro del Príncipe Magnus",
+  "rock": [
+   "A1:K1",
+   "A2:E9",
+   "O2:Y4",
+   "M5:Y5",
+   "M6:U6",
+   "M7:N7",
+   "R7:U9",
+   "A10:A18",
+   "F11:G13",
+   "J11:J12",
+   "R11:Z11",
+   "Q12:Z12",
+   "J13:Z13",
+   "F14:Z14",
+   "F15:R17",
+   "Z15:Z19",
+   "F18:L18",
+   "O18:R18"
+  ],
+  "doors": [
+   {
+    "at": "J3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M3",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "F5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "C11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "D15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V18",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "X19",
+    "edge": "N",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "T15",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "alacena",
+    "at": "J2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "potro_tortura",
+    "at": "G5",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "chimenea",
+    "at": "W6",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "K9"
+   },
+   {
+    "kind": "cofre",
+    "at": "K10"
+   },
+   {
+    "kind": "cofre",
+    "at": "K11"
+   },
+   {
+    "kind": "mesa",
+    "at": "B15",
+    "w": 2,
+    "h": 3
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "Z2"
+   },
+   {
+    "kind": "lanza",
+    "at": "J7"
+   },
+   {
+    "kind": "lanza",
+    "at": "P7"
+   },
+   {
+    "kind": "foso",
+    "at": "J8"
+   },
+   {
+    "kind": "foso",
+    "at": "Q8"
+   },
+   {
+    "kind": "foso",
+    "at": "G10"
+   },
+   {
+    "kind": "lanza",
+    "at": "E18"
+   }
+  ],
+  "blocked": [
+   "L1",
+   "L7",
+   "O7",
+   "B10",
+   "J10",
+   "Z10",
+   "Q11",
+   "A19",
+   "Y19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M4",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M18",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "orco",
+    "at": "H3"
+   },
+   {
+    "kind": "goblin",
+    "at": "F6"
+   },
+   {
+    "kind": "goblin",
+    "at": "I8"
+   },
+   {
+    "kind": "goblin",
+    "at": "N8"
+   },
+   {
+    "kind": "orco",
+    "at": "W8"
+   },
+   {
+    "kind": "orco",
+    "at": "M9"
+   },
+   {
+    "kind": "orco",
+    "at": "V9"
+   },
+   {
+    "kind": "orco",
+    "at": "X9"
+   },
+   {
+    "kind": "gulthor",
+    "at": "L10"
+   },
+   {
+    "kind": "abominacion",
+    "at": "M10"
+   },
+   {
+    "kind": "orco",
+    "at": "Q10"
+   },
+   {
+    "kind": "orco",
+    "at": "C11"
+   },
+   {
+    "kind": "orco",
+    "at": "D11"
+   },
+   {
+    "kind": "orco",
+    "at": "M11"
+   },
+   {
+    "kind": "goblin",
+    "at": "N12"
+   },
+   {
+    "kind": "goblin",
+    "at": "W16"
+   },
+   {
+    "kind": "orco",
+    "at": "D17"
+   },
+   {
+    "kind": "orco",
+    "at": "E17"
+   },
+   {
+    "kind": "goblin",
+    "at": "X17"
+   },
+   {
+    "kind": "orco",
+    "at": "C19"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "K12"
+   }
+  ],
+  "texts": [
+   {
+    "text": "GULTHOR",
+    "at": "L9"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Recuperar los tres cofres del tesoro real y transportarlos hasta la escalera.",
+   "donde": "K12",
+   "transporte": {
+    "pieza": "cofre",
+    "nombre": "el arcón",
+    "nombre_plural": "arcones",
+    "cantidad": 3,
+    "destino": "escalera",
+    "dados_movimiento": 1,
+    "sin_oro": true
+   }
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "T15"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "K12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En esta cámara reposan las tres arcas selladas con el blasón del príncipe Magnus. "
+    },
+    "sala": "S11"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 1
+   },
+   {
+    "id": "goblin",
+    "cantidad": 6
+   },
+   {
+    "id": "gulthor",
+    "cantidad": 1
+   },
+   {
+    "id": "orco",
+    "cantidad": 12
+   }
+  ],
+  "recompensa": {
+   "oro": 240,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "cofres_que_frenan"
+  ],
+  "momentos": [
+   {
+    "id": "m04_campamento",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "W8",
+      "V9"
+     ]
+    },
+    "repite": false,
+    "titulo": "Guarida en las cumbres",
+    "texto": "El resplandor de la chimenea ilumina a una partida de orcos que vigila los accesos de la cueva. Habéis dado con la madriguera de los salteadores.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   },
+   {
+    "id": "m04_puerta_secreta",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "M3",
+      "borde": "W"
+     }
+    },
+    "repite": false,
+    "titulo": "Atajo en la roca",
+    "texto": "La pared cede revelando un pasaje oculto tras el armario de la cámara norte, abriendo una ruta directa hacia el corazón del complejo.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   },
+   {
+    "id": "m04_sala_cofres",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "K10",
+      "K12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Los tres cofres del rey",
+    "texto": "En la cámara central descansan los tres pesados arcones marcados con el sello real del príncipe Magnus, custodiados por una guardia feroz.",
+    "mesa": null,
+    "imagen": "escena.original.cofres",
+    "efectos": []
+   },
+   {
+    "id": "m04_coger_cofre",
+    "cuando": {
+     "tipo": "coger_pieza",
+     "pieza": "cofre"
+    },
+    "repite": false,
+    "titulo": "Cargando el tesoro real",
+    "texto": "Alzáis uno de los pesados cofres sellados. Cada arcón guarda 250 monedas y joyas de la corona, pero su enorme peso frena el paso.",
+    "mesa": "Un héroe solo puede llevar un cofre a la vez y tira 1 dado rojo de movimiento mientras lo transporta. El oro de estos cofres pertenece al rey.",
+    "imagen": "escena.original.cofres",
+    "efectos": []
+   },
+   {
+    "id": "m04_gulthor_cae",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "L10"
+    },
+    "repite": false,
+    "titulo": "¡Gulthor ha caído!",
+    "texto": "El guerrero acorazado se desploma con estrépito metálico. Sin su cabecilla, la ruta de regreso hacia la escalera queda algo más despejada.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.original.m04",
+   "jefe": "escena.original.gulthor",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "gulthor",
+   "figura": "guerrero_terror",
+   "at": "L10",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 7,
+    "ataque": 4,
+    "defensa": 4,
+    "cuerpo": 3,
+    "mente": 3,
+    "verificado": true,
+    "fuente": "Carta de monstruo de la caja base (JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3), leída por dos IAs y comprobada a ojo; decisión del usuario del 19/11/2026: mandan las cartas"
+   }
+  },
+  "monstruo_errante": {
+   "id": "abominacion"
+  }
+ },
+ "texto": {
+  "historia": "Una caravana que transportaba tributos destinados a las arcas del monarca ha sufrido una emboscada en los desfiladeros. Los asaltantes, una partida de orcos afincada en las Montañas Oscuras bajo el mando del temible Gulthor, huyeron con tres pesados arcones repletos de caudales. El príncipe Magnus moviliza a los aventureros para asaltar el escondrijo y reintegrar intacto el patrimonio de la corona.",
+  "pergamino": "Un convoy real que portaba tres cofres colmados de riquezas hacia la capital fue interceptado por salteadores. La facción responsable se cobija en las entrañas de las Montañas Oscuras y está capitaneada por Gulthor, un implacable Guerrero del Terror. Se promete una gratificación de 240 monedas de oro a los intrépidos que penetren en la guarida, rescaten las tres arcas selladas y restituyan hasta la última pieza. Devolved el tesoro íntegro a la escalera y la corona sabrá corresponder vuestro servicio.",
+  "notas": {
+   "A": "En esta cámara reposan las tres arcas selladas con el blasón del príncipe Magnus. Cada cofre permanece cerrado y resguarda 250 monedas de oro junto a valiosas joyas reales. Cada miembro del grupo solo puede acarrear un arcón a la vez, lo que limita su avance a 1 dado rojo de movimiento. Queda estrictamente vetado apropiarse del oro contenido en estos baúles."
+  },
+  "reglas_especiales": "Cada aventurero puede cargar un único cofre de forma simultánea, viendo reducido su desplazamiento a la tirada de 1 solo dado rojo mientras lo transporte. Los caudales contenidos en las tres arcas recuperadas son propiedad exclusiva de la corona y no pueden ser sustraídos por el grupo.",
+  "cierre": "Arrastrando los tres pesados arcones sellados con la insignia del príncipe, la comitiva alcanza la seguridad de la escalera. Con Gulthor vencido y el tesoro real a salvo de la rapacidad enemiga, el emisario de Magnus hace entrega de las 240 monedas de recompensa acordadas."
+ },
+ "avisos": [
+  "Límite de un cofre simultáneo por héroe: si se intenta que un mismo personaje transporte más de un cofre a la vez, aplicarlo en mesa."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "hq_m04_el_oro_del_principe_magnus",
+  "resumen": "Los orcos de las Montañas Oscuras, dirigidos por Gulthor, robaron tres arcas del tesoro real. Los aventureros deben internarse en su cubil, recuperar los tres cofres y sacarlos con lentitud para obtener su recompensa.",
+  "fuente": {
+   "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+   "paginas": "10-11"
+  }
+ }
+}

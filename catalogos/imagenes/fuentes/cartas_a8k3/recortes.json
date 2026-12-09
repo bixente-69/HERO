@@ -1,0 +1,4103 @@
+{
+  "version": 1,
+  "recortes": [
+    {
+      "id": "base_cartas_p01_f1c1",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        38.16,
+        206.4,
+        293.28
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p01_f1c1.jpg",
+      "sha256": "1480d8755419bb3dbc54e53396342360c510787a6583f16b935a7b152bac1dd1",
+      "dhash": "1bb0e17830310bcd",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p01_f1c2",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        38.16,
+        389.04,
+        293.28
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p01_f1c2.jpg",
+      "sha256": "f40d8b8adb13376655cdd6f78a442956ba4a0c5e17d312e719e00ad2d8cad5d9",
+      "dhash": "12946de0d3d12bcd",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p01_f1c3",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        38.16,
+        571.68,
+        293.28
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p01_f1c3.jpg",
+      "sha256": "3f1047888ea4aa25349f93b445f28ea7d13a808923cf5174e4d00a06d05b30c8",
+      "dhash": "169431a96dc92b8d",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p01_f2c1",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        293.28,
+        206.4,
+        548.4
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p01_f2c1.jpg",
+      "sha256": "c1975bfebd5728a2e7a098513c1052cbefdc78ad5b491a0d701e0cbe192ee789",
+      "dhash": "9ad631696c682bcd",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p01_f2c2",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        293.28,
+        389.04,
+        548.4
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p01_f2c2.jpg",
+      "sha256": "3156b831df429f7eb6a0bb8757249450c866e63f4f8f04f47b66b9deff050aa4",
+      "dhash": "ba94d75371390bcd",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p01_f2c3",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        293.28,
+        571.68,
+        548.4
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p01_f2c3.jpg",
+      "sha256": "4932b424e4c63035ff73446d3d320dc287b173153da3fdeef913a40aa694459d",
+      "dhash": "969431a9e9c92fcd",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p01_f3c1",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 1,
+      "fila": 3,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        548.4,
+        206.4,
+        803.52
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p01_f3c1.jpg",
+      "sha256": "406c5d7e56e77c414bc6f641155a592c79f4850f1202fe9992b3490f9712d47d",
+      "dhash": "92ce67d0d3e10ec5",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p01_f3c2",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 1,
+      "fila": 3,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        548.4,
+        389.04,
+        803.52
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p01_f3c2.jpg",
+      "sha256": "e763f84f43c023393f122f61cc11db46d86fb14527e60e9750148a06277f258a",
+      "dhash": "9296666141c92fcd",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p01_f3c3",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 1,
+      "fila": 3,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        548.4,
+        571.68,
+        803.52
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p01_f3c3.jpg",
+      "sha256": "cb39b5e22af3a595165159b960819a4b017e121721b26ee8c7278073099c6988",
+      "dhash": "969d69e8c84a2bcd",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p02_f1c1",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        39.6,
+        206.4,
+        294.24
+      ],
+      "px": [
+        753,
+        1053
+      ],
+      "archivo": "recortes/base_cartas_p02_f1c1.jpg",
+      "sha256": "ff92aa9e3b608c6e42b6b66fc04addc377ae430a03f6eeff1727fdd6141e665b",
+      "dhash": "1b9c1d394d713323",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p02_f1c2",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        39.6,
+        389.04,
+        294.24
+      ],
+      "px": [
+        753,
+        1053
+      ],
+      "archivo": "recortes/base_cartas_p02_f1c2.jpg",
+      "sha256": "836946c3e764ea6f28dfaffe6040dd5593b5aedec5be43b197054863686ae9ea",
+      "dhash": "1b9c1d294d733323",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p02_f1c3",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        39.6,
+        571.68,
+        294.24
+      ],
+      "px": [
+        753,
+        1053
+      ],
+      "archivo": "recortes/base_cartas_p02_f1c3.jpg",
+      "sha256": "cedc61dc7acf185b88c82a560b652be49bc744b7a0b6b8aa87017460cb8c30c3",
+      "dhash": "13991f7959333723",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p02_f2c1",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        294.24,
+        206.4,
+        548.88
+      ],
+      "px": [
+        753,
+        1053
+      ],
+      "archivo": "recortes/base_cartas_p02_f2c1.jpg",
+      "sha256": "e64e8d4a6a31d6730484adbbff479169336c3cc5ed49108f0fe7bc0277be667a",
+      "dhash": "1b9c1d314d313323",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p02_f2c2",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        294.24,
+        389.04,
+        548.88
+      ],
+      "px": [
+        753,
+        1053
+      ],
+      "archivo": "recortes/base_cartas_p02_f2c2.jpg",
+      "sha256": "5b84ef623ec18ebc994e21fc144d990e2d5af7f520e54a9612316e0d16650125",
+      "dhash": "1b9c1d3959333323",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p02_f2c3",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        294.24,
+        571.68,
+        548.88
+      ],
+      "px": [
+        753,
+        1053
+      ],
+      "archivo": "recortes/base_cartas_p02_f2c3.jpg",
+      "sha256": "6161b7ef8989a3971332693c044461dbcabef26b4fc424aad4b48abb66f60916",
+      "dhash": "329d1f3b59593327",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p02_f3c1",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 2,
+      "fila": 3,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        548.88,
+        206.4,
+        803.52
+      ],
+      "px": [
+        753,
+        1053
+      ],
+      "archivo": "recortes/base_cartas_p02_f3c1.jpg",
+      "sha256": "bd2be5616462bd098e2c59dc6cfd0bd0aba8f84917e81990f8de198ec282c83a",
+      "dhash": "1bdc1f294d693323",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p02_f3c2",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 2,
+      "fila": 3,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        548.88,
+        389.04,
+        803.52
+      ],
+      "px": [
+        753,
+        1053
+      ],
+      "archivo": "recortes/base_cartas_p02_f3c2.jpg",
+      "sha256": "4e2e36de67401e686be4fb87690628188761e9928d30dda32231acadb62db81a",
+      "dhash": "3b9d1b3949793323",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p02_f3c3",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 2,
+      "fila": 3,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        548.88,
+        571.68,
+        803.52
+      ],
+      "px": [
+        753,
+        1053
+      ],
+      "archivo": "recortes/base_cartas_p02_f3c3.jpg",
+      "sha256": "e9a55b4314e5f76abe4a5a5c23ef9ac388d135e9b86ed5daeef4c7b2ce000c98",
+      "dhash": "339d1b7359733327",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p03_f1c1",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 3,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        38.16,
+        206.4,
+        293.28
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p03_f1c1.jpg",
+      "sha256": "ee1bf9847e8b9592c1f9d49fdb42762f8c18d587dd073c45a93043d309e69e0f",
+      "dhash": "1a963970712b9b25",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p03_f1c2",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 3,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        38.16,
+        389.04,
+        293.28
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p03_f1c2.jpg",
+      "sha256": "33cd57dd68776537e2be78deb8d91af401b58a7c693d12466a2d74baad060927",
+      "dhash": "92a461dc32646c27",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p03_f1c3",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 3,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        38.16,
+        571.68,
+        293.28
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p03_f1c3.jpg",
+      "sha256": "f6ae815b2d653aa3a4a0ee0a81075deb2b085f8c84fc060ea8824fa05d9fadbf",
+      "dhash": "2a94b0f031a4a72f",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p03_f2c1",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 3,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        293.28,
+        206.4,
+        548.4
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p03_f2c1.jpg",
+      "sha256": "97304f24ba0b8ea811f8ea3568f927db9f8fae706799d22c997d373802aa3e82",
+      "dhash": "9a96337151703a27",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p03_f2c2",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 3,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        293.28,
+        389.04,
+        548.4
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p03_f2c2.jpg",
+      "sha256": "6a671897a8cacc00227b830e1700adb7226fb520123a7a4dccfbda4880a9970a",
+      "dhash": "3a8ec971312d2d23",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p03_f2c3",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 3,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        293.28,
+        571.68,
+        548.4
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p03_f2c3.jpg",
+      "sha256": "5e18e9bb553c4b5e735a76349c16b1eb2e30fe1b6632aa3e0099d3a034a5126b",
+      "dhash": "b2923271f3e9cd23",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p03_f3c1",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 3,
+      "fila": 3,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        548.4,
+        206.4,
+        803.52
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p03_f3c1.jpg",
+      "sha256": "988eaa295992fea176f79d7da3821e708c401d848be7da90e9b509762a436de8",
+      "dhash": "8ec66669ee684927",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p03_f3c2",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 3,
+      "fila": 3,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        548.4,
+        389.04,
+        803.52
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p03_f3c2.jpg",
+      "sha256": "c1fdd7efe4e0fc864aeea7d86cebac2e2792a3ab73b803a9ebd048290977fc81",
+      "dhash": "b28ecbc9b1714927",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p03_f3c3",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 3,
+      "fila": 3,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        548.4,
+        571.68,
+        803.52
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p03_f3c3.jpg",
+      "sha256": "1c00bd4758ba91b4562896907b09a37143eadd440b3c6afed6659b52e8a95438",
+      "dhash": "96b071d493c98c23",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p04_f1c1",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 4,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        38.16,
+        206.4,
+        293.28
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p04_f1c1.jpg",
+      "sha256": "2eab9dcc0790b0bde961c76f8269a5b13f9db64dfdc65cee2079b882d848e0cd",
+      "dhash": "252dce5656866d96",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p04_f1c2",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 4,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        38.16,
+        389.04,
+        293.28
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p04_f1c2.jpg",
+      "sha256": "315fec69e9caa3595467957defacaa4b9f944ab3adbbd34018222d11714c3abd",
+      "dhash": "250dce9656966db6",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p04_f1c3",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 4,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        38.16,
+        571.68,
+        293.28
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p04_f1c3.jpg",
+      "sha256": "66985c351b825519c47f7b7c4408aa8c8c970bc5ead6519013bcc3a5fddc556c",
+      "dhash": "274dce94949c4db6",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p04_f2c1",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 4,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        293.28,
+        206.4,
+        548.4
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p04_f2c1.jpg",
+      "sha256": "e24d7ff1b4d051061339a4131e586e568e62a990f67c2ea3ebedbec62f0e56c4",
+      "dhash": "2d2dc65656c66d96",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p04_f2c2",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 4,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        293.28,
+        389.04,
+        548.4
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p04_f2c2.jpg",
+      "sha256": "9aaead721b06a90754fc88122ec7c60051bdc74a0a8eeb1169b3c1e4238a6f70",
+      "dhash": "2d0dce1656cc6db6",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p04_f2c3",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 4,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        293.28,
+        571.68,
+        548.4
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p04_f2c3.jpg",
+      "sha256": "80c73735b624eae3b88f3adc52a702953496b68cdf47cc8518ce530c6a947fdd",
+      "dhash": "2f4d8e94968c6db6",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p04_f3c1",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 4,
+      "fila": 3,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        548.4,
+        206.4,
+        803.52
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p04_f3c1.jpg",
+      "sha256": "b16bf54db48e7036270a243b0cd9ce130af98b14d28e8946bad4f3ec1dd3cf1b",
+      "dhash": "2d0dc65656cc6d96",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p04_f3c2",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 4,
+      "fila": 3,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        548.4,
+        389.04,
+        803.52
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p04_f3c2.jpg",
+      "sha256": "a9787360188fc496048462fa6d6bb946aa0a34686e81d9def4d027c3d94faa3b",
+      "dhash": "2d0dc61696cc6d96",
+      "vacia": false
+    },
+    {
+      "id": "base_cartas_p04_f3c3",
+      "fuente": "base_cartas",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "pagina": 4,
+      "fila": 3,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        548.4,
+        571.68,
+        803.52
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/base_cartas_p04_f3c3.jpg",
+      "sha256": "8fef946e65388c286f9cb937463e429870ab5e5ab9130121e158c0ecee07c41a",
+      "dhash": "2d4d969496cc69b6",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p07_f1c1",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 7,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        38.16,
+        206.4,
+        293.28
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/horror_cartas_p07_f1c1.jpg",
+      "sha256": "b9cf582e748d65696186b23da797a53f28ab480d6162590606ab9ff0d30d7405",
+      "dhash": "1acc5179c2762bcd",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p07_f1c2",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 7,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        38.16,
+        389.04,
+        293.28
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/horror_cartas_p07_f1c2.jpg",
+      "sha256": "c7669186afd71319fe9f8f2ee0ddf43fa7ad7aecaa28d12eea429f8704e08297",
+      "dhash": "2aac7171a9a93d8f",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p07_f1c3",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 7,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        38.16,
+        571.68,
+        293.28
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/horror_cartas_p07_f1c3.jpg",
+      "sha256": "1539f932c00407f8c48b5e9b87a69b123ea52410a31cdcc15ba49015cc9532a6",
+      "dhash": "3a8cdc1c9c962b8f",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p07_f2c1",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 7,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        293.28,
+        206.4,
+        548.4
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/horror_cartas_p07_f2c1.jpg",
+      "sha256": "337a2d8739aa8ce98168fbb469967333d3212946688b229f695c0553f82474d2",
+      "dhash": "aa963131b9cd3327",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p07_f2c2",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 7,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        293.28,
+        389.04,
+        548.4
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/horror_cartas_p07_f2c2.jpg",
+      "sha256": "b039cee0d07d1a7e87f6310fdf48ef79153c21fba875e6cc32210a741190eb0d",
+      "dhash": "ae9870f62c4d331b",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p07_f2c3",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 7,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        293.28,
+        571.68,
+        548.4
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/horror_cartas_p07_f2c3.jpg",
+      "sha256": "c1cb050fd1bec343c36c378ec57a925c436577104fd4e6b312f62011989067e3",
+      "dhash": "9eecc9d8b0786927",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p07_f3c1",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 7,
+      "fila": 3,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        548.4,
+        206.4,
+        803.52
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/horror_cartas_p07_f3c1.jpg",
+      "sha256": "f1817d02e7604219defaa51cba8977057a7ceba771247996d7b1c806ceb10e83",
+      "dhash": "8e94337070c94da7",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p07_f3c2",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 7,
+      "fila": 3,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        548.4,
+        389.04,
+        803.52
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/horror_cartas_p07_f3c2.jpg",
+      "sha256": "1b532b69edfb40ff4fe98428ac4dda76217bb48cec41a7206b3e1daad3f91985",
+      "dhash": "96b2326e61e96da7",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p07_f3c3",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 7,
+      "fila": 3,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        548.4,
+        571.68,
+        803.52
+      ],
+      "px": [
+        753,
+        1055
+      ],
+      "archivo": "recortes/horror_cartas_p07_f3c3.jpg",
+      "sha256": "2bd7be8c9120392d04d9a1b1235b421e6a2184c3e9b2377b134507f7d469e310",
+      "dhash": "8c9cb292b1ec652f",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p08_f1c1",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 8,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        38.88,
+        206.4,
+        293.76
+      ],
+      "px": [
+        753,
+        1054
+      ],
+      "archivo": "recortes/horror_cartas_p08_f1c1.jpg",
+      "sha256": "8b5738bdc621d03918b3ceb480906e01716c93a07d6fe19dc1bbfdcb52591c55",
+      "dhash": "252dce5656866d96",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p08_f1c2",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 8,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        38.88,
+        389.04,
+        293.76
+      ],
+      "px": [
+        753,
+        1054
+      ],
+      "archivo": "recortes/horror_cartas_p08_f1c2.jpg",
+      "sha256": "e9b28d543effb1c377d459e8d2a019f46c0a54cd4846c6ad69baa004fbd36333",
+      "dhash": "250dce9656846db6",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p08_f1c3",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 8,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        38.88,
+        571.68,
+        293.76
+      ],
+      "px": [
+        753,
+        1054
+      ],
+      "archivo": "recortes/horror_cartas_p08_f1c3.jpg",
+      "sha256": "640ab434c399f755e57960eb9f4343e0261384dbb4c72aefbb39c5118afe1c61",
+      "dhash": "12991d3b490b3727",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p08_f2c1",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 8,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        293.76,
+        206.4,
+        548.64
+      ],
+      "px": [
+        753,
+        1054
+      ],
+      "archivo": "recortes/horror_cartas_p08_f2c1.jpg",
+      "sha256": "c9e4de68c61afe967872853b2b187d923c9a886773556b9dd6035d1a5a75f184",
+      "dhash": "2d2dc65656c66d96",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p08_f2c2",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 8,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        293.76,
+        389.04,
+        548.64
+      ],
+      "px": [
+        753,
+        1054
+      ],
+      "archivo": "recortes/horror_cartas_p08_f2c2.jpg",
+      "sha256": "91c2a2e6e21ee5db30d8fb3f7e30cb71955ffaabaafff8b94a4c23c966aaf117",
+      "dhash": "2d0dce1656cc6db6",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p08_f2c3",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 8,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        293.76,
+        571.68,
+        548.64
+      ],
+      "px": [
+        753,
+        1054
+      ],
+      "archivo": "recortes/horror_cartas_p08_f2c3.jpg",
+      "sha256": "e8eb0d32cb109d342204dd201715dfeea5f0e812cbac496db731071287796263",
+      "dhash": "2f4d8e94968c6db6",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p08_f3c1",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 8,
+      "fila": 3,
+      "col": 1,
+      "bbox_pt": [
+        23.76,
+        548.64,
+        206.4,
+        803.52
+      ],
+      "px": [
+        753,
+        1054
+      ],
+      "archivo": "recortes/horror_cartas_p08_f3c1.jpg",
+      "sha256": "4deade6e389998507f47131d7dc51db15176a033d4b7d5bf2422f99f7ae0613e",
+      "dhash": "2d0dc65656cc6d96",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p08_f3c2",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 8,
+      "fila": 3,
+      "col": 2,
+      "bbox_pt": [
+        206.4,
+        548.64,
+        389.04,
+        803.52
+      ],
+      "px": [
+        753,
+        1054
+      ],
+      "archivo": "recortes/horror_cartas_p08_f3c2.jpg",
+      "sha256": "93a52ca4323dde7854b8994472f3eb556818a784c1d98d3e47b5ee9a9ffbecaf",
+      "dhash": "2d0dc61696cc6d96",
+      "vacia": false
+    },
+    {
+      "id": "horror_cartas_p08_f3c3",
+      "fuente": "horror_cartas",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "pagina": 8,
+      "fila": 3,
+      "col": 3,
+      "bbox_pt": [
+        389.04,
+        548.64,
+        571.68,
+        803.52
+      ],
+      "px": [
+        753,
+        1054
+      ],
+      "archivo": "recortes/horror_cartas_p08_f3c3.jpg",
+      "sha256": "2281d1a0d43aacad5b7c0e31a13b0dec35e73b57939af2e4e833e8cc14bac4f8",
+      "dhash": "2d4d9e9596cc69b6",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p01_f1c1",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.6,
+        294.72
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p01_f1c1.jpg",
+      "sha256": "5d5acb1d4bdfccc157551f0759ca8618aa007cee9cab7a55eaf4249ec618b6da",
+      "dhash": "2bd43329e9a90f4d",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p01_f1c2",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        42.48,
+        387.84,
+        294.72
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p01_f1c2.jpg",
+      "sha256": "b479ae06e608f2415578fdb854eb66c6917f03e2354f3172d6c55384873fab7a",
+      "dhash": "1b4d1d4d5d591b07",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p01_f1c3",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        42.48,
+        568.08,
+        294.72
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p01_f1c3.jpg",
+      "sha256": "840881dfb9aa6942c70a7120b3e313a648934977d8401ca5dfa9d348e167a9f2",
+      "dhash": "1b554d4d4d131347",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p01_f2c1",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        294.72,
+        207.6,
+        546.96
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p01_f2c1.jpg",
+      "sha256": "079c963ee8cbbe76096bccf0ca03243fe54b3ea363eb12ee27ad396b0435029b",
+      "dhash": "3b37674745131f47",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p01_f2c2",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        294.72,
+        387.84,
+        546.96
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p01_f2c2.jpg",
+      "sha256": "144858d7a589bcc0e50d3b2c497ab57b71710bc59dd5b54fa94a8540d3fb8881",
+      "dhash": "338d493898b12f0d",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p01_f2c3",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        294.72,
+        568.08,
+        546.96
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p01_f2c3.jpg",
+      "sha256": "521611bdab3429459e3ad5fa6ccc76c689d85d3d3780c891f9672050d6c32302",
+      "dhash": "2b98d174bc89170d",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p01_f3c1",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 1,
+      "fila": 3,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        546.96,
+        207.6,
+        799.2
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p01_f3c1.jpg",
+      "sha256": "f6a1d15c85161187aedb7558459bb74d6e912ee74fc06dac1d0479ce853e3c10",
+      "dhash": "37dc33619991270d",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p01_f3c2",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 1,
+      "fila": 3,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        546.96,
+        387.84,
+        799.2
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p01_f3c2.jpg",
+      "sha256": "ae80da7a02a8a5bbf1b871b0c21ca9664fd73c1d6fced57d4bf09b2d4a6de0a6",
+      "dhash": "3b94337151ab2b2f",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p01_f3c3",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 1,
+      "fila": 3,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        546.96,
+        568.08,
+        799.2
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p01_f3c3.jpg",
+      "sha256": "51dc42a1c19330606a4b626a2c20663277f9b9fcd160db21b6db95d3cd71f311",
+      "dhash": "17d863613535372f",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p02_f1c1",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.6,
+        294.72
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p02_f1c1.jpg",
+      "sha256": "4d02203df5eb9c2b1d638d1e5179fe79b66d1e49c307cdb146b8fc51157812fd",
+      "dhash": "0bd4d5d493330745",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p02_f1c2",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        42.48,
+        387.84,
+        294.72
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p02_f1c2.jpg",
+      "sha256": "10ca2226cff0e8f7e584a7391fd46bd0619a2ab9423fab91fa2b262e214bde25",
+      "dhash": "1bcc66c69155272f",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p02_f1c3",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        42.48,
+        568.08,
+        294.72
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p02_f1c3.jpg",
+      "sha256": "545cf62e2bec47fd62a2482f2c2b386d2c0d8c9cee0cbb0ec2b3e8cdc22e8025",
+      "dhash": "0bdc1c3434b42e33",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p02_f2c1",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        294.72,
+        207.6,
+        546.96
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p02_f2c1.jpg",
+      "sha256": "d7607a8d527e8b2f7601342b87f0040742746553711301039367173820a816f3",
+      "dhash": "2bd43325f4b56365",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p02_f2c2",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        294.72,
+        387.84,
+        546.96
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p02_f2c2.jpg",
+      "sha256": "42587e5a87345dd434698f8b03fddab4765b2539718baa7cc0fb9e0fa47f7556",
+      "dhash": "2bd4317472b31b27",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p02_f2c3",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        294.72,
+        568.08,
+        546.96
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p02_f2c3.jpg",
+      "sha256": "458af0715a2f3c4a06340183205b060621183c90c72f0248923745f250cf49c9",
+      "dhash": "3b94333111110745",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p02_f3c1",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 2,
+      "fila": 3,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        546.96,
+        207.6,
+        799.2
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p02_f3c1.jpg",
+      "sha256": "e27f42752974ebeec9c2f2741c8045f8bd15c07e0a0a6dd9d2caf792226a3183",
+      "dhash": "0ff43858ec336b45",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p02_f3c2",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 2,
+      "fila": 3,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        546.96,
+        387.84,
+        799.2
+      ],
+      "px": null,
+      "archivo": null,
+      "sha256": null,
+      "dhash": null,
+      "vacia": true
+    },
+    {
+      "id": "luna_cartas_p02_f3c3",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 2,
+      "fila": 3,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        546.96,
+        568.08,
+        799.2
+      ],
+      "px": null,
+      "archivo": null,
+      "sha256": null,
+      "dhash": null,
+      "vacia": true
+    },
+    {
+      "id": "luna_cartas_p03_f1c1",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 3,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.6,
+        294.72
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p03_f1c1.jpg",
+      "sha256": "d13f57ff71d03cc7ca3c9676ddb523bb22f328f87e40aaa959f6061dcd7578e7",
+      "dhash": "1747496d49796955",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p03_f1c2",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 3,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        42.48,
+        387.84,
+        294.72
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p03_f1c2.jpg",
+      "sha256": "bead8c8e80c7796070ed725dadfc0ad70ef203842d421d0e3057d74b3aa33da5",
+      "dhash": "1747496d49796955",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p03_f1c3",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 3,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        42.48,
+        568.08,
+        294.72
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p03_f1c3.jpg",
+      "sha256": "2f733bd835aa4c867584b792736029c37d476b8dde66e918cc193a045d1ffe0c",
+      "dhash": "13991f3b692b1307",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p03_f2c1",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 3,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        294.72,
+        207.6,
+        546.96
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p03_f2c1.jpg",
+      "sha256": "763dbd793f66b61896cc90d1f058bb4568e9e452d6f0662432e0b885c9c57ad9",
+      "dhash": "d86545c5cc942332",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p03_f2c2",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 3,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        294.72,
+        387.84,
+        546.96
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p03_f2c2.jpg",
+      "sha256": "0139028b7e092b1876f16aa9bcb6e1e7a58ba5448f0dbd421e1c547c0cedd543",
+      "dhash": "f0e1494425a62322",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p03_f2c3",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 3,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        294.72,
+        568.08,
+        546.96
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p03_f2c3.jpg",
+      "sha256": "8ce731f221aa71fca69510b6a9ee5540c8ddd379cca280c6427946b1aec0dad4",
+      "dhash": "1747496949796945",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p03_f3c1",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 3,
+      "fila": 3,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        546.96,
+        207.6,
+        799.2
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p03_f3c1.jpg",
+      "sha256": "934534cac4c7a20d02f362df597cce4aab68650e025833f917f0a4c2f74bd07d",
+      "dhash": "2d0dce1656c66d96",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p03_f3c2",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 3,
+      "fila": 3,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        546.96,
+        387.84,
+        799.2
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p03_f3c2.jpg",
+      "sha256": "a694e95bf3ea28637ccd4cfb60825a3329ef3662e746457beb05b90412adab3a",
+      "dhash": "c06165c4a48a2332",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p03_f3c3",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 3,
+      "fila": 3,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        546.96,
+        568.08,
+        799.2
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p03_f3c3.jpg",
+      "sha256": "9251426801d27166f7315fe33850b1fbea294f865a9c5a11ebd426d9a3b70085",
+      "dhash": "f0e9c98dae56332b",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p04_f1c1",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 4,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.6,
+        294.72
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p04_f1c1.jpg",
+      "sha256": "5ee8e33038f20211b2e4f6d67efde7913d1f66598e307f826471914cfcba2b36",
+      "dhash": "2d2dce1656c66d96",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p04_f1c2",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 4,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        42.48,
+        387.84,
+        294.72
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p04_f1c2.jpg",
+      "sha256": "7193021bfeda31bcb8d262d737c9ebf2c2a13bcd4e5fd24458cd43d87437bfa1",
+      "dhash": "2d0dce1656c66d96",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p04_f1c3",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 4,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        42.48,
+        568.08,
+        294.72
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p04_f1c3.jpg",
+      "sha256": "8e197dc3a42f71d4a0fa9babbda08db9f697442499e95a0c139065e978b75da4",
+      "dhash": "2d0dce1656c66d96",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p04_f2c1",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 4,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        294.72,
+        207.6,
+        546.96
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p04_f2c1.jpg",
+      "sha256": "fe586364f8b748e65f54b66bac4ddc1742fb7132b6daa798479f39d89756b354",
+      "dhash": "2d0dce1656c66d96",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p04_f2c2",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 4,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        294.72,
+        387.84,
+        546.96
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p04_f2c2.jpg",
+      "sha256": "eb10e48150cff2606fcbbeb382b9836f9faf6b7ad6662b0ed403a4357c675616",
+      "dhash": "2d0dce1656c66d96",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p04_f2c3",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 4,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        294.72,
+        568.08,
+        546.96
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p04_f2c3.jpg",
+      "sha256": "fbee8c1e3753461150015c34ac19ff1193f4602075d1a1e199ace5dfbc04c1a7",
+      "dhash": "2d0dce1656c66d96",
+      "vacia": false
+    },
+    {
+      "id": "luna_cartas_p04_f3c1",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 4,
+      "fila": 3,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        546.96,
+        207.6,
+        799.2
+      ],
+      "px": null,
+      "archivo": null,
+      "sha256": null,
+      "dhash": null,
+      "vacia": true
+    },
+    {
+      "id": "luna_cartas_p04_f3c2",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 4,
+      "fila": 3,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        546.96,
+        387.84,
+        799.2
+      ],
+      "px": null,
+      "archivo": null,
+      "sha256": null,
+      "dhash": null,
+      "vacia": true
+    },
+    {
+      "id": "luna_cartas_p04_f3c3",
+      "fuente": "luna_cartas",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "pagina": 4,
+      "fila": 3,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        546.96,
+        568.08,
+        799.2
+      ],
+      "px": [
+        743,
+        1043
+      ],
+      "archivo": "recortes/luna_cartas_p04_f3c3.jpg",
+      "sha256": "01ab876312d5b6b06848010c0b7417dfb3d211947bcab7f268b9c124ae8886a0",
+      "dhash": "2d0dce1656c46d96",
+      "vacia": false
+    },
+    {
+      "id": "maga_cartas_p01_f1c1",
+      "fuente": "maga_cartas",
+      "estado": "oficial",
+      "libro": "maga_del_espejo",
+      "pdf": "MATERIAL OFICIAL\\LA MAGA DEL ESPEJO\\Heroe y Monstruos Maga.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.6,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/maga_cartas_p01_f1c1.jpg",
+      "sha256": "76a460fb86a702b0ee53dbbe0e1fad51472e732756cd5e6e14c5988b8e89eff7",
+      "dhash": "964271e5e96c2bc5",
+      "vacia": false
+    },
+    {
+      "id": "maga_cartas_p01_f1c2",
+      "fuente": "maga_cartas",
+      "estado": "oficial",
+      "libro": "maga_del_espejo",
+      "pdf": "MATERIAL OFICIAL\\LA MAGA DEL ESPEJO\\Heroe y Monstruos Maga.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        42.48,
+        387.84,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/maga_cartas_p01_f1c2.jpg",
+      "sha256": "039a002fe55381befb529ebef65ea45a4eae926e9119b6b7fbe96355bccd9a35",
+      "dhash": "9a2666d2d4c42b24",
+      "vacia": false
+    },
+    {
+      "id": "maga_cartas_p01_f1c3",
+      "fuente": "maga_cartas",
+      "estado": "oficial",
+      "libro": "maga_del_espejo",
+      "pdf": "MATERIAL OFICIAL\\LA MAGA DEL ESPEJO\\Heroe y Monstruos Maga.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        42.48,
+        568.08,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/maga_cartas_p01_f1c3.jpg",
+      "sha256": "9330cedb8d242de56382eabe1512c1b175f8954a4c68dce7378015943396afae",
+      "dhash": "8a9c1c3474a42a35",
+      "vacia": false
+    },
+    {
+      "id": "maga_cartas_p01_f2c1",
+      "fuente": "maga_cartas",
+      "estado": "oficial",
+      "libro": "maga_del_espejo",
+      "pdf": "MATERIAL OFICIAL\\LA MAGA DEL ESPEJO\\Heroe y Monstruos Maga.pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        294.84,
+        207.6,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/maga_cartas_p01_f2c1.jpg",
+      "sha256": "bbe80cfd0a43b2524d4b1bddff4adccb83b1a8e8ebe90005c1d5dac738c440e9",
+      "dhash": "8a66327c1e33332d",
+      "vacia": false
+    },
+    {
+      "id": "maga_cartas_p01_f2c2",
+      "fuente": "maga_cartas",
+      "estado": "oficial",
+      "libro": "maga_del_espejo",
+      "pdf": "MATERIAL OFICIAL\\LA MAGA DEL ESPEJO\\Heroe y Monstruos Maga.pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        294.84,
+        387.84,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/maga_cartas_p01_f2c2.jpg",
+      "sha256": "2d4951af36e99979f64a88d898cce96e93715bae04071de80d185711abc14b89",
+      "dhash": "d69ac96c78646431",
+      "vacia": false
+    },
+    {
+      "id": "maga_cartas_p01_f2c3",
+      "fuente": "maga_cartas",
+      "estado": "oficial",
+      "libro": "maga_del_espejo",
+      "pdf": "MATERIAL OFICIAL\\LA MAGA DEL ESPEJO\\Heroe y Monstruos Maga.pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        294.84,
+        568.08,
+        547.2
+      ],
+      "px": null,
+      "archivo": null,
+      "sha256": null,
+      "dhash": null,
+      "vacia": true
+    },
+    {
+      "id": "maga_cartas_p02_f1c1",
+      "fuente": "maga_cartas",
+      "estado": "oficial",
+      "libro": "maga_del_espejo",
+      "pdf": "MATERIAL OFICIAL\\LA MAGA DEL ESPEJO\\Heroe y Monstruos Maga.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.6,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/maga_cartas_p02_f1c1.jpg",
+      "sha256": "257ae61f11cd999e7bfb5d3e2fcf967f92b8b6b9f29d19ac5f4ae33f13c3d403",
+      "dhash": "2d2dce1656c66d96",
+      "vacia": false
+    },
+    {
+      "id": "maga_cartas_p02_f1c2",
+      "fuente": "maga_cartas",
+      "estado": "oficial",
+      "libro": "maga_del_espejo",
+      "pdf": "MATERIAL OFICIAL\\LA MAGA DEL ESPEJO\\Heroe y Monstruos Maga.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        42.48,
+        387.84,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/maga_cartas_p02_f1c2.jpg",
+      "sha256": "bea96a63658619798f6d791ae451afe8e001a5bb7cc05bc9f3657ffe1c91f3ae",
+      "dhash": "2d0dce1656c66d96",
+      "vacia": false
+    },
+    {
+      "id": "maga_cartas_p02_f1c3",
+      "fuente": "maga_cartas",
+      "estado": "oficial",
+      "libro": "maga_del_espejo",
+      "pdf": "MATERIAL OFICIAL\\LA MAGA DEL ESPEJO\\Heroe y Monstruos Maga.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        42.48,
+        568.08,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/maga_cartas_p02_f1c3.jpg",
+      "sha256": "db9b5fff975df7556bed3c9354ca28ddb10ace3a1b81bf52907cb9e3486f9b96",
+      "dhash": "1b9d1b55593b1323",
+      "vacia": false
+    },
+    {
+      "id": "maga_cartas_p02_f2c1",
+      "fuente": "maga_cartas",
+      "estado": "oficial",
+      "libro": "maga_del_espejo",
+      "pdf": "MATERIAL OFICIAL\\LA MAGA DEL ESPEJO\\Heroe y Monstruos Maga.pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        294.84,
+        207.6,
+        547.2
+      ],
+      "px": null,
+      "archivo": null,
+      "sha256": null,
+      "dhash": null,
+      "vacia": true
+    },
+    {
+      "id": "maga_cartas_p02_f2c2",
+      "fuente": "maga_cartas",
+      "estado": "oficial",
+      "libro": "maga_del_espejo",
+      "pdf": "MATERIAL OFICIAL\\LA MAGA DEL ESPEJO\\Heroe y Monstruos Maga.pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        294.84,
+        387.84,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/maga_cartas_p02_f2c2.jpg",
+      "sha256": "917a468ccf1ba958ab8ef2330570b578a7d9d92748b70fffd6cc4e81212efec3",
+      "dhash": "2d0dce1656c66d96",
+      "vacia": false
+    },
+    {
+      "id": "maga_cartas_p02_f2c3",
+      "fuente": "maga_cartas",
+      "estado": "oficial",
+      "libro": "maga_del_espejo",
+      "pdf": "MATERIAL OFICIAL\\LA MAGA DEL ESPEJO\\Heroe y Monstruos Maga.pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        294.84,
+        568.08,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/maga_cartas_p02_f2c3.jpg",
+      "sha256": "496ac606ef1f6c98c9d32b16a746483136f9da621373b1621f0061d30b9298de",
+      "dhash": "2d0dce1656c66d96",
+      "vacia": false
+    },
+    {
+      "id": "tormento_cartas_p01_f1c1",
+      "fuente": "tormento_cartas",
+      "estado": "oficial",
+      "libro": "tormento_reina_espiritus",
+      "pdf": "MATERIAL OFICIAL\\El Tormento de la Reina de los Espíritus\\05.2 - Cartas. Bardo y Reina de Espíritus (1).pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.6,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/tormento_cartas_p01_f1c1.jpg",
+      "sha256": "7e00aa6488b722132697e2909bb18366376d34324de0b677a2c6fa96954c6120",
+      "dhash": "593426274d555d45",
+      "vacia": false
+    },
+    {
+      "id": "tormento_cartas_p01_f1c2",
+      "fuente": "tormento_cartas",
+      "estado": "oficial",
+      "libro": "tormento_reina_espiritus",
+      "pdf": "MATERIAL OFICIAL\\El Tormento de la Reina de los Espíritus\\05.2 - Cartas. Bardo y Reina de Espíritus (1).pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        42.48,
+        387.84,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/tormento_cartas_p01_f1c2.jpg",
+      "sha256": "50edd9f3e70b2cb18607ea2d4e955d0fe4df2b612d97e4b4c9d1fcd8173d0b85",
+      "dhash": "4d133d4c57154d47",
+      "vacia": false
+    },
+    {
+      "id": "tormento_cartas_p01_f1c3",
+      "fuente": "tormento_cartas",
+      "estado": "oficial",
+      "libro": "tormento_reina_espiritus",
+      "pdf": "MATERIAL OFICIAL\\El Tormento de la Reina de los Espíritus\\05.2 - Cartas. Bardo y Reina de Espíritus (1).pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        42.48,
+        568.08,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/tormento_cartas_p01_f1c3.jpg",
+      "sha256": "af8601e562788542ff69cc423191ae1b6e24ccf1bd7bf088dc4e30a450f30d78",
+      "dhash": "4949394b59455f57",
+      "vacia": false
+    },
+    {
+      "id": "tormento_cartas_p01_f2c1",
+      "fuente": "tormento_cartas",
+      "estado": "oficial",
+      "libro": "tormento_reina_espiritus",
+      "pdf": "MATERIAL OFICIAL\\El Tormento de la Reina de los Espíritus\\05.2 - Cartas. Bardo y Reina de Espíritus (1).pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        294.84,
+        207.6,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/tormento_cartas_p01_f2c1.jpg",
+      "sha256": "8c9aeeba4730ba9f0c56c2ae414de2a4457b52859ce1a452e0b12e2732a6e0b5",
+      "dhash": "92b2e1ece0682b05",
+      "vacia": false
+    },
+    {
+      "id": "tormento_cartas_p01_f2c2",
+      "fuente": "tormento_cartas",
+      "estado": "oficial",
+      "libro": "tormento_reina_espiritus",
+      "pdf": "MATERIAL OFICIAL\\El Tormento de la Reina de los Espíritus\\05.2 - Cartas. Bardo y Reina de Espíritus (1).pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        294.84,
+        387.84,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/tormento_cartas_p01_f2c2.jpg",
+      "sha256": "5c8300a5d9e3b0e42ef0d2912ca3d27051539b62c0aa95ad4f64cf47d0a2ea2e",
+      "dhash": "96e27878f094a927",
+      "vacia": false
+    },
+    {
+      "id": "tormento_cartas_p01_f2c3",
+      "fuente": "tormento_cartas",
+      "estado": "oficial",
+      "libro": "tormento_reina_espiritus",
+      "pdf": "MATERIAL OFICIAL\\El Tormento de la Reina de los Espíritus\\05.2 - Cartas. Bardo y Reina de Espíritus (1).pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        294.84,
+        568.08,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/tormento_cartas_p01_f2c3.jpg",
+      "sha256": "3b846acb744057d0706a5c5ff40d00f3e4d6f2ad832435070b819e230d84e655",
+      "dhash": "3b3d393f5d555157",
+      "vacia": false
+    },
+    {
+      "id": "tormento_cartas_p02_f1c1",
+      "fuente": "tormento_cartas",
+      "estado": "oficial",
+      "libro": "tormento_reina_espiritus",
+      "pdf": "MATERIAL OFICIAL\\El Tormento de la Reina de los Espíritus\\05.2 - Cartas. Bardo y Reina de Espíritus (1).pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.6,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/tormento_cartas_p02_f1c1.jpg",
+      "sha256": "13be21f9db98aa97538b81628679bf83546ee66049313def6b2035f53735a001",
+      "dhash": "37132b235317274f",
+      "vacia": false
+    },
+    {
+      "id": "tormento_cartas_p02_f1c2",
+      "fuente": "tormento_cartas",
+      "estado": "oficial",
+      "libro": "tormento_reina_espiritus",
+      "pdf": "MATERIAL OFICIAL\\El Tormento de la Reina de los Espíritus\\05.2 - Cartas. Bardo y Reina de Espíritus (1).pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        42.48,
+        387.84,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/tormento_cartas_p02_f1c2.jpg",
+      "sha256": "5df09ff7aeee211be7b5d9a95fe4902d02b62c58d7d3672e1f2e52b46bfbd773",
+      "dhash": "37132b235317274f",
+      "vacia": false
+    },
+    {
+      "id": "tormento_cartas_p02_f1c3",
+      "fuente": "tormento_cartas",
+      "estado": "oficial",
+      "libro": "tormento_reina_espiritus",
+      "pdf": "MATERIAL OFICIAL\\El Tormento de la Reina de los Espíritus\\05.2 - Cartas. Bardo y Reina de Espíritus (1).pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        42.48,
+        568.08,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/tormento_cartas_p02_f1c3.jpg",
+      "sha256": "75c298e1a477b82ebb05d276ba3a7064144db9b487c503aedfbe48e99ee1a175",
+      "dhash": "37132b235317274f",
+      "vacia": false
+    },
+    {
+      "id": "tormento_cartas_p02_f2c1",
+      "fuente": "tormento_cartas",
+      "estado": "oficial",
+      "libro": "tormento_reina_espiritus",
+      "pdf": "MATERIAL OFICIAL\\El Tormento de la Reina de los Espíritus\\05.2 - Cartas. Bardo y Reina de Espíritus (1).pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        294.84,
+        207.6,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/tormento_cartas_p02_f2c1.jpg",
+      "sha256": "d74a6b3d533c1e43b661548b68f19f937a7ef4b4a098430601f87543324a236a",
+      "dhash": "b41319199dcd0b37",
+      "vacia": false
+    },
+    {
+      "id": "tormento_cartas_p02_f2c2",
+      "fuente": "tormento_cartas",
+      "estado": "oficial",
+      "libro": "tormento_reina_espiritus",
+      "pdf": "MATERIAL OFICIAL\\El Tormento de la Reina de los Espíritus\\05.2 - Cartas. Bardo y Reina de Espíritus (1).pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        294.84,
+        387.84,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/tormento_cartas_p02_f2c2.jpg",
+      "sha256": "fab2d419648bc636b1218926e8bc581a564687ce116d82c3f905ebf32e9f119c",
+      "dhash": "2d0dc696d68c6db6",
+      "vacia": false
+    },
+    {
+      "id": "tormento_cartas_p02_f2c3",
+      "fuente": "tormento_cartas",
+      "estado": "oficial",
+      "libro": "tormento_reina_espiritus",
+      "pdf": "MATERIAL OFICIAL\\El Tormento de la Reina de los Espíritus\\05.2 - Cartas. Bardo y Reina de Espíritus (1).pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        294.84,
+        568.08,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/tormento_cartas_p02_f2c3.jpg",
+      "sha256": "2e78f3fd68cf9546c372e1d716c1efef0f26e3cef1660dff416f8d3b802a84a3",
+      "dhash": "1b9d19594d173323",
+      "vacia": false
+    },
+    {
+      "id": "telor_cartas_p01_f1c1",
+      "fuente": "telor_cartas",
+      "estado": "oficial",
+      "libro": "profecia_de_telor",
+      "pdf": "MATERIAL OFICIAL\\La Profecía de Telor\\04.2 - La Profecía de Telor. Cartas Bruja y Fellmarak.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.6,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/telor_cartas_p01_f1c1.jpg",
+      "sha256": "13173acce35e6aa812e336912cbfd48a148e045ae48a910276e578c0780c13b0",
+      "dhash": "923673697c702b05",
+      "vacia": false
+    },
+    {
+      "id": "telor_cartas_p01_f1c2",
+      "fuente": "telor_cartas",
+      "estado": "oficial",
+      "libro": "profecia_de_telor",
+      "pdf": "MATERIAL OFICIAL\\La Profecía de Telor\\04.2 - La Profecía de Telor. Cartas Bruja y Fellmarak.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        42.48,
+        387.84,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/telor_cartas_p01_f1c2.jpg",
+      "sha256": "51d48ba74e17f82f6cc52c9726c6c5ef695683f9e7cbb97e60b242032a2ef258",
+      "dhash": "ba9239fce0c85825",
+      "vacia": false
+    },
+    {
+      "id": "telor_cartas_p01_f1c3",
+      "fuente": "telor_cartas",
+      "estado": "oficial",
+      "libro": "profecia_de_telor",
+      "pdf": "MATERIAL OFICIAL\\La Profecía de Telor\\04.2 - La Profecía de Telor. Cartas Bruja y Fellmarak.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        42.48,
+        568.08,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/telor_cartas_p01_f1c3.jpg",
+      "sha256": "fd4905d69596af43b80a40cc3dc9bd7d178e4e01024c89233beef8db20246ee2",
+      "dhash": "31c9d6244d515157",
+      "vacia": false
+    },
+    {
+      "id": "telor_cartas_p01_f2c1",
+      "fuente": "telor_cartas",
+      "estado": "oficial",
+      "libro": "profecia_de_telor",
+      "pdf": "MATERIAL OFICIAL\\La Profecía de Telor\\04.2 - La Profecía de Telor. Cartas Bruja y Fellmarak.pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        294.84,
+        207.6,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/telor_cartas_p01_f2c1.jpg",
+      "sha256": "9846d0de21d6515d9ac0d8f6feaaeeea63d37c316e2965079bc368a9d17f367b",
+      "dhash": "593d5dc945495d57",
+      "vacia": false
+    },
+    {
+      "id": "telor_cartas_p01_f2c2",
+      "fuente": "telor_cartas",
+      "estado": "oficial",
+      "libro": "profecia_de_telor",
+      "pdf": "MATERIAL OFICIAL\\La Profecía de Telor\\04.2 - La Profecía de Telor. Cartas Bruja y Fellmarak.pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        294.84,
+        387.84,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/telor_cartas_p01_f2c2.jpg",
+      "sha256": "e84b2a15361c7330802b94d947ee04739641e64ba7d620d862e1821b20355f18",
+      "dhash": "13232b434f555d47",
+      "vacia": false
+    },
+    {
+      "id": "telor_cartas_p01_f2c3",
+      "fuente": "telor_cartas",
+      "estado": "oficial",
+      "libro": "profecia_de_telor",
+      "pdf": "MATERIAL OFICIAL\\La Profecía de Telor\\04.2 - La Profecía de Telor. Cartas Bruja y Fellmarak.pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        294.84,
+        568.08,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/telor_cartas_p01_f2c3.jpg",
+      "sha256": "91173b60ec02ca7f70281113db4225ab4244f4b07c55f21e33d56fc4f47e58b8",
+      "dhash": "2945d1c945595957",
+      "vacia": false
+    },
+    {
+      "id": "telor_cartas_p02_f1c1",
+      "fuente": "telor_cartas",
+      "estado": "oficial",
+      "libro": "profecia_de_telor",
+      "pdf": "MATERIAL OFICIAL\\La Profecía de Telor\\04.2 - La Profecía de Telor. Cartas Bruja y Fellmarak.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.6,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/telor_cartas_p02_f1c1.jpg",
+      "sha256": "4803abf87cbc7dd4f514488a806eff38a20ccf3f89214f535823b0dfe19fa858",
+      "dhash": "b41319199dcd0b37",
+      "vacia": false
+    },
+    {
+      "id": "telor_cartas_p02_f1c2",
+      "fuente": "telor_cartas",
+      "estado": "oficial",
+      "libro": "profecia_de_telor",
+      "pdf": "MATERIAL OFICIAL\\La Profecía de Telor\\04.2 - La Profecía de Telor. Cartas Bruja y Fellmarak.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        42.48,
+        387.84,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/telor_cartas_p02_f1c2.jpg",
+      "sha256": "eefd072e943dde08615eed1c70e529c130151e20fe607d7c2213fed63d0d1b88",
+      "dhash": "2d0dc696d68c6db6",
+      "vacia": false
+    },
+    {
+      "id": "telor_cartas_p02_f1c3",
+      "fuente": "telor_cartas",
+      "estado": "oficial",
+      "libro": "profecia_de_telor",
+      "pdf": "MATERIAL OFICIAL\\La Profecía de Telor\\04.2 - La Profecía de Telor. Cartas Bruja y Fellmarak.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        42.48,
+        568.08,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/telor_cartas_p02_f1c3.jpg",
+      "sha256": "cfaf4cc25917fe3ac66edddcfb28a64878feb723d971407dbc059fb6375b3bdf",
+      "dhash": "1b9d1915496b3323",
+      "vacia": false
+    },
+    {
+      "id": "telor_cartas_p02_f2c1",
+      "fuente": "telor_cartas",
+      "estado": "oficial",
+      "libro": "profecia_de_telor",
+      "pdf": "MATERIAL OFICIAL\\La Profecía de Telor\\04.2 - La Profecía de Telor. Cartas Bruja y Fellmarak.pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        294.84,
+        207.6,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/telor_cartas_p02_f2c1.jpg",
+      "sha256": "6f6e39b3b70a22c2b602991c54360b2094c59afdcd41192b8cae93929046df9c",
+      "dhash": "97317309154d232f",
+      "vacia": false
+    },
+    {
+      "id": "telor_cartas_p02_f2c2",
+      "fuente": "telor_cartas",
+      "estado": "oficial",
+      "libro": "profecia_de_telor",
+      "pdf": "MATERIAL OFICIAL\\La Profecía de Telor\\04.2 - La Profecía de Telor. Cartas Bruja y Fellmarak.pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        294.84,
+        387.84,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/telor_cartas_p02_f2c2.jpg",
+      "sha256": "c13dcc55a90c26a7c74594bd209672afca9fcfea1c420307c3e45978ca962ab8",
+      "dhash": "973173091549032f",
+      "vacia": false
+    },
+    {
+      "id": "telor_cartas_p02_f2c3",
+      "fuente": "telor_cartas",
+      "estado": "oficial",
+      "libro": "profecia_de_telor",
+      "pdf": "MATERIAL OFICIAL\\La Profecía de Telor\\04.2 - La Profecía de Telor. Cartas Bruja y Fellmarak.pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        294.84,
+        568.08,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/telor_cartas_p02_f2c3.jpg",
+      "sha256": "abd5a5ac894220b6c107904ee381e7d2a65ff9c0ad86394754e84a54383c8e59",
+      "dhash": "973173091549032f",
+      "vacia": false
+    },
+    {
+      "id": "venim_carta_p01_f1c1",
+      "fuente": "venim_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\12.3 - Carta. Venim.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.0,
+        42.48,
+        207.36,
+        295.2
+      ],
+      "px": null,
+      "archivo": null,
+      "sha256": null,
+      "dhash": null,
+      "vacia": true
+    },
+    {
+      "id": "venim_carta_p01_f1c2",
+      "fuente": "venim_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\12.3 - Carta. Venim.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.36,
+        42.48,
+        387.72,
+        295.2
+      ],
+      "px": [
+        744,
+        1045
+      ],
+      "archivo": "recortes/venim_carta_p01_f1c2.jpg",
+      "sha256": "121279c8473006d37ccab6808834fc3f1b8c50d30b45ea0689081052db37d5c3",
+      "dhash": "69c71f1b4d5d5d57",
+      "vacia": false
+    },
+    {
+      "id": "venim_carta_p01_f1c3",
+      "fuente": "venim_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\12.3 - Carta. Venim.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.72,
+        42.48,
+        568.08,
+        295.2
+      ],
+      "px": [
+        744,
+        1045
+      ],
+      "archivo": "recortes/venim_carta_p01_f1c3.jpg",
+      "sha256": "a953ec12e64aa8a607874b3c3596c201c70dda727e2e74f9d9ab1c00e6966b65",
+      "dhash": "92b2a2f8e0f03127",
+      "vacia": false
+    },
+    {
+      "id": "venim_carta_p02_f1c1",
+      "fuente": "venim_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\12.3 - Carta. Venim.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.72,
+        295.2
+      ],
+      "px": [
+        744,
+        1045
+      ],
+      "archivo": "recortes/venim_carta_p02_f1c1.jpg",
+      "sha256": "ef5fda6acf965d9fae8dfeb91ffe866deb7c3e6c09a6ddccd4f11e9e1d1dc158",
+      "dhash": "2d0dc696d68c6db6",
+      "vacia": false
+    },
+    {
+      "id": "venim_carta_p02_f1c2",
+      "fuente": "venim_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\12.3 - Carta. Venim.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.72,
+        42.48,
+        388.08,
+        295.2
+      ],
+      "px": [
+        744,
+        1045
+      ],
+      "archivo": "recortes/venim_carta_p02_f1c2.jpg",
+      "sha256": "11ba1c20b6abef1f11283c35a4beaf6e6805b30065695f83ef89a0ae35ceb8f3",
+      "dhash": "65430b253311072f",
+      "vacia": false
+    },
+    {
+      "id": "venim_carta_p02_f1c3",
+      "fuente": "venim_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\12.3 - Carta. Venim.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        388.08,
+        42.48,
+        568.44,
+        295.2
+      ],
+      "px": null,
+      "archivo": null,
+      "sha256": null,
+      "dhash": null,
+      "vacia": true
+    },
+    {
+      "id": "druida_carta_p01_f1c1",
+      "fuente": "druida_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\Carta. Druida.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.6,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/druida_carta_p01_f1c1.jpg",
+      "sha256": "80191be16dd0d851774252ecb2f2701b2f2ab8c7c659eaa88465b9c33357c2e2",
+      "dhash": "92a6a1b171742b45",
+      "vacia": false
+    },
+    {
+      "id": "druida_carta_p01_f1c2",
+      "fuente": "druida_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\Carta. Druida.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        42.48,
+        387.84,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/druida_carta_p01_f1c2.jpg",
+      "sha256": "7c0ae0ad97a7a58f04cffb9f77d7704fce0ffdc1e0497ac53782589718cc32df",
+      "dhash": "11ac9ec1515d5147",
+      "vacia": false
+    },
+    {
+      "id": "druida_carta_p01_f1c3",
+      "fuente": "druida_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\Carta. Druida.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        42.48,
+        568.08,
+        294.84
+      ],
+      "px": null,
+      "archivo": null,
+      "sha256": null,
+      "dhash": null,
+      "vacia": true
+    },
+    {
+      "id": "druida_carta_p01_f2c1",
+      "fuente": "druida_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\Carta. Druida.pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        294.84,
+        207.6,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/druida_carta_p01_f2c1.jpg",
+      "sha256": "14561bdfd0c51f7b2f484af36320b2f1653fa3ed466045f084dce46ed0f5dc57",
+      "dhash": "b96f4747ac2d370f",
+      "vacia": false
+    },
+    {
+      "id": "druida_carta_p01_f2c2",
+      "fuente": "druida_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\Carta. Druida.pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        294.84,
+        387.84,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/druida_carta_p01_f2c2.jpg",
+      "sha256": "ef6fbf78f055cca01f2c1bc3724bdf8328bbe9fa971ad7941e1e4db2c6e547e0",
+      "dhash": "b96f5747ac2d370f",
+      "vacia": false
+    },
+    {
+      "id": "druida_carta_p01_f2c3",
+      "fuente": "druida_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\Carta. Druida.pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        294.84,
+        568.08,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/druida_carta_p01_f2c3.jpg",
+      "sha256": "cfb65337fbabde03335063ae602bcb6975f330a207b2c38987e0a27e264500ee",
+      "dhash": "b9ef57472c2d370f",
+      "vacia": false
+    },
+    {
+      "id": "druida_carta_p02_f1c1",
+      "fuente": "druida_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\Carta. Druida.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.6,
+        294.84
+      ],
+      "px": null,
+      "archivo": null,
+      "sha256": null,
+      "dhash": null,
+      "vacia": true
+    },
+    {
+      "id": "druida_carta_p02_f1c2",
+      "fuente": "druida_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\Carta. Druida.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        42.48,
+        387.84,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/druida_carta_p02_f1c2.jpg",
+      "sha256": "8832a8bc0f263d590e54f49e2f72a628c46790a3c7670625a41ab401a81acc77",
+      "dhash": "b41319199dcd0b37",
+      "vacia": false
+    },
+    {
+      "id": "druida_carta_p02_f1c3",
+      "fuente": "druida_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\Carta. Druida.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        42.48,
+        568.08,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/druida_carta_p02_f1c3.jpg",
+      "sha256": "99dd719d9f99dcb9185761f8d174f57c0897fadd03672370246afaad9a74cfce",
+      "dhash": "1b9d192755173323",
+      "vacia": false
+    },
+    {
+      "id": "druida_carta_p02_f2c1",
+      "fuente": "druida_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\Carta. Druida.pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        294.84,
+        207.6,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/druida_carta_p02_f2c1.jpg",
+      "sha256": "215cb1c8c14ad9328cc555825dd3f1716b2fb5e75c242435aaa0c123f462e452",
+      "dhash": "49151d8c4d515d55",
+      "vacia": false
+    },
+    {
+      "id": "druida_carta_p02_f2c2",
+      "fuente": "druida_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\Carta. Druida.pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        294.84,
+        387.84,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/druida_carta_p02_f2c2.jpg",
+      "sha256": "11fff8e4e236a963192f5123a30ae1793917a8202cda371000d4e56117107ea6",
+      "dhash": "39594ed445595957",
+      "vacia": false
+    },
+    {
+      "id": "druida_carta_p02_f2c3",
+      "fuente": "druida_carta",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\Carta. Druida.pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        294.84,
+        568.08,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/druida_carta_p02_f2c3.jpg",
+      "sha256": "35c141b5b7789a00b8fa6e7ce0c8a153c26b7eb36547bca7490637f73b14aa09",
+      "dhash": "33249ccc4d595557",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p01_f1c1",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.6,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p01_f1c1.jpg",
+      "sha256": "ae659eada3d567b56732a0d2294eafb675b74a08fd056c3dec15cf4e537dcf9e",
+      "dhash": "b6b291cc396d2b45",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p01_f1c2",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        42.48,
+        387.84,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p01_f1c2.jpg",
+      "sha256": "b3e43c9449d44773579840a3af7e7d79c16a9c7873906902a4a3e3f821724b9f",
+      "dhash": "392b25294d515147",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p01_f1c3",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 1,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        42.48,
+        568.08,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p01_f1c3.jpg",
+      "sha256": "848c671583a37f37a9770bd7bccf7bc3ee31832ec4b76dc3ee4b359947b61a43",
+      "dhash": "133945154d515157",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p01_f2c1",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        294.84,
+        207.6,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p01_f2c1.jpg",
+      "sha256": "91ee2012e2e9aac497347a941dcdac33d0415959096064e6a4b2c773d6308fec",
+      "dhash": "79153345594d1d57",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p01_f2c2",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        294.84,
+        387.84,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p01_f2c2.jpg",
+      "sha256": "4b77e62961e915042d10a4c9b9413205c682f5529c422c9ff90855f0133d20d8",
+      "dhash": "1f194549494d1d47",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p01_f2c3",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 1,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        294.84,
+        568.08,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p01_f2c3.jpg",
+      "sha256": "ba8e93be20b4ea9ddf4ab18d233f75d30f4840c139d6f3e4d3696f4200c89573",
+      "dhash": "193549dc55451d47",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p02_f1c1",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.6,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p02_f1c1.jpg",
+      "sha256": "fb8f0c53afee3921200e5e8cf0be999c3068ced8609e86c3450b0de434213eb8",
+      "dhash": "b41219199dcd0b33",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p02_f1c2",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        42.48,
+        387.84,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p02_f1c2.jpg",
+      "sha256": "5958fd27c77dd40450a5da7c738397930ac7fb55a73fdcab2e339ce629652fa0",
+      "dhash": "b41219199dcd0b33",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p02_f1c3",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 2,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        42.48,
+        568.08,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p02_f1c3.jpg",
+      "sha256": "627d80d695212be15c5f6c3ca9a421486f1c63a8a3a54f707b50b29f676df418",
+      "dhash": "1b9d19114d0f3323",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p02_f2c1",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        294.84,
+        207.6,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p02_f2c1.jpg",
+      "sha256": "25c9d2233e517d3eb9a7a2968dee0152ae4d454cd3809d4f8b84eaaae56d4ddf",
+      "dhash": "7d774e6d35980b07",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p02_f2c2",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        294.84,
+        387.84,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p02_f2c2.jpg",
+      "sha256": "c5801f68c78d7bba84d162c275b4d7a4611d44f9e0c1f561e91ed72230032b1e",
+      "dhash": "7d774e6d35980b07",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p02_f2c3",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 2,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        294.84,
+        568.08,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p02_f2c3.jpg",
+      "sha256": "94f7f16019b43f8469576910637e37ec092581c6a303624c672ba4d6ba37e7a4",
+      "dhash": "7d774e6d35980b07",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p03_f1c1",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 3,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.6,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p03_f1c1.jpg",
+      "sha256": "74996273b6f4ea514e72e91b1eedb1c84e77a755624c8d5a10b7c7532c00d858",
+      "dhash": "9212b1cc696d2b45",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p03_f1c2",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 3,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        42.48,
+        387.84,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p03_f1c2.jpg",
+      "sha256": "3d09d5314134ee71d936ea85c78cffb64679e99632edd3cb154211e35588d6c4",
+      "dhash": "392b25294d515147",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p03_f1c3",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 3,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        42.48,
+        568.08,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p03_f1c3.jpg",
+      "sha256": "848c671583a37f37a9770bd7bccf7bc3ee31832ec4b76dc3ee4b359947b61a43",
+      "dhash": "133945154d515157",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p03_f2c1",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 3,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        294.84,
+        207.6,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p03_f2c1.jpg",
+      "sha256": "6420cd886d4775073e8d11c9e8450f40b856a67ef2d8f962adbfdbf904004dba",
+      "dhash": "7969617159451d57",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p03_f2c2",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 3,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        294.84,
+        387.84,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p03_f2c2.jpg",
+      "sha256": "428137bba74a58992243950eec143bdab2111d59d294e1abf5198376427d4ec3",
+      "dhash": "1f2f45654d495d47",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p03_f2c3",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 3,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        294.84,
+        568.08,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p03_f2c3.jpg",
+      "sha256": "1428b76db6ff9547c2e67012c286a740a9f567ec957d1336fc5349832a19ae4c",
+      "dhash": "1d33458c4d451d47",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p04_f1c1",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 4,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        42.48,
+        207.6,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p04_f1c1.jpg",
+      "sha256": "fb8f0c53afee3921200e5e8cf0be999c3068ced8609e86c3450b0de434213eb8",
+      "dhash": "b41219199dcd0b33",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p04_f1c2",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 4,
+      "fila": 1,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        42.48,
+        387.84,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p04_f1c2.jpg",
+      "sha256": "5958fd27c77dd40450a5da7c738397930ac7fb55a73fdcab2e339ce629652fa0",
+      "dhash": "b41219199dcd0b33",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p04_f1c3",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 4,
+      "fila": 1,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        42.48,
+        568.08,
+        294.84
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p04_f1c3.jpg",
+      "sha256": "96a8eca1b1b232253b3e91f4fb47786faea30b57f99681380cfb41a9aa51be28",
+      "dhash": "1b9d19114d0f3323",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p04_f2c1",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 4,
+      "fila": 2,
+      "col": 1,
+      "bbox_pt": [
+        27.36,
+        294.84,
+        207.6,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p04_f2c1.jpg",
+      "sha256": "dc494fd455476a952c39f564f0083d331ff74e25a2b183ba94294bda9576a706",
+      "dhash": "591b4f6d76da2b27",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p04_f2c2",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 4,
+      "fila": 2,
+      "col": 2,
+      "bbox_pt": [
+        207.6,
+        294.84,
+        387.84,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p04_f2c2.jpg",
+      "sha256": "6228ba2aeccc5d41c1a3aafe1e767a0ac797d8a82901107f00b73e38580f1ebe",
+      "dhash": "591b4f6d76da2b27",
+      "vacia": false
+    },
+    {
+      "id": "picaro_cartas_p04_f2c3",
+      "fuente": "picaro_cartas",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "pagina": 4,
+      "fila": 2,
+      "col": 3,
+      "bbox_pt": [
+        387.84,
+        294.84,
+        568.08,
+        547.2
+      ],
+      "px": [
+        743,
+        1044
+      ],
+      "archivo": "recortes/picaro_cartas_p04_f2c3.jpg",
+      "sha256": "813e20a09f1724512d831cddb1a28c890256ce66f225b3188dab30abee83a765",
+      "dhash": "59134f6d76da2b27",
+      "vacia": false
+    },
+    {
+      "id": "megaconjunta_fan_p745_f1c1",
+      "fuente": "megaconjunta_fan",
+      "estado": "fan",
+      "libro": "megaconjunta_v7_3",
+      "pdf": "MATERIAL FAN MODE\\Pack Completo de cartas\\Cartas Fanmade 1ª-MegaConjunta_v7.3.pdf",
+      "pagina": 745,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        0.0,
+        0.0,
+        197.28,
+        269.28
+      ],
+      "px": [
+        814,
+        1114
+      ],
+      "archivo": "recortes/megaconjunta_fan_p745_f1c1.jpg",
+      "sha256": "6d689b2c734e61e45c5079a2d6de742ec3168c275acd30bbbaa7abd14f667b67",
+      "dhash": "1ac4e3b331740321",
+      "vacia": false
+    },
+    {
+      "id": "megaconjunta_fan_p763_f1c1",
+      "fuente": "megaconjunta_fan",
+      "estado": "fan",
+      "libro": "megaconjunta_v7_3",
+      "pdf": "MATERIAL FAN MODE\\Pack Completo de cartas\\Cartas Fanmade 1ª-MegaConjunta_v7.3.pdf",
+      "pagina": 763,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        0.0,
+        0.0,
+        197.28,
+        269.28
+      ],
+      "px": [
+        814,
+        1114
+      ],
+      "archivo": "recortes/megaconjunta_fan_p763_f1c1.jpg",
+      "sha256": "02dbccec21cec859cee6d7926f83ed96fc5661a0c7fff0366b2785efbd995ca5",
+      "dhash": "128ce979f9702371",
+      "vacia": false
+    },
+    {
+      "id": "megaconjunta_fan_p799_f1c1",
+      "fuente": "megaconjunta_fan",
+      "estado": "fan",
+      "libro": "megaconjunta_v7_3",
+      "pdf": "MATERIAL FAN MODE\\Pack Completo de cartas\\Cartas Fanmade 1ª-MegaConjunta_v7.3.pdf",
+      "pagina": 799,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        0.0,
+        0.0,
+        197.28,
+        269.28
+      ],
+      "px": [
+        814,
+        1114
+      ],
+      "archivo": "recortes/megaconjunta_fan_p799_f1c1.jpg",
+      "sha256": "58a16e4ffc7a7c09674c1f4cf914543b13f813cf748b4869764e3eb613bbf378",
+      "dhash": "1a90b371e1c32be1",
+      "vacia": false
+    },
+    {
+      "id": "megaconjunta_fan_p803_f1c1",
+      "fuente": "megaconjunta_fan",
+      "estado": "fan",
+      "libro": "megaconjunta_v7_3",
+      "pdf": "MATERIAL FAN MODE\\Pack Completo de cartas\\Cartas Fanmade 1ª-MegaConjunta_v7.3.pdf",
+      "pagina": 803,
+      "fila": 1,
+      "col": 1,
+      "bbox_pt": [
+        0.0,
+        0.0,
+        197.28,
+        269.28
+      ],
+      "px": [
+        814,
+        1114
+      ],
+      "archivo": "recortes/megaconjunta_fan_p803_f1c1.jpg",
+      "sha256": "33adaadb2a4a39b05e949c544646633c448092ab2150aa99eacb87db4a4bf0bb",
+      "dhash": "0aa4a168d0b06571",
+      "vacia": false
+    }
+  ]
+}

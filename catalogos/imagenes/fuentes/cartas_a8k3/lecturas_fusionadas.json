@@ -1,0 +1,4202 @@
+{
+ "base_cartas_p01_f1c1": {
+  "recorte": "base_cartas_p01_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Bárbaro",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 3,
+   "defensa": 2,
+   "cuerpo": 8,
+   "mente": 2
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Espada Ancha",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p01_f1c2": {
+  "recorte": "base_cartas_p01_f1c2",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Enano",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 7,
+   "mente": 3
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Espada Corta",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p01_f1c3": {
+  "recorte": "base_cartas_p01_f1c3",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Elfa",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 6,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Espada Corta",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p01_f2c1": {
+  "recorte": "base_cartas_p01_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Mago",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 1,
+   "defensa": 2,
+   "cuerpo": 4,
+   "mente": 6
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Daga",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p01_f2c2": {
+  "recorte": "base_cartas_p01_f2c2",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Bárbara",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 3,
+   "defensa": 2,
+   "cuerpo": 8,
+   "mente": 2
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Espada Ancha",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p01_f2c3": {
+  "recorte": "base_cartas_p01_f2c3",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Elfo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 6,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Espada Corta",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p01_f3c1": {
+  "recorte": "base_cartas_p01_f3c1",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Enana",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 7,
+   "mente": 3
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Espada Corta",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p01_f3c2": {
+  "recorte": "base_cartas_p01_f3c2",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Maga",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 1,
+   "defensa": 2,
+   "cuerpo": 4,
+   "mente": 6
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Daga",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p01_f3c3": {
+  "recorte": "base_cartas_p01_f3c3",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Mago",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 1,
+   "defensa": 2,
+   "cuerpo": 4,
+   "mente": 6
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Daga",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p02_f1c1": {
+  "recorte": "base_cartas_p02_f1c1",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Elfa",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p02_f1c2": {
+  "recorte": "base_cartas_p02_f1c2",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Enano",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p02_f1c3": {
+  "recorte": "base_cartas_p02_f1c3",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Bárbaro",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p02_f2c1": {
+  "recorte": "base_cartas_p02_f2c1",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Elfo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p02_f2c2": {
+  "recorte": "base_cartas_p02_f2c2",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Bárbara",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p02_f2c3": {
+  "recorte": "base_cartas_p02_f2c3",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Mago",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p02_f3c1": {
+  "recorte": "base_cartas_p02_f3c1",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Mago",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p02_f3c2": {
+  "recorte": "base_cartas_p02_f3c2",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Maga",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p02_f3c3": {
+  "recorte": "base_cartas_p02_f3c3",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Enana",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p03_f1c1": {
+  "recorte": "base_cartas_p03_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Goblin",
+  "cifras": {
+   "movimiento": 10,
+   "ataque": 2,
+   "defensa": 1,
+   "cuerpo": 1,
+   "mente": 1
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p03_f1c2": {
+  "recorte": "base_cartas_p03_f1c2",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Orco",
+  "cifras": {
+   "movimiento": 8,
+   "ataque": 3,
+   "defensa": 2,
+   "cuerpo": 1,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p03_f1c3": {
+  "recorte": "base_cartas_p03_f1c3",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Abominación",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 3,
+   "defensa": 3,
+   "cuerpo": 2,
+   "mente": 3
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p03_f2c1": {
+  "recorte": "base_cartas_p03_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Zombi",
+  "cifras": {
+   "movimiento": 5,
+   "ataque": 2,
+   "defensa": 3,
+   "cuerpo": 1,
+   "mente": 0
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p03_f2c2": {
+  "recorte": "base_cartas_p03_f2c2",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Esqueleto",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 1,
+   "mente": 0
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p03_f2c3": {
+  "recorte": "base_cartas_p03_f2c3",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Momia",
+  "cifras": {
+   "movimiento": 4,
+   "ataque": 3,
+   "defensa": 4,
+   "cuerpo": 2,
+   "mente": 0
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p03_f3c1": {
+  "recorte": "base_cartas_p03_f3c1",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Guerrero del Terror",
+  "cifras": {
+   "movimiento": 7,
+   "ataque": 4,
+   "defensa": 4,
+   "cuerpo": 3,
+   "mente": 3
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p03_f3c2": {
+  "recorte": "base_cartas_p03_f3c2",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Gárgola",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 4,
+   "defensa": 5,
+   "cuerpo": 3,
+   "mente": 4
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p03_f3c3": {
+  "recorte": "base_cartas_p03_f3c3",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Fimir",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 3,
+   "defensa": 3,
+   "cuerpo": 2,
+   "mente": 3
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p04_f1c1": {
+  "recorte": "base_cartas_p04_f1c1",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p04_f1c2": {
+  "recorte": "base_cartas_p04_f1c2",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p04_f1c3": {
+  "recorte": "base_cartas_p04_f1c3",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p04_f2c1": {
+  "recorte": "base_cartas_p04_f2c1",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p04_f2c2": {
+  "recorte": "base_cartas_p04_f2c2",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p04_f2c3": {
+  "recorte": "base_cartas_p04_f2c3",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p04_f3c1": {
+  "recorte": "base_cartas_p04_f3c1",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p04_f3c2": {
+  "recorte": "base_cartas_p04_f3c2",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "base_cartas_p04_f3c3": {
+  "recorte": "base_cartas_p04_f3c3",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_aliado_cuervo": {
+  "recorte": "carta_aliado_cuervo",
+  "cara": "anverso",
+  "tipo_carta": "aliado",
+  "nombre": "Cuervo",
+  "cifras": {
+   "movimiento": 12,
+   "ataque": 1,
+   "defensa": 1,
+   "cuerpo": 1,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "* Un cuervo puede pasar entre enemigos y huir tras atacar.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_aliado_leon": {
+  "recorte": "carta_aliado_leon",
+  "cara": "anverso",
+  "tipo_carta": "aliado",
+  "nombre": "León",
+  "cifras": {
+   "movimiento": 8,
+   "ataque": 3,
+   "defensa": 2,
+   "cuerpo": 5,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "* Un León puede mover, atacar y mover.",
+  "dudas": "En la cifra de movimiento pone 8 (6 si carga un Héroe).",
+  "acuerdo": true
+ },
+ "carta_aliado_lobo": {
+  "recorte": "carta_aliado_lobo",
+  "cara": "anverso",
+  "tipo_carta": "aliado",
+  "nombre": "Lobo",
+  "cifras": {
+   "movimiento": 10,
+   "ataque": 3,
+   "defensa": 2,
+   "cuerpo": 5,
+   "mente": 1
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "* Un lobo puede atacar diagonalmente",
+  "dudas": "El ataque tiene un asterisco (3*).",
+  "acuerdo": true
+ },
+ "carta_aliado_mono": {
+  "recorte": "carta_aliado_mono",
+  "cara": "anverso",
+  "tipo_carta": "aliado",
+  "nombre": "Mono",
+  "cifras": {
+   "movimiento": 7,
+   "ataque": 1,
+   "defensa": 1,
+   "cuerpo": 2,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "* Un Mono puede buscar trampas y desactivarlas.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_aliado_murcielago": {
+  "recorte": "carta_aliado_murcielago",
+  "cara": "anverso",
+  "tipo_carta": "aliado",
+  "nombre": "Murciélago",
+  "cifras": {
+   "movimiento": 12,
+   "ataque": 1,
+   "defensa": 1,
+   "cuerpo": 2,
+   "mente": 1
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "* Por cada daño, suma 1 Pto de Cuerpo hasta 5. * Puede mover después de atacar.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_aliado_perro": {
+  "recorte": "carta_aliado_perro",
+  "cara": "anverso",
+  "tipo_carta": "aliado",
+  "nombre": "Perro",
+  "cifras": {
+   "movimiento": 10,
+   "ataque": 2,
+   "defensa": 1,
+   "cuerpo": 2,
+   "mente": 1
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Un perro puede atacar en diagonal. Puede llevar hasta 3 objetos del dueño.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_aliado_raton": {
+  "recorte": "carta_aliado_raton",
+  "cara": "anverso",
+  "tipo_carta": "aliado",
+  "nombre": "Ratón",
+  "cifras": {
+   "movimiento": 12,
+   "ataque": 1,
+   "defensa": 1,
+   "cuerpo": 1,
+   "mente": 1
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "* Puede pasar debajo de puertas cerradas, enemigos y muebles.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_aliado_tigre": {
+  "recorte": "carta_aliado_tigre",
+  "cara": "anverso",
+  "tipo_carta": "aliado",
+  "nombre": "Tigre",
+  "cifras": {
+   "movimiento": 8,
+   "ataque": 3,
+   "defensa": 2,
+   "cuerpo": 5,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "* Un Tigre puede saltar trampas",
+  "dudas": "En la cifra de movimiento pone 8 (6 si carga un Héroe).",
+  "acuerdo": true
+ },
+ "carta_barbara": {
+  "recorte": "carta_barbara",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Bárbara",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 3,
+   "defensa": 2,
+   "cuerpo": 8,
+   "mente": 2
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Espada Ancha",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_bardo": {
+  "recorte": "carta_bardo",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Bardo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 5,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Estoque",
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_bruja": {
+  "recorte": "carta_bruja",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Bruja",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 4,
+   "mente": 5
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Varita",
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_brynn_anverso": {
+  "recorte": "carta_brynn_anverso",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Barbaro",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 4,
+   "defensa": 2,
+   "cuerpo": 9,
+   "mente": 2
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Espada Ancha",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_brynn_reverso": {
+  "recorte": "carta_brynn_reverso",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Brynn",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "De una rama menor de una familia noble, Brynn siempre ha querido defender los nobles ideales de su familia sirviendo como guerrera para la justicia y la ley. Se unió a los Alguaciles de la Ciudadela para hacer precisamente eso. Pero durante su entrenamiento, los Alguaciles fueron emboscados y asesinadados por los Uthuk Y'llan. Desde entonces, la tia de Brynn la ha llamado para que vuelva a casa para ocupar su lugar como heredera de la baronia de Forthyn, poniendo toda la vida de Brynn patas arriba. Poco sabe ella que esto es solo el comienzo.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_caballera": {
+  "recorte": "carta_caballera",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Caballera",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 3,
+   "cuerpo": 7,
+   "mente": 2
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Espada Corta",
+  "armadura_inicial": "Escudo",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_caballero": {
+  "recorte": "carta_caballero",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Caballero",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 3,
+   "cuerpo": 7,
+   "mente": 2
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Espada Corta",
+  "armadura_inicial": "Escudo",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_chance_anverso": {
+  "recorte": "carta_chance_anverso",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Picaro",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 1,
+   "defensa": 2,
+   "cuerpo": 5,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Daga",
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Equipo: Daga y bandolera",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_chance_reverso": {
+  "recorte": "carta_chance_reverso",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Picaro",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Eres el Picaro: un escaramuzador agil mortal con las cuchillas pequeñas, pero te falta la capacidad de usar Armaduras Metalicas y Escudos. Equipado con tu bandolera de confianza, siempre estas preparado para el peligro.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_clerigo": {
+  "recorte": "carta_clerigo",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Clerigo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 1,
+   "defensa": 2,
+   "cuerpo": 4,
+   "mente": 6
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Martillo Sagrado",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_clerigo_reverso": {
+  "recorte": "carta_clerigo_reverso",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Clérigo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Eres el Clérigo, un guerrero creyente.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_druida": {
+  "recorte": "carta_druida",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Druida",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 1,
+   "defensa": 2,
+   "cuerpo": 6,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Daga",
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_elfo": {
+  "recorte": "carta_elfo",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Elfo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 6,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Espada Corta",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_enana": {
+  "recorte": "carta_enana",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Enana",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 7,
+   "mente": 3
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Hacha Ligera",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_enana_reverso": {
+  "recorte": "carta_enana_reverso",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Enana",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Eres la Enana. Tienes la habilidad de desarmar trampas sin herramientas.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_enano_mobiliario": {
+  "recorte": "carta_enano_mobiliario",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Enano",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 7,
+   "mente": 3
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Hacha Ligera",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_enano_mobiliario_reverso": {
+  "recorte": "carta_enano_mobiliario_reverso",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Enano",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Eres el Enano. Tienes la habilidad de desarmar trampas sin herramientas.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_galaden_anverso": {
+  "recorte": "carta_galaden_anverso",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Galaden",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 6,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Arco de Largo alcance",
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Cualquier enemigo que se pueda ver. Enemigos adyacentes 1 solo dado (daga)",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "carta_galaden_reverso": {
+  "recorte": "carta_galaden_reverso",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Galaden",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Galaden tiene una larga historia familiar de servicio y sufrimiento.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_gnomo": {
+  "recorte": "carta_gnomo",
+  "cara": "anverso",
+  "tipo_carta": "pnj",
+  "nombre": "Gnomo",
+  "cifras": {
+   "movimiento": 7,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "El Gnomo siempre va a la salida. Por cada impacto que reciba, te da 10 M.O.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_kehli_anverso": {
+  "recorte": "carta_kehli_anverso",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Kehli",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 7,
+   "mente": 3
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Espada Corta",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_kehli_reverso": {
+  "recorte": "carta_kehli_reverso",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Kehli",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Kehli Deepfire siempre ha tenido una simple ambición: convertirse en una gran heroína.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_mercenario_arquero_elfo": {
+  "recorte": "carta_mercenario_arquero_elfo",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "Arquero Elfo",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 4,
+   "defensa": 2,
+   "cuerpo": 3,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Los Arqueros Elfos tiran 4 Dados de Combate al atacar objetivos no adyacentes...",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_mercenario_ballestera": {
+  "recorte": "carta_mercenario_ballestera",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "Ballestera",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 3,
+   "defensa": 3,
+   "cuerpo": 2,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "75 Monedas de Oro",
+  "habilidad": "Esta Mercenaria usa una Ballesta. Al atacar a Monstruos adyacentes, la Ballestera usa una Espada Ancha.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_mercenario_exploradora": {
+  "recorte": "carta_mercenario_exploradora",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "Exploradora",
+  "cifras": {
+   "movimiento": 9,
+   "ataque": 2,
+   "defensa": 3,
+   "cuerpo": 2,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "50 Monedas de Oro",
+  "habilidad": "Esta Mercenaria tiene la habilidad del Enano para detectar y desactivar trampas.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_mercenario_guerrero_elfo": {
+  "recorte": "carta_mercenario_guerrero_elfo",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "Guerrero Elfo",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 4,
+   "defensa": 3,
+   "cuerpo": 3,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_mercenario_guja": {
+  "recorte": "carta_mercenario_guja",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "Guja",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 3,
+   "defensa": 3,
+   "cuerpo": 2,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "75 Monedas de Oro",
+  "habilidad": "Esta Mercenaria puede atacar en diagonal.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_mercenario_taladora": {
+  "recorte": "carta_mercenario_taladora",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "Taladora",
+  "cifras": {
+   "movimiento": 5,
+   "ataque": 4,
+   "defensa": 5,
+   "cuerpo": 2,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "100 Monedas de Oro",
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_monje_f": {
+  "recorte": "carta_monje_f",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Monje",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 1,
+   "defensa": 3,
+   "cuerpo": 6,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Cuando ataca sin arma, tira un Dado de Ataque adicional.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_monje_f_reverso": {
+  "recorte": "carta_monje_f_reverso",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Monje",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Eres la Monje, estudiante de Técnicas de combate sin armas.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_monje_m": {
+  "recorte": "carta_monje_m",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Monje",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 1,
+   "defensa": 3,
+   "cuerpo": 6,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Cuando ataca sin arma, tira un Dado de Ataque adicional.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_monje_m_reverso": {
+  "recorte": "carta_monje_m_reverso",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Monje",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Eres el Monje, estudiante de Técnicas de combate sin armas.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_picara": {
+  "recorte": "carta_picara",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Pícara",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 1,
+   "defensa": 2,
+   "cuerpo": 5,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Daga",
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_picaro": {
+  "recorte": "carta_picaro",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Pícaro",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 1,
+   "defensa": 2,
+   "cuerpo": 5,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Daga",
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_syrus_anverso": {
+  "recorte": "carta_syrus_anverso",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Syrus",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 1,
+   "defensa": 2,
+   "cuerpo": 4,
+   "mente": 6
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Daga",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_syrus_reverso": {
+  "recorte": "carta_syrus_reverso",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Syrus",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "SYRUX Indahlu, un estudiante de magia ambicioso y dedicado.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_vaerix_anverso": {
+  "recorte": "carta_vaerix_anverso",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Vaerix",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 3,
+   "cuerpo": 7,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Baston",
+  "armadura_inicial": "Cota de Malla",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_vaerix_reverso": {
+  "recorte": "carta_vaerix_reverso",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Vaerix",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Vaerix una vez sirvió a los señores de los dragones.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_vikingo": {
+  "recorte": "carta_vikingo",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Vikingo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 1,
+   "defensa": 3,
+   "cuerpo": 7,
+   "mente": 3
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Hacha de M. Vik.",
+  "armadura_inicial": "Escudo Vikingo",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "carta_vikingo_reverso": {
+  "recorte": "carta_vikingo_reverso",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Vikingo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Eres el Vikingo, un maestro en la defensa, y hábil en las técnicas de combate.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "druida_carta_p01_f1c1": {
+  "recorte": "druida_carta_p01_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Druida",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 1,
+   "defensa": 2,
+   "cuerpo": 6,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Daga",
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "druida_carta_p01_f1c2": {
+  "recorte": "druida_carta_p01_f1c2",
+  "cara": "anverso",
+  "tipo_carta": "equipo",
+  "nombre": "Daga",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Arma: Este afilado cuchillo te otorga una Fuerza de Ataque de 1 Dado de Combate. Una Daga también puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada. 25 Monedas de Oro",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "druida_carta_p01_f2c1": {
+  "recorte": "druida_carta_p01_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Hechizo de Druida",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "druida_carta_p01_f2c2": {
+  "recorte": "druida_carta_p01_f2c2",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Hechizo de Druida",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "druida_carta_p01_f2c3": {
+  "recorte": "druida_carta_p01_f2c3",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Hechizo de Druida",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "druida_carta_p02_f1c2": {
+  "recorte": "druida_carta_p02_f1c2",
+  "cara": "reverso",
+  "tipo_carta": "equipo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "druida_carta_p02_f1c3": {
+  "recorte": "druida_carta_p02_f1c3",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Druida",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Eres la Druida. Guardiana y sanadora del bosque. Eres una poderosa combatiente física mientras usas tu hechizo Cambio de Forma, pero puedes ser débil cuando tus recursos se agotan. La Druida no puede usar armaduras de metal.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "druida_carta_p02_f2c1": {
+  "recorte": "druida_carta_p02_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Cambio de Forma",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Cambio de Forma te otorga 1 Dado de Defensa y 1 Dado de Combate adicionales cuando atacas a un Monstruo al que estás adyacente. El Hechizo se rompe cuando la Druida sufre 1 Punto de Daño Corporal. Recupera este Hechizo cuando tus Puntos Corporales vuelvan a su número inicial.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "druida_carta_p02_f2c2": {
+  "recorte": "druida_carta_p02_f2c2",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Fuerza Vital",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Este Hechizo puede ser lanzado sobre cualquier Héroe, incluido tú mismo. Su poder mágico cura inmediatamente hasta 4 Puntos Corporales, sin sobrepasar el número inicial de Puntos del Héroe.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "druida_carta_p02_f2c3": {
+  "recorte": "druida_carta_p02_f2c3",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Hada",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Este Hechizo conjura un Hada que puede hacer una de las siguientes opciones: Restaurar hasta 2 Puntos Corporales perdidos a un Héroe o Buscar. El Hada revela todas las Trampas y Puertas Secretas en cualquier Habitación o Pasillo que puedas ver.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p07_f1c1": {
+  "recorte": "horror_cartas_p07_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Bárbara",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 3,
+   "defensa": 2,
+   "cuerpo": 8,
+   "mente": 2
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Espada Ancha",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p07_f1c2": {
+  "recorte": "horror_cartas_p07_f1c2",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "El Ballestero",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 3,
+   "defensa": 3,
+   "cuerpo": 2,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "Precio........................... 75 Monedas de Oro",
+  "habilidad": "Habilidad Especial........ Empuña una Balesta",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p07_f1c3": {
+  "recorte": "horror_cartas_p07_f1c3",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "La Alabardera",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 3,
+   "defensa": 3,
+   "cuerpo": 2,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "Precio........................... 75 Monedas de Oro",
+  "habilidad": "Habilidad Especial.... Puede Atacar en Diagonal",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p07_f2c1": {
+  "recorte": "horror_cartas_p07_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "El Espadachín",
+  "cifras": {
+   "movimiento": 5,
+   "ataque": 4,
+   "defensa": 5,
+   "cuerpo": 2,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "Precio........................... 100 Monedas de Oro",
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p07_f2c2": {
+  "recorte": "horror_cartas_p07_f2c2",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "La Exploradora",
+  "cifras": {
+   "movimiento": 9,
+   "ataque": 2,
+   "defensa": 3,
+   "cuerpo": 2,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "Precio........................... 50 Monedas de Oro",
+  "habilidad": "Habilidad Especial.... Habilidad Similar al Enano para Desactivar Trampas",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p07_f2c3": {
+  "recorte": "horror_cartas_p07_f2c3",
+  "cara": "anverso",
+  "tipo_carta": "aliado",
+  "nombre": "Oso de Guerra Polar",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 4,
+   "defensa": 3,
+   "cuerpo": 6,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Habilidad Especial.......................... Dos Ataques; Ataque 4/4",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p07_f3c1": {
+  "recorte": "horror_cartas_p07_f3c1",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Gremlin de Hielo",
+  "cifras": {
+   "movimiento": 10,
+   "ataque": 2,
+   "defensa": 3,
+   "cuerpo": 3,
+   "mente": 3
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Habilidad Especial.......................... Robar Objetos",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p07_f3c2": {
+  "recorte": "horror_cartas_p07_f3c2",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Yeti",
+  "cifras": {
+   "movimiento": 8,
+   "ataque": 3,
+   "defensa": 3,
+   "cuerpo": 5,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Habilidad Especial.......................... Ataque de Abrazo",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p07_f3c3": {
+  "recorte": "horror_cartas_p07_f3c3",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Horror Congelado",
+  "cifras": {
+   "movimiento": 8,
+   "ataque": 5,
+   "defensa": 4,
+   "cuerpo": 6,
+   "mente": 4
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Habilidad Especial.......................... Lanzar Hechizos",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p08_f1c1": {
+  "recorte": "horror_cartas_p08_f1c1",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p08_f1c2": {
+  "recorte": "horror_cartas_p08_f1c2",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p08_f1c3": {
+  "recorte": "horror_cartas_p08_f1c3",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Bárbara",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p08_f2c1": {
+  "recorte": "horror_cartas_p08_f2c1",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p08_f2c2": {
+  "recorte": "horror_cartas_p08_f2c2",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p08_f2c3": {
+  "recorte": "horror_cartas_p08_f2c3",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p08_f3c1": {
+  "recorte": "horror_cartas_p08_f3c1",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p08_f3c2": {
+  "recorte": "horror_cartas_p08_f3c2",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "horror_cartas_p08_f3c3": {
+  "recorte": "horror_cartas_p08_f3c3",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p01_f1c1": {
+  "recorte": "luna_cartas_p01_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Caballero",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 3,
+   "cuerpo": 7,
+   "mente": 2
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Espada Corta",
+  "armadura_inicial": "Escudo",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p01_f1c2": {
+  "recorte": "luna_cartas_p01_f1c2",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Reto del Caballero",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Usa esta habilidad cuando aparezca un Monstruo Errante en la misma Habitación en la que te encuentres. Desde ese momento se te considerará como el buscador de Tesoros para ese encuentro. El Monstruo Errante se coloca junto a ti y te ataca inmediatamente. Se puede usar una vez por Misión.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p01_f1c3": {
+  "recorte": "luna_cartas_p01_f1c3",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Parada con Escudo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Usa esta habilidad en el turno de un enemigo cuando un Héroe adyacente a ti sufra daño para cancelar ese daño. Puede usarse una vez por Misión. Requiere un Escudo.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p01_f2c1": {
+  "recorte": "luna_cartas_p01_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Tenacidad",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Usa esta habilidad cuando tus Puntos Corporales queden reducidos a 0 para que en lugar de eso se reduzcan a 1. Se puede usar una vez por Misión. Requiere un Escudo.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p01_f2c2": {
+  "recorte": "luna_cartas_p01_f2c2",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "Ballestera",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 3,
+   "defensa": 3,
+   "cuerpo": 2,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "Precio por Misión ........... 75 Monedas de Oro",
+  "habilidad": "Esta Mercenaria usa una Ballesta. Al atacar a Monstruos adyacentes, la Ballestera usa una Espada Ancha.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p01_f2c3": {
+  "recorte": "luna_cartas_p01_f2c3",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "Exploradora",
+  "cifras": {
+   "movimiento": 9,
+   "ataque": 2,
+   "defensa": 3,
+   "cuerpo": 2,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "Precio por Misión ........... 50 Monedas de Oro",
+  "habilidad": "Esta Mercenaria tiene la habilidad del Enano para detectar y desactivar trampas.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p01_f3c1": {
+  "recorte": "luna_cartas_p01_f3c1",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "Guja",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 3,
+   "defensa": 3,
+   "cuerpo": 2,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "Precio por Misión ........... 75 Monedas de Oro",
+  "habilidad": "Esta Mercenaria puede atacar en diagonal.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p01_f3c2": {
+  "recorte": "luna_cartas_p01_f3c2",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "Taladora",
+  "cifras": {
+   "movimiento": 5,
+   "ataque": 4,
+   "defensa": 5,
+   "cuerpo": 2,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "Precio por Misión ........... 100 Monedas de Oro",
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p01_f3c3": {
+  "recorte": "luna_cartas_p01_f3c3",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "Asesina",
+  "cifras": {
+   "movimiento": 10,
+   "ataque": 5,
+   "defensa": 3,
+   "cuerpo": 2,
+   "mente": 3
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Cada Asesina puede atacar en diagonal.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p02_f1c1": {
+  "recorte": "luna_cartas_p02_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Sectario del Terror",
+  "cifras": {
+   "movimiento": 7,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 1,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Cada Sectario del Terror puede lanzar cada uno de los siguientes Hechizos del Terror una vez por Misión: Luces del Terror y Canalizar Terror.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p02_f1c2": {
+  "recorte": "luna_cartas_p02_f1c2",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Arquero Élfico",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 4,
+   "defensa": 2,
+   "cuerpo": 3,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "* Cada Arquero Élfico tira 4 Dados de Combate si ataca a objetivos no adyacentes que estén en su Línea de Visión y 1 Dado de Ataque si ataca a un objetivo adyacente.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p02_f1c3": {
+  "recorte": "luna_cartas_p02_f1c3",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Guerrero Élfico",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 4,
+   "defensa": 3,
+   "cuerpo": 3,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p02_f2c1": {
+  "recorte": "luna_cartas_p02_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Guardia Mágico",
+  "cifras": {
+   "movimiento": 8,
+   "ataque": 4,
+   "defensa": 4,
+   "cuerpo": 3,
+   "mente": 3
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Cada Guardia Mágico puede lanzar cada uno de los siguientes Hechizos del Terror una vez por Misión: Bola de Fuego y Tempestad",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p02_f2c2": {
+  "recorte": "luna_cartas_p02_f2c2",
+  "cara": "anverso",
+  "tipo_carta": "jefe",
+  "nombre": "Sir Ragnar",
+  "cifras": {
+   "movimiento": 5,
+   "ataque": 5,
+   "defensa": 5,
+   "cuerpo": 4,
+   "mente": 4
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "* La primera vez que sus Puntos Corporales se reduzcan a 0, en realidad se reducirán a 1.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p02_f2c3": {
+  "recorte": "luna_cartas_p02_f2c3",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Espectro",
+  "cifras": {
+   "movimiento": 8,
+   "ataque": 3,
+   "defensa": 3,
+   "cuerpo": 1,
+   "mente": 0
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Cada Espectro es un muerto viviente etéreo que puede lanzar el siguiente Hechizo del Terror siempre que quiera: Canalizar el Terror.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p02_f3c1": {
+  "recorte": "luna_cartas_p02_f3c1",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Aparición del Terror",
+  "cifras": {
+   "movimiento": 9,
+   "ataque": 6,
+   "defensa": 4,
+   "cuerpo": 5,
+   "mente": 5
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Cada Aparición del Terror es un ser etéreo que puede lanzar cada uno de los siguientes Hechizos del Terror una vez por Misión: Luces del Terror, Canalizar el Terror, Miedo e Invocar Espectros.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p03_f1c1": {
+  "recorte": "luna_cartas_p03_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Habilidad de Caballero",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": "Solo se ve el nombre.",
+  "acuerdo": true
+ },
+ "luna_cartas_p03_f1c2": {
+  "recorte": "luna_cartas_p03_f1c2",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Habilidad de Caballero",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": "Solo se ve el nombre.",
+  "acuerdo": true
+ },
+ "luna_cartas_p03_f1c3": {
+  "recorte": "luna_cartas_p03_f1c3",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Caballero",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p03_f2c1": {
+  "recorte": "luna_cartas_p03_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "Mercenario",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p03_f2c2": {
+  "recorte": "luna_cartas_p03_f2c2",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "Mercenario",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p03_f2c3": {
+  "recorte": "luna_cartas_p03_f2c3",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Habilidad de Caballero",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": "Solo se ve el nombre.",
+  "acuerdo": true
+ },
+ "luna_cartas_p03_f3c1": {
+  "recorte": "luna_cartas_p03_f3c1",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p03_f3c2": {
+  "recorte": "luna_cartas_p03_f3c2",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "Mercenario",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p03_f3c3": {
+  "recorte": "luna_cartas_p03_f3c3",
+  "cara": "anverso",
+  "tipo_carta": "mercenario",
+  "nombre": "Mercenario",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p04_f1c1": {
+  "recorte": "luna_cartas_p04_f1c1",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p04_f1c2": {
+  "recorte": "luna_cartas_p04_f1c2",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p04_f1c3": {
+  "recorte": "luna_cartas_p04_f1c3",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p04_f2c1": {
+  "recorte": "luna_cartas_p04_f2c1",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p04_f2c2": {
+  "recorte": "luna_cartas_p04_f2c2",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p04_f2c3": {
+  "recorte": "luna_cartas_p04_f2c3",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "luna_cartas_p04_f3c3": {
+  "recorte": "luna_cartas_p04_f3c3",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "maga_cartas_p01_f1c1": {
+  "recorte": "maga_cartas_p01_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Elfo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 6,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Espada Corta",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "maga_cartas_p01_f1c2": {
+  "recorte": "maga_cartas_p01_f1c2",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Arquero Elfo",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 4,
+   "defensa": 2,
+   "cuerpo": 3,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Los Arqueros Elfos tiran 4 Dados de Combate al atacar objetivos no adyacentes que estén en su Línea de Visión. Solo tiran 1 Dado de Combate al atacar objetivos adyacentes.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "maga_cartas_p01_f1c3": {
+  "recorte": "maga_cartas_p01_f1c3",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Guerrero Elfo",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 4,
+   "defensa": 3,
+   "cuerpo": 3,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "maga_cartas_p01_f2c1": {
+  "recorte": "maga_cartas_p01_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Lobo Gigante",
+  "cifras": {
+   "movimiento": 9,
+   "ataque": 6,
+   "defensa": 3,
+   "cuerpo": 5,
+   "mente": 1
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "maga_cartas_p01_f2c2": {
+  "recorte": "maga_cartas_p01_f2c2",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Ogro",
+  "cifras": {
+   "movimiento": 4,
+   "ataque": 6,
+   "defensa": 4,
+   "cuerpo": 5,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "maga_cartas_p02_f1c1": {
+  "recorte": "maga_cartas_p02_f1c1",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "maga_cartas_p02_f1c2": {
+  "recorte": "maga_cartas_p02_f1c2",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "maga_cartas_p02_f1c3": {
+  "recorte": "maga_cartas_p02_f1c3",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Elfo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "maga_cartas_p02_f2c2": {
+  "recorte": "maga_cartas_p02_f2c2",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "maga_cartas_p02_f2c3": {
+  "recorte": "maga_cartas_p02_f2c3",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "megaconjunta_fan_p745_f1c1": {
+  "recorte": "megaconjunta_fan_p745_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Espectro",
+  "cifras": {
+   "movimiento": 8,
+   "ataque": 3,
+   "defensa": 3,
+   "cuerpo": 1,
+   "mente": 0
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "* Muerto viviente.\n* Etéreo.\n* Canalizar Terror. Hechizo. Lanza 1d6 y suma +1 por Espectro o Cultista. Con 4-5 la vícitima pierde 1PC. Con 6, pierde 2PC.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "megaconjunta_fan_p763_f1c1": {
+  "recorte": "megaconjunta_fan_p763_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Tumulario",
+  "cifras": {
+   "movimiento": 6,
+   "ataque": 2,
+   "defensa": 4,
+   "cuerpo": 2,
+   "mente": 0
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "* No-muerto.\n* Arma embrujada: al atacar, obtendrá una calavera extra, además de las obtenidas en la tirada de ataque.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "megaconjunta_fan_p799_f1c1": {
+  "recorte": "megaconjunta_fan_p799_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Bandido",
+  "cifras": {
+   "movimiento": 8,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 1,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "* Robar: acción gratuita 1 vez por misión. El objetivo lanzará 1D6 por PM. si no saca algún 6, perderá 1D6 x10 mo, o un objeto no equipado a elección del MB. Si el bandido sale del reto, lo robado se pierde.\n* Armas a distancia: Algunos llevan arcos cortos.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "megaconjunta_fan_p803_f1c1": {
+  "recorte": "megaconjunta_fan_p803_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Hombre Lobo",
+  "cifras": {
+   "movimiento": 9,
+   "ataque": 4,
+   "defensa": 3,
+   "cuerpo": 3,
+   "mente": 2
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "* Ataque múltiple: puede atacar 2 veces por turno.\n* Regenerar: en turno del MB, sana 1 Punto de Cuerpo si saca 1 calavera en 1 dado. Daño por fuego no.",
+  "dudas": "La casilla de 'Dados de Ataque' muestra '4/4' en lugar de un solo número; se ha tomado '4' como valor.",
+  "acuerdo": false
+ },
+ "picaro_cartas_p01_f1c1": {
+  "recorte": "picaro_cartas_p01_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Pícara",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 1,
+   "defensa": 2,
+   "cuerpo": 5,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Daga",
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p01_f1c2": {
+  "recorte": "picaro_cartas_p01_f1c2",
+  "cara": "anverso",
+  "tipo_carta": "equipo",
+  "nombre": "Bandolera",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "300 Monedas de Oro",
+  "habilidad": "Funciona como un Conjunto de Herramientas para desactivar Trampas y además siempre estarás armada con una Daga. Solo puede ser utilizado por la Pícara.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p01_f1c3": {
+  "recorte": "picaro_cartas_p01_f1c3",
+  "cara": "anverso",
+  "tipo_carta": "equipo",
+  "nombre": "Daga",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "25 Monedas de Oro",
+  "habilidad": "Arma: Este afilado cuchillo te otorga una Fuerza de Ataque de 1 Dado de Combate. Una Daga también puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p01_f2c1": {
+  "recorte": "picaro_cartas_p01_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Ambidiestra",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Una vez por turno, cuando atacas con una Espada Corta o una Daga podrás realizar un ataque adicional con una Daga. No se descarta después de usar.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p01_f2c2": {
+  "recorte": "picaro_cartas_p01_f2c2",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Ataque de Oportunidad",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Una vez por turno, puedes lanzar 1 Dado de Combate adicional cuando ataques a un Monstruo que esté junto a otro Héroe. No se descarta después de usar.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p01_f2c3": {
+  "recorte": "picaro_cartas_p01_f2c3",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Movilidad de Combate",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Puedes moverte sin ser vista a través de espacios ocupados por Monstruos. No se descarta después de usar.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p02_f1c1": {
+  "recorte": "picaro_cartas_p02_f1c1",
+  "cara": "reverso",
+  "tipo_carta": "equipo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p02_f1c2": {
+  "recorte": "picaro_cartas_p02_f1c2",
+  "cara": "reverso",
+  "tipo_carta": "equipo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p02_f1c3": {
+  "recorte": "picaro_cartas_p02_f1c3",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Pícara",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Eres la Pícara, una escaramuzadora ágil mortal con cuchillas pequeñas, pero te falta la capacidad de usar Armaduras Metálicas y Escudos. Equipado con tu Bandolera de confianza, siempre estás preparada para el peligro.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p02_f2c1": {
+  "recorte": "picaro_cartas_p02_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Habilidad de Pícara",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p02_f2c2": {
+  "recorte": "picaro_cartas_p02_f2c2",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Habilidad de Pícara",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p02_f2c3": {
+  "recorte": "picaro_cartas_p02_f2c3",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Habilidad de Pícara",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p03_f1c1": {
+  "recorte": "picaro_cartas_p03_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Pícaro",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 1,
+   "defensa": 2,
+   "cuerpo": 5,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Daga",
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p03_f1c2": {
+  "recorte": "picaro_cartas_p03_f1c2",
+  "cara": "anverso",
+  "tipo_carta": "equipo",
+  "nombre": "Bandolera",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "300 Monedas de Oro",
+  "habilidad": "Funciona como un Conjunto de Herramientas para desactivar Trampas y además siempre estarás armado con una Daga. Solo puede ser utilizado por el Pícaro.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p03_f1c3": {
+  "recorte": "picaro_cartas_p03_f1c3",
+  "cara": "anverso",
+  "tipo_carta": "equipo",
+  "nombre": "Daga",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "25 Monedas de Oro",
+  "habilidad": "Arma: Este afilado cuchillo te otorga una Fuerza de Ataque de 1 Dado de Combate. Una Daga también puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p03_f2c1": {
+  "recorte": "picaro_cartas_p03_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Ambidiestra",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Una vez por turno, cuando atacas con una Espada Corta o una Daga podrás realizar un ataque adicional con una Daga. No se descarta después de usar.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "picaro_cartas_p03_f2c2": {
+  "recorte": "picaro_cartas_p03_f2c2",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Ataque de Oportunidad",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Una vez por turno, puedes lanzar 1 Dado de Combate adicional cuando ataques a un Monstruo que esté junto a otro Héroe. No se descarta después de usar.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p03_f2c3": {
+  "recorte": "picaro_cartas_p03_f2c3",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Movilidad de Combate",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Puedes moverte sin ser vista a través de espacios ocupados por Monstruos. No se descarta después de usar.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p04_f1c1": {
+  "recorte": "picaro_cartas_p04_f1c1",
+  "cara": "reverso",
+  "tipo_carta": "equipo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p04_f1c2": {
+  "recorte": "picaro_cartas_p04_f1c2",
+  "cara": "reverso",
+  "tipo_carta": "equipo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p04_f1c3": {
+  "recorte": "picaro_cartas_p04_f1c3",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Pícaro",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Eres el Pícaro, un escaramuzador ágil mortal con cuchillas pequeñas, pero te falta la capacidad de usar Armaduras Metálicas y Escudos. Equipado con tu Bandolera de confianza, siempre estás preparado para el peligro.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "picaro_cartas_p04_f2c1": {
+  "recorte": "picaro_cartas_p04_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Habilidad de Pícaro",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "picaro_cartas_p04_f2c2": {
+  "recorte": "picaro_cartas_p04_f2c2",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Habilidad de Pícaro",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "picaro_cartas_p04_f2c3": {
+  "recorte": "picaro_cartas_p04_f2c3",
+  "cara": "anverso",
+  "tipo_carta": "habilidad",
+  "nombre": "Habilidad de Pícaro",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "telor_cartas_p01_f1c1": {
+  "recorte": "telor_cartas_p01_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Bruja",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 4,
+   "mente": 5
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Varita",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "telor_cartas_p01_f1c2": {
+  "recorte": "telor_cartas_p01_f1c2",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Fellmarak",
+  "cifras": {
+   "movimiento": 8,
+   "ataque": 5,
+   "defensa": 4,
+   "cuerpo": 6,
+   "mente": 6
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "telor_cartas_p01_f1c3": {
+  "recorte": "telor_cartas_p01_f1c3",
+  "cara": "anverso",
+  "tipo_carta": "artefacto",
+  "nombre": "Varita",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "125 Monedas de Oro",
+  "habilidad": "Arma: Esta Varita te otorga una Fuerza de Ataque de 2 Dados de Combate contra cualquier Monstruo que puedas ver. Solo puede ser utilizada por la Bruja.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "telor_cartas_p01_f2c1": {
+  "recorte": "telor_cartas_p01_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Forma Demoníaca",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "La Bruja ignora las Trampas de Pozo y puede tirar 1 Dado de Combate adicional cada vez que ataca, hasta que se rompe el Hechizo. El Hechizo se rompe cuando la Bruja sufre 1 Punto de Daño Corporal. Recupera este Hechizo cuando reduzcas a cero los Puntos Corporales de un Monstruo.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "telor_cartas_p01_f2c2": {
+  "recorte": "telor_cartas_p01_f2c2",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Miedo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Este Hechizo hace que cualquier Monstruo se vuelva tan temeroso que sus ataques se reducen a 1 Dado de Combate. El Hechizo puede romperse en un turno posterior. El Monstruo tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "telor_cartas_p01_f2c3": {
+  "recorte": "telor_cartas_p01_f2c3",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Alas Oscuras",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Lanza este Hechizo en el turno de un Monstruo después de que hayas sufrido daño. Reduce ese daño a cero e instantáneamente muévete a cualquier Casilla Desocupada que puedas ver.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "telor_cartas_p02_f1c1": {
+  "recorte": "telor_cartas_p02_f1c1",
+  "cara": "reverso",
+  "tipo_carta": "equipo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "telor_cartas_p02_f1c2": {
+  "recorte": "telor_cartas_p02_f1c2",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "telor_cartas_p02_f1c3": {
+  "recorte": "telor_cartas_p02_f1c3",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Bruja",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Eres la Bruja. Una artillera mágica que se ha unido a una criatura siniestra que te permite asumir su forma alada. Deja que tus aliados te protejan mientras infliges daño desde lejos. Cuenta como héroe Mago a efectos de qué armas, artefactos y equipo puede usar.",
+  "dudas": null,
+  "acuerdo": false
+ },
+ "telor_cartas_p02_f2c1": {
+  "recorte": "telor_cartas_p02_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Hechizo de Bruja",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "telor_cartas_p02_f2c2": {
+  "recorte": "telor_cartas_p02_f2c2",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Hechizo de Bruja",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "telor_cartas_p02_f2c3": {
+  "recorte": "telor_cartas_p02_f2c3",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Hechizo de Bruja",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": false
+ },
+ "tormento_cartas_p01_f1c1": {
+  "recorte": "tormento_cartas_p01_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Cuento Inspirador",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Este Hechizo puede lanzarse sobre cualquier Héroe, excluyéndote a ti mismo. La próxima vez que ese Héroe ataque, podrá tirar 1 Dado de Combate adicional. Recupera este Hechizo cuando cualquier Héroe que puedas ver, excepto tú mismo, saque 2 Escudos Blancos al lanzar los Dados de Defensa.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "tormento_cartas_p01_f1c2": {
+  "recorte": "tormento_cartas_p01_f1c2",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Canción de Cuna",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Este Hechizo dormirá a un Monstruo en un sueño profundo para que no pueda moverse, atacar o defenderse. El Hechizo puede romperse de inmediato o en un turno posterior. El Monstruo tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe. No puede utilizarse contra Momias, Zombis o Esqueletos.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "tormento_cartas_p01_f1c3": {
+  "recorte": "tormento_cartas_p01_f1c3",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Canción Curativa",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Tú y todos los Héroes que puedas ver, recuperáis hasta 2 Puntos Corporales perdidos cada uno. Sin sobrepasar el número inicial de Puntos del Héroe.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "tormento_cartas_p01_f2c1": {
+  "recorte": "tormento_cartas_p01_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "heroe",
+  "nombre": "Bardo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": 2,
+   "defensa": 2,
+   "cuerpo": 5,
+   "mente": 4
+  },
+  "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+  "arma_inicial": "Estoque",
+  "armadura_inicial": "Ninguna",
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "tormento_cartas_p01_f2c2": {
+  "recorte": "tormento_cartas_p01_f2c2",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Reina de Espíritus",
+  "cifras": {
+   "movimiento": 7,
+   "ataque": 4,
+   "defensa": 4,
+   "cuerpo": 6,
+   "mente": 3
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "tormento_cartas_p01_f2c3": {
+  "recorte": "tormento_cartas_p01_f2c3",
+  "cara": "anverso",
+  "tipo_carta": "artefacto",
+  "nombre": "Estoque",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": "250 Monedas de Oro",
+  "habilidad": "Arma: Esta larga y delgada Espada te otorga una Fuerza de Ataque de 2 Dados de Combate y te permite atacar en diagonal. No puede ser utilizada por el Mago.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "tormento_cartas_p02_f1c1": {
+  "recorte": "tormento_cartas_p02_f1c1",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Hechizo de Bardo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": "Solo se lee el nombre.",
+  "acuerdo": false
+ },
+ "tormento_cartas_p02_f1c2": {
+  "recorte": "tormento_cartas_p02_f1c2",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Hechizo de Bardo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": "Solo se lee el nombre.",
+  "acuerdo": false
+ },
+ "tormento_cartas_p02_f1c3": {
+  "recorte": "tormento_cartas_p02_f1c3",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Hechizo de Bardo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": "Solo se lee el nombre.",
+  "acuerdo": false
+ },
+ "tormento_cartas_p02_f2c1": {
+  "recorte": "tormento_cartas_p02_f2c1",
+  "cara": "anverso",
+  "tipo_carta": "equipo",
+  "nombre": "Equipo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": "Solo se lee el nombre.",
+  "acuerdo": false
+ },
+ "tormento_cartas_p02_f2c2": {
+  "recorte": "tormento_cartas_p02_f2c2",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "tormento_cartas_p02_f2c3": {
+  "recorte": "tormento_cartas_p02_f2c3",
+  "cara": "reverso",
+  "tipo_carta": "heroe",
+  "nombre": "Bardo",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "venim_carta_p01_f1c2": {
+  "recorte": "venim_carta_p01_f1c2",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Aliento Ácido",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": "Este Hechizo llena de Ácido la Habitación. Causará 3 Puntos de Daño Corporal a todos los Héroes y Monstruos en esa Habitación. El lanzador del Hechizo no se ve afectado. Todas las víctimas tiran inmediatamente 2 Dados Rojos. Por cada 5 ó 6, el daño se reduce en 1 Punto. No se puede usar en Pasillos.",
+  "dudas": null,
+  "acuerdo": true
+ },
+ "venim_carta_p01_f1c3": {
+  "recorte": "venim_carta_p01_f1c3",
+  "cara": "anverso",
+  "tipo_carta": "monstruo",
+  "nombre": "Venim",
+  "cifras": {
+   "movimiento": 9,
+   "ataque": 6,
+   "defensa": 6,
+   "cuerpo": 5,
+   "mente": 4
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "venim_carta_p02_f1c1": {
+  "recorte": "venim_carta_p02_f1c1",
+  "cara": "reverso",
+  "tipo_carta": "monstruo",
+  "nombre": null,
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ },
+ "venim_carta_p02_f1c2": {
+  "recorte": "venim_carta_p02_f1c2",
+  "cara": "anverso",
+  "tipo_carta": "hechizo",
+  "nombre": "Hechizo de Terror",
+  "cifras": {
+   "movimiento": null,
+   "ataque": null,
+   "defensa": null,
+   "cuerpo": null,
+   "mente": null
+  },
+  "movimiento_texto": null,
+  "arma_inicial": null,
+  "armadura_inicial": null,
+  "precio": null,
+  "habilidad": null,
+  "dudas": null,
+  "acuerdo": true
+ }
+}

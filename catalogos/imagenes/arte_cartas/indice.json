@@ -1,0 +1,329 @@
+{
+ "formato": "deshero_arte_cartas",
+ "version": 1,
+ "descripcion": "Dibujo entero de las cartas originales de hechizos y de equipo (la ventana de tinta), sacado de 01.2 - Heroquest - Cartas (1).pdf con extraer_arte_cartas.py.",
+ "entradas": {
+  "hechizos": {
+   "hechizo_tempestad": {
+    "archivo": "hechizos__hechizo_tempestad.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_tempestad_terror": {
+    "archivo": "hechizos__hechizo_tempestad_terror.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_pergamino_tempestad": {
+    "archivo": "hechizos__hechizo_pergamino_tempestad.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_rafaga": {
+    "archivo": "hechizos__hechizo_rafaga.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_pergamino_luna_rafaga": {
+    "archivo": "hechizos__hechizo_pergamino_luna_rafaga.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_genio": {
+    "archivo": "hechizos__hechizo_genio.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 512,
+    "alto": 375
+   },
+   "hechizo_pergamino_genio": {
+    "archivo": "hechizos__hechizo_pergamino_genio.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 512,
+    "alto": 375
+   },
+   "hechizo_fuego_de_la_ira": {
+    "archivo": "hechizos__hechizo_fuego_de_la_ira.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_pergamino_fuego_de_la_ira": {
+    "archivo": "hechizos__hechizo_pergamino_fuego_de_la_ira.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_valentia": {
+    "archivo": "hechizos__hechizo_valentia.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_pergamino_valentia": {
+    "archivo": "hechizos__hechizo_pergamino_valentia.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_pergamino_valentia_kellar": {
+    "archivo": "hechizos__hechizo_pergamino_valentia_kellar.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_bola_de_fuego": {
+    "archivo": "hechizos__hechizo_bola_de_fuego.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 512,
+    "alto": 375
+   },
+   "hechizo_pergamino_bola_de_fuego": {
+    "archivo": "hechizos__hechizo_pergamino_bola_de_fuego.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 512,
+    "alto": 375
+   },
+   "hechizo_agua_milagrosa": {
+    "archivo": "hechizos__hechizo_agua_milagrosa.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_niebla": {
+    "archivo": "hechizos__hechizo_niebla.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_dormir": {
+    "archivo": "hechizos__hechizo_dormir.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 512,
+    "alto": 375
+   },
+   "hechizo_dormir_terror": {
+    "archivo": "hechizos__hechizo_dormir_terror.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 512,
+    "alto": 375
+   },
+   "hechizo_pergamino_dormir": {
+    "archivo": "hechizos__hechizo_pergamino_dormir.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 5",
+    "ancho": 512,
+    "alto": 375
+   },
+   "hechizo_piel_de_roca": {
+    "archivo": "hechizos__hechizo_piel_de_roca.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 7",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_pergamino_piel_de_roca": {
+    "archivo": "hechizos__hechizo_pergamino_piel_de_roca.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 7",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_cura_corporal": {
+    "archivo": "hechizos__hechizo_cura_corporal.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 7",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_pergamino_cura_corporal": {
+    "archivo": "hechizos__hechizo_pergamino_cura_corporal.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 7",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_a_traves_de_la_roca": {
+    "archivo": "hechizos__hechizo_a_traves_de_la_roca.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 7",
+    "ancho": 512,
+    "alto": 375
+   },
+   "hechizo_pergamino_a_traves_de_la_roca": {
+    "archivo": "hechizos__hechizo_pergamino_a_traves_de_la_roca.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 7",
+    "ancho": 512,
+    "alto": 375
+   },
+   "hechizo_pergamino_luna_a_traves_de_la_roca": {
+    "archivo": "hechizos__hechizo_pergamino_luna_a_traves_de_la_roca.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 7",
+    "ancho": 512,
+    "alto": 375
+   },
+   "hechizo_invocar_muertos_vivientes": {
+    "archivo": "hechizos__hechizo_invocar_muertos_vivientes.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 7",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_invocar_orcos": {
+    "archivo": "hechizos__hechizo_invocar_orcos.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 7",
+    "ancho": 512,
+    "alto": 375
+   },
+   "hechizo_oxidacion": {
+    "archivo": "hechizos__hechizo_oxidacion.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 7",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_rayo_mortifero": {
+    "archivo": "hechizos__hechizo_rayo_mortifero.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 7",
+    "ancho": 512,
+    "alto": 375
+   },
+   "hechizo_pergamino_rayo_mortifero": {
+    "archivo": "hechizos__hechizo_pergamino_rayo_mortifero.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 7",
+    "ancho": 512,
+    "alto": 375
+   },
+   "hechizo_bola_en_llamas": {
+    "archivo": "hechizos__hechizo_bola_en_llamas.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 9",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_nube_de_terror": {
+    "archivo": "hechizos__hechizo_nube_de_terror.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 9",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_dominacion": {
+    "archivo": "hechizos__hechizo_dominacion.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 9",
+    "ancho": 512,
+    "alto": 375
+   },
+   "hechizo_huida_fugaz": {
+    "archivo": "hechizos__hechizo_huida_fugaz.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 9",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_miedo": {
+    "archivo": "hechizos__hechizo_miedo.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 9",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_miedo_bruja": {
+    "archivo": "hechizos__hechizo_miedo_bruja.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 9",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hechizo_tormenta_de_fuego": {
+    "archivo": "hechizos__hechizo_tormenta_de_fuego.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 9",
+    "ancho": 512,
+    "alto": 375
+   }
+  },
+  "equipo": {
+   "yelmo": {
+    "archivo": "equipo__yelmo.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 17",
+    "ancho": 513,
+    "alto": 375
+   },
+   "escudo": {
+    "archivo": "equipo__escudo.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 17",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hacha_batalla": {
+    "archivo": "equipo__hacha_batalla.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 17",
+    "ancho": 513,
+    "alto": 375
+   },
+   "brazaletes": {
+    "archivo": "equipo__brazaletes.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 17",
+    "ancho": 512,
+    "alto": 375
+   },
+   "espada_larga": {
+    "archivo": "equipo__espada_larga.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 19",
+    "ancho": 513,
+    "alto": 375
+   },
+   "cota_malla": {
+    "archivo": "equipo__cota_malla.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 19",
+    "ancho": 512,
+    "alto": 375
+   },
+   "ballesta": {
+    "archivo": "equipo__ballesta.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 19",
+    "ancho": 513,
+    "alto": 375
+   },
+   "espada_ancha": {
+    "archivo": "equipo__espada_ancha.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 19",
+    "ancho": 512,
+    "alto": 375
+   },
+   "daga": {
+    "archivo": "equipo__daga.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 19",
+    "ancho": 513,
+    "alto": 375
+   },
+   "hacha_enana": {
+    "archivo": "equipo__hacha_enana.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 19",
+    "ancho": 513,
+    "alto": 375
+   },
+   "agua_bendita": {
+    "archivo": "equipo__agua_bendita.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 19",
+    "ancho": 512,
+    "alto": 375
+   },
+   "coraza": {
+    "archivo": "equipo__coraza.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 21",
+    "ancho": 513,
+    "alto": 375
+   },
+   "pocion_velocidad": {
+    "archivo": "equipo__pocion_velocidad.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 21",
+    "ancho": 513,
+    "alto": 375
+   },
+   "espada_corta": {
+    "archivo": "equipo__espada_corta.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 21",
+    "ancho": 512,
+    "alto": 375
+   },
+   "baston": {
+    "archivo": "equipo__baston.png",
+    "fuente": "01.2 - Heroquest - Cartas (1).pdf, p. 21",
+    "ancho": 513,
+    "alto": 375
+   }
+  }
+ }
+}

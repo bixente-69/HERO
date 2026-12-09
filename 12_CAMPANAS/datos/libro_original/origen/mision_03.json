@@ -1,0 +1,497 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_03",
+ "titulo": "La Guarida del Caudillo Orco",
+ "orden": 3,
+ "de": 14,
+ "campana_id": "libro_original",
+ "peticion": {
+  "tipo": "jefe",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8003,
+  "jefe": "ulag",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 03",
+   "enemigos": [
+    "abominacion",
+    "goblin",
+    "guerrero_terror",
+    "orco",
+    "ulag"
+   ],
+   "jefes": [
+    "ulag"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa"
+   ],
+   "trampas": [
+    "foso"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 1,
+    "max": 1
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 3
+    },
+    {
+     "id": "goblin",
+     "cantidad": 8
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 1
+    },
+    {
+     "id": "orco",
+     "cantidad": 6
+    },
+    {
+     "id": "ulag",
+     "cantidad": 1
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa"
+   ],
+   "recompensa_oro": 180,
+   "monstruo_errante": "orco"
+  }
+ },
+ "quest": {
+  "id": "mision_03",
+  "title": "La Guarida del Caudillo Orco",
+  "rock": [
+   "A1:Z1",
+   "F2:I4",
+   "M2:Z6",
+   "J7:Z9",
+   "I10:Z10",
+   "J11:Z18",
+   "A12:A18",
+   "A19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "B3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F9",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "C10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "I14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "C15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F17",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "J2",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "estante_armas",
+    "at": "E2",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "chimenea",
+    "at": "B5",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "mesa",
+    "at": "G6",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "alacena",
+    "at": "B11",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "I11"
+   },
+   {
+    "kind": "mesa",
+    "at": "H16",
+    "w": 2,
+    "h": 3
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "I12"
+   }
+  ],
+  "blocked": [
+   "A2",
+   "H10",
+   "A11"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "abominacion",
+    "at": "D2"
+   },
+   {
+    "kind": "orco",
+    "at": "C3"
+   },
+   {
+    "kind": "goblin",
+    "at": "H5"
+   },
+   {
+    "kind": "goblin",
+    "at": "I6"
+   },
+   {
+    "kind": "goblin",
+    "at": "F7"
+   },
+   {
+    "kind": "abominacion",
+    "at": "E9"
+   },
+   {
+    "kind": "goblin",
+    "at": "H9"
+   },
+   {
+    "kind": "orco",
+    "at": "G11"
+   },
+   {
+    "kind": "orco",
+    "at": "F12"
+   },
+   {
+    "kind": "goblin",
+    "at": "C13"
+   },
+   {
+    "kind": "goblin",
+    "at": "D14"
+   },
+   {
+    "kind": "ulag",
+    "at": "G15"
+   },
+   {
+    "kind": "orco",
+    "at": "B16"
+   },
+   {
+    "kind": "orco",
+    "at": "E16"
+   },
+   {
+    "kind": "goblin",
+    "at": "F16"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "G16"
+   },
+   {
+    "kind": "abominacion",
+    "at": "C17"
+   },
+   {
+    "kind": "orco",
+    "at": "D17"
+   },
+   {
+    "kind": "goblin",
+    "at": "F18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "D4"
+   },
+   {
+    "letter": "B",
+    "at": "C11"
+   }
+  ],
+  "texts": [
+   {
+    "text": "ULAG",
+    "at": "H15"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "matar_jefe",
+   "descripcion": "Penetrar en la fortaleza enemiga y dar muerte al caudillo orco Ulag.",
+   "donde": "H15"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "J2"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "D4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este aposento sirve como maestranza y depósito de pertrechos orcos. "
+    },
+    "sala": "S1"
+   },
+   {
+    "letra": "B",
+    "at": "C11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al inspeccionar la alacena en busca de tesoros, se recuperan 24 monedas de oro junto a una poción curativa que restablece hasta 4 puntos corporales al ser ingerida."
+    },
+    "sala": "S12"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 3
+   },
+   {
+    "id": "goblin",
+    "cantidad": 8
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 1
+   },
+   {
+    "id": "orco",
+    "cantidad": 6
+   },
+   {
+    "id": "ulag",
+    "cantidad": 1
+   }
+  ],
+  "recompensa": {
+   "oro": 180,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "limpieza_por_recompensa"
+  ],
+  "momentos": [
+   {
+    "id": "m03_armeria_a",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "D4"
+     ]
+    },
+    "repite": false,
+    "titulo": "Armería de los orcos",
+    "texto": "Entre picas astilladas y escudos roñosos halláis un bastón de combate en perfecto estado. Quien lo encuentra puede quedárselo o entregárselo a un compañero.",
+    "mesa": "Si preferís que lo lleve otro héroe, pasad el bastón en la mesa.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "objetos": [
+       "baston"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m03_salon_banquete",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "G6"
+     ]
+    },
+    "repite": false,
+    "titulo": "Patio de guardia",
+    "texto": "La puerta da paso a una estancia con una recia mesa de roble donde los pieles verdes afilan sus armas entre restos de rancho.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   },
+   {
+    "id": "m03_alacena_b",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "C11"
+     ]
+    },
+    "repite": false,
+    "titulo": "Provisiones escondidas",
+    "texto": "Al registrar los estantes de la alacena encontráis una poción curativa (restaura hasta 4 puntos de cuerpo) junto a un saquillo con 24 monedas de oro.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 24,
+      "objetos": [
+       "pocion_curativa"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m03_foso_tesoro",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "I11",
+      "I12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Cámara del arcón vigilado",
+    "texto": "En el fondo de esta estrecha sala reluce un cofre junto a una losa sospechosa, mientras dos orcos aguardan tras el umbral.",
+    "mesa": null,
+    "imagen": "escena.general.trampa",
+    "efectos": []
+   },
+   {
+    "id": "m03_ulag_cae",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "G15"
+    },
+    "repite": false,
+    "titulo": "¡Ulag ha sido abatido!",
+    "texto": "El temible caudillo orco cae de rodillas y su pesado acero resuena contra la piedra. Privados de su líder, los invasores pierden el corazón de la fortaleza.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.original.m03",
+   "jefe": "escena.original.ulag",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "ulag",
+   "figura": "orco",
+   "at": "G15",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 10,
+    "ataque": 4,
+    "defensa": 5,
+    "cuerpo": 2,
+    "mente": 3,
+    "verificado": true,
+    "fuente": "Libro de Misiones original (texto de la misión)"
+   }
+  },
+  "monstruo_errante": {
+   "id": "orco"
+  }
+ },
+ "texto": {
+  "historia": "Tras poner a salvo a Sir Ragnar, la corona no está dispuesta a tolerar la insolencia de las huestes invasoras. El cabecilla Ulag continúa atrincherado en su baluarte subterráneo, coordinando nuevas tropelías contra las comarcas vecinas. Los héroes reciben la encomienda de asaltar el reducto orco, aplastar a su guardia y descabezar la amenaza de raíz.",
+  "pergamino": "El príncipe Magnus exige venganza inmediata contra Ulag, el caudillo orco responsable del ultraje cometido contra Sir Ragnar. Vuestro mandato imperial consiste en localizar el cubil del tirano y acabar definitivamente con su existencia. Una vez que Ulag haya mordido el polvo, recibiréis una suma de 180 monedas de oro para distribuir entre vosotros. Además, todo botín accesorio que descubráis entre los muros del bastión pertenecerá en exclusiva a quien lo halle.",
+  "notas": {
+   "A": "Este aposento sirve como maestranza y depósito de pertrechos orcos. Quien registre la sala localiza un bastón en buen estado, que puede incorporar a su inventario o transferir a un compañero; funciona de manera idéntica al arma listada en la armería.",
+   "B": "Al inspeccionar la alacena en busca de tesoros, se recuperan 24 monedas de oro junto a una poción curativa que restablece hasta 4 puntos corporales al ser ingerida."
+  },
+  "reglas_especiales": "Sin reglas especiales complejas. La misión concluye con éxito en cuanto el caudillo Ulag resulta derrotado por las armas de los héroes.",
+  "cierre": "El caudillo Ulag cae abatido entre estertores de rabia, desarticulando la cohesión de su belicosa partida. Con la fortaleza silenciada y las tropas dispersas, la compañía retorna ante el príncipe Magnus para percibir la merecida bolsa de oro."
+ },
+ "avisos": [],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "hq_m03_la_guarida_del_caudillo_orco",
+  "resumen": "Bajo mandato del príncipe Magnus, los héroes irrumpen en el bastión de Ulag para ajusticiar al líder orco. Deberán abrirse camino entre los guardias y eliminar al caudillo para reclamar la recompensa real.",
+  "fuente": {
+   "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+   "paginas": "8-9"
+  }
+ }
+}

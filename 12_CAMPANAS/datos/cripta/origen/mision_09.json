@@ -1,0 +1,717 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_09",
+ "titulo": "El Trono del Caballero de la Muerte",
+ "orden": 9,
+ "de": 10,
+ "campana_id": "cripta",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "muy_dificil",
+  "tema": "mixto",
+  "semilla": 8009,
+  "jefe": "kedrick_gilbane",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 09",
+   "enemigos": [
+    "esqueleto",
+    "gargola",
+    "goblin",
+    "guerrero_terror",
+    "kedrick_gilbane",
+    "momia",
+    "orco",
+    "zombi"
+   ],
+   "jefes": [
+    "kedrick_gilbane"
+   ],
+   "pnj": [],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "cofre",
+    "mesa",
+    "mesa_hechicero"
+   ],
+   "trampas": [
+    "foso",
+    "trampa_bloque_movedizo",
+    "trampa_estalactita"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 8,
+    "max": 8
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 6
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "goblin",
+     "cantidad": 2
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 8
+    },
+    {
+     "id": "kedrick_gilbane",
+     "cantidad": 1
+    },
+    {
+     "id": "momia",
+     "cantidad": 4
+    },
+    {
+     "id": "orco",
+     "cantidad": 7
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "cofre",
+    "mesa",
+    "mesa_hechicero"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "guerrero_terror"
+  },
+  "expansion": "la_cripta_de_la_oscuridad_perpetua"
+ },
+ "quest": {
+  "id": "mision_09",
+  "title": "El Trono del Caballero de la Muerte",
+  "rock": [
+   "B2:E4",
+   "J2:L6",
+   "O2:U6",
+   "Z3:Z8",
+   "R7:U9",
+   "K8:P12",
+   "H11:I13",
+   "V11:Y14",
+   "J14:L14",
+   "B15:E18",
+   "J15:N17",
+   "S15:Y18",
+   "J18:L18"
+  ],
+  "doors": [
+   {
+    "at": "B7",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "J7",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "F19",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "R19",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "H5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Y6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "U11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "B14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "A5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V10",
+    "edge": "N",
+    "type": "open",
+    "origen": "conectividad (plantilla 0.71)"
+   }
+  ],
+  "stairs": {
+   "at": "D11",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "cofre",
+    "at": "H2"
+   },
+   {
+    "kind": "mesa",
+    "at": "R11",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "G14",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "V2",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "V6",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "O15",
+    "w": 1,
+    "h": 1
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "A1"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "Z1"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "J7"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "Z10"
+   },
+   {
+    "kind": "foso",
+    "at": "F12"
+   },
+   {
+    "kind": "foso",
+    "at": "G12"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "A19"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "Z19"
+   }
+  ],
+  "blocked": [
+   "Z2",
+   "Z9",
+   "A11",
+   "O16",
+   "O17",
+   "N18",
+   "A4",
+   "B8",
+   "A9",
+   "G17",
+   "H18",
+   "M18"
+  ],
+  "double_blocked": [
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "guerrero_terror",
+    "at": "E1"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "U1"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "G3"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "I3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "M3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "N3"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "X3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "M4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "N4"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "E5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "M5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "N5"
+   },
+   {
+    "kind": "momia",
+    "at": "F6"
+   },
+   {
+    "kind": "kedrick_gilbane",
+    "at": "C7"
+   },
+   {
+    "kind": "zombi",
+    "at": "Q7"
+   },
+   {
+    "kind": "orco",
+    "at": "X7"
+   },
+   {
+    "kind": "momia",
+    "at": "F8"
+   },
+   {
+    "kind": "orco",
+    "at": "V8"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "D9"
+   },
+   {
+    "kind": "orco",
+    "at": "T12"
+   },
+   {
+    "kind": "zombi",
+    "at": "J13"
+   },
+   {
+    "kind": "goblin",
+    "at": "U13"
+   },
+   {
+    "kind": "orco",
+    "at": "P14"
+   },
+   {
+    "kind": "goblin",
+    "at": "T14"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Z14"
+   },
+   {
+    "kind": "momia",
+    "at": "F15"
+   },
+   {
+    "kind": "orco",
+    "at": "R15"
+   },
+   {
+    "kind": "momia",
+    "at": "I16"
+   },
+   {
+    "kind": "gargola",
+    "at": "Q16"
+   },
+   {
+    "kind": "orco",
+    "at": "R17"
+   },
+   {
+    "kind": "orco",
+    "at": "P18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "B",
+    "at": "G2"
+   },
+   {
+    "letter": "C",
+    "at": "B6"
+   },
+   {
+    "letter": "A",
+    "at": "Q10"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Destruir al caballero de la muerte Kedrick Gilbane en su santuario, reclamar la Corona de las Sombras y escapar por el pasadizo tras su trono hacia la salida oeste.",
+   "donde": "C7"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "D11"
+  },
+  "zonas": [
+   {
+    "letra": "B",
+    "at": "G2",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este cofre contiene 500 monedas de oro a repartir y una Poción de Destreza."
+    },
+    "sala": "S2"
+   },
+   {
+    "letra": "C",
+    "at": "B6",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El hechicero representa a Kedrick Gilbane (7 movimiento, 5 ataque, 5 defensa, 4 Cuerpo, 4 Mente), armado con Tormenta de Fuego, Dominación, Miedo y Nube de Terror. "
+    },
+    "sala": "S7"
+   },
+   {
+    "letra": "A",
+    "at": "Q10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En cuanto un héroe divise este punto, aparece al instante una Calavera del Terror (1 Punto de Cuerpo, 0 defensa). "
+    }
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 6
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "goblin",
+    "cantidad": 2
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 8
+   },
+   {
+    "id": "kedrick_gilbane",
+    "cantidad": 1
+   },
+   {
+    "id": "momia",
+    "cantidad": 4
+   },
+   {
+    "id": "orco",
+    "cantidad": 7
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "torreta_a_distancia",
+   "mecanismo_oculto"
+  ],
+  "salida": {
+   "at": "A5",
+   "borde": "W"
+  },
+  "momentos": [
+   {
+    "id": "m09_sellar_trono",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": null,
+    "texto": null,
+    "mesa": null,
+    "imagen": null,
+    "efectos": [
+     {
+      "tipo": "sellar",
+      "puertas": [
+       {
+        "at": "B7",
+        "borde": "W"
+       }
+      ],
+      "hasta": "derrotar:C7",
+      "motivo": "El pasaje secreto tras el trono no cede mientras Kedrick Gilbane siga en pie."
+     }
+    ]
+   },
+   {
+    "id": "m09_inicio_santuario",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "El santuario interior",
+    "texto": "Un aura opresiva envuelve la escalera de acceso. Más allá de los guardias os espera el propio Kedrick Gilbane sentado en su trono de piedra oscura.",
+    "mesa": null,
+    "imagen": "escena.cripta.m09",
+    "efectos": []
+   },
+   {
+    "id": "m09_calavera_terror",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "Q10"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Calavera del Terror!",
+    "texto": "Un cráneo envuelto en humo negro flota en mitad de la galería y enciende sus cuencas vacías con un resplandor verde ponzoñoso.",
+    "mesa": "En el turno de Zargon lanza rayos a distancia con 2 dados de combate a un héroe visible. Tiene 1 PC y 0 defensa.",
+    "imagen": "escena.cripta.calavera",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "calavera_del_terror",
+      "cantidad": 1,
+      "en": "Q10",
+      "tope": 1
+     }
+    ]
+   },
+   {
+    "id": "m09_cofre_destreza",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "G2"
+     ]
+    },
+    "repite": false,
+    "titulo": "Botín del santuario",
+    "texto": "El cofre custodiado por la guardia encierra 500 monedas de oro para todo el grupo y un frasco chispeante de Poción de Destreza.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 500,
+      "repartir": true,
+      "objetos": [
+       "pocion_destreza"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m09_kedrick_aparece",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "C7"
+     ]
+    },
+    "repite": false,
+    "titulo": "Kedrick Gilbane",
+    "texto": "Frente a las llamas bajas de su trono se yergue el legendario caballero de la muerte, ceñido con la sombría Corona de las Sombras y rodeado de magia negra.",
+    "mesa": "Kedrick Gilbane (7 mov, 5 atk, 5 def, 4 PC, 4 Mente) domina Tormenta de Fuego, Dominación, Miedo y Nube de Terror.",
+    "imagen": "escena.cripta.kedrick",
+    "efectos": []
+   },
+   {
+    "id": "m09_kedrick_derrotado",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "C7"
+    },
+    "repite": false,
+    "titulo": "¡Cae el Caballero de la Muerte!",
+    "texto": "Con un rugido hueco, Kedrick Gilbane se desploma ante su trono. Registrad la sala en busca de su corona y buscad la puerta secreta detrás del asiento hacia la salida.",
+    "mesa": null,
+    "imagen": "escena.general.victoria",
+    "efectos": [
+     {
+      "tipo": "cumplir_objetivo"
+     }
+    ]
+   },
+   {
+    "id": "m09_corona_sombras",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "B6",
+      "C7"
+     ]
+    },
+    "repite": false,
+    "titulo": "La Corona de las Sombras",
+    "texto": "Junto a los restos del general recogéis el yelmo oscuro conocido como la Corona de las Sombras. Su fría aura disipa las tinieblas más espesas.",
+    "mesa": "La Corona de las Sombras suma 1 dado de defensa y permite ver normalmente incluso en oscuridad mágica.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "corona_sombras"
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.cripta.m09",
+   "jefe": "escena.cripta.kedrick",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "kedrick_gilbane",
+   "figura": "kedrick_gilbane",
+   "at": "C7",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 7,
+    "ataque": 5,
+    "defensa": 5,
+    "cuerpo": 4,
+    "mente": 4,
+    "verificado": true,
+    "fuente": "La Cripta de la Oscuridad Perpetua, libro de misiones (12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF, PDF con texto), p. 12 del PDF; cifras de la tabla MOVIMIENTO/ATAQUE/DEFENSA/CUERPO/MENTE leídas por posición de columna y comprobadas con el texto"
+   }
+  },
+  "monstruo_errante": {
+   "id": "guerrero_terror"
+  }
+ },
+ "texto": {
+  "historia": "Brynn, Galaden, Kehli y Syrus alcanzan al fin el santuario donde Kedrick Gilbane, el general no muerto que ansiaba la inmortalidad, reúne sus fuerzas oscuras bajo la tutela de la Corona de las Sombras.",
+  "pergamino": "Una presencia maligna asciende bajo vuestras botas desde el primer peldaño. Estas escaleras desembocan en la cámara secreta de un señor de la guerra cuya ambición desbordó el mundo de los vivos. Las leyendas aseguran que se sometió a ritos prohibidos para burlar a la muerte y que aquí aguarda el instante de cabalgar al frente de un ejército de ultratumba para someter todos los reinos.",
+  "notas": {
+   "A": "En cuanto un héroe divise este punto, aparece al instante una Calavera del Terror (1 Punto de Cuerpo, 0 defensa). En cada turno de Zargon dispara rayos verdes a distancia con 2 dados de combate sobre un héroe visible, desapareciendo al recibir cualquier daño.",
+   "B": "Este cofre contiene 500 monedas de oro a repartir y una Poción de Destreza.",
+   "C": "El hechicero representa a Kedrick Gilbane (7 movimiento, 5 ataque, 5 defensa, 4 Cuerpo, 4 Mente), armado con Tormenta de Fuego, Dominación, Miedo y Nube de Terror. Tras derrotarlo, el primer registro revela la Corona de las Sombras y al buscar puertas secretas el trono se desliza revelando la salida posterior."
+  },
+  "reglas_especiales": "Los héroes entran por la escalera. El pasadizo secreto tras el trono queda bloqueado hasta vencer a Kedrick Gilbane. Las 500 monedas del cofre B se reparten entre los supervivientes.",
+  "cierre": "El caballero de la muerte se deshace en cenizas ante su trono agrietado. Ceñida la Corona de las Sombras y apartado el pesado asiento de piedra, el pasaje posterior os conduce aún más hondo hacia el corazón de la cripta."
+ },
+ "avisos": [
+  "Calavera del Terror (A, Q10): en la mesa dispara rayos verdes a distancia con 2 dados de combate contra cualquier héroe visible durante el turno de Zargon (1 PC, 0 defensa).",
+  "Sortilegios del Terror de Kedrick Gilbane (C7): Tormenta de Fuego, Dominación, Miedo y Nube de Terror se resuelven en la mesa.",
+  "La Poción de Destreza del cofre B suma 5 casillas al movimiento o asegura el salto de un foso.",
+  "miniaturas pendientes (sin fichero): calavera_del_terror"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "cripta_m09_el_trono_del_caballero_de_la_muerte",
+  "resumen": "Asalto al santuario del caballero de la muerte Kedrick Gilbane, protegido por una Calavera del Terror y la guardia de élite, para obtener la Corona de las Sombras.",
+  "fuente": {
+   "pdf": "12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF",
+   "paginas": "12"
+  }
+ }
+}

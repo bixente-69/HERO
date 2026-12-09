@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "descripcion": "PDF de cartas de HeroQuest de los que se recortan las cartas una a una (tajo A8k3). Los datos mandan: para una ampliacion nueva se anade una fuente aqui (o se usa --pdf) sin tocar el codigo.",
+  "raiz_pdf": "D:\\Nueva carpeta\\OneDrive\\PROYECTO JUEGOS DE MESA ROL\\HEROQUEST",
+  "fuentes": [
+    {
+      "id": "base_cartas",
+      "pdf": "MATERIAL OFICIAL\\JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf",
+      "estado": "oficial",
+      "libro": "caja_base",
+      "paginas": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "horror_cartas",
+      "pdf": "MATERIAL OFICIAL\\El Horror Congelado\\08.2 - El Horror Congelado - Cartas.pdf",
+      "estado": "oficial",
+      "libro": "horror_congelado",
+      "paginas": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "luna_cartas",
+      "pdf": "MATERIAL OFICIAL\\LA LUNA DEL TERROR\\Héroe y Monstruos. La Luna del Terror.pdf",
+      "estado": "oficial",
+      "libro": "luna_del_terror",
+      "paginas": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "maga_cartas",
+      "pdf": "MATERIAL OFICIAL\\LA MAGA DEL ESPEJO\\Heroe y Monstruos Maga.pdf",
+      "estado": "oficial",
+      "libro": "maga_del_espejo",
+      "paginas": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "tormento_cartas",
+      "pdf": "MATERIAL OFICIAL\\El Tormento de la Reina de los Espíritus\\05.2 - Cartas. Bardo y Reina de Espíritus (1).pdf",
+      "estado": "oficial",
+      "libro": "tormento_reina_espiritus",
+      "paginas": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "telor_cartas",
+      "pdf": "MATERIAL OFICIAL\\La Profecía de Telor\\04.2 - La Profecía de Telor. Cartas Bruja y Fellmarak.pdf",
+      "estado": "oficial",
+      "libro": "profecia_de_telor",
+      "paginas": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "venim_carta",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\12.3 - Carta. Venim.pdf",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "paginas": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "druida_carta",
+      "pdf": "MATERIAL OFICIAL\\LA CRIPTA DE LA OSCURIDAD PERPETUA\\Carta. Druida.pdf",
+      "estado": "oficial",
+      "libro": "cripta_oscuridad_perpetua",
+      "paginas": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "picaro_cartas",
+      "pdf": "MATERIAL OFICIAL\\Hero Collection - The Rogue Heir of Elethorn\\PICARO HOJA Y AÑADIDOS.pdf",
+      "estado": "oficial",
+      "libro": "picaro_heredero_elethorn",
+      "paginas": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "megaconjunta_fan",
+      "pdf": "MATERIAL FAN MODE\\Pack Completo de cartas\\Cartas Fanmade 1ª-MegaConjunta_v7.3.pdf",
+      "estado": "fan",
+      "libro": "megaconjunta_v7_3",
+      "paginas": [
+        745,
+        763,
+        799,
+        803
+      ]
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+ "descripcion": "Cifras del catalogo de enemigos ANTES y DESPUES de la correccion con las cartas (tajo A8k3b, 19/11/2026, decision del usuario: mandan las cartas)",
+ "cambios": {
+  "orco": {
+   "antes": {
+    "movimiento": 8,
+    "ataque": 3,
+    "defensa": 2,
+    "cuerpo": 1,
+    "mente": 1
+   },
+   "ahora": {
+    "movimiento": 8,
+    "ataque": 3,
+    "defensa": 2,
+    "cuerpo": 1,
+    "mente": 2
+   }
+  },
+  "abominacion": {
+   "antes": {
+    "movimiento": 6,
+    "ataque": 3,
+    "defensa": 3,
+    "cuerpo": 1,
+    "mente": 2
+   },
+   "ahora": {
+    "movimiento": 6,
+    "ataque": 3,
+    "defensa": 3,
+    "cuerpo": 2,
+    "mente": 3
+   }
+  },
+  "momia": {
+   "antes": {
+    "movimiento": 4,
+    "ataque": 3,
+    "defensa": 4,
+    "cuerpo": 1,
+    "mente": 0
+   },
+   "ahora": {
+    "movimiento": 4,
+    "ataque": 3,
+    "defensa": 4,
+    "cuerpo": 2,
+    "mente": 0
+   }
+  },
+  "guerrero_terror": {
+   "antes": {
+    "movimiento": 7,
+    "ataque": 3,
+    "defensa": 4,
+    "cuerpo": 1,
+    "mente": 3
+   },
+   "ahora": {
+    "movimiento": 7,
+    "ataque": 4,
+    "defensa": 4,
+    "cuerpo": 3,
+    "mente": 3
+   }
+  },
+  "gargola": {
+   "antes": {
+    "movimiento": 6,
+    "ataque": 4,
+    "defensa": 5,
+    "cuerpo": 1,
+    "mente": 4
+   },
+   "ahora": {
+    "movimiento": 6,
+    "ataque": 4,
+    "defensa": 5,
+    "cuerpo": 3,
+    "mente": 4
+   }
+  },
+  "armaduras_encantadas": {
+   "antes": {
+    "movimiento": 7,
+    "ataque": 3,
+    "defensa": 4,
+    "cuerpo": 1,
+    "mente": 3
+   },
+   "ahora": {
+    "movimiento": 7,
+    "ataque": 4,
+    "defensa": 4,
+    "cuerpo": 3,
+    "mente": 3
+   }
+  },
+  "borokk": {
+   "antes": {
+    "movimiento": 7,
+    "ataque": 3,
+    "defensa": 4,
+    "cuerpo": 1,
+    "mente": 3
+   },
+   "ahora": {
+    "movimiento": 7,
+    "ataque": 4,
+    "defensa": 4,
+    "cuerpo": 3,
+    "mente": 3
+   }
+  },
+  "cambiaformas": {
+   "antes": {
+    "movimiento": 6,
+    "ataque": 3,
+    "defensa": 3,
+    "cuerpo": 1,
+    "mente": 2
+   },
+   "ahora": {
+    "movimiento": 6,
+    "ataque": 3,
+    "defensa": 3,
+    "cuerpo": 2,
+    "mente": 3
+   }
+  },
+  "gragor": {
+   "antes": {
+    "movimiento": 7,
+    "ataque": 3,
+    "defensa": 4,
+    "cuerpo": 1,
+    "mente": 3
+   },
+   "ahora": {
+    "movimiento": 7,
+    "ataque": 4,
+    "defensa": 4,
+    "cuerpo": 3,
+    "mente": 3
+   }
+  },
+  "ograk": {
+   "antes": {
+    "movimiento": 7,
+    "ataque": 3,
+    "defensa": 4,
+    "cuerpo": 1,
+    "mente": 3
+   },
+   "ahora": {
+    "movimiento": 7,
+    "ataque": 4,
+    "defensa": 4,
+    "cuerpo": 3,
+    "mente": 3
+   }
+  },
+  "guardia_apocaliptica_con_escudo": {
+   "antes": {
+    "movimiento": 7,
+    "ataque": 3,
+    "defensa": 4,
+    "cuerpo": 1,
+    "mente": 3
+   },
+   "ahora": {
+    "movimiento": 7,
+    "ataque": 4,
+    "defensa": 4,
+    "cuerpo": 3,
+    "mente": 3
+   }
+  },
+  "caballero_no_muerto": {
+   "antes": {
+    "movimiento": 7,
+    "ataque": 3,
+    "defensa": 4,
+    "cuerpo": null,
+    "mente": 3
+   },
+   "ahora": {
+    "movimiento": 7,
+    "ataque": 4,
+    "defensa": 4,
+    "cuerpo": null,
+    "mente": 3
+   }
+  },
+  "kavra": {
+   "antes": {
+    "movimiento": 7,
+    "ataque": 3,
+    "defensa": 5,
+    "cuerpo": 1,
+    "mente": 3
+   },
+   "ahora": {
+    "movimiento": 7,
+    "ataque": 4,
+    "defensa": 5,
+    "cuerpo": 3,
+    "mente": 3
+   }
+  }
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "formato": "deshero_libro_original_mision",
+ "version": 1,
+ "orden": 3,
+ "ficha": "original_03",
+ "historia_id": "hq_m03_la_guarida_del_caudillo_orco",
+ "titulo": "La Guarida del Caudillo Orco",
+ "lugar": "Fortaleza de Ulag",
+ "rol": "desarrollo",
+ "tipo_objetivo": "matar_jefe",
+ "objetivo": {
+  "descripcion": "Penetrar en la fortaleza enemiga y dar muerte al caudillo orco Ulag.",
+  "donde": "H15"
+ },
+ "jefe": {
+  "id": "ulag",
+  "figura_kind": "orco",
+  "etiqueta": "ULAG"
+ },
+ "pnj": [],
+ "inicio": {
+  "modo": "escalera",
+  "at": "J2"
+ },
+ "salida": null,
+ "transporte": null,
+ "cambios_mapa": [],
+ "imagenes": {
+  "entrada": "escena.original.m03",
+  "jefe": "escena.original.ulag",
+  "victoria": null,
+  "derrota": null
+ },
+ "recompensa": {
+  "oro": 180,
+  "objetos": [],
+  "arrastra": []
+ },
+ "monstruo_errante": "orco",
+ "dificultad": "media",
+ "texto": {
+  "historia": "Tras poner a salvo a Sir Ragnar, la corona no está dispuesta a tolerar la insolencia de las huestes invasoras. El cabecilla Ulag continúa atrincherado en su baluarte subterráneo, coordinando nuevas tropelías contra las comarcas vecinas. Los héroes reciben la encomienda de asaltar el reducto orco, aplastar a su guardia y descabezar la amenaza de raíz.",
+  "pergamino": "El príncipe Magnus exige venganza inmediata contra Ulag, el caudillo orco responsable del ultraje cometido contra Sir Ragnar. Vuestro mandato imperial consiste en localizar el cubil del tirano y acabar definitivamente con su existencia. Una vez que Ulag haya mordido el polvo, recibiréis una suma de 180 monedas de oro para distribuir entre vosotros. Además, todo botín accesorio que descubráis entre los muros del bastión pertenecerá en exclusiva a quien lo halle.",
+  "notas": {
+   "A": "Este aposento sirve como maestranza y depósito de pertrechos orcos. Quien registre la sala localiza un bastón en buen estado, que puede incorporar a su inventario o transferir a un compañero; funciona de manera idéntica al arma listada en la armería.",
+   "B": "Al inspeccionar la alacena en busca de tesoros, se recuperan 24 monedas de oro junto a una poción curativa que restablece hasta 4 puntos corporales al ser ingerida."
+  },
+  "reglas_especiales": "Sin reglas especiales complejas. La misión concluye con éxito en cuanto el caudillo Ulag resulta derrotado por las armas de los héroes.",
+  "cierre": "El caudillo Ulag cae abatido entre estertores de rabia, desarticulando la cohesión de su belicosa partida. Con la fortaleza silenciada y las tropas dispersas, la compañía retorna ante el príncipe Magnus para percibir la merecida bolsa de oro."
+ },
+ "resumen": "Bajo mandato del príncipe Magnus, los héroes irrumpen en el bastión de Ulag para ajusticiar al líder orco. Deberán abrirse camino entre los guardias y eliminar al caudillo para reclamar la recompensa real.",
+ "momentos": [
+  {
+   "id": "m03_armeria_a",
+   "cuando": {
+    "tipo": "buscar_tesoro_en",
+    "casillas": [
+     "D4"
+    ]
+   },
+   "repite": false,
+   "titulo": "Armería de los orcos",
+   "texto": "Entre picas astilladas y escudos roñosos halláis un bastón de combate en perfecto estado. Quien lo encuentra puede quedárselo o entregárselo a un compañero.",
+   "mesa": "Si preferís que lo lleve otro héroe, pasad el bastón en la mesa.",
+   "imagen": "escena.general.tesoro",
+   "efectos": [
+    {
+     "tipo": "tesoro",
+     "oro": 0,
+     "objetos": [
+      "baston"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m03_salon_banquete",
+   "cuando": {
+    "tipo": "descubrir",
+    "casillas": [
+     "G6"
+    ]
+   },
+   "repite": false,
+   "titulo": "Patio de guardia",
+   "texto": "La puerta da paso a una estancia con una recia mesa de roble donde los pieles verdes afilan sus armas entre restos de rancho.",
+   "mesa": null,
+   "imagen": "escena.general.mazmorra",
+   "efectos": []
+  },
+  {
+   "id": "m03_alacena_b",
+   "cuando": {
+    "tipo": "buscar_tesoro_en",
+    "casillas": [
+     "C11"
+    ]
+   },
+   "repite": false,
+   "titulo": "Provisiones escondidas",
+   "texto": "Al registrar los estantes de la alacena encontráis una poción curativa (restaura hasta 4 puntos de cuerpo) junto a un saquillo con 24 monedas de oro.",
+   "mesa": null,
+   "imagen": "escena.general.tesoro",
+   "efectos": [
+    {
+     "tipo": "tesoro",
+     "oro": 24,
+     "objetos": [
+      "pocion_curativa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m03_foso_tesoro",
+   "cuando": {
+    "tipo": "descubrir",
+    "casillas": [
+     "I11",
+     "I12"
+    ]
+   },
+   "repite": false,
+   "titulo": "Cámara del arcón vigilado",
+   "texto": "En el fondo de esta estrecha sala reluce un cofre junto a una losa sospechosa, mientras dos orcos aguardan tras el umbral.",
+   "mesa": null,
+   "imagen": "escena.general.trampa",
+   "efectos": []
+  },
+  {
+   "id": "m03_ulag_cae",
+   "cuando": {
+    "tipo": "derrotar",
+    "en": "G15"
+   },
+   "repite": false,
+   "titulo": "¡Ulag ha sido abatido!",
+   "texto": "El temible caudillo orco cae de rodillas y su pesado acero resuena contra la piedra. Privados de su líder, los invasores pierden el corazón de la fortaleza.",
+   "mesa": null,
+   "imagen": "escena.general.batalla",
+   "efectos": []
+  }
+ ],
+ "pendientes": [],
+ "fuente": {
+  "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+  "paginas": "8-9"
+ }
+}

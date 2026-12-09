@@ -1,0 +1,288 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 10,
+  "ficha": "kellar_10",
+  "historia_id": "kellar_m10_el_risco_de_grin",
+  "titulo": "El Risco de Grin",
+  "lugar": "Cavernas de Kaba Karn — El Risco de Grin",
+  "rol": "climax",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Cruzar la Nube de Terror y el desfiladero del Risco de Grin, derrotar al Guardián invulnerable a la magia y abrir la puerta hacia la Torre de Kellar.",
+    "donde": "Z1"
+  },
+  "jefe": {
+    "id": "guardian_del_risco_de_grin",
+    "figura_kind": "guardian_del_risco_de_grin",
+    "at": "R1",
+    "etiqueta": "GUARDIÁN DEL RISCO"
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "N19",
+    "borde": "S"
+  },
+  "salida": {
+    "at": "Z1",
+    "borde": "E"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "poner_monstruo": {
+        "at": "R1",
+        "kind": "guardian_del_risco_de_grin"
+      }
+    }
+  ],
+  "imagenes": {
+    "entrada": "escena.kellar.m10",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 2000,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "abominacion",
+  "dificultad": "muy_dificil",
+  "texto": {
+    "historia": "Con las cuatro losas de Grin indicando la senda secreta, los campeones avanzan por el último tramo hacia la Torre de Kellar. Una cegadora Nube de Terror y el vertiginoso desfiladero del abismo los separan del Rey sitiado.",
+    "pergamino": "Por fin tenéis el camino hacia el Risco de Grin. No os desviéis de vuestro empeño, pues las legiones enemigas os superan con creces en número. Más allá del risco os aguarda una gran puerta de madera que conduce a la Torre de Kellar; cuando logréis abrirla, podréis rescatar al Rey y a su ejército. Cuidado: el desfiladero tiene guardián.",
+    "notas": {
+      "1/2": "Casilla del pasillo meridional a la que regresa quien saca uno o dos en el dado rojo dentro de la Nube de Terror.",
+      "3": "Casilla tras la puerta occidental de la cámara nublada: por aquí sale quien obtiene un tres en el dado rojo.",
+      "4": "Casilla tras la puerta septentrional de la cámara nublada: por aquí sale quien obtiene un cuatro en el dado rojo.",
+      "5": "Casilla tras la puerta oriental de la cámara nublada: por aquí sale quien obtiene un cinco en el dado rojo.",
+      "A": "Una espesa Nube de Terror ciega por completo la cámara central e impide el paso a los monstruos. Quien entra se detiene y tira un dado rojo: con 1 o 2 vuelve atrás al pasillo; con 3, 4 o 5 sale por la puerta numerada correspondiente; con 6 sufre el ataque de la nube y tira un dado de combate, hiriendo en un punto corporal a todos los héroes presentes si sale calavera.",
+      "B": "Este cofre alberga doscientas cincuenta monedas de oro bajo una cerradura explosiva que inflige tres puntos de daño corporal si se busca tesoro sin desarmarla primero.",
+      "C": "La estrecha cornisa norte es el Risco de Grin. Al pisarla despierta el Guardián del Risco: una gárgola colosal con cuatro puntos corporales e inmunidad total frente a cualquier hechizo.",
+      "D": "La gran puerta de salida de madera hacia la Torre de Kellar está cerrada mágicamente y no se abre mientras el Guardián del Risco siga vivo.",
+      "X": "Casilla del desfiladero donde surge el Guardián del Risco de Grin en cuanto un héroe pisa la entrada de la cornisa."
+    },
+    "reglas_especiales": "La Nube de Terror desorienta con un dado rojo a quienes entran en su cámara, el Guardián del Risco es inmune a todo conjuro con cuatro puntos corporales, y la puerta final permanece sellada hasta que caiga.",
+    "cierre": "Abatido el Guardián sobre el abismo y roto el sello de la gran puerta de madera, Brynn, Galaden, Kehli y Syrus irrumpen en la Torre de Kellar para dirigir la salvación del Rey."
+  },
+  "resumen": "Tramo final por el Risco de Grin: atravesar la Nube de Terror, evitar un cofre explosivo y abatir al Guardián del Risco para abrir el paso hacia el Rey.",
+  "pendientes": [
+    "La puerta final se abre al cruzar el extremo del risco una vez vencido el Guardián."
+  ],
+  "fuente": {
+    "pdf": "03.1 - La Torre De Kellar - Libro de Misiones.pdf",
+    "paginas": "27-28"
+  },
+  "momentos": [
+    {
+      "id": "m10_sello_puerta_final",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": null,
+      "texto": "",
+      "mesa": null,
+      "imagen": null,
+      "efectos": [
+        {
+          "tipo": "sellar",
+          "puertas": [
+            {
+              "at": "Z1",
+              "borde": "E"
+            }
+          ],
+          "hasta": "derrotar:R1",
+          "motivo": "La magia de la Torre de Kellar sella este portón mientras el Guardián del Risco siga con vida."
+        }
+      ]
+    },
+    {
+      "id": "m10_nube_terror",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "S15",
+          "S16",
+          "S17",
+          "S18",
+          "T15",
+          "T16",
+          "T17",
+          "T18",
+          "U15",
+          "U16",
+          "U17",
+          "U18"
+        ]
+      },
+      "repite": true,
+      "titulo": "La Nube de Terror",
+      "texto": "Una bruma púrpura densa y helada os envuelve por completo, borrando muros y puertas de vuestra vista. Los monstruos rehúyen adentrarse en ella.",
+      "mesa": null,
+      "imagen": "escena.kellar.nube",
+      "efectos": [
+        {
+          "tipo": "azar",
+          "dados_rojos": 1,
+          "tabla": [
+            {
+              "de": 1,
+              "a": 2,
+              "texto": "La bruma os devuelve al corredor meridional.",
+              "efectos": [
+                {
+                  "tipo": "teletransporte",
+                  "a": "T19"
+                }
+              ]
+            },
+            {
+              "de": 3,
+              "a": 3,
+              "texto": "Una corriente os expulsa por la abertura occidental.",
+              "efectos": [
+                {
+                  "tipo": "teletransporte",
+                  "a": "R16"
+                }
+              ]
+            },
+            {
+              "de": 4,
+              "a": 4,
+              "texto": "La niebla se abre hacia el paso septentrional.",
+              "efectos": [
+                {
+                  "tipo": "teletransporte",
+                  "a": "T14"
+                }
+              ]
+            },
+            {
+              "de": 5,
+              "a": 5,
+              "texto": "El remolino os arroja por la abertura oriental.",
+              "efectos": [
+                {
+                  "tipo": "teletransporte",
+                  "a": "V16"
+                }
+              ]
+            },
+            {
+              "de": 6,
+              "a": 6,
+              "texto": "La nube descarga su furia contra todos los que siguen dentro.",
+              "efectos": [
+                {
+                  "tipo": "dano",
+                  "dados": 1,
+                  "cifra": "cuerpo",
+                  "a": "sala"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10_cofre_explosivo",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "I2",
+          "I3"
+        ]
+      },
+      "repite": false,
+      "titulo": "Cerradura explosiva",
+      "texto": "El cofre del tesoro norte encierra un mecanismo cargado de pólvora oculto bajo la tapa.",
+      "mesa": null,
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 3,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 250,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m10_risco_vista",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "O1",
+          "P1",
+          "Q1"
+        ]
+      },
+      "repite": false,
+      "titulo": "El Risco de Grin",
+      "texto": "El túnel se abre de súbito sobre un abismo vertiginoso: solo una cornisa estrecha de roca viva tiende un puente hasta el portón de la Torre de Kellar.",
+      "mesa": null,
+      "imagen": "escena.kellar.mapa",
+      "efectos": []
+    },
+    {
+      "id": "m10_guardian_despierta",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "P1",
+          "Q1",
+          "R1",
+          "S1",
+          "T1",
+          "U1",
+          "V1",
+          "W1",
+          "X1",
+          "Y1",
+          "Z1"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡El Guardián del Risco!",
+      "texto": "De entre las grietas del precipicio emerge una gárgola gigantesca de piedra oscura. Sus ojos relucen con inmunidad arcana mientras bloquea la senda hacia el Rey.",
+      "mesa": "El Guardián del Risco posee 4 Puntos Corporales y es totalmente inmune a los hechizos.",
+      "imagen": "escena.kellar.guardian",
+      "efectos": []
+    },
+    {
+      "id": "m10_guardian_caido",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "R1"
+      },
+      "repite": false,
+      "titulo": "¡El sello se quiebra!",
+      "texto": "Superado el Guardián del Risco sobre el abismo, las runas del gran portón de madera se apagan y la puerta hacia la Torre de Kellar se abre de par en par.",
+      "mesa": null,
+      "imagen": "escena.general.victoria",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "Z1",
+              "borde": "E"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

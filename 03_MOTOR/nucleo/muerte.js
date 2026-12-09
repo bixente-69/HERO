@@ -1,0 +1,461 @@
+import { soltarAlMorir } from './carga.js';
+import { clonar } from './estado.js';
+import { terminarTurnoHeroe, consumirAccion } from './turno.js';
+import { zonaDeBusqueda } from './zona.js';
+import { aplicarEfectos, resolverEntrada } from './efectos.js';
+import { comprobarFin } from './fin.js';
+
+/**
+ * Calcula los candidatos de rescate para una figura de héroe a 0 PC:
+ * (a) Pociones en equipo con cantidad >= 1, categoría 'pocion' y efectos con 'cura_cuerpo'.
+ * (b) Hechizos en figura.hechizos no usados con efecto de curación sobre sí mismo o cualquier héroe,
+ *     siempre que el héroe no haya actuado ya en su turno.
+ * Devuelve un array de opciones { id } ordenadas por id.
+ */
+export function candidatosRescate(ctx, figura) {
+  const candidatos = [];
+  const yaVistos = new Set();
+  const catalogo = ctx.estado?.datos?.catalogo ?? {};
+
+  // (a) Pociones
+  for (const item of (figura?.equipo ?? [])) {
+    const ref = typeof item === 'string' ? item : (item?.ref ?? item?.id);
+    const cantidad = typeof item === 'object' && item?.cantidad !== undefined ? item.cantidad : 1;
+    if (!ref || cantidad < 1) continue;
+
+    const optId = `pocion:${ref}`;
+    if (yaVistos.has(optId)) continue;
+
+    const resuelta = resolverEntrada(catalogo, ref);
+    const entrada = resuelta?.entrada ?? (ctx.catalogo ? ctx.catalogo(ref) : null);
+
+    const esPocion = entrada?.categoria === 'pocion'
+      || entrada?.tipo === 'pocion'
+      || resuelta?.entrada?.categoria === 'pocion'
+      || resuelta?.entrada?.tipo === 'pocion';
+
+    if (esPocion) {
+      const tieneCurarPc = resuelta?.efectos?.some(
+        (e) => e.tipo === 'curar' && (e.recurso === 'pc' || e.recurso === undefined)
+      );
+
+      let tieneFallbackCurar = false;
+      if (!tieneCurarPc) {
+        const efectos = entrada?.efectos;
+        const tieneCuraCuerpo = Array.isArray(efectos)
+          ? efectos.some((e) => typeof e === 'string' && (e === 'cura_cuerpo' || e.includes('cura_cuerpo')))
+          : (typeof efectos === 'string' && (efectos === 'cura_cuerpo' || efectos.includes('cura_cuerpo')));
+        const cifras = entrada?.cifras ?? {};
+        const tieneCifraPc = (typeof cifras.puntos_corporales_restaurados === 'number' && cifras.puntos_corporales_restaurados > 0)
+          || (typeof cifras.puntos_cuerpo === 'number' && cifras.puntos_cuerpo > 0)
+          || (typeof cifras.pc === 'number' && cifras.pc > 0);
+        tieneFallbackCurar = Boolean(tieneCuraCuerpo || tieneCifraPc || entrada?.cura_pc);
+      }
+
+      if (tieneCurarPc || tieneFallbackCurar) {
+        candidatos.push({ id: optId });
+        yaVistos.add(optId);
+      }
+    }
+  }
+
+  // (b) Hechizos
+  const turno = ctx.estado?.turno ?? {};
+  const yaActuo = turno.fase === 'heroes' && turno.actor === figura?.id && turno.accion_usada === true;
+  if (!yaActuo) {
+    for (const item of (figura?.hechizos ?? [])) {
+      const ref = typeof item === 'string' ? item : (item?.ref ?? item?.id);
+      const usado = typeof item === 'object' && item?.usado === true;
+      if (!ref || usado) continue;
+
+      const optId = `hechizo:${ref}`;
+      if (yaVistos.has(optId)) continue;
+
+      const resuelta = resolverEntrada(catalogo, ref);
+      const entrada = resuelta?.entrada ?? (ctx.catalogo ? ctx.catalogo(ref) : null);
+
+      const tieneCurarPc = resuelta?.efectos?.some(
+        (e) => e.tipo === 'curar' && (e.recurso === 'pc' || e.recurso === undefined)
+      );
+
+      const config = resuelta?.objetivos ?? entrada?.objetivos ?? {};
+      const tipoObj = config.tipo ?? entrada?.objetivo ?? 'heroe_o_monstruo';
+      const texto = typeof entrada?.efecto === 'string'
+        ? entrada.efecto
+        : (typeof entrada?.descripcion === 'string' ? entrada.descripcion : '');
+
+      const cond1 = /(restaura|recupera|cura)/i.test(texto);
+      const cond2 = /(puntos corporales|de cuerpo|pc)/i.test(texto);
+      const cond3 = /(t[uú] mismo|ti mismo|sobre ti|incluido t[uú]|cualquier h[eé]roe)/i.test(texto);
+      const puedeSobreSiMismo = tipoObj === 'lanzador'
+        || config.incluye_lanzador === true
+        || entrada?.incluye_lanzador === true
+        || cond3
+        || (tipoObj === 'heroe' && config.incluye_lanzador !== false);
+
+      const esCurativo = (tieneCurarPc && puedeSobreSiMismo) || (cond1 && cond2 && cond3);
+
+      if (esCurativo) {
+        candidatos.push({ id: optId });
+        yaVistos.add(optId);
+      }
+    }
+  }
+
+  candidatos.sort((a, b) => a.id.localeCompare(b.id));
+  return candidatos;
+}
+
+/**
+ * Aplica la muerte de un héroe o aliado:
+ * - vivo = false (conserva pos: el cuerpo se queda)
+ * - posesiones = figura.posesiones si existe, o refs únicos de equipo + 'oro' si oro > 0
+ * - evento figura_muerta { figura, bando, causa, posesiones }
+ * - Si es su turno de héroe -> terminarTurnoHeroe(ctx, figura, 'muerte')
+ */
+export function morir(ctx, figura, causa) {
+  figura.vivo = false;
+  // Campo misión 4: la pieza que llevaba (arcón) se queda en su casilla para que otro la coja.
+  soltarAlMorir(ctx, figura);
+
+  let posesiones;
+  if (Array.isArray(figura.posesiones)) {
+    posesiones = figura.posesiones;
+  } else {
+    const refs = [];
+    for (const item of (figura.equipo ?? [])) {
+      const r = typeof item === 'string' ? item : (item?.ref ?? item?.id);
+      if (r && !refs.includes(r)) {
+        refs.push(r);
+      }
+    }
+    if (typeof figura.oro === 'number' && figura.oro > 0 && !refs.includes('oro')) {
+      refs.push('oro');
+    }
+    posesiones = refs;
+    figura.posesiones = posesiones;
+  }
+
+  ctx.emitir({
+    tipo: 'figura_muerta',
+    figura: figura.id,
+    bando: figura.bando,
+    causa: causa ?? 'desconocido',
+    posesiones: [...posesiones],
+  });
+
+  const turno = ctx.estado?.turno;
+  if (turno?.fase === 'heroes' && turno?.actor === figura.id) {
+    terminarTurnoHeroe(ctx, figura, 'muerte');
+  }
+
+  if (figura.bando === 'aliado') {
+    comprobarFin(ctx);
+  }
+}
+
+/**
+ * Trata el daño recibido tras haberse actualizado el campo pc de la figura.
+ * - Monstruo/pnj a 0 PC: vivo = false, pos = null, figura_muerta y figura_retirada.
+ * - Aliado a 0 PC: muere igual que un héroe sin rescate (sin pendiente).
+ * - Héroe a 0 PC: emite heroe_a_cero; si tiene candidatos genera pendiente 'salvar_heroe';
+ *   si no tiene candidatos, muere directamente.
+ */
+export function tratarDanoRecibido(ctx, figura, info = {}) {
+  if (!figura || figura.vivo === false || figura.pc > 0) {
+    return;
+  }
+
+  const causa = info.origen ?? 'ataque';
+
+  if (figura.bando === 'monstruo' || figura.bando === 'pnj') {
+    figura.vivo = false;
+    figura.pos = null;
+    ctx.emitir({
+      tipo: 'figura_muerta',
+      figura: figura.id,
+      bando: figura.bando,
+      causa,
+    });
+    ctx.emitir({
+      tipo: 'figura_retirada',
+      figura: figura.id,
+      motivo: 'muerte',
+    });
+    return;
+  }
+
+  if (figura.bando === 'aliado') {
+    morir(ctx, figura, causa);
+    return;
+  }
+
+  if (figura.bando === 'heroe') {
+    ctx.emitir({
+      tipo: 'heroe_a_cero',
+      figura: figura.id,
+    });
+
+    const candidatos = candidatosRescate(ctx, figura);
+    if (candidatos.length === 0) {
+      morir(ctx, figura, causa);
+      return;
+    }
+
+    const opciones = [...candidatos, { id: 'morir' }];
+    const contexto = {
+      origen: causa,
+    };
+    if (info.atacante !== undefined) contexto.atacante = info.atacante;
+    if (info.trampa !== undefined) contexto.trampa = info.trampa;
+    if (info.continuar !== undefined) contexto.continuar = info.continuar;
+
+    ctx.estado.pendiente = {
+      tipo: 'eleccion',
+      para: 'salvar_heroe',
+      actor: figura.id,
+      opciones,
+      contexto,
+    };
+  }
+}
+
+/**
+ * Resolutor para el pendiente 'salvar_heroe':
+ * - 'morir': ejecuta morir()
+ * - 'pocion:ref': gasta 1 unidad, cura pc fijos del catálogo (mínimo 1, tope en pc_max),
+ *   emite pocion_bebida, pc_recuperados, muerte_evitada.
+ * - 'hechizo:ref': marca usado: true, consumirAccion si es su turno de héroe, cura pc fijos (mín 1),
+ *   emite hechizo_lanzado, pc_recuperados, muerte_evitada.
+ * Si el daño provenía de una trampa y era su turno de héroe, el turno termina ('trampa').
+ */
+export function resolverRescate(ctx, { pendiente, accion }) {
+  const figuraId = pendiente?.actor;
+  const figura = (ctx.estado.figuras ?? []).find((f) => f && f.id === figuraId);
+  if (!figura) {
+    ctx.rechazar('no_encontrado');
+  }
+
+  const opcion = accion.opcion;
+
+  if (opcion === 'morir') {
+    morir(ctx, figura, pendiente.contexto?.origen ?? 'muerte');
+    return;
+  }
+
+  const catalogo = ctx.estado?.datos?.catalogo ?? {};
+
+  if (typeof opcion === 'string' && opcion.startsWith('pocion:')) {
+    const ref = opcion.slice('pocion:'.length);
+
+    // Gastar una unidad del equipo
+    const equipo = figura.equipo ?? [];
+    let indice = -1;
+    for (let i = 0; i < equipo.length; i++) {
+      const it = equipo[i];
+      const r = typeof it === 'string' ? it : (it?.ref ?? it?.id);
+      if (r === ref) {
+        indice = i;
+        break;
+      }
+    }
+    if (indice >= 0) {
+      const it = equipo[indice];
+      if (typeof it === 'object' && it !== null && typeof it.cantidad === 'number' && it.cantidad > 1) {
+        it.cantidad -= 1;
+      } else {
+        equipo.splice(indice, 1);
+      }
+    }
+
+    const resuelta = resolverEntrada(catalogo, ref);
+    const entrada = resuelta?.entrada ?? (ctx.catalogo ? ctx.catalogo(ref) : null);
+
+    let efectos = [];
+    if (Array.isArray(entrada?.efectos)) {
+      efectos = entrada.efectos.map((e) => (typeof e === 'string' ? e : e?.tipo)).filter(Boolean);
+    } else if (Array.isArray(resuelta?.efectos)) {
+      efectos = resuelta.efectos.map((e) => (typeof e === 'string' ? e : e?.tipo)).filter(Boolean);
+    }
+    if (efectos.length === 0) {
+      efectos = ['cura_cuerpo'];
+    }
+
+    ctx.emitir({
+      tipo: 'pocion_bebida',
+      actor: figura.id,
+      pocion: ref,
+      efectos,
+    });
+
+    const pcAntes = figura.pc ?? 0;
+    let efectosAplicar = resuelta?.efectos?.filter(
+      (e) => e.tipo === 'curar' && (e.recurso === 'pc' || e.recurso === undefined)
+    );
+    if (!efectosAplicar || efectosAplicar.length === 0) {
+      const cifras = entrada?.cifras ?? {};
+      let cifra = 1;
+      if (typeof cifras.puntos_corporales_restaurados === 'number' && cifras.puntos_corporales_restaurados > 0) {
+        cifra = cifras.puntos_corporales_restaurados;
+      } else if (typeof cifras.puntos_cuerpo === 'number' && cifras.puntos_cuerpo > 0) {
+        cifra = cifras.puntos_cuerpo;
+      } else if (typeof cifras.pc === 'number' && cifras.pc > 0) {
+        cifra = cifras.pc;
+      } else if (typeof entrada?.cura_pc === 'number' && entrada.cura_pc > 0) {
+        cifra = entrada.cura_pc;
+      }
+      efectosAplicar = [{ tipo: 'curar', recurso: 'pc', cantidad: cifra }];
+    }
+
+    const posEventosRescate = ctx.eventos.length;
+    aplicarEfectos(ctx, {
+      origenId: ref,
+      lanzador: figura.id,
+      objetivos: [figura.id],
+      efectos: efectosAplicar,
+      contexto: { origen: 'pocion' },
+    });
+
+    const pcDespues = figura.pc ?? 0;
+    const pcRestaurados = pcDespues - pcAntes;
+
+    ctx.emitir({
+      tipo: 'muerte_evitada',
+      figura: figura.id,
+      con: 'pocion',
+      objeto: ref,
+      pc_restaurados: pcRestaurados,
+    });
+    { // muerte_evitada antes que pc_recuperados
+      const iPc = ctx.eventos.findIndex((e, i) => i >= posEventosRescate && e.tipo === 'pc_recuperados');
+      if (iPc >= 0) ctx.eventos.splice(iPc, 0, ctx.eventos.pop());
+    }
+
+    if (pendiente.contexto?.trampa && ctx.estado.turno?.fase === 'heroes' && ctx.estado.turno?.actor === figura.id) {
+      terminarTurnoHeroe(ctx, figura, 'trampa');
+    }
+    return;
+  }
+
+  if (typeof opcion === 'string' && opcion.startsWith('hechizo:')) {
+    const ref = opcion.slice('hechizo:'.length);
+
+    // Marcar como usado
+    const hechizos = figura.hechizos ?? [];
+    for (let i = 0; i < hechizos.length; i++) {
+      const it = hechizos[i];
+      const r = typeof it === 'string' ? it : (it?.ref ?? it?.id);
+      if (r === ref) {
+        if (typeof it === 'object' && it !== null) {
+          it.usado = true;
+        } else {
+          hechizos[i] = { ref, usado: true };
+        }
+        break;
+      }
+    }
+
+    if (ctx.estado.turno?.fase === 'heroes' && ctx.estado.turno?.actor === figura.id) {
+      consumirAccion(ctx, 'lanzar_hechizo');
+    }
+
+    ctx.emitir({
+      tipo: 'hechizo_lanzado',
+      actor: figura.id,
+      hechizo: ref,
+      objetivos: [figura.id],
+      desde: 'carta',
+      pm_gastados: 0,
+    });
+
+    const resuelta = resolverEntrada(catalogo, ref);
+    const entrada = resuelta?.entrada ?? (ctx.catalogo ? ctx.catalogo(ref) : null);
+
+    const pcAntes = figura.pc ?? 0;
+    let efectosAplicar = resuelta?.efectos?.filter(
+      (e) => e.tipo === 'curar' && (e.recurso === 'pc' || e.recurso === undefined)
+    );
+    if (!efectosAplicar || efectosAplicar.length === 0) {
+      const cifras = entrada?.cifras ?? {};
+      let cifra = 1;
+      if (typeof cifras.puntos_corporales_restaurados === 'number' && cifras.puntos_corporales_restaurados > 0) {
+        cifra = cifras.puntos_corporales_restaurados;
+      } else if (typeof cifras.puntos_cuerpo === 'number' && cifras.puntos_cuerpo > 0) {
+        cifra = cifras.puntos_cuerpo;
+      } else if (typeof cifras.pc === 'number' && cifras.pc > 0) {
+        cifra = cifras.pc;
+      } else if (typeof entrada?.cura_pc === 'number' && entrada.cura_pc > 0) {
+        cifra = entrada.cura_pc;
+      }
+      efectosAplicar = [{ tipo: 'curar', recurso: 'pc', cantidad: cifra }];
+    }
+
+    const posEventosRescate = ctx.eventos.length;
+    aplicarEfectos(ctx, {
+      origenId: ref,
+      lanzador: figura.id,
+      objetivos: [figura.id],
+      efectos: efectosAplicar,
+      contexto: { origen: 'hechizo' },
+    });
+
+    const pcDespues = figura.pc ?? 0;
+    const pcRestaurados = pcDespues - pcAntes;
+
+    ctx.emitir({
+      tipo: 'muerte_evitada',
+      figura: figura.id,
+      con: 'hechizo',
+      objeto: ref,
+      pc_restaurados: pcRestaurados,
+    });
+    { // muerte_evitada antes que pc_recuperados
+      const iPc = ctx.eventos.findIndex((e, i) => i >= posEventosRescate && e.tipo === 'pc_recuperados');
+      if (iPc >= 0) ctx.eventos.splice(iPc, 0, ctx.eventos.pop());
+    }
+
+    if (pendiente.contexto?.trampa && ctx.estado.turno?.fase === 'heroes' && ctx.estado.turno?.actor === figura.id) {
+      terminarTurnoHeroe(ctx, figura, 'trampa');
+    }
+    return;
+  }
+
+  ctx.rechazar('objetivo_invalido');
+}
+
+/**
+ * Un monstruo reclama las posesiones de héroes muertos en su misma zona de búsqueda,
+ * si no hay ningún héroe o aliado vivo en dicha zona.
+ */
+export function reclamarPosesiones(ctx, monstruo) {
+  if (!monstruo || !monstruo.pos) return;
+
+  const zona = zonaDeBusqueda(ctx.estado, monstruo);
+  if (!zona || !Array.isArray(zona.casillas) || zona.casillas.length === 0) return;
+
+  const casillasZona = new Set(zona.casillas);
+
+  const figuras = ctx.estado.figuras ?? [];
+  const hayHeroeOAliadoVivo = figuras.some((f) => {
+    if (!f || f.vivo === false || f.pos == null) return false;
+    if (f.bando !== 'heroe' && f.bando !== 'aliado') return false;
+    return casillasZona.has(f.pos);
+  });
+
+  if (hayHeroeOAliadoVivo) return;
+
+  for (const f of figuras) {
+    if (!f || f.bando !== 'heroe' || f.vivo !== false || f.pos == null) continue;
+    if (!Array.isArray(f.posesiones) || f.posesiones.length === 0) continue;
+    if (!casillasZona.has(f.pos)) continue;
+
+    ctx.emitir({
+      tipo: 'posesiones_reclamadas',
+      monstruo: monstruo.id,
+      heroe: f.id,
+      objetos: [...f.posesiones],
+      eliminadas: true,
+    });
+    f.posesiones = [];
+  }
+}

@@ -1,0 +1,834 @@
+{
+  "peligros": [
+    {
+      "nombre_en_libro": "Glifo mágico de cofre",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "glifo mágico"
+      ],
+      "misiones": [
+        "M03"
+      ],
+      "paginas": "p06",
+      "tipo_propuesto": "trampa",
+      "ambito": "sala",
+      "parecido_a_id": "trampa_cofre_mobiliario",
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Al buscar tesoro para abrir el primer, segundo o tercer cofre de la habitación C en el nivel 8 de La Gran Escalera.",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Pierde 1 Punto de Cuerpo con una tirada de 1 en 1 Dado Rojo"
+      },
+      "desactivable": "desconocido",
+      "saltable": "No",
+      "queda_en_tablero": "El cofre queda abierto; los dos siguientes héroes pueden tirar para el segundo y tercer cofre de la misma manera.",
+      "reglas": [
+        "El primer jugador en buscar tesoro puede abrir el primer cofre y tira 1 Dado Rojo.",
+        "Con una tirada de 1, tropieza con un glifo mágico y pierde 1 Punto de Cuerpo.",
+        "En cualquier otra tirada (2-6), encuentra una Poción Curativa que restaura hasta 2 Puntos de Cuerpo perdidos cuando se consume.",
+        "Los dos próximos héroes pueden tirar para el segundo y tercer cofre de la misma manera."
+      ],
+      "cita": "Con una tirada de 1, tropieza con un glifo mágico y ",
+      "notas": "Afecta a los héroes que busquen tesoro en los tres cofres de la sala C (nivel 8 de la gran escalera, La Tesorería)."
+    },
+    {
+      "nombre_en_libro": "Ilusión de la Tumba de Telor",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "hechizo de Ilusión"
+      ],
+      "misiones": [
+        "M08"
+      ],
+      "paginas": "p12",
+      "tipo_propuesto": "regla_de_mision",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cuando el jugador rompe el vial de cristal que porta el portador del talismán.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "Rompiendo el vial de cristal.",
+      "saltable": "No",
+      "queda_en_tablero": "Se reemplaza la tumba por una mesa sencilla.",
+      "reglas": [
+        "El hechizo de Ilusión fue lanzado para impedir que los ladrones de tumbas saquearan la tumba de Telor.",
+        "Cuando el jugador rompe el vial de cristal, se rompe el hechizo de Ilusión.",
+        "Reemplaza la tumba por una mesa sencilla."
+      ],
+      "cita": "Cuando el jugador rompa el vial de cristal, se rompe un hechizo de ",
+      "notas": "La verdadera tumba de Telor se encuentra en la habitación G; la de la habitación A es un señuelo ilusorio."
+    },
+    {
+      "nombre_en_libro": "Maldición del Tomo Rojo",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "tomo rojo",
+        "transformación"
+      ],
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p08",
+      "tipo_propuesto": "regla_de_mision",
+      "ambito": "mision",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Cuando el primer héroe busca tesoro en la habitación B: se mueve al portador adyacente a la librería y corea el hechizo del tomo rojo.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Fija los Puntos de Cuerpo de cada héroe afectado en 2 (no pueden aumentarlos por encima de 2 con pociones o magia)"
+      },
+      "desactivable": "Los efectos se vuelven permanentes a menos que encuentren el tomo azul en el altar de la habitación D.",
+      "saltable": "No",
+      "queda_en_tablero": "Los demás héroes son sustituidos por miniaturas de orco hasta revertir el hechizo.",
+      "reglas": [
+        "El portador no se ve afectado.",
+        "Todos los demás héroes, independientemente de dónde se encuentren, se convierten en orcos.",
+        "Cada héroe afectado reemplaza su personaje con una miniatura de orco diferente.",
+        "Tiran los Dados de Ataque y Defensa como un orco.",
+        "Todavía pueden usar cualquier armadura, arma o equipo que tengan.",
+        "Cada héroe afectado tiene ahora 2 Puntos de Cuerpo.",
+        "No pueden usar pociones o magia para aumentar sus Puntos de Cuerpo por encima de 2.",
+        "No pueden lanzar hechizos.",
+        "Al entrar cualquier héroe en la habitación D, el portador lee el tomo azul sobre el altar, revirtiendo la transformación y restaurando todos sus Puntos Corporales."
+      ],
+      "cita": "Te sientes atraído por un tomo rojo en el estante más alto. Las ",
+      "notas": "Afecta a todos los héroes excepto al portador del talismán. Se revierte en la sala D con el tomo azul."
+    },
+    {
+      "nombre_en_libro": "Puerta tapiada",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "puerta tapiada"
+      ],
+      "misiones": [
+        "M07"
+      ],
+      "paginas": "p11",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": "mecanismo_puerta_falsa",
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Cuando el primer héroe pasa por la casilla marcada con C en el mapa.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Puerta tapiada que no se puede atravesar ni abrir.",
+      "reglas": [
+        "El primer héroe que pasa por esta casilla se da cuenta de lo que parece ser una puerta tapiada.",
+        "No se puede abrir ni conduce a ninguna habitación."
+      ],
+      "cita": "parece ser una puerta tapiada.",
+      "notas": "Descubierta al pasar por la casilla C en el pasillo de los Archivos de Arborenis."
+    },
+    {
+      "nombre_en_libro": "Trampa de fuego en diario de Melar",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "diario protegido por un hechizo"
+      ],
+      "misiones": [
+        "M01"
+      ],
+      "paginas": "p04",
+      "tipo_propuesto": "trampa",
+      "ambito": "sala",
+      "parecido_a_id": "trampa_cofre_mobiliario",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Cuando el primer héroe busca tesoro en la habitación D.",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "El héroe que buscó pierde 1 Punto de Cuerpo"
+      },
+      "desactivable": "desconocido",
+      "saltable": "No",
+      "queda_en_tablero": "El diario estalla en llamas y es destruido.",
+      "reglas": [
+        "El primer héroe en buscar un tesoro encuentra un diario escondido detrás de algunos libros más grandes.",
+        "El diario está protegido por un hechizo y estalla en llamas.",
+        "El héroe que buscó pierde 1 Punto de Cuerpo."
+      ],
+      "cita": "El diario está protegido por un hechizo y estalla en llamas. El héroe ",
+      "notas": "Trampa mágica defensiva colocada sobre el diario de Melar en la biblioteca."
+    },
+    {
+      "nombre_en_libro": "Estanterías ilusorias",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "ilusión mágica de estanterías"
+      ],
+      "misiones": [
+        "M03"
+      ],
+      "paginas": "p06",
+      "tipo_propuesto": "trampa",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Si en el turno de Zargon ningún héroe ha buscado trampas todavía, se retiran las estanterías y los monstruos ocultos atacan. Si un héroe busca trampas antes, descubre la ilusión.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "El primer jugador en buscar trampas descubre la ilusión y se retiran las estanterías.",
+      "saltable": "No",
+      "queda_en_tablero": "Se retiran las estanterías del tablero y se colocan los orcos y goblins.",
+      "reglas": [
+        "Al montar la habitación, coloca solo las estanterías pero no a los orcos y goblins.",
+        "Las estanterías son una ilusión mágica.",
+        "El primer jugador en buscar trampas descubre la ilusión; retira las estanterías y coloca los monstruos.",
+        "Si en el turno de Zargon ningún héroe ha buscado trampas todavía, Zargon puede quitar las estanterías y los monstruos pueden moverse y atacar."
+      ],
+      "cita": "estanterías son una ilusión mágica. El primer jugador en buscar ",
+      "notas": "Ocurre en el nivel 2 de La Gran Escalera (La Biblioteca de la Aflicción)."
+    },
+    {
+      "nombre_en_libro": "Placa de presión de puerta secreta",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "cuadrado marcado con una X"
+      ],
+      "misiones": [
+        "M04"
+      ],
+      "paginas": "p07",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": "trampa_placa_de_presion",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Cuando el primer héroe pasa por el cuadrado marcado con una X.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "desconocido",
+      "saltable": "desconocido",
+      "queda_en_tablero": "La puerta secreta se abre permanentemente y los monstruos quedan activos.",
+      "reglas": [
+        "Cuando el primer héroe pasa por el cuadrado marcado con una X, se abre la puerta secreta.",
+        "Zargon puede mover y atacar con estos monstruos en su próximo turno."
+      ],
+      "cita": "Cuando el primer héroe pasa por el cuadrado marcado con una X, se ",
+      "notas": "Trampa de casilla oculta que activa una emboscada abriendo una puerta secreta."
+    },
+    {
+      "nombre_en_libro": "Puerta secreta de cierre automático",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "puerta secreta que se cierra"
+      ],
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p09",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": "trampa_sala_sellada",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "La puerta secreta se cierra después de que el último héroe entre en la habitación.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "La puerta secreta queda cerrada; los héroes deben salir por la puerta principal.",
+      "reglas": [
+        "La puerta secreta se cierra después de que el último héroe entre en la habitación.",
+        "Los héroes tendrán que salir por la puerta principal."
+      ],
+      "cita": "La puerta secreta se cierra después de que el último héroe entre en la ",
+      "notas": "Mecanismo que impide el retroceso por la puerta bruja secreta una vez que todos los héroes han entrado."
+    },
+    {
+      "nombre_en_libro": "Debilitamiento del Talismán de la Sabiduría",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "El Portador del Talismán",
+        "poder de Melar"
+      ],
+      "misiones": [
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "paginas": "p10",
+      "tipo_propuesto": "regla_de_mision",
+      "ambito": "mision",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": false,
+      "activacion": "Al comienzo del turno del portador del talismán en cada ronda de juego.",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Pierde 1 Punto de Cuerpo si la tirada de 2 Dados Rojos es menor que sus Puntos de Mente actuales"
+      },
+      "desactivable": "Se disipa al entrar en la Arena de Misildia (Misión 10).",
+      "saltable": "No",
+      "queda_en_tablero": "Efecto activo cada turno del héroe hasta la Misión 10.",
+      "reglas": [
+        "Al comienzo del turno del portador, debe lanzar 2 Dados Rojos.",
+        "Si obtiene una puntuación igual o superior a sus Puntos de Mente actuales, no pasa nada.",
+        "Si obtiene menos que sus Puntos de Mente actuales, el talismán se aprieta y pierde 1 Punto de Cuerpo.",
+        "El portador puede sumar +1 a su tirada por cada héroe aliado en la misma habitación o pasillo.",
+        "Puede añadir +2 si están en casillas adyacentes.",
+        "En las misiones 8, 9 y 10, cuando el héroe pierde 1 PC por esta tirada, Melar puede lanzar además una vez Invocar Orcos."
+      ],
+      "cita": "Melar busca debilitar al Portador del ",
+      "notas": "Regla global que debilita al portador en las misiones 7 a 10. En M08, M09 y M10 además genera refuerzos enemigos."
+    },
+    {
+      "nombre_en_libro": "Castigo por quitarse el Talismán",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Quitar el Talismán"
+      ],
+      "misiones": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "paginas": "p03",
+      "tipo_propuesto": "regla_de_mision",
+      "ambito": "mision",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": false,
+      "activacion": "Cuando el portador intenta quitarse el Talismán de la Sabiduría.",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Pierde 1 Punto de Cuerpo"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "El talismán permanece equipado en el cuello del portador.",
+      "reglas": [
+        "El portador no se puede quitar el talismán.",
+        "Si lo intenta, siente un gran calor que emana del Talismán y pierde 1 Punto de Cuerpo."
+      ],
+      "cita": "Sientes un gran calor que emana del Talismán. Pierdes 1 Punto de Cuerpo.",
+      "notas": "Regla defensiva mágica que impide a los héroes desprenderse del artefacto corrupto."
+    },
+    {
+      "nombre_en_libro": "Salto a la sala del altar hundida",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "habitación hundida"
+      ],
+      "misiones": [
+        "M09"
+      ],
+      "paginas": "p13",
+      "tipo_propuesto": "terreno",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cuando un héroe salta desde la galería a la habitación de abajo en vez de usar las escaleras.",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Pierde 1 Punto de Cuerpo al saltar"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "La sala del altar permanece en desnivel.",
+      "reglas": [
+        "La habitación C está hundida y solo puede acceder a ella una figura moviéndose por las escaleras.",
+        "Las escaleras se tratan como una sola casilla donde solo cabe una miniatura a la vez.",
+        "Cualquier miniatura en una casilla de la galería puede ver a cualquiera en la sala del altar y viceversa.",
+        "Un héroe puede saltar a la habitación de abajo pero pierde 1 Punto de Cuerpo."
+      ],
+      "cita": "habitación de abajo pero pierde 1 Punto de Cuerpo. No coloques a ",
+      "notas": "Peligro de terreno por desnivel en los Salones de los Grandes Magos (habitación C)."
+    },
+    {
+      "nombre_en_libro": "Arena de Misildia (zona antimagia)",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Arena de Misildia",
+        "piedra Kertz"
+      ],
+      "misiones": [
+        "M10"
+      ],
+      "paginas": "p14",
+      "tipo_propuesto": "terreno",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Al entrar los héroes en la arena.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Efecto permanente dentro de toda la arena.",
+      "reglas": [
+        "Toda la arena está construida con piedra Kertz y no puede existir magia dentro de sus paredes.",
+        "Las puertas de la arena están cerradas mágicamente y solo se abren cuando cada héroe se encuentra en una puerta diferente asignada.",
+        "Al abrirse las puertas, cada héroe avanza obligatoriamente un espacio hacia adelante.",
+        "El espíritu de Melar es expulsado del talismán.",
+        "No se pueden usar hechizos, armas mágicas, armaduras o equipos en la arena.",
+        "Los hechizos lanzados antes de entrar en la arena se pierden.",
+        "Se pueden usar pociones y elixires."
+      ],
+      "cita": "No se pueden usar hechizos, armas mágicas, armaduras o equipos en",
+      "notas": "Zona antimagia total en la gran sala central de la Misión 10."
+    },
+    {
+      "nombre_en_libro": "Pared falsa de casilla bloqueada",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "pared falsa"
+      ],
+      "misiones": [
+        "M12"
+      ],
+      "paginas": "p16",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "casilla",
+      "parecido_a_id": "mecanismo_puerta_falsa",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cuando Gawr o un héroe llega a la casilla bloqueada B.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "Se retira la ficha del tablero.",
+      "saltable": "No",
+      "queda_en_tablero": "El paso queda abierto y se revela la puerta.",
+      "reglas": [
+        "La casilla bloqueada B colocada en el mapa es una pared falsa.",
+        "Se elimina del tablero y Gawr abre la puerta."
+      ],
+      "cita": "La casilla bloqueada B es una pared falsa. Elimínala. Gawr abre la puerta. ",
+      "notas": "Muro ilusorio simulado con una ficha de casilla bloqueada en El Resurgir de Fellmarak."
+    },
+    {
+      "nombre_en_libro": "Puertas mágicas con guardián invocado",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "puertas mágicas"
+      ],
+      "misiones": [
+        "M13"
+      ],
+      "paginas": "p17",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "En cuanto un héroe ve la puerta mágica.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "La puerta se abre al derrotar al monstruo guardián invocado.",
+      "saltable": "No",
+      "queda_en_tablero": "Cuando cualquiera de estas puertas se abre, todas las puertas mágicas A desaparecen.",
+      "reglas": [
+        "En cuanto un héroe vea la puerta, roba una carta de monstruo al azar y coloca el monstruo en el espacio marcado con A.",
+        "La puerta se abre cuando el monstruo sea derrotado.",
+        "Cuando cualquiera de estas puertas se abra, todas las puertas mágicas marcadas con A desaparecen."
+      ],
+      "cita": "Estas son puertas mágicas protegidas por guardianes que aparecen cuando ",
+      "notas": "Mecanismo mágico defensivo que bloquea el avance en La Llama de Zargon hasta abatir al guardián."
+    },
+    {
+      "nombre_en_libro": "Alarma de persecución de orcos y goblins",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "área B"
+      ],
+      "misiones": [
+        "M02"
+      ],
+      "paginas": "p05",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "zona",
+      "parecido_a_id": "peligro_oleada_invocacion",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Cuando el primer jugador pasa por cualquiera de las casillas marcadas como A.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Ambas puertas A se abren y se genera una oleada de monstruos cada turno de Zargon.",
+      "reglas": [
+        "Cuando el primer jugador pasa por las casillas A, ambas puertas A se abren.",
+        "Al comienzo de cada turno de Zargon, coloca 2 Goblins y 1 Orco en el área marcada B.",
+        "El área B se trata como una habitación normal; los héroes no pueden entrar en ella ni atacar a los monstruos dentro de ella.",
+        "Los monstruos pueden luchar contra un personaje que se encuentre en la casilla C."
+      ],
+      "cita": "Cuando el primer jugador pase por cualquiera de esas casillas, ambas ",
+      "notas": "Mecanismo de persecución continua que obliga a los héroes a correr hacia la escalera en M02."
+    },
+    {
+      "nombre_en_libro": "Llama de Zargon",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Llama de Zargon"
+      ],
+      "misiones": [
+        "M13"
+      ],
+      "paginas": "p17",
+      "tipo_propuesto": "regla_de_mision",
+      "ambito": "mision",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": false,
+      "activacion": "Cuando un monstruo invocado con la Llama de Zargon es golpeado en combate.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "Lanzar Agua Milagrosa golpea automáticamente al monstruo y Zargon solo puede decir un número para salvarlo.",
+      "saltable": "No",
+      "queda_en_tablero": "Efecto permanente sobre todos los monstruos de la misión 13.",
+      "reglas": [
+        "Todos los monstruos mostrados en el mapa han sido invocados con la Llama de Zargon.",
+        "Atacan y defienden con normalidad, pero no tienen Puntos de Cuerpo.",
+        "Cuando son golpeados, independientemente de cuántos Puntos de Cuerpo de daño se anoten, Zargon dice dos números cualesquiera y tira 1 Dado Rojo.",
+        "Si la tirada coincide con uno de los números, el monstruo sale ileso; si no, se consume en la Llama de Zargon.",
+        "Fellmarak tira 1 Dado Rojo cuando es golpeado siguiendo la misma regla.",
+        "Si se lanza Agua Milagrosa sobre cualquier monstruo, este es golpeado automáticamente y Zargon solo puede decir un número para salvarlo."
+      ],
+      "cita": "todos los monstruos que se muestran en el mapa han ",
+      "notas": "Mecánica especial de resistencia de los monstruos en la batalla final de la Misión 13."
+    }
+  ],
+  "hechizos": [
+    {
+      "nombre": "Rayo Mortífero",
+      "misiones": [
+        "M04",
+        "M05",
+        "M06",
+        "M11"
+      ],
+      "paginas": "p19",
+      "texto_literal": "Rayo Mortífero - Este Hechizo puede lanzarse en dirección horizontal, vertical o diagonal. El Rayo se desplaza en línea Recta hasta que golpea una Pared o una Puerta Cerrada. Provoca un daño de 2 Puntos Corporales a todos los Héroes o Monstruos que se encuentren en su camino. El pergamino se convierte en polvo después de usarlo.",
+      "quien_lo_lanza": "heroe, monstruo, pergamino",
+      "efecto_resumido": "Se desplaza en línea recta en cualquier dirección hasta golpear una pared o puerta cerrada, causando 2 Puntos de daño Corporal a todas las figuras en su camino.",
+      "cita": "Rayo Mortífero - Este Hechizo ",
+      "notas": "Impreso como Pergamino de Hechizo en la p. 19. El portador lo aprende en M04 (p. 7), lo puede usar a partir de M06 (p. 10) y se encuentra como pergamino de 3 usos en M11 (p. 15)."
+    },
+    {
+      "nombre": "Genio",
+      "misiones": [],
+      "paginas": "p19",
+      "texto_literal": "Genio - Este Hechizo conjura un Genio que puede hacer una de las siguientes opciones: Abrir cualquier Puerta del Tablero, mostrando todo el contenido de la Habitación (incluido Trampas) o atacar a cualquier Monstruo que se encuentre en la Línea de visión con 5 Dados de Combate. El pergamino se convierte en polvo después de usarlo.",
+      "quien_lo_lanza": "pergamino",
+      "efecto_resumido": "Abre cualquier puerta del tablero mostrando el contenido de la habitación (incluidas trampas) o ataca a un monstruo a la vista con 5 dados de combate.",
+      "cita": "Genio - Este Hechizo conjura un ",
+      "notas": "Impreso como Pergamino de Hechizo en la p. 19 de referencia de artefactos y equipos."
+    },
+    {
+      "nombre": "Piel de Roca",
+      "misiones": [
+        "M08"
+      ],
+      "paginas": "p19",
+      "texto_literal": "Piel de Roca - Este Hechizo puede lanzarse sobre cualquier Héroe, incluido tu mismo. Ese Héroe puede tirar 1 dado de Combate adicional al defenderse. El Hechizo se rompre cuando el Héroe sufre 1 punto de Daño Corporal. El pergamino se convierte en polvo después de usarlo.",
+      "quien_lo_lanza": "pergamino",
+      "efecto_resumido": "Otorga 1 dado de combate adicional al defenderse hasta que el héroe sufra 1 punto de daño corporal.",
+      "cita": "Piel de Roca - Este Hechizo ",
+      "notas": "Impreso en la p. 19. Se encuentra como pergamino de un solo uso en el escritorio de Telor en la Misión 8 (p. 12)."
+    },
+    {
+      "nombre": "Dormir",
+      "misiones": [],
+      "paginas": "p19",
+      "texto_literal": "Dormir - Este Hechizo dormirá a un Monstruo en un sueño profundo para que no pueda moverse, atacar o defenderse. El Hechizo puede romperse de inmediato o en un turno posterior. El Monstruo tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe. No puede utilizarse contra Momias, Zombis o Esqueletos. El pergamino se convierte en polvo después de usarlo.",
+      "quien_lo_lanza": "pergamino",
+      "efecto_resumido": "Duerme a un monstruo (sin moverse, atacar o defenderse); rompe con un 6 en 1 dado rojo por cada PM. Ineficaz contra no muertos.",
+      "cita": "Dormir - Este Hechizo dormirá a ",
+      "notas": "Impreso como Pergamino de Hechizo en la p. 19 de referencia de artefactos y equipos."
+    },
+    {
+      "nombre": "Fuego de la Ira",
+      "misiones": [],
+      "paginas": "p19",
+      "texto_literal": "Fuego de la Ira - Este Hechizo puede lanzarse sobre cualquier Monstruo, envolviéndolo en llamas. Causará 1 Punto de Daño Corporal, a menos que el Monstruo inmediatamente saque un 5 o un 6 con un Dado Rojo. El pergamino se convierte en polvo después de usarlo.",
+      "quien_lo_lanza": "pergamino",
+      "efecto_resumido": "Causa 1 punto de daño corporal a un monstruo a menos que saque inmediatamente un 5 o un 6 con 1 dado rojo.",
+      "cita": "Fuego de la Ira - Este Hechizo puede ",
+      "notas": "Impreso como Pergamino de Hechizo en la p. 19 de referencia de artefactos y equipos."
+    },
+    {
+      "nombre": "Valentía",
+      "misiones": [],
+      "paginas": "p19",
+      "texto_literal": "Valentía - Este Hechizo puede lanzarse sobre cualquier Héroe, incluido tú mismo. En los siguientes turnos del Héroe, éste, podrá tirar 2 Dados extra de Combate. El Hechizo se rompe cuando no hay Monstruos en la Línea de Visión del Héroe. El pergamino se convierte en polvo después de usarlo.",
+      "quien_lo_lanza": "pergamino",
+      "efecto_resumido": "Permite tirar 2 dados extra de combate en turnos posteriores hasta que no haya monstruos en la línea de visión del héroe.",
+      "cita": "Valentía - Este Hechizo puede ",
+      "notas": "Impreso como Pergamino de Hechizo en la p. 19 de referencia de artefactos y equipos."
+    },
+    {
+      "nombre": "Bola de Fuego",
+      "misiones": [],
+      "paginas": "p19",
+      "texto_literal": "Bola de Fuego -  Este Hechizo puede lanzarse sobre cualquier Monstruo, envolviéndolo en una Bola de Fuego. Causará 2 Puntos de Daño Corporal. El Monstruo tira 2 Dados Rojos, por cada 5 o 6 que saque, el daño se reduce 1 Punto. El pergamino se convierte en polvo después de usarlo.",
+      "quien_lo_lanza": "pergamino",
+      "efecto_resumido": "Causa 2 puntos de daño corporal a un monstruo; reduce 1 punto de daño por cada 5 o 6 obtenido en 2 dados rojos.",
+      "cita": "Bola de Fuego -  Este Hechizo ",
+      "notas": "Impreso como Pergamino de Hechizo en la p. 19 de referencia de artefactos y equipos."
+    },
+    {
+      "nombre": "Tempestad",
+      "misiones": [
+        "M09"
+      ],
+      "paginas": "p19",
+      "texto_literal": "Tempestad - Este Hechizo crea una pequeña Tempestad que rodea a un Monstruo de tu elección. Ese Monstruo pierde su siguiente turno. El pergamino se convierte en polvo después de usarlo.",
+      "quien_lo_lanza": "pergamino, monstruo",
+      "efecto_resumido": "El monstruo objetivo pierde su siguiente turno.",
+      "cita": "Tempestad - Este Hechizo crea ",
+      "notas": "Impreso en la p. 19. El hechicero del Terror de la Misión 9 también conoce Tempestad (p. 13)."
+    },
+    {
+      "nombre": "Cura de Corporal",
+      "misiones": [
+        "M11"
+      ],
+      "paginas": "p19",
+      "texto_literal": "Cura de Corporal - Este Hechizo puede lanzarse sobre cualquier Héroe, incluido tú mismo. Su poder mágico restaura inmediatamente hasta 4 Puntos Corporales, sin sobrepasar el número inicial de Puntos Corporales del Héroe. El pergamino se convierte en polvo después de usarlo.",
+      "quien_lo_lanza": "pergamino",
+      "efecto_resumido": "Restaura inmediatamente hasta 4 puntos corporales perdidos sin sobrepasar el total inicial del héroe.",
+      "cita": "Cura de Corporal - Este Hechizo ",
+      "notas": "Impreso en la p. 19 con el nombre 'Cura de Corporal'. En la Misión 11 (p. 15, nota D) se encuentra un pergamino de este hechizo con 3 usos denominado 'Cura Corporal'."
+    },
+    {
+      "nombre": "Voz lejana",
+      "misiones": [
+        "M01"
+      ],
+      "paginas": "p03, p04",
+      "texto_literal": "",
+      "quien_lo_lanza": "Mentor",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Mentor os habla con el hechizo de voz lejana.",
+      "notas": "Solo se nombra en la introducción (p. 3) y al inicio de la misión 1 (p. 4). Permite a Mentor hablar a distancia con los héroes."
+    },
+    {
+      "nombre": "Tormenta de Fuego",
+      "misiones": [
+        "M03",
+        "M06",
+        "M12"
+      ],
+      "paginas": "p06, p10, p16",
+      "texto_literal": "",
+      "quien_lo_lanza": "monstruo, heroe",
+      "efecto_resumido": "Hechizo del Terror. En M12, Fellmarak lo lanza en el primer turno y destruye las puertas de la habitación dejándolas abiertas.",
+      "cita": "Conoce el hechizo del Terror, Tormenta de Fuego.",
+      "notas": "Solo se nombra. Es conocido por Gor-Lethim Kar en M03, por el portador del talismán en las misiones restantes (p. 10) y por Fellmarak en M12."
+    },
+    {
+      "nombre": "Bola en Llamas",
+      "misiones": [
+        "M07"
+      ],
+      "paginas": "p11",
+      "texto_literal": "",
+      "quien_lo_lanza": "monstruo",
+      "efecto_resumido": "solo se nombra",
+      "cita": "del Terror: Bola en Llamas, Nube del Terror y Dominación.",
+      "notas": "Solo se nombra como uno de los hechizos del Terror conocidos por el hechicero de M07."
+    },
+    {
+      "nombre": "Nube del Terror",
+      "misiones": [
+        "M07",
+        "M12"
+      ],
+      "paginas": "p11, p16",
+      "texto_literal": "",
+      "quien_lo_lanza": "monstruo",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Miedo y Nube del Terror.",
+      "notas": "Solo se nombra como hechizo del Terror conocido por el hechicero de M07 y por Fellmarak en M12."
+    },
+    {
+      "nombre": "Dominación",
+      "misiones": [
+        "M07",
+        "M12"
+      ],
+      "paginas": "p11, p16",
+      "texto_literal": "",
+      "quien_lo_lanza": "monstruo",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Oxidación, Dominación, Miedo y Nube del Terror.",
+      "notas": "Solo se nombra como hechizo del Terror conocido por el hechicero de M07 y por Fellmarak en M12."
+    },
+    {
+      "nombre": "Invocar Orcos",
+      "misiones": [
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M13"
+      ],
+      "paginas": "p12, p13, p14, p15, p17",
+      "texto_literal": "",
+      "quien_lo_lanza": "monstruo",
+      "efecto_resumido": "Convoca orcos en casillas vacías bajo control de Zargon cuando el portador falla su tirada de mente o al huir la abominación poseída.",
+      "cita": "Invocar Orcos una vez.",
+      "notas": "Solo se nombra. Melar lo lanza en M08, M09 y M10 al debilitar al portador, y la abominación en M11. Se descarta en M13 si lo roba Fellmarak."
+    },
+    {
+      "nombre": "Miedo",
+      "misiones": [
+        "M09",
+        "M12"
+      ],
+      "paginas": "p13, p16",
+      "texto_literal": "",
+      "quien_lo_lanza": "monstruo",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Tempestad y Miedo.",
+      "notas": "Solo se nombra como hechizo del Terror conocido por el hechicero de M09 y por Fellmarak en M12."
+    },
+    {
+      "nombre": "Oxidación",
+      "misiones": [
+        "M12"
+      ],
+      "paginas": "p16",
+      "texto_literal": "",
+      "quien_lo_lanza": "monstruo",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Oxidación, Dominación, Miedo y Nube del Terror.",
+      "notas": "Solo se nombra como hechizo del Terror conocido por Fellmarak en M12."
+    },
+    {
+      "nombre": "Invocar Muertos Vivientes",
+      "misiones": [
+        "M13"
+      ],
+      "paginas": "p17",
+      "texto_literal": "",
+      "quien_lo_lanza": "monstruo",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Descarta Invocar Orcos e Invocar Muertos Vivientes.",
+      "notas": "Solo se nombra en la regla de robo de hechizos del Terror de Fellmarak en M13 (debe descartarse si sale)."
+    },
+    {
+      "nombre": "Huida Fugaz",
+      "misiones": [
+        "M13"
+      ],
+      "paginas": "p17",
+      "texto_literal": "",
+      "quien_lo_lanza": "monstruo",
+      "efecto_resumido": "Solo se nombra. Si Fellmarak roba este hechizo del mazo de Terror en M13, el hechicero es destruido inmediatamente.",
+      "cita": "Fellmarak roba Huida Fugaz, el hechicero es destruido.",
+      "notas": "Solo se nombra en la Misión 13 como efecto de autodestrucción de Fellmarak."
+    },
+    {
+      "nombre": "Agua Milagrosa",
+      "misiones": [
+        "M13"
+      ],
+      "paginas": "p17",
+      "texto_literal": "",
+      "quien_lo_lanza": "heroe",
+      "efecto_resumido": "Golpea automáticamente a un monstruo de la Llama de Zargon y Zargon solo puede decir un número en lugar de dos para salvarlo.",
+      "cita": "Si se lanza Agua Milagrosa sobre cualquier monstruo este es golpeado ",
+      "notas": "Hechizo elemental de Agua de la caja básica. En M13 tiene una regla especial destructiva contra las criaturas de la Llama de Zargon."
+    },
+    {
+      "nombre": "Hechizo de Poción Curativa",
+      "misiones": [
+        "M13"
+      ],
+      "paginas": "p17",
+      "texto_literal": "",
+      "quien_lo_lanza": "pergamino",
+      "efecto_resumido": "solo se nombra",
+      "cita": "de Poción Curativa y puede lanzarse dos veces.",
+      "notas": "Aparece como pergamino encontrado en un cofre en M13 que puede lanzarse dos veces."
+    }
+  ]
+}

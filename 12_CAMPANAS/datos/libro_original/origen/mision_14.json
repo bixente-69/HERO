@@ -1,0 +1,501 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_14",
+ "titulo": "Retorno a Barak Tor",
+ "orden": 14,
+ "de": 14,
+ "campana_id": "libro_original",
+ "peticion": {
+  "tipo": "jefe",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8014,
+  "jefe": "senor_de_los_brujos",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 14",
+   "enemigos": [
+    "esqueleto",
+    "momia",
+    "senor_de_los_brujos",
+    "zombi"
+   ],
+   "jefes": [
+    "senor_de_los_brujos"
+   ],
+   "pnj": [],
+   "muebles": [
+    "trono",
+    "tumba"
+   ],
+   "trampas": [
+    "foso"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 2,
+    "max": 2
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 13
+    },
+    {
+     "id": "momia",
+     "cantidad": 4
+    },
+    {
+     "id": "senor_de_los_brujos",
+     "cantidad": 1
+    },
+    {
+     "id": "zombi",
+     "cantidad": 5
+    }
+   ],
+   "muebles": [
+    "trono",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "momia"
+  }
+ },
+ "quest": {
+  "id": "mision_14",
+  "title": "Retorno a Barak Tor",
+  "rock": [
+   "O2:Q5",
+   "B5:I9",
+   "O6:Y6",
+   "R7:Y9",
+   "R11:Y11",
+   "R12:Z13",
+   "F14:L14",
+   "O14:Z14",
+   "F15:Z18",
+   "A19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "D2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "W2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "B3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M5",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "M8",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "H11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "H12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B17",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "B15",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "trono",
+    "at": "Y4"
+   },
+   {
+    "kind": "tumba",
+    "at": "B12",
+    "w": 3,
+    "h": 2
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "T2"
+   },
+   {
+    "kind": "foso",
+    "at": "W2"
+   }
+  ],
+  "blocked": [
+   "A1",
+   "H1",
+   "L7",
+   "O7",
+   "Z11",
+   "A18"
+  ],
+  "double_blocked": [
+   {
+    "at": "M4",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "esqueleto",
+    "at": "M2"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "N2"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "B3"
+   },
+   {
+    "kind": "momia",
+    "at": "D3"
+   },
+   {
+    "kind": "zombi",
+    "at": "K3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T3"
+   },
+   {
+    "kind": "momia",
+    "at": "X3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "A4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "K4"
+   },
+   {
+    "kind": "zombi",
+    "at": "T4"
+   },
+   {
+    "kind": "zombi",
+    "at": "W4"
+   },
+   {
+    "kind": "zombi",
+    "at": "K5"
+   },
+   {
+    "kind": "momia",
+    "at": "V5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Z8"
+   },
+   {
+    "kind": "momia",
+    "at": "L9"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "B10"
+   },
+   {
+    "kind": "zombi",
+    "at": "M10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "F12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "H12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "I12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "A16"
+   },
+   {
+    "kind": "senor_de_los_brujos",
+    "at": "X5"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "X",
+    "at": "X4"
+   },
+   {
+    "letter": "A",
+    "at": "D11"
+   }
+  ],
+  "texts": [
+   {
+    "text": "SENOR DE LOS BRUJOS",
+    "at": "X5"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "matar_jefe",
+   "descripcion": "Destruir al Señor de los Brujos en su sala del trono utilizando el Filo del Espíritu.",
+   "donde": "X4"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "B15"
+  },
+  "zonas": [
+   {
+    "letra": "X",
+    "at": "X4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El Señor de los Brujos aguarda en esta cámara apostado junto al trono, con Movimiento 10, Ataque 5, Defensa 6, Cuerpo 4 y Mente 6. "
+    },
+    "sala": "S6"
+   },
+   {
+    "letra": "A",
+    "at": "D11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El sarcófago que albergaba al Señor de los Brujos se halla desierto y profanado; la entidad ha abandonado esta cripta para atrincherarse en el salón del trono."
+    },
+    "sala": "S12"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 13
+   },
+   {
+    "id": "momia",
+    "cantidad": 4
+   },
+   {
+    "id": "senor_de_los_brujos",
+    "cantidad": 1
+   },
+   {
+    "id": "zombi",
+    "cantidad": 5
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [
+    "anillo_hechizos"
+   ],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "jefe_final",
+   "jefe_vulnerable_solo_a_objeto"
+  ],
+  "momentos": [
+   {
+    "id": "m14_tumba_vacia",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "D11"
+     ]
+    },
+    "repite": false,
+    "titulo": "El sarcófago vacío",
+    "texto": "La pesada losa del sepulcro yace apartada y dentro solo quedan vendas secas y polvo. El Señor de los Brujos ha abandonado su antigua cripta para atrincherarse más adentro.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   },
+   {
+    "id": "m14_antesala_trono",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "T4"
+     ]
+    },
+    "repite": false,
+    "titulo": "La guardia de la antesala",
+    "texto": "Tras el umbral aguardan esqueletos y un zombi custodiando la última puerta de Barak Tor. Al otro lado late un frío antinatural.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m14_salon_trono",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "X4",
+      "Y4"
+     ]
+    },
+    "repite": false,
+    "titulo": "El salón del trono",
+    "texto": "Llamas verdes bañan la inmensa cámara de arcos negros. Rodeado de momias, el Señor de los Brujos se yergue junto a su trono, mientras el Filo del Espíritu destella en vuestras manos.",
+    "mesa": "Solo el Filo del Espíritu puede dañarlo (Mov 10, Atq 5, Def 6, Cuerpo 4, Mente 6). Conoce Invocar Muertos Vivientes, Bola en Llamas, Dominación, Tempestad y dos usos de Miedo.",
+    "imagen": "escena.original.trono",
+    "efectos": []
+   },
+   {
+    "id": "m14_senor_caido",
+    "cuando": {
+     "tipo": "objetivo_cumplido"
+    },
+    "repite": false,
+    "titulo": "El fin del Señor de los Brujos",
+    "texto": "Al caer herido por el Filo del Espíritu, el villano se deshace en una nube fétida de humo negro. Entre las losas tintinea su Anillo de Hechizos y el Rey os aclama como Campeones.",
+    "mesa": "Quienes sobrevivan a esta batalla son nombrados Campeones por el Rey y obtienen el Anillo de Hechizos.",
+    "imagen": "escena.original.senor_brujos",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.original.m14",
+   "jefe": "escena.original.senor_brujos",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "senor_de_los_brujos",
+   "figura": "senor_de_los_brujos",
+   "at": "X5",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 10,
+    "ataque": 5,
+    "defensa": 6,
+    "cuerpo": 4,
+    "mente": 6,
+    "verificado": true,
+    "fuente": "Libro de Misiones original, Misión 14 (tabla leída del texto extraído; confirmar con el libro físico)"
+   }
+  },
+  "monstruo_errante": {
+   "id": "momia"
+  }
+ },
+ "texto": {
+  "historia": "El retorno a las criptas subterráneas de Barak Tor constituye la hora suprema de la expedición. Tras meses de peligrosas pruebas y enfrentamientos con los esbirros de Zargon, los cuatro aventureros se plantan ante su mayor desafío. El destino de todo el reino pende del filo de una espada ancestral.",
+  "pergamino": "Empuñando ya la sagrada hoja del Filo del Espíritu, debéis descender de nuevo a las entrañas de Barak Tor para poner fin a la existencia del Señor de los Brujos. Su Majestad marcha con el grueso del ejército imperial hacia el Paso del Fuego Oscuro para contener las oleadas enemigas. Si fracasáis en vuestra empresa, las huestes esqueléticas del soberano tenebroso caerán por la espalda sobre las filas reales. ¡Nada detendría entonces la invasión total de las fuerzas de Zargon sobre nuestras tierras!",
+  "notas": {
+   "A": "El sarcófago que albergaba al Señor de los Brujos se halla desierto y profanado; la entidad ha abandonado esta cripta para atrincherarse en el salón del trono.",
+   "X": "El Señor de los Brujos aguarda en esta cámara apostado junto al trono, con Movimiento 10, Ataque 5, Defensa 6, Cuerpo 4 y Mente 6. Es totalmente inmune a cualquier conjuro y arma, salvo al daño ocasionado por el Filo del Espíritu. Domina los hechizos del Terror Tempestad, Dominación, Bola en Llamas, Invocar Muertos Vivientes y dos lanzamientos de Miedo. Cuando sea finalmente derrotado, su forma corporal se esfuma en un torbellino de humo pestilente y cae al suelo el artefacto Anillo de Hechizos, listo para ser reclamado. Al concluir la aventura con éxito, Su Majestad proclamará solemnemente a los supervivientes como Campeones del Reino."
+  },
+  "reglas_especiales": "El Señor de los Brujos es inmune a cualquier ataque mágico o físico excepto a los golpes propinados con el artefacto Filo del Espíritu. Cuenta con Movimiento 10, Ataque 5, Defensa 6, Cuerpo 4 y Mente 6, y domina los hechizos Tempestad, Dominación, Bola en Llamas, Invocar Muertos Vivientes y dos lanzamientos de Miedo.",
+  "cierre": "Al recibir el tajo inexorable del Filo del Espíritu, el Señor de los Brujos se disuelve en una nube fétida dejando caer un anillo mágico. Victoriosos, los héroes ascienden a la superficie donde son aclamados y condecorados solemnemente con la dignidad de Campeones del Reino."
+ },
+ "avisos": [
+  "Inmunidad del Señor de los Brujos a todo salvo el Filo del Espíritu → opción simple: nota de Zargon; los jugadores aplican la restricción de daño en la mesa.",
+  "Hechizo de Miedo lanzado dos veces y repertorio ampliado del jefe → opción simple: nota de Zargon en la mesa.",
+  "El Señor de los Brujos carece de símbolo propio en el mapa; la aplicación sitúa su miniatura propia de catálogo en la casilla asignada.",
+  "Dificultad ajustada a difícil para cumplir el esquema de la misión.",
+  "miniaturas pendientes (sin fichero): senor_de_los_brujos"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "hq_m14_retorno_a_barak_tor",
+  "resumen": "Armados con el Filo del Espíritu, los héroes regresan a Barak Tor para batir al fortalecido Señor de los Brujos antes de que sus legiones arrollen la retaguardia del Rey, ganando el título de Campeones.",
+  "fuente": {
+   "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+   "paginas": "30-31"
+  }
+ }
+}

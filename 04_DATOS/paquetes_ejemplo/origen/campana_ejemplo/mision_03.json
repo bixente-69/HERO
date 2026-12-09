@@ -1,0 +1,1172 @@
+{
+  "formato": "deshero_mision",
+  "version": 1,
+  "sistema": "deshero",
+  "id": "mision_03",
+  "titulo": null,
+  "orden": 3,
+  "de": 3,
+  "campana_id": "campana_ejemplo",
+  "peticion": {
+    "tipo": "jefe",
+    "heroes": [
+      "brynn",
+      "kehli"
+    ],
+    "dificultad": "dificil",
+    "tema": "mixto",
+    "semilla": 48717,
+    "jefe": "wardoz",
+    "protagonista": "brynn",
+    "arrastra": [
+      "pocion_fuerza_gelida_horror",
+      "pista_2"
+    ],
+    "mapa": "distribuido",
+    "estilo": "oficial"
+  },
+  "quest": {
+    "id": "mision_03",
+    "title": "",
+    "rock": [
+      "B2:E2",
+      "B3:E3",
+      "B4:E4",
+      "F2:I2",
+      "F3:I3",
+      "F4:I4",
+      "O2:Q2",
+      "O3:Q3",
+      "O4:Q4",
+      "O5:Q5",
+      "O6:Q6",
+      "R2:U2",
+      "R3:U3",
+      "R4:U4",
+      "R5:U5",
+      "B5:E5",
+      "B6:E6",
+      "B7:E7",
+      "B8:E8",
+      "B9:E9",
+      "K8:P8",
+      "K9:P9",
+      "K10:P10",
+      "K11:P11",
+      "K12:P12",
+      "F11:G11",
+      "F12:G12",
+      "F13:G13",
+      "H11:I11",
+      "H12:I12",
+      "H13:I13",
+      "R11:U11",
+      "R12:U12",
+      "R13:U13",
+      "S14:U14",
+      "J14:L14",
+      "J15:L15",
+      "J16:L16",
+      "J17:L17",
+      "J18:L18",
+      "S15:U15",
+      "S16:U16",
+      "S17:U17",
+      "S18:U18",
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "E1",
+      "F1",
+      "G1",
+      "H1",
+      "I1",
+      "J1",
+      "K1",
+      "L1",
+      "M1",
+      "N1",
+      "O1",
+      "P1",
+      "Q1",
+      "R1",
+      "S1",
+      "T1",
+      "U1",
+      "A2",
+      "M2",
+      "N2",
+      "A3",
+      "N3",
+      "A4",
+      "N4",
+      "A5",
+      "N5",
+      "A6",
+      "A7",
+      "A8",
+      "A9",
+      "A10",
+      "B10",
+      "C10",
+      "A11",
+      "Q11",
+      "A12",
+      "Q12",
+      "A13",
+      "N13",
+      "O13",
+      "P13",
+      "Q13",
+      "A14",
+      "N14",
+      "A15",
+      "N15",
+      "A16",
+      "N16",
+      "A17",
+      "N17",
+      "Z17",
+      "A18",
+      "N18",
+      "Z18",
+      "A19",
+      "B19",
+      "C19",
+      "D19",
+      "P19",
+      "Q19",
+      "R19",
+      "S19",
+      "T19",
+      "U19",
+      "V19",
+      "W19",
+      "X19",
+      "Y19",
+      "Z19"
+    ],
+    "doors": [
+      {
+        "at": "R7",
+        "edge": "W",
+        "type": "open"
+      },
+      {
+        "at": "Y2",
+        "edge": "E",
+        "type": "open"
+      },
+      {
+        "at": "D11",
+        "edge": "N",
+        "type": "open"
+      },
+      {
+        "at": "Y16",
+        "edge": "E",
+        "type": "open"
+      },
+      {
+        "at": "H18",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "L3",
+        "edge": "E",
+        "type": "open"
+      },
+      {
+        "at": "O18",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "Y11",
+        "edge": "E",
+        "type": "closed"
+      },
+      {
+        "at": "E18",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "Y7",
+        "edge": "E",
+        "type": "open"
+      },
+      {
+        "at": "I9",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "F16",
+        "edge": "W",
+        "type": "secret"
+      },
+      {
+        "at": "E14",
+        "edge": "E",
+        "type": "secret"
+      },
+      {
+        "at": "I8",
+        "edge": "E",
+        "type": "open"
+      },
+      {
+        "at": "V6",
+        "edge": "W",
+        "type": "secret"
+      }
+    ],
+    "stairs": {
+      "at": "F8",
+      "w": 2,
+      "h": 2
+    },
+    "furniture": [
+      {
+        "kind": "biblioteca",
+        "at": "W6",
+        "w": 3,
+        "h": 1
+      },
+      {
+        "kind": "cofre",
+        "at": "U9",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "kind": "cofre",
+        "at": "Q14",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "kind": "cofre",
+        "at": "B15",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "kind": "estante_armas",
+        "at": "V2",
+        "w": 3,
+        "h": 1
+      }
+    ],
+    "traps": [
+      {
+        "kind": "lanza",
+        "at": "V15"
+      },
+      {
+        "kind": "bloque",
+        "at": "Z5"
+      },
+      {
+        "kind": "bloque",
+        "at": "W10"
+      }
+    ],
+    "blocked": [],
+    "double_blocked": [],
+    "monsters": [
+      {
+        "kind": "guerrero_terror",
+        "at": "V9"
+      },
+      {
+        "kind": "guerrero_terror",
+        "at": "Y9"
+      },
+      {
+        "kind": "goblin",
+        "at": "S9"
+      },
+      {
+        "kind": "goblin",
+        "at": "U7"
+      },
+      {
+        "kind": "orco",
+        "at": "R16"
+      },
+      {
+        "kind": "goblin",
+        "at": "O14"
+      },
+      {
+        "kind": "abominacion",
+        "at": "R18"
+      },
+      {
+        "kind": "abominacion",
+        "at": "P16"
+      },
+      {
+        "kind": "zombi",
+        "at": "B17"
+      },
+      {
+        "kind": "zombi",
+        "at": "D15"
+      },
+      {
+        "kind": "esqueleto",
+        "at": "F15"
+      },
+      {
+        "kind": "orco",
+        "at": "I14"
+      },
+      {
+        "kind": "momia",
+        "at": "F18"
+      },
+      {
+        "kind": "guerrero_terror",
+        "at": "V18"
+      },
+      {
+        "kind": "orco",
+        "at": "W15"
+      },
+      {
+        "kind": "wardoz",
+        "at": "V14"
+      },
+      {
+        "kind": "esqueleto",
+        "at": "J6"
+      },
+      {
+        "kind": "orco",
+        "at": "J2"
+      },
+      {
+        "kind": "orco",
+        "at": "V5"
+      },
+      {
+        "kind": "orco",
+        "at": "Y5"
+      },
+      {
+        "kind": "esqueleto",
+        "at": "W3"
+      },
+      {
+        "kind": "goblin",
+        "at": "Z9"
+      },
+      {
+        "kind": "abominacion",
+        "at": "Z14"
+      },
+      {
+        "kind": "goblin",
+        "at": "J19"
+      },
+      {
+        "kind": "guerrero_terror",
+        "at": "W1"
+      }
+    ],
+    "markers": [
+      {
+        "letter": "A",
+        "at": "J6"
+      },
+      {
+        "letter": "B",
+        "at": "F15"
+      },
+      {
+        "letter": "C",
+        "at": "B15"
+      },
+      {
+        "letter": "D",
+        "at": "S9"
+      },
+      {
+        "letter": "E",
+        "at": "B17"
+      },
+      {
+        "letter": "F",
+        "at": "J19"
+      },
+      {
+        "letter": "G",
+        "at": "U9"
+      },
+      {
+        "letter": "H",
+        "at": "V9"
+      },
+      {
+        "letter": "I",
+        "at": "Q14"
+      },
+      {
+        "letter": "J",
+        "at": "R16"
+      },
+      {
+        "letter": "K",
+        "at": "V5"
+      },
+      {
+        "letter": "L",
+        "at": "Z9"
+      },
+      {
+        "letter": "M",
+        "at": "V14"
+      },
+      {
+        "letter": "N",
+        "at": "V18"
+      },
+      {
+        "letter": "O",
+        "at": "W1"
+      },
+      {
+        "letter": "P",
+        "at": "Z14"
+      }
+    ],
+    "texts": []
+  },
+  "plan": {
+    "objetivo": {
+      "tipo": "matar_jefe",
+      "donde": "V14",
+      "descripcion": "Encontrar y derrotar a Wardoz."
+    },
+    "salas": [
+      {
+        "id": "S3",
+        "rol": "combate",
+        "puertas": [
+          "L3"
+        ]
+      },
+      {
+        "id": "S6",
+        "rol": "combate",
+        "puertas": [
+          "Y2"
+        ]
+      },
+      {
+        "id": "S8",
+        "rol": "inicio",
+        "puertas": [
+          "I9",
+          "I8"
+        ]
+      },
+      {
+        "id": "S9",
+        "rol": "especial",
+        "puertas": [
+          "R7",
+          "V6"
+        ]
+      },
+      {
+        "id": "S10",
+        "rol": "combate",
+        "puertas": [
+          "Y7",
+          "V6"
+        ]
+      },
+      {
+        "id": "S12",
+        "rol": "vacia",
+        "puertas": [
+          "D11",
+          "E14"
+        ]
+      },
+      {
+        "id": "S16",
+        "rol": "jefe",
+        "puertas": [
+          "Y11"
+        ]
+      },
+      {
+        "id": "S17",
+        "rol": "combate",
+        "puertas": [
+          "H18",
+          "F16",
+          "E14"
+        ]
+      },
+      {
+        "id": "S19",
+        "rol": "combate",
+        "puertas": [
+          "O18"
+        ]
+      },
+      {
+        "id": "S20",
+        "rol": "combate",
+        "puertas": [
+          "E18",
+          "F16"
+        ]
+      },
+      {
+        "id": "S22",
+        "rol": "combate",
+        "puertas": [
+          "Y16"
+        ]
+      }
+    ],
+    "zonas": [
+      {
+        "at": "J6",
+        "sala": "S3",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "esqueleto",
+            "orco"
+          ]
+        },
+        "letra": "A"
+      },
+      {
+        "at": "F15",
+        "sala": "S17",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "esqueleto",
+            "orco",
+            "momia"
+          ]
+        },
+        "letra": "B"
+      },
+      {
+        "at": "B15",
+        "sala": "S20",
+        "clase": "tesoro",
+        "contenido": {
+          "oro": 130,
+          "trampa": false
+        },
+        "letra": "C"
+      },
+      {
+        "at": "S9",
+        "sala": "S9",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "goblin",
+            "goblin"
+          ]
+        },
+        "letra": "D"
+      },
+      {
+        "at": "B17",
+        "sala": "S20",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "zombi",
+            "zombi"
+          ]
+        },
+        "letra": "E"
+      },
+      {
+        "at": "J19",
+        "sala": "pasillo",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "goblin"
+          ]
+        },
+        "letra": "F"
+      },
+      {
+        "at": "U9",
+        "sala": "S9",
+        "clase": "tesoro",
+        "contenido": {
+          "oro": 140,
+          "trampa": false
+        },
+        "letra": "G"
+      },
+      {
+        "at": "V9",
+        "sala": "S10",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "guerrero_terror",
+            "guerrero_terror"
+          ]
+        },
+        "letra": "H"
+      },
+      {
+        "at": "Q14",
+        "sala": "S19",
+        "clase": "tesoro",
+        "contenido": {
+          "oro": 40,
+          "trampa": false
+        },
+        "letra": "I"
+      },
+      {
+        "at": "R16",
+        "sala": "S19",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "orco",
+            "goblin",
+            "abominacion",
+            "abominacion"
+          ]
+        },
+        "letra": "J"
+      },
+      {
+        "at": "V5",
+        "sala": "S6",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "orco",
+            "orco",
+            "esqueleto"
+          ]
+        },
+        "letra": "K"
+      },
+      {
+        "at": "Z9",
+        "sala": "pasillo",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "goblin"
+          ]
+        },
+        "letra": "L"
+      },
+      {
+        "at": "V14",
+        "sala": "S16",
+        "clase": "jefe",
+        "contenido": {
+          "id": "wardoz"
+        },
+        "letra": "M"
+      },
+      {
+        "at": "V18",
+        "sala": "S22",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "guerrero_terror",
+            "orco"
+          ]
+        },
+        "letra": "N"
+      },
+      {
+        "at": "W1",
+        "sala": "pasillo",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "guerrero_terror"
+          ]
+        },
+        "letra": "O"
+      },
+      {
+        "at": "Z14",
+        "sala": "pasillo",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "abominacion"
+          ]
+        },
+        "letra": "P"
+      }
+    ],
+    "enemigos": [
+      {
+        "id": "abominacion",
+        "cantidad": 3,
+        "coste_unidad": 7,
+        "stats": {
+          "movimiento": 6,
+          "ataque": 3,
+          "defensa": 3,
+          "cuerpo": 2,
+          "mente": 3
+        },
+        "zonas": [
+          "J",
+          "P"
+        ]
+      },
+      {
+        "id": "esqueleto",
+        "cantidad": 3,
+        "coste_unidad": 5,
+        "stats": {
+          "movimiento": 6,
+          "ataque": 2,
+          "defensa": 2,
+          "cuerpo": 1,
+          "mente": 0
+        },
+        "zonas": [
+          "A",
+          "B",
+          "K"
+        ]
+      },
+      {
+        "id": "goblin",
+        "cantidad": 5,
+        "coste_unidad": 4,
+        "stats": {
+          "movimiento": 10,
+          "ataque": 2,
+          "defensa": 1,
+          "cuerpo": 1,
+          "mente": 1
+        },
+        "zonas": [
+          "D",
+          "F",
+          "J",
+          "L"
+        ]
+      },
+      {
+        "id": "guerrero_terror",
+        "cantidad": 4,
+        "coste_unidad": 8,
+        "stats": {
+          "movimiento": 7,
+          "ataque": 4,
+          "defensa": 4,
+          "cuerpo": 3,
+          "mente": 3
+        },
+        "zonas": [
+          "H",
+          "N",
+          "O"
+        ]
+      },
+      {
+        "id": "momia",
+        "cantidad": 1,
+        "coste_unidad": 8,
+        "stats": {
+          "movimiento": 4,
+          "ataque": 3,
+          "defensa": 4,
+          "cuerpo": 2,
+          "mente": 0
+        },
+        "zonas": [
+          "B"
+        ]
+      },
+      {
+        "id": "orco",
+        "cantidad": 6,
+        "coste_unidad": 6,
+        "stats": {
+          "movimiento": 8,
+          "ataque": 3,
+          "defensa": 2,
+          "cuerpo": 1,
+          "mente": 2
+        },
+        "zonas": [
+          "A",
+          "B",
+          "J",
+          "K",
+          "N"
+        ]
+      },
+      {
+        "id": "zombi",
+        "cantidad": 2,
+        "coste_unidad": 6,
+        "stats": {
+          "movimiento": 5,
+          "ataque": 2,
+          "defensa": 3,
+          "cuerpo": 1,
+          "mente": 0
+        },
+        "zonas": [
+          "E"
+        ]
+      }
+    ],
+    "presupuesto": {
+      "limite": 146,
+      "usado": 144,
+      "formula": "ver datos/distribucion.json y datos/presupuesto.json",
+      "progreso": 1.0,
+      "limite_base": 85,
+      "objetivo_monstruos": 24,
+      "coste_medio_reserva": 6.1,
+      "coste_max_unidad": 10.0
+    },
+    "inicio": {
+      "modo": "escalera",
+      "at": "F8"
+    },
+    "pnj": null,
+    "jefe": {
+      "id": "wardoz",
+      "figura": "zombi",
+      "at": "V14",
+      "stats": {
+        "movimiento": 5,
+        "ataque": 3,
+        "defensa": 5,
+        "cuerpo": 5,
+        "mente": 2
+      },
+      "stats_origen": "disenada"
+    },
+    "monstruo_errante": {
+      "id": "goblin"
+    },
+    "puertas_secretas": [
+      "F16",
+      "E14",
+      "V6"
+    ],
+    "recompensa": {
+      "oro": 240,
+      "objetos": [
+        "pocion_fuerza_gelida_horror",
+        "pista_2"
+      ],
+      "arrastra": []
+    },
+    "examinar_mueble": [
+      {
+        "mueble": "biblioteca",
+        "at": "W6",
+        "carta": "carta_mob_biblioteca_1"
+      },
+      {
+        "mueble": "estante_armas",
+        "at": "V2",
+        "carta": "carta_mob_armeria_1"
+      }
+    ],
+    "leyenda": {
+      "heroe": "brynn",
+      "habilidad": "Hoja del Destino",
+      "momento": "A"
+    },
+    "mecanicas_tags": [
+      "jefe_final"
+    ],
+    "patrones": [
+      "cripta_m10_la_cripta_de_la_oscuridad_perpetua",
+      "despertar_m10_el_poder_de_la_sincroforma",
+      "forthyn_m5_el_consejo_de_los_barones",
+      "horda_m09_la_fortaleza_del_senor_de_los_ogros",
+      "horror_m09_el_corazon_de_hielo"
+    ],
+    "topologia": {
+      "rocas_pasillo": [
+        "A1",
+        "B1",
+        "C1",
+        "D1",
+        "E1",
+        "F1",
+        "G1",
+        "H1",
+        "I1",
+        "J1",
+        "K1",
+        "L1",
+        "M1",
+        "N1",
+        "O1",
+        "P1",
+        "Q1",
+        "R1",
+        "S1",
+        "T1",
+        "U1",
+        "A2",
+        "M2",
+        "N2",
+        "A3",
+        "N3",
+        "A4",
+        "N4",
+        "A5",
+        "N5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "A10",
+        "B10",
+        "C10",
+        "A11",
+        "Q11",
+        "A12",
+        "Q12",
+        "A13",
+        "N13",
+        "O13",
+        "P13",
+        "Q13",
+        "A14",
+        "N14",
+        "A15",
+        "N15",
+        "A16",
+        "N16",
+        "A17",
+        "N17",
+        "Z17",
+        "A18",
+        "N18",
+        "Z18",
+        "A19",
+        "B19",
+        "C19",
+        "D19",
+        "P19",
+        "Q19",
+        "R19",
+        "S19",
+        "T19",
+        "U19",
+        "V19",
+        "W19",
+        "X19",
+        "Y19",
+        "Z19"
+      ],
+      "rocas_rodeo": [],
+      "zonas_selladas": [
+        [
+          "A1",
+          "B1",
+          "C1",
+          "D1",
+          "E1",
+          "F1",
+          "G1",
+          "H1",
+          "I1",
+          "J1",
+          "K1",
+          "L1",
+          "M1",
+          "N1",
+          "O1",
+          "P1",
+          "Q1",
+          "R1",
+          "S1",
+          "T1",
+          "U1",
+          "A2",
+          "M2",
+          "N2",
+          "A3",
+          "N3",
+          "A4",
+          "N4",
+          "A5",
+          "N5",
+          "A6",
+          "A7",
+          "A8",
+          "A9",
+          "A10",
+          "B10",
+          "C10",
+          "A11",
+          "A12",
+          "A13",
+          "A14",
+          "A15",
+          "A16",
+          "A17",
+          "A18",
+          "A19",
+          "B19",
+          "C19",
+          "D19"
+        ],
+        [
+          "Q11",
+          "Q12",
+          "N13",
+          "O13",
+          "P13",
+          "Q13",
+          "N14",
+          "N15",
+          "N16",
+          "N17",
+          "N18"
+        ],
+        [
+          "Z17",
+          "Z18",
+          "P19",
+          "Q19",
+          "R19",
+          "S19",
+          "T19",
+          "U19",
+          "V19",
+          "W19",
+          "X19",
+          "Y19",
+          "Z19"
+        ]
+      ],
+      "sellado_pct": 49.32,
+      "salas_puente": [],
+      "puertas_repetidas_excepcion": 1,
+      "puertas_entre_salas": 3,
+      "rodeo": 1.0
+    },
+    "distribucion": {
+      "salas": {
+        "min": 9,
+        "max": 13
+      },
+      "contiguas": 2,
+      "rocas_max": 2,
+      "desvio_min": 1.1,
+      "densidad_puertas": 0.4,
+      "patrullas": {
+        "min": 2,
+        "max": 4
+      },
+      "trampas_pasillo": {
+        "min": 1,
+        "max": 2
+      },
+      "muebles_extra": 3,
+      "sellado_pasillo": {
+        "pct_min": 1.621621,
+        "pct_max": 62.162162
+      },
+      "monstruos": {
+        "por_4_heroes": 28,
+        "variacion_pct": 15
+      },
+      "puertas_secretas": {
+        "pct_min": 0.0,
+        "pct_max": 25.0
+      },
+      "reparto_enemigos": {
+        "concentracion": 0.2
+      },
+      "estilo": "oficial",
+      "roles": {
+        "vacia": 0.1,
+        "mobiliario": 0.1,
+        "especial": 0.1
+      },
+      "ocupacion_max_sala": 0.35,
+      "salas_usadas": 11,
+      "puertas_secretas_pct_sorteado": 21.370426,
+      "sellado_objetivo_pct": 48.18,
+      "sellado_alcanzado_pct": 49.32
+    }
+  },
+  "texto": {
+    "historia": null,
+    "pergamino": null,
+    "notas": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "D": null,
+      "E": null,
+      "F": null,
+      "G": null,
+      "H": null,
+      "I": null,
+      "J": null,
+      "K": null,
+      "L": null,
+      "M": null,
+      "N": null,
+      "O": null,
+      "P": null
+    },
+    "reglas_especiales": null,
+    "cierre": null
+  },
+  "avisos": [
+    "ficha de jefe disenada: wardoz",
+    "mueble biblioteca: colocacion no declarada; se infiere 'pared'",
+    "mueble cofre: colocacion no declarada; se infiere 'centro'",
+    "mueble cofre: colocacion no declarada; se infiere 'centro'",
+    "mueble cofre: colocacion no declarada; se infiere 'centro'",
+    "mueble estante_armas: colocacion no declarada; se infiere 'pared'"
+  ],
+  "procedencia": {
+    "catalogos": {
+      "enemigos": 7,
+      "equipo": 4,
+      "hechizos": 5,
+      "historias": 3,
+      "mobiliario_tesoros_elementos": 9,
+      "personajes": 6,
+      "trampas": 5
+    },
+    "generado": "2026-11-07",
+    "motor": 2
+  }
+}

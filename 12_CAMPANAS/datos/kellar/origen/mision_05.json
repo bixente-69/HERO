@@ -1,0 +1,503 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_05",
+ "titulo": "El Panteón de los Reyes Enanos",
+ "orden": 5,
+ "de": 10,
+ "campana_id": "kellar",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "muy_dificil",
+  "tema": "mixto",
+  "semilla": 8005,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 05",
+   "enemigos": [
+    "esqueleto",
+    "goblin",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "biblioteca",
+    "cofre",
+    "mapa_piedra_grin_parte_2",
+    "mesa",
+    "tumba"
+   ],
+   "trampas": [],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 0,
+    "max": 0
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 4
+    },
+    {
+     "id": "goblin",
+     "cantidad": 3
+    },
+    {
+     "id": "zombi",
+     "cantidad": 1
+    }
+   ],
+   "muebles": [
+    "biblioteca",
+    "cofre",
+    "mapa_piedra_grin_parte_2",
+    "mesa",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "abominacion"
+  },
+  "expansion": "torre_de_kellar"
+ },
+ "quest": {
+  "id": "mision_05",
+  "title": "El Panteón de los Reyes Enanos",
+  "rock": [
+   "A1:W1",
+   "A2:Y4",
+   "A5:A7",
+   "J5:Y6",
+   "K7:P7",
+   "R7:Y9",
+   "F10:J10",
+   "S10:X10",
+   "B11:I11",
+   "R11:Y13",
+   "A12:I13",
+   "K13",
+   "P13",
+   "A14:L18",
+   "O14:Y18",
+   "A19:K19"
+  ],
+  "doors": [
+   {
+    "at": "J8",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "F7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Q8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "D10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Q12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "N13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Y1",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "A10",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "cofre",
+    "at": "C5"
+   },
+   {
+    "kind": "biblioteca",
+    "at": "F5",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "mesa",
+    "at": "F8",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "tumba",
+    "at": "M9",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mapa_piedra_grin_parte_2",
+    "at": "C6"
+   }
+  ],
+  "traps": [],
+  "blocked": [
+   "X1",
+   "J7",
+   "Q7",
+   "A8",
+   "J9",
+   "Q9",
+   "E10",
+   "R10",
+   "Y10",
+   "A11",
+   "J11",
+   "Q11",
+   "J13",
+   "L13",
+   "O13",
+   "Q13",
+   "L19"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "goblin",
+    "at": "C7"
+   },
+   {
+    "kind": "goblin",
+    "at": "D8"
+   },
+   {
+    "kind": "zombi",
+    "at": "J8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "J12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q12"
+   },
+   {
+    "kind": "goblin",
+    "at": "A10"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "C",
+    "at": "C6"
+   },
+   {
+    "letter": "B",
+    "at": "K10"
+   },
+   {
+    "letter": "A",
+    "at": "Y19"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Recuperar la segunda pieza del mapa de piedra de Grin entre los sepulcros reales y huir por la salida de madera antes de que la partida de guerra os alcance.",
+   "donde": "C6",
+   "transporte": {
+    "pieza": "mapa_piedra_grin_parte_2",
+    "cantidad": 1,
+    "destino": "escalera",
+    "dados_movimiento": 2,
+    "nombre": "la segunda losa del mapa de Grin",
+    "gasta_accion": true
+   }
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "Y1",
+   "borde": "N"
+  },
+  "zonas": [
+   {
+    "letra": "C",
+    "at": "C6",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El cofre de la cámara occidental alberga el segundo fragmento del Mapa de Piedra de Grin."
+    },
+    "sala": "S7"
+   },
+   {
+    "letra": "B",
+    "at": "K10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al abrir cualquiera de las puertas con esqueletos del panteón central, todos los demás accesos de la sala ceden al unísono. "
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "A",
+    "at": "Y19",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al doblar el corredor sur, el eco de pisadas anuncia una partida de guerra tras vuestros pasos: en cada turno de Zargon entran por la puerta de hierro tantos monstruos como marque un dado rojo."
+    }
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 4
+   },
+   {
+    "id": "goblin",
+    "cantidad": 3
+   },
+   {
+    "id": "zombi",
+    "cantidad": 1
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "invocacion_continua",
+   "emboscada",
+   "coleccion_de_piezas"
+  ],
+  "salida": {
+   "at": "A10",
+   "borde": "W"
+  },
+  "momentos": [
+   {
+    "id": "m05_partida_de_guerra",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "Y19",
+      "X19",
+      "W19",
+      "V19",
+      "U19",
+      "T19",
+      "S19",
+      "R19",
+      "Q19",
+      "P19",
+      "O19",
+      "N19",
+      "M19"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Una partida de guerra os persigue!",
+    "texto": "Un estruendo de botas y escudos retumba en la galería a vuestras espaldas. Una nutrida horda enemiga acaba de cruzar la puerta de hierro tras vosotros. ¡No hay tiempo que perder!",
+    "mesa": null,
+    "imagen": "escena.kellar.guerra",
+    "efectos": []
+   },
+   {
+    "id": "m05_oleada_zargon",
+    "cuando": {
+     "tipo": "turno_zargon",
+     "tras": "m05_partida_de_guerra"
+    },
+    "repite": true,
+    "titulo": "Llegan perseguidores",
+    "texto": "Nuevas pisadas retumban tras la puerta de hierro. En cada avance enemigo irrumpirá otro grupo de orcos por la entrada.",
+    "mesa": null,
+    "imagen": null,
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "orco",
+      "cantidad": "1d6",
+      "en": "Y1",
+      "tope": 8
+     }
+    ]
+   },
+   {
+    "id": "m05_tumba_central",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "M9",
+      "N9",
+      "N13"
+     ]
+    },
+    "repite": false,
+    "titulo": "El mausoleo de los monarcas",
+    "texto": "En el corazón del panteón reposa una gran tumba real rodeada de cinco puertas cerradas. El aire frío huele a incienso antiguo y piedra sellada.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   },
+   {
+    "id": "m05_panteon_abierto",
+    "cuando": {
+     "tipo": "puerta",
+     "cualquiera_de": [
+      {
+       "at": "Q8",
+       "borde": "W"
+      },
+      {
+       "at": "Q10",
+       "borde": "W"
+      },
+      {
+       "at": "K12",
+       "borde": "W"
+      },
+      {
+       "at": "Q12",
+       "borde": "W"
+      }
+     ]
+    },
+    "repite": false,
+    "titulo": "Los sellos del panteón ceden",
+    "texto": "Al abrir el primer nicho, todas las puertas alrededor del sepulcro se abren a la vez con un chasquido grave. Los restos coronados de cuatro reyes enanos os observan desde la penumbra.",
+    "mesa": "En el libro los esqueletos reales mueven 6, atacan con 3, defienden con 4, tienen 2 puntos de cuerpo y no atacan hasta que dañáis a uno. La app los maneja como esqueletos normales.",
+    "imagen": "escena.kellar.alarma",
+    "efectos": [
+     {
+      "tipo": "abrir_puertas",
+      "puertas": [
+       {
+        "at": "K8",
+        "borde": "W"
+       },
+       {
+        "at": "K12",
+        "borde": "W"
+       },
+       {
+        "at": "Q8",
+        "borde": "W"
+       },
+       {
+        "at": "Q10",
+        "borde": "W"
+       },
+       {
+        "at": "Q12",
+        "borde": "W"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m05_mapa_parte_2",
+    "cuando": {
+     "tipo": "coger_pieza",
+     "pieza": "mapa_piedra_grin_parte_2"
+    },
+    "repite": false,
+    "titulo": "Segunda pieza de Grin",
+    "texto": "Entre viejos emblemas reales en el interior del cofre recogéis la segunda losa tallada del mapa secreto. ¡Ahora corred hacia la puerta de salida!",
+    "mesa": "Llevad la segunda losa hasta la salida.",
+    "imagen": "escena.kellar.mapa",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.kellar.m05",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "abominacion"
+  }
+ },
+ "texto": {
+  "historia": "La compañía desciende al solemne mausoleo donde reposan el rey Belorn y sus descendientes. Pero apenas doblan la primera galería, el estruendo de una numerosa columna enemiga resuena a sus espaldas: deberán rescatar la segunda pieza del mapa a contrarreloj.",
+  "pergamino": "Muchos grandes monarcas tuvieron los enanos. El rey Belorn alzó la Gran Ciudadela y fue honrado con este suntuoso panteón, donde cada sucesor reposa junto a los suyos. Nadie podrá dudar jamás del coraje de nuestro pueblo. Encontrad otra sección del Mapa de Piedra de Grin y escapad por la puerta de salida de madera.",
+  "notas": {
+   "A": "Al doblar el corredor sur, el eco de pisadas anuncia una partida de guerra tras vuestros pasos: en cada turno de Zargon entran por la puerta de hierro tantos monstruos como marque un dado rojo.",
+   "B": "Al abrir cualquiera de las puertas con esqueletos del panteón central, todos los demás accesos de la sala ceden al unísono. El zombi actúa de inmediato, pero los cuatro esqueletos reales permanecen quietos hasta que uno reciba un ataque; si despiertan, mueven seis casillas, atacan con tres dados, defienden con cuatro y tienen dos puntos corporales.",
+   "C": "El cofre de la cámara occidental alberga el segundo fragmento del Mapa de Piedra de Grin."
+  },
+  "reglas_especiales": "Una partida de guerra envía refuerzos continuos desde la puerta de entrada tras doblar la esquina sur, y las puertas del mausoleo real se abren todas simultáneamente al abrir la primera hornacina.",
+  "cierre": "Con la segunda losa en vuestro poder y los ecos de la partida de guerra perdiéndose tras el dintel de madera, los cuatro héroes ponen rumbo hacia la Gran Ciudadela."
+ },
+ "avisos": [
+  "Los refuerzos de la partida de guerra (nota A) aparecen automáticamente como orcos desde la entrada Y1 usando la tirada de un dado rojo por turno.",
+  "Los cuatro esqueletos de los reyes enanos (nota B) tienen en el libro Movimiento 6, Ataque 3, Defensa 4, Cuerpo 2 y Mente 0, y no atacan salvo que sean atacados; la app los gestiona como esqueletos normales salvo ajuste manual en la mesa.",
+  "entradas sin miniatura (clave miniatura omitida): mapa_piedra_grin_parte_2"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "kellar_m05_el_panteon_de_los_reyes_enanos",
+  "resumen": "Huida a contrarreloj por el Panteón Real acosados por una partida de guerra constante, mientras los cuatro reyes esqueléticos aguardan en sus sepulcros y el cofre guarda la segunda losa.",
+  "fuente": {
+   "pdf": "03.1 - La Torre De Kellar - Libro de Misiones.pdf",
+   "paginas": "17"
+  }
+ }
+}

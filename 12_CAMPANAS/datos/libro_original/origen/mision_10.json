@@ -1,0 +1,2167 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_10",
+ "titulo": "El Castillo Misterioso",
+ "orden": 10,
+ "de": 14,
+ "campana_id": "libro_original",
+ "peticion": {
+  "tipo": "limpieza",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8010,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 10",
+   "enemigos": [
+    "esqueleto",
+    "goblin",
+    "guerrero_terror",
+    "momia",
+    "orco",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [],
+   "trampas": [],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 0,
+    "max": 0
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 4
+    },
+    {
+     "id": "goblin",
+     "cantidad": 4
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 3
+    },
+    {
+     "id": "momia",
+     "cantidad": 2
+    },
+    {
+     "id": "orco",
+     "cantidad": 5
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [],
+   "recompensa_oro": 0,
+   "monstruo_errante": "fantasma_de_ollar"
+  }
+ },
+ "quest": {
+  "id": "mision_10",
+  "title": "El Castillo Misterioso",
+  "rock": [
+   "A1:Z1",
+   "A2:I4",
+   "M2:N6",
+   "R2:U5",
+   "Z2:Z5",
+   "A5:A9",
+   "F5:I6",
+   "R6:Z6",
+   "F7:Z7",
+   "F8:J9",
+   "Q8:Z10",
+   "A10:J10",
+   "A11:E13",
+   "H11:J12",
+   "Q11:U12",
+   "Z11:Z14",
+   "H13:U13",
+   "A14:I14",
+   "M14:N18",
+   "S14:U14",
+   "A15:A18",
+   "F15:I18",
+   "S15:Z18",
+   "A19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "J3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "W6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "H12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "E15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "W15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S17",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "B17",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [],
+  "traps": [],
+  "blocked": [],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "esqueleto",
+    "at": "K2"
+   },
+   {
+    "kind": "orco",
+    "at": "W2"
+   },
+   {
+    "kind": "orco",
+    "at": "V3"
+   },
+   {
+    "kind": "zombi",
+    "at": "K4"
+   },
+   {
+    "kind": "orco",
+    "at": "Y4"
+   },
+   {
+    "kind": "zombi",
+    "at": "J5"
+   },
+   {
+    "kind": "orco",
+    "at": "D6"
+   },
+   {
+    "kind": "orco",
+    "at": "C7"
+   },
+   {
+    "kind": "goblin",
+    "at": "N9"
+   },
+   {
+    "kind": "goblin",
+    "at": "M10"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "F11"
+   },
+   {
+    "kind": "goblin",
+    "at": "L11"
+   },
+   {
+    "kind": "goblin",
+    "at": "N12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "W12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Y13"
+   },
+   {
+    "kind": "momia",
+    "at": "Q14"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "P16"
+   },
+   {
+    "kind": "momia",
+    "at": "K17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "O17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "3",
+    "at": "J3"
+   },
+   {
+    "letter": "8",
+    "at": "Q3"
+   },
+   {
+    "letter": "B",
+    "at": "P5"
+   },
+   {
+    "letter": "11",
+    "at": "W5"
+   },
+   {
+    "letter": "4",
+    "at": "E7"
+   },
+   {
+    "letter": "7",
+    "at": "P10"
+   },
+   {
+    "letter": "5",
+    "at": "G12"
+   },
+   {
+    "letter": "A",
+    "at": "X12"
+   },
+   {
+    "letter": "2/12",
+    "at": "E15"
+   },
+   {
+    "letter": "6",
+    "at": "J16"
+   },
+   {
+    "letter": "9",
+    "at": "R17"
+   }
+  ],
+  "texts": [
+   {
+    "text": "",
+    "at": "O5"
+   },
+   {
+    "text": "",
+    "at": "W14"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "limpiar",
+   "descripcion": "Derrotar a todos los monstruos o lograr que todos los héroes regresen a la escalera tras encontrar la mina de oro."
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "B17"
+  },
+  "zonas": [
+   {
+    "letra": "3",
+    "at": "J3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casilla de teletransporte activada cuando un aventurero o monstruo obtiene un 3 en su tirada de 2 dados rojos al franquear un umbral."
+    },
+    "sala": "S3"
+   },
+   {
+    "letra": "8",
+    "at": "Q3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casilla de teletransporte a la que arriba quien sume 8 en los dados rojos tras franquear una puerta."
+    },
+    "sala": "S4"
+   },
+   {
+    "letra": "B",
+    "at": "P5",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Aquí se ubica el acceso a la veta áurea de Ollar. "
+    },
+    "sala": "S4"
+   },
+   {
+    "letra": "11",
+    "at": "W5",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casilla de teletransporte donde aterriza quien obtenga un 11 en su tirada de 2 dados rojos al traspasar una puerta."
+    },
+    "sala": "S6"
+   },
+   {
+    "letra": "4",
+    "at": "E7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casilla de teletransporte correspondiente al resultado de 4 al atravesar cualquier puerta de la fortaleza."
+    },
+    "sala": "S7"
+   },
+   {
+    "letra": "7",
+    "at": "P10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casilla de destino vinculada a la puntuación de 7 obtenida en los 2 dados rojos al atravesar un umbral."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "5",
+    "at": "G12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casilla de destino para quien obtenga un resultado de 5 en la tirada de 2 dados rojos tras cruzar una puerta."
+    },
+    "sala": "S13"
+   },
+   {
+    "letra": "A",
+    "at": "X12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En esta estancia montan guardia dos Guerreros del Terror. "
+    },
+    "sala": "S16"
+   },
+   {
+    "letra": "2/12",
+    "at": "E15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casilla de teletransporte vinculada a la tirada combinada de 2 o 12 en los dados rojos al cruzar una puerta. "
+    },
+    "sala": "S20"
+   },
+   {
+    "letra": "6",
+    "at": "J16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casilla de teletransporte asignada al valor de 6 en la tirada de 2 dados rojos al cruzar una puerta."
+    },
+    "sala": "S18"
+   },
+   {
+    "letra": "9",
+    "at": "R17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Casilla de teletransporte asignada al resultado de 9 en los 2 dados rojos al cruzar un acceso."
+    },
+    "sala": "S19"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 4
+   },
+   {
+    "id": "goblin",
+    "cantidad": 4
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 3
+   },
+   {
+    "id": "momia",
+    "cantidad": 2
+   },
+   {
+    "id": "orco",
+    "cantidad": 5
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [
+    "anillo_retorno"
+   ],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "teletransporte_por_puertas",
+   "ilusion_o_botin_falso"
+  ],
+  "momentos": [
+   {
+    "id": "m10_primera_puerta",
+    "cuando": {
+     "tipo": "puerta",
+     "cualquiera_de": [
+      {
+       "at": "J3",
+       "borde": "W"
+      },
+      {
+       "at": "R3",
+       "borde": "W"
+      },
+      {
+       "at": "W6",
+       "borde": "N"
+      },
+      {
+       "at": "F7",
+       "borde": "W"
+      },
+      {
+       "at": "Q10",
+       "borde": "W"
+      },
+      {
+       "at": "H12",
+       "borde": "W"
+      },
+      {
+       "at": "E15",
+       "borde": "N"
+      },
+      {
+       "at": "W15",
+       "borde": "N"
+      },
+      {
+       "at": "J16",
+       "borde": "W"
+      },
+      {
+       "at": "S17",
+       "borde": "W"
+      }
+     ]
+    },
+    "repite": false,
+    "titulo": "Umbrales encantados",
+    "texto": "Al abrir la puerta, no aparece ningún pasillo: un torbellino azulado ruge al otro lado del marco, listo para arrastraros a otro rincón de la fortaleza.",
+    "mesa": "Al cruzar una puerta, deteneos y tirad 2 dados rojos para moveros al número obtenido (1 puerta por turno). Si está ocupada, quien la ocupa sufre 1 daño corporal y se reubica con otra tirada.",
+    "imagen": "escena.original.portal",
+    "efectos": []
+   },
+   {
+    "id": "m10_fantasma_ollar",
+    "cuando": {
+     "tipo": "turno_zargon",
+     "desde_ronda": 3
+    },
+    "repite": false,
+    "titulo": "La risa de Ollar",
+    "texto": "Una silueta traslúcida con corona quebrada se desliza por los muros helando el aire. Su carcajada retumba en el castillo antes de desvanecerse entre las piedras.",
+    "mesa": null,
+    "imagen": "escena.original.fantasma",
+    "efectos": []
+   },
+   {
+    "id": "m10_sala_anillo",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "X12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Guardianes atrapados en el tiempo",
+    "texto": "Dos imponentes Guerreros del Terror aguardan inmóviles en esta cámara aislada, alzando sus armas al instante en que perciben el resplandor de las antorchas.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m10_anillo_retorno",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "X12",
+      "W12",
+      "Y13"
+     ]
+    },
+    "repite": false,
+    "titulo": "El Anillo del Retorno",
+    "texto": "Tras abatir a los dos guerreros, un destello metálico entre sus restos revela una joya de poder arcano: el Anillo del Retorno.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "objetos": [
+       "anillo_retorno"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m10_mina_oro",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "P5"
+     ]
+    },
+    "repite": false,
+    "titulo": "La boca de la mina áurea",
+    "texto": "Al fin aparece el acceso secreto: montañas de monedas doradas relucen bajo un resplandor irreal en la entrada de la excavación.",
+    "mesa": "Quien entre aquí puede cargar con 5.000 monedas de oro, pero mientras las lleve no podrá atacar ni defenderse; si las suelta, desaparecen en la mina. No las anotéis aún en la hoja definitiva.",
+    "imagen": "escena.original.oro_ilusorio",
+    "efectos": []
+   },
+   {
+    "id": "m10_oro_ilusorio",
+    "cuando": {
+     "tipo": "objetivo_cumplido"
+    },
+    "repite": false,
+    "titulo": "Polvo entre los dedos",
+    "texto": "Al concluir el desafío del castillo, la inmensa fortuna recogida en la mina se disipa como humo dorado: todo aquel oro era un espejismo de Ollar sin valor alguno.",
+    "mesa": "Solo conserváis el Anillo del Retorno y los demás tesoros reales hallados durante la misión.",
+    "imagen": "escena.original.oro_ilusorio",
+    "efectos": []
+   },
+   {
+    "id": "m10_umbral_01",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "J3",
+      "borde": "W"
+     }
+    },
+    "repite": true,
+    "titulo": "¡El umbral os traslada!",
+    "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
+    "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+    "imagen": "escena.original.portal",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 2,
+      "tabla": [
+       {
+        "de": 2,
+        "a": 2,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 3,
+        "texto": "Reaparecéis en una sala del norte, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J3"
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 4,
+        "texto": "Reaparecéis en una sala del noroeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E7"
+         }
+        ]
+       },
+       {
+        "de": 5,
+        "a": 5,
+        "texto": "Reaparecéis en una pequeña sala del oeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "G12"
+         }
+        ]
+       },
+       {
+        "de": 6,
+        "a": 6,
+        "texto": "Reaparecéis en una sala del sur, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J16"
+         }
+        ]
+       },
+       {
+        "de": 7,
+        "a": 7,
+        "texto": "Reaparecéis en la gran sala central, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "P10"
+         }
+        ]
+       },
+       {
+        "de": 8,
+        "a": 8,
+        "texto": "Reaparecéis en una sala del norte, a la derecha del centro.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "Q3"
+         }
+        ]
+       },
+       {
+        "de": 9,
+        "a": 9,
+        "texto": "Reaparecéis en una sala del sureste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "R17"
+         }
+        ]
+       },
+       {
+        "de": 10,
+        "a": 10,
+        "texto": "Reaparecéis en una sala del este, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W14"
+         }
+        ]
+       },
+       {
+        "de": 11,
+        "a": 11,
+        "texto": "Reaparecéis en una sala del noreste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W5"
+         }
+        ]
+       },
+       {
+        "de": 12,
+        "a": 12,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "cerrar_puerta",
+      "puertas": [
+       {
+        "at": "J3",
+        "borde": "W"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m10_umbral_02",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "R3",
+      "borde": "W"
+     }
+    },
+    "repite": true,
+    "titulo": "¡El umbral os traslada!",
+    "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
+    "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+    "imagen": "escena.original.portal",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 2,
+      "tabla": [
+       {
+        "de": 2,
+        "a": 2,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 3,
+        "texto": "Reaparecéis en una sala del norte, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J3"
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 4,
+        "texto": "Reaparecéis en una sala del noroeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E7"
+         }
+        ]
+       },
+       {
+        "de": 5,
+        "a": 5,
+        "texto": "Reaparecéis en una pequeña sala del oeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "G12"
+         }
+        ]
+       },
+       {
+        "de": 6,
+        "a": 6,
+        "texto": "Reaparecéis en una sala del sur, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J16"
+         }
+        ]
+       },
+       {
+        "de": 7,
+        "a": 7,
+        "texto": "Reaparecéis en la gran sala central, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "P10"
+         }
+        ]
+       },
+       {
+        "de": 8,
+        "a": 8,
+        "texto": "Reaparecéis en una sala del norte, a la derecha del centro.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "Q3"
+         }
+        ]
+       },
+       {
+        "de": 9,
+        "a": 9,
+        "texto": "Reaparecéis en una sala del sureste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "R17"
+         }
+        ]
+       },
+       {
+        "de": 10,
+        "a": 10,
+        "texto": "Reaparecéis en una sala del este, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W14"
+         }
+        ]
+       },
+       {
+        "de": 11,
+        "a": 11,
+        "texto": "Reaparecéis en una sala del noreste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W5"
+         }
+        ]
+       },
+       {
+        "de": 12,
+        "a": 12,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "cerrar_puerta",
+      "puertas": [
+       {
+        "at": "R3",
+        "borde": "W"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m10_umbral_03",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "W6",
+      "borde": "N"
+     }
+    },
+    "repite": true,
+    "titulo": "¡El umbral os traslada!",
+    "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
+    "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+    "imagen": "escena.original.portal",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 2,
+      "tabla": [
+       {
+        "de": 2,
+        "a": 2,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 3,
+        "texto": "Reaparecéis en una sala del norte, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J3"
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 4,
+        "texto": "Reaparecéis en una sala del noroeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E7"
+         }
+        ]
+       },
+       {
+        "de": 5,
+        "a": 5,
+        "texto": "Reaparecéis en una pequeña sala del oeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "G12"
+         }
+        ]
+       },
+       {
+        "de": 6,
+        "a": 6,
+        "texto": "Reaparecéis en una sala del sur, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J16"
+         }
+        ]
+       },
+       {
+        "de": 7,
+        "a": 7,
+        "texto": "Reaparecéis en la gran sala central, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "P10"
+         }
+        ]
+       },
+       {
+        "de": 8,
+        "a": 8,
+        "texto": "Reaparecéis en una sala del norte, a la derecha del centro.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "Q3"
+         }
+        ]
+       },
+       {
+        "de": 9,
+        "a": 9,
+        "texto": "Reaparecéis en una sala del sureste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "R17"
+         }
+        ]
+       },
+       {
+        "de": 10,
+        "a": 10,
+        "texto": "Reaparecéis en una sala del este, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W14"
+         }
+        ]
+       },
+       {
+        "de": 11,
+        "a": 11,
+        "texto": "Reaparecéis en una sala del noreste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W5"
+         }
+        ]
+       },
+       {
+        "de": 12,
+        "a": 12,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "cerrar_puerta",
+      "puertas": [
+       {
+        "at": "W6",
+        "borde": "N"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m10_umbral_04",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "F7",
+      "borde": "W"
+     }
+    },
+    "repite": true,
+    "titulo": "¡El umbral os traslada!",
+    "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
+    "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+    "imagen": "escena.original.portal",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 2,
+      "tabla": [
+       {
+        "de": 2,
+        "a": 2,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 3,
+        "texto": "Reaparecéis en una sala del norte, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J3"
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 4,
+        "texto": "Reaparecéis en una sala del noroeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E7"
+         }
+        ]
+       },
+       {
+        "de": 5,
+        "a": 5,
+        "texto": "Reaparecéis en una pequeña sala del oeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "G12"
+         }
+        ]
+       },
+       {
+        "de": 6,
+        "a": 6,
+        "texto": "Reaparecéis en una sala del sur, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J16"
+         }
+        ]
+       },
+       {
+        "de": 7,
+        "a": 7,
+        "texto": "Reaparecéis en la gran sala central, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "P10"
+         }
+        ]
+       },
+       {
+        "de": 8,
+        "a": 8,
+        "texto": "Reaparecéis en una sala del norte, a la derecha del centro.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "Q3"
+         }
+        ]
+       },
+       {
+        "de": 9,
+        "a": 9,
+        "texto": "Reaparecéis en una sala del sureste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "R17"
+         }
+        ]
+       },
+       {
+        "de": 10,
+        "a": 10,
+        "texto": "Reaparecéis en una sala del este, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W14"
+         }
+        ]
+       },
+       {
+        "de": 11,
+        "a": 11,
+        "texto": "Reaparecéis en una sala del noreste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W5"
+         }
+        ]
+       },
+       {
+        "de": 12,
+        "a": 12,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "cerrar_puerta",
+      "puertas": [
+       {
+        "at": "F7",
+        "borde": "W"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m10_umbral_05",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "Q10",
+      "borde": "W"
+     }
+    },
+    "repite": true,
+    "titulo": "¡El umbral os traslada!",
+    "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
+    "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+    "imagen": "escena.original.portal",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 2,
+      "tabla": [
+       {
+        "de": 2,
+        "a": 2,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 3,
+        "texto": "Reaparecéis en una sala del norte, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J3"
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 4,
+        "texto": "Reaparecéis en una sala del noroeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E7"
+         }
+        ]
+       },
+       {
+        "de": 5,
+        "a": 5,
+        "texto": "Reaparecéis en una pequeña sala del oeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "G12"
+         }
+        ]
+       },
+       {
+        "de": 6,
+        "a": 6,
+        "texto": "Reaparecéis en una sala del sur, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J16"
+         }
+        ]
+       },
+       {
+        "de": 7,
+        "a": 7,
+        "texto": "Reaparecéis en la gran sala central, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "P10"
+         }
+        ]
+       },
+       {
+        "de": 8,
+        "a": 8,
+        "texto": "Reaparecéis en una sala del norte, a la derecha del centro.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "Q3"
+         }
+        ]
+       },
+       {
+        "de": 9,
+        "a": 9,
+        "texto": "Reaparecéis en una sala del sureste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "R17"
+         }
+        ]
+       },
+       {
+        "de": 10,
+        "a": 10,
+        "texto": "Reaparecéis en una sala del este, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W14"
+         }
+        ]
+       },
+       {
+        "de": 11,
+        "a": 11,
+        "texto": "Reaparecéis en una sala del noreste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W5"
+         }
+        ]
+       },
+       {
+        "de": 12,
+        "a": 12,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "cerrar_puerta",
+      "puertas": [
+       {
+        "at": "Q10",
+        "borde": "W"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m10_umbral_06",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "H12",
+      "borde": "W"
+     }
+    },
+    "repite": true,
+    "titulo": "¡El umbral os traslada!",
+    "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
+    "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+    "imagen": "escena.original.portal",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 2,
+      "tabla": [
+       {
+        "de": 2,
+        "a": 2,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 3,
+        "texto": "Reaparecéis en una sala del norte, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J3"
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 4,
+        "texto": "Reaparecéis en una sala del noroeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E7"
+         }
+        ]
+       },
+       {
+        "de": 5,
+        "a": 5,
+        "texto": "Reaparecéis en una pequeña sala del oeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "G12"
+         }
+        ]
+       },
+       {
+        "de": 6,
+        "a": 6,
+        "texto": "Reaparecéis en una sala del sur, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J16"
+         }
+        ]
+       },
+       {
+        "de": 7,
+        "a": 7,
+        "texto": "Reaparecéis en la gran sala central, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "P10"
+         }
+        ]
+       },
+       {
+        "de": 8,
+        "a": 8,
+        "texto": "Reaparecéis en una sala del norte, a la derecha del centro.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "Q3"
+         }
+        ]
+       },
+       {
+        "de": 9,
+        "a": 9,
+        "texto": "Reaparecéis en una sala del sureste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "R17"
+         }
+        ]
+       },
+       {
+        "de": 10,
+        "a": 10,
+        "texto": "Reaparecéis en una sala del este, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W14"
+         }
+        ]
+       },
+       {
+        "de": 11,
+        "a": 11,
+        "texto": "Reaparecéis en una sala del noreste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W5"
+         }
+        ]
+       },
+       {
+        "de": 12,
+        "a": 12,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "cerrar_puerta",
+      "puertas": [
+       {
+        "at": "H12",
+        "borde": "W"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m10_umbral_07",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "E15",
+      "borde": "N"
+     }
+    },
+    "repite": true,
+    "titulo": "¡El umbral os traslada!",
+    "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
+    "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+    "imagen": "escena.original.portal",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 2,
+      "tabla": [
+       {
+        "de": 2,
+        "a": 2,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 3,
+        "texto": "Reaparecéis en una sala del norte, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J3"
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 4,
+        "texto": "Reaparecéis en una sala del noroeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E7"
+         }
+        ]
+       },
+       {
+        "de": 5,
+        "a": 5,
+        "texto": "Reaparecéis en una pequeña sala del oeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "G12"
+         }
+        ]
+       },
+       {
+        "de": 6,
+        "a": 6,
+        "texto": "Reaparecéis en una sala del sur, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J16"
+         }
+        ]
+       },
+       {
+        "de": 7,
+        "a": 7,
+        "texto": "Reaparecéis en la gran sala central, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "P10"
+         }
+        ]
+       },
+       {
+        "de": 8,
+        "a": 8,
+        "texto": "Reaparecéis en una sala del norte, a la derecha del centro.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "Q3"
+         }
+        ]
+       },
+       {
+        "de": 9,
+        "a": 9,
+        "texto": "Reaparecéis en una sala del sureste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "R17"
+         }
+        ]
+       },
+       {
+        "de": 10,
+        "a": 10,
+        "texto": "Reaparecéis en una sala del este, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W14"
+         }
+        ]
+       },
+       {
+        "de": 11,
+        "a": 11,
+        "texto": "Reaparecéis en una sala del noreste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W5"
+         }
+        ]
+       },
+       {
+        "de": 12,
+        "a": 12,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "cerrar_puerta",
+      "puertas": [
+       {
+        "at": "E15",
+        "borde": "N"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m10_umbral_08",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "W15",
+      "borde": "N"
+     }
+    },
+    "repite": true,
+    "titulo": "¡El umbral os traslada!",
+    "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
+    "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+    "imagen": "escena.original.portal",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 2,
+      "tabla": [
+       {
+        "de": 2,
+        "a": 2,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 3,
+        "texto": "Reaparecéis en una sala del norte, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J3"
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 4,
+        "texto": "Reaparecéis en una sala del noroeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E7"
+         }
+        ]
+       },
+       {
+        "de": 5,
+        "a": 5,
+        "texto": "Reaparecéis en una pequeña sala del oeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "G12"
+         }
+        ]
+       },
+       {
+        "de": 6,
+        "a": 6,
+        "texto": "Reaparecéis en una sala del sur, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J16"
+         }
+        ]
+       },
+       {
+        "de": 7,
+        "a": 7,
+        "texto": "Reaparecéis en la gran sala central, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "P10"
+         }
+        ]
+       },
+       {
+        "de": 8,
+        "a": 8,
+        "texto": "Reaparecéis en una sala del norte, a la derecha del centro.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "Q3"
+         }
+        ]
+       },
+       {
+        "de": 9,
+        "a": 9,
+        "texto": "Reaparecéis en una sala del sureste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "R17"
+         }
+        ]
+       },
+       {
+        "de": 10,
+        "a": 10,
+        "texto": "Reaparecéis en una sala del este, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W14"
+         }
+        ]
+       },
+       {
+        "de": 11,
+        "a": 11,
+        "texto": "Reaparecéis en una sala del noreste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W5"
+         }
+        ]
+       },
+       {
+        "de": 12,
+        "a": 12,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "cerrar_puerta",
+      "puertas": [
+       {
+        "at": "W15",
+        "borde": "N"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m10_umbral_09",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "J16",
+      "borde": "W"
+     }
+    },
+    "repite": true,
+    "titulo": "¡El umbral os traslada!",
+    "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
+    "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+    "imagen": "escena.original.portal",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 2,
+      "tabla": [
+       {
+        "de": 2,
+        "a": 2,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 3,
+        "texto": "Reaparecéis en una sala del norte, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J3"
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 4,
+        "texto": "Reaparecéis en una sala del noroeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E7"
+         }
+        ]
+       },
+       {
+        "de": 5,
+        "a": 5,
+        "texto": "Reaparecéis en una pequeña sala del oeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "G12"
+         }
+        ]
+       },
+       {
+        "de": 6,
+        "a": 6,
+        "texto": "Reaparecéis en una sala del sur, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J16"
+         }
+        ]
+       },
+       {
+        "de": 7,
+        "a": 7,
+        "texto": "Reaparecéis en la gran sala central, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "P10"
+         }
+        ]
+       },
+       {
+        "de": 8,
+        "a": 8,
+        "texto": "Reaparecéis en una sala del norte, a la derecha del centro.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "Q3"
+         }
+        ]
+       },
+       {
+        "de": 9,
+        "a": 9,
+        "texto": "Reaparecéis en una sala del sureste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "R17"
+         }
+        ]
+       },
+       {
+        "de": 10,
+        "a": 10,
+        "texto": "Reaparecéis en una sala del este, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W14"
+         }
+        ]
+       },
+       {
+        "de": 11,
+        "a": 11,
+        "texto": "Reaparecéis en una sala del noreste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W5"
+         }
+        ]
+       },
+       {
+        "de": 12,
+        "a": 12,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "cerrar_puerta",
+      "puertas": [
+       {
+        "at": "J16",
+        "borde": "W"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m10_umbral_10",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "S17",
+      "borde": "W"
+     }
+    },
+    "repite": true,
+    "titulo": "¡El umbral os traslada!",
+    "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
+    "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+    "imagen": "escena.original.portal",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 2,
+      "tabla": [
+       {
+        "de": 2,
+        "a": 2,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 3,
+        "texto": "Reaparecéis en una sala del norte, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J3"
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 4,
+        "texto": "Reaparecéis en una sala del noroeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E7"
+         }
+        ]
+       },
+       {
+        "de": 5,
+        "a": 5,
+        "texto": "Reaparecéis en una pequeña sala del oeste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "G12"
+         }
+        ]
+       },
+       {
+        "de": 6,
+        "a": 6,
+        "texto": "Reaparecéis en una sala del sur, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J16"
+         }
+        ]
+       },
+       {
+        "de": 7,
+        "a": 7,
+        "texto": "Reaparecéis en la gran sala central, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "P10"
+         }
+        ]
+       },
+       {
+        "de": 8,
+        "a": 8,
+        "texto": "Reaparecéis en una sala del norte, a la derecha del centro.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "Q3"
+         }
+        ]
+       },
+       {
+        "de": 9,
+        "a": 9,
+        "texto": "Reaparecéis en una sala del sureste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "R17"
+         }
+        ]
+       },
+       {
+        "de": 10,
+        "a": 10,
+        "texto": "Reaparecéis en una sala del este, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W14"
+         }
+        ]
+       },
+       {
+        "de": 11,
+        "a": 11,
+        "texto": "Reaparecéis en una sala del noreste, junto a su puerta.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "W5"
+         }
+        ]
+       },
+       {
+        "de": 12,
+        "a": 12,
+        "texto": "El umbral os devuelve a la cámara de la escalera, en el suroeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E15"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "cerrar_puerta",
+      "puertas": [
+       {
+        "at": "S17",
+        "borde": "W"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.original.m10",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "fantasma_de_ollar"
+  }
+ },
+ "texto": {
+  "historia": "El castillo erigido por el mago Ollar desconcierta las leyes de la física mediante encantamientos de traslación caótica. Cada puerta conecta de forma impredecible con distintos puntos del bastión subterráneo, arrojando a los intrusos a los brazos de guardianes atrapados en un limbo temporal. Descubrir la veta dorada requerirá templanza, fortuna con los dados y un rápido repliegue.",
+  "pergamino": "Tiempo atrás, el hechicero Ollar descubrió una formidable veta de oro en estas montañas y erigió sobre ella una fortaleza encantada para resguardar su tesoro de miradas codiciosas. Los niveles inferiores del castillo se hallan entretejidos de portales mágicos y vigilados por monstruos inmunes al paso del tiempo. Vuestro desafío reside en hallar el acceso secreto a la mina áurea y escapar ilesos de semejante trampa. Muchos veteranos os precedieron en el empeño, pero la magia errática del bastión siempre impidió su retorno.",
+  "notas": {
+   "2/12": "Casilla de teletransporte vinculada a la tirada combinada de 2 o 12 en los dados rojos al cruzar una puerta. Se encuentra contigua a la escalera de salida.",
+   "3": "Casilla de teletransporte activada cuando un aventurero o monstruo obtiene un 3 en su tirada de 2 dados rojos al franquear un umbral.",
+   "4": "Casilla de teletransporte correspondiente al resultado de 4 al atravesar cualquier puerta de la fortaleza.",
+   "5": "Casilla de destino para quien obtenga un resultado de 5 en la tirada de 2 dados rojos tras cruzar una puerta.",
+   "6": "Casilla de teletransporte asignada al valor de 6 en la tirada de 2 dados rojos al cruzar una puerta.",
+   "7": "Casilla de destino vinculada a la puntuación de 7 obtenida en los 2 dados rojos al atravesar un umbral.",
+   "8": "Casilla de teletransporte a la que arriba quien sume 8 en los dados rojos tras franquear una puerta.",
+   "9": "Casilla de teletransporte asignada al resultado de 9 en los 2 dados rojos al cruzar un acceso.",
+   "11": "Casilla de teletransporte donde aterriza quien obtenga un 11 en su tirada de 2 dados rojos al traspasar una puerta.",
+   "A": "En esta estancia montan guardia dos Guerreros del Terror. Una vez que ambos centinelas resulten eliminados, el primer aventurero que efectúe una búsqueda de tesoros hallará entre sus pertenencias el artefacto Anillo del Retorno, cuyas propiedades detalla su carta.",
+   "B": "Aquí se ubica el acceso a la veta áurea de Ollar. Quien entre en este espacio tiene la opción de cargar 5.000 piezas doradas; no obstante, tal carga le inhabilita para atacar o defenderse en combate. En caso de soltar dicha fortuna, esta se desvanece al instante hacia las entrañas de la mina. Al finalizar la partida, Zargon aclarará que toda esa masa de oro era un espejismo fraudulento sin cotización alguna."
+  },
+  "reglas_especiales": "Cada vez que una figura cruza una puerta, interrumpe su movimiento habitual y tira 2 dados rojos para determinar la casilla numerada a la que se teletransporta. Si la casilla de destino ya se halla ocupada, aterriza encima de la criatura allí presente: dicha criatura encaja 1 punto corporal de daño; si no fallece, lanza de nuevo un par de dados rojos para reubicarse en otra posición (repitiendo si coincide el resultado), permaneciendo el invasor en la casilla original. Solo se autoriza cruzar un único umbral por turno y personaje. La partida concluye al eliminar a todos los monstruos o cuando los aventureros abandonan el castillo regresando a la escalera mediante un 2 o 12. Todo el oro retirado de la mina B resulta ser una ilusión ficticia desprovista de valor.",
+  "cierre": "Tras incontables saltos mágicos y enfrentamientos caóticos con las criaturas atrapadas en el tiempo, lográis desentrañar el umbral que conduce de vuelta a las escaleras. Aunque la enorme fortuna de la mina se desvanece convertida en polvo ilusorio entre vuestras manos, el auténtico tesoro reside en haber sobrevivido al dédalo de Ollar y portar el valioso Anillo del Retorno."
+ },
+ "avisos": [
+  "El botín de 5.000 monedas de oro de la casilla B es ilusorio y desaparece al terminar la misión.",
+  "El mapa oficial de esta misión no incluye marcador para el número 10 (omisión del diseño original del libro).",
+  "Fantasma de Ollar actúa únicamente como monstruo errante (no hay figura de jefe en el tablero).",
+  "Las puertas del castillo trasladan al abrirlas (en el libro, al cruzarlas) y se vuelven a cerrar solas; quien cae sobre otro personaje no le quita un punto de cuerpo: se coloca a su lado.",
+  "miniaturas pendientes (sin fichero): fantasma_de_ollar"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "hq_m10_el_castillo_misterioso",
+  "resumen": "Los héroes exploran el castillo del mago Ollar, donde cruzar puertas teletransporta aleatoriamente por las salas, para hallar una mina de oro mítica custodiada por guardianes y escapar con el Anillo del Retorno.",
+  "fuente": {
+   "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+   "paginas": "22-23"
+  }
+ }
+}

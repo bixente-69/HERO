@@ -1,0 +1,909 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_09",
+ "titulo": "El Palacio Real os espera",
+ "orden": 9,
+ "de": 10,
+ "campana_id": "luna",
+ "peticion": {
+  "tipo": "jefe",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8009,
+  "jefe": "sir_ragnar",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 09",
+   "enemigos": [
+    "abominacion",
+    "arquero_elfico",
+    "asesina",
+    "espectro",
+    "esqueleto",
+    "goblin",
+    "guardia_magico",
+    "guerrero_elfico",
+    "momia",
+    "orco",
+    "sectario_terror",
+    "sir_ragnar",
+    "zombi"
+   ],
+   "jefes": [
+    "sir_ragnar"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "estatua_guerrero_elfico",
+    "mesa_hechicero",
+    "potro_tortura",
+    "tumba"
+   ],
+   "trampas": [
+    "foso",
+    "lanza",
+    "trampa_abrojos"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 8,
+    "max": 8
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 3
+    },
+    {
+     "id": "arquero_elfico",
+     "cantidad": 2
+    },
+    {
+     "id": "asesina",
+     "cantidad": 4
+    },
+    {
+     "id": "espectro",
+     "cantidad": 7
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 1
+    },
+    {
+     "id": "goblin",
+     "cantidad": 2
+    },
+    {
+     "id": "guardia_magico",
+     "cantidad": 3
+    },
+    {
+     "id": "guerrero_elfico",
+     "cantidad": 4
+    },
+    {
+     "id": "momia",
+     "cantidad": 1
+    },
+    {
+     "id": "orco",
+     "cantidad": 2
+    },
+    {
+     "id": "sectario_terror",
+     "cantidad": 7
+    },
+    {
+     "id": "sir_ragnar",
+     "cantidad": 1
+    },
+    {
+     "id": "zombi",
+     "cantidad": 1
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "estatua_guerrero_elfico",
+    "mesa_hechicero",
+    "potro_tortura",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "asesina"
+  },
+  "expansion": "luna_del_terror"
+ },
+ "quest": {
+  "id": "mision_09",
+  "title": "El Palacio Real os espera",
+  "rock": [
+   "A1:G1",
+   "T1:Z1",
+   "A2:D7",
+   "R2:Z5",
+   "Z6:Z9",
+   "A8:I9",
+   "A10:F10",
+   "X10:Z10",
+   "A11:G13",
+   "V11:Z14",
+   "A14:I18",
+   "Z15:Z18",
+   "A19:L19",
+   "Q19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "I2",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "V10",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "T15",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "K7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "I11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "O14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V16",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "H12",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "estatua_guerrero_elfico",
+    "at": "I1"
+   },
+   {
+    "kind": "estatua_guerrero_elfico",
+    "at": "P2"
+   },
+   {
+    "kind": "estante_armas",
+    "at": "R6",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "U6",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "tumba",
+    "at": "W7",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "estatua_guerrero_elfico",
+    "at": "K9"
+   },
+   {
+    "kind": "alacena",
+    "at": "U11",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "X15",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "J17",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "potro_tortura",
+    "at": "O17",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "chimenea",
+    "at": "S18",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "O19"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "M1"
+   },
+   {
+    "kind": "lanza",
+    "at": "O1"
+   },
+   {
+    "kind": "foso",
+    "at": "K4"
+   },
+   {
+    "kind": "trampa_abrojos",
+    "at": "P5"
+   },
+   {
+    "kind": "lanza",
+    "at": "Q5"
+   },
+   {
+    "kind": "lanza",
+    "at": "N8"
+   },
+   {
+    "kind": "lanza",
+    "at": "U10"
+   },
+   {
+    "kind": "lanza",
+    "at": "N12"
+   }
+  ],
+  "blocked": [
+   "H1",
+   "S1",
+   "N6",
+   "G10",
+   "W10",
+   "M14",
+   "N16",
+   "P19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M3",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "at": "M18",
+    "w": 1,
+    "h": 2
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "asesina",
+    "at": "K1"
+   },
+   {
+    "kind": "asesina",
+    "at": "Q1"
+   },
+   {
+    "kind": "abominacion",
+    "at": "K2"
+   },
+   {
+    "kind": "abominacion",
+    "at": "L3"
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "Q3"
+   },
+   {
+    "kind": "abominacion",
+    "at": "J4"
+   },
+   {
+    "kind": "asesina",
+    "at": "O4"
+   },
+   {
+    "kind": "guardia_magico",
+    "at": "O5"
+   },
+   {
+    "kind": "espectro",
+    "at": "V6"
+   },
+   {
+    "kind": "espectro",
+    "at": "Y6"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "S7"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "T7"
+   },
+   {
+    "kind": "guardia_magico",
+    "at": "M8"
+   },
+   {
+    "kind": "sir_ragnar",
+    "at": "L9"
+   },
+   {
+    "kind": "orco",
+    "at": "N9"
+   },
+   {
+    "kind": "espectro",
+    "at": "Y9"
+   },
+   {
+    "kind": "asesina",
+    "at": "L10"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "N10"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "M11"
+   },
+   {
+    "kind": "goblin",
+    "at": "N11"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "S11"
+   },
+   {
+    "kind": "espectro",
+    "at": "M12"
+   },
+   {
+    "kind": "guardia_magico",
+    "at": "S13"
+   },
+   {
+    "kind": "zombi",
+    "at": "K14"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q14"
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "T14"
+   },
+   {
+    "kind": "espectro",
+    "at": "J15"
+   },
+   {
+    "kind": "espectro",
+    "at": "L15"
+   },
+   {
+    "kind": "goblin",
+    "at": "P15"
+   },
+   {
+    "kind": "espectro",
+    "at": "W15"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "J16"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "K16"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "L16"
+   },
+   {
+    "kind": "orco",
+    "at": "O16"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "P16"
+   },
+   {
+    "kind": "momia",
+    "at": "V16"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "W16"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "X18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "D",
+    "at": "P4"
+   },
+   {
+    "letter": "E",
+    "at": "K5"
+   },
+   {
+    "letter": "E",
+    "at": "W9"
+   },
+   {
+    "letter": "B",
+    "at": "M10"
+   },
+   {
+    "letter": "E",
+    "at": "S12"
+   },
+   {
+    "letter": "E",
+    "at": "K15"
+   },
+   {
+    "letter": "C",
+    "at": "W17"
+   },
+   {
+    "letter": "A",
+    "at": "N19"
+   }
+  ],
+  "texts": [
+   {
+    "text": "ESP",
+    "at": "K10"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "matar_jefe",
+   "descripcion": "Derrotar a Sir Ragnar, fabricar Lunarium y hacer que todos crucen los Portales Espejo.",
+   "donde": "W17"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "H12"
+  },
+  "zonas": [
+   {
+    "letra": "D",
+    "at": "P4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S4"
+   },
+   {
+    "letra": "E",
+    "at": "K5",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S3"
+   },
+   {
+    "letra": "E",
+    "at": "W9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "B",
+    "at": "M10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "E",
+    "at": "S12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S15"
+   },
+   {
+    "letra": "E",
+    "at": "K15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S18"
+   },
+   {
+    "letra": "C",
+    "at": "W17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S22"
+   },
+   {
+    "letra": "A",
+    "at": "N19",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    }
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 3
+   },
+   {
+    "id": "arquero_elfico",
+    "cantidad": 2
+   },
+   {
+    "id": "asesina",
+    "cantidad": 4
+   },
+   {
+    "id": "espectro",
+    "cantidad": 7
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 1
+   },
+   {
+    "id": "goblin",
+    "cantidad": 2
+   },
+   {
+    "id": "guardia_magico",
+    "cantidad": 3
+   },
+   {
+    "id": "guerrero_elfico",
+    "cantidad": 4
+   },
+   {
+    "id": "momia",
+    "cantidad": 1
+   },
+   {
+    "id": "orco",
+    "cantidad": 2
+   },
+   {
+    "id": "sectario_terror",
+    "cantidad": 7
+   },
+   {
+    "id": "sir_ragnar",
+    "cantidad": 1
+   },
+   {
+    "id": "zombi",
+    "cantidad": 1
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "bonus_dado_monstruos",
+   "fabricar_objeto_clave",
+   "portales_espejo",
+   "mision_doble",
+   "estatua_que_cobra_vida"
+  ],
+  "momentos": [
+   {
+    "id": "m09_luna",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Noche violeta",
+    "texto": "La Luna del Terror corona el palacio y vuelve más feroces a sus defensores.",
+    "mesa": "Todos los monstruos lanzan un dado de ataque adicional.",
+    "imagen": "escena.luna.luna",
+    "efectos": []
+   },
+   {
+    "id": "m09_botin",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "N19"
+     ]
+    },
+    "repite": false,
+    "titulo": "El escondite de la asesina",
+    "texto": "Un arcón abierto revela el botín preparado para una fuga.",
+    "mesa": null,
+    "imagen": "escena.luna.cofre",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 250,
+      "repartir": false,
+      "objetos": [
+       "daga",
+       "daga",
+       "abrojos_luna",
+       "bomba_humo_luna",
+       "pocion_curacion_luna",
+       "pocion_curacion_luna"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m09_ragnar",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "M10"
+     ]
+    },
+    "repite": false,
+    "titulo": "Sir Ragnar",
+    "texto": "El antiguo caballero os recibe con la espada desenvainada. Su traición termina aquí.",
+    "mesa": null,
+    "imagen": "escena.luna.ragnar",
+    "efectos": []
+   },
+   {
+    "id": "m09_arresto",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "L9"
+    },
+    "repite": false,
+    "titulo": "El traidor cae",
+    "texto": "Ragnar se aferra a la vida. Ithraeon llega para apresarlo y revela que el portal exige Lunarium.",
+    "mesa": "La primera vez que Ragnar llegue a 0 puntos, déjalo con 1. Este momento ocurre tras derrotar también al resto de enemigos de la sala.",
+    "imagen": "escena.luna.ithraeon",
+    "efectos": []
+   },
+   {
+    "id": "m09_lunarium",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "W15",
+      "X14",
+      "X16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Plata para cruzar",
+    "texto": "El banco de alquimista puede convertir el brillo de un Amuleto Lunar en Lunarium.",
+    "mesa": "Cada héroe adyacente gasta una acción y un Amuleto Lunar para obtener Lunarium.",
+    "imagen": "escena.luna.amuleto",
+    "efectos": []
+   },
+   {
+    "id": "m09_estatua",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "P4"
+     ]
+    },
+    "repite": false,
+    "titulo": "Mármol con garras",
+    "texto": "Al registrar la sala, una estatua cruje y se abalanza sobre el buscador.",
+    "mesa": null,
+    "imagen": "escena.general.jefe",
+    "efectos": [
+     {
+      "tipo": "quitar_mueble",
+      "at": "P2"
+     },
+     {
+      "tipo": "refuerzos",
+      "kind": "gargola",
+      "cantidad": 1,
+      "en": "P2",
+      "tope": 1
+     }
+    ]
+   },
+   {
+    "id": "m09_amuleto",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "K5"
+     ]
+    },
+    "repite": false,
+    "titulo": "Resplandor lunar",
+    "texto": "Entre los restos aparece un Amuleto Lunar sin profanar.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "amuletos_lunares"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m09_portal",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "W17"
+     ]
+    },
+    "repite": false,
+    "titulo": "Hacia la Torre Arcana",
+    "texto": "El espejo acepta el Lunarium y abre un umbral sobre el vacío.",
+    "mesa": "Solo cruza quien haya preparado Lunarium. La misión termina cuando los cuatro héroes estén al otro lado.",
+    "imagen": "escena.luna.portal",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.luna.m09",
+   "jefe": "escena.luna.ragnar",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "sir_ragnar",
+   "figura": "sir_ragnar",
+   "at": "L9",
+   "stats_origen": "ficha_de_la_campana",
+   "stats": {
+    "movimiento": 5,
+    "ataque": 5,
+    "defensa": 5,
+    "cuerpo": 4,
+    "mente": 4
+   }
+  },
+  "monstruo_errante": {
+   "id": "asesina"
+  }
+ },
+ "texto": {
+  "historia": "El palacio parece intacto, pero Sir Ragnar domina sus corredores mientras la Reina permanece atrapada en la torre.",
+  "pergamino": "Abatid al traidor, descubrid cómo cruzar los Portales Espejo y alcanzad la Torre Arcana.",
+  "notas": {
+   "A": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "B": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "C": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "D": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "E": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+  },
+  "reglas_especiales": "La Luna del Terror añade un dado de ataque a cada monstruo. Sir Ragnar sobrevive una vez al golpe que debería derribarlo.",
+  "cierre": "El último héroe atraviesa el espejo. Detrás queda Ragnar encadenado; delante, el corazón del ritual."
+ },
+ "avisos": [
+  "El dado adicional de ataque de todos los monstruos se aplica en mesa.",
+  "Ragnar ignora su primera reducción a 0 y queda con 1 punto; no existe efecto para interceptar daño letal.",
+  "Ithraeon solo llega tras derrotar a todos los monstruos de B; el disparador usa la casilla de Ragnar y la mesa confirma el resto.",
+  "Transformar cada amuleto en Lunarium cuesta una acción y se controla en mesa; el motor no transforma inventario.",
+  "La victoria requiere que todos crucen con Lunarium.",
+  "Tras esta misión no se compran objetos ni se restauran puntos de Cuerpo o Mente."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "luna_m09_el_palacio_real_os_espera",
+  "resumen": "Asalto al palacio, duelo con Sir Ragnar y preparación del viaje por el espejo.",
+  "fuente": {
+   "pdf": "11.1 - Luna Del Terror - Libro de Misiones.pdf",
+   "paginas": "31"
+  }
+ }
+}

@@ -1,0 +1,151 @@
+import {
+  comprobarBando,
+  comprobarFaseYTurno,
+  obtenerFiguraActor,
+} from '../nucleo/comprobaciones.js';
+import { elementoPorRef, figuraPorId } from '../nucleo/estado.js';
+import { bordePuerta, salaDe } from '../geometria/geometria.js';
+import { casillasVisibles } from '../geometria/vision.js';
+import { revelar } from '../geometria/niebla.js';
+import { esAliadoDeMision } from '../nucleo/turno.js';
+import { consumirAccion } from '../nucleo/turno.js';
+import { tirarDadoMovimiento } from '../nucleo/rng.js';
+
+export const tipo = 'abrir_puerta';
+export const tanda = 'A3a';
+
+function puertaAdyacente(figura, puerta) {
+  const { a, b } = bordePuerta(puerta);
+  return b != null && (figura.pos === a || figura.pos === b);
+}
+
+export function abrirPuertaADistancia(ctx, actorId, puerta) {
+  puerta.estado = 'abierta';
+  puerta.descubierta = true;
+  ctx.emitir({
+    tipo: 'puerta_abierta',
+    actor: actorId,
+    puerta: puerta.id,
+    pos: puerta.pos,
+    secreta: false,
+  });
+
+  const { a, b } = bordePuerta(puerta);
+  const lados = [a, b].filter(Boolean);
+  const geom = ctx.estado.datos?.geometria;
+  const salas = [];
+  const pasillos = [];
+  for (const casilla of lados) {
+    const sala = salaDe(geom, casilla);
+    if (sala) {
+      if (!salas.includes(sala)) salas.push(sala);
+    } else {
+      pasillos.push(casilla);
+    }
+  }
+
+  if (salas.length > 0) {
+    revelar(ctx, { salas, por: actorId, motivo: 'puerta_abierta' });
+  }
+
+  for (const casilla of pasillos) {
+    const visiblesPasillo = casillasVisibles(ctx.estado, casilla, {
+      ignorarMonstruos: true,
+    }).filter((c) => salaDe(geom, c) == null);
+    revelar(ctx, {
+      casillas: visiblesPasillo,
+      por: actorId,
+      motivo: 'puerta_abierta',
+    });
+  }
+}
+
+export function aplicarApertura(ctx, accion, secreta) {
+  const figura = obtenerFiguraActor(ctx);
+  comprobarBando(ctx, figura, ['heroe', 'aliado']);
+  comprobarFaseYTurno(ctx, figura);
+
+  const puerta = elementoPorRef(ctx.estado.tablero.puertas, accion.puerta);
+  if (!puerta) ctx.rechazar('no_encontrado');
+  if (puerta.sello) ctx.rechazar('puerta_sellada', puerta.sello.motivo);
+  if (puerta.estado === 'abierta') ctx.rechazar('puerta_no_cerrada');
+  if (secreta ? puerta.estado !== 'secreta' : puerta.estado === 'secreta') {
+    ctx.rechazar('objetivo_invalido');
+  }
+  if (!secreta && puerta.estado !== 'cerrada') ctx.rechazar('objetivo_invalido');
+  if (!puertaAdyacente(figura, puerta)) ctx.rechazar('no_adyacente');
+
+  if (puerta.prueba) {
+    const cantidad = (puerta.prueba.dados_rojos ?? 2) + (puerta.prueba.dados_por_heroe?.[figura.ref ?? figura.id] ?? 0);
+    const dados = Array.from({ length: cantidad }, () => tirarDadoMovimiento(ctx.estado.rng).resultado);
+    const cifra = puerta.prueba.cifra === 'mente' ? (figura.pm_inicial ?? figura.pm_max ?? figura.pm) : (figura.pc_inicial ?? figura.pc_max ?? figura.pc);
+    const resultado = dados.reduce((a, b) => a + b, 0) <= cifra;
+    consumirAccion(ctx, 'abrir_puerta');
+    ctx.emitir({ tipo: 'prueba_de_puerta', actor: figura.id, puerta: puerta.id, dados, cifra: puerta.prueba.cifra, valor: cifra, resultado });
+    if (!resultado) return;
+  }
+
+  const { a, b } = bordePuerta(puerta);
+  const ladoLejano = figura.pos === a ? b : a;
+  puerta.estado = 'abierta';
+  puerta.descubierta = true;
+  ctx.emitir({
+    tipo: 'puerta_abierta',
+    actor: accion.actor,
+    puerta: puerta.id,
+    pos: puerta.pos,
+    secreta,
+  });
+
+  const motivo = secreta ? 'puerta_secreta' : 'puerta_abierta';
+  const habitacion = salaDe(ctx.estado.datos.geometria, ladoLejano);
+  if (habitacion) {
+    revelar(ctx, { salas: [habitacion], por: accion.actor, motivo });
+  } else {
+    const visiblesPasillo = casillasVisibles(ctx.estado, figura.pos, {
+      ignorarMonstruos: true,
+    }).filter((casilla) => salaDe(ctx.estado.datos.geometria, casilla) == null);
+    revelar(ctx, {
+      casillas: visiblesPasillo,
+      por: accion.actor,
+      motivo,
+    });
+  }
+}
+
+export function aplicar(ctx, accion) {
+  aplicarApertura(ctx, accion, false);
+}
+
+export function puertasAbribles(estado, actor, secreta) {
+  const figura = figuraPorId(estado, actor);
+  if (
+    !figura ||
+    figura.vivo === false ||
+    !figura.pos ||
+    !['heroe', 'aliado'].includes(figura.bando) ||
+    (secreta && esAliadoDeMision(figura)) ||
+    estado?.turno?.fase !== 'heroes' ||
+    estado?.turno?.actor !== actor
+  ) {
+    return [];
+  }
+  return (estado?.tablero?.puertas ?? []).filter((puerta) => {
+    if (secreta ? puerta.estado !== 'secreta' : puerta.estado !== 'cerrada') return false;
+    if (puerta.sello) return false;
+    return puerta.id != null && puertaAdyacente(figura, puerta);
+  });
+}
+
+export function plantillas(estado, actor) {
+  return puertasAbribles(estado, actor, false).map((puerta) => ({
+    tipo,
+    actor,
+    puerta: puerta.id,
+  }));
+}
+
+export function objetivos(estado, accion) {
+  const actor = typeof accion === 'string' ? accion : accion?.actor;
+  return puertasAbribles(estado, actor, false).map((puerta) => puerta.id);
+}

@@ -1,0 +1,751 @@
+/**
+ * 12_CAMPANAS/pantalla/fin.css
+ * Estilos para las vistas Fin de Misión, Pueblo y Final de Campaña (A8g · Parte B2).
+ * Usa variables semánticas de tema compatibles con 06_PERSONAJES y 07_JUGAR.
+ * Prefijos obligatorios: camp-fin-, camp-pueblo-, camp-final-.
+ */
+
+:root {
+  --e-fondo: #f9f8f5;
+  --e-tarjeta: #ffffff;
+  --e-texto: #1f2937;
+  --e-suave: #4b5563;
+  --e-borde: #d1d5db;
+  --e-borde-fuerte: #6b7280;
+  --e-boton: #991b1b;
+  --e-boton-hover: #7f1d1d;
+  --e-boton-texto: #ffffff;
+  --e-cinta: #fef3c7;
+  --e-cinta-texto: #78350f;
+  --e-aviso-bg: #dcfce7;
+  --e-aviso-txt: #166534;
+  --e-alerta-bg: #fee2e2;
+  --e-alerta-txt: #991b1b;
+  --e-enlace: #1d4ed8;
+  --e-exito: #15803d;
+  --e-radio: 8px;
+  --e-sombra: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --e-fondo: #111827;
+    --e-tarjeta: #1f2937;
+    --e-texto: #f3f4f6;
+    --e-suave: #b6bcc8;
+    --e-borde: #374151;
+    --e-borde-fuerte: #9ca3af;
+    --e-boton: #dc2626;
+    --e-boton-hover: #b91c1c;
+    --e-boton-texto: #ffffff;
+    --e-cinta: #451a03;
+    --e-cinta-texto: #fde68a;
+    --e-aviso-bg: #14532d;
+    --e-aviso-txt: #dcfce7;
+    --e-alerta-bg: #450a0a;
+    --e-alerta-txt: #fecaca;
+    --e-enlace: #93c5fd;
+    --e-exito: #22c55e;
+    --e-sombra: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+}
+
+[data-tema="oscuro"] {
+  --e-fondo: #111827;
+  --e-tarjeta: #1f2937;
+  --e-texto: #f3f4f6;
+  --e-suave: #b6bcc8;
+  --e-borde: #374151;
+  --e-borde-fuerte: #9ca3af;
+  --e-boton: #dc2626;
+  --e-boton-hover: #b91c1c;
+  --e-boton-texto: #ffffff;
+  --e-cinta: #451a03;
+  --e-cinta-texto: #fde68a;
+  --e-aviso-bg: #14532d;
+  --e-aviso-txt: #dcfce7;
+  --e-alerta-bg: #450a0a;
+  --e-alerta-txt: #fecaca;
+  --e-enlace: #93c5fd;
+  --e-exito: #22c55e;
+  --e-sombra: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+[data-tema="claro"] {
+  --e-fondo: #f9f8f5;
+  --e-tarjeta: #ffffff;
+  --e-texto: #1f2937;
+  --e-suave: #4b5563;
+  --e-borde: #d1d5db;
+  --e-borde-fuerte: #6b7280;
+  --e-boton: #991b1b;
+  --e-boton-hover: #7f1d1d;
+  --e-boton-texto: #ffffff;
+  --e-cinta: #fef3c7;
+  --e-cinta-texto: #78350f;
+  --e-aviso-bg: #dcfce7;
+  --e-aviso-txt: #166534;
+  --e-alerta-bg: #fee2e2;
+  --e-alerta-txt: #991b1b;
+  --e-enlace: #1d4ed8;
+  --e-exito: #15803d;
+  --e-sombra: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   Contenedores principales y tipografía común
+   ========================================================================== */
+
+.camp-fin-vista,
+.camp-pueblo-vista,
+.camp-final-vista {
+  box-sizing: border-box;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+  background-color: var(--e-fondo);
+  color: var(--e-texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.camp-fin-vista *,
+.camp-pueblo-vista *,
+.camp-final-vista * {
+  box-sizing: border-box;
+}
+
+.camp-fin-titulo,
+.camp-pueblo-titulo,
+.camp-final-titulo {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 12px 0;
+  color: var(--e-texto);
+}
+
+@media (min-width: 768px) {
+  .camp-fin-titulo,
+  .camp-pueblo-titulo,
+  .camp-final-titulo {
+    font-size: 30px;
+    margin-bottom: 16px;
+  }
+}
+
+/* Botones comunes con área táctil ≥ 44 px */
+.camp-fin-btn,
+.camp-pueblo-btn,
+.camp-final-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: var(--e-radio);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.camp-fin-btn-principal,
+.camp-pueblo-btn-principal,
+.camp-final-btn-principal {
+  background-color: var(--e-boton);
+  color: var(--e-boton-texto);
+  border-color: var(--e-boton);
+  width: 100%;
+  max-width: 400px;
+}
+
+.camp-fin-btn-principal:hover:not(:disabled),
+.camp-pueblo-btn-principal:hover:not(:disabled),
+.camp-final-btn-principal:hover:not(:disabled) {
+  background-color: var(--e-boton-hover);
+}
+
+.camp-fin-btn:disabled,
+.camp-pueblo-btn:disabled,
+.camp-final-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.camp-fin-btn-volver,
+.camp-pueblo-btn-volver,
+.camp-final-btn-volver {
+  background-color: transparent;
+  color: var(--e-suave);
+  border: 1px solid var(--e-borde);
+}
+
+.camp-fin-btn-volver:hover,
+.camp-pueblo-btn-volver:hover,
+.camp-final-btn-volver:hover {
+  background-color: var(--e-tarjeta);
+  color: var(--e-texto);
+}
+
+/* Avisos y estados */
+.camp-fin-cargando,
+.camp-pueblo-cargando,
+.camp-final-cargando {
+  font-size: 16px;
+  color: var(--e-suave);
+  text-align: center;
+  padding: 48px 16px;
+}
+
+.camp-fin-aviso,
+.camp-pueblo-aviso,
+.camp-final-aviso {
+  padding: 14px 18px;
+  border-radius: var(--e-radio);
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.camp-fin-aviso-error,
+.camp-pueblo-aviso-error,
+.camp-final-aviso-error,
+.camp-fin-aviso-alerta {
+  background-color: var(--e-alerta-bg);
+  color: var(--e-alerta-txt);
+  border: 1px solid var(--e-alerta-txt);
+}
+
+.camp-fin-aviso-info,
+.camp-pueblo-aviso-info,
+.camp-final-aviso-info {
+  background-color: var(--e-aviso-bg);
+  color: var(--e-aviso-txt);
+  border: 1px solid var(--e-aviso-txt);
+}
+
+/* ==========================================================================
+   PANTALLA: FIN DE MISIÓN (camp-fin-)
+   ========================================================================== */
+
+.camp-fin-cabecera {
+  margin-bottom: 24px;
+}
+
+.camp-fin-resultado-bloque {
+  padding: 16px 20px;
+  border-radius: var(--e-radio);
+  margin-bottom: 20px;
+  box-shadow: var(--e-sombra);
+}
+
+.camp-fin-resultado-victoria {
+  background-color: var(--e-aviso-bg);
+  color: var(--e-aviso-txt);
+  border-left: 6px solid var(--e-exito);
+}
+
+.camp-fin-resultado-derrota,
+.camp-fin-resultado-abandono {
+  background-color: var(--e-cinta);
+  color: var(--e-cinta-texto);
+  border-left: 6px solid #b45309;
+}
+
+.camp-fin-resultado-rotulo {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 6px 0;
+}
+
+.camp-fin-resultado-detalle {
+  font-size: 15px;
+  margin: 0;
+}
+
+.camp-fin-seccion-heroes,
+.camp-fin-seccion-premios {
+  margin-bottom: 28px;
+}
+
+.camp-fin-seccion-heroes h2,
+.camp-fin-seccion-premios h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 14px 0;
+  color: var(--e-texto);
+}
+
+.camp-fin-grid-heroes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .camp-fin-grid-heroes {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+.camp-fin-heroe-tarjeta {
+  background-color: var(--e-tarjeta);
+  border: 1px solid var(--e-borde);
+  border-radius: var(--e-radio);
+  padding: 14px;
+  box-shadow: var(--e-sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.camp-fin-tarjeta-caido {
+  border-color: #ef4444;
+  opacity: 0.9;
+  background-color: rgba(239, 68, 68, 0.05);
+}
+
+.camp-fin-estado-heroe {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  align-self: flex-start;
+}
+
+.camp-fin-estado-vivo {
+  background-color: var(--e-aviso-bg);
+  color: var(--e-aviso-txt);
+}
+
+.camp-fin-estado-no-entro {
+  background-color: var(--e-fondo);
+  color: var(--e-suave);
+  border: 1px dashed var(--e-borde);
+}
+
+.camp-fin-estado-caido {
+  background-color: var(--e-alerta-bg);
+  color: var(--e-alerta-txt);
+  padding: 6px 10px;
+  width: 100%;
+}
+
+.camp-fin-texto-caido {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.camp-fin-oro {
+  font-size: 15px;
+  font-weight: 700;
+  color: #d97706;
+}
+
+.camp-fin-hallazgos {
+  border-top: 1px solid var(--e-borde);
+  padding-top: 8px;
+}
+
+.camp-fin-hallazgos-titulo {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--e-suave);
+  margin: 0 0 6px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.camp-fin-lista-hallados {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.camp-fin-item-hallado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--e-fondo);
+  border: 1px solid var(--e-borde);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.camp-fin-sin-hallazgos,
+.camp-fin-sin-premios {
+  font-size: 14px;
+  color: var(--e-suave);
+  margin: 4px 0 0 0;
+  font-style: italic;
+}
+
+/* Reparto de recompensas */
+.camp-fin-premios-instruccion {
+  font-size: 15px;
+  color: var(--e-suave);
+  margin: 0 0 12px 0;
+}
+
+.camp-fin-lista-premios {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.camp-fin-premio-fila {
+  background-color: var(--e-tarjeta);
+  border: 1px solid var(--e-borde);
+  border-radius: var(--e-radio);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .camp-fin-premio-fila {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.camp-fin-premio-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+
+.camp-fin-reparto-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.camp-fin-btn-heroe {
+  background-color: var(--e-fondo);
+  color: var(--e-texto);
+  border: 1px solid var(--e-borde);
+  font-size: 14px;
+  padding: 8px 14px;
+}
+
+.camp-fin-btn-heroe:hover {
+  background-color: var(--e-cinta);
+  border-color: var(--e-cinta-texto);
+}
+
+.camp-fin-heroe-seleccionado,
+.camp-fin-btn-heroe[aria-checked="true"] {
+  background-color: var(--e-boton);
+  color: var(--e-boton-texto);
+  border-color: var(--e-boton);
+}
+
+.camp-fin-falta-asignar {
+  font-size: 13px;
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.camp-fin-acciones {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   PANTALLA: PUEBLO (camp-pueblo-)
+   ========================================================================== */
+
+.camp-pueblo-cabecera {
+  margin-bottom: 24px;
+}
+
+.camp-pueblo-subtitulo {
+  font-size: 16px;
+  color: var(--e-suave);
+  margin: 0;
+}
+
+.camp-pueblo-seccion-informe,
+.camp-pueblo-seccion-tiendas {
+  margin-bottom: 28px;
+}
+
+.camp-pueblo-seccion-informe h2,
+.camp-pueblo-seccion-tiendas h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 14px 0;
+  color: var(--e-texto);
+}
+
+.camp-pueblo-grid-heroes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .camp-pueblo-grid-heroes {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+.camp-pueblo-heroe-tarjeta {
+  background-color: var(--e-tarjeta);
+  border: 1px solid var(--e-borde);
+  border-radius: var(--e-radio);
+  padding: 16px;
+  box-shadow: var(--e-sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.camp-pueblo-heroe-nombre {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.camp-pueblo-recurso {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.camp-pueblo-recurso-etiqueta {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--e-suave);
+}
+
+.camp-pueblo-barra-contenedor {
+  height: 12px;
+  width: 100%;
+  background-color: var(--e-fondo);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--e-borde);
+}
+
+.camp-pueblo-barra {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+.camp-pueblo-barra-pc {
+  background-color: #ef4444;
+}
+
+.camp-pueblo-barra-pm {
+  background-color: #3b82f6;
+}
+
+.camp-pueblo-hechizos {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #8b5cf6;
+}
+
+.camp-pueblo-tiendas-caja {
+  background-color: var(--e-tarjeta);
+  border: 1px dashed var(--e-borde-fuerte);
+  border-radius: var(--e-radio);
+  padding: 18px;
+  text-align: center;
+}
+
+.camp-pueblo-tiendas-rotulo {
+  display: block;
+  font-size: 16px;
+  color: var(--e-texto);
+  margin-bottom: 4px;
+}
+
+.camp-pueblo-tiendas-detalle {
+  font-size: 14px;
+  color: var(--e-suave);
+  margin: 0;
+}
+
+.camp-pueblo-acciones {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   PANTALLA: FINAL (camp-final-)
+   ========================================================================== */
+
+.camp-final-cabecera {
+  margin-bottom: 24px;
+}
+
+.camp-final-felicitacion {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--e-exito);
+  margin: 0;
+}
+
+.camp-final-seccion-epilogo,
+.camp-final-seccion-resumen,
+.camp-final-seccion-heroes {
+  margin-bottom: 28px;
+}
+
+.camp-final-seccion-epilogo h2,
+.camp-final-seccion-resumen h2,
+.camp-final-seccion-heroes h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 14px 0;
+  color: var(--e-texto);
+}
+
+.camp-final-epilogo-texto {
+  background-color: var(--e-tarjeta);
+  border-left: 4px solid var(--e-cinta-texto);
+  border-radius: 0 var(--e-radio) var(--e-radio) 0;
+  padding: 18px 24px;
+  margin: 0;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.7;
+  box-shadow: var(--e-sombra);
+}
+
+.camp-final-resumen-caja {
+  background-color: var(--e-tarjeta);
+  border: 1px solid var(--e-borde);
+  border-radius: var(--e-radio);
+  padding: 16px 20px;
+  box-shadow: var(--e-sombra);
+}
+
+.camp-final-resumen-misiones {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+}
+
+.camp-final-resumen-nombre {
+  font-size: 14px;
+  color: var(--e-suave);
+  margin: 0;
+}
+
+.camp-final-heroes-subtitulo {
+  font-size: 15px;
+  color: var(--e-suave);
+  margin: 0 0 16px 0;
+}
+
+.camp-final-grid-heroes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .camp-final-grid-heroes {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+.camp-final-heroe-tarjeta {
+  background-color: var(--e-tarjeta);
+  border: 1px solid var(--e-borde);
+  border-radius: var(--e-radio);
+  padding: 14px;
+  box-shadow: var(--e-sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.camp-final-tarjeta-caido {
+  border-color: #ef4444;
+  opacity: 0.85;
+}
+
+.camp-final-heroe-accion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.camp-final-btn-copiar {
+  background-color: var(--e-boton);
+  color: var(--e-boton-texto);
+  width: 100%;
+}
+
+.camp-final-btn-copiar:hover:not(:disabled) {
+  background-color: var(--e-boton-hover);
+}
+
+.camp-final-btn-copiado {
+  background-color: var(--e-aviso-bg);
+  color: var(--e-aviso-txt);
+  border: 1px solid var(--e-aviso-txt);
+  width: 100%;
+}
+
+.camp-final-aviso-guardado {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--e-exito);
+  text-align: center;
+}
+
+.camp-final-heroe-error {
+  margin: 0;
+  font-size: 13px;
+  color: #dc2626;
+}
+
+.camp-final-heroe-caido {
+  padding: 8px;
+  background-color: var(--e-alerta-bg);
+  border-radius: 4px;
+  text-align: center;
+}
+
+.camp-final-texto-caido {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--e-alerta-txt);
+}
+
+.camp-final-acciones {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
+.camp-final-seccion-epilogo[data-zona-imagen="epilogo-imagen"] { min-height:clamp(260px,48vw,520px); display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(22px,6vw,58px); background-position:center; background-size:cover; color:#fff2d0; text-shadow:0 2px 8px #000; border:2px solid #b8862b; border-radius:16px; }

@@ -1,0 +1,273 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 6,
+  "ficha": "kellar_06",
+  "historia_id": "kellar_m06_la_gran_ciudadela",
+  "titulo": "La Gran Ciudadela",
+  "lugar": "Salones de Belorn — La Gran Ciudadela",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Asaltar la fortaleza ocupada por Gragor, recuperar la tercera sección del mapa de piedra de Grin y sacarla por la puerta de salida de madera.",
+    "donde": "T17"
+  },
+  "jefe": {
+    "id": "gragor",
+    "figura_kind": "gragor",
+    "at": "C6",
+    "etiqueta": "GRAGOR"
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "N19",
+    "borde": "S"
+  },
+  "salida": {
+    "at": "M1",
+    "borde": "N"
+  },
+  "transporte": {
+    "pieza": "mapa_piedra_grin_parte_3",
+    "at": "T17",
+    "cantidad": 1,
+    "dados_movimiento": 2,
+    "nombre": "la tercera sección del mapa de Grin"
+  },
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "C6",
+        "kind": "gragor"
+      }
+    }
+  ],
+  "imagenes": {
+    "entrada": "escena.kellar.m06",
+    "jefe": "escena.general.jefe",
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "abominacion",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "En el núcleo de los Salones de Belorn se yergue la Gran Ciudadela, convertida en cuartel general de las fuerzas invasoras bajo el mando de Gragor, un hechicero siniestro que prepara el asalto definitivo contra el Reino.",
+    "pergamino": "La Gran Ciudadela domina el centro de los Salones de Belorn. Aquí acampan los gruesos contingentes orcos que preparan su embestida bajo las órdenes de Gragor, un temible hechicero. Entre estos muros se oculta la tercera pieza del Mapa de Piedra de Grin: recuperadla y huid por la puerta de salida de madera.",
+    "notas": {
+      "A": "Una puerta oriental lleva décadas atrancada: quien intente forzarla debe tirar dos dados rojos y sacar menos que sus puntos corporales iniciales para abrirla, o perderá el resto de su turno.",
+      "B": "El cofre del sector norte contiene dos pociones curativas capaces de devolver hasta cuatro puntos corporales cada una.",
+      "C": "En el cofre del sureste esperan la tercera pieza del mapa de piedra, un pergamino de hechizo al azar y una daga mágica arrojadiza.",
+      "D": "La tumba de la esquina noreste cobija los restos de un gran paladín junto a una potente ballesta.",
+      "E": "Gragor dirige su guardia desde la cámara occidental con la fuerza de un Guerrero del Terror y cinco hechizos del Terror: Invocar Orcos, Miedo, Oxidación, Bola en Llamas y Rayo Mortífero; sobre su mesa hay dos pergaminos de hechizo."
+    },
+    "reglas_especiales": "La puerta atrancada oriental exige superar una prueba de puntos corporales con dos dados rojos, Gragor aguarda en el ala oeste con sus cinco conjuros y la tercera pieza del mapa debe sacarse por el portón norte.",
+    "cierre": "Abatida la guarnición de la ciudadela y arrebatada la tercera pieza del mapa de piedra, los aventureros alcanzan el umbral norte listos para emprender la marcha hacia el Pasaje del Este."
+  },
+  "resumen": "Asalto a la Gran Ciudadela contra el hechicero Gragor. El grupo fuerza una puerta atrancada, halla pociones, ballesta y pergaminos y rescata la tercera losa del mapa.",
+  "pendientes": [
+    "La puerta atrancada se supera igualando o bajando los puntos de cuerpo iniciales; el libro pide bajarlos.",
+    "Los cinco hechizos de Gragor se resuelven en la mesa."
+  ],
+  "fuente": {
+    "pdf": "03.1 - La Torre De Kellar - Libro de Misiones.pdf",
+    "paginas": "19"
+  },
+  "momentos": [
+    {
+      "id": "m06_puerta_atrancada_regla",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": null,
+      "texto": "",
+      "mesa": null,
+      "imagen": null,
+      "efectos": [
+        {
+          "tipo": "prueba_de_puerta",
+          "puertas": [
+            {
+              "at": "R7",
+              "borde": "W"
+            }
+          ],
+          "cifra": "cuerpo",
+          "dados_rojos": 2
+        }
+      ]
+    },
+    {
+      "id": "m06_puerta_antigua",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "Q7"
+        ]
+      },
+      "repite": false,
+      "titulo": "Puerta sellada por los siglos",
+      "texto": "Los goznes de esta vieja puerta están trabados por herrumbre y escombros. Solo un empujón vigoroso logrará hacer ceder su hoja.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    },
+    {
+      "id": "m06_salon_central",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "L9",
+          "L11"
+        ]
+      },
+      "repite": false,
+      "titulo": "El corazón de la ciudadela",
+      "texto": "Frente a la gran chimenea encendida, la guarnición principal de la fortaleza monta guardia entre mesas de mando y barriles saqueados.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m06_tesoro_ciudadela",
+      "cuando": {
+        "tipo": "coger_pieza",
+        "pieza": "mapa_piedra_grin_parte_3"
+      },
+      "repite": false,
+      "titulo": "Botín y mapa en la ciudadela",
+      "texto": "Dentro del cofre yace la tercera pieza tallada de la losa de Grin junto a un pergamino arcaico y una daga encantada.",
+      "mesa": "Llevad la tercera pieza hasta la salida.",
+      "imagen": "escena.kellar.mapa",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pergamino_hechizo_artefactos",
+            "daga_magica_arrojadiza"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_pociones_curativas",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "P2",
+          "P3"
+        ]
+      },
+      "repite": false,
+      "titulo": "Frascos de curación",
+      "texto": "Entre las provisiones del arcón norte descansan dos redomas de líquido rubí capaces de cerrar graves heridas de batalla.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_curativa",
+            "pocion_curativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_tumba_ballesta",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "W2",
+          "Y2"
+        ]
+      },
+      "repite": false,
+      "titulo": "La ballesta del sepulcro",
+      "texto": "Sobre los huesos de un antiguo campeón enano reposa una recia ballesta de arco metálico, intacta pese a los siglos.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "ballesta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_gragor_aparece",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "B7",
+          "C6",
+          "C8"
+        ]
+      },
+      "repite": false,
+      "titulo": "Gragor, hechicero del Terror",
+      "texto": "Flanqueado por dos Guerreros del Terror, Gragor alza su báculo envuelto en chispas oscuras. El señor de la ciudadela no os dejará marchar sin lucha.",
+      "mesa": "Gragor conoce cinco hechizos del Terror: Invocar Orcos, Miedo, Oxidación, Bola en Llamas y Rayo Mortífero. La app no los lanza sola: si queréis jugarlos, resolvedlos vosotros en la mesa.",
+      "imagen": "escena.general.jefe",
+      "efectos": []
+    },
+    {
+      "id": "m06_pergaminos_gragor",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "C7",
+          "D6",
+          "B7"
+        ]
+      },
+      "repite": false,
+      "titulo": "Los pergaminos del hechicero",
+      "texto": "Sobre la mesa de brujería de Gragor han quedado intactos dos pergaminos enrollados con conjuros listos para ser leídos por cualquier aventurero.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pergamino_hechizo_artefactos",
+            "pergamino_hechizo_artefactos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_corredor_salida",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "M1",
+          "N1",
+          "M4"
+        ]
+      },
+      "repite": false,
+      "titulo": "La guardia de la puerta norte",
+      "texto": "Una compacta formación de orcos, goblins y abominaciones tapona el pasadizo final ante la salida de madera.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    }
+  ]
+}

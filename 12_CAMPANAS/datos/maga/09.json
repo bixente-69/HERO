@@ -1,0 +1,233 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 9,
+  "ficha": "maga_09",
+  "historia_id": "maga_m09_la_guarida_de_sinestra",
+  "titulo": "La Guarida de Sinestra",
+  "lugar": "Guarida de Sinestra",
+  "rol": "introduccion",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Consigue la Llave de Cobre, enfréntate a Sinestra en su Sanctasanctórum y cruza el gran espejo mágico con el Lunarium (o la trampilla de la sala E) hacia el Reino del Reflejo.",
+    "donde": "P2"
+  },
+  "transporte": null,
+  "fin_al_cumplir": true,
+  "cambios_mapa": [
+    {
+      "poner_monstruo": {
+        "at": "K10",
+        "kind": "sinestra"
+      }
+    }
+  ],
+  "jefe": {
+    "id": "sinestra",
+    "figura_kind": "guerrero_terror",
+    "at": "K10",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "X2"
+  },
+  "salida": null,
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": null,
+  "dificultad": "dificil",
+  "imagenes": {
+    "entrada": "escena.maga.m09",
+    "jefe": "escena.maga.sinestra",
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Primera mitad de la aventura doble final. Los héroes descienden hasta los aposentos privados de Sinestra, donde aguarda la archimaga en su Sanctasanctórum y se alza el gran espejo que comunica con el Reino del Reflejo.",
+    "pergamino": "Habéis descendido hasta los aposentos íntimos de la archimaga. Localizad el espejo monumental que abre paso al Reino del Reflejo, donde la Princesa Millandriel aguarda cautiva, y cubrid su cristal con Lunarium. Pero tendréis que plantar cara también a la propia Sinestra. Empezad desde la escalera de caracol y rescatad a la niña.",
+    "notas": {
+      "A": "En el estante de armas se guarda una Llave de Cobre que abre la celda G de la Misión 10.",
+      "B": "El gran espejo muestra la imagen de la Princesa Millandriel. Al acercarse el portador del Lunarium, el cristal se vuelve negro como la noche y permite cruzar a la Misión 10 (sin posibilidad de regreso por el espejo).",
+      "C": "Sobre el banco de alquimista hay una Poción de Velocidad Élfica (exclusiva para Galaden: 12 casillas y dos ataques por turno hasta recibir 1 Punto de Daño Corporal).",
+      "D": "Oculta en la librería reposa una Poción de Visión Élfica (exclusiva para Galaden: revela puertas secretas y trampas en línea de visión hasta sufrir 1 Punto de Daño Corporal).",
+      "E": "Esta trampilla conecta mediante un túnel peligroso con la sala K de la Misión 10 (1 dado de combate: 1 Punto Corporal si sale calavera, fin de turno).",
+      "F": "Sanctasanctórum de Sinestra (Mov 8, Atq 4, Def 4, PC 4, PM 9), armada con ocho conjuros del Terror: Espejo Mágico, Invocar Lobos, Contrahechizo, Reanimación, Estallido Mental, Maldición del Hombre Lobo, Tormenta de Fuego y Restaurar Terror."
+    },
+    "reglas_especiales": "Primera parte de la misión doble (continúa directamente en la Misión 10 sin recuperar Puntos Corporales ni Mentales entre ambas). El Sanctasanctórum figura como losa especial en el mapa; en el tablero físico se coloca la losa y la pared posterior al abrir su puerta. No hay monstruos errantes en esta parte.",
+    "cierre": "Cuando el líquido plateado del Lunarium tiñe de negro el gran espejo (o al cruzar el túnel oculto), los héroes traspasan el umbral hacia el Reino del Reflejo para rescatar a Millandriel."
+  },
+  "resumen": "Primera mitad de la aventura doble final en la guarida de Sinestra. El grupo busca la Llave de Cobre, desafía a la archimaga y cruza el espejo hacia el Reino del Reflejo.",
+  "momentos": [
+    {
+      "id": "m09_llave_a",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "U2",
+          "R2"
+        ]
+      },
+      "repite": false,
+      "titulo": "Llave de Cobre en el armero",
+      "texto": "Entre las alabardas y espadas del estante de armas encontráis una Llave de Cobre esencial para abrir la prisión de la princesa al otro lado del espejo.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "llave_cobre"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09_ver_espejo_b",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "P2",
+          "O2"
+        ]
+      },
+      "repite": false,
+      "titulo": "El espejo de Millandriel",
+      "texto": "Un espejo monumental de marco élfico domina la cámara; tras su cristal brilla la figura atrapada de la pequeña Princesa Millandriel.",
+      "mesa": "En cuanto un héroe se acerque junto al espejo con el Lunarium, el grupo cruzará a la Misión 10. Explorad antes el resto de este nivel si lo necesitáis.",
+      "imagen": "escena.maga.millandriell",
+      "efectos": []
+    },
+    {
+      "id": "m09_cruzar_espejo_b",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "O2",
+          "P2",
+          "O3",
+          "P3"
+        ]
+      },
+      "repite": false,
+      "titulo": "El espejo se vuelve negro",
+      "texto": "El Lunarium se extiende sobre la superficie plateada y el cristal se torna negro como tinta líquida. Al cruzarlo no podréis regresar por este portal.",
+      "mesa": "Pasáis a la Misión 10 (en el Reino del Reflejo) conservando sin curar vuestros Puntos Corporales y Mentales actuales.",
+      "imagen": "escena.maga.lunarium",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    },
+    {
+      "id": "m09_pocion_c",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "V11",
+          "W11"
+        ]
+      },
+      "repite": false,
+      "titulo": "Poción de Velocidad Élfica",
+      "texto": "Sobre el banco de alquimista reposa un denso elixir verdoso: una Poción de Velocidad Élfica destinada a Galaden.",
+      "mesa": "Solo la puede usar Galaden: otorga 12 casillas de movimiento y 2 ataques por turno hasta sufrir 1 Punto de Daño Corporal.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_velocidad_maga"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09_pocion_d",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "V15",
+          "W15",
+          "X16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Poción de Visión Élfica",
+      "texto": "Oculto entre los volúmenes de la librería aparece un frasco cristalino de Poción de Visión Élfica para Galaden.",
+      "mesa": "Solo la puede usar Galaden: revela puertas secretas y trampas en línea de visión hasta sufrir 1 Punto de Daño Corporal. Si aplicáis la regla al cofre vecino, sumad 200 de oro al grupo.",
+      "imagen": "escena.maga.m09",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_vision_maga"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09_trampilla_e",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "S16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Trampilla al Reino del Reflejo",
+      "texto": "La trampilla se abre bajo tus pies y te arrastra por un túnel subterráneo peligroso que conecta directamente con la sala K de la Misión 10.",
+      "mesa": "En el libro doble, esta trampilla comunica con la sala K de la Misión 10 (y el turno termina tras cruzar). Al continuar, pasáis a la Misión 10 sin restaurar vida ni mente.",
+      "imagen": "escena.maga.trampillas",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "dados": 1,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        },
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    },
+    {
+      "id": "m09_sanctasanctorum_f",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Q10",
+          "Q9",
+          "Q11",
+          "R10"
+        ]
+      },
+      "repite": false,
+      "titulo": "Sanctasanctórum de Sinestra",
+      "texto": "Tras esa puerta palpita el centro de mando de la Archimaga Sinestra, rodeada de sus guardianes y de energía arcana del Terror.",
+      "mesa": "Coloca la losa del Sanctasanctórum y su pared posterior (sus casillas son transitables en mesa aunque la app las muestre como roca). Sinestra (Mov 8, Atq 4, Def 4, PC 4, PM 9) conoce 8 hechizos del Terror.",
+      "imagen": "escena.maga.sinestra",
+      "efectos": []
+    }
+  ],
+  "pendientes": [
+    "Misión doble (primera mitad): los Puntos Corporales y Mentales no se restauran al pasar a la Misión 10, y los objetos clave (como la Llave de Cobre y el Lunarium) continúan con el grupo.",
+    "La trampilla de la sala E (S16) conecta por un túnel con la trampilla de la sala K (E17) de la Misión 10; el regreso por el espejo está bloqueado.",
+    "El Sanctasanctórum (K8:P12) es una losa especial del corpus cuyas casillas de borde aparecen como roca en el mapa digital; al abrir su puerta en mesa se coloca la losa con su pared posterior y se resuelve el combate contra Sinestra y sus 8 hechizos en el tablero físico."
+  ],
+  "fuente": {
+    "pdf": "LA MAGA DEL ESPEJO.pdf",
+    "paginas": "17-18"
+  }
+}

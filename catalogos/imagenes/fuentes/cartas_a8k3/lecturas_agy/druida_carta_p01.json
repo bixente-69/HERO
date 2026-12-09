@@ -1,0 +1,70 @@
+{
+  "hoja": "druida_carta_p01.jpg",
+  "cartas": [
+    {
+      "recorte": "druida_carta_p01_f1c1",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Druida",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 2, "cuerpo": 6, "mente": 4},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Daga",
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "druida_carta_p01_f1c2",
+      "cara": "anverso",
+      "tipo_carta": "equipo",
+      "nombre": "Daga",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Arma: Este afilado cuchillo te otorga una Fuerza de Ataque de 1 Dado de Combate. Una Daga también puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada. 25 Monedas de Oro",
+      "dudas": null
+    },
+    {
+      "recorte": "druida_carta_p01_f2c1",
+      "cara": "anverso",
+      "tipo_carta": "hechizo",
+      "nombre": "Hechizo de Druida",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "druida_carta_p01_f2c2",
+      "cara": "anverso",
+      "tipo_carta": "hechizo",
+      "nombre": "Hechizo de Druida",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "druida_carta_p01_f2c3",
+      "cara": "anverso",
+      "tipo_carta": "hechizo",
+      "nombre": "Hechizo de Druida",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    }
+  ]
+}

@@ -1,0 +1,519 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_09",
+ "titulo": "La Carrera Contra el Tiempo",
+ "orden": 9,
+ "de": 14,
+ "campana_id": "libro_original",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8009,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 09",
+   "enemigos": [
+    "abominacion",
+    "goblin",
+    "guerrero_terror",
+    "orco"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "chimenea",
+    "cofre",
+    "mesa"
+   ],
+   "trampas": [],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 0,
+    "max": 0
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 2
+    },
+    {
+     "id": "goblin",
+     "cantidad": 10
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 2
+    },
+    {
+     "id": "orco",
+     "cantidad": 10
+    }
+   ],
+   "muebles": [
+    "chimenea",
+    "cofre",
+    "mesa"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "abominacion"
+  }
+ },
+ "quest": {
+  "id": "mision_09",
+  "title": "La Carrera Contra el Tiempo",
+  "rock": [
+   "G1:Z1",
+   "F2:Z4",
+   "J5:Z9",
+   "G10:Z10",
+   "J11:Q13",
+   "V11:Z14",
+   "Z15:Z18",
+   "W19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "C2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "D5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "E10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "H12",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "C15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "T15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "T19",
+    "edge": "N",
+    "type": "secret"
+   }
+  ],
+  "stairs": {
+   "at": "H5",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "cofre",
+    "at": "G11"
+   },
+   {
+    "kind": "cofre",
+    "at": "I12"
+   },
+   {
+    "kind": "cofre",
+    "at": "G13"
+   },
+   {
+    "kind": "chimenea",
+    "at": "B16",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "F17",
+    "w": 3,
+    "h": 2
+   }
+  ],
+  "traps": [],
+  "blocked": [
+   "F1",
+   "F10",
+   "V19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "orco",
+    "at": "B1"
+   },
+   {
+    "kind": "goblin",
+    "at": "C5"
+   },
+   {
+    "kind": "goblin",
+    "at": "E5"
+   },
+   {
+    "kind": "goblin",
+    "at": "D6"
+   },
+   {
+    "kind": "goblin",
+    "at": "C7"
+   },
+   {
+    "kind": "orco",
+    "at": "E10"
+   },
+   {
+    "kind": "orco",
+    "at": "F11"
+   },
+   {
+    "kind": "orco",
+    "at": "F13"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "H13"
+   },
+   {
+    "kind": "orco",
+    "at": "S13"
+   },
+   {
+    "kind": "orco",
+    "at": "T13"
+   },
+   {
+    "kind": "orco",
+    "at": "U13"
+   },
+   {
+    "kind": "abominacion",
+    "at": "H15"
+   },
+   {
+    "kind": "goblin",
+    "at": "K15"
+   },
+   {
+    "kind": "orco",
+    "at": "N15"
+   },
+   {
+    "kind": "abominacion",
+    "at": "H16"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "J16"
+   },
+   {
+    "kind": "goblin",
+    "at": "K16"
+   },
+   {
+    "kind": "goblin",
+    "at": "R16"
+   },
+   {
+    "kind": "goblin",
+    "at": "V16"
+   },
+   {
+    "kind": "orco",
+    "at": "Q17"
+   },
+   {
+    "kind": "orco",
+    "at": "W17"
+   },
+   {
+    "kind": "goblin",
+    "at": "R18"
+   },
+   {
+    "kind": "goblin",
+    "at": "V18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "C",
+    "at": "I11"
+   },
+   {
+    "letter": "B",
+    "at": "G12"
+   },
+   {
+    "letter": "A",
+    "at": "T17"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Escapar del laberinto subterráneo y alcanzar las escaleras.",
+   "donde": "H5"
+  },
+  "inicio": {
+   "modo": "sala",
+   "at": "T17"
+  },
+  "zonas": [
+   {
+    "letra": "C",
+    "at": "I11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este arcón incorpora un dispositivo con emanaciones de gas asfixiante. "
+    },
+    "sala": "S14"
+   },
+   {
+    "letra": "B",
+    "at": "G12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Ambos muebles encierran riquezas: en cada arcón hay 100 piezas doradas, de modo que el botín conjunto suma 200 monedas."
+    },
+    "sala": "S13"
+   },
+   {
+    "letra": "A",
+    "at": "T17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Esta estancia constituye el punto de inicio de la aventura para los cuatro personajes, abandonados en la penumbra tras la huida del explorador traidor."
+    },
+    "sala": "S21"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 2
+   },
+   {
+    "id": "goblin",
+    "cantidad": 10
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 2
+   },
+   {
+    "id": "orco",
+    "cantidad": 10
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [
+    "elixir_vida"
+   ],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "escape_contra_reloj",
+   "emboscada",
+   "cofre_trampa"
+  ],
+  "momentos": [
+   {
+    "id": "m09_traicion_guia",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "¡Atrapados en la penumbra!",
+    "texto": "El farol del guía se apaga de golpe y sus carcajadas se pierden por la galería. Brynn, Galaden, Kehli y Syrus quedan aislados en una cámara cerrada; solo queda hallar la escalera.",
+    "mesa": null,
+    "imagen": "escena.original.guia",
+    "efectos": []
+   },
+   {
+    "id": "m09_sala_cofres",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "G12"
+     ]
+    },
+    "repite": false,
+    "titulo": "La cámara de los arcones",
+    "texto": "Dos centinelas orcos vigilan un par de cofres pesados apoyados contra los muros de piedra. El brillo del hierro sugiere que esconden algo valioso.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m09_cofres_oro",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "G11",
+      "G12",
+      "G13"
+     ]
+    },
+    "repite": false,
+    "titulo": "Botín entre los orcos",
+    "texto": "Al forzar las cerraduras de ambos arcones aparecen dos bolsas repletas con cien monedas de oro cada una.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 200
+     }
+    ]
+   },
+   {
+    "id": "m09_cofre_elixir",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "I11",
+      "I12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Gas tóxico y Elixir de Vida",
+    "texto": "Un chasquido libera una nube verdosa y asfixiante al abrir el cofre oculto. Entre la bruma, el héroe alcanza un frasco cristalino: el Elixir de Vida.",
+    "mesa": "Si ya habíais buscado y neutralizado trampas en la sala antes de abrir el cofre, el grupo puede acordar ignorar el daño del gas.",
+    "imagen": "escena.general.trampa",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 3,
+      "a": "heroe"
+     },
+     {
+      "tipo": "tesoro",
+      "objetos": [
+       "elixir_vida"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m09_escalera_vista",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "H5",
+      "I5",
+      "H6",
+      "I6"
+     ]
+    },
+    "repite": false,
+    "titulo": "Aire fresco en la escalera",
+    "texto": "Una brisa limpia desciende por los peldaños al final del pasadizo. El laberinto queda atrás si lográis alcanzar la salida con vida.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.original.m09",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "abominacion"
+  }
+ },
+ "texto": {
+  "historia": "Lo que prometía ser una lucrativa incursión tras los misterios de una red de cavernas olvidadas devino en una trampa orquestada por las huestes del Terror. Privados de iluminación y en medio de galerías laberínticas colmadas de abominaciones y orcos sedientos de sangre, los aventureros afrontan una carrera desesperada por sobrevivir. El único propósito razonable es hallar la salida antes de sucumbir a las emboscadas.",
+  "pergamino": "Un explorador prometió guiaros hasta una galería subterránea que presuntamente custodiaba un legendario misterio. Tras adentraros por angostos desfiladeros y sinuosos corredores, habéis alcanzado una estancia provista de tres accesos cerrados. En ese instante crucial, el sujeto sofoca intencionadamente la antorcha y sus carcajadas burlonas resuenan en las sombras mientras huye a la carrera. Con amargura comprendéis que habéis sido traicionados y que debéis abrir paso velozmente hasta las escaleras de escape si queréis salvar la vida.",
+  "notas": {
+   "A": "Esta estancia constituye el punto de inicio de la aventura para los cuatro personajes, abandonados en la penumbra tras la huida del explorador traidor.",
+   "B": "Ambos muebles encierran riquezas: en cada arcón hay 100 piezas doradas, de modo que el botín conjunto suma 200 monedas.",
+   "C": "Este arcón incorpora un dispositivo con emanaciones de gas asfixiante. Si alguien busca tesoros sin neutralizar el resorte, inhala los vapores y pierde 3 puntos corporales. En su interior se custodia el artefacto Elixir de Vida, cuyas virtudes curativas constan en su respectiva carta."
+  },
+  "reglas_especiales": "Los héroes comienzan la expedición congregados en la cámara marcada con la letra A. No existe recompensa monetaria estipulada por la Corona para esta huida; el objetivo consiste en franquear los corredores y alcanzar las escaleras de salida en H5. El cofre de la habitación C posee una trampa de emanación tóxica que inflige 3 puntos corporales a quien lo abra sin desactivarlo.",
+  "cierre": "Tras eludir una sucesión de emboscadas y sortear pasajes asfixiantes infestados de abominaciones, vislumbráis el aire fresco que desciende por la escalera. Habéis burlado la trampa del falso explorador y asegurado el milagroso Elixir de Vida antes de abandonar el oscuro dédalo."
+ },
+ "avisos": [],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "hq_m09_la_carrera_contra_el_tiempo",
+  "resumen": "Abandonados a oscuras por un guía falso en un dédalo subterráneo colmado de abominaciones, los cuatro héroes deben abrirse paso hacia las escaleras de escape y recuperar el Elixir de Vida de un cofre tóxico.",
+  "fuente": {
+   "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+   "paginas": "20-21"
+  }
+ }
+}

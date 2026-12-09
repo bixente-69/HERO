@@ -1,0 +1,995 @@
+{
+  "formato": "deshero_mision",
+  "version": 1,
+  "sistema": "deshero",
+  "id": "mision_01",
+  "titulo": null,
+  "orden": 1,
+  "de": 1,
+  "campana_id": null,
+  "peticion": {
+    "tipo": "escolta",
+    "heroes": [
+      "brynn",
+      "galaden",
+      "kehli",
+      "syrus"
+    ],
+    "dificultad": "media",
+    "tema": "mixto",
+    "semilla": 3,
+    "jefe": null,
+    "protagonista": null,
+    "arrastra": [],
+    "mapa": "distribuido",
+    "estilo": "oficial"
+  },
+  "quest": {
+    "id": "mision_01",
+    "title": "",
+    "rock": [
+      "B2:E2",
+      "B3:E3",
+      "B4:E4",
+      "J2:L2",
+      "J3:L3",
+      "J4:L4",
+      "J5:L5",
+      "J6:L6",
+      "B5:E5",
+      "B6:E6",
+      "B7:E7",
+      "B8:E8",
+      "B9:E9",
+      "R6:U6",
+      "R7:U7",
+      "R8:U8",
+      "R9:U9",
+      "V6:Y6",
+      "V7:Y7",
+      "V8:Y8",
+      "V9:Y9",
+      "K8:P8",
+      "K9:P9",
+      "K10:P10",
+      "K11:P11",
+      "K12:P12",
+      "B11:E11",
+      "B12:E12",
+      "B13:E13",
+      "B14:E14",
+      "F11:G11",
+      "F12:G12",
+      "F13:G13",
+      "H11:I11",
+      "H12:I12",
+      "H13:I13",
+      "R11:U11",
+      "R12:U12",
+      "R13:U13",
+      "S14:U14",
+      "V11:Y11",
+      "V12:Y12",
+      "V13:Y13",
+      "V14:Y14",
+      "F14:I14",
+      "F15:I15",
+      "F16:I16",
+      "F17:I17",
+      "F18:I18",
+      "Z1",
+      "Z2",
+      "Z3",
+      "Z4",
+      "Z5",
+      "Z6",
+      "Z7",
+      "Z8",
+      "Z9",
+      "R10",
+      "S10",
+      "T10",
+      "U10",
+      "V10",
+      "W10",
+      "X10",
+      "Y10",
+      "Z10",
+      "J11",
+      "Z11",
+      "J12",
+      "Z12",
+      "J13",
+      "K13",
+      "L13",
+      "M13",
+      "Z13",
+      "M14",
+      "Z14",
+      "M15",
+      "Z15",
+      "M16",
+      "Z16",
+      "M17",
+      "Z17",
+      "A18",
+      "M18",
+      "Z18",
+      "A19",
+      "B19",
+      "C19",
+      "D19",
+      "E19",
+      "F19",
+      "G19",
+      "H19",
+      "I19",
+      "X19",
+      "Y19",
+      "Z19"
+    ],
+    "doors": [
+      {
+        "at": "Q14",
+        "edge": "N",
+        "type": "open"
+      },
+      {
+        "at": "F2",
+        "edge": "N",
+        "type": "open"
+      },
+      {
+        "at": "R2",
+        "edge": "N",
+        "type": "open"
+      },
+      {
+        "at": "I9",
+        "edge": "E",
+        "type": "open"
+      },
+      {
+        "at": "O2",
+        "edge": "N",
+        "type": "open"
+      },
+      {
+        "at": "J18",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "Y2",
+        "edge": "N",
+        "type": "open"
+      },
+      {
+        "at": "B17",
+        "edge": "W",
+        "type": "open"
+      },
+      {
+        "at": "W18",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "T18",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "H4",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "Q5",
+        "edge": "E",
+        "type": "open"
+      },
+      {
+        "at": "U18",
+        "edge": "E",
+        "type": "open"
+      },
+      {
+        "at": "R15",
+        "edge": "E",
+        "type": "secret"
+      }
+    ],
+    "stairs": {
+      "at": "O5",
+      "w": 2,
+      "h": 2
+    },
+    "furniture": [
+      {
+        "kind": "trono",
+        "at": "T16",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "kind": "mesa",
+        "at": "O15",
+        "w": 3,
+        "h": 2
+      },
+      {
+        "kind": "biblioteca",
+        "at": "S5",
+        "w": 3,
+        "h": 1
+      },
+      {
+        "kind": "tumba",
+        "at": "F8",
+        "w": 3,
+        "h": 2
+      },
+      {
+        "kind": "chimenea",
+        "at": "E16",
+        "w": 1,
+        "h": 3
+      },
+      {
+        "kind": "estante_armas",
+        "at": "W15",
+        "w": 3,
+        "h": 1
+      }
+    ],
+    "traps": [
+      {
+        "kind": "bloque",
+        "at": "F5"
+      },
+      {
+        "kind": "lanza",
+        "at": "R19"
+      },
+      {
+        "kind": "bloque",
+        "at": "W1"
+      }
+    ],
+    "blocked": [],
+    "double_blocked": [],
+    "monsters": [
+      {
+        "kind": "goblin",
+        "at": "U15"
+      },
+      {
+        "kind": "orco",
+        "at": "S16"
+      },
+      {
+        "kind": "orco",
+        "at": "L14"
+      },
+      {
+        "kind": "goblin",
+        "at": "J15"
+      },
+      {
+        "kind": "abominacion",
+        "at": "O18"
+      },
+      {
+        "kind": "goblin",
+        "at": "R17"
+      },
+      {
+        "kind": "orco",
+        "at": "V5"
+      },
+      {
+        "kind": "esqueleto",
+        "at": "Y5"
+      },
+      {
+        "kind": "abominacion",
+        "at": "U4"
+      },
+      {
+        "kind": "orco",
+        "at": "R4"
+      },
+      {
+        "kind": "zombi",
+        "at": "G5"
+      },
+      {
+        "kind": "abominacion",
+        "at": "F7"
+      },
+      {
+        "kind": "orco",
+        "at": "I6"
+      },
+      {
+        "kind": "goblin",
+        "at": "I8"
+      },
+      {
+        "kind": "esqueleto",
+        "at": "E15"
+      },
+      {
+        "kind": "esqueleto",
+        "at": "D18"
+      },
+      {
+        "kind": "goblin",
+        "at": "V15"
+      },
+      {
+        "kind": "goblin",
+        "at": "Y16"
+      },
+      {
+        "kind": "sir_ragnar",
+        "at": "Q3"
+      },
+      {
+        "kind": "esqueleto",
+        "at": "Q10"
+      },
+      {
+        "kind": "zombi",
+        "at": "K7"
+      }
+    ],
+    "markers": [
+      {
+        "letter": "A",
+        "at": "Q3"
+      },
+      {
+        "letter": "B",
+        "at": "K7"
+      },
+      {
+        "letter": "C",
+        "at": "Q10"
+      },
+      {
+        "letter": "D",
+        "at": "U4"
+      },
+      {
+        "letter": "E",
+        "at": "V5"
+      },
+      {
+        "letter": "F",
+        "at": "G5"
+      },
+      {
+        "letter": "G",
+        "at": "L14"
+      },
+      {
+        "letter": "H",
+        "at": "O18"
+      },
+      {
+        "letter": "I",
+        "at": "U15"
+      },
+      {
+        "letter": "J",
+        "at": "V15"
+      },
+      {
+        "letter": "K",
+        "at": "E15"
+      },
+      {
+        "letter": "L",
+        "at": "C18"
+      }
+    ],
+    "texts": []
+  },
+  "plan": {
+    "objetivo": {
+      "tipo": "escoltar",
+      "donde": "C18",
+      "descripcion": "Escoltar a Sir Ragnar desde la escalera hasta el punto de llegada."
+    },
+    "salas": [
+      {
+        "id": "S2",
+        "rol": "vacia",
+        "puertas": [
+          "F2",
+          "H4"
+        ]
+      },
+      {
+        "id": "S4",
+        "rol": "inicio",
+        "puertas": [
+          "O2",
+          "Q5"
+        ]
+      },
+      {
+        "id": "S5",
+        "rol": "combate",
+        "puertas": [
+          "R2",
+          "Q5"
+        ]
+      },
+      {
+        "id": "S6",
+        "rol": "combate",
+        "puertas": [
+          "Y2"
+        ]
+      },
+      {
+        "id": "S8",
+        "rol": "combate",
+        "puertas": [
+          "I9",
+          "H4"
+        ]
+      },
+      {
+        "id": "S18",
+        "rol": "combate",
+        "puertas": [
+          "J18"
+        ]
+      },
+      {
+        "id": "S19",
+        "rol": "combate",
+        "puertas": [
+          "Q14",
+          "R15"
+        ]
+      },
+      {
+        "id": "S20",
+        "rol": "objetivo",
+        "puertas": [
+          "B17"
+        ]
+      },
+      {
+        "id": "S21",
+        "rol": "especial",
+        "puertas": [
+          "T18",
+          "U18",
+          "R15"
+        ]
+      },
+      {
+        "id": "S22",
+        "rol": "combate",
+        "puertas": [
+          "W18",
+          "U18"
+        ]
+      }
+    ],
+    "zonas": [
+      {
+        "at": "Q3",
+        "sala": "S4",
+        "clase": "pnj",
+        "contenido": {
+          "id": "sir_ragnar"
+        },
+        "letra": "A"
+      },
+      {
+        "at": "K7",
+        "sala": "pasillo",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "zombi"
+          ]
+        },
+        "letra": "B"
+      },
+      {
+        "at": "Q10",
+        "sala": "pasillo",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "esqueleto"
+          ]
+        },
+        "letra": "C"
+      },
+      {
+        "at": "U4",
+        "sala": "S5",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "abominacion",
+            "orco"
+          ]
+        },
+        "letra": "D"
+      },
+      {
+        "at": "V5",
+        "sala": "S6",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "orco",
+            "esqueleto"
+          ]
+        },
+        "letra": "E"
+      },
+      {
+        "at": "G5",
+        "sala": "S8",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "zombi",
+            "abominacion",
+            "orco",
+            "goblin"
+          ]
+        },
+        "letra": "F"
+      },
+      {
+        "at": "L14",
+        "sala": "S18",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "orco",
+            "goblin"
+          ]
+        },
+        "letra": "G"
+      },
+      {
+        "at": "O18",
+        "sala": "S19",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "abominacion",
+            "goblin"
+          ]
+        },
+        "letra": "H"
+      },
+      {
+        "at": "U15",
+        "sala": "S21",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "goblin",
+            "orco"
+          ]
+        },
+        "letra": "I"
+      },
+      {
+        "at": "V15",
+        "sala": "S22",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "goblin",
+            "goblin"
+          ]
+        },
+        "letra": "J"
+      },
+      {
+        "at": "E15",
+        "sala": "S20",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "esqueleto",
+            "esqueleto"
+          ]
+        },
+        "letra": "K"
+      },
+      {
+        "at": "C18",
+        "sala": "S20",
+        "clase": "especial",
+        "contenido": {
+          "objetivo": "escoltar"
+        },
+        "letra": "L"
+      }
+    ],
+    "enemigos": [
+      {
+        "id": "abominacion",
+        "cantidad": 3,
+        "coste_unidad": 7,
+        "stats": {
+          "movimiento": 6,
+          "ataque": 3,
+          "defensa": 3,
+          "cuerpo": 2,
+          "mente": 3
+        },
+        "zonas": [
+          "D",
+          "F",
+          "H"
+        ]
+      },
+      {
+        "id": "esqueleto",
+        "cantidad": 4,
+        "coste_unidad": 5,
+        "stats": {
+          "movimiento": 6,
+          "ataque": 2,
+          "defensa": 2,
+          "cuerpo": 1,
+          "mente": 0
+        },
+        "zonas": [
+          "C",
+          "E",
+          "K"
+        ]
+      },
+      {
+        "id": "goblin",
+        "cantidad": 6,
+        "coste_unidad": 4,
+        "stats": {
+          "movimiento": 10,
+          "ataque": 2,
+          "defensa": 1,
+          "cuerpo": 1,
+          "mente": 1
+        },
+        "zonas": [
+          "F",
+          "G",
+          "H",
+          "I",
+          "J"
+        ]
+      },
+      {
+        "id": "orco",
+        "cantidad": 5,
+        "coste_unidad": 6,
+        "stats": {
+          "movimiento": 8,
+          "ataque": 3,
+          "defensa": 2,
+          "cuerpo": 1,
+          "mente": 2
+        },
+        "zonas": [
+          "D",
+          "E",
+          "F",
+          "G",
+          "I"
+        ]
+      },
+      {
+        "id": "zombi",
+        "cantidad": 2,
+        "coste_unidad": 6,
+        "stats": {
+          "movimiento": 5,
+          "ataque": 2,
+          "defensa": 3,
+          "cuerpo": 1,
+          "mente": 0
+        },
+        "zonas": [
+          "B",
+          "F"
+        ]
+      }
+    ],
+    "presupuesto": {
+      "limite": 122,
+      "usado": 107,
+      "formula": "ver datos/distribucion.json y datos/presupuesto.json",
+      "progreso": 0,
+      "limite_base": 122,
+      "objetivo_monstruos": 20,
+      "coste_medio_reserva": 6.1,
+      "coste_max_unidad": 7
+    },
+    "inicio": {
+      "modo": "escalera",
+      "at": "O5"
+    },
+    "pnj": {
+      "id": "sir_ragnar",
+      "at": "Q3",
+      "modo": "acompana"
+    },
+    "jefe": null,
+    "monstruo_errante": {
+      "id": "goblin"
+    },
+    "puertas_secretas": [
+      "R15"
+    ],
+    "recompensa": {
+      "oro": 360,
+      "objetos": [],
+      "arrastra": []
+    },
+    "examinar_mueble": [
+      {
+        "mueble": "trono",
+        "at": "T16",
+        "carta": "carta_mob_trono_3"
+      },
+      {
+        "mueble": "mesa",
+        "at": "O15",
+        "carta": "carta_mob_mesa_2"
+      },
+      {
+        "mueble": "biblioteca",
+        "at": "S5",
+        "carta": "carta_mob_biblioteca_3"
+      },
+      {
+        "mueble": "tumba",
+        "at": "F8",
+        "carta": "carta_mob_tumba_1"
+      },
+      {
+        "mueble": "chimenea",
+        "at": "E16",
+        "carta": "carta_mob_chimenea_2"
+      },
+      {
+        "mueble": "estante_armas",
+        "at": "W15",
+        "carta": "carta_mob_armeria_3"
+      }
+    ],
+    "leyenda": null,
+    "mecanicas_tags": [
+      "escolta_de_pnj"
+    ],
+    "patrones": [
+      "cripta_m02_la_fuga",
+      "horror_m03_el_rescate",
+      "hq_m02_el_rescate_de_sir_ragnar",
+      "maga_m02_en_tierra_sagrada",
+      "maga_m04_el_prospector_elfico"
+    ],
+    "topologia": {
+      "rocas_pasillo": [
+        "Z1",
+        "Z2",
+        "Z3",
+        "Z4",
+        "Z5",
+        "Z6",
+        "Z7",
+        "Z8",
+        "Z9",
+        "R10",
+        "S10",
+        "T10",
+        "U10",
+        "V10",
+        "W10",
+        "X10",
+        "Y10",
+        "Z10",
+        "J11",
+        "Z11",
+        "J12",
+        "Z12",
+        "J13",
+        "K13",
+        "L13",
+        "M13",
+        "Z13",
+        "M14",
+        "Z14",
+        "M15",
+        "Z15",
+        "M16",
+        "Z16",
+        "M17",
+        "Z17",
+        "A18",
+        "M18",
+        "Z18",
+        "A19",
+        "B19",
+        "C19",
+        "D19",
+        "E19",
+        "F19",
+        "G19",
+        "H19",
+        "I19",
+        "X19",
+        "Y19",
+        "Z19"
+      ],
+      "rocas_rodeo": [],
+      "zonas_selladas": [
+        [
+          "Z1",
+          "Z2",
+          "Z3",
+          "Z4",
+          "Z5",
+          "Z6",
+          "Z7",
+          "Z8",
+          "Z9",
+          "R10",
+          "S10",
+          "T10",
+          "U10",
+          "V10",
+          "W10",
+          "X10",
+          "Y10",
+          "Z10",
+          "Z11",
+          "Z12",
+          "Z13",
+          "Z14",
+          "Z15",
+          "Z16",
+          "Z17",
+          "Z18",
+          "X19",
+          "Y19",
+          "Z19"
+        ],
+        [
+          "J11",
+          "J12",
+          "J13",
+          "K13",
+          "L13",
+          "M13",
+          "M14",
+          "M15",
+          "M16",
+          "M17",
+          "M18"
+        ],
+        [
+          "A18",
+          "A19",
+          "B19",
+          "C19",
+          "D19",
+          "E19",
+          "F19",
+          "G19",
+          "H19",
+          "I19"
+        ]
+      ],
+      "sellado_pct": 33.78,
+      "salas_puente": [],
+      "puertas_repetidas_excepcion": 0,
+      "puertas_entre_salas": 4,
+      "rodeo": 1.0
+    },
+    "distribucion": {
+      "salas": {
+        "min": 9,
+        "max": 13
+      },
+      "contiguas": 2,
+      "rocas_max": 2,
+      "desvio_min": 1.1,
+      "densidad_puertas": 0.4,
+      "patrullas": {
+        "min": 1,
+        "max": 2
+      },
+      "trampas_pasillo": {
+        "min": 1,
+        "max": 2
+      },
+      "muebles_extra": 6,
+      "sellado_pasillo": {
+        "pct_min": 1.621621,
+        "pct_max": 62.162162
+      },
+      "monstruos": {
+        "por_4_heroes": 22,
+        "variacion_pct": 15
+      },
+      "puertas_secretas": {
+        "pct_min": 0.0,
+        "pct_max": 25.0
+      },
+      "reparto_enemigos": {
+        "concentracion": 0.2
+      },
+      "estilo": "oficial",
+      "roles": {
+        "vacia": 0.1,
+        "mobiliario": 0.1,
+        "especial": 0.1
+      },
+      "ocupacion_max_sala": 0.35,
+      "salas_usadas": 10,
+      "puertas_secretas_pct_sorteado": 13.224778,
+      "sellado_objetivo_pct": 32.73,
+      "sellado_alcanzado_pct": 33.78
+    }
+  },
+  "texto": {
+    "historia": null,
+    "pergamino": null,
+    "notas": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "D": null,
+      "E": null,
+      "F": null,
+      "G": null,
+      "H": null,
+      "I": null,
+      "J": null,
+      "K": null,
+      "L": null
+    },
+    "reglas_especiales": null,
+    "cierre": null
+  },
+  "avisos": [
+    "mueble trono: colocacion no declarada; se infiere 'centro'",
+    "mueble mesa: colocacion no declarada; se infiere 'centro'",
+    "mueble biblioteca: colocacion no declarada; se infiere 'pared'",
+    "mueble tumba: colocacion no declarada; se infiere 'centro'",
+    "mueble chimenea: colocacion no declarada; se infiere 'pared'",
+    "mueble estante_armas: colocacion no declarada; se infiere 'pared'"
+  ],
+  "procedencia": {
+    "catalogos": {
+      "enemigos": 7,
+      "equipo": 4,
+      "hechizos": 5,
+      "historias": 3,
+      "mobiliario_tesoros_elementos": 9,
+      "personajes": 6,
+      "trampas": 5
+    },
+    "generado": "2026-11-07",
+    "motor": 2
+  }
+}

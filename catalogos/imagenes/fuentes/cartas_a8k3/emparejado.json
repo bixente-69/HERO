@@ -1,0 +1,2267 @@
+{
+ "version": 1,
+ "asignaciones": [
+  {
+   "catalogo": "enemigos",
+   "id": "goblin",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "base_cartas_p03_f1c1"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Goblin",
+    "cifras": {
+     "movimiento": 10,
+     "ataque": 2,
+     "defensa": 1,
+     "cuerpo": 1,
+     "mente": 1
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "orco",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "base_cartas_p03_f1c2"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Orco",
+    "cifras": {
+     "movimiento": 8,
+     "ataque": 3,
+     "defensa": 2,
+     "cuerpo": 1,
+     "mente": 2
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "abominacion",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "base_cartas_p03_f1c3"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Abominación",
+    "cifras": {
+     "movimiento": 6,
+     "ataque": 3,
+     "defensa": 3,
+     "cuerpo": 2,
+     "mente": 3
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "zombi",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "base_cartas_p03_f2c1"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Zombi",
+    "cifras": {
+     "movimiento": 5,
+     "ataque": 2,
+     "defensa": 3,
+     "cuerpo": 1,
+     "mente": 0
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "esqueleto",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "base_cartas_p03_f2c2"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Esqueleto",
+    "cifras": {
+     "movimiento": 6,
+     "ataque": 2,
+     "defensa": 2,
+     "cuerpo": 1,
+     "mente": 0
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "momia",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "base_cartas_p03_f2c3"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Momia",
+    "cifras": {
+     "movimiento": 4,
+     "ataque": 3,
+     "defensa": 4,
+     "cuerpo": 2,
+     "mente": 0
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "guerrero_terror",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "base_cartas_p03_f3c1"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Guerrero del Terror",
+    "cifras": {
+     "movimiento": 7,
+     "ataque": 4,
+     "defensa": 4,
+     "cuerpo": 3,
+     "mente": 3
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "gargola",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "base_cartas_p03_f3c2"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Gárgola",
+    "cifras": {
+     "movimiento": 6,
+     "ataque": 4,
+     "defensa": 5,
+     "cuerpo": 3,
+     "mente": 4
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "ballestero_tenebroso",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "horror_cartas_p07_f1c2"
+   },
+   "lectura": {
+    "nombre": "El Ballestero",
+    "cifras": {
+     "movimiento": 6,
+     "ataque": 3,
+     "defensa": 3,
+     "cuerpo": 2,
+     "mente": 2
+    }
+   },
+   "nota": "Carta de mercenario de El Horror Congelado; es la misma figura y tiene las mismas cifras que la de la Compañía Tenebrosa de Neef."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "ballestero_malvado",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "horror_cartas_p07_f1c2"
+   },
+   "lectura": {
+    "nombre": "El Ballestero",
+    "cifras": {
+     "movimiento": 6,
+     "ataque": 3,
+     "defensa": 3,
+     "cuerpo": 2,
+     "mente": 2
+    }
+   },
+   "nota": "Usa la carta de «El Ballestero» de El Horror Congelado (mismas cifras)."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "alabardera_tenebrosa",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "horror_cartas_p07_f1c3"
+   },
+   "lectura": {
+    "nombre": "La Alabardera",
+    "cifras": {
+     "movimiento": 6,
+     "ataque": 3,
+     "defensa": 3,
+     "cuerpo": 2,
+     "mente": 2
+    }
+   },
+   "nota": "Carta de mercenario de El Horror Congelado; es la misma figura y tiene las mismas cifras que la de la Compañía Tenebrosa de Neef."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "espadachin_tenebroso",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "horror_cartas_p07_f2c1"
+   },
+   "lectura": {
+    "nombre": "El Espadachín",
+    "cifras": {
+     "movimiento": 5,
+     "ataque": 4,
+     "defensa": 5,
+     "cuerpo": 2,
+     "mente": 2
+    }
+   },
+   "nota": "Carta de mercenario de El Horror Congelado; es la misma figura y tiene las mismas cifras que la de la Compañía Tenebrosa de Neef."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "exploradora_tenebrosa",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "horror_cartas_p07_f2c2"
+   },
+   "lectura": {
+    "nombre": "La Exploradora",
+    "cifras": {
+     "movimiento": 9,
+     "ataque": 2,
+     "defensa": 3,
+     "cuerpo": 2,
+     "mente": 2
+    }
+   },
+   "nota": "Carta de mercenario de El Horror Congelado; es la misma figura y tiene las mismas cifras que la de la Compañía Tenebrosa de Neef."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "oso_polar_de_guerra",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "horror_cartas_p07_f2c3"
+   },
+   "lectura": {
+    "nombre": "Oso de Guerra Polar",
+    "cifras": {
+     "movimiento": 6,
+     "ataque": 4,
+     "defensa": 3,
+     "cuerpo": 6,
+     "mente": 2
+    }
+   },
+   "nota": "La carta lo llama «Oso de Guerra Polar», lo clasifica como aliado de pago y su ataque es «4/4» (dos ataques de 4 dados)."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "gremlin_de_hielo",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "horror_cartas_p07_f3c1"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Gremlin de Hielo",
+    "cifras": {
+     "movimiento": 10,
+     "ataque": 2,
+     "defensa": 3,
+     "cuerpo": 3,
+     "mente": 3
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "yeti",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "horror_cartas_p07_f3c2"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Yeti",
+    "cifras": {
+     "movimiento": 8,
+     "ataque": 3,
+     "defensa": 3,
+     "cuerpo": 5,
+     "mente": 2
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "horror_congelado",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "horror_cartas_p07_f3c3"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Horror Congelado",
+    "cifras": {
+     "movimiento": 8,
+     "ataque": 5,
+     "defensa": 4,
+     "cuerpo": 6,
+     "mente": 4
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "asesina",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "luna_cartas_p01_f3c3"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Asesina",
+    "cifras": {
+     "movimiento": 10,
+     "ataque": 5,
+     "defensa": 3,
+     "cuerpo": 2,
+     "mente": 3
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "sectario_terror",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "luna_cartas_p02_f1c1"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Sectario del Terror",
+    "cifras": {
+     "movimiento": 7,
+     "ataque": 2,
+     "defensa": 2,
+     "cuerpo": 1,
+     "mente": 2
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "arquero_elfico",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "luna_cartas_p02_f1c2"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Arquero Élfico",
+    "cifras": {
+     "movimiento": 6,
+     "ataque": 4,
+     "defensa": 2,
+     "cuerpo": 3,
+     "mente": 2
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "guerrero_elfico",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "luna_cartas_p02_f1c3"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Guerrero Élfico",
+    "cifras": {
+     "movimiento": 6,
+     "ataque": 4,
+     "defensa": 3,
+     "cuerpo": 3,
+     "mente": 2
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "guardia_magico",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "luna_cartas_p02_f2c1"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Guardia Mágico",
+    "cifras": {
+     "movimiento": 8,
+     "ataque": 4,
+     "defensa": 4,
+     "cuerpo": 3,
+     "mente": 3
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "sir_ragnar",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "luna_cartas_p02_f2c2"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Sir Ragnar",
+    "cifras": {
+     "movimiento": 5,
+     "ataque": 5,
+     "defensa": 5,
+     "cuerpo": 4,
+     "mente": 4
+    }
+   },
+   "nota": "La carta lo trata como jefe de La Luna del Terror; el catálogo lo guarda como PNJ del Retorno con otras cifras: son dos usos distintos, decidir cuál manda."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "espectro",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "luna_cartas_p02_f2c3"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Espectro",
+    "cifras": {
+     "movimiento": 8,
+     "ataque": 3,
+     "defensa": 3,
+     "cuerpo": 1,
+     "mente": 0
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "aparicion_terror",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "luna_cartas_p02_f3c1"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Aparición del Terror",
+    "cifras": {
+     "movimiento": 9,
+     "ataque": 6,
+     "defensa": 4,
+     "cuerpo": 5,
+     "mente": 5
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "magrian",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "luna_cartas_p02_f3c1"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Aparición del Terror",
+    "cifras": {
+     "movimiento": 9,
+     "ataque": 6,
+     "defensa": 4,
+     "cuerpo": 5,
+     "mente": 5
+    }
+   },
+   "nota": "Usa la carta de la «Aparición del Terror» (mismas cifras); la carta no lleva el nombre Magrian."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "lobo_gigante",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "maga_cartas_p01_f2c1"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Lobo Gigante",
+    "cifras": {
+     "movimiento": 9,
+     "ataque": 6,
+     "defensa": 3,
+     "cuerpo": 5,
+     "mente": 1
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "ogro",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "maga_cartas_p01_f2c2"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Ogro",
+    "cifras": {
+     "movimiento": 4,
+     "ataque": 6,
+     "defensa": 4,
+     "cuerpo": 5,
+     "mente": 2
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "reina_de_los_espiritus",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "tormento_cartas_p01_f2c2"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Reina de Espíritus",
+    "cifras": {
+     "movimiento": 7,
+     "ataque": 4,
+     "defensa": 4,
+     "cuerpo": 6,
+     "mente": 3
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "fellmarak",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "telor_cartas_p01_f1c2"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Fellmarak",
+    "cifras": {
+     "movimiento": 8,
+     "ataque": 5,
+     "defensa": 4,
+     "cuerpo": 6,
+     "mente": 6
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "venim",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "venim_carta_p01_f1c3"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p04_f1c1",
+    "archivo": "reverso_monstruo"
+   },
+   "lectura": {
+    "nombre": "Venim",
+    "cifras": {
+     "movimiento": 9,
+     "ataque": 6,
+     "defensa": 6,
+     "cuerpo": 5,
+     "mente": 4
+    }
+   }
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "tumulario",
+   "estado": "fan",
+   "anverso": {
+    "recorte": "megaconjunta_fan_p763_f1c1"
+   },
+   "lectura": {
+    "nombre": "Tumulario",
+    "cifras": {
+     "movimiento": 6,
+     "ataque": 2,
+     "defensa": 4,
+     "cuerpo": 2,
+     "mente": 0
+    }
+   },
+   "nota": "Carta de fans (MegaConjunta v7.3); sus cifras las inventó el autor de la carta. Cifras leídas por una sola IA (agy) o con discrepancia entre lecturas."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "bandido",
+   "estado": "fan",
+   "anverso": {
+    "recorte": "megaconjunta_fan_p799_f1c1"
+   },
+   "lectura": {
+    "nombre": "Bandido",
+    "cifras": {
+     "movimiento": 8,
+     "ataque": 2,
+     "defensa": 2,
+     "cuerpo": 1,
+     "mente": 2
+    }
+   },
+   "nota": "Carta de fans (MegaConjunta v7.3); sus cifras las inventó el autor de la carta. Cifras leídas por una sola IA (agy) o con discrepancia entre lecturas."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "hombre_lobo",
+   "estado": "fan",
+   "anverso": {
+    "recorte": "megaconjunta_fan_p803_f1c1"
+   },
+   "lectura": {
+    "nombre": "Hombre Lobo",
+    "cifras": {
+     "movimiento": 9,
+     "ataque": 4,
+     "defensa": 3,
+     "cuerpo": 3,
+     "mente": 2
+    }
+   },
+   "nota": "Carta de fans (MegaConjunta v7.3); sus cifras las inventó el autor de la carta. Ataque «4/4» (dos ataques). Cifras leídas por una sola IA (agy) o con discrepancia entre lecturas."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "barbaro",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "base_cartas_p01_f1c1"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p02_f1c3"
+   },
+   "lectura": {
+    "nombre": "Bárbaro",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 3,
+     "defensa": 2,
+     "cuerpo": 8,
+     "mente": 2
+    }
+   }
+  },
+  {
+   "catalogo": "personajes",
+   "id": "enano",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "base_cartas_p01_f1c2"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p02_f1c2"
+   },
+   "lectura": {
+    "nombre": "Enano",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 2,
+     "defensa": 2,
+     "cuerpo": 7,
+     "mente": 3
+    }
+   },
+   "nota": "Hay otra carta del Enano en imagenes.carta_mobiliario (fans, Mobiliario 2023)."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "elfa",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "base_cartas_p01_f1c3"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p02_f1c1"
+   },
+   "lectura": {
+    "nombre": "Elfa",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 2,
+     "defensa": 2,
+     "cuerpo": 6,
+     "mente": 4
+    }
+   }
+  },
+  {
+   "catalogo": "personajes",
+   "id": "mago",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "base_cartas_p01_f2c1"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p02_f2c3"
+   },
+   "lectura": {
+    "nombre": "Mago",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 1,
+     "defensa": 2,
+     "cuerpo": 4,
+     "mente": 6
+    }
+   },
+   "nota": "La caja base trae dos cartas de Mago (la otra: base_cartas_p01_f3c3) y una de Maga (base_cartas_p01_f3c2); el catálogo solo tiene un Mago."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "enana",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "base_cartas_p01_f3c1"
+   },
+   "reverso": {
+    "recorte": "base_cartas_p02_f3c3"
+   },
+   "lectura": {
+    "nombre": "Enana",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 2,
+     "defensa": 2,
+     "cuerpo": 7,
+     "mente": 3
+    }
+   },
+   "nota": "Carta de la caja base; la carta de fans de Mobiliario sigue en imagenes.carta_anverso."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "barbara",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "horror_cartas_p07_f1c1"
+   },
+   "reverso": {
+    "recorte": "horror_cartas_p08_f1c3"
+   },
+   "lectura": {
+    "nombre": "Bárbara",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 3,
+     "defensa": 2,
+     "cuerpo": 8,
+     "mente": 2
+    }
+   },
+   "nota": "Carta de El Horror Congelado; la caja base trae otra Bárbara con las mismas cifras (base_cartas_p01_f2c2)."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "elfo",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "maga_cartas_p01_f1c1"
+   },
+   "reverso": {
+    "recorte": "maga_cartas_p02_f1c3"
+   },
+   "lectura": {
+    "nombre": "Elfo",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 2,
+     "defensa": 2,
+     "cuerpo": 6,
+     "mente": 4
+    }
+   },
+   "nota": "Carta de La Maga del Espejo; la caja base trae otro Elfo con las mismas cifras (base_cartas_p01_f2c3)."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "bruja",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "telor_cartas_p01_f1c1"
+   },
+   "reverso": {
+    "recorte": "telor_cartas_p02_f1c3"
+   },
+   "lectura": {
+    "nombre": "Bruja",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 2,
+     "defensa": 2,
+     "cuerpo": 4,
+     "mente": 5
+    }
+   }
+  },
+  {
+   "catalogo": "personajes",
+   "id": "bardo",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "tormento_cartas_p01_f2c1"
+   },
+   "reverso": {
+    "recorte": "tormento_cartas_p02_f2c3"
+   },
+   "lectura": {
+    "nombre": "Bardo",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 2,
+     "defensa": 2,
+     "cuerpo": 5,
+     "mente": 4
+    }
+   }
+  },
+  {
+   "catalogo": "personajes",
+   "id": "druida",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "druida_carta_p01_f1c1"
+   },
+   "reverso": {
+    "recorte": "druida_carta_p02_f1c3"
+   },
+   "lectura": {
+    "nombre": "Druida",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 1,
+     "defensa": 2,
+     "cuerpo": 6,
+     "mente": 4
+    }
+   }
+  },
+  {
+   "catalogo": "personajes",
+   "id": "picaro",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "picaro_cartas_p03_f1c1"
+   },
+   "reverso": {
+    "recorte": "picaro_cartas_p04_f1c3"
+   },
+   "lectura": {
+    "nombre": "Pícaro",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 1,
+     "defensa": 2,
+     "cuerpo": 5,
+     "mente": 4
+    }
+   },
+   "nota": "Variante femenina (Pícara): picaro_cartas_p01_f1c1 y reverso picaro_cartas_p02_f1c3 (misma ficha, otro dibujo)."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "mercenario_ballestera",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "luna_cartas_p01_f2c2"
+   },
+   "lectura": {
+    "nombre": "Ballestera",
+    "cifras": {
+     "movimiento": 6,
+     "ataque": 3,
+     "defensa": 3,
+     "cuerpo": 2,
+     "mente": 2
+    }
+   }
+  },
+  {
+   "catalogo": "personajes",
+   "id": "mercenario_exploradora",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "luna_cartas_p01_f2c3"
+   },
+   "lectura": {
+    "nombre": "Exploradora",
+    "cifras": {
+     "movimiento": 9,
+     "ataque": 2,
+     "defensa": 3,
+     "cuerpo": 2,
+     "mente": 2
+    }
+   }
+  },
+  {
+   "catalogo": "personajes",
+   "id": "mercenario_guja",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "luna_cartas_p01_f3c1"
+   },
+   "lectura": {
+    "nombre": "Guja",
+    "cifras": {
+     "movimiento": 6,
+     "ataque": 3,
+     "defensa": 3,
+     "cuerpo": 2,
+     "mente": 2
+    }
+   }
+  },
+  {
+   "catalogo": "personajes",
+   "id": "mercenario_taladora",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "luna_cartas_p01_f3c2"
+   },
+   "lectura": {
+    "nombre": "Taladora",
+    "cifras": {
+     "movimiento": 5,
+     "ataque": 4,
+     "defensa": 5,
+     "cuerpo": 2,
+     "mente": 2
+    }
+   }
+  },
+  {
+   "catalogo": "personajes",
+   "id": "mercenario_arquero_elfo",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "maga_cartas_p01_f1c2"
+   },
+   "lectura": {
+    "nombre": "Arquero Elfo",
+    "cifras": {
+     "movimiento": 6,
+     "ataque": 4,
+     "defensa": 2,
+     "cuerpo": 3,
+     "mente": 2
+    }
+   }
+  },
+  {
+   "catalogo": "personajes",
+   "id": "mercenario_guerrero_elfo",
+   "estado": "oficial",
+   "anverso": {
+    "recorte": "maga_cartas_p01_f1c3"
+   },
+   "lectura": {
+    "nombre": "Guerrero Elfo",
+    "cifras": {
+     "movimiento": 6,
+     "ataque": 4,
+     "defensa": 3,
+     "cuerpo": 3,
+     "mente": 2
+    }
+   }
+  },
+  {
+   "catalogo": "personajes",
+   "id": "caballero",
+   "estado": "oficial",
+   "anverso": {
+    "fichero": "imagenes/carta_caballero.jpg"
+   },
+   "lectura": {
+    "nombre": "Caballero",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 2,
+     "defensa": 3,
+     "cuerpo": 7,
+     "mente": 2
+    }
+   },
+   "nota": "Carta de Hero Collection (manda la oficial por decisión del usuario del 03/11/2026); La Luna del Terror trae otra con las mismas cifras (luna_cartas_p01_f1c1)."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "caballera",
+   "estado": "oficial",
+   "anverso": {
+    "fichero": "imagenes/carta_caballera.jpg"
+   },
+   "lectura": {
+    "nombre": "Caballera",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 2,
+     "defensa": 3,
+     "cuerpo": 7,
+     "mente": 2
+    }
+   },
+   "nota": "Resolución baja (325x457)."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "monje",
+   "estado": "oficial",
+   "anverso": {
+    "fichero": "imagenes/carta_monje_m.jpg"
+   },
+   "reverso": {
+    "fichero": "imagenes/carta_monje_m_reverso.jpg"
+   },
+   "lectura": {
+    "nombre": "Monje",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 1,
+     "defensa": 3,
+     "cuerpo": 6,
+     "mente": 4
+    }
+   },
+   "nota": "Variante femenina: imagenes/carta_monje_f.jpg y su reverso. Cifras leídas por una sola IA (agy) o con discrepancia entre lecturas."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "aliado_lobo",
+   "estado": "oficial",
+   "anverso": {
+    "fichero": "imagenes/carta_aliado_lobo.jpg"
+   },
+   "lectura": {
+    "nombre": "Lobo",
+    "cifras": {
+     "movimiento": 10,
+     "ataque": 3,
+     "defensa": 2,
+     "cuerpo": 5,
+     "mente": 1
+    }
+   },
+   "nota": "De El Horror Congelado, Extra Cards."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "brynn",
+   "estado": "oficial",
+   "anverso": {
+    "fichero": "imagenes/carta_brynn_anverso.jpg"
+   },
+   "reverso": {
+    "fichero": "imagenes/carta_brynn_reverso.jpg"
+   },
+   "lectura": {
+    "nombre": "Barbaro",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 4,
+     "defensa": 2,
+     "cuerpo": 9,
+     "mente": 2
+    }
+   },
+   "nota": "Carta impresa DesHero 2024 (hoja del usuario). Resolución baja (225x321): es la única que hay; la plantilla .psd está en HEROQUEST\\HOJAS DE PERSONAJE DESCENT. La cartela de la carta dice «Bárbaro» (la clase), no «Brynn»."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "kehli",
+   "estado": "oficial",
+   "anverso": {
+    "fichero": "imagenes/carta_kehli_anverso.jpg"
+   },
+   "reverso": {
+    "fichero": "imagenes/carta_kehli_reverso.jpg"
+   },
+   "lectura": {
+    "nombre": "Kehli",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 2,
+     "defensa": 2,
+     "cuerpo": 7,
+     "mente": 3
+    }
+   },
+   "nota": "Carta impresa DesHero 2024 (hoja del usuario). Resolución baja (225x321): es la única que hay; la plantilla .psd está en HEROQUEST\\HOJAS DE PERSONAJE DESCENT. Cifras leídas por una sola IA (agy) o con discrepancia entre lecturas."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "galaden",
+   "estado": "oficial",
+   "anverso": {
+    "fichero": "imagenes/carta_galaden_anverso.jpg"
+   },
+   "reverso": {
+    "fichero": "imagenes/carta_galaden_reverso.jpg"
+   },
+   "lectura": {
+    "nombre": "Galaden",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 2,
+     "defensa": 2,
+     "cuerpo": 6,
+     "mente": 4
+    }
+   },
+   "nota": "Carta impresa DesHero 2024 (hoja del usuario). Resolución baja (225x321): es la única que hay; la plantilla .psd está en HEROQUEST\\HOJAS DE PERSONAJE DESCENT."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "syrus",
+   "estado": "oficial",
+   "anverso": {
+    "fichero": "imagenes/carta_syrus_anverso.jpg"
+   },
+   "reverso": {
+    "fichero": "imagenes/carta_syrus_reverso.jpg"
+   },
+   "lectura": {
+    "nombre": "Syrus",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 1,
+     "defensa": 2,
+     "cuerpo": 4,
+     "mente": 6
+    }
+   },
+   "nota": "Carta impresa DesHero 2024 (hoja del usuario). Resolución baja (225x321): es la única que hay; la plantilla .psd está en HEROQUEST\\HOJAS DE PERSONAJE DESCENT. Cifras leídas por una sola IA (agy) o con discrepancia entre lecturas."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "vaerix",
+   "estado": "oficial",
+   "anverso": {
+    "fichero": "imagenes/carta_vaerix_anverso.jpg"
+   },
+   "reverso": {
+    "fichero": "imagenes/carta_vaerix_reverso.jpg"
+   },
+   "lectura": {
+    "nombre": "Vaerix",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 2,
+     "defensa": 3,
+     "cuerpo": 7,
+     "mente": 4
+    }
+   },
+   "nota": "Carta impresa DesHero 2024 (hoja del usuario). Resolución baja (225x321): es la única que hay; la plantilla .psd está en HEROQUEST\\HOJAS DE PERSONAJE DESCENT. Cifras leídas por una sola IA (agy) o con discrepancia entre lecturas."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "chance",
+   "estado": "oficial",
+   "anverso": {
+    "fichero": "imagenes/carta_chance_anverso.jpg"
+   },
+   "reverso": {
+    "fichero": "imagenes/carta_chance_reverso.jpg"
+   },
+   "lectura": {
+    "nombre": "Picaro",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 1,
+     "defensa": 2,
+     "cuerpo": 5,
+     "mente": 4
+    }
+   },
+   "nota": "Carta impresa DesHero 2024 (hoja del usuario). Resolución baja (225x321): es la única que hay; la plantilla .psd está en HEROQUEST\\HOJAS DE PERSONAJE DESCENT. La cartela de la carta dice «Pícaro» (la clase), no «Chance»."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "clerigo",
+   "estado": "fan",
+   "anverso": {
+    "fichero": "imagenes/carta_clerigo.jpg"
+   },
+   "reverso": {
+    "fichero": "imagenes/carta_clerigo_reverso.jpg"
+   },
+   "lectura": {
+    "nombre": "Clerigo",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 1,
+     "defensa": 2,
+     "cuerpo": 4,
+     "mente": 6
+    }
+   },
+   "nota": "Carta de fans (Mobiliario 2023, Soriano)."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "vikingo",
+   "estado": "fan",
+   "anverso": {
+    "fichero": "imagenes/carta_vikingo.jpg"
+   },
+   "reverso": {
+    "fichero": "imagenes/carta_vikingo_reverso.jpg"
+   },
+   "lectura": {
+    "nombre": "Vikingo",
+    "cifras": {
+     "movimiento": null,
+     "ataque": 1,
+     "defensa": 3,
+     "cuerpo": 7,
+     "mente": 3
+    }
+   },
+   "nota": "Carta de fans (Mobiliario 2023, Soriano). Cifras leídas por una sola IA (agy) o con discrepancia entre lecturas."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "gnomo",
+   "estado": "fan",
+   "anverso": {
+    "fichero": "imagenes/carta_gnomo.jpg"
+   },
+   "lectura": {
+    "nombre": "Gnomo",
+    "cifras": {
+     "movimiento": 7,
+     "ataque": null,
+     "defensa": null,
+     "cuerpo": null,
+     "mente": null
+    }
+   },
+   "nota": "Carta de fans (Mobiliario 2023, Soriano). Cifras leídas por una sola IA (agy) o con discrepancia entre lecturas."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "aliado_cuervo",
+   "estado": "fan",
+   "anverso": {
+    "fichero": "imagenes/carta_aliado_cuervo.jpg"
+   },
+   "lectura": {
+    "nombre": "Cuervo",
+    "cifras": {
+     "movimiento": 12,
+     "ataque": 1,
+     "defensa": 1,
+     "cuerpo": 1,
+     "mente": 2
+    }
+   },
+   "nota": "Carta de fans (Mobiliario 2023, Soriano)."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "aliado_leon",
+   "estado": "fan",
+   "anverso": {
+    "fichero": "imagenes/carta_aliado_leon.jpg"
+   },
+   "lectura": {
+    "nombre": "León",
+    "cifras": {
+     "movimiento": 8,
+     "ataque": 3,
+     "defensa": 2,
+     "cuerpo": 5,
+     "mente": 2
+    }
+   },
+   "nota": "Carta de fans (Mobiliario 2023, Soriano)."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "aliado_mono",
+   "estado": "fan",
+   "anverso": {
+    "fichero": "imagenes/carta_aliado_mono.jpg"
+   },
+   "lectura": {
+    "nombre": "Mono",
+    "cifras": {
+     "movimiento": 7,
+     "ataque": 1,
+     "defensa": 1,
+     "cuerpo": 2,
+     "mente": 2
+    }
+   },
+   "nota": "Carta de fans (Mobiliario 2023, Soriano)."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "aliado_murcielago",
+   "estado": "fan",
+   "anverso": {
+    "fichero": "imagenes/carta_aliado_murcielago.jpg"
+   },
+   "lectura": {
+    "nombre": "Murciélago",
+    "cifras": {
+     "movimiento": 12,
+     "ataque": 1,
+     "defensa": 1,
+     "cuerpo": 2,
+     "mente": 1
+    }
+   },
+   "nota": "Carta de fans (Mobiliario 2023, Soriano)."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "aliado_perro",
+   "estado": "fan",
+   "anverso": {
+    "fichero": "imagenes/carta_aliado_perro.jpg"
+   },
+   "lectura": {
+    "nombre": "Perro",
+    "cifras": {
+     "movimiento": 10,
+     "ataque": 2,
+     "defensa": 1,
+     "cuerpo": 2,
+     "mente": 1
+    }
+   },
+   "nota": "Carta de fans (Mobiliario 2023, Soriano)."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "aliado_raton",
+   "estado": "fan",
+   "anverso": {
+    "fichero": "imagenes/carta_aliado_raton.jpg"
+   },
+   "lectura": {
+    "nombre": "Ratón",
+    "cifras": {
+     "movimiento": 12,
+     "ataque": 1,
+     "defensa": 1,
+     "cuerpo": 1,
+     "mente": 1
+    }
+   },
+   "nota": "Carta de fans (Mobiliario 2023, Soriano)."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "aliado_tigre",
+   "estado": "fan",
+   "anverso": {
+    "fichero": "imagenes/carta_aliado_tigre.jpg"
+   },
+   "lectura": {
+    "nombre": "Tigre",
+    "cifras": {
+     "movimiento": 8,
+     "ataque": 3,
+     "defensa": 2,
+     "cuerpo": 5,
+     "mente": 2
+    }
+   },
+   "nota": "Carta de fans (Mobiliario 2023, Soriano)."
+  }
+ ],
+ "pendientes": [
+  {
+   "catalogo": "enemigos",
+   "id": "hechicero",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "verag",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "momia_fellmarg",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "ulag",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "gulthor",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "grak",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "wardoz",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "balur",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "senor_de_los_brujos",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "berserker_uthuk",
+   "nota": "Enemigo de Descent: la app oculta sus cifras y HeroQuest no trae hoja. Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "bruja_de_sangre",
+   "nota": "Enemigo de Descent: la app oculta sus cifras y HeroQuest no trae hoja. Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "espectro_descent",
+   "nota": "Hay una carta de fans de «Espectro» en la MegaConjunta (página 745: 8/3/3/1/0, las mismas cifras que el Espectro de La Luna del Terror) pero no se sabe si es el espectro de Descent: no se enlaza."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "hibrido_de_dragon",
+   "nota": "Enemigo de Descent: la app oculta sus cifras y HeroQuest no trae hoja. Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "centurion_hibrido_de_dragon",
+   "nota": "Enemigo de Descent: la app oculta sus cifras y HeroQuest no trae hoja. Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "aladesvanecida",
+   "nota": "Enemigo de Descent: la app oculta sus cifras y HeroQuest no trae hoja. Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "golem",
+   "nota": "La «carta» Gólem de la MegaConjunta (p. 1139) es un hechizo, no una hoja de monstruo."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "guerrero_mezo",
+   "nota": "Figura de Mezo sin hoja en el material revisado."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "chaman_mezo",
+   "nota": "Figura de Mezo sin hoja en el material revisado."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "heroe_tribu_mezo",
+   "nota": "Figura de Mezo sin hoja en el material revisado."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "dios_ah_puch",
+   "nota": "Figura de Mezo sin hoja en el material revisado."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "dios_cabracan",
+   "nota": "Figura de Mezo sin hoja en el material revisado."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "dios_ixchel",
+   "nota": "Figura de Mezo sin hoja en el material revisado."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "dios_kukulcan",
+   "nota": "Figura de Mezo sin hoja en el material revisado."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "jinete_espectral",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "bellthor",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "skulmar",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "kessandria",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "guardia_del_mal",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "senor_de_los_brujos_retorno",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "vareg",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "bular",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "dios_del_terror",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "capitan_barco_fantasma",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "ginim",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "zoryana",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "criatura_del_inframundo",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "xor_xel",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "goblin_de_natchga",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "gor_garak",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "goblin_maldito",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "jracksfot",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "lobo_momificado",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "hinsgrim",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "delzarron",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "grinch",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "fantasma_de_ollar",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "demonio_de_la_fuente",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "gargola_reforzada",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "fimir_no_muerto",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "ogro_guerrero",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "hechicero_del_caos",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "bruja_del_culto",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "guerrero_del_caos",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "abagore",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "volkstein",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "caudillo_ogro",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "orok",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "drokur",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "skyrath",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "gnorl",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "kalock",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "ingulash",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "grisalix",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "herax",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "kunaer",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "gurak",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "hermana_ferridiaz",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "hermana_thanosa",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "furloth",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "galroq",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "mephiritus",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "zagore",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "ygabhor",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "gran_alquimista_jefe",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "tormuk",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "sinestra",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "poltergeist",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "mueble_animado_puerta",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "mueble_animado_cofre",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "mueble_animado_trono",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "mueble_animado_potro",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "mueble_animado_armario",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "mueble_animado_mesa",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "mueble_animado_mesa_brujeria",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "mueble_animado_banco_alquimista",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "mueble_animado_chimenea",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "mueble_animado_libreria",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "mueble_animado_armeria",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "mueble_animado_tumba",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "alter",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "tirrit",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "armaduras_encantadas",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "borokk",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "cambiaformas",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "gragor",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "ograk",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "guardian_del_risco_de_grin",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "goblin_encantado",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "gor_lethim_kar",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "esqueleto_de_abominacion",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "esqueleto_de_gran_mago",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "guardia_apocaliptica_con_escudo",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "caballero_no_muerto",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "kavra",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "vilor",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "kelvinos",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "krag",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "bruja_del_pantano",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "calavera_del_terror",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "esqueleto_de_minotauro",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "momia_enana",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "reina_goblin_buubhealxea",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "rey_archaloneus",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "kedrick_gilbane",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "salvoyent",
+   "nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "orco_no_muerto",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "goblin_no_muerto",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "enemigos",
+   "id": "sarcofago_de_kessandria",
+   "nota": "Sin hoja en los PDF revisados (cifras del libro de misiones o de fans). Hoja nueva al estilo de las originales."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "archimaga_sinestra",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "reina_terrellia",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "princesa_millandriel",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "ithraeon",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "zerese",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "gran_alquimista",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "prospector_real",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "tormuk_el_necromante",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "cortesanos_de_la_reina",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "mentor",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "princesa_meek",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "rey_de_godo",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "trotanieves",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "sir_nicolas",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "guia_traidor",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "trader_empires",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "heroes_corruptos_empires",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "borokk_pnj",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "espiritu_de_telor",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "fellmarak_pnj",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "gawr",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "gothar",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "gragor_pnj",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "grawshak",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "kenaron",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "krag_pnj",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "melar",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "nyashak",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "ograk_pnj",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "raton_familiar",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "reina_de_los_espiritus_pnj",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "sabio_orco_espectral",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "sigill",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "silvana",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "toni",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "udren",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "vander",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "vilor_pnj",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  },
+  {
+   "catalogo": "personajes",
+   "id": "kessandria_pnj",
+   "nota": "PNJ sin hoja propia en el material revisado."
+  }
+ ]
+}

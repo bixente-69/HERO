@@ -1,0 +1,237 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 10,
+  "ficha": "maga_10",
+  "historia_id": "maga_m10_la_guarida_de_sinestra",
+  "titulo": "El Reino del Reflejo",
+  "lugar": "Reino del Reflejo",
+  "rol": "introduccion",
+  "tipo_objetivo": "matar_jefe",
+  "objetivo": {
+    "descripcion": "Recupera el Arco Élfico de la Venganza del espejo, abre el rastrillo de la celda y derrota al ogro carcelero que retiene a la Princesa Millandriel.",
+    "donde": "K3"
+  },
+  "transporte": null,
+  "fin_al_cumplir": true,
+  "cambios_mapa": [
+    {
+      "poner_puerta": {
+        "at": "K5",
+        "borde": "N",
+        "tipo": "open"
+      }
+    }
+  ],
+  "jefe": {
+    "id": "ogro",
+    "figura_kind": "ogro",
+    "at": "K3",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "sala",
+    "at": "K6"
+  },
+  "salida": null,
+  "recompensa": {
+    "oro": 2000,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "guerrero_terror",
+  "dificultad": "dificil",
+  "imagenes": {
+    "entrada": "escena.maga.m10",
+    "jefe": "escena.maga.ogro",
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Segunda mitad de la aventura doble final. Al otro lado del espejo oscurecido, en la dimensión especular del Reino del Reflejo, esperan la pequeña Princesa Millandriel entre rejas y el sagrado Arco Élfico de la Venganza.",
+    "pergamino": "Habéis cruzado al Reino del Reflejo, la réplica sombría de la Guarida de Sinestra. Localizad el Arco Élfico de la Venganza atrapado en un espejo y abrid la celda donde solloza la Princesa Millandriel. Cuando la niña esté a salvo y la archimaga haya caído, el reino de los elfos volverá a ser libre.",
+    "notas": {
+      "G": "Celda de la Princesa Millandriel. La Llave de Cobre de la Misión 9 abre el rastrillo; si no la tenéis, cada héroe puede intentar forzarlo una vez por turno sacando menos que sus Puntos Corporales actuales con 2 dados rojos. El primer héroe en entrar recibe la ficha de la princesa.",
+      "H": "En el cofre reposa un Gran Rubí valorado en 800 monedas de oro.",
+      "I": "Cofre con trampa de aguja envenenada (3 Puntos Corporales si no se desactiva). Contiene una Poción de Velocidad Élfica para Galaden.",
+      "J": "El espejo muestra el Arco Élfico de la Venganza; si el portador del Lunarium se coloca junto al cristal, puede extraer el arco. Al terminar la misión, la Reina Terrellia lo conserva como reliquia del reino.",
+      "K": "Esta trampilla conecta por un túnel subterráneo peligroso con la sala E de la Misión 9 (1 dado de combate: 1 Punto Corporal si sale calavera, y el turno termina)."
+    },
+    "reglas_especiales": "Continuación directa de la Misión 9 (los Puntos Corporales y Mentales no se recuperan entre ambas partes). Quien entre por el túnel de la trampilla aparece en la sala K (E17). Los monstruos errantes surgen de dos en dos (2 Guerreros del Terror). Al completar el rescate y la caída de Sinestra, Mentor entrega 2000 monedas de oro.",
+    "cierre": "Con la Princesa Millandriel libre y Sinestra vencida, el espejo del Reino del Reflejo pierde su luz oscura para siempre. La Reina Terrellia abraza a su hija en el salón real mientras Mentor honra a Brynn, Galaden, Kehli y Syrus con un cofre de 2000 monedas de oro."
+  },
+  "resumen": "Desenlace de la campaña en el Reino del Reflejo. Los héroes recuperan el Arco Élfico de la Venganza, abaten al ogro carcelero y liberan a la Princesa Millandriel para sellar la derrota de Sinestra.",
+  "momentos": [
+    {
+      "id": "m10_forzar_rastrillo",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": null,
+      "texto": null,
+      "mesa": null,
+      "imagen": null,
+      "efectos": [
+        {
+          "tipo": "prueba_de_puerta",
+          "puertas": [
+            {
+              "at": "K5",
+              "borde": "N"
+            }
+          ],
+          "cifra": "cuerpo",
+          "dados_rojos": 2
+        }
+      ]
+    },
+    {
+      "id": "m10_arco_j",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G11",
+          "F11"
+        ]
+      },
+      "repite": false,
+      "titulo": "El Arco Élfico de la Venganza",
+      "texto": "Al acercar el Lunarium al cristal del espejo de esta cámara, el luminoso Arco Élfico de la Venganza atraviesa el marco y se materializa en tus manos.",
+      "mesa": "Solo puede recogerlo el héroe que lleve el Frasco de Lunarium. Si alguien llegó por la trampilla de la Misión 9, sitúalo en la casilla E17 en mesa. Al acabar la campaña, el arco vuelve a la Reina Terrellia.",
+      "imagen": "escena.maga.arco_venganza",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "arco_elfico_venganza"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10_rubi_h",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "H9",
+          "G9"
+        ]
+      },
+      "repite": false,
+      "titulo": "El Gran Rubí",
+      "texto": "Dentro del cofre centellea un Gran Rubí de talla real valorado en 800 monedas de oro.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "gran_rubi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10_aguja_i",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "E4",
+          "D4",
+          "D2"
+        ]
+      },
+      "repite": false,
+      "titulo": "Aguja letal y Poción de Velocidad",
+      "texto": "Una aguja cargada de ponzoña salta del cierre al abrir el cofre. En el fondo aguarda una Poción de Velocidad para Galaden.",
+      "mesa": "Si habías desactivado antes la trampa del cofre en el tablero, recupera esos 3 Puntos Corporales. La poción solo sirve a Galaden (12 casillas y 2 ataques por turno hasta sufrir 1 daño corporal).",
+      "imagen": "escena.maga.cofre_trampa",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 3,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_velocidad_maga"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10_trampilla_k",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "E17"
+        ]
+      },
+      "repite": true,
+      "titulo": "Trampilla hacia la guarida",
+      "texto": "Esta trampilla oculta se comunica por un estrecho túnel subterráneo con la sala E de la Misión 9.",
+      "mesa": "En la aventura doble física, quien cae aquí regresa por la trampilla de la sala E del otro tablero (S16) tras sufrir el dado del túnel y termina su turno.",
+      "imagen": "escena.maga.trampillas",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "dados": 1,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        }
+      ]
+    },
+    {
+      "id": "m10_rastrillo_g",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "K6",
+          "I3"
+        ]
+      },
+      "repite": false,
+      "titulo": "La celda de la princesa",
+      "texto": "Tras unos recios barrotes de hierro, la pequeña Princesa Millandriel aferra el rastrillo con los ojos iluminados de esperanza al reconoceros.",
+      "mesa": "La Llave de Cobre de la Misión 9 abre el rastrillo al instante. Sin ella, cada héroe puede intentar forzarlo una vez por turno sacando menos que sus Puntos Corporales actuales con 2 dados rojos.",
+      "imagen": "escena.maga.millandriell",
+      "efectos": []
+    },
+    {
+      "id": "m10_rescate_g",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "K3"
+      },
+      "repite": false,
+      "titulo": "¡Princesa Millandriel a salvo!",
+      "texto": "Con la caída del ogro carcelero, la niña corre a abrazaros desbordada de alegría. Con Millandriel libre y Sinestra vencida, el Reino del Reflejo se desvanece tras vosotros.",
+      "mesa": "Entrega la ficha de la Princesa Millandriel al héroe que entró primero. Si aún quedaba pendiente el duelo contra Sinestra en el tablero de la Misión 9, completadlo en mesa para cerrar la victoria.",
+      "imagen": "escena.maga.millandriell",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    }
+  ],
+  "pendientes": [
+    "Continuación directa de la Misión 9: en el libro no se restauran Puntos Corporales ni Mentales entre ambas partes, y la trampilla K (E17) enlaza por túnel con la sala E (S16) de la Misión 9.",
+    "Los monstruos errantes son 2 Guerreros del Terror; la app coloca 1 por defecto y el segundo se añade en mesa.",
+    "La apertura del rastrillo de la celda G (con la Llave de Cobre de la Misión 9 o sacando menos que los Puntos Corporales actuales con 2 dados rojos) se resuelve en mesa; la recompensa final de 2000 monedas de oro refleja el cofre de gratitud de Mentor recogido en el resumen de campaña."
+  ],
+  "fuente": {
+    "pdf": "LA MAGA DEL ESPEJO.pdf",
+    "paginas": "17-18"
+  }
+}

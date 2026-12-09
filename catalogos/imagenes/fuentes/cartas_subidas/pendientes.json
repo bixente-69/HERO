@@ -1,0 +1,79 @@
+{
+ "formato": "deshero_cartas_pendientes",
+ "version": 1,
+ "ayuda": "Cartas que se echan en falta. La lista es abierta: se pueden añadir más. Se marca «subida» sola al aplicar la ficha con la misma clave o el mismo catálogo e id.",
+ "cartas": [
+  {
+   "clave": "agarre_trepador",
+   "nombre": "Agarre Trepador",
+   "que_es": "carta de Hechizo del Terror",
+   "caja": "Las Junglas de Delthrak",
+   "para_que": "Ningún libro dice qué hace y lo usan varios enemigos.",
+   "catalogo": "hechizos",
+   "id": "hechizo_agarre_trepador"
+  },
+  {
+   "clave": "dragon",
+   "nombre": "Dragón",
+   "que_es": "carta de monstruo",
+   "caja": "El Despertar",
+   "para_que": "La figura está sin cifras.",
+   "catalogo": "enemigos",
+   "id": "dragon"
+  },
+  {
+   "clave": "hechicero_goblin",
+   "nombre": "Hechicero Goblin",
+   "que_es": "carta de monstruo",
+   "caja": "Las Junglas de Delthrak",
+   "para_que": "La figura está sin cifras.",
+   "catalogo": "enemigos",
+   "id": "hechicero_goblin"
+  },
+  {
+   "clave": "berserker",
+   "nombre": "Berserker",
+   "que_es": "carta de figura",
+   "caja": "Las Junglas de Delthrak",
+   "para_que": "Todavía no está en la app.",
+   "catalogo": null,
+   "id": null
+  },
+  {
+   "clave": "explorador",
+   "nombre": "Explorador",
+   "que_es": "carta de figura",
+   "caja": "Las Junglas de Delthrak",
+   "para_que": "Todavía no está en la app.",
+   "catalogo": null,
+   "id": null
+  },
+  {
+   "clave": "aliado_raptor",
+   "nombre": "Aliado Raptor",
+   "que_es": "carta de aliado",
+   "caja": "Las Junglas de Delthrak",
+   "para_que": "Todavía no está en la app.",
+   "catalogo": null,
+   "id": null
+  },
+  {
+   "clave": "mercenario_ogro",
+   "nombre": "Mercenario Ogro",
+   "que_es": "carta de mercenario",
+   "caja": "La Horda del Ogro",
+   "para_que": "Todavía no está en la app.",
+   "catalogo": null,
+   "id": null
+  },
+  {
+   "clave": "pocima_levitacion",
+   "nombre": "Pócima de Levitación",
+   "que_es": "carta de tesoro",
+   "caja": "pack de aficionados «Mobiliario 2023»",
+   "para_que": "No se sabe qué hace.",
+   "catalogo": "mobiliario_tesoros_elementos",
+   "id": "pocima_levitacion"
+  }
+ ]
+}

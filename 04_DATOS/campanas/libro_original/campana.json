@@ -1,0 +1,269 @@
+{
+ "formato": "deshero_campana_app",
+ "version": 1,
+ "id": "libro_original",
+ "titulo": "Las catorce misiones del libro",
+ "grupo": "oficial",
+ "descripcion": "Las llamas crepitan en la chimenea de mi estudio arrojando destellos vacilantes sobre los incontables pergaminos acumulados en las estanterías.",
+ "relato": "Las llamas crepitan en la chimenea de mi estudio arrojando destellos vacilantes sobre los incontables pergaminos acumulados en las estanterías. Vuestro adiestramiento inicial ha concluido satisfactoriamente, mas todavía debéis templar vuestro coraje en verdaderas pruebas de fuego para convertiros en auténticos héroes. Debéis saber que hace varias centurias mi antiguo discípulo Zargon sucumbió a la impaciencia y a la soberbia, buscando el poder prohibido en los textos arcanos que hurtó de mi custodia. Desoyendo mis advertencias sobre los temibles sacrificios que exige la oscuridad, juró servidumbre a las fuerzas del Terror y desató una guerra despiadada antes de huir a los gélidos Páramos del Norte. Rogar le detuvo en el pasado, pero ahora sus huestes marchan de nuevo contra nuestras fronteras y amenazan con consumir el Reino entero si cejo en mi vigilia. Afrontaréis catorce peligrosas gestas a lo largo y ancho de estas tierras para contener el avance de sus lugartenientes. Aquellos que perseveren y regresen con vida serán honrados con el título de Caballeros del Soberano.",
+ "epilogo": "Habéis combatido con admirable bravura, mas la verdadera encrucijada del Reino no ha hecho más que comenzar. El ejército real marchó hacia el Paso del Fuego Oscuro para plantar cara a las hordas invasoras, pero la abrumadora hechicería de Zargon resquebrajó nuestras líneas defensivas. Los defensores supervivientes han tenido que replegarse apresuradamente tras los muros de la ciudadela enana de Kaba Karn para resistir un asedio implacable. Para mayor inquietud, en las criptas de Barak Tor descubrimos que el Señor de los Brujos poseía salvaguardas oscuras que le permitieron sobreponerse incluso al castigo del Filo del Espíritu. El soberano no-muerto huyó malherido hacia los abismos de las Montañas Oscuras, donde ya reúne nuevas legiones de ultratumba para reanudar su marcha. Mi deber me obliga a permanecer concentrado en contrarrestar las artes de Zargon para impedir que su influjo maligno asole nuestras tierras. Nuevas y más cruentas batallas aguardan en el horizonte, valerosos campeones, y el Reino volverá a convocar vuestras armas muy pronto.",
+ "villano": "senor_de_los_brujos",
+ "heroes_sugeridos": [
+  "brynn",
+  "galaden",
+  "kehli",
+  "syrus"
+ ],
+ "dificultad": "media",
+ "imagenes": {
+  "portada": "escena.original.portada",
+  "prologo": "escena.original.consejo",
+  "epilogo": "escena.original.epilogo"
+ },
+ "misiones": [
+  {
+   "orden": 1,
+   "paquete": "mision_01.json",
+   "paquete_id": "libro_original_mision_01",
+   "titulo": "La Prueba",
+   "rol": "introduccion",
+   "tipo": "matar_jefe",
+   "lugar": "Catacumbas de Fellmarg",
+   "resumen": "Mentor ha culminado la instrucción básica de los recién llegados al estudio. Para evaluar si su temple es digno de acometer empresas mayores, los envía a los oscuros corredores subterráneos de Fellmarg.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 2,
+   "paquete": "mision_02.json",
+   "paquete_id": "libro_original_mision_02",
+   "titulo": "El Rescate de Sir Ragnar",
+   "rol": "desarrollo",
+   "tipo": "rescatar",
+   "lugar": "Prisión de Ulag",
+   "resumen": "Una aciaga noticia conmociona a la corte real: Sir Ragnar, valeroso campeón de la corona, ha caído en manos enemigas durante una incursión fronteriza.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 240,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 3,
+   "paquete": "mision_03.json",
+   "paquete_id": "libro_original_mision_03",
+   "titulo": "La Guarida del Caudillo Orco",
+   "rol": "desarrollo",
+   "tipo": "matar_jefe",
+   "lugar": "Fortaleza de Ulag",
+   "resumen": "Tras poner a salvo a Sir Ragnar, la corona no está dispuesta a tolerar la insolencia de las huestes invasoras.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 180,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 4,
+   "paquete": "mision_04.json",
+   "paquete_id": "libro_original_mision_04",
+   "titulo": "El Oro del Príncipe Magnus",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Montañas Oscuras",
+   "resumen": "Una caravana que transportaba tributos destinados a las arcas del monarca ha sufrido una emboscada en los desfiladeros.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 240,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 5,
+   "paquete": "mision_05.json",
+   "paquete_id": "libro_original_mision_05",
+   "titulo": "El Laberinto de Melar",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Laboratorio de Melar",
+   "resumen": "En eras pretéritas, el egregio hechicero Melar forjó un relicario arcano para ensanchar las facultades místicas de su portador.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [
+     "talisman_sabiduria"
+    ],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 6,
+   "paquete": "mision_06.json",
+   "paquete_id": "libro_original_mision_06",
+   "titulo": "El Legado del Caudillo Orco",
+   "rol": "desarrollo",
+   "tipo": "huir",
+   "lugar": "Mazmorras de Grak",
+   "resumen": "Tras abatir al temible Ulag, los aventureros se convirtieron en el blanco de una feroz cacería encabezada por su heredero Grak.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [
+     "capa_archimago"
+    ],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 7,
+   "paquete": "mision_07.json",
+   "paquete_id": "libro_original_mision_07",
+   "titulo": "El Mago Perdido",
+   "rol": "desarrollo",
+   "tipo": "matar_jefe",
+   "lugar": "Fortaleza de Wardoz",
+   "resumen": "La corte real se halla sumida en la incertidumbre tras la súbita ausencia de Wardoz, el hechicero de confianza del monarca.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 400,
+    "objetos": [
+     "armadura_borin"
+    ],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 8,
+   "paquete": "mision_08.json",
+   "paquete_id": "libro_original_mision_08",
+   "titulo": "La Magia de Fuego",
+   "rol": "desarrollo",
+   "tipo": "matar_jefe",
+   "lugar": "Darkfire Crag",
+   "resumen": "Balur, un hechicero renegado instruido en la piromancia oscura, se ha refugiado en las profundidades ígneas de Darkfire Crag.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 400,
+    "objetos": [
+     "varita_celeridad"
+    ],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 9,
+   "paquete": "mision_09.json",
+   "paquete_id": "libro_original_mision_09",
+   "titulo": "La Carrera Contra el Tiempo",
+   "rol": "desarrollo",
+   "tipo": "huir",
+   "lugar": "Laberinto Subterráneo",
+   "resumen": "Lo que prometía ser una lucrativa incursión tras los misterios de una red de cavernas olvidadas devino en una trampa orquestada por las huestes del Terror.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [
+     "elixir_vida"
+    ],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 10,
+   "paquete": "mision_10.json",
+   "paquete_id": "libro_original_mision_10",
+   "titulo": "El Castillo Misterioso",
+   "rol": "desarrollo",
+   "tipo": "limpiar",
+   "lugar": "Castillo de Ollar",
+   "resumen": "El castillo erigido por el mago Ollar desconcierta las leyes de la física mediante encantamientos de traslación caótica.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [
+     "anillo_retorno"
+    ],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 11,
+   "paquete": "mision_11.json",
+   "paquete_id": "libro_original_mision_11",
+   "titulo": "El Bastión del Terror",
+   "rol": "desarrollo",
+   "tipo": "limpiar",
+   "lugar": "Bastión del Terror",
+   "resumen": "Tras desbaratar las intrigas menores en las tierras altas, los aventureros reciben el encargo regio de golpear el corazón militar del enemigo.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [
+     "azote_orcos"
+    ],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 12,
+   "paquete": "mision_12.json",
+   "paquete_id": "libro_original_mision_12",
+   "titulo": "Barak Tor: La Tumba del Señor de los Brujos",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Barak Tor",
+   "resumen": "Bajo el túmulo de Barak Tor reposan los vestigios de una era sombría donde la magia oscura amenazó con sepultar el Reino.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 200,
+    "objetos": [
+     "baculo_magico"
+    ],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 13,
+   "paquete": "mision_13.json",
+   "paquete_id": "libro_original_mision_13",
+   "titulo": "En Busca del Filo del Espíritu",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Templo en ruinas",
+   "resumen": "El templo abandonado fue antaño un baluarte sagrado erigido contra las artes oscuras, pero hoy se desmorona bajo el peso de los siglos y la corrupción del Terror.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [
+     "filo_espiritu"
+    ],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 14,
+   "paquete": "mision_14.json",
+   "paquete_id": "libro_original_mision_14",
+   "titulo": "Retorno a Barak Tor",
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "Barak Tor",
+   "resumen": "El retorno a las criptas subterráneas de Barak Tor constituye la hora suprema de la expedición.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [
+     "anillo_hechizos"
+    ],
+    "arrastra": []
+   }
+  }
+ ]
+}

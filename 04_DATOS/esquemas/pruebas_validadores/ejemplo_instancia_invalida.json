@@ -1,0 +1,12 @@
+{
+  "nombre": "A",
+  "edad": -5,
+  "figuras": [
+    {
+      "pos": {
+        "x": 10.5,
+        "y": "treinta"
+      }
+    }
+  ]
+}

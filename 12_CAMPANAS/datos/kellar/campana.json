@@ -1,0 +1,23 @@
+{
+  "formato": "deshero_libro_original_campana",
+  "version": 1,
+  "id": "kellar",
+  "expansion": "torre_de_kellar",
+  "titulo": "La Torre de Kellar",
+  "relato": "Las noticias que llegan desde las Montañas del Fin del Mundo son sombrías: el Rey y los suyos resisten sitiados en la Torre de Kellar, el último bastión subterráneo de Kaba Karn. Las provisiones menguan mientras las huestes de Zargon multiplican su asedio día tras día. Hace milenios, los enanos excavaron bajo estas cumbres inmensas ciudades y galerías interconectadas, confiados en la solidez de Kaba Karn. Pero la larga paz relajó su guardia y el ejército de orcos, goblins y abominaciones reunido en secreto cayó sobre las fortalezas sin previo aviso. Solo Kaba Karn logró mantenerse en pie. Consultando las páginas de Loretome he dado con una esperanza olvidada: el Risco de Grin, un angosto paso junto al abismo que conduce directamente a las cavernas inferiores de la torre. Su descubridor talló el camino en una losa de piedra, la partió en cuatro fragmentos y los ocultó por los Salones de Belorn. Brynn, Galaden, Kehli y Syrus, deberéis internaros en esos antiguos salones infestados de invasores, recuperar las cuatro piezas del mapa y guiar al soberano hasta la salvación. Yo os acompañaré hasta la Gran Puerta; a partir de ahí, escuchad vuestro coraje.",
+  "epilogo": "Al franquear la última puerta hacia la Torre de Kellar, el fragor de la batalla final retumbaba en las alturas. Con sus fuerzas al límite, el Rey reunía a los Caballeros Guardianes para resistir el asalto definitivo cuando vuestra llegada abrió la vía de escape por el abismo. Sin vacilar, ordenó la retirada general por el pasadizo secreto mientras el capitán Kenaron se plantaba solo en el umbral, rechazando una y otra vez a la Guardia del Mal para que sus compañeros y los heridos pudieran salvarse. Zargon observó la gesta con una sonrisa helada hasta agotar su paciencia y desatar una tormenta de fuego que abatió al valiente capitán contra el portón. Pero la victoria se le escurrió entre los dedos: el túnel quedó derrumbado y el monarca y su ejército alcanzaron la libertad. El Rey os hace llegar su profundo agradecimiento junto con quinientas monedas de oro para cada campeón. No bajéis la guardia: las sombras del Terror siguen creciendo y pronto volveré a necesitar vuestras armas cuando Loretome me muestre el próximo camino.",
+  "villano": "guardian_del_risco_de_grin",
+  "dificultad": "dificil",
+  "heroes_sugeridos": [
+    "brynn",
+    "galaden",
+    "kehli",
+    "syrus"
+  ],
+  "corpus_prefijo": "kellar",
+  "imagenes": {
+    "portada": "escena.kellar.portada",
+    "prologo": "escena.kellar.consejo",
+    "epilogo": "escena.kellar.epilogo"
+  }
+}

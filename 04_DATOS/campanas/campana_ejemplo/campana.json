@@ -1,0 +1,81 @@
+{
+ "formato": "deshero_campana_app",
+ "version": 1,
+ "id": "campana_ejemplo",
+ "titulo": "Campaña de ejemplo",
+ "grupo": "prueba",
+ "descripcion": "Campaña de 3 misiones.",
+ "relato": "Comienza Campaña de ejemplo, una aventura de 3 misiones.",
+ "epilogo": "La aventura Campaña de ejemplo ha concluido.",
+ "villano": "wardoz",
+ "heroes_sugeridos": [
+  "brynn",
+  "kehli"
+ ],
+ "dificultad": "media",
+ "misiones": [
+  {
+   "orden": 1,
+   "paquete": "mision_01.json",
+   "paquete_id": "campana_ejemplo_mision_01",
+   "titulo": "Misión 1",
+   "rol": "presentacion",
+   "tipo": "limpieza",
+   "lugar": "",
+   "resumen": "Derrotar a los monstruos de las salas y volver a la escalera.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 120,
+    "objetos": [],
+    "arrastra": [
+     "arco"
+    ]
+   }
+  },
+  {
+   "orden": 2,
+   "paquete": "mision_02.json",
+   "paquete_id": "campana_ejemplo_mision_02",
+   "titulo": "Misión 2",
+   "rol": "giro",
+   "tipo": "huida",
+   "lugar": "",
+   "resumen": "Llegar a la escalera antes de que los monstruos los alcancen.",
+   "arrastra_de": [
+    "arco"
+   ],
+   "recompensa": {
+    "oro": 180,
+    "objetos": [
+     "arco"
+    ],
+    "arrastra": [
+     "pocion_fuerza_gelida_horror",
+     "pista_2"
+    ]
+   }
+  },
+  {
+   "orden": 3,
+   "paquete": "mision_03.json",
+   "paquete_id": "campana_ejemplo_mision_03",
+   "titulo": "Misión 3",
+   "rol": "climax",
+   "tipo": "jefe",
+   "lugar": "",
+   "resumen": "Encontrar y derrotar a Wardoz.",
+   "arrastra_de": [
+    "pocion_fuerza_gelida_horror",
+    "pista_2"
+   ],
+   "recompensa": {
+    "oro": 240,
+    "objetos": [
+     "pocion_fuerza_gelida_horror",
+     "pista_2"
+    ],
+    "arrastra": []
+   }
+  }
+ ]
+}

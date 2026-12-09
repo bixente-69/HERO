@@ -1,0 +1,4063 @@
+{
+ "descripcion": "Solapamiento generado de forma determinista desde los catálogos estructurados.",
+ "entradas": [
+  {
+   "categoria": "objeto",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Puedes usarlos en cualquier momento durante tu turno (hacerlo no requiere una acción). Coloca una Ficha de Abrojos en cualquier casilla por la que hayas pasado. Si cualquier ser se mueve a una casilla en la que haya una Ficha de Abrojos, deberá tirar un Dado de Combate. Si saca un Escudo Blanco, puede continuar su movimiento. Si saca cualquier otro resultado, su movimiento termina. Retira la Ficha del tablero si un ser termina su turno sobre ella.\nUna vez usados, los Abrojos se pierden.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "abrojos_luna",
+   "momento": "durante_tu_turno_sin_accion",
+   "se_pierde_al_usar": true,
+   "texto": "Puedes usarlos en cualquier momento durante tu turno (hacerlo no requiere una acción). Coloca una Ficha de Abrojos en cualquier casilla por la que hayas pasado. Si cualquier ser se mueve a una casilla en la que haya una Ficha de Abrojos, deberá tirar un Dado de Combate. Si saca un Escudo Blanco, puede continuar su movimiento. Si saca cualquier otro resultado, su movimiento termina. Retira la Ficha del tablero si un ser termina su turno sobre ella.\nUna vez usados, los Abrojos se pierden.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "objeto",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Puedes utilizar el Agua Bendita en lugar de atacar. Mata a cualquier Muerto Viviente (Esqueletos, Zombies o Momias). La Carta se descarta después de utilizarse.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "agua_bendita",
+   "se_pierde_al_usar": true,
+   "texto": "Puedes utilizar el Agua Bendita en lugar de atacar. Mata a cualquier Muerto Viviente (Esqueletos, Zombies o Momias). La Carta se descarta después de utilizarse.",
+   "uso": "una_vez"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "capacidad_del_animal"
+   ],
+   "id": "aliado_cuervo"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "capacidad_del_animal"
+   ],
+   "id": "aliado_leon"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "capacidad_del_animal"
+   ],
+   "id": "aliado_lobo"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "capacidad_del_animal"
+   ],
+   "id": "aliado_mono"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "capacidad_del_animal"
+   ],
+   "id": "aliado_murcielago"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "capacidad_del_animal"
+   ],
+   "id": "aliado_perro"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "capacidad_del_animal"
+   ],
+   "id": "aliado_raton"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "capacidad_del_animal"
+   ],
+   "id": "aliado_tigre"
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Una vez por turno, cuando atacas con una Espada Corta o una Daga podrás realizar un ataque adicional con una Daga. No se descarta después de usar.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "picaro",
+   "id": "ambidiestro_ambidiestra",
+   "texto": "Una vez por turno, cuando atacas con una Espada Corta o una Daga podrás realizar un ataque adicional con una Daga. No se descarta después de usar."
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "cantidad": 2,
+     "recurso": "pc",
+     "tipo": "curar"
+    },
+    {
+     "texto": "causado por Agujas o Dardos venenosos",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "id": "antidoto_venenos",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Este brebaje burbujeante tiene un sabor asqueroso, pero cura hasta 2 Puntos de Daño Corporal causado por Agujas o Dardos venenosos.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arco o espada corta (elige uno al inicio). El arco es un arma de distancia.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "arco",
+   "texto": "Arco o espada corta (elige uno al inicio). El arco es un arma de distancia."
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Una vez por turno, puedes lanzar 1 Dado de Combate adicional cuando ataques a un Monstruo que esté junto a otro Héroe. No se descarta después de usar.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "picaro",
+   "id": "ataque_de_oportunidad",
+   "texto": "Una vez por turno, puedes lanzar 1 Dado de Combate adicional cuando ataques a un Monstruo que esté junto a otro Héroe. No se descarta después de usar."
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arma: Esta Arma de largo alcance te da una Fuerza de Ataque de 3 Dados de Combate. Puedes disparar a cualquier Monstruo que puedas ver. Sin embargo, no puedes disparar a un Monstruo que esté adyacente a tí. Tienes un suministro ilimitado de flechas. No puede ser utilizada por el Mago.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "ballesta",
+   "texto": "Arma: Esta Arma de largo alcance te da una Fuerza de Ataque de 3 Dados de Combate. Puedes disparar a cualquier Monstruo que puedas ver. Sin embargo, no puedes disparar a un Monstruo que esté adyacente a tí. Tienes un suministro ilimitado de flechas. No puede ser utilizada por el Mago."
+  },
+  {
+   "categoria": "herramienta",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Funciona como un Conjunto de Herramientas para desactivar Trampas y además siempre estarás armado con una Daga. Solo puede ser utilizado por el Pícaro.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "bandolera",
+   "texto": "Funciona como un Conjunto de Herramientas para desactivar Trampas y además siempre estarás armado con una Daga. Solo puede ser utilizado por el Pícaro."
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arma: Este largo y robusto Bastón de madera te otorga una Fuerza de Ataque de 1 Dado de Combate. Debido a su longitud, el Bastón te permite atacar en diagonal. No puedes utilizar un Escudo cuando lleves este Arma.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "baston",
+   "texto": "Arma: Este largo y robusto Bastón de madera te otorga una Fuerza de Ataque de 1 Dado de Combate. Debido a su longitud, el Bastón te permite atacar en diagonal. No puedes utilizar un Escudo cuando lleves este Arma."
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "(Requiere Escudo) Usa esta Habilidad en el turno del enemigo después de que un Héroe adyacente a ti haya recibido daño de un ataque. Reduce ese daño a o. Puede usarse una vez por Misión.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "caballero",
+   "id": "bloqueo_de_escudo",
+   "texto": "(Requiere Escudo) Usa esta Habilidad en el turno del enemigo después de que un Héroe adyacente a ti haya recibido daño de un ataque. Reduce ese daño a o. Puede usarse una vez por Misión."
+  },
+  {
+   "categoria": "objeto",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Usa este Objeto en cualquier momento durante tu movimiento. Una espesa nube de humo de colores envuelve al Monstruo adyacente a ti que elijas. Hasta el próximo turno de ese Monstruo, todos los Héroes pueden atravesar la casilla que ocupe sin ser vistos.\nUna vez usada, la Bomba de Humo se pierde.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "bomba_humo_luna",
+   "momento": "durante_tu_movimiento",
+   "se_pierde_al_usar": true,
+   "texto": "Usa este Objeto en cualquier momento durante tu movimiento. Una espesa nube de humo de colores envuelve al Monstruo adyacente a ti que elijas. Hasta el próximo turno de ese Monstruo, todos los Héroes pueden atravesar la casilla que ocupe sin ser vistos.\nUna vez usada, la Bomba de Humo se pierde.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "armadura",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Armadura: Estos Brazaletes de cuero endurecido tienen símbolos de fuego grabados y huelen levemente a azufre y ceniza. Otorgan 1 Dado de Defensa adicional. Pueden combinarse con el Yelmo y/o el Escudo.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "brazales_cuero",
+   "texto": "Armadura: Estos Brazaletes de cuero endurecido tienen símbolos de fuego grabados y huelen levemente a azufre y ceniza. Otorgan 1 Dado de Defensa adicional. Pueden combinarse con el Yelmo y/o el Escudo."
+  },
+  {
+   "categoria": "armadura",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Funciona como los brazales descritos en la armería ('ver este objeto en la armería'); el libro no detalla estadísticas adicionales en la misión.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "brazales_lobo",
+   "texto": "Funciona como los brazales descritos en la armería ('ver este objeto en la armería'); el libro no detalla estadísticas adicionales en la misión."
+  },
+  {
+   "categoria": "armadura",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Armadura: Estos Brazaletes de cuero reforzado te otorgan 1 Dado de Defensa adicional. Pueden combinarse con el Yelmo y/o el Escudo.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "brazaletes",
+   "texto": "Armadura: Estos Brazaletes de cuero reforzado te otorgan 1 Dado de Defensa adicional. Pueden combinarse con el Yelmo y/o el Escudo."
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "hoja_del_destino"
+   ],
+   "id": "brynn"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "bloqueo_de_escudo",
+    "desafio_de_caballero",
+    "valentia_de_caballero"
+   ],
+   "id": "caballero"
+  },
+  {
+   "categoria": "objeto",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Capa ligera (rol, sin efecto numérico).",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "capa_ligera",
+   "texto": "Capa ligera (rol, sin efecto numérico)."
+  },
+  {
+   "categoria": "objeto",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Capa de sigilo (bono narrativo).",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "capa_sigilo",
+   "texto": "Capa de sigilo (bono narrativo)."
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "* Un cuervo puede pasar entre enemigos y huir tras atacar.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "aliado_cuervo",
+   "id": "capacidad_del_animal",
+   "texto": "* Un cuervo puede pasar entre enemigos y huir tras atacar."
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Kehli puede atravesar una casilla ocupada por un enemigo durante su movimiento. Si lo hace, empuja a ese enemigo 1 casilla en la dirección opuesta (si es posible) y le inflige 1 PC de daño adicional (además del combate normal, si lo hubiera).",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "kehli",
+   "id": "carga_imparable",
+   "texto": "Kehli puede atravesar una casilla ocupada por un enemigo durante su movimiento. Si lo hace, empuja a ese enemigo 1 casilla en la dirección opuesta (si es posible) y le inflige 1 PC de daño adicional (además del combate normal, si lo hubiera)."
+  },
+  {
+   "categoria": "objeto",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Catalizador arcano (permite el ataque a distancia).",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "catalizador_arcano",
+   "texto": "Catalizador arcano (permite el ataque a distancia)."
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "movimiento",
+       "op": "fija",
+       "valor": 12
+      }
+     ],
+     "tipo": "estado"
+    },
+    {
+     "texto": "Cuando ataques puedes hacer dos ataques con Arma en lugar de uno.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "id": "celeridad_luna",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Dulce como el arrope.\nBebe esta Poción para moverte directamente hasta 12 casillas durante tu turno en lugar de tirar los dados. Cuando ataques puedes hacer dos ataques con Arma en lugar de uno.\nLos efectos de esta Poción terminan si sufres cualquier daño.",
+   "uso": "una_vez"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "golpe_relampago"
+   ],
+   "id": "chance"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "experto_contra_los_no_muertos"
+   ],
+   "id": "clerigo"
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Cuando ataca sin arma, tira un Dado de Ataque adicional.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "monje",
+   "id": "combate_sin_armas",
+   "texto": "Cuando ataca sin arma, tira un Dado de Ataque adicional."
+  },
+  {
+   "categoria": "herramienta",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Desactiva Trampas: Este Conjunto de Herramientas te otorga un 50% de probabilidad de desactivar cualquier Trampa que haya sido encontrada, siempre que no haya sido activada. (Mira \"Acción 6: Desactivar Trampas\" en el Libro de Reglas).",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "conjunto_herramientas",
+   "texto": "Desactiva Trampas: Este Conjunto de Herramientas te otorga un 50% de probabilidad de desactivar cualquier Trampa que haya sido encontrada, siempre que no haya sido activada. (Mira \"Acción 6: Desactivar Trampas\" en el Libro de Reglas)."
+  },
+  {
+   "categoria": "armadura",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Armadura: Esta pesada Armadura de metal te otorga 2 Dados de Defensa adicionales. Sin embargo, al ser tan pesada, solo puedes tirar 1 Dado Rojo de Movimiento mientras la llevas puesta. Puede combinarse con el Yelmo y/o el Escudo. No puede ser utilizada por el Mago.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "coraza",
+   "texto": "Armadura: Esta pesada Armadura de metal te otorga 2 Dados de Defensa adicionales. Sin embargo, al ser tan pesada, solo puedes tirar 1 Dado Rojo de Movimiento mientras la llevas puesta. Puede combinarse con el Yelmo y/o el Escudo. No puede ser utilizada por el Mago."
+  },
+  {
+   "categoria": "armadura",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Armadura: Esta Armadura ligera te otorga 1 Dado de Defensa adicional. Puede combinarse con el Yelmo y/o el Escudo. No puede ser utilizada por el Mago.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "cota_malla",
+   "texto": "Armadura: Esta Armadura ligera te otorga 1 Dado de Defensa adicional. Puede combinarse con el Yelmo y/o el Escudo. No puede ser utilizada por el Mago."
+  },
+  {
+   "categoria": "armadura",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Otorga a la elfa 2 Dados de Defensa adicionales. Puede ser combinada con un Yelmo y un Escudo.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "cota_malla_elfica_magica",
+   "texto": "Otorga a la elfa 2 Dados de Defensa adicionales. Puede ser combinada con un Yelmo y un Escudo."
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Puedes hacer resonar el Cuerno Vikingo, al coste de una acción, siempre que no tengas ningún monstruo adyacente. Hará que los enemigos en tu línea de visión retrocedan hasta un máximo de 4 casillas a tu elección.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "vikingo",
+   "id": "cuerno_vikingo",
+   "texto": "Puedes hacer resonar el Cuerno Vikingo, al coste de una acción, siempre que no tengas ningún monstruo adyacente. Hará que los enemigos en tu línea de visión retrocedan hasta un máximo de 4 casillas a tu elección."
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arma: Este afilado cuchillo otorga una Fuerza de Ataque de 1 Dado de Combate. Una Daga También puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "daga",
+   "se_pierde_al_usar": true,
+   "texto": "Arma: Este afilado cuchillo otorga una Fuerza de Ataque de 1 Dado de Combate. Una Daga También puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada."
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Dagas gemelas (permite ataque rápido).",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "dagas_gemelas",
+   "texto": "Dagas gemelas (permite ataque rápido)."
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Usa esta Habilidad cuando se revele un Monstruo Errante en la misma Habitación que tú. El Caballero será considerado el buscador de tesoro de ese encuentro. Puede usarse una vez por Misión.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "caballero",
+   "id": "desafio_de_caballero",
+   "texto": "Usa esta Habilidad cuando se revele un Monstruo Errante en la misma Habitación que tú. El Caballero será considerado el buscador de tesoro de ese encuentro. Puede usarse una vez por Misión."
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Eres la Enana. Eres una gran guerrera y tienes la habilidad única de desarmar Trampas sin un Conjunto de Herramientas. Para conseguirlo, no puedes sacar un Escudo Negro en un Dado de Combate.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "enana",
+   "id": "desarmar_trampas_sin_herramientas",
+   "texto": "Eres la Enana. Eres una gran guerrera y tienes la habilidad única de desarmar Trampas sin un Conjunto de Herramientas. Para conseguirlo, no puedes sacar un Escudo Negro en un Dado de Combate."
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [],
+   "id": "elfa",
+   "magia": {
+    "grupos": 1
+   }
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "magia_y_espada"
+   ],
+   "id": "elfo",
+   "magia": {
+    "grupos": 1
+   }
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "desarmar_trampas_sin_herramientas"
+   ],
+   "id": "enana"
+  },
+  {
+   "categoria": "armadura",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Armadura: Esta Armadura te otorga 1 Dado de Defensa adicional. No puede ser combinada con el Hacha de Batalla ni con el Bastón. No puede ser utilizada por el Mago.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "escudo",
+   "texto": "Armadura: Esta Armadura te otorga 1 Dado de Defensa adicional. No puede ser combinada con el Hacha de Batalla ni con el Bastón. No puede ser utilizada por el Mago."
+  },
+  {
+   "categoria": "armadura",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Armadura: Este Escudo, blasonado con motivo de un Fénix, otorga 1 Dado de Defensa adicional. No puede ser combinada con el Hacha de Batalla ni el Bastón. No puede ser utilizada por el Mago.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "escudo_fenix",
+   "texto": "Armadura: Este Escudo, blasonado con motivo de un Fénix, otorga 1 Dado de Defensa adicional. No puede ser combinada con el Hacha de Batalla ni el Bastón. No puede ser utilizada por el Mago."
+  },
+  {
+   "categoria": "armadura",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Armadura: Este pesado escudo fabricado con madera de árboles místicos nórdicos, te permite tirar 3 Dados de Combate en la Defensa. Lastrará tu arma de ataque en 1 Dado siempre que la misma sea de 2 o más Dados, debido a su gran peso.\nNo utilizable por personajes mágicos.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "escudo_vikingo",
+   "texto": "Armadura: Este pesado escudo fabricado con madera de árboles místicos nórdicos, te permite tirar 3 Dados de Combate en la Defensa. Lastrará tu arma de ataque en 1 Dado siempre que la misma sea de 2 o más Dados, debido a su gran peso.\nNo utilizable por personajes mágicos."
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arma: Esta Espada te Otorga una Fuerza de Ataque de 3 Dados de Combate. No puede ser utilizada por el Mago.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "espada_ancha",
+   "texto": "Arma: Esta Espada te Otorga una Fuerza de Ataque de 3 Dados de Combate. No puede ser utilizada por el Mago."
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arma: Esta Espada te otorga la Fuerza de Ataque de 2 Dados de Combate. No puede ser utilizada por el Mago.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "espada_corta",
+   "texto": "Arma: Esta Espada te otorga la Fuerza de Ataque de 2 Dados de Combate. No puede ser utilizada por el Mago."
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arma: Esta Espada otorga una Fuerza de Ataque de 3 Dados de Combate. Debido a su longitud, te permite atacar en diagonal. No puede ser utilizada por el Mago.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "espada_larga",
+   "texto": "Arma: Esta Espada otorga una Fuerza de Ataque de 3 Dados de Combate. Debido a su longitud, te permite atacar en diagonal. No puede ser utilizada por el Mago."
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Cada Estilo Elemental contiene dos Técnicas que pueden encontrarse en cada lado de la carta. Una vez por Turno, elige una Técnica para activar. Tras utilizar una Técnica, su Estilo Elemental se agota.\nEl Estilo Elemental de Fuego no puede utilizarse hasta que no hayas agotado los de Aire, Tierra y Agua.\nSi al comienzo de tu Turno no hay Monstruos en tu Línea de visión, recuperas Todos los Estilos Elementales agotados.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "monje",
+   "id": "estilos_elementales",
+   "texto": "Cada Estilo Elemental contiene dos Técnicas que pueden encontrarse en cada lado de la carta. Una vez por Turno, elige una Técnica para activar. Tras utilizar una Técnica, su Estilo Elemental se agota.\nEl Estilo Elemental de Fuego no puede utilizarse hasta que no hayas agotado los de Aire, Tierra y Agua.\nSi al comienzo de tu Turno no hay Monstruos en tu Línea de visión, recuperas Todos los Estilos Elementales agotados."
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arma: Esta larga y delgada Espada te otorga una Fuerza de Ataque de 2 Dados de Combate y te permite atacar en diagonal. No puede ser utilizada por el Mago.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "estoque",
+   "texto": "Arma: Esta larga y delgada Espada te otorga una Fuerza de Ataque de 2 Dados de Combate y te permite atacar en diagonal. No puede ser utilizada por el Mago."
+  },
+  {
+   "categoria": "herramienta",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Una caja de buena factura y perfectamente organizada, llena de fórmulas escritas con letra apresurada y utensilios para la alquimia.\nUsa este Objeto como una acción para transformar un Reactivo en una o varias Pociones tal como se indica en la Carta del Reactivo correspondiente. Debes estar adyacente a un Banco de Alquimista para usar este Objeto.\nEl Estuche de Reactivos se pierde una vez se haya usado 5 veces.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "estuche_reactivos_luna",
+   "texto": "Una caja de buena factura y perfectamente organizada, llena de fórmulas escritas con letra apresurada y utensilios para la alquimia.\nUsa este Objeto como una acción para transformar un Reactivo en una o varias Pociones tal como se indica en la Carta del Reactivo correspondiente. Debes estar adyacente a un Banco de Alquimista para usar este Objeto.\nEl Estuche de Reactivos se pierde una vez se haya usado 5 veces.",
+   "uso": "5_usos"
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Los Escudos Negros cuentan como Calaveras cuando ataca a un No Muerto. Dispone además de los Hechizos de Fé (ver `hechizos_propios`).",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "clerigo",
+   "id": "experto_contra_los_no_muertos",
+   "texto": "Los Escudos Negros cuentan como Calaveras cuando ataca a un No Muerto. Dispone además de los Hechizos de Fé (ver `hechizos_propios`)."
+  },
+  {
+   "categoria": "reactivo",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "id": "flor_misteriosa_luna",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Descubres una hermosa y muy poco frecuente planta Élfica que sabes que es comestible.\nPuedes consumirla en cualquier momento para recuperar 1 Punto Corporal. No devuelvas esta Carta al mazo hasta el final de la Misión.\nPuedes usarla como Reactivo para elaborar 1 Poción de Destreza o 1 Poción de Defensa.",
+   "uso": "una_vez"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "tiro_rapido"
+   ],
+   "id": "galaden",
+   "magia": {
+    "grupos_sueltos": [
+     "aire",
+     "tierra"
+    ],
+    "sueltos": 1
+   }
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Si Chance se mueve al menos 4 casillas antes de atacar, puede hacer un segundo ataque inmediato contra el mismo enemigo o contra uno adyacente.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "chance",
+   "id": "golpe_relampago",
+   "texto": "Si Chance se mueve al menos 4 casillas antes de atacar, puede hacer un segundo ataque inmediato contra el mismo enemigo o contra uno adyacente."
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Los coleccionistas lo consideran tan delicioso como infrecuente.\nBebe esta Poción y tira 1 Dado de Combate. Si sacas una Calavera, perderás 1 Punto Mental. Si sacas cualquier otro resultado, no sufrirás ningún daño.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "grog_ogro_luna",
+   "momento": "cualquier_momento",
+   "texto": "Los coleccionistas lo consideran tan delicioso como infrecuente.\nBebe esta Poción y tira 1 Dado de Combate. Si sacas una Calavera, perderás 1 Punto Mental. Si sacas cualquier otro resultado, no sufrirás ningún daño.",
+   "uso": "una_vez"
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Esta Mercenaria usa una Ballesta. Al atacar a Monstruos adyacentes, la Ballestera usa una Espada Ancha.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "mercenario_ballestera",
+   "id": "habilidad_del_mercenario",
+   "texto": "Esta Mercenaria usa una Ballesta. Al atacar a Monstruos adyacentes, la Ballestera usa una Espada Ancha."
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Ambidiestro (ataque extra con Daga), Ataque de Oportunidad (+1 dado junto a otro Héroe) y Movilidad de Combate (pasa sin ser visto por casillas con monstruos). Texto completo en `habilidades`.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "picaro",
+   "id": "habilidades_de_picaro_3_cartas",
+   "texto": "Ambidiestro (ataque extra con Daga), Ataque de Oportunidad (+1 dado junto a otro Héroe) y Movilidad de Combate (pasa sin ser visto por casillas con monstruos). Texto completo en `habilidades`."
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arma: Esta pesada Hacha de doble filo te otorga una Fuerza de Ataque de 4 Dados de Combate. No puedes utilizar un Escudo cuando lleves esta Arma. No puede ser utilizada por el Mago.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hacha_batalla",
+   "texto": "Arma: Esta pesada Hacha de doble filo te otorga una Fuerza de Ataque de 4 Dados de Combate. No puedes utilizar un Escudo cuando lleves esta Arma. No puede ser utilizada por el Mago."
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arma: Esta Hacha de mano te otorga 2 Dados de Combate en el Ataque. Puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hacha_enana",
+   "se_pierde_al_usar": true,
+   "texto": "Arma: Esta Hacha de mano te otorga 2 Dados de Combate en el Ataque. Puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada."
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arma: Este Hacha fabricada con el mejor y más ligero material encontrado en las minas enanas, te permite atacar con 2 Dados de Combate en el Ataque.\nSólo utilizable por la Enana",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hacha_ligera_enana",
+   "texto": "Arma: Este Hacha fabricada con el mejor y más ligero material encontrado en las minas enanas, te permite atacar con 2 Dados de Combate en el Ataque.\nSólo utilizable por la Enana"
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arma: Este Hacha fabricada con el mejor y más ligero material encontrado en las minas enanas, te permite atacar con 2 Dados de Combate en el Ataque.\nSólo utilizable por el Enano",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hacha_ligera_enano",
+   "texto": "Arma: Este Hacha fabricada con el mejor y más ligero material encontrado en las minas enanas, te permite atacar con 2 Dados de Combate en el Ataque.\nSólo utilizable por el Enano"
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arma: Este pequeño hacha te permite atacar con 1 Dado de Combate en Ataque. Al ser tan ligera, puedes realizar el ataque antes de acabar tu movimiento, y luego terminarlo. Puedes lanzarla a distancia máxima de 5 y recogerla donde impactó al coste de una acción.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hacha_mano_vikinga",
+   "texto": "Arma: Este pequeño hacha te permite atacar con 1 Dado de Combate en Ataque. Al ser tan ligera, puedes realizar el ataque antes de acabar tu movimiento, y luego terminarlo. Puedes lanzarla a distancia máxima de 5 y recogerla donde impactó al coste de una acción."
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "siguiente_movimiento",
+     "modificadores": [
+      {
+       "atravesar": {
+        "mobiliario": false,
+        "monstruos": false,
+        "paredes": true
+       },
+       "metodo": "roca"
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_a_traves_de_la_roca",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 4,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_agua_milagrosa",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Lanza este Hechizo en el turno de un Monstruo después de que hayas sufrido daño. Reduce ese daño a cero e instantáneamente muévete a cualquier Casilla Desocupada que puedas ver.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_alas_oscuras",
+   "objetivos": {
+    "alcance": "lanzador",
+    "tipo": "lanzador"
+   },
+   "texto": "Lanza este Hechizo en el turno de un Monstruo después de que hayas sufrido daño. Reduce ese daño a cero e instantáneamente muévete a cualquier Casilla Desocupada que puedas ver.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 3,
+     "resistencia": {
+      "dados": 2,
+      "exitos": [
+       5,
+       6
+      ],
+      "resultado": "reduce_1_por_exito"
+     },
+     "tipo": "dano"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_aliento_acido",
+   "objetivos": {
+    "alcance": "habitacion",
+    "tipo": "area"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "siguiente_turno",
+     "modificadores": [
+      {
+       "inactivo": true
+      }
+     ],
+     "tipo": "estado"
+    },
+    {
+     "texto": "paralizar a cuantos No Muertos estén en su línea de visión (Esqueletos, Momias, Zombies, Vampiros, Brujas,...)",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "id": "hechizo_auyentar_no_muertos",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo permitirá al Héroe paralizar a cuantos No Muertos estén en su línea de visión (Esqueletos, Momias, Zombies, Vampiros, Brujas,...) durante 1 turno. Éstos no podrán mover ni atacar, pero si defenderse con normalidad.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 2,
+     "resistencia": {
+      "dados": 2,
+      "exitos": [
+       5,
+       6
+      ],
+      "resultado": "reduce_1_por_exito"
+     },
+     "tipo": "dano"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_bola_de_fuego",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 2,
+     "resistencia": {
+      "dados": 2,
+      "exitos": [
+       5,
+       6
+      ],
+      "resultado": "reduce_1_por_exito"
+     },
+     "tipo": "dano"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_bola_en_llamas",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 3,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_calma",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "defensa_dados",
+       "op": "suma",
+       "valor": 1
+      },
+      {
+       "campo": "ataque_dados",
+       "op": "suma",
+       "valor": 1
+      }
+     ],
+     "tipo": "estado"
+    },
+    {
+     "texto": "cuando atacas a un Monstruo al que estás adyacente. Recupera este Hechizo cuando tus Puntos Corporales vuelvan a su número inicial.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "id": "hechizo_cambio_de_forma",
+   "objetivos": {
+    "alcance": "lanzador",
+    "tipo": "lanzador"
+   },
+   "revision": "ia",
+   "texto": "Cambio de Forma te otorga 1 Dado de Defensa y 1 Dado de Combate adicionales cuando atacas a un Monstruo al que estás adyacente. El Hechizo se rompe cuando la Druida sufre 1 Punto de Daño Corporal. Recupera este Hechizo cuando tus Puntos Corporales vuelvan a su número inicial.",
+   "usos": 1,
+   "usos_por": "recuperable"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo puede usarse contra un Héroe para agotar su fuerza vital. Tira 1 Dado Rojo. Por cada Monstruo capaz de lanzar este Hechizo que haya junto al lanzador, añade 1 punto al resultado del Dado. Si sacas 1, 2 o 3, el Héroe resiste el Hechizo. Si sacas 4 o 5, el Héroe pierde 1 Punto Corporal. Si sacas 6 o más, el Héroe pierde 2 Puntos Corporales.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_canalizar_el_terror",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "heroe"
+   },
+   "texto": "Este Hechizo puede usarse contra un Héroe para agotar su fuerza vital. Tira 1 Dado Rojo. Por cada Monstruo capaz de lanzar este Hechizo que haya junto al lanzador, añade 1 punto al resultado del Dado. Si sacas 1, 2 o 3, el Héroe resiste el Hechizo. Si sacas 4 o 5, el Héroe pierde 1 Punto Corporal. Si sacas 6 o más, el Héroe pierde 2 Puntos Corporales.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 2,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_cancion_curativa",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo dormirá a un Monstruo en un sueño profundo para que no pueda moverse, atacar o defenderse. El Hechizo puede romperse de inmediato o en un turno posterior. El Monstruo tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe. No puede utilizarse contra Momias, Zombis o Esqueletos.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_cancion_de_cuna",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "texto": "Este Hechizo dormirá a un Monstruo en un sueño profundo para que no pueda moverse, atacar o defenderse. El Hechizo puede romperse de inmediato o en un turno posterior. El Monstruo tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe. No puede utilizarse contra Momias, Zombis o Esqueletos.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo destroza la mente de cualquier Héroe. El Héroe tira 1 Dado de Combate por cada Punto Mental que poseía antes del ataque. Si saca 1 o más Escudos Blancos, el Héroe conserva 1 Punto Mental, Si no saca Escudos Blancos, los Puntos Mentales del Héroe se reducen a cero y entra en shock*. (Mira la sección de Puntos Mentales del Libro de Misiones de El Horror Congelado).",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_congelacion_mental",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "texto": "Este Hechizo destroza la mente de cualquier Héroe. El Héroe tira 1 Dado de Combate por cada Punto Mental que poseía antes del ataque. Si saca 1 o más Escudos Blancos, el Héroe conserva 1 Punto Mental, Si no saca Escudos Blancos, los Puntos Mentales del Héroe se reducen a cero y entra en shock*. (Mira la sección de Puntos Mentales del Libro de Misiones de El Horror Congelado).",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo puede ser lanzado por un Monstruo del Terror capaz de lanzar Hechizos durante el turno de un Héroe. Se usa con el fin de intentar cancelar un Hechizo lanzado por un Héroe. Esta Carta de Hechizo puede ser usada inmediatamente después de que un Héroe haya lanzado un Hechizo. Primero el Monstruo del Terror lanzador de Hechizos tira 1 Dado Rojo y suma al resultado sus Puntos Mentales. Luego el Héroe hace lo mismo. Si el total del Monstruo del Terror es mayor, el Hechizo del Héroe queda cancelado.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_contrahechizo",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "otro"
+   },
+   "texto": "Este Hechizo puede ser lanzado por un Monstruo del Terror capaz de lanzar Hechizos durante el turno de un Héroe. Se usa con el fin de intentar cancelar un Hechizo lanzado por un Héroe. Esta Carta de Hechizo puede ser usada inmediatamente después de que un Héroe haya lanzado un Hechizo. Primero el Monstruo del Terror lanzador de Hechizos tira 1 Dado Rojo y suma al resultado sus Puntos Mentales. Luego el Héroe hace lo mismo. Si el total del Monstruo del Terror es mayor, el Hechizo del Héroe queda cancelado.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "tipo": "dano"
+    }
+   ],
+   "faccion": [
+    "vampiro",
+    "bruja"
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_crucifijo",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo puede lanzarse sobre cualquier Héroe, excluyéndote a ti mismo. La próxima vez que ese Héroe ataque, podrá tirar 1 Dado de Combate adicional. Recupera este Hechizo cuando cualquier Héroe que puedas ver, excepto tú mismo, saque 2 Escudos Blancos al lanzar los Dados de Defensa.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_cuento_inspirador",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "texto": "Este Hechizo puede lanzarse sobre cualquier Héroe, excluyéndote a ti mismo. La próxima vez que ese Héroe ataque, podrá tirar 1 Dado de Combate adicional. Recupera este Hechizo cuando cualquier Héroe que puedas ver, excepto tú mismo, saque 2 Escudos Blancos al lanzar los Dados de Defensa.",
+   "usos": 1,
+   "usos_por": "recuperable"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 4,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_cura_corporal",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Esta magia puedes lanzarla sobre ti mismo, o sobre un aliado. Tira 4 Dados de Combate, y el héroe sobre el que se lance esta magia recuperará tantos PC como escudos blancos salgan.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_curacion_neef",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "heroe"
+   },
+   "texto": "Esta magia puedes lanzarla sobre ti mismo, o sobre un aliado. Tira 4 Dados de Combate, y el héroe sobre el que se lance esta magia recuperará tantos PC como escudos blancos salgan.",
+   "usos": null
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo puede tener por objetivo a su lanzador o a cualquier otro Héroe que aquel elija. El Héroe se mueve sin ser visto si saca un 8 o menos en sus Dados Rojos de Movimiento. Si saca un 9, 10 11 o 12, el efecto del hechizo termina. El Héroe solo puede moverse y abrir puertas. No puede atacar, buscar, desactivar, lanzar Hechizos, activar Trampas o ser afectado por ataques o Hechizos, salvo que el Héroe decida cancelar el Hechizo.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_desaparecer",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "heroe"
+   },
+   "texto": "Este Hechizo puede tener por objetivo a su lanzador o a cualquier otro Héroe que aquel elija. El Héroe se mueve sin ser visto si saca un 8 o menos en sus Dados Rojos de Movimiento. Si saca un 9, 10 11 o 12, el efecto del hechizo termina. El Héroe solo puede moverse y abrir puertas. No puede atacar, buscar, desactivar, lanzar Hechizos, activar Trampas o ser afectado por ataques o Hechizos, salvo que el Héroe decida cancelar el Hechizo.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo puede tener por objetivo a su lanzador o a cualquier otro Héroe que aquel elija. Detiene temporalmente el tiempo para todos los demás seres que haya en el tablero, permitiendo que el Héroe juegue otro turno inmediatamente tras su turno normal.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_detener_el_tiempo",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "heroe"
+   },
+   "texto": "Este Hechizo puede tener por objetivo a su lanzador o a cualquier otro Héroe que aquel elija. Detiene temporalmente el tiempo para todos los demás seres que haya en el tablero, permitiendo que el Héroe juegue otro turno inmediatamente tras su turno normal.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo pone a cualquier Héroe bajo el control de Zargon. El Hechizo puede romperse de inmediato o en un turno posterior. El Héroe tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe. Sin embargo, hasta que el Hechizo se rompa, Zargon, en su turno, puede mover al Héroe como un Monstruo y atacar a otros Héroes.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_dominacion",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "texto": "Este Hechizo pone a cualquier Héroe bajo el control de Zargon. El Hechizo puede romperse de inmediato o en un turno posterior. El Héroe tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe. Sin embargo, hasta que el Hechizo se rompa, Zargon, en su turno, puede mover al Héroe como un Monstruo y atacar a otros Héroes.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "inactivo": true
+      },
+      {
+       "campo": "defensa_dados",
+       "op": "fija",
+       "valor": 0
+      }
+     ],
+     "rompe_con": [
+      "tirada_de_mente"
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "hechizo_dormir",
+   "no_afecta_a": [
+    "momia",
+    "zombi",
+    "esqueleto"
+   ],
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo dormirá a un Monstruo en un sueño profundo para que no pueda moverse, atacar o defenderse. El Hechizo puede romperse de inmediato o en un turno posterior. El Monstruo tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe. No puede utilizarse contra Momias, Zombis o Esqueletos.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "inactivo": true
+      },
+      {
+       "campo": "defensa_dados",
+       "op": "fija",
+       "valor": 0
+      }
+     ],
+     "rompe_con": [
+      "tirada_de_mente"
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "hechizo_dormir_terror",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo dormirá a un Héroe en un sueño profundo para que no pueda moverse, atacar o defenderse. El Hechizo puede romperse de inmediato o en un turno posterior. El Héroe tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si se saca un 6, el Hechizo se rompe.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Desplaza a un héroe 2 Dados Rojos.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_empujar",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "heroe"
+   },
+   "texto": "Desplaza a un héroe 2 Dados Rojos.",
+   "usos": null
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "tipo": "dano"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_escalofrio",
+   "objetivos": {
+    "alcance": "adyacente",
+    "tipo": "heroe_o_monstruo"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo puede ser lanzado por un Monstruo del Terror capaz de lanzar Hechizos durante el turno de un Héroe. El Hechizo permite que quien lo lance devuelva a un Héroe cualquier Hechizo que hubiera lanzado este. Esta Carta de Hechizo puede ser usada inmediatamente después de que el Héroe lance un Hechizo al Monstruo del Terror. El Héroe sufre los efectos del Hechizo que había sido lanzado al Monstruo.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_espejo_magico",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "otro"
+   },
+   "texto": "Este Hechizo puede ser lanzado por un Monstruo del Terror capaz de lanzar Hechizos durante el turno de un Héroe. El Hechizo permite que quien lo lance devuelva a un Héroe cualquier Hechizo que hubiera lanzado este. Esta Carta de Hechizo puede ser usada inmediatamente después de que el Héroe lance un Hechizo al Monstruo del Terror. El Héroe sufre los efectos del Hechizo que había sido lanzado al Monstruo.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "inactivo": true
+      },
+      {
+       "campo": "defensa_dados",
+       "op": "fija",
+       "valor": 1
+      }
+     ],
+     "tipo": "estado"
+    },
+    {
+     "texto": "Para romper el Hechizo, el Héroe, en su turno, tira 1 Dado Rojo por cada Punto Mental que tenga. Si saca un 6 en cualquiera de los dados, el Hechizo queda roto y el Héroe puede moverse y atacar normalmente en turnos futuros.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "gasta_accion": true,
+   "id": "hechizo_estallido_mental",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo paraliza un Héroe que esté en la Línea de Visión del Monstruo que lo lance. Ese Héroe no puede moverse ni atacar. El Héroe se defiende con 1 Dado de Combate. Para romper el Hechizo, el Héroe, en su turno, tira 1 Dado Rojo por cada Punto Mental que tenga. Si saca un 6 en cualquiera de los dados, el Hechizo queda roto y el Héroe puede moverse y atacar normalmente en turnos futuros.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Tienes éxito automático cuando intentes Saltar por encima de una Trampa. Tras utilizarse, el Estilo Elemental de Aire se agota.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_estilo_dragon_volador",
+   "objetivos": {
+    "alcance": "lanzador",
+    "tipo": "lanzador"
+   },
+   "texto": "Tienes éxito automático cuando intentes Saltar por encima de una Trampa. Tras utilizarse, el Estilo Elemental de Aire se agota.",
+   "usos": null,
+   "usos_por": "estilo_agotable"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 2,
+     "tipo": "dano"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_estilo_espiritu_ardiente",
+   "objetivos": {
+    "alcance": "linea_recta",
+    "tipo": "area"
+   },
+   "usos": null,
+   "usos_por": "estilo_agotable"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Tira 2 Dados de Ataque adicionales en un Ataque sin Arma. Tras utilizarse, el Estilo Elemental de Tierra se agota.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_estilo_fuerza_de_montana",
+   "objetivos": {
+    "alcance": "adyacente",
+    "tipo": "otro"
+   },
+   "texto": "Tira 2 Dados de Ataque adicionales en un Ataque sin Arma. Tras utilizarse, el Estilo Elemental de Tierra se agota.",
+   "usos": null,
+   "usos_por": "estilo_agotable"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Busca Puertas Secretas y Trampas con una misma acción. Tras utilizarse, el Estilo Elemental de Tierra se agota.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_estilo_hablar_con_la_piedra",
+   "objetivos": {
+    "alcance": "lanzador",
+    "tipo": "lanzador"
+   },
+   "texto": "Busca Puertas Secretas y Trampas con una misma acción. Tras utilizarse, el Estilo Elemental de Tierra se agota.",
+   "usos": null,
+   "usos_por": "estilo_agotable"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Activa esta Técnica en tu Turno para repartir tu tirada total de Movimiento entre antes y después de realizar tu Acción. Tras utilizarse, el Estilo Elemental de Agua se agota.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_estilo_marejada",
+   "objetivos": {
+    "alcance": "lanzador",
+    "tipo": "lanzador"
+   },
+   "texto": "Activa esta Técnica en tu Turno para repartir tu tirada total de Movimiento entre antes y después de realizar tu Acción. Tras utilizarse, el Estilo Elemental de Agua se agota.",
+   "usos": null,
+   "usos_por": "estilo_agotable"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Como una Acción, realiza un Ataque sin Arma contra todos los Enemigos Adyacentes. Esta técnica te permite Atacar en Diagonal. Tras utilizarse, el Estilo Elemental de Aire se agota.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_estilo_ojo_de_la_tormenta",
+   "objetivos": {
+    "alcance": "adyacente",
+    "tipo": "monstruo"
+   },
+   "texto": "Como una Acción, realiza un Ataque sin Arma contra todos los Enemigos Adyacentes. Esta técnica te permite Atacar en Diagonal. Tras utilizarse, el Estilo Elemental de Aire se agota.",
+   "usos": null,
+   "usos_por": "estilo_agotable"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "tipo": "dano"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_estilo_toque_de_infierno_infinito",
+   "objetivos": {
+    "alcance": "adyacente",
+    "tipo": "monstruo"
+   },
+   "usos": null,
+   "usos_por": "estilo_agotable"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Activa esta Técnica cuando sufras Daño para cancelar dicho Daño, aunque sea durante el Turno de un Monstruo. Tras utilizarse, el Estilo Elemental de Agua se agota.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_estilo_torrente_giratorio",
+   "objetivos": {
+    "alcance": "lanzador",
+    "tipo": "lanzador"
+   },
+   "texto": "Activa esta Técnica cuando sufras Daño para cancelar dicho Daño, aunque sea durante el Turno de un Monstruo. Tras utilizarse, el Estilo Elemental de Agua se agota.",
+   "usos": null,
+   "usos_por": "estilo_agotable"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Con este Hechizo puedes pedir un Favor Divino para uno de tus compañeros. El Héroe elegido podrá volver a tirar los Dados en una acción en la que acaba de lanzarlos (Combate, Movimiento, Trampa,etc.), acatando este último resultado. Este Hechizo no cuenta como acción y puede ser lanzado fuera de turno.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_favor_divino",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "heroe"
+   },
+   "texto": "Con este Hechizo puedes pedir un Favor Divino para uno de tus compañeros. El Héroe elegido podrá volver a tirar los Dados en una acción en la que acaba de lanzarlos (Combate, Movimiento, Trampa,etc.), acatando este último resultado. Este Hechizo no cuenta como acción y puede ser lanzado fuera de turno.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "ataque_dados",
+       "op": "suma",
+       "valor": 1
+      }
+     ],
+     "tipo": "estado"
+    },
+    {
+     "texto": "El Hechizo se rompe cuando la Bruja sufre 1 Punto de Daño Corporal. Recupera este Hechizo cuando reduzcas a cero los Puntos Corporales de un Monstruo.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "id": "hechizo_forma_demoniaca",
+   "objetivos": {
+    "alcance": "lanzador",
+    "tipo": "lanzador"
+   },
+   "revision": "ia",
+   "texto": "La Bruja ignora las Trampas de Pozo y puede tirar 1 Dado de Combate adicional cada vez que ataca, hasta que se rompe el Hechizo. El Hechizo se rompe cuando la Bruja sufre 1 Punto de Daño Corporal. Recupera este Hechizo cuando reduzcas a cero los Puntos Corporales de un Monstruo.",
+   "usos": 1,
+   "usos_por": "recuperable"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "movimiento",
+       "op": "fija",
+       "valor": 1
+      },
+      {
+       "campo": "ataque_dados",
+       "minimo": 1,
+       "op": "suma",
+       "valor": -1
+      },
+      {
+       "campo": "defensa_dados",
+       "minimo": 1,
+       "op": "suma",
+       "valor": -1
+      }
+     ],
+     "tipo": "estado"
+    },
+    {
+     "texto": "Este Hechizo reduce el movimiento de un Monstruo cualquiera a 1 casilla por turno. El Monstruo también tira 1 dado menos al atacar o defender. El número mínimo de dados de movimiento y de combate que puede tener el Monstruo es 1. El efecto dura hasta que el Monstruo sea destruido o esté fuera de la Línea de Visión del lanzador del Hechizo.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "id": "hechizo_frenar",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "revision": "claude",
+   "texto": "Este Hechizo reduce el movimiento de un Monstruo cualquiera a 1 casilla por turno. El Monstruo también tira 1 dado menos al atacar o defender. El número mínimo de dados de movimiento y de combate que puede tener el Monstruo es 1. El efecto dura hasta que el Monstruo sea destruido o esté fuera de la Línea de Visión del lanzador del Hechizo.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "resistencia": {
+      "dados": 1,
+      "exitos": [
+       5,
+       6
+      ],
+      "resultado": "evita"
+     },
+     "tipo": "dano"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_fuego_de_la_ira",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Al lanzar este Hechizo, aparecerá una inmensa llama ilusoria. Toda figura que haya en la habitación o pasillo (salvo la del personaje que lance el Hechizo) debe tirar 1 Dado Rojo. Si una figura saca una puntuación igual o menor que sus Puntos Mentales, la ilusión no le afecta. Si saca una puntuación mayor que sus Puntos Mentales, quedará paralizada durante 3 turnos. No se podrá mover, atacar ni defender.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_fuego_hipnotico",
+   "objetivos": {
+    "alcance": "habitacion_o_pasillo",
+    "tipo": "area"
+   },
+   "texto": "Al lanzar este Hechizo, aparecerá una inmensa llama ilusoria. Toda figura que haya en la habitación o pasillo (salvo la del personaje que lance el Hechizo) debe tirar 1 Dado Rojo. Si una figura saca una puntuación igual o menor que sus Puntos Mentales, la ilusión no le afecta. Si saca una puntuación mayor que sus Puntos Mentales, quedará paralizada durante 3 turnos. No se podrá mover, atacar ni defender.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 4,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_fuerza_vital",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "dados_ataque": 5,
+     "tipo": "genio"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_genio",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "texto": "Este Hechizo conjura un Genio que puede hacer una de las siguientes opciones: Abrir cualquier Puerta del Tablero (mostrando lo que hay más allá) o atacar a cualquier Monstruo que se encuentre en la Línea de visión con 5 Dados de Combate.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 2,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_hada",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "otro"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo permite a quien lo lance desaparecer y teletransportarse instantáneamente a un lugar seguro que solo Zargon conoce. Este lugar está marcado en el Mapa de la Misión.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_huida_fugaz",
+   "objetivos": {
+    "alcance": "lanzador",
+    "tipo": "lanzador"
+   },
+   "texto": "Este Hechizo permite a quien lo lance desaparecer y teletransportarse instantáneamente a un lugar seguro que solo Zargon conoce. Este lugar está marcado en el Mapa de la Misión.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo puede tener por objetivo a su lanzador o a cualquier otro Héroe que aquel elija. Hace que aparezca una imagen exacta del Héroe. Si un ataque que tenga por objetivo al Héroe tiene éxito, este tira 1 Dado Rojo. Si saca 1, 2 o 3, es la imagen la que sufre el ataque y el Héroe no sufre ningún daño. El Hechizo se rompe en el momento en el que el Héroe no vea a ningún Monstruo.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_imagen_doble",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "heroe"
+   },
+   "texto": "Este Hechizo puede tener por objetivo a su lanzador o a cualquier otro Héroe que aquel elija. Hace que aparezca una imagen exacta del Héroe. Si un ataque que tenga por objetivo al Héroe tiene éxito, este tira 1 Dado Rojo. Si saca 1, 2 o 3, es la imagen la que sufre el ataque y el Héroe no sufre ningún daño. El Hechizo se rompe en el momento en el que el Héroe no vea a ningún Monstruo.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo invoca un grupo de muertos vivientes para que rodeen y protejan al lanzador del Hechizo. Tira 1 Dado Rojo para determinar cuántos Espectros aparecen. Si sacas 1 o 2, aparece 1 Espectro. Si sacas 3, 4 o 5, aparecen 2 Espectros. Si sacas 6, aparecen 3 Espectros.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_invocar_espectros",
+   "objetivos": {
+    "alcance": "lanzador",
+    "tipo": "lanzador"
+   },
+   "texto": "Este Hechizo invoca un grupo de muertos vivientes para que rodeen y protejan al lanzador del Hechizo. Tira 1 Dado Rojo para determinar cuántos Espectros aparecen. Si sacas 1 o 2, aparece 1 Espectro. Si sacas 3, 4 o 5, aparecen 2 Espectros. Si sacas 6, aparecen 3 Espectros.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo invoca un número de Lobos Gigantes para que ataquen a los enemigos de su lanzador (coloca los Lobos Gigantes junto a este). Para determinar cuántos Lobos Gigantes aparecen, tira 1 Dado Rojo y comprueba el resultado: 1 o 2 = 1 Lobo Gigante 3 o 4 = 2 Lobos Gigantes 5 o 6 = 3 Lobos Gigantes",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_invocar_lobos",
+   "objetivos": {
+    "alcance": "lanzador",
+    "tipo": "lanzador"
+   },
+   "texto": "Este Hechizo invoca un número de Lobos Gigantes para que ataquen a los enemigos de su lanzador (coloca los Lobos Gigantes junto a este). Para determinar cuántos Lobos Gigantes aparecen, tira 1 Dado Rojo y comprueba el resultado: 1 o 2 = 1 Lobo Gigante 3 o 4 = 2 Lobos Gigantes 5 o 6 = 3 Lobos Gigantes",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "refs": [
+      "esqueleto",
+      "zombi",
+      "momia"
+     ],
+     "tipo": "invocar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_invocar_muertos_vivientes",
+   "objetivos": {
+    "alcance": "lanzador",
+    "tipo": "lanzador"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "refs": [
+      "orco"
+     ],
+     "tipo": "invocar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_invocar_orcos",
+   "objetivos": {
+    "alcance": "lanzador",
+    "tipo": "lanzador"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "refs": [
+      "zombi",
+      "esqueleto",
+      "momia"
+     ],
+     "tipo": "invocar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_levantar_no_muerto",
+   "objetivos": {
+    "alcance": "habitacion",
+    "tipo": "area"
+   },
+   "usos": null,
+   "usos_por": "turno"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Magia para atacar a 1 enemigo. Tira 2 Dados de Combate, y el enemigo sufrirá tanto daño como el número de calaveras obtenidas. Sin embargo, los Monstruos sobre los que se lance este hechizo podrán tirar un número de Dados de Combate igual a sus PM para defenderse. Los Monstruos No Muertos tienen 0 PM, por lo que esta Magia es muy efectiva contra Monstruos No Muertos.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_llama_sagrada",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "monstruo"
+   },
+   "texto": "Magia para atacar a 1 enemigo. Tira 2 Dados de Combate, y el enemigo sufrirá tanto daño como el número de calaveras obtenidas. Sin embargo, los Monstruos sobre los que se lance este hechizo podrán tirar un número de Dados de Combate igual a sus PM para defenderse. Los Monstruos No Muertos tienen 0 PM, por lo que esta Magia es muy efectiva contra Monstruos No Muertos.",
+   "usos": null
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo rodea a un Héroe que se encuentre en la Línea de Visión del lanzador con misteriosos haces de luz fantasmal. Todos los Monstruos tiranun Dado de Ataque adicional cuando ataquen al Héroe afectado. Es posible neutralizar este Hechizo de inmediato, o bien al empezar cada turno posterior del Héroe, según el resultado de tirar 1 Dado Rojo. Si sacas 5 o 6, el Hechizo queda neutralizado.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_luces_del_terror",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "texto": "Este Hechizo rodea a un Héroe que se encuentre en la Línea de Visión del lanzador con misteriosos haces de luz fantasmal. Todos los Monstruos tiranun Dado de Ataque adicional cuando ataquen al Héroe afectado. Es posible neutralizar este Hechizo de inmediato, o bien al empezar cada turno posterior del Héroe, según el resultado de tirar 1 Dado Rojo. Si sacas 5 o 6, el Hechizo queda neutralizado.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo hace que toda arma de madera, como un báculo, arco o ballesta, se tuerza hasta quedar inutilizada.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_madera_torcida",
+   "objetivos": {
+    "alcance": "tablero",
+    "tipo": "otro"
+   },
+   "texto": "Este Hechizo hace que toda arma de madera, como un báculo, arco o ballesta, se tuerza hasta quedar inutilizada.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo puede ser lanzado sobre cualquier Héroe. El Héroe tira un Dado Rojo. Si saca un 6, significa que el Hechizo no tiene efecto. Cualquier otro resultado significa que el Héroe sufre a partir de entonces la maldición del Hombre Lobo. Mira la sección “Transformar Héroes en Hombres Lobos” del Libro de Misiones de La Maga del Espejo para más información.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_maldicion_del_hombre_lobo",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "heroe"
+   },
+   "texto": "Este Hechizo puede ser lanzado sobre cualquier Héroe. El Héroe tira un Dado Rojo. Si saca un 6, significa que el Hechizo no tiene efecto. Cualquier otro resultado significa que el Héroe sufre a partir de entonces la maldición del Hombre Lobo. Mira la sección “Transformar Héroes en Hombres Lobos” del Libro de Misiones de La Maga del Espejo para más información.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "ataque_dados",
+       "op": "fija",
+       "valor": 1
+      }
+     ],
+     "tipo": "estado"
+    },
+    {
+     "texto": "El Hechizo puede romperse en el siguiente turno. El Héroe tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "id": "hechizo_miedo",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo hace que un Héroe entre en pánico y solo pueda utilizar un Dado de Combate para atacar. El Hechizo puede romperse en el siguiente turno. El Héroe tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "ataque_dados",
+       "op": "fija",
+       "valor": 1
+      }
+     ],
+     "tipo": "estado"
+    },
+    {
+     "texto": "El Hechizo puede romperse en un turno posterior. El Monstruo tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "id": "hechizo_miedo_bruja",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo hace que cualquier Monstruo se vuelva tan temeroso que sus ataques se reducen a 1 Dado de Combate. El Hechizo puede romperse en un turno posterior. El Monstruo tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo crea hasta 4 casillas de Hielo Sólido (utiliza las fichas individuales de Hielo Mágico). Estas casillas bloquean el movimiento, pero no la Línea de Visión. No es necesario que las casillas sean adyacentes. pero deben estar en la Línea de Visión de quien lance el Hechizo. Cada Casilla de Hielo se mantiene hasta que quien lanzó el Hechizo muera, cancele el Hechizo, pierda la Línea Visión de la casilla, o hasta que se tire un total de 5 Calaveras en ataques contra la Casilla de Hielo.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_muro_de_hielo",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "area"
+   },
+   "texto": "Este Hechizo crea hasta 4 casillas de Hielo Sólido (utiliza las fichas individuales de Hielo Mágico). Estas casillas bloquean el movimiento, pero no la Línea de Visión. No es necesario que las casillas sean adyacentes. pero deben estar en la Línea de Visión de quien lance el Hechizo. Cada Casilla de Hielo se mantiene hasta que quien lanzó el Hechizo muera, cancele el Hechizo, pierda la Línea Visión de la casilla, o hasta que se tire un total de 5 Calaveras en ataques contra la Casilla de Hielo.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "siguiente_movimiento",
+     "modificadores": [
+      {
+       "atravesar": {
+        "mobiliario": false,
+        "monstruos": true,
+        "paredes": false
+       },
+       "metodo": "niebla"
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_niebla",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "inactivo": true
+      },
+      {
+       "campo": "defensa_dados",
+       "op": "fija",
+       "valor": 0
+      }
+     ],
+     "rompe_con": [
+      "tirada_de_mente"
+     ],
+     "sobre": "heroes_de_la_zona",
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "hechizo_nube_de_terror",
+   "objetivos": {
+    "alcance": "habitacion_o_pasillo",
+    "tipo": "area"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo paraliza a todos los Héroes situados en la misma Habitación o Pasillo. Un Héroe paralizado es incapaz de moverse, atacar o defenderse, El Hechizo puede romperse de inmediato, o en un turno posterior. Para liberarse, cada víctima tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Héroe rompe el Hechizo.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo hace que cualquier Espada o Yelmo metálico se vuelva tan frágil e inútil que nunca podrá volver a utilizarse. No es efectivo contra Artefactos.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_oxidacion",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "otro"
+   },
+   "texto": "Este Hechizo hace que cualquier Espada o Yelmo metálico se vuelva tan frágil e inútil que nunca podrá volver a utilizarse. No es efectivo contra Artefactos.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "siguiente_turno",
+     "modificadores": [
+      {
+       "campo": "movimiento",
+       "op": "fija",
+       "valor": 12
+      }
+     ],
+     "tipo": "estado"
+    },
+    {
+     "texto": "Este Hechizo permite a quien lo lance moverse rápidamente por Cavernas y Pasillos Helados. Puede patinar hasta 12 casillas y puede atravesar Héroes y Monstruos durante el movimiento.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "gasta_accion": true,
+   "id": "hechizo_patinar",
+   "objetivos": {
+    "alcance": "lanzador",
+    "tipo": "lanzador"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo permite a quien lo lance moverse rápidamente por Cavernas y Pasillos Helados. Puede patinar hasta 12 casillas y puede atravesar Héroes y Monstruos durante el movimiento. El Hechizo solo dura un turno.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "siguiente_movimiento",
+     "modificadores": [
+      {
+       "atravesar": {
+        "mobiliario": false,
+        "monstruos": false,
+        "paredes": true
+       },
+       "metodo": "roca"
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_pergamino_a_traves_de_la_roca",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 2,
+     "resistencia": {
+      "dados": 2,
+      "exitos": [
+       5,
+       6
+      ],
+      "resultado": "reduce_1_por_exito"
+     },
+     "tipo": "dano"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_pergamino_bola_de_fuego",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 3,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_pergamino_calidez",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 4,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_pergamino_cura_corporal",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "inactivo": true
+      },
+      {
+       "campo": "defensa_dados",
+       "op": "fija",
+       "valor": 0
+      }
+     ],
+     "rompe_con": [
+      "tirada_de_mente"
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "hechizo_pergamino_dormir",
+   "no_afecta_a": [
+    "momia",
+    "zombi",
+    "esqueleto"
+   ],
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo dormirá a un Monstruo en un sueño profundo para que no pueda moverse, atacar o defenderse. El Hechizo puede romperse de inmediato o en un turno posterior. El Monstruo tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si se saca un 6, el Hechizo se rompe. No puede utilizarse contra Momias, Zombis o Esqueletos. El Pergamino se desintegra después de utilizarse.",
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "tipo": "dano"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_pergamino_escalofrio",
+   "objetivos": {
+    "alcance": "adyacente",
+    "tipo": "monstruo"
+   },
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "resistencia": {
+      "dados": 1,
+      "exitos": [
+       5,
+       6
+      ],
+      "resultado": "evita"
+     },
+     "tipo": "dano"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_pergamino_fuego_de_la_ira",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "dados_ataque": 5,
+     "tipo": "genio"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_pergamino_genio",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "texto": "Este Hechizo conjura un Genio que podrá hacer una de las siguientes opciones: Abrir cualquier Puerta del Tablero (mostrando lo que hay más allá), o atacar a cualquier Monstruo que se encuentre en la Línea de Visión con 5 Dados de Combate. El Pergamino se desintegra después de utilizarse.",
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "siguiente_movimiento",
+     "modificadores": [
+      {
+       "atravesar": {
+        "mobiliario": false,
+        "monstruos": false,
+        "paredes": true
+       },
+       "metodo": "roca"
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_pergamino_luna_a_traves_de_la_roca",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "siguiente_movimiento",
+     "modificadores": [
+      {
+       "campo": "movimiento_dados",
+       "op": "doble"
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "hechizo_pergamino_luna_rafaga",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo puede tomar por objetivo a cualquier Héroe, incluido el lanzador. Su tremenda oleada de energía permite que el Héroe tire el doble de Dados Rojos de los normal durante su próximo movimiento.",
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "siguiente_turno",
+     "modificadores": [
+      {
+       "campo": "movimiento",
+       "op": "suma",
+       "valor": 6
+      }
+     ],
+     "tipo": "estado"
+    },
+    {
+     "texto": "Este Hechizo permite a quien lo lance moverse rápidamente por Cavernas y Pasillos Helados. Añade 6 a sus Tiradas de Movimiento con los dados rojos y puede atravesar Héroes y Monstruos durante el movimiento.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "gasta_accion": true,
+   "id": "hechizo_pergamino_patinar",
+   "objetivos": {
+    "alcance": "lanzador",
+    "tipo": "lanzador"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo permite a quien lo lance moverse rápidamente por Cavernas y Pasillos Helados. Añade 6 a sus Tiradas de Movimiento con los dados rojos y puede atravesar Héroes y Monstruos durante el movimiento. El Hechizo solo dura un turno. El Pergamino se convierte en polvo tras ser utilizado.",
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "defensa_dados",
+       "op": "suma",
+       "valor": 1
+      }
+     ],
+     "rompe_con": [
+      "dano_corporal"
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "hechizo_pergamino_piel_de_roca",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo puede lanzarse sobre cualquier Héroe, incluido tú mismo. Ese Héroe puede tirar 1 Dado de Combate adicional al defenderse. El Hechizo se rompe cuando el Héroe sufre 1 daño de Punto Corporal. El Pergamino se desintegra después de utilizarse.",
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo crea un puente permanente de fichas de Hielo Mágico que permite a los Héroes cruzar cualquier Foso, Trampa, Abismo, Grieta o Casilla Helada. El Pergamino se convierte en polvo una vez utilizado.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_pergamino_puente_de_hielo",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "area"
+   },
+   "texto": "Este Hechizo crea un puente permanente de fichas de Hielo Mágico que permite a los Héroes cruzar cualquier Foso, Trampa, Abismo, Grieta o Casilla Helada. El Pergamino se convierte en polvo una vez utilizado.",
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "afecta": "todos",
+     "alcance": null,
+     "dano": 2,
+     "tipo": "proyectil"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "hechizo_pergamino_rayo_mortifero",
+   "objetivos": {
+    "alcance": "linea_recta",
+    "tipo": "area"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo puede lanzarse en dirección horizontal, vertical o diagonal. El Rayo se desplaza en línea Recta hasta que golpea una Pared o una Puerta Cerrada. Provoca un daño de 2 Puntos Corporales a todos los Héroes o Monstruos que se encuentren en su camino. El pergamino se convierte en polvo después de usarlo.",
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": "hasta_max",
+     "recurso": "pm",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "hechizo_pergamino_recuperacion_psiquica",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo restaura todos los Puntos Mentales al Héroe que lo lance o a cualquier Héroe que elija. El Pergamino se convierte en polvo tras ser utilizado.",
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "siguiente_turno",
+     "modificadores": [
+      {
+       "inactivo": true
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "hechizo_pergamino_tempestad",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo crea una pequeña Tempestad que rodea a un Monstruo de tu elección. Ese Monstruo pierde su siguiente turno. El Pergamino se desintegra después de utilizarse.",
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo crea una ventisca de hielo que afecta un área de 2 casillas de ancho por 2 casillas de largo. Quien lance el Hechizo ataca a cada Monstruo y Héroe en esa área con 3 Dados de Combate. Los atacados no pueden defenderse. Este Hechizo no puede utilizarse en los pasillos. El Pergamino se convierte en polvo tras ser utilizado.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_pergamino_tormenta_de_hielo",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "area"
+   },
+   "texto": "Este Hechizo crea una ventisca de hielo que afecta un área de 2 casillas de ancho por 2 casillas de largo. Quien lance el Hechizo ataca a cada Monstruo y Héroe en esa área con 3 Dados de Combate. Los atacados no pueden defenderse. Este Hechizo no puede utilizarse en los pasillos. El Pergamino se convierte en polvo tras ser utilizado.",
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "ataque_dados",
+       "op": "suma",
+       "valor": 2
+      }
+     ],
+     "rompe_con": [
+      "sin_monstruos_a_la_vista"
+     ],
+     "tipo": "estado"
+    },
+    {
+     "texto": "El Hechizo se rompe cuando no hay Monstruos en la Línea de Visión del Héroe.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "gasta_accion": true,
+   "id": "hechizo_pergamino_valentia",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo puede ser lanzado sobre cualquier Héroe, incluido tú mismo. En los siguientes turnos del Héroe, éste podrá tirar 2 Dados extra de Combate. El Hechizo se rompe cuando no hay Monstruos en la Línea de Visión del Héroe. El Pergamino se desintegra después de utilizarse.",
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "ataque_dados",
+       "op": "suma",
+       "valor": 2
+      }
+     ],
+     "rompe_con": [
+      "ataque_propio",
+      "sin_monstruos_a_la_vista"
+     ],
+     "tipo": "estado"
+    },
+    {
+     "texto": "La próxima vez que el Héroe ataque, éste podrá tirar 2 Dados extra de Combate. El Hechizo se rompe cuando no hay Monstruos en la Línea de Visión del Héroe.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "gasta_accion": true,
+   "id": "hechizo_pergamino_valentia_kellar",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo puede ser lanzado sobre cualquier Héroe, incluido tú mismo. La próxima vez que el Héroe ataque, éste podrá tirar 2 Dados extra de Combate. El Hechizo se rompe cuando no hay Monstruos en la Línea de Visión del Héroe. El Pergamino se desintegra después de utilizarse.",
+   "usos": 1,
+   "usos_por": "pergamino"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "defensa_dados",
+       "op": "suma",
+       "valor": 1
+      }
+     ],
+     "rompe_con": [
+      "dano_corporal"
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_piel_de_roca",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo puede lanzarse sobre cualquier Héroe, incluido tu mismo. Ese Héroe puede tirar 1 dado de Combate adicional al defenderse. El Hechizo se rompre cuando el Héroe sufre 1 punto de Daño Corporal.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "En cada uno de sus turnos, ataca la mente de cualquier Héroe que se encuentre en la misma Habitación o Pasillo y en su Línea de Visión. Estos ataques afectan a la sabiduría, la inteligencia y la resistencia a la inﬂuencia mágica del Héroe. Para ello, Borokk tira 2 Dados de Combate. Por cada Calavera que tire, el Objetivo del ataque pierde 1 Punto Mental.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_poder_mental_de_borokk",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "texto": "En cada uno de sus turnos, ataca la mente de cualquier Héroe que se encuentre en la misma Habitación o Pasillo y en su Línea de Visión. Estos ataques afectan a la sabiduría, la inteligencia y la resistencia a la inﬂuencia mágica del Héroe. Para ello, Borokk tira 2 Dados de Combate. Por cada Calavera que tire, el Objetivo del ataque pierde 1 Punto Mental.",
+   "usos": null,
+   "usos_por": "turno"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Posee a un héroe, si es un héroe con magia puede usar uno de sus hechizos, incluido curarse. Cuando un héroe es poseído, los demás deben atacarle y él debe defenderse, el Poltergeist perderá 1 Punto de Cuerpo cuando caiga el héroe, y reaparecerá en la casilla de origen. El héroe poseído queda en pie con 1 Punto de Cuerpo. Solo se puede usar una vez.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_posesion",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "heroe"
+   },
+   "texto": "Posee a un héroe, si es un héroe con magia puede usar uno de sus hechizos, incluido curarse. Cuando un héroe es poseído, los demás deben atacarle y él debe defenderse, el Poltergeist perderá 1 Punto de Cuerpo cuando caiga el héroe, y reaparecerá en la casilla de origen. El héroe poseído queda en pie con 1 Punto de Cuerpo. Solo se puede usar una vez.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_primeros_auxilios",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "heroe"
+   },
+   "usos": null
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Mueve a un héroe a otra habitación en la que haya un mueble. Solo se puede usar una vez.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_puerta_dimensional",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "heroe"
+   },
+   "texto": "Mueve a un héroe a otra habitación en la que haya un mueble. Solo se puede usar una vez.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "siguiente_movimiento",
+     "modificadores": [
+      {
+       "campo": "movimiento_dados",
+       "op": "doble"
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_rafaga",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo puede lanzarse sobre cualquier Héroe, incluido tú mismo. Su poderosa Ráfaga de energía permite a ese Héroe lanzar el doble de Dados Rojos la próxima vez que se mueva.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "afecta": "todos",
+     "alcance": null,
+     "dano": 2,
+     "tipo": "proyectil"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_rayo_mortifero",
+   "objetivos": {
+    "alcance": "linea_recta",
+    "tipo": "area"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo puede lanzarse en dirección horizontal, vertical o diagonal. El Rayo se desplaza en línea Recta hasta que golpea una Pared o una Puerta Cerrada. Provoca un daño de 2 Puntos Corporales a todos los Héroes o Monstruos que se encuentren en su camino.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo permite a su lanzador reanimar todos Esqueletos, Momias y Zombis que hayan sido derrotados en la misma Habitación en la que esté. Estos Monstruos se alzan con todos sus Puntos Corporales originales y atacan a los Héroes de nuevo.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_reanimacion",
+   "objetivos": {
+    "alcance": "habitacion",
+    "tipo": "area"
+   },
+   "texto": "Este Hechizo permite a su lanzador reanimar todos Esqueletos, Momias y Zombis que hayan sido derrotados en la misma Habitación en la que esté. Estos Monstruos se alzan con todos sus Puntos Corporales originales y atacan a los Héroes de nuevo.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "refs": [
+      "mueble_animado_puerta",
+      "mueble_animado_cofre",
+      "mueble_animado_trono",
+      "mueble_animado_potro",
+      "mueble_animado_armario",
+      "mueble_animado_mesa",
+      "mueble_animado_mesa_brujeria",
+      "mueble_animado_banco_alquimista",
+      "mueble_animado_chimenea",
+      "mueble_animado_libreria",
+      "mueble_animado_armeria",
+      "mueble_animado_tumba"
+     ],
+     "tipo": "invocar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_reanimar_mueble",
+   "objetivos": {
+    "alcance": "habitacion",
+    "tipo": "area"
+   },
+   "usos": 3,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Al lanzar este Hechizo, su lanzador o cualquier otro Héroe que este elija puede volver a jugar su turno por completo. Todos los resultados del primer turno del Héroe se cancelan. Puedes lanzar este Hechizo tras el turno de cualquier Héroe. Lanzar este Hechizo no cuenta como tu acción para este turno.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_regresion",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "heroe"
+   },
+   "texto": "Al lanzar este Hechizo, su lanzador o cualquier otro Héroe que este elija puede volver a jugar su turno por completo. Todos los resultados del primer turno del Héroe se cancelan. Puedes lanzar este Hechizo tras el turno de cualquier Héroe. Lanzar este Hechizo no cuenta como tu acción para este turno.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 6,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_restaurar_terror",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este hechizo permite al Héroe, a cambio de gastar todos sus Puntos de Mente y Cuerpo menos 1 en ambos casos, devolver a la vida a otro Héroe caído, cuyo cadáver se encuentre en su línea de visión. Este Héroe resucitado volverá a la vida en el siguiente turno, con 1 Punto de Mente y 1 Punto de Cuerpo.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_resurreccion",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "texto": "Este hechizo permite al Héroe, a cambio de gastar todos sus Puntos de Mente y Cuerpo menos 1 en ambos casos, devolver a la vida a otro Héroe caído, cuyo cadáver se encuentre en su línea de visión. Este Héroe resucitado volverá a la vida en el siguiente turno, con 1 Punto de Mente y 1 Punto de Cuerpo.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo puede tener por objetivo cualquier Monstruo que haya en tu Línea de Visión, siempre que el Monstruo tenga entre 1 y 3 Puntos Mentales. El Monstruo se duerme inmediatamente. Permanece dormido hasta el siguiente turno de Zargon. El Monstruo no puede defenderse del ataque de un Héroe mientras esté dormido.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_sueno_profundo",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "texto": "Este Hechizo puede tener por objetivo cualquier Monstruo que haya en tu Línea de Visión, siempre que el Monstruo tenga entre 1 y 3 Puntos Mentales. El Monstruo se duerme inmediatamente. Permanece dormido hasta el siguiente turno de Zargon. El Monstruo no puede defenderse del ataque de un Héroe mientras esté dormido.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "siguiente_turno",
+     "modificadores": [
+      {
+       "inactivo": true
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_tempestad",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo crea una pequeña Tempestad que rodea a un Monstruo de tu elección. Ese Monstruo pierde su siguiente turno.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "siguiente_turno",
+     "modificadores": [
+      {
+       "inactivo": true
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_tempestad_terror",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo crea una pequeña Tempestad que rodea a un Héroe de tu elección. Ese Héroe pierde su siguiente turno.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 3,
+     "resistencia": {
+      "dados": 2,
+      "exitos": [
+       5,
+       6
+      ],
+      "resultado": "reduce_1_por_exito"
+     },
+     "tipo": "dano"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_tormenta_de_fuego",
+   "objetivos": {
+    "alcance": "habitacion",
+    "tipo": "area"
+   },
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Este Hechizo crea una ventisca de hielo que afecta un área de 2 casillas de ancho por 2 casillas de largo. Quien lance el Hechizo ataca a cada Monstruo y Héroe en esa área con 3 Dados de Combate. Los atacados no pueden defenderse. Este Hechizo no puede utilizarse en los Pasillos.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_tormenta_de_hielo",
+   "objetivos": {
+    "alcance": "otro",
+    "tipo": "area"
+   },
+   "texto": "Este Hechizo crea una ventisca de hielo que afecta un área de 2 casillas de ancho por 2 casillas de largo. Quien lance el Hechizo ataca a cada Monstruo y Héroe en esa área con 3 Dados de Combate. Los atacados no pueden defenderse. Este Hechizo no puede utilizarse en los Pasillos.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "ataque_dados",
+       "op": "suma",
+       "valor": 2
+      }
+     ],
+     "rompe_con": [
+      "ataque_propio",
+      "sin_monstruos_a_la_vista"
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "hechizo_valentia",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "heroe"
+   },
+   "revision": "ia",
+   "texto": "Este Hechizo puede lanzarse sobre cualquier Héroe, incluido tú mismo. La próxima vez que el Héroe ataque, éste podrá tirar 2 Dados extra de Combate. El Hechizo se rompe cuando no hay Monstruos en la Línea de Visión del Héroe.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "texto": "Resumen propio (el libro solo lo nombra): Mentor lo usa en cada misión para comunicarse mágicamente con los héroes a distancia y guiarlos, pero no puede intervenir en su nombre para que Zargon no descubra la empresa y les bloquee el camino.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "hechizo_voz_lejana",
+   "objetivos": {
+    "alcance": "tablero",
+    "tipo": "otro"
+   },
+   "texto": "Resumen propio (el libro solo lo nombra): Mentor lo usa en cada misión para comunicarse mágicamente con los héroes a distancia y guiarlos, pero no puede intervenir en su nombre para que Zargon no descubra la empresa y les bloquee el camino.",
+   "usos": null,
+   "usos_por": "mision"
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Si Brynn bloquea todo el daño de un ataque enemigo (daño final 0), puede hacer un ataque inmediato contra ese mismo enemigo, justo después de la defensa y antes de que siga la activación del Director.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "brynn",
+   "id": "hoja_del_destino",
+   "texto": "Si Brynn bloquea todo el daño de un ataque enemigo (daño final 0), puede hacer un ataque inmediato contra ese mismo enemigo, justo después de la defensa y antes de que siga la activación del Director."
+  },
+  {
+   "categoria": "reactivo",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Una esencia misteriosa molida hasta convertirla en un polvo muy fino.\nPuedes usarlo para elaborar Pociones. No devuelvas esta Carta al mazo hasta el final de la Misión.\nPuedes usarlo como Reactivo para elaborar 1 Poción al azar cogiendo una Carta del mazo de Alquimia.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "ingrediente_desconocido_luna",
+   "texto": "Una esencia misteriosa molida hasta convertirla en un polvo muy fino.\nPuedes usarlo para elaborar Pociones. No devuelvas esta Carta al mazo hasta el final de la Misión.\nPuedes usarlo como Reactivo para elaborar 1 Poción al azar cogiendo una Carta del mazo de Alquimia.",
+   "uso": "una_vez"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "carga_imparable"
+   ],
+   "id": "kehli"
+  },
+  {
+   "categoria": "herramienta",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Kit de herramientas (bono narrativo para trampas y mecanismos).",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "kit_herramientas",
+   "texto": "Kit de herramientas (bono narrativo para trampas y mecanismos)."
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arma: Esta Lanza te otorga una Fuerza de Ataque de 2 Dados de combate y te permite atacar en diagonal. Puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "lanza",
+   "se_pierde_al_usar": true,
+   "texto": "Arma: Esta Lanza te otorga una Fuerza de Ataque de 2 Dados de combate y te permite atacar en diagonal. Puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada."
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arma — Este frasco contiene un líquido hecho de forma divina que hace que te duela el cuerpo sólo con olerlo. Lánzalo sobre cualquier adversario o Héroe y perderá automáticamente 1 Punto de Cuerpo.Retira la carta tras su uso.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "liquido_corrosivo",
+   "se_pierde_al_usar": true,
+   "texto": "Arma — Este frasco contiene un líquido hecho de forma divina que hace que te duela el cuerpo sólo con olerlo. Lánzalo sobre cualquier adversario o Héroe y perderá automáticamente 1 Punto de Cuerpo.Retira la carta tras su uso.",
+   "uso": "una_vez"
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Eres el Vikingo, Un maestro en la defensa, y hábil en las técnicas de combate. Deberás combinar ambas y escoger bien tu arma, debido a que cuando lleves equipado tu Escudo Vikingo, el ataque se verá lastrado con el valor del arma -1 Dado por su gran peso excepto en armas de 1 Dado de Ataque.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "vikingo",
+   "id": "maestro_de_la_defensa_escudo_vikingo",
+   "texto": "Eres el Vikingo, Un maestro en la defensa, y hábil en las técnicas de combate. Deberás combinar ambas y escoger bien tu arma, debido a que cuando lleves equipado tu Escudo Vikingo, el ataque se verá lastrado con el valor del arma -1 Dado por su gran peso excepto en armas de 1 Dado de Ataque."
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Eres el Elfo, un experto tanto de la magia como de la espada. Debes usar bien ambas si quieres triunfar. Tienes el poder de lanzar tres Hechizos Mágicos, todos relacionados con un elemento.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "elfo",
+   "id": "magia_y_espada",
+   "texto": "Eres el Elfo, un experto tanto de la magia como de la espada. Debes usar bien ambas si quieres triunfar. Tienes el poder de lanzar tres Hechizos Mágicos, todos relacionados con un elemento."
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [],
+   "id": "mago",
+   "magia": {
+    "grupos": 3
+   }
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Martillo de guerra (cuerpo a cuerpo).",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "martillo_guerra",
+   "texto": "Martillo de guerra (cuerpo a cuerpo)."
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arma: El Martillo Sagrado te permite lanzar 1 Dado de Combate en el Ataque. Los Escudos Blancos serán considerados como Calaveras.\nSólo utilizable por personajes Mágicos.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "martillo_sagrado",
+   "texto": "Arma: El Martillo Sagrado te permite lanzar 1 Dado de Combate en el Ataque. Los Escudos Blancos serán considerados como Calaveras.\nSólo utilizable por personajes Mágicos."
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "habilidad_del_mercenario"
+   ],
+   "id": "mercenario_arquero_elfo"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "habilidad_del_mercenario"
+   ],
+   "id": "mercenario_ballestera"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "habilidad_del_mercenario"
+   ],
+   "id": "mercenario_exploradora"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [],
+   "id": "mercenario_guerrero_elfo"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "habilidad_del_mercenario"
+   ],
+   "id": "mercenario_guja"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [],
+   "id": "mercenario_taladora"
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "combate_sin_armas",
+    "estilos_elementales"
+   ],
+   "id": "monje"
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Puedes moverte sin ser visto a través de espacios ocupados por Monstruos. No se descarta después de usar.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "picaro",
+   "id": "movilidad_de_combate",
+   "texto": "Puedes moverte sin ser visto a través de espacios ocupados por Monstruos. No se descarta después de usar."
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "ambidiestro_ambidiestra",
+    "ataque_de_oportunidad",
+    "habilidades_de_picaro_3_cartas",
+    "movilidad_de_combate"
+   ],
+   "id": "picaro"
+  },
+  {
+   "categoria": "reactivo",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "recurso": "pm",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "gasta_accion": false,
+   "id": "planta_sagrada_luna",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Los sanadores Élficos llevan siglos usando esta planta medicinal.\nPuedes consumirla en cualquier momento para recuperar 1 Punto Mental. No devuelvas esta Carta al mazo hasta el final de la Misión.\nPuedes usarla como Reactivo para elaborar 1 Poción de Restablecimiento o 1 Agua Bendita.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Si tienes una tirada de Dados de Ataque muy floja, puedes beber esta Poción de color rojo sangre. Te permite repetir la tirada de tus Dados de Ataque 1 vez.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "pocion_batalla",
+   "momento": "cualquier_momento",
+   "texto": "Si tienes una tirada de Dados de Ataque muy floja, puedes beber esta Poción de color rojo sangre. Te permite repetir la tirada de tus Dados de Ataque 1 vez.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Amarga, pero efectiva.\nBebe esta Poción para repetir tu tirada de Dados de Ataque.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "pocion_combate_luna",
+   "momento": "cualquier_momento",
+   "texto": "Amarga, pero efectiva.\nBebe esta Poción para repetir tu tirada de Dados de Ataque.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "cantidad": {
+      "dados": 1
+     },
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "pocion_curacion_luna",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Un elixir azul que emite un brillante resplándor y cuyo sabor evoca tu hogar.\nBebe esta Poción para tirar 1 Dado Rojo y recuperar ese número de Puntos Corporales (no puede ser mayor que el total de tus Puntos Corporales)",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "cantidad": 4,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "pocion_curacion_mayor",
+   "revision": "ia",
+   "se_pierde_al_usar": true,
+   "texto": "Restaura hasta 4 Puntos Corporales perdidos cuando se consume. Se puede comprar en los Templos por 400 Monedas de Oro."
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "cantidad": 2,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "pocion_curacion_menor_luna",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Un elixir azul que emite un leve resplandor y cuyo sabor evoca tu hogar.\nBebe esta Poción para recuperar un máximo de 2 Puntos Corporales.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "cantidad": 2,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "pocion_curacion_telor",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Esta poción líquida de olor dulce restaura hasta 2 Puntos de Cuerpo perdidos cuando se consume.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "siguiente_turno",
+     "modificadores": [
+      {
+       "campo": "defensa_dados",
+       "op": "suma",
+       "valor": 2
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "pocion_defensa_luna",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Al fin y al cabo, la principal baza ofensiva de un Héroe es una buena defensa.\nBebe esta Poción para tirar 2 Dados adicionales la próxima vez que tires Dados de Defensa.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "El color de este brebaje cambia continuamente.\nBebe esta Poción para coger una Carta al azar del mazo de Alquimia. Los efectos de esa Carta se aplican de inmediato.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "pocion_destino_imprevisible_luna",
+   "momento": "cualquier_momento",
+   "texto": "El color de este brebaje cambia continuamente.\nBebe esta Poción para coger una Carta al azar del mazo de Alquimia. Los efectos de esa Carta se aplican de inmediato.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "siguiente_movimiento",
+     "modificadores": [
+      {
+       "campo": "movimiento",
+       "op": "suma",
+       "valor": 5
+      }
+     ],
+     "tipo": "estado"
+    },
+    {
+     "texto": "garantiza que saltes un Foso con éxito",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "id": "pocion_destreza",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Este líquido espumoso añade 5 Casillas de movimiento a tu próxima tirada de Dados o garantiza que saltes un Foso con éxito. Si compras más de una de estas Pociones, solo puedes usar una Poción por turno.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "siguiente_movimiento",
+     "modificadores": [
+      {
+       "campo": "movimiento",
+       "op": "suma",
+       "valor": 5
+      }
+     ],
+     "tipo": "estado"
+    },
+    {
+     "texto": "éxito automático cuando vayas a saltar un Foso",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "id": "pocion_destreza_luna",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Un líquido oscuro y gaseoso que hace que una descarga de energía te recorra todo el cuerpo.\nBebe esta Poción para añadir 5 casillas a tu próxima tirada de movimiento o bien obtén un éxito automático cuando vayas a saltar un Foso.\nNo puedes usar más de una de estas Pociones por turno.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Esta espumosa anaranjada sustancia otorga al Bárbaro una fuerza sobrehumana por un turno. Después de que el Bárbaro beba esta Poción, su siguiente ataque causa el doble de los Puntos Corporales de daño que saque en los Dados de Combate. Ningún otro Héroe puede utilizar esta Poción. Precio: 200 Monedas de Oro",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "pocion_fuerza_gelida_horror",
+   "momento": "cualquier_momento",
+   "texto": "Esta espumosa anaranjada sustancia otorga al Bárbaro una fuerza sobrehumana por un turno. Después de que el Bárbaro beba esta Poción, su siguiente ataque causa el doble de los Puntos Corporales de daño que saque en los Dados de Combate. Ningún otro Héroe puede utilizar esta Poción. Precio: 200 Monedas de Oro",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Un brebaje burbujeante de color bermellón que sabe a canela y otras especias.\nBebe esta Poción para adquirir una fuerza sobrehumana. Durante tu próximo ataque con Arma, causa el doble de daño de Puntos Corporales de lo que indiquen tus Dados de Ataque.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "pocion_fuerza_gelida_luna",
+   "momento": "cualquier_momento",
+   "texto": "Un brebaje burbujeante de color bermellón que sabe a canela y otras especias.\nBebe esta Poción para adquirir una fuerza sobrehumana. Durante tu próximo ataque con Arma, causa el doble de daño de Puntos Corporales de lo que indiquen tus Dados de Ataque.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "siguiente_turno",
+     "modificadores": [
+      {
+       "campo": "ataque_dados",
+       "op": "suma",
+       "valor": 2
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "pocion_fuerza_luna",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Que tu próximo golpe sea certero.\nBebe esta Poción para tirar 2 Dados adicionales la próxima vez que tires Dados de Ataque.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Solo el Bárbaro puede beber este brebaje de color púrpura. Le otorga 2 ataques por turno mientras tenga Monstruos en su Línea de Visión. En cuanto no haya Monstruos en la Línea de Visión, el efecto de esta Poción desaparece. Precio: 400 Monedas de Oro",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "pocion_furia_batalla_horror",
+   "momento": "cualquier_momento",
+   "texto": "Solo el Bárbaro puede beber este brebaje de color púrpura. Le otorga 2 ataques por turno mientras tenga Monstruos en su Línea de Visión. En cuanto no haya Monstruos en la Línea de Visión, el efecto de esta Poción desaparece. Precio: 400 Monedas de Oro",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Un brebaje burbujeante de un color entre rojo y púrpura.\nBebe esta Poción para hacer dos ataques con Arma en lugar de uno siempre que sea tu turno.\nLos efectos de esta Poción terminan en el momento en que deje de haber Monstruos en tu Línea de Visión.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "pocion_furia_combate_luna",
+   "momento": "cualquier_momento",
+   "texto": "Un brebaje burbujeante de un color entre rojo y púrpura.\nBebe esta Poción para hacer dos ataques con Arma en lugar de uno siempre que sea tu turno.\nLos efectos de esta Poción terminan en el momento en que deje de haber Monstruos en tu Línea de Visión.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Refuerza tu espíritu de combate, valiente Héroe.\nBebe esta Poción antes de atacar para hacer dos ataques con Arma en vez de uno.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "pocion_heroica_luna",
+   "momento": "antes_de_atacar",
+   "texto": "Refuerza tu espíritu de combate, valiente Héroe.\nBebe esta Poción antes de atacar para hacer dos ataques con Arma en vez de uno.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Cuando de descorcha, surge un hilillo de humo que toma la forma de una runa arcana.\nBebe esta Poción para recuperar un máximo de 3 Hechizos que hayas lanzado durante esta Misión.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "pocion_magia_luna",
+   "momento": "cualquier_momento",
+   "texto": "Cuando de descorcha, surge un hilillo de humo que toma la forma de una runa arcana.\nBebe esta Poción para recuperar un máximo de 3 Hechizos que hayas lanzado durante esta Misión.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Cuando se consume, esta Poción permite que un lanzador de hechizos recupere tres de los hechizos que haya lanzado durante una Misión.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "pocion_magia_telor",
+   "momento": "cualquier_momento",
+   "texto": "Cuando se consume, esta Poción permite que un lanzador de hechizos recupere tres de los hechizos que haya lanzado durante una Misión.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "defensa_dados",
+       "op": "suma",
+       "valor": 2
+      }
+     ],
+     "tipo": "estado"
+    },
+    {
+     "texto": "Este brebaje solo afecta al Bárbaro",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "id": "pocion_piel_congelada_horror",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Este brebaje solo afecta al Bárbaro y le permite tirar 2 Dados de Combate adicionales cuando se defiende de los ataques. En cuanto no haya Monstruos en la Línea de Visión del Bárbaro, el efecto de esta Poción desaparece. Precio: 300 Monedas de Oro",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "defensa_dados",
+       "op": "suma",
+       "valor": 2
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "pocion_piel_congelada_luna",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Este frasco de un azul pálido tiene un tacto gélido.\nBebe esta Poción para tirar 2 Dados adicionales cuando tires Dados de Defensa.\nLos efectos de esta Poción terminan en el momento en que deje de haber Monstruos en tu Línea de Visión.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Una disolución morada y vibrante que rezuma energía arcana.\nBebe esta Poción para recuperar 1 Hechizo que ya hayas lanzado durante esta Misión.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "pocion_recuerdo_luna",
+   "momento": "cualquier_momento",
+   "texto": "Una disolución morada y vibrante que rezuma energía arcana.\nBebe esta Poción para recuperar 1 Hechizo que ya hayas lanzado durante esta Misión.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Una elfa que beba esta mezcla verdosa podrá recuperar un Hechizo que ya haya lanzado durante la misma Misión. ¡Elige el Hechizo sabiamente!",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "pocion_recuerdo_maga",
+   "momento": "cualquier_momento",
+   "texto": "Una elfa que beba esta mezcla verdosa podrá recuperar un Hechizo que ya haya lanzado durante la misma Misión. ¡Elige el Hechizo sabiamente!",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "cantidad": {
+      "dados": 1
+     },
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "pocion_rejuvenecimiento_horror",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Cualquier Héroe que beba este líquido amarillo brillante recupera hasta 6 Puntos Corporales perdidos. Tira 1 dado rojo para determinar cuántos Puntos Corporales recupera el Héroe. Esta Poción no puede dar al Héroe más de su número inicial de Puntos Corporales. Precio: 500 Monedas de Oro",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Cuando apuras el frasco, aparece ante ti una barrera etérea y resplandeciente.\nBebe esta Poción para cancelar un Hechizo que cause daño y te haya tomado por objetivo.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "pocion_resistencia_magica_luna",
+   "momento": "cualquier_momento",
+   "texto": "Cuando apuras el frasco, aparece ante ti una barrera etérea y resplandeciente.\nBebe esta Poción para cancelar un Hechizo que cause daño y te haya tomado por objetivo.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "recurso": "pc",
+     "tipo": "curar"
+    },
+    {
+     "cantidad": 1,
+     "recurso": "pm",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "pocion_restablecimiento_luna",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Su aroma a lavanda resulta abrumador.\nBebe esta Poción para recuperar 1 Punto Corporal y 1 Punto Mental.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "recurso": "pc",
+     "tipo": "curar"
+    },
+    {
+     "cantidad": 1,
+     "recurso": "pm",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "pocion_restauracion",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Bebe este líquido oscuro y espumoso para restaurar 1 Punto Corporal y 1 Punto Mental perdidos. ¡Es refrescante después de una dura batalla!",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "cantidad": "hasta_max",
+     "recurso": "pc",
+     "tipo": "curar"
+    },
+    {
+     "cantidad": "hasta_max",
+     "recurso": "pm",
+     "tipo": "curar"
+    },
+    {
+     "texto": "Esta poción también puede usarse para curar a un Héroe que se haya convertido en Hombre Lobo.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "id": "pocion_restauracion_superior_luna",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Tiene un fuerte sabor a medicina, pero cumple su función.\nBebe esta Poción para recuperar todos los Puntos Corporales y Mentales.\nEsta poción también puede usarse para curar a un Héroe que se haya convertido en Hombre Lobo.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "cantidad": "hasta_max",
+     "recurso": "pc",
+     "tipo": "curar"
+    },
+    {
+     "cantidad": "hasta_max",
+     "recurso": "pm",
+     "tipo": "curar"
+    },
+    {
+     "texto": "Esta poción también puede usarse para curar a un Héroe que se hubiera convertido en Hombre Lobo.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "id": "pocion_restauracion_superior_maga",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Este refrescante brebaje hace que el Héroe recupere todos los Puntos Corporales y Mentales que haya perdido desde que empezó la Misión. Esta poción también puede usarse para curar a un Héroe que se hubiera convertido en Hombre Lobo.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "siguiente_movimiento",
+     "modificadores": [
+      {
+       "campo": "movimiento_dados",
+       "op": "doble"
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "pocion_velocidad",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "se_pierde_al_usar": true,
+   "texto": "Puedes beber esta Poción en cualquier momento. Te permite tirar el doble de Dados la Próxima vez que te muevas. La Carta se descarta tras ser utilizada.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "siguiente_movimiento",
+     "modificadores": [
+      {
+       "campo": "movimiento_dados",
+       "op": "doble"
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "pocion_velocidad_luna",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Una tintura plateada efervescente.\nBebe esta Poción para tirar el doble de Dados de Movimiento durante tu próximo movimiento. No puedes usar más de una de estas Pociones por turno.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "movimiento",
+       "op": "fija",
+       "valor": 12
+      }
+     ],
+     "tipo": "estado"
+    },
+    {
+     "texto": "Podrá además atacar dos veces por turno.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "parcial",
+   "id": "pocion_velocidad_maga",
+   "momento": "cualquier_momento",
+   "revision": "ia",
+   "texto": "Cuando la elfa beba este espeso bálsamo, podrá moverse hasta 12 casillas por turno en vez de tirar el Dado Rojo. Podrá además atacar dos veces por turno. El efecto termina cuando el personaje elfo sufra al menos 1 Punto de Daño Corporal.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Se diría que el ojo dorado que adorna la botella te persigue.\nBebe esta Poción para ver todas las puertas secretas y trampas que haya en tu Línea de Visión y estén sombreadas en dorado en el Libro de Misiones.\nLos efectos de esta Poción terminan si sufres cualquier daño.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "pocion_vision_luna",
+   "momento": "cualquier_momento",
+   "texto": "Se diría que el ojo dorado que adorna la botella te persigue.\nBebe esta Poción para ver todas las puertas secretas y trampas que haya en tu Línea de Visión y estén sombreadas en dorado en el Libro de Misiones.\nLos efectos de esta Poción terminan si sufres cualquier daño.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Beber el contenido de esta botella transparente permite que la elfa vea todas las Puertas Secretas y Trampas (marcadas en dorado en los Mapas de Misión) que haya en su Línea de Visión. El efecto termina cuando el personaje elfo sufra al menos 1 Punto de Daño Corporal.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "pocion_vision_maga",
+   "momento": "cualquier_momento",
+   "texto": "Beber el contenido de esta botella transparente permite que la elfa vea todas las Puertas Secretas y Trampas (marcadas en dorado en los Mapas de Misión) que haya en su Línea de Visión. El efecto termina cuando el personaje elfo sufra al menos 1 Punto de Daño Corporal.",
+   "uso": "una_vez"
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Tus plegarias a Dios reciben respuesta. Odín ha venido a apoyarte en la batalla. Una vez por reto puedes lanzar el doble de Dados en Ataque y Defensa durante 2 turnos consecutivos.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "vikingo",
+   "id": "por_odin",
+   "texto": "Tus plegarias a Dios reciben respuesta. Odín ha venido a apoyarte en la batalla. Una vez por reto puedes lanzar el doble de Dados en Ataque y Defensa durante 2 turnos consecutivos."
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Gastando 2 PM, Vaerix hace un ataque mágico en línea recta hasta 3 casillas. Afecta al primer enemigo de la línea (recomendado, por equilibrio) o a todos (versión más potente).",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "vaerix",
+   "id": "rafaga_arcana",
+   "texto": "Gastando 2 PM, Vaerix hace un ataque mágico en línea recta hasta 3 casillas. Afecta al primer enemigo de la línea (recomendado, por equilibrio) o a todos (versión más potente)."
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Como acción, Syrus cura 2 PC a un aliado (adyacente o visible; decidir el alcance en mesa) o a sí mismo.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "syrus",
+   "id": "sanacion_vital",
+   "texto": "Como acción, Syrus cura 2 PC a un aliado (adyacente o visible; decidir el alcance en mesa) o a sí mismo."
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "sanacion_vital"
+   ],
+   "id": "syrus",
+   "magia": {
+    "grupos": 3
+   }
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "Cuando Galaden elimina a un enemigo con un ataque (lo deja en 0 PC), puede hacer un segundo ataque inmediatamente, que puede ser contra otro objetivo válido.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "galaden",
+   "id": "tiro_rapido",
+   "texto": "Cuando Galaden elimina a un enemigo con un ataque (lo deja en 0 PC), puede hacer un segundo ataque inmediatamente, que puede ser contra otro objetivo válido."
+  },
+  {
+   "categoria": "objeto",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Túnica (rol, sin efecto numérico).",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "tunica",
+   "texto": "Túnica (rol, sin efecto numérico)."
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "rafaga_arcana"
+   ],
+   "id": "vaerix",
+   "magia": {
+    "grupos": 1
+   }
+  },
+  {
+   "clase": "habilidad",
+   "efectos": [
+    {
+     "texto": "(Requiere Escudo) Usa esta Habilidad cuando tus Puntos Corporales se reduzcan a cero; estos, en cambio, se reducen a 1. Puede usarse una vez por Misión.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "heroe": "caballero",
+   "id": "valentia_de_caballero",
+   "texto": "(Requiere Escudo) Usa esta Habilidad cuando tus Puntos Corporales se reduzcan a cero; estos, en cambio, se reducen a 1. Puede usarse una vez por Misión."
+  },
+  {
+   "categoria": "arma",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Arma: Esta Varita te otorga una Fuerza de Ataque de 2 Dados de Combate contra cualquier Monstruo que puedas ver. Solo puede ser utilizada por la Bruja.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "varita",
+   "texto": "Arma: Esta Varita te otorga una Fuerza de Ataque de 2 Dados de Combate contra cualquier Monstruo que puedas ver. Solo puede ser utilizada por la Bruja."
+  },
+  {
+   "clase": "heroe",
+   "efectos": [],
+   "fiabilidad": "estructurado",
+   "habilidades": [
+    "cuerno_vikingo",
+    "maestro_de_la_defensa_escudo_vikingo",
+    "por_odin"
+   ],
+   "id": "vikingo"
+  },
+  {
+   "categoria": "armadura",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "texto": "Armadura: Este Casco te otorga 1 Dado de Defensa adicional. No puede ser utilizada por el Mago.",
+     "tipo": "manual"
+    }
+   ],
+   "fiabilidad": "manual",
+   "id": "yelmo",
+   "texto": "Armadura: Este Casco te otorga 1 Dado de Defensa adicional. No puede ser utilizada por el Mago."
+  }
+ ],
+ "formato": "deshero_efectos_motor",
+ "version": 1
+}

@@ -1,0 +1,794 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_07",
+ "titulo": "El Pasaje del Este",
+ "orden": 7,
+ "de": 10,
+ "campana_id": "kellar",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8007,
+  "jefe": "ograk",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 07",
+   "enemigos": [
+    "abominacion",
+    "goblin",
+    "guerrero_terror",
+    "ograk",
+    "orco"
+   ],
+   "jefes": [
+    "ograk"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "cofre",
+    "estante_armas",
+    "estatua_gargola",
+    "mapa_piedra_grin_parte_4",
+    "mesa"
+   ],
+   "trampas": [
+    "bloque",
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 19,
+    "max": 19
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 7
+    },
+    {
+     "id": "goblin",
+     "cantidad": 12
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 1
+    },
+    {
+     "id": "ograk",
+     "cantidad": 1
+    },
+    {
+     "id": "orco",
+     "cantidad": 11
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "cofre",
+    "estante_armas",
+    "estatua_gargola",
+    "mapa_piedra_grin_parte_4",
+    "mesa"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "guerrero_terror"
+  },
+  "expansion": "torre_de_kellar"
+ },
+ "quest": {
+  "id": "mision_07",
+  "title": "El Pasaje del Este",
+  "rock": [
+   "B2:I2",
+   "R2:U5",
+   "Z2:Z9",
+   "A3:I6",
+   "M6:N6",
+   "A7:P8",
+   "B9:P9",
+   "G10:H10",
+   "J10:P12",
+   "W10:Z10",
+   "F11:G13",
+   "V11:Z14",
+   "J13:K13",
+   "J14:L18",
+   "B15:E18",
+   "S15:Z17",
+   "S18:Y18"
+  ],
+  "doors": [
+   {
+    "at": "R6",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "J2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Y2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "W6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "C11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "G19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "N19",
+    "edge": "S",
+    "type": "open"
+   },
+   {
+    "at": "A1",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "mesa",
+    "at": "W7",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "H11"
+   },
+   {
+    "kind": "estante_armas",
+    "at": "B14",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "mesa",
+    "at": "O15",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "alacena",
+    "at": "F16",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "estatua_gargola",
+    "at": "X3"
+   },
+   {
+    "kind": "mapa_piedra_grin_parte_4",
+    "at": "I11"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "W2"
+   },
+   {
+    "kind": "foso",
+    "at": "X2"
+   },
+   {
+    "kind": "lanza",
+    "at": "Y2"
+   },
+   {
+    "kind": "foso",
+    "at": "Y3"
+   },
+   {
+    "kind": "foso",
+    "at": "N4"
+   },
+   {
+    "kind": "lanza",
+    "at": "W4"
+   },
+   {
+    "kind": "lanza",
+    "at": "Y4"
+   },
+   {
+    "kind": "lanza",
+    "at": "X5"
+   },
+   {
+    "kind": "lanza",
+    "at": "N14"
+   },
+   {
+    "kind": "bloque",
+    "at": "Q17"
+   },
+   {
+    "kind": "lanza",
+    "at": "A18"
+   },
+   {
+    "kind": "foso",
+    "at": "R19"
+   },
+   {
+    "kind": "lanza",
+    "at": "S19"
+   },
+   {
+    "kind": "lanza",
+    "at": "T19"
+   },
+   {
+    "kind": "lanza",
+    "at": "U19"
+   },
+   {
+    "kind": "lanza",
+    "at": "V19"
+   },
+   {
+    "kind": "lanza",
+    "at": "W19"
+   },
+   {
+    "kind": "lanza",
+    "at": "X19"
+   },
+   {
+    "kind": "lanza",
+    "at": "Y19"
+   }
+  ],
+  "blocked": [
+   "Z1",
+   "A2",
+   "Q7",
+   "A9",
+   "F10",
+   "I10",
+   "V10",
+   "L13",
+   "Z18",
+   "O19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M2",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M5",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "guerrero_terror",
+    "at": "B1"
+   },
+   {
+    "kind": "abominacion",
+    "at": "J3"
+   },
+   {
+    "kind": "orco",
+    "at": "K3"
+   },
+   {
+    "kind": "abominacion",
+    "at": "Q3"
+   },
+   {
+    "kind": "goblin",
+    "at": "W3"
+   },
+   {
+    "kind": "abominacion",
+    "at": "K4"
+   },
+   {
+    "kind": "goblin",
+    "at": "M4"
+   },
+   {
+    "kind": "abominacion",
+    "at": "P4"
+   },
+   {
+    "kind": "orco",
+    "at": "Q4"
+   },
+   {
+    "kind": "orco",
+    "at": "P5"
+   },
+   {
+    "kind": "orco",
+    "at": "P6"
+   },
+   {
+    "kind": "ograk",
+    "at": "R7"
+   },
+   {
+    "kind": "orco",
+    "at": "S7"
+   },
+   {
+    "kind": "goblin",
+    "at": "S8"
+   },
+   {
+    "kind": "orco",
+    "at": "T8"
+   },
+   {
+    "kind": "goblin",
+    "at": "S9"
+   },
+   {
+    "kind": "goblin",
+    "at": "S10"
+   },
+   {
+    "kind": "orco",
+    "at": "B12"
+   },
+   {
+    "kind": "orco",
+    "at": "D12"
+   },
+   {
+    "kind": "abominacion",
+    "at": "H12"
+   },
+   {
+    "kind": "orco",
+    "at": "C13"
+   },
+   {
+    "kind": "abominacion",
+    "at": "E13"
+   },
+   {
+    "kind": "abominacion",
+    "at": "I13"
+   },
+   {
+    "kind": "goblin",
+    "at": "Q13"
+   },
+   {
+    "kind": "goblin",
+    "at": "M14"
+   },
+   {
+    "kind": "goblin",
+    "at": "H15"
+   },
+   {
+    "kind": "goblin",
+    "at": "G16"
+   },
+   {
+    "kind": "goblin",
+    "at": "I16"
+   },
+   {
+    "kind": "goblin",
+    "at": "H17"
+   },
+   {
+    "kind": "orco",
+    "at": "O18"
+   },
+   {
+    "kind": "orco",
+    "at": "Q18"
+   },
+   {
+    "kind": "goblin",
+    "at": "C19"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "F",
+    "at": "A1"
+   },
+   {
+    "letter": "D",
+    "at": "X4"
+   },
+   {
+    "letter": "A",
+    "at": "S6"
+   },
+   {
+    "letter": "C",
+    "at": "Y8"
+   },
+   {
+    "letter": "E",
+    "at": "I11"
+   },
+   {
+    "letter": "B",
+    "at": "Z19"
+   }
+  ],
+  "texts": [
+   {
+    "text": "OGRAK",
+    "at": "U7"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Abrir paso por el Pasaje del Este, obtener la pieza final del mapa de piedra de Grin y salir por la puerta de madera hacia la Mina de Belorn.",
+   "donde": "I11",
+   "transporte": {
+    "pieza": "mapa_piedra_grin_parte_4",
+    "cantidad": 1,
+    "destino": "escalera",
+    "dados_movimiento": 2,
+    "nombre": "el fragmento final del mapa de Grin",
+    "gasta_accion": true
+   }
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "N19",
+   "borde": "S"
+  },
+  "zonas": [
+   {
+    "letra": "F",
+    "at": "A1",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La puerta de salida de madera exhibe pequeños signos de advertencia: conduce directamente a la Mina de Belorn."
+    }
+   },
+   {
+    "letra": "D",
+    "at": "X4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La gárgola de la cámara noreste es solo una estatua de piedra inofensiva que no puede atacar ni recibir daño."
+    },
+    "sala": "S6"
+   },
+   {
+    "letra": "A",
+    "at": "S6",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Ograk, temible capitán de saqueadores fronterizos, combate con el temple de un Guerrero del Terror y puede abrir por sorpresa una puerta secreta en su bastión."
+    },
+    "sala": "S9"
+   },
+   {
+    "letra": "C",
+    "at": "Y8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Sobre la mesa de la estancia oriental aguarda un frasco del Elixir de Vida."
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "E",
+    "at": "I11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El cofre de la cámara occidental guarda la cuarta y última pieza del Mapa de Piedra de Grin."
+    },
+    "sala": "S14"
+   },
+   {
+    "letra": "B",
+    "at": "Z19",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al final del corredor plagado de trampas del sureste hay una puerta que no cede ante ningún esfuerzo."
+    }
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 7
+   },
+   {
+    "id": "goblin",
+    "cantidad": 12
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 1
+   },
+   {
+    "id": "ograk",
+    "cantidad": 1
+   },
+   {
+    "id": "orco",
+    "cantidad": 11
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "emboscada",
+   "puertas_falsas",
+   "coleccion_de_piezas"
+  ],
+  "salida": {
+   "at": "A1",
+   "borde": "W"
+  },
+  "momentos": [
+   {
+    "id": "m07_puerta_hermetica",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "Z19"
+     ]
+    },
+    "repite": false,
+    "titulo": "Una puerta que no cede",
+    "texto": "Tras sortear una hilera interminable de trampas en el corredor sur, encontráis el muro rematado por una puerta bloqueada a cal y canto. Por mucho que empujéis, no se mueve.",
+    "mesa": "Si habéis puesto una puerta al fondo del pasillo, abajo a la derecha del tablero, no se puede abrir de ninguna forma.",
+    "imagen": "escena.general.trampa",
+    "efectos": []
+   },
+   {
+    "id": "m07_mapa_parte_4",
+    "cuando": {
+     "tipo": "coger_pieza",
+     "pieza": "mapa_piedra_grin_parte_4"
+    },
+    "repite": false,
+    "titulo": "¡El último fragmento del mapa!",
+    "texto": "Dentro del cofre reposa la cuarta pieza de piedra tallada. Al juntarla con las anteriores, el trazo del Risco de Grin cobra sentido al fin.",
+    "mesa": "Llevad la pieza final hasta la salida.",
+    "imagen": "escena.kellar.mapa",
+    "efectos": []
+   },
+   {
+    "id": "m07_ograk_descubierto",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "S7",
+      "T8",
+      "U7"
+     ]
+    },
+    "repite": false,
+    "titulo": "Ograk, el capitán saqueador",
+    "texto": "Un orco descomunal de armadura negra y espada dentada brama órdenes a su escuadra. Es Ograk, azote de las fronteras del Reino.",
+    "mesa": null,
+    "imagen": "escena.general.jefe",
+    "efectos": []
+   },
+   {
+    "id": "m07_emboscada_ograk",
+    "cuando": {
+     "tipo": "turno_zargon",
+     "tras": "m07_ograk_descubierto"
+    },
+    "repite": false,
+    "titulo": "Pasadizo oculto en el bastión",
+    "texto": "Ograk golpea una losa oculta en el muro norte y una puerta secreta gira sobre sus goznes para flanquear vuestro avance.",
+    "mesa": null,
+    "imagen": "escena.kellar.emboscada",
+    "efectos": [
+     {
+      "tipo": "abrir_puertas",
+      "puertas": [
+       {
+        "at": "R6",
+        "borde": "W"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m07_elixir_vida",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "W7",
+      "Y8"
+     ]
+    },
+    "repite": false,
+    "titulo": "Elixir de Vida",
+    "texto": "Sobre la gran mesa del ala este brilla un vial intacto de cristal dorado que irradia un resplandor reconfortante.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "elixir_vida"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m07_estatua_inerte",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "X3",
+      "X4"
+     ]
+    },
+    "repite": false,
+    "titulo": "La gárgola silenciosa",
+    "texto": "Un goblin merodea junto a una gárgola de piedra que alza sus garras en silencio. ¿Cobrará vida como la de la Gran Puerta o solo es granito?",
+    "mesa": null,
+    "imagen": "escena.kellar.guardian",
+    "efectos": []
+   },
+   {
+    "id": "m07_salida_peligro",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "A1",
+      "B1"
+     ]
+    },
+    "repite": false,
+    "titulo": "Runas de derrumbe",
+    "texto": "En el dintel de madera de la salida aparecen grabados unos diminutos símbolos de peligro. Más allá os aguardan los socavones de la Mina de Belorn.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.kellar.m07",
+   "jefe": "escena.general.jefe",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "ograk",
+   "figura": "ograk",
+   "at": "R7",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 7,
+    "ataque": 4,
+    "defensa": 4,
+    "cuerpo": 3,
+    "mente": 3,
+    "verificado": true,
+    "fuente": "La Torre de Kellar, libro de misiones (03.1 - La Torre De Kellar - Libro de Misiones.pdf, PDF con texto), p. 11 del PDF: el libro dice que tiene las mismas características / estadísticas que «Guerrero del Terror». Cifras tomadas de la entrada «guerrero_terror» del catálogo, verificada con su carta el 19/11/2026 (tajo A8k3)"
+   }
+  },
+  "monstruo_errante": {
+   "id": "guerrero_terror"
+  }
+ },
+ "texto": {
+  "historia": "La Puerta Oriental señala la frontera de los Salones de Belorn, pero el paso directo está estrechamente defendido por el infame caudillo orco Ograk. Solo queda abrirse camino por el Pasaje del Este para completar al fin la tablilla de Grin.",
+  "pergamino": "La puerta oriental marca el término de los Salones de Belorn. Para alcanzarla tendréis que superar varias pruebas más, empezando por atravesar el Pasaje del Este. Está densamente vigilado, así que avanzad con cautela. En el trayecto deberéis recoger el último fragmento del mapa de Grin y abrir la salida de madera hacia la mina.",
+  "notas": {
+   "A": "Ograk, temible capitán de saqueadores fronterizos, combate con el temple de un Guerrero del Terror y puede abrir por sorpresa una puerta secreta en su bastión.",
+   "B": "Al final del corredor plagado de trampas del sureste hay una puerta que no cede ante ningún esfuerzo.",
+   "C": "Sobre la mesa de la estancia oriental aguarda un frasco del Elixir de Vida.",
+   "D": "La gárgola de la cámara noreste es solo una estatua de piedra inofensiva que no puede atacar ni recibir daño.",
+   "E": "El cofre de la cámara occidental guarda la cuarta y última pieza del Mapa de Piedra de Grin.",
+   "F": "La puerta de salida de madera exhibe pequeños signos de advertencia: conduce directamente a la Mina de Belorn."
+  },
+  "reglas_especiales": "Ograk abre la puerta secreta de su sala al descubrirse su posición, la gárgola del noreste es una escultura inmune e inofensiva, y la cuarta pieza del mapa completa la losa de Grin.",
+  "cierre": "Con los cuatro fragmentos de la tablilla de piedra reunidos por fin, los héroes cruzan la puerta marcada con runas de peligro y descienden hacia la Mina de Belorn."
+ },
+ "avisos": [
+  "La puerta hermética que no cede (nota B en el extremo Z19) no figura en la capa de puertas de la ficha; se narra como paso imposible de abrir al descubrir esa esquina.",
+  "entradas sin miniatura (clave miniatura omitida): estatua_gargola, mapa_piedra_grin_parte_4",
+  "miniaturas pendientes (sin fichero): ograk_pnj"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "kellar_m07_el_pasaje_del_este",
+  "resumen": "Cruce del Pasaje del Este para completar la losa de Grin, enfrentando al caudillo Ograk y su puerta secreta, un Elixir de Vida y una gárgola inerte de piedra.",
+  "fuente": {
+   "pdf": "03.1 - La Torre De Kellar - Libro de Misiones.pdf",
+   "paginas": "21"
+  }
+ }
+}

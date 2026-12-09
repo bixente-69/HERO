@@ -1,0 +1,308 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 9,
+  "ficha": "kellar_09",
+  "historia_id": "kellar_m09_la_puerta_oriental",
+  "titulo": "La Puerta Oriental",
+  "lugar": "Salones de Belorn — La Puerta Oriental",
+  "rol": "desarrollo",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Abrir brecha entre los defensores de Borokk y superar la cerradura mágica de la Puerta Oriental para alcanzar el Risco de Grin.",
+    "donde": "M1"
+  },
+  "jefe": {
+    "id": "borokk",
+    "figura_kind": "borokk",
+    "at": "W14",
+    "etiqueta": "BOROKK"
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "Z19",
+    "borde": "S"
+  },
+  "salida": {
+    "at": "M1",
+    "borde": "N"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "W14",
+        "kind": "borokk"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "P15",
+        "kind": "cambiaformas"
+      }
+    }
+  ],
+  "imagenes": {
+    "entrada": "escena.kellar.m09",
+    "jefe": "escena.general.jefe",
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "abominacion",
+  "dificultad": "muy_dificil",
+  "texto": {
+    "historia": "Con el mapa de Grin ya reconstruido, los cuatro héroes alcanzan el último baluarte antes del precipicio: la Puerta Oriental, custodiada por un cambiaformas traicionero y por Borokk, un cruel hechicero capaz de quebrar la mente de sus enemigos.",
+    "pergamino": "Habéis recorrido un largo y duro trecho hasta este umbral. Ahora debéis abrir la Puerta Oriental si queréis llegar al Risco de Grin y salvar al Rey. Estará fuertemente defendida, pues la fortaleza sitiada se halla al fin al alcance. Más allá necesitaréis el Mapa de Piedra: custodiad sus cuatro piezas con vuestras vidas.",
+    "notas": {
+      "A": "La criatura de esta sala es un cambiaformas bajo el aspecto de una abominación. Al morir adopta la forma de la primera carta del mazo de monstruos en la misma casilla, y solo perece del todo si sale repetida su forma actual.",
+      "B": "Borokk combate con la fuerza de un Guerrero del Terror y en cada turno ataca la mente de un héroe visible con dos dados de combate; quien quede sin puntos mentales muere para siempre salvo que posea un Elixir de Vida.",
+      "C": "El cofre de la cámara occidental está completamente vacío.",
+      "D": "La Puerta Oriental está sellada con magia enana: para abrirla hay que tirar dos dados rojos y sacar igual o menos que los puntos mentales; Kehli solo tira un dado rojo gracias a su saber enano."
+    },
+    "reglas_especiales": "La Puerta Oriental exige superar una tirada mental (un solo dado para Kehli), Borokk golpea la mente del héroe más próximo cada turno mientras viva, y el cambiaformas resurge bajo otra forma al caer.",
+    "cierre": "Cuando la cerradura rúnica cede al fin bajo la voluntad de los héroes, el viento helado del abismo anuncia la cercanía del Risco de Grin."
+  },
+  "resumen": "Combate ante la Puerta Oriental contra un cambiaformas mutante y el hechicero Borokk, antes de superar la prueba mental del cerrojo rúnico final.",
+  "pendientes": [
+    "El cambiaformas (nota A en P15) reaparece una vez en la app como un orco al caer la abominación inicial; si en la mesa se desea jugar el ciclo completo sacando cartas del mazo de monstruos hasta repetir forma, ajústese manualmente.",
+    "El ataque psíquico de Borokk (nota B) apunta automáticamente al héroe más cercano en cada turno de Zargon mientras siga vivo; la muerte definitiva al llegar a 0 Puntos Mentales (salvo Elixir de Vida) se controla en la mesa.",
+    "La prueba mental de la Puerta Oriental (nota D en M1 norte) compara la tirada contra los Puntos Mentales iniciales del héroe en lugar de los actuales."
+  ],
+  "fuente": {
+    "pdf": "03.1 - La Torre De Kellar - Libro de Misiones.pdf",
+    "paginas": "25"
+  },
+  "momentos": [
+    {
+      "id": "m09_cerrojo_oriental",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": null,
+      "texto": "",
+      "mesa": null,
+      "imagen": null,
+      "efectos": [
+        {
+          "tipo": "prueba_de_puerta",
+          "puertas": [
+            {
+              "at": "M1",
+              "borde": "N"
+            }
+          ],
+          "cifra": "mente",
+          "dados_rojos": 2,
+          "dados_por_heroe": {
+            "kehli": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "m09_cambiaformas_muta",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "P15"
+      },
+      "repite": false,
+      "titulo": "¡Era un cambiaformas!",
+      "texto": "Al desplomarse la abominación, su carne burbujea entre sombras y vuelve a incorporarse bajo una nueva silueta monstruosa.",
+      "mesa": "La app lo hace volver una sola vez, como orco. Si queréis jugarlo como en el libro, robad cartas de monstruo y cambiad su miniatura cada vez que caiga, hasta que se repita una forma.",
+      "imagen": "escena.kellar.emboscada",
+      "efectos": [
+        {
+          "tipo": "azar",
+          "dados_rojos": 1,
+          "tabla": [
+            {
+              "de": 1,
+              "a": 1,
+              "texto": "La criatura adopta forma de goblin.",
+              "efectos": [
+                {
+                  "tipo": "refuerzos",
+                  "kind": "goblin",
+                  "cantidad": 1,
+                  "en": "P15",
+                  "tope": 1
+                }
+              ]
+            },
+            {
+              "de": 2,
+              "a": 2,
+              "texto": "La criatura adopta forma de orco.",
+              "efectos": [
+                {
+                  "tipo": "refuerzos",
+                  "kind": "orco",
+                  "cantidad": 1,
+                  "en": "P15",
+                  "tope": 1
+                }
+              ]
+            },
+            {
+              "de": 3,
+              "a": 3,
+              "texto": "La criatura adopta forma de esqueleto.",
+              "efectos": [
+                {
+                  "tipo": "refuerzos",
+                  "kind": "esqueleto",
+                  "cantidad": 1,
+                  "en": "P15",
+                  "tope": 1
+                }
+              ]
+            },
+            {
+              "de": 4,
+              "a": 4,
+              "texto": "La criatura adopta forma de zombi.",
+              "efectos": [
+                {
+                  "tipo": "refuerzos",
+                  "kind": "zombi",
+                  "cantidad": 1,
+                  "en": "P15",
+                  "tope": 1
+                }
+              ]
+            },
+            {
+              "de": 5,
+              "a": 5,
+              "texto": "La criatura adopta forma de momia.",
+              "efectos": [
+                {
+                  "tipo": "refuerzos",
+                  "kind": "momia",
+                  "cantidad": 1,
+                  "en": "P15",
+                  "tope": 1
+                }
+              ]
+            },
+            {
+              "de": 6,
+              "a": 6,
+              "texto": "La criatura adopta forma de guerrero del Terror.",
+              "efectos": [
+                {
+                  "tipo": "refuerzos",
+                  "kind": "guerrero_terror",
+                  "cantidad": 1,
+                  "en": "P15",
+                  "tope": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09_cofre_vacio",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G12",
+          "G13"
+        ]
+      },
+      "repite": false,
+      "titulo": "Arcón sin botín",
+      "texto": "Forzáis la cerradura del cofre junto a la chimenea, pero dentro no queda ni una sola moneda.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m09_guardia_central",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "L11",
+          "K12",
+          "M12"
+        ]
+      },
+      "repite": false,
+      "titulo": "La guardia de élite",
+      "texto": "Cuatro abominaciones y dos Guerreros del Terror forman una muralla viviente en la sala central antes del acceso norte.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m09_borokk_descubierto",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "T12",
+          "T13",
+          "W11"
+        ]
+      },
+      "repite": false,
+      "titulo": "Borokk, señor de la locura",
+      "texto": "Junto a su mesa de hechicero aguarda Borokk. Su mirada perfora la mente y amenaza con extinguir la razón de quienes entren en su campo visual.",
+      "mesa": "Si un héroe llega a 0 Puntos Mentales muere para siempre salvo que posea un Elixir de Vida.",
+      "imagen": "escena.general.jefe",
+      "efectos": []
+    },
+    {
+      "id": "m09_ataque_mental_borokk",
+      "cuando": {
+        "tipo": "turno_zargon",
+        "tras": "m09_borokk_descubierto",
+        "si_vivo": "W14"
+      },
+      "repite": true,
+      "titulo": "Asalto psíquico de Borokk",
+      "texto": "Borokk concentra su voluntad oscura contra la mente del héroe más cercano.",
+      "mesa": "Si el afectado alcanza 0 Puntos Mentales y no lleva un Elixir de Vida, perece de forma irreversible.",
+      "imagen": "escena.kellar.nube",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "dados": 2,
+          "cifra": "mente",
+          "a": "mas_cercano"
+        }
+      ]
+    },
+    {
+      "id": "m09_puerta_oriental_vista",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "M1",
+          "N1"
+        ]
+      },
+      "repite": false,
+      "titulo": "La Puerta Oriental",
+      "texto": "Ante vosotros se alza la gran Puerta Oriental grabada con runas enanas de sabiduría. Solo una mente templada —o la maestría de Kehli— podrá abrir su cerrojo.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    }
+  ]
+}

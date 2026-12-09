@@ -1,0 +1,7238 @@
+{
+ "formato": "deshero_cobertura",
+ "version": 1,
+ "reglas": {
+  "ACC-01": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    }
+   ],
+   "nota": "El contrato de la acción mirar cubre la decisión y su efecto de turno."
+  },
+  "ACC-02": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "abrir_puerta"
+    }
+   ],
+   "nota": "El contrato de la acción abrir_puerta cubre la decisión y su efecto de turno."
+  },
+  "ACC-03": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    }
+   ],
+   "nota": "El contrato de la acción mover cubre la decisión y su efecto de turno."
+  },
+  "ACC-04": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "beber_pocion"
+    }
+   ],
+   "nota": "El contrato de la acción beber_pocion cubre la decisión y su efecto de turno."
+  },
+  "ACC-05": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "recoger"
+    }
+   ],
+   "nota": "El contrato de la acción recoger cubre la decisión y su efecto de turno."
+  },
+  "ACC-06": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_puertas_secretas"
+    }
+   ],
+   "nota": "El contrato de la acción buscar_puertas_secretas cubre la decisión y su efecto de turno."
+  },
+  "ACC-07": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    }
+   ],
+   "nota": "El contrato de la acción buscar_trampas cubre la decisión y su efecto de turno."
+  },
+  "ACC-08": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    },
+    {
+     "clase": "accion",
+     "ref": "declarar_desactivacion"
+    }
+   ],
+   "nota": "El contrato de la acción desactivar_trampa cubre la decisión y su efecto de turno."
+  },
+  "ACC-09": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "declarar_desactivacion"
+    }
+   ],
+   "nota": "El contrato de la acción declarar_desactivacion cubre la decisión y su efecto de turno."
+  },
+  "ACC-10": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    }
+   ],
+   "nota": "El contrato de la acción atacar cubre la decisión y su efecto de turno."
+  },
+  "ACC-11": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    }
+   ],
+   "nota": "El contrato de la acción atacar cubre la decisión y su efecto de turno."
+  },
+  "ACC-12": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    }
+   ],
+   "nota": "El contrato de la acción lanzar_hechizo cubre la decisión y su efecto de turno."
+  },
+  "ACC-13": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    }
+   ],
+   "nota": "El contrato de la acción buscar_tesoro cubre la decisión y su efecto de turno."
+  },
+  "ACC-14": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_puertas_secretas"
+    }
+   ],
+   "nota": "El contrato de la acción buscar_puertas_secretas cubre la decisión y su efecto de turno."
+  },
+  "ACC-15": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    }
+   ],
+   "nota": "El contrato de la acción buscar_trampas cubre la decisión y su efecto de turno."
+  },
+  "ACC-16": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    },
+    {
+     "clase": "accion",
+     "ref": "declarar_desactivacion"
+    }
+   ],
+   "nota": "El contrato de la acción desactivar_trampa cubre la decisión y su efecto de turno."
+  },
+  "ACC-17": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "motivo",
+     "ref": "accion_ya_usada"
+    }
+   ],
+   "nota": "El contrato de la acción atacar cubre la decisión y su efecto de turno."
+  },
+  "ACC-18": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "terminar_turno"
+    }
+   ],
+   "nota": "El contrato de la acción terminar_turno cubre la decisión y su efecto de turno."
+  },
+  "ACC-19": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    }
+   ],
+   "nota": "El contrato de la acción buscar_tesoro cubre la decisión y su efecto de turno."
+  },
+  "ACC-20": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    }
+   ],
+   "nota": "El contrato de la acción buscar_tesoro cubre la decisión y su efecto de turno."
+  },
+  "ACC-21": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    }
+   ],
+   "nota": "El contrato de la acción buscar_tesoro cubre la decisión y su efecto de turno."
+  },
+  "ACC-22": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    }
+   ],
+   "nota": "El contrato de la acción buscar_tesoro cubre la decisión y su efecto de turno."
+  },
+  "ACC-23": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    }
+   ],
+   "nota": "El contrato de la acción atacar cubre la decisión y su efecto de turno."
+  },
+  "ACC-24": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    }
+   ],
+   "nota": "El contrato de la acción atacar cubre la decisión y su efecto de turno."
+  },
+  "ACC-25": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    }
+   ],
+   "nota": "El contrato de la acción lanzar_hechizo cubre la decisión y su efecto de turno."
+  },
+  "ACC-26": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    },
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    }
+   ],
+   "nota": "El contrato de la acción buscar_trampas cubre la decisión y su efecto de turno."
+  },
+  "ACC-27": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "usar_objeto"
+    }
+   ],
+   "nota": "El contrato de la acción usar_objeto cubre la decisión y su efecto de turno."
+  },
+  "ACC-28": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "descansar"
+    }
+   ],
+   "nota": "El contrato de la acción descansar cubre la decisión y su efecto de turno."
+  },
+  "ACC-29": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "descansar"
+    },
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "motivo",
+     "ref": "accion_ya_usada"
+    }
+   ],
+   "nota": "El contrato de la acción descansar cubre la decisión y su efecto de turno."
+  },
+  "ACC-30": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "descansar"
+    }
+   ],
+   "nota": "El contrato de la acción descansar cubre la decisión y su efecto de turno."
+  },
+  "ACC-31": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "beber_pocion"
+    },
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "motivo",
+     "ref": "accion_ya_usada"
+    }
+   ],
+   "nota": "El contrato de la acción beber_pocion cubre la decisión y su efecto de turno."
+  },
+  "ACC-32": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "motivo",
+     "ref": "accion_ya_usada"
+    }
+   ],
+   "nota": "El contrato de la acción lanzar_hechizo cubre la decisión y su efecto de turno."
+  },
+  "CASA-01": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "elegir"
+    },
+    {
+     "clase": "estado",
+     "ref": "ajustes.reglas_casa"
+    }
+   ],
+   "nota": "La decisión del usuario completa o fija reglas abiertas prevaleciendo sobre el criterio por defecto."
+  },
+  "COMBATE-01": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "equipar"
+    },
+    {
+     "clase": "evento",
+     "ref": "equipo_cambiado"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "Al equipar un arma se actualizan los dados de ataque del heroe emitiendo equipo_cambiado."
+  },
+  "COMBATE-02": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "equipar"
+    },
+    {
+     "clase": "evento",
+     "ref": "equipo_cambiado"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "Al equipar armadura se actualizan los dados de defensa del heroe emitiendo equipo_cambiado."
+  },
+  "COMBATE-03": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "trampas"
+    }
+   ],
+   "nota": "Al caer en un foso se activa la trampa e inflige un punto de dano corporal automaticamente."
+  },
+  "COMBATE-04": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "penalizacion_aplicada"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    }
+   ],
+   "nota": "El ataque desde un foso aplica una penalizacion de un dado menos al atacar."
+  },
+  "COMBATE-05": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "penalizacion_aplicada"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "Defenderse dentro de un foso aplica una penalizacion de un dado menos de defensa."
+  },
+  "COMBATE-06": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "penalizacion_aplicada"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    }
+   ],
+   "nota": "La penalizacion del foso no reduce los dados de ataque del heroe por debajo del minimo de 1."
+  },
+  "COMBATE-07": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "penalizacion_aplicada"
+    }
+   ],
+   "nota": "La penalizacion del foso respeta el minimo de un dado de combate en defensa del heroe."
+  },
+  "COMBATE-08": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "trampas"
+    }
+   ],
+   "nota": "La activacion del bloque movedizo lanza 3 dados de combate y causa dano segun las calaveras."
+  },
+  "COMBATE-09": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "trampas"
+    }
+   ],
+   "nota": "El dano por bloque movedizo se aplica directamente sin permitir tirada de defensa."
+  },
+  "COMBATE-10": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "trampas"
+    }
+   ],
+   "nota": "Al entrar en la casilla de trampa de lanza se activa una tirada de un dado de combate."
+  },
+  "COMBATE-11": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    },
+    {
+     "clase": "evento",
+     "ref": "turno_heroe_terminado"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "trampas"
+    }
+   ],
+   "nota": "Una calavera en trampa de lanza causa un dano corporal y finaliza inmediatamente el turno."
+  },
+  "COMBATE-12": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    },
+    {
+     "clase": "evento",
+     "ref": "penalizacion_aplicada"
+    }
+   ],
+   "nota": "El heroe desciende al foso sufriendo dano para atacar al monstruo adyacente con penalizacion."
+  },
+  "COMBATE-13": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "desactivacion_resuelta"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "La calavera en desactivacion con herramientas hace fallar el intento y causa dano al activar la trampa."
+  },
+  "COMBATE-14": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    }
+   ],
+   "nota": "El heroe puede iniciar un ataque contra cualquier monstruo situado en una casilla adyacente."
+  },
+  "COMBATE-15": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    }
+   ],
+   "nota": "La adyacencia para el ataque se verifica sobre las cuatro casillas ortogonales contiguas."
+  },
+  "COMBATE-16": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "motivo",
+     "ref": "accion_ya_usada"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    }
+   ],
+   "nota": "Un segundo intento de ataque en el mismo turno se rechaza por accion ya usada."
+  },
+  "COMBATE-17": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "equipar"
+    },
+    {
+     "clase": "evento",
+     "ref": "equipo_cambiado"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "La fuerza de ataque del heroe toma los dados de combate del arma actualmente equipada."
+  },
+  "COMBATE-18": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    }
+   ],
+   "nota": "Cualquiera de las cuatro posiciones ortogonales contiguas de la Elfa valida la adyacencia de ataque."
+  },
+  "COMBATE-19": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "equipar"
+    },
+    {
+     "clase": "evento",
+     "ref": "equipo_cambiado"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El numero de dados de ataque se asigna segun la potencia indicada en el catalogo del arma equipada."
+  },
+  "COMBATE-20": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "Las propiedades especiales del arma determinan si autoriza ataques en diagonal o a distancia."
+  },
+  "COMBATE-21": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_puede_equipar"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    }
+   ],
+   "nota": "El contrato de ataque exige una sola arma valida y prohibe el uso simultaneo de varias."
+  },
+  "COMBATE-22": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    }
+   ],
+   "nota": "El ataque genera un evento tirada con dados de combate blancos."
+  },
+  "COMBATE-23": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "equipar"
+    },
+    {
+     "clase": "evento",
+     "ref": "equipo_cambiado"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "Los dados de ataque resultan de la combinacion del arma y las caracteristicas activas del heroe."
+  },
+  "COMBATE-24": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "Al no obtener calaveras el ataque se resuelve con 0 golpes y 0 dano."
+  },
+  "COMBATE-25": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "Cada calavera obtenida en ataque se computa como un golpe que inflige dano potencial."
+  },
+  "COMBATE-26": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "Al declararse impactos el monstruo ejecuta inmediatamente su tirada de dados de defensa."
+  },
+  "COMBATE-27": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "enemigos"
+    }
+   ],
+   "nota": "El numero de dados de defensa del monstruo proviene de su perfil del catalogo de enemigos."
+  },
+  "COMBATE-28": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "En la resolucion del combate cada escudo negro del monstruo anula una calavera del atacante."
+  },
+  "COMBATE-29": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ficha_calavera_colocada"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    }
+   ],
+   "nota": "El dano a monstruos de multiples puntos corporales se almacena mediante fichas de calavera."
+  },
+  "COMBATE-30": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ficha_calavera_colocada"
+    }
+   ],
+   "nota": "Cada golpe no bloqueado sufrido por el monstruo emite la colocacion de una ficha de calavera."
+  },
+  "COMBATE-31": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "motivo",
+     "ref": "fuera_de_fase"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    }
+   ],
+   "nota": "Un contraataque del monstruo en la fase de los heroes se rechaza por estar fuera de fase."
+  },
+  "COMBATE-32": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "Las armas de distancia autorizan declarar ataques contra objetivos no adyacentes con vision directa."
+  },
+  "COMBATE-33": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "Las armas con alcance diagonal habilitan la declaracion de ataques en modalidad diagonal."
+  },
+  "COMBATE-34": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "Los ataques a distancia y diagonales siguen la tirada y resolucion estandar de combate."
+  },
+  "COMBATE-35": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "Portar el baston valida un ataque contra casillas situadas en diagonal adyacente."
+  },
+  "COMBATE-36": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_adyacente"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    }
+   ],
+   "nota": "El ataque diagonal de un monstruo comun se rechaza con motivo no adyacente."
+  },
+  "COMBATE-37": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    }
+   ],
+   "nota": "Las armas diagonales permiten alcanzar al enemigo en la puerta simultaneamente con el ataque frontal."
+  },
+  "COMBATE-38": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    }
+   ],
+   "nota": "El Mago equipado con baston ejecuta validamente el ataque diagonal sobre el monstruo en el umbral."
+  },
+  "COMBATE-39": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    }
+   ],
+   "nota": "La posicion ortogonal frontal habilita el ataque del Barbaro con espada ancha a la puerta."
+  },
+  "COMBATE-40": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    }
+   ],
+   "nota": "El monstruo puede atacar a cualquier heroe situado en casillas ortogonales contiguas."
+  },
+  "COMBATE-41": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "motivo",
+     "ref": "accion_ya_usada"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    }
+   ],
+   "nota": "Un segundo ataque del mismo monstruo en su activacion es rechazado por accion ya usada."
+  },
+  "COMBATE-42": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "enemigos"
+    }
+   ],
+   "nota": "El numero de dados de ataque del monstruo se obtiene directamente de sus estadisticas de catalogo."
+  },
+  "COMBATE-43": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "enemigos"
+    }
+   ],
+   "nota": "La tirada de ataque del monstruo lanza la cantidad exacta fijada en la tabla de enemigos."
+  },
+  "COMBATE-44": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "Al no obtener calaveras el ataque del monstruo falla y se resuelve con cero dano."
+  },
+  "COMBATE-45": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "Cada calavera obtenida por el monstruo cuenta como un golpe de dano potencial contra el heroe."
+  },
+  "COMBATE-46": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "El heroe atacado efectua inmediatamente su tirada de dados de defensa tras el ataque."
+  },
+  "COMBATE-47": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "heroe_a_cero"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    }
+   ],
+   "nota": "Los puntos corporales del heroe se recortan en cero evitando descender a valores negativos."
+  },
+  "COMBATE-48": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "personajes"
+    }
+   ],
+   "nota": "El valor base estandar para la tirada de defensa del heroe es de 2 dados de combate."
+  },
+  "COMBATE-49": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "penalizacion_aplicada"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "trampas"
+    }
+   ],
+   "nota": "Estar situado en un foso aplica una reduccion a los dados de defensa habituales del heroe."
+  },
+  "COMBATE-50": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "penalizacion_aplicada"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    }
+   ],
+   "nota": "Los efectos de hechizos reductores disminuyen los dados lanzados en la tirada de defensa."
+  },
+  "COMBATE-51": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "equipar"
+    },
+    {
+     "clase": "evento",
+     "ref": "equipo_cambiado"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "Equipar piezas de armadura adquiridas incrementa los dados de defensa por encima del valor base."
+  },
+  "COMBATE-52": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "Cada escudo blanco obtenido por el heroe anula un impacto de calavera del monstruo atacante."
+  },
+  "COMBATE-53": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    }
+   ],
+   "nota": "La aparicion del monstruo errante desencadena de forma inmediata una declaracion de ataque."
+  },
+  "COMBATE-54": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "enemigos"
+    }
+   ],
+   "nota": "El ataque del monstruo errante usa los dados de ataque especificados en su ficha de catalogo."
+  },
+  "COMBATE-55": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "motivo",
+     "ref": "objetivo_invalido"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    }
+   ],
+   "nota": "El ataque errante restringe el objetivo al buscador y rechaza ataques contra otros heroes."
+  },
+  "COMBATE-56": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "El heroe objetivo del ataque errante lanza normalmente sus dados reglamentarios de defensa."
+  },
+  "COMBATE-57": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_adyacente"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    }
+   ],
+   "nota": "Se prohiben y rechazan con motivo no adyacente los ataques en diagonal realizados por monstruos."
+  },
+  "COMBATE-58": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "Las calaveras obtenidas en la tirada de ataque se contabilizan como golpes de dano potencial."
+  },
+  "COMBATE-59": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "Los escudos blancos en la defensa del heroe cancelan cada uno una calavera de impacto."
+  },
+  "COMBATE-60": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "Los escudos negros de los monstruos defienden anulando cada uno una calavera del heroe atacante."
+  },
+  "COMBATE-61": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    }
+   ],
+   "nota": "La resolucion del combate computa el dano final como calaveras menos escudos con cota minima de cero."
+  },
+  "COMBATE-62": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "motivo",
+     "ref": "sin_linea_de_vision"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "mobiliario_tesoros_elementos"
+    }
+   ],
+   "nota": "El mobiliario intermedio bloquea la linea de vision impidiendo ataques a distancia a traves de el."
+  },
+  "FIN-01": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "exportar"
+    },
+    {
+     "clase": "evento",
+     "ref": "personaje_exportado"
+    }
+   ],
+   "nota": "La persistencia de la hoja de personaje entre sesiones se gestiona mediante exportar e importar."
+  },
+  "FIN-02": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "heroe_a_salvo"
+    },
+    {
+     "clase": "paquete",
+     "ref": "quest.stairs"
+    }
+   ],
+   "nota": "Los héroes concluyen la misión retornando a la habitación de la escalera."
+  },
+  "FIN-03": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "heroe_a_salvo"
+    },
+    {
+     "clase": "evento",
+     "ref": "mision_terminada"
+    },
+    {
+     "clase": "accion",
+     "ref": "cerrar_mision"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_permitido_a_figura"
+    }
+   ],
+   "nota": "Completar la misión con éxito exige alcanzar la casilla física de la escalera."
+  },
+  "FIN-04": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "figura_muerta"
+    },
+    {
+     "clase": "estado",
+     "ref": "figuras"
+    }
+   ],
+   "nota": "Un monstruo cuyos puntos corporales llegan a cero se marca como muerto."
+  },
+  "FIN-05": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "figura_retirada"
+    }
+   ],
+   "nota": "Al morir el monstruo por llegar a cero PC, su figura es retirada del tablero."
+  },
+  "FIN-06": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "enemigos"
+    }
+   ],
+   "nota": "Los puntos corporales del catálogo definen si el monstruo resiste o muere tras el impacto."
+  },
+  "FIN-07": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "heroe_a_cero"
+    },
+    {
+     "clase": "evento",
+     "ref": "figura_muerta"
+    }
+   ],
+   "nota": "Si los puntos corporales del héroe llegan a cero sin rescate, se considera muerto."
+  },
+  "FIN-08": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "objetivo_cumplido"
+    },
+    {
+     "clase": "paquete",
+     "ref": "plan.objetivo"
+    }
+   ],
+   "nota": "Encontrar un artefacto designado en la misión satisface el objetivo específico correspondiente."
+  },
+  "FIN-09": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "beber_pocion"
+    },
+    {
+     "clase": "evento",
+     "ref": "muerte_evitada"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "Al caer a cero PC, una poción curativa propia evita la muerte restaurando puntos corporales."
+  },
+  "FIN-10": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "figura_muerta"
+    },
+    {
+     "clase": "estado",
+     "ref": "figuras"
+    }
+   ],
+   "nota": "El héroe que cae a cero puntos corporales sin poción ni hechizo de rescate muere de inmediato."
+  },
+  "FIN-11": {
+   "via": [
+    {
+     "clase": "motivo",
+     "ref": "figura_muerta"
+    },
+    {
+     "clase": "estado",
+     "ref": "figuras"
+    },
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    },
+    {
+     "clase": "evento",
+     "ref": "figura_muerta"
+    },
+    {
+     "clase": "evento",
+     "ref": "heroe_a_cero"
+    }
+   ],
+   "nota": "Un héroe fallecido queda fuera del juego y no puede realizar acciones el resto de la misión."
+  },
+  "FIN-12": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "evento",
+     "ref": "personaje_creado"
+    }
+   ],
+   "nota": "Tras la muerte del héroe, el jugador puede crear un nuevo personaje de esa clase para la campaña."
+  },
+  "FIN-13": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_monstruo"
+    },
+    {
+     "clase": "evento",
+     "ref": "posesiones_reclamadas"
+    }
+   ],
+   "nota": "Si ningún otro héroe está presente, un monstruo en la sala reclama las posesiones del héroe muerto."
+  },
+  "FIN-14": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_monstruo"
+    },
+    {
+     "clase": "evento",
+     "ref": "posesiones_reclamadas"
+    }
+   ],
+   "nota": "El monstruo no puede equipar ni utilizar los objetos confiscados del héroe caído."
+  },
+  "FIN-15": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_monstruo"
+    },
+    {
+     "clase": "evento",
+     "ref": "posesiones_reclamadas"
+    }
+   ],
+   "nota": "Las pertenencias reclamadas por el monstruo son eliminadas definitivamente de la partida."
+  },
+  "FIN-16": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "beber_pocion"
+    },
+    {
+     "clase": "evento",
+     "ref": "pocion_bebida"
+    }
+   ],
+   "nota": "Al alcanzar cero puntos corporales, la poción salvadora se bebe de forma inmediata."
+  },
+  "FIN-17": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "beber_pocion"
+    },
+    {
+     "clase": "evento",
+     "ref": "muerte_evitada"
+    },
+    {
+     "clase": "evento",
+     "ref": "pc_recuperados"
+    }
+   ],
+   "nota": "La poción devuelve al héroe a la vida aumentando instantáneamente sus PC por encima de cero."
+  },
+  "FIN-18": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "evento",
+     "ref": "muerte_evitada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "ya_actuo"
+    }
+   ],
+   "nota": "El héroe puede autocurarse con hechizo al llegar a cero PC solo si aún no ha usado su acción."
+  },
+  "FIN-19": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "motivo",
+     "ref": "objetivo_invalido"
+    }
+   ],
+   "nota": "Los compañeros no pueden intervenir con magia ni pociones para salvar al héroe caído a cero PC."
+  },
+  "FIN-20": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "figura_muerta"
+    },
+    {
+     "clase": "estado",
+     "ref": "turno.actor"
+    }
+   ],
+   "nota": "El héroe que no se ha salvado tras llegar a cero PC perece antes de iniciar el turno siguiente."
+  },
+  "FIN-21": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "heroe_a_salvo"
+    },
+    {
+     "clase": "evento",
+     "ref": "mision_terminada"
+    },
+    {
+     "clase": "accion",
+     "ref": "cerrar_mision"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_permitido_a_figura"
+    }
+   ],
+   "nota": "La victoria requiere obligatoriamente haber cumplido el objetivo y alcanzado la escalera."
+  },
+  "FIN-22": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "abandonar_mision"
+    },
+    {
+     "clase": "evento",
+     "ref": "mision_terminada"
+    }
+   ],
+   "nota": "Los jugadores pueden abandonar la misión regresando a la escalera sin cumplir el objetivo."
+  },
+  "FIN-23": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "mision_terminada"
+    },
+    {
+     "clase": "estado",
+     "ref": "fin.resultado"
+    }
+   ],
+   "nota": "La muerte de los cuatro héroes culmina la misión en derrota absoluta para el bando de los héroes."
+  },
+  "FIN-24": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "cerrar_mision"
+    },
+    {
+     "clase": "evento",
+     "ref": "recompensa_sugerida"
+    },
+    {
+     "clase": "op_personaje",
+     "ref": "aplicar_recompensa"
+    }
+   ],
+   "nota": "La recompensa final es sugerida por el motor y repartida entre todos los héroes participantes."
+  },
+  "FIN-25": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "restaurar"
+    },
+    {
+     "clase": "evento",
+     "ref": "recursos_restaurados"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.actuales.pc"
+    },
+    {
+     "clase": "accion",
+     "ref": "cerrar_mision"
+    },
+    {
+     "clase": "evento",
+     "ref": "mision_cerrada"
+    }
+   ],
+   "nota": "Completar la misión con éxito restaura los puntos corporales del personaje a su valor inicial."
+  },
+  "FIN-26": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "restaurar"
+    },
+    {
+     "clase": "evento",
+     "ref": "recursos_restaurados"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.actuales.pm"
+    },
+    {
+     "clase": "accion",
+     "ref": "cerrar_mision"
+    },
+    {
+     "clase": "evento",
+     "ref": "mision_cerrada"
+    }
+   ],
+   "nota": "Completar la misión con éxito restaura los puntos mentales del personaje a su valor inicial."
+  },
+  "FIN-27": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "restaurar"
+    },
+    {
+     "clase": "evento",
+     "ref": "recursos_restaurados"
+    },
+    {
+     "clase": "personaje",
+     "ref": "hechizos"
+    }
+   ],
+   "nota": "Entre misiones se restauran todos los hechizos gastados por los héroes durante la partida."
+  },
+  "FIN-28": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "comprar"
+    },
+    {
+     "clase": "evento",
+     "ref": "compra_realizada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "fuera_de_fase"
+    }
+   ],
+   "nota": "La compra de equipo y pociones en la armería se realiza entre misiones con el oro acumulado."
+  },
+  "FIN-29": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "iniciar_mision"
+    },
+    {
+     "clase": "evento",
+     "ref": "mision_iniciada"
+    },
+    {
+     "clase": "personaje",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "Los tesoros y equipo hallados durante una misión se conservan en la hoja para las siguientes."
+  },
+  "FIN-30": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "quest"
+    },
+    {
+     "clase": "paquete",
+     "ref": "texto.reglas_especiales"
+    }
+   ],
+   "nota": "Si la misión queda inconclusa o mueren todos los héroes, Zargon debe modificarla antes de repetirla."
+  },
+  "HEROE-01": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "declarar_desactivacion"
+    },
+    {
+     "clase": "evento",
+     "ref": "declaracion_registrada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "declaracion_requerida"
+    }
+   ],
+   "nota": "El Enano declara antes de moverse el intento de desactivar la trampa."
+  },
+  "HEROE-02": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "declarar_desactivacion"
+    },
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    }
+   ],
+   "nota": "El Enano desactiva trampas con su habilidad innata sin requerir herramientas."
+  },
+  "HEROE-03": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "accion",
+     "ref": "declarar_desactivacion"
+    }
+   ],
+   "nota": "Lanza un dado de combate para resolver la desactivación en la casilla de la trampa."
+  },
+  "HEROE-04": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    }
+   ],
+   "nota": "Sacar un escudo negro activa la trampa y causa 1 punto de daño corporal al Enano."
+  },
+  "HEROE-05": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_desactivada"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_eliminada"
+    }
+   ],
+   "nota": "Cualquier resultado distinto de escudo negro desactiva y elimina la trampa con éxito."
+  },
+  "HEROE-06": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "declarar_desactivacion"
+    },
+    {
+     "clase": "evento",
+     "ref": "desactivacion_resuelta"
+    }
+   ],
+   "nota": "Habilidad especial de intuición del Enano para desactivar trampas."
+  },
+  "HEROE-07": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "asignar_hechizos"
+    },
+    {
+     "clase": "evento",
+     "ref": "hechizos_asignados"
+    }
+   ],
+   "nota": "Syrus elige 3 grupos completos de hechizos sumando 9 hechizos en el reparto."
+  },
+  "HEROE-08": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "asignar_hechizos"
+    },
+    {
+     "clase": "evento",
+     "ref": "hechizos_asignados"
+    }
+   ],
+   "nota": "Vaerix elige 1 grupo elemental completo sumando 3 hechizos en el reparto."
+  },
+  "HEROE-09": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "asignar_hechizos"
+    },
+    {
+     "clase": "evento",
+     "ref": "hechizos_asignados"
+    }
+   ],
+   "nota": "Galaden elige 1 hechizo suelto perteneciente al grupo de Aire o de Tierra."
+  },
+  "HEROE-10": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "asignar_hechizos"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_permitido_a_figura"
+    }
+   ],
+   "nota": "Los héroes sin magia por defecto ni artefacto no pueden elegir ni lanzar hechizos."
+  },
+  "HEROE-11": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_habilidad"
+    },
+    {
+     "clase": "evento",
+     "ref": "pm_cambiados"
+    }
+   ],
+   "nota": "Activar una habilidad con coste descuenta los puntos de mente indicados."
+  },
+  "HEROE-12": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "ajustar"
+    },
+    {
+     "clase": "evento",
+     "ref": "personaje_ajustado"
+    }
+   ],
+   "nota": "Cualquier incremento de puntos de mente por encima del máximo queda descartado."
+  },
+  "HEROE-13": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_habilidad"
+    },
+    {
+     "clase": "motivo",
+     "ref": "pm_insuficientes"
+    }
+   ],
+   "nota": "Si los puntos de mente son insuficientes para el coste la habilidad no se activa."
+  },
+  "HEROE-14": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_habilidad"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_adicional_concedido"
+    }
+   ],
+   "nota": "Brynn contraataca de inmediato con Hoja del Destino si bloquea todo el daño."
+  },
+  "HEROE-15": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_habilidad"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_adicional_concedido"
+    }
+   ],
+   "nota": "El contraataque de Hoja del Destino interrumpe la activación del Director."
+  },
+  "HEROE-16": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_habilidad"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_adicional_concedido"
+    }
+   ],
+   "nota": "Galaden obtiene un segundo ataque inmediato con Tiro Rápido al eliminar a un enemigo."
+  },
+  "HEROE-17": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_habilidad"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_adicional_concedido"
+    }
+   ],
+   "nota": "El segundo ataque concedido por Tiro Rápido puede ser contra otro blanco válido."
+  },
+  "HEROE-18": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_habilidad"
+    },
+    {
+     "clase": "evento",
+     "ref": "pc_recuperados"
+    }
+   ],
+   "nota": "Syrus cura 2 PC a un aliado adyacente o a sí mismo gastando su acción."
+  },
+  "HEROE-19": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_habilidad"
+    },
+    {
+     "clase": "evento",
+     "ref": "habilidad_activada"
+    }
+   ],
+   "nota": "Por defecto Sanación Vital permite como objetivo a un héroe visible."
+  },
+  "HEROE-20": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_habilidad"
+    },
+    {
+     "clase": "evento",
+     "ref": "pm_cambiados"
+    }
+   ],
+   "nota": "Ráfaga Arcana de Vaerix gasta 2 PM para realizar un ataque mágico en línea recta."
+  },
+  "HEROE-21": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_habilidad"
+    },
+    {
+     "clase": "evento",
+     "ref": "proyectil_trazado"
+    }
+   ],
+   "nota": "El ataque mágico Ráfaga Arcana impacta sobre el primer enemigo en la línea recta."
+  },
+  "HEROE-22": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "figura_atravesada"
+    }
+   ],
+   "nota": "Kehli atraviesa la casilla de un enemigo durante su movimiento con Carga Imparable."
+  },
+  "HEROE-23": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "figura_empujada"
+    }
+   ],
+   "nota": "Kehli empuja 1 casilla en dirección opuesta al enemigo atravesado si es posible."
+  },
+  "HEROE-24": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    }
+   ],
+   "nota": "Kehli inflige 1 PC de daño adicional al enemigo atravesado con Carga Imparable."
+  },
+  "HEROE-25": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_habilidad"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_adicional_concedido"
+    }
+   ],
+   "nota": "Chance realiza un segundo ataque inmediato con Golpe Relámpago si se movió 4 casillas."
+  },
+  "HEROE-26": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_habilidad"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_adicional_concedido"
+    }
+   ],
+   "nota": "El segundo ataque de Golpe Relámpago puede dirigirse al mismo enemigo o a uno adyacente."
+  },
+  "HEROE-27": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.pc_max"
+    }
+   ],
+   "nota": "Brynn la Rompeespadas tiene 8 puntos de cuerpo y 2 puntos de mente base."
+  },
+  "HEROE-28": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.ataque_dados"
+    }
+   ],
+   "nota": "Brynn tiene ataque base de 3 dados cuerpo a cuerpo y defensa base de 2 dados."
+  },
+  "HEROE-29": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.pc_max"
+    }
+   ],
+   "nota": "Kehli cuenta con 7 PC, 3 PM, 2 dados de ataque cuerpo a cuerpo y 2 de defensa."
+  },
+  "HEROE-30": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El equipo inicial de Kehli incluye martillo de guerra y kit de herramientas."
+  },
+  "HEROE-31": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.pc_max"
+    }
+   ],
+   "nota": "Galaden cuenta con 6 PC, 4 PM, 2 dados de ataque según arma y 2 de defensa."
+  },
+  "HEROE-32": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.pc_max"
+    }
+   ],
+   "nota": "Syrus cuenta con 5 PC, 6 PM, 1 dado de ataque y 2 dados de defensa."
+  },
+  "HEROE-33": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.pc_max"
+    }
+   ],
+   "nota": "Vaerix cuenta con 5 PC, 5 PM, 2 dados de ataque y 2 dados de defensa."
+  },
+  "HEROE-34": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.pc_max"
+    }
+   ],
+   "nota": "Chance cuenta con 6 PC, 4 PM, 2 dados de ataque cuerpo a cuerpo y 2 de defensa."
+  },
+  "MAGIA-01": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "motivo",
+     "ref": "solo_zargon"
+    }
+   ],
+   "nota": "Reserva los hechizos de terror a Zargon y rechaza su uso por parte de heroes."
+  },
+  "MAGIA-02": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "hechizos"
+    }
+   ],
+   "nota": "Estructura del catalogo dividida en los cuatro grupos elementales de hechizos heroicos."
+  },
+  "MAGIA-03": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "hechizos"
+    }
+   ],
+   "nota": "Verifica que cada grupo elemental contiene exactamente tres hechizos en el catalogo."
+  },
+  "MAGIA-04": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "asignar_hechizos"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_permitido_a_figura"
+    }
+   ],
+   "nota": "Restringe la asignacion inicial de magia impidiendo asignar hechizos a clases no magicas."
+  },
+  "MAGIA-05": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "motivo",
+     "ref": "sin_linea_de_vision"
+    }
+   ],
+   "nota": "Comprueba que el objetivo del hechizo disponga de linea de vision directa sin bloqueos."
+  },
+  "MAGIA-06": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "asignar_hechizos"
+    },
+    {
+     "clase": "evento",
+     "ref": "hechizos_asignados"
+    }
+   ],
+   "nota": "Asigna un grupo elemental de tres hechizos a la Elfa durante la preparacion de la mision."
+  },
+  "MAGIA-07": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "asignar_hechizos"
+    },
+    {
+     "clase": "evento",
+     "ref": "hechizos_asignados"
+    }
+   ],
+   "nota": "Asigna tres grupos elementales con un total de nueve hechizos al Mago al comenzar la mision."
+  },
+  "MAGIA-08": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "evento",
+     "ref": "hechizo_lanzado"
+    },
+    {
+     "clase": "motivo",
+     "ref": "accion_ya_usada"
+    }
+   ],
+   "nota": "Lanzar un hechizo gasta la accion del turno del heroe e impide atacar posteriormente."
+  },
+  "MAGIA-09": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "motivo",
+     "ref": "sin_linea_de_vision"
+    }
+   ],
+   "nota": "Exige que el objetivo este visible rechazando el lanzamiento con sin_linea_de_vision."
+  },
+  "MAGIA-10": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_es_su_turno"
+    }
+   ],
+   "nota": "Rechaza el intento de lanzar un hechizo fuera del turno de accion del heroe."
+  },
+  "MAGIA-11": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "evento",
+     "ref": "hechizo_lanzado"
+    }
+   ],
+   "nota": "Permite fijar como objetivos validos a uno mismo, a otros heroes y a figuras monstruosas."
+  },
+  "MAGIA-12": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "evento",
+     "ref": "hechizo_descartado"
+    }
+   ],
+   "nota": "Emite el evento hechizo_descartado tras completarse el lanzamiento del hechizo heroico."
+  },
+  "MAGIA-13": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "motivo",
+     "ref": "hechizo_ya_usado"
+    }
+   ],
+   "nota": "Impide reutilizar un hechizo previamente gastado rechazando con hechizo_ya_usado."
+  },
+  "MAGIA-14": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "evento",
+     "ref": "efecto_aplicado"
+    }
+   ],
+   "nota": "Aplica sobre los objetivos los efectos particulares descritos en la ficha del hechizo."
+  },
+  "MAGIA-15": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "evento",
+     "ref": "hechizo_lanzado"
+    },
+    {
+     "clase": "estado",
+     "ref": "turno.accion_usada"
+    }
+   ],
+   "nota": "Permite a un monstruo habilitado lanzar un hechizo de terror consumiendo su accion de turno."
+  },
+  "MAGIA-16": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "motivo",
+     "ref": "sin_linea_de_vision"
+    }
+   ],
+   "nota": "Rechaza el lanzamiento de hechizos de terror contra objetivos fuera de la linea de vision."
+  },
+  "MAGIA-17": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "motivo",
+     "ref": "hechizo_ya_usado"
+    }
+   ],
+   "nota": "Limita los hechizos de terror a un unico uso por mision rechazando intentos repetidos."
+  },
+  "MAGIA-18": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "evento",
+     "ref": "hechizo_descartado"
+    }
+   ],
+   "nota": "Descarta la carta del hechizo de terror al resolverse impidiendo su recuperacion posterior."
+  },
+  "MAGIA-19": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "evento",
+     "ref": "efecto_aplicado"
+    }
+   ],
+   "nota": "Ejecuta los efectos descritos en la definicion catalogada del hechizo sobre el objetivo."
+  },
+  "MAGIA-20": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "hechizos"
+    }
+   ],
+   "nota": "Control de catalogo y paquete de misiones omitiendo hechizos de terror no asignados."
+  },
+  "MAGIA-21": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "hechizos"
+    }
+   ],
+   "nota": "Disponibilidad de todo el catalogo de hechizos de terror para la configuracion de retos propios."
+  },
+  "MAGIA-22": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "motivo",
+     "ref": "sin_hechizo"
+    }
+   ],
+   "nota": "Verifica la tenencia de hechizos de terror rechazando el lanzamiento en monstruos comunes."
+  },
+  "MAGIA-23": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "hechizos"
+    }
+   ],
+   "nota": "Organizacion de los hechizos heroicos en los cuatro grupos elementales del catalogo."
+  },
+  "MAGIA-24": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "hechizos"
+    }
+   ],
+   "nota": "Comprueba que cada grupo elemental del catalogo cuenta con exactamente tres hechizos."
+  },
+  "MAGIA-25": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "estado",
+     "ref": "turno.accion_usada"
+    }
+   ],
+   "nota": "Marca la accion del turno como consumida tras el lanzamiento de un hechizo heroico."
+  },
+  "MAGIA-26": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "motivo",
+     "ref": "hechizo_ya_usado"
+    }
+   ],
+   "nota": "Asegura el uso unico de cada hechizo heroico marcandolo como usado para la mision."
+  },
+  "MAGIA-27": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "consultar"
+    },
+    {
+     "clase": "evento",
+     "ref": "informacion_consultada"
+    }
+   ],
+   "nota": "Permite a Zargon consultar la descripcion del hechizo para resolver alcance y tipo de objetivo."
+  },
+  "MAGIA-28": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "Guia de mesa que instruye al Director a adoptar el criterio mas agil ante ambiguedades."
+  },
+  "MAGIA-29": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "evento",
+     "ref": "pm_cambiados"
+    }
+   ],
+   "nota": "Descuenta puntos de mente de la figura al resolver el lanzamiento de un hechizo con coste."
+  },
+  "MAGIA-30": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "motivo",
+     "ref": "camino_bloqueado"
+    }
+   ],
+   "nota": "Rechaza el paso a traves de casillas con mobiliario aunque este activo A Traves de la Roca."
+  },
+  "MAGIA-31": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    }
+   ],
+   "nota": "Habilita el cruce de muros durante el movimiento del heroe beneficiado por el hechizo."
+  },
+  "MAGIA-32": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    }
+   ],
+   "nota": "Resuelve la finalizacion del desplazamiento en roca solida dejando atrapada a la figura."
+  },
+  "MAGIA-33": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "figura_atravesada"
+    }
+   ],
+   "nota": "Emite figura_atravesada con metodo niebla al pasar por casillas ocupadas por enemigos."
+  },
+  "MAGIA-34": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "evento",
+     "ref": "proyectil_trazado"
+    }
+   ],
+   "nota": "Detiene la trayectoria recta del rayo mortifero al impactar contra una puerta cerrada o muro."
+  },
+  "MAGIA-35": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    }
+   ],
+   "nota": "Inflige dano a todas las figuras ubicadas a lo largo de la trayectoria del proyectil."
+  },
+  "MAGIA-36": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "motivo",
+     "ref": "camino_bloqueado"
+    }
+   ],
+   "nota": "Rechaza el movimiento a traves de figuras aun cuando el heroe este bajo efecto de Desaparecer."
+  },
+  "MAGIA-37": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "motivo",
+     "ref": "sin_linea_de_vision"
+    }
+   ],
+   "nota": "Bloquea la linea de vision y rechaza el hechizo si la trayectoria cruza mobiliario alto."
+  },
+  "MAGIA-38": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "evento",
+     "ref": "hechizo_lanzado"
+    }
+   ],
+   "nota": "Permite el trazado de linea de vision y lanzamiento de hechizo por encima de muebles bajos."
+  },
+  "MAGIA-39": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "evento",
+     "ref": "proyectil_trazado"
+    }
+   ],
+   "nota": "Distingue la altura del mobiliario deteniendo el proyectil ante muebles altos y cruzando los bajos."
+  },
+  "MAPA-01": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "quest"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-01 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-02": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "quest"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-02 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-03": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "quest"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-03 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-04": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "quest"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-04 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-05": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-05 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-06": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "quest"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-06 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-07": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "quest"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-07 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-08": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "quest"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-08 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-09": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    },
+    {
+     "clase": "evento",
+     "ref": "elemento_colocado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-09 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-10": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    },
+    {
+     "clase": "evento",
+     "ref": "elemento_colocado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-10 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-11": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-11 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-12": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-12 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-13": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-13 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-14": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-14 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-15": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-15 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-16": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-16 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-17": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-17 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-18": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-18 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-19": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-19 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-20": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "sin_linea_de_vision"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-20 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-21": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "abrir_puerta"
+    },
+    {
+     "clase": "evento",
+     "ref": "puerta_abierta"
+    },
+    {
+     "clase": "evento",
+     "ref": "habitacion_revelada"
+    },
+    {
+     "clase": "evento",
+     "ref": "elemento_colocado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-21 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-22": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "abrir_puerta"
+    },
+    {
+     "clase": "evento",
+     "ref": "puerta_abierta"
+    },
+    {
+     "clase": "evento",
+     "ref": "habitacion_revelada"
+    },
+    {
+     "clase": "evento",
+     "ref": "elemento_colocado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-22 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-23": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "abrir_puerta"
+    },
+    {
+     "clase": "evento",
+     "ref": "puerta_abierta"
+    },
+    {
+     "clase": "evento",
+     "ref": "habitacion_revelada"
+    },
+    {
+     "clase": "evento",
+     "ref": "elemento_colocado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-23 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-24": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-24 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-25": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "quest"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-25 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-26": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "camino_bloqueado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-26 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-27": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "camino_bloqueado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-27 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-28": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "saltar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "evento",
+     "ref": "salto_resuelto"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-28 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-29": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "saltar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "evento",
+     "ref": "salto_resuelto"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-29 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-30": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-30 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-31": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "camino_bloqueado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-31 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-32": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "casilla_ocupada"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-32 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-33": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-33 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-34": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "camino_bloqueado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-34 mediante el caso asociado y sus resultados observables."
+  },
+  "MAPA-35": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "sin_linea_de_vision"
+    }
+   ],
+   "nota": "El contrato comprueba la regla MAPA-35 mediante el caso asociado y sus resultados observables."
+  },
+  "MOV-01": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    }
+   ],
+   "nota": "El contrato verifica MOV-01 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-02": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "camino_bloqueado"
+    }
+   ],
+   "nota": "El contrato verifica MOV-02 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-03": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    },
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_desactivada"
+    }
+   ],
+   "nota": "El contrato verifica MOV-03 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-04": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "ruta_invalida"
+    }
+   ],
+   "nota": "El contrato verifica MOV-04 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-05": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_detenido"
+    }
+   ],
+   "nota": "El contrato verifica MOV-05 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-06": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    }
+   ],
+   "nota": "El contrato verifica MOV-06 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-07": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    }
+   ],
+   "nota": "El contrato verifica MOV-07 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-08": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_esquivada"
+    }
+   ],
+   "nota": "El contrato verifica MOV-08 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-09": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "saltar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "requisitos_salto"
+    }
+   ],
+   "nota": "El contrato verifica MOV-09 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-10": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "saltar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "evento",
+     "ref": "salto_resuelto"
+    }
+   ],
+   "nota": "El contrato verifica MOV-10 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-11": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "saltar_trampa"
+    },
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "evento",
+     "ref": "salto_resuelto"
+    }
+   ],
+   "nota": "El contrato verifica MOV-11 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-12": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "saltar_trampa"
+    },
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "evento",
+     "ref": "salto_resuelto"
+    }
+   ],
+   "nota": "El contrato verifica MOV-12 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-13": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "movimiento_terminado"
+    }
+   ],
+   "nota": "El contrato verifica MOV-13 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-14": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    }
+   ],
+   "nota": "El contrato verifica MOV-14 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-15": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    }
+   ],
+   "nota": "El contrato verifica MOV-15 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-16": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "camino_bloqueado"
+    }
+   ],
+   "nota": "El contrato verifica MOV-16 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-17": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "camino_bloqueado"
+    }
+   ],
+   "nota": "El contrato verifica MOV-17 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-18": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "ruta_invalida"
+    }
+   ],
+   "nota": "El contrato verifica MOV-18 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-19": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "figura_atravesada"
+    }
+   ],
+   "nota": "El contrato verifica MOV-19 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-20": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "entrada_sin_puerta"
+    }
+   ],
+   "nota": "El contrato verifica MOV-20 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-21": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "casilla_ocupada"
+    }
+   ],
+   "nota": "El contrato verifica MOV-21 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-22": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "casilla_ocupada"
+    }
+   ],
+   "nota": "El contrato verifica MOV-22 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-23": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "ruta_invalida"
+    }
+   ],
+   "nota": "El contrato verifica MOV-23 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-24": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    }
+   ],
+   "nota": "El contrato verifica MOV-24 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-25": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "ejecutar_zargon"
+    },
+    {
+     "clase": "evento",
+     "ref": "monstruo_activado"
+    }
+   ],
+   "nota": "El contrato verifica MOV-25 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-26": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "movimiento_terminado"
+    }
+   ],
+   "nota": "El contrato verifica MOV-26 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-27": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "ruta_invalida"
+    }
+   ],
+   "nota": "El contrato verifica MOV-27 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-28": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "camino_bloqueado"
+    }
+   ],
+   "nota": "El contrato verifica MOV-28 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-29": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    }
+   ],
+   "nota": "El contrato verifica MOV-29 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-30": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "enemigos"
+    }
+   ],
+   "nota": "El contrato verifica MOV-30 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-31": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    }
+   ],
+   "nota": "El contrato verifica MOV-31 mediante los casos asociados y sus efectos observables."
+  },
+  "MOV-32": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    }
+   ],
+   "nota": "El contrato verifica MOV-32 mediante los casos asociados y sus efectos observables."
+  },
+  "MUEBLE-01": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "trampas"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "mobiliario_tesoros_elementos"
+    }
+   ],
+   "nota": "Los catálogos relacionan el mobiliario con las trampas que puede contener."
+  },
+  "MUEBLE-02": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    }
+   ],
+   "nota": "Buscar tesoro activa la trampa oculta del cofre antes no buscado."
+  },
+  "MUEBLE-03": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_descubierta"
+    }
+   ],
+   "nota": "La búsqueda produce el anuncio de la trampa localizada en el mueble."
+  },
+  "MUEBLE-04": {
+   "via": [
+    {
+     "clase": "evento",
+     "ref": "trampa_descubierta"
+    }
+   ],
+   "nota": "El evento identifica la trampa y su posición en el cofre señalado."
+  },
+  "MUEBLE-05": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    }
+   ],
+   "nota": "La búsqueda previa ausente desemboca en la activación del mecanismo."
+  },
+  "MUEBLE-06": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "motivo",
+     "ref": "camino_bloqueado"
+    }
+   ],
+   "nota": "Mover hacia o a través de mobiliario se rechaza por camino bloqueado."
+  },
+  "MUEBLE-07": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "mobiliario_tesoros_elementos"
+    }
+   ],
+   "nota": "El trono bajo permite conservar la línea de visión al lanzar el hechizo."
+  },
+  "MUEBLE-08": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "motivo",
+     "ref": "camino_bloqueado"
+    }
+   ],
+   "nota": "El movimiento con efecto mágico sigue rechazado por el mueble bloqueante."
+  },
+  "PERSONAJE-01": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base"
+    }
+   ],
+   "nota": "El número de dados y puntos iniciales aparecen en la carta de personaje."
+  },
+  "PERSONAJE-02": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.ataque_dados"
+    }
+   ],
+   "nota": "El Mago ataca inicialmente con 1 dado de ataque."
+  },
+  "PERSONAJE-03": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.defensa_dados"
+    }
+   ],
+   "nota": "El Mago defiende inicialmente con 2 dados de defensa."
+  },
+  "PERSONAJE-04": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.pc_max"
+    }
+   ],
+   "nota": "El Mago comienza con 4 puntos corporales iniciales."
+  },
+  "PERSONAJE-05": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.pm_max"
+    }
+   ],
+   "nota": "El Mago comienza con 6 puntos mentales iniciales."
+  },
+  "PERSONAJE-06": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.movimiento_dados"
+    }
+   ],
+   "nota": "El Mago mueve inicialmente con 2 dados rojos."
+  },
+  "PERSONAJE-07": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El arma inicial del Mago es una daga en su equipo inicial."
+  },
+  "PERSONAJE-08": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El Mago comienza sin armadura inicial equipada."
+  },
+  "PERSONAJE-09": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.pc_max"
+    }
+   ],
+   "nota": "El Bárbaro comienza con 8 puntos corporales en su hoja."
+  },
+  "PERSONAJE-10": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.pc_max"
+    }
+   ],
+   "nota": "El Mago fija sus puntos corporales iniciales en 4 puntos."
+  },
+  "PERSONAJE-11": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.pm_max"
+    }
+   ],
+   "nota": "El Mago fija sus puntos mentales iniciales en 6 puntos."
+  },
+  "PERSONAJE-12": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.pm_max"
+    }
+   ],
+   "nota": "El Bárbaro fija sus puntos mentales iniciales en 2 puntos."
+  },
+  "PERSONAJE-13": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.actuales"
+    }
+   ],
+   "nota": "Cada jugador completa su hoja con los PC y PM iniciales del personaje."
+  },
+  "PERSONAJE-14": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "nombre"
+    }
+   ],
+   "nota": "Los jugadores pueden asignar opcionalmente un nombre a su personaje."
+  },
+  "PERSONAJE-15": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "ajustar"
+    },
+    {
+     "clase": "evento",
+     "ref": "personaje_ajustado"
+    }
+   ],
+   "nota": "Los puntos corporales y mentales varían dinámicamente durante la misión."
+  },
+  "PERSONAJE-16": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "ajustar"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.actuales.pc"
+    }
+   ],
+   "nota": "Los puntos corporales deben anotarse y actualizarse en la hoja de personaje."
+  },
+  "PERSONAJE-17": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "anotar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "oro_cambiado"
+    }
+   ],
+   "nota": "Cualquier tesoro encontrado en la misión debe anotarse en la hoja de personaje."
+  },
+  "PERSONAJE-18": {
+   "via": [
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas"
+    },
+    {
+     "clase": "personaje",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "La hoja contiene todos los campos registrables reglamentarios del personaje."
+  },
+  "PERSONAJE-19": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "ajustar"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.actuales.pc"
+    }
+   ],
+   "nota": "El seguimiento del daño corporal se refleja tachando números en la hoja."
+  },
+  "PERSONAJE-20": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "ajustar"
+    },
+    {
+     "clase": "evento",
+     "ref": "personaje_ajustado"
+    }
+   ],
+   "nota": "El héroe registra en su hoja la pérdida del punto de daño corporal por caída en foso."
+  },
+  "PERSONAJE-21": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "anotar_tesoro"
+    },
+    {
+     "clase": "personaje",
+     "ref": "oro"
+    }
+   ],
+   "nota": "El héroe inscribe las monedas de oro o pociones obtenidas como tesoro en la hoja."
+  },
+  "PERSONAJE-22": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "anotar_mision"
+    },
+    {
+     "clase": "evento",
+     "ref": "mision_anotada"
+    }
+   ],
+   "nota": "Tras completar una misión el héroe marca su número o identificador en la hoja."
+  },
+  "PERSONAJE-23": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "anotar_mision"
+    },
+    {
+     "clase": "personaje",
+     "ref": "misiones_hechas"
+    }
+   ],
+   "nota": "El héroe conserva su hoja de personaje para registrar todas sus misiones."
+  },
+  "PERSONAJE-24": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "ajustar_oro"
+    },
+    {
+     "clase": "evento",
+     "ref": "oro_cambiado"
+    }
+   ],
+   "nota": "Resta de la hoja de personaje las monedas de oro gastadas en la tienda."
+  },
+  "PERSONAJE-25": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "anotar_mision"
+    },
+    {
+     "clase": "personaje",
+     "ref": "estado"
+    }
+   ],
+   "nota": "La hoja persiste y se reutiliza para la siguiente misión de campaña."
+  },
+  "PERSONAJE-26": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "equipar"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base.defensa_dados"
+    }
+   ],
+   "nota": "El valor de defensa base del héroe viene indicado en su carta de personaje."
+  },
+  "PERSONAJE-27": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "equipar"
+    },
+    {
+     "clase": "evento",
+     "ref": "equipo_cambiado"
+    }
+   ],
+   "nota": "La armadura y el escudo se especifican por separado y suman dados de defensa al equiparse."
+  },
+  "PERSONAJE-28": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "crear"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.base"
+    }
+   ],
+   "nota": "Los valores de ataque y defensa impresos en la carta son base y no incluyen equipo."
+  },
+  "PERSONAJE-29": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "equipar"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.actuales"
+    }
+   ],
+   "nota": "El equipo inicial se lista por separado y sus efectos modifican las características actuales."
+  },
+  "PERSONAJE-30": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "importar"
+    },
+    {
+     "clase": "evento",
+     "ref": "personaje_importado"
+    }
+   ],
+   "nota": "El personaje es persistente y se guarda entre sesiones con todo su estado completo."
+  },
+  "PERSONAJE-31": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "sugerir_recompensa"
+    },
+    {
+     "clase": "motivo",
+     "ref": "recompensa_no_automatica"
+    }
+   ],
+   "nota": "La app sugiere la recompensa pero nunca la aplica automáticamente a la hoja."
+  },
+  "PERSONAJE-32": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "ajustar"
+    },
+    {
+     "clase": "personaje",
+     "ref": "historial"
+    }
+   ],
+   "nota": "Cada suma o resta en la hoja queda registrada en el historial y se puede deshacer."
+  },
+  "PERSONAJE-33": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "equipar"
+    },
+    {
+     "clase": "personaje",
+     "ref": "caracteristicas.actuales.defensa_dados"
+    }
+   ],
+   "nota": "Los dados mostrados provienen de la carta base más las modificaciones del equipo equipado."
+  },
+  "PERSONAJE-34": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "ajustar"
+    },
+    {
+     "clase": "motivo",
+     "ref": "valor_fuera_de_rango"
+    }
+   ],
+   "nota": "Los puntos actuales nunca superan su máximo reglamentario ni bajan de cero."
+  },
+  "PERSONAJE-35": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "exportar"
+    },
+    {
+     "clase": "op_personaje",
+     "ref": "importar"
+    }
+   ],
+   "nota": "Exportar e importar conserva un personaje idéntico con su versión de formato."
+  },
+  "PREP-01": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-02": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "enemigos"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-03": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "personajes"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-04": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "personajes"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-05": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "mobiliario_tesoros_elementos"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-06": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-07": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-08": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-09": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-10": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "consultar"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-11": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-12": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-13": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-14": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-15": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "colocar_monstruo"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-16": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-17": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "elegir"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-18": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-19": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-20": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "consultar"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-21": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "quest.id"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-22": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "consultar"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-23": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "texto.pergamino"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-24": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "texto.pergamino"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-25": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "consultar"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-26": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "consultar"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-27": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-28": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-29": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-30": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-31": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-32": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "colocar_monstruo"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-33": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "texto.notas"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-34": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-35": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-36": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-37": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-38": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "hechizos"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-39": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-40": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "elegir"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-41": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "elegir"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-42": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-43": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-44": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-45": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "guia_mesa.pasos"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-46": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "texto.pergamino"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-47": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "texto.pergamino"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-48": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "texto.notas"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-49": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "colocar_monstruo"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-50": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "iniciar_mision"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-51": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "iniciar_mision"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-52": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "quest.traps"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-53": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "quest.traps"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-54": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "elegir_equipo"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-55": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "elegir_equipo"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-56": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "elegir_equipo"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-57": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "elegir_equipo"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-58": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "elegir_equipo"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-59": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "elegir"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-60": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "quest.id"
+    }
+   ],
+   "nota": "La guía o el paquete de misión conserva este paso de preparación y su información."
+  },
+  "PREP-61": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-62": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-63": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-64": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-65": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "iniciar_mision"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-66": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "personajes"
+    }
+   ],
+   "nota": "El catálogo o inventario contractual acredita la existencia y las cifras reglamentarias."
+  },
+  "PREP-67": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "iniciar_mision"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PREP-68": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "iniciar_mision"
+    }
+   ],
+   "nota": "El caso ejecutable usa esta acción para comprobar el efecto de preparación correspondiente."
+  },
+  "PUERTA-01": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    }
+   ],
+   "nota": "El contrato verifica PUERTA-01 mediante los casos asociados y sus efectos observables."
+  },
+  "PUERTA-02": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "abrir_puerta"
+    },
+    {
+     "clase": "evento",
+     "ref": "puerta_abierta"
+    }
+   ],
+   "nota": "El contrato verifica PUERTA-02 mediante los casos asociados y sus efectos observables."
+  },
+  "PUERTA-03": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "abrir_puerta"
+    },
+    {
+     "clase": "evento",
+     "ref": "puerta_abierta"
+    }
+   ],
+   "nota": "El contrato verifica PUERTA-03 mediante los casos asociados y sus efectos observables."
+  },
+  "PUERTA-04": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "cerrar_puerta"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "puerta_no_cerrable"
+    }
+   ],
+   "nota": "El contrato verifica PUERTA-04 mediante los casos asociados y sus efectos observables."
+  },
+  "PUERTA-05": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    }
+   ],
+   "nota": "El contrato verifica PUERTA-05 mediante los casos asociados y sus efectos observables."
+  },
+  "PUERTA-06": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    },
+    {
+     "clase": "accion",
+     "ref": "buscar_puertas_secretas"
+    },
+    {
+     "clase": "evento",
+     "ref": "busqueda_realizada"
+    },
+    {
+     "clase": "evento",
+     "ref": "puerta_secreta_descubierta"
+    }
+   ],
+   "nota": "El contrato verifica PUERTA-06 mediante los casos asociados y sus efectos observables."
+  },
+  "PUERTA-07": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_puertas_secretas"
+    },
+    {
+     "clase": "evento",
+     "ref": "busqueda_realizada"
+    },
+    {
+     "clase": "evento",
+     "ref": "puerta_secreta_descubierta"
+    }
+   ],
+   "nota": "El contrato verifica PUERTA-07 mediante los casos asociados y sus efectos observables."
+  },
+  "PUERTA-08": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_puertas_secretas"
+    },
+    {
+     "clase": "evento",
+     "ref": "busqueda_realizada"
+    },
+    {
+     "clase": "evento",
+     "ref": "puerta_secreta_descubierta"
+    }
+   ],
+   "nota": "El contrato verifica PUERTA-08 mediante los casos asociados y sus efectos observables."
+  },
+  "PUERTA-09": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "abrir_puerta_secreta"
+    },
+    {
+     "clase": "evento",
+     "ref": "puerta_abierta"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_adyacente"
+    }
+   ],
+   "nota": "El contrato verifica PUERTA-09 mediante los casos asociados y sus efectos observables."
+  },
+  "PUERTA-10": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "abrir_puerta_secreta"
+    },
+    {
+     "clase": "evento",
+     "ref": "puerta_abierta"
+    },
+    {
+     "clase": "evento",
+     "ref": "elemento_colocado"
+    }
+   ],
+   "nota": "El contrato verifica PUERTA-10 mediante los casos asociados y sus efectos observables."
+  },
+  "PUERTA-11": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "cerrar_puerta"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "puerta_no_cerrable"
+    }
+   ],
+   "nota": "El contrato verifica PUERTA-11 mediante los casos asociados y sus efectos observables."
+  },
+  "PUERTA-12": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_puertas_secretas"
+    },
+    {
+     "clase": "evento",
+     "ref": "puerta_secreta_descubierta"
+    }
+   ],
+   "nota": "El contrato verifica PUERTA-12 mediante los casos asociados y sus efectos observables."
+  },
+  "PUERTA-13": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "abrir_puerta"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_permitido_a_figura"
+    }
+   ],
+   "nota": "El contrato verifica PUERTA-13 mediante los casos asociados y sus efectos observables."
+  },
+  "PUERTA-14": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "cerrar_puerta"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "puerta_no_cerrable"
+    }
+   ],
+   "nota": "El contrato verifica PUERTA-14 mediante los casos asociados y sus efectos observables."
+  },
+  "TESORO-01": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "abrir_puerta"
+    },
+    {
+     "clase": "evento",
+     "ref": "habitacion_revelada"
+    }
+   ],
+   "nota": "Al abrir una puerta se revela la habitación pero el tesoro permanece oculto hasta su búsqueda."
+  },
+  "TESORO-02": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "busqueda_realizada"
+    }
+   ],
+   "nota": "Permite buscar tesoro de forma segura en un mueble o cofre tras desactivar su trampa."
+  },
+  "TESORO-03": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "busqueda_realizada"
+    }
+   ],
+   "nota": "Un héroe dentro de un foso puede realizar la acción de buscar tesoro como sala independiente."
+  },
+  "TESORO-04": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "comprar"
+    },
+    {
+     "clase": "evento",
+     "ref": "compra_realizada"
+    }
+   ],
+   "nota": "Permite comprar el conjunto de herramientas entre misiones usando la operación comprar."
+  },
+  "TESORO-05": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "equipar"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_puede_equipar"
+    }
+   ],
+   "nota": "Rechaza equipar armaduras metálicas normales al Mago con motivo no_puede_equipar."
+  },
+  "TESORO-06": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "equipar"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_puede_equipar"
+    }
+   ],
+   "nota": "Rechaza equipar armas grandes al Mago mediante el motivo de rechazo no_puede_equipar."
+  },
+  "TESORO-07": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "equipar"
+    },
+    {
+     "clase": "evento",
+     "ref": "equipo_cambiado"
+    }
+   ],
+   "nota": "Equipar un arma actualiza las características de ataque y ventajas del héroe."
+  },
+  "TESORO-08": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "tesoro_encontrado"
+    }
+   ],
+   "nota": "Buscar tesoro permite hallar y acumular monedas de oro durante el transcurso de una misión."
+  },
+  "TESORO-09": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "comprar"
+    },
+    {
+     "clase": "evento",
+     "ref": "compra_realizada"
+    }
+   ],
+   "nota": "Permite comprar armas, armaduras y pociones entre misiones descontando el oro del personaje."
+  },
+  "TESORO-10": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "comprar"
+    },
+    {
+     "clase": "evento",
+     "ref": "compra_realizada"
+    }
+   ],
+   "nota": "El héroe puede adquirir cualquier número de objetos en la armería mientras tenga oro."
+  },
+  "TESORO-11": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "comprar"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    }
+   ],
+   "nota": "El catálogo de equipo no se agota por el uso de cartas físicas como referencia."
+  },
+  "TESORO-12": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "motivo",
+     "ref": "fuera_de_sala"
+    }
+   ],
+   "nota": "Rechaza la acción de buscar tesoro en pasillos con el motivo fuera_de_sala."
+  },
+  "TESORO-13": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "motivo",
+     "ref": "monstruos_a_la_vista"
+    }
+   ],
+   "nota": "Prohíbe buscar tesoro si hay monstruos visibles en la habitación mediante monstruos_a_la_vista."
+  },
+  "TESORO-14": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "sala_explorada"
+    }
+   ],
+   "nota": "La búsqueda de tesoro abarca toda la estancia independientemente de la posición del héroe."
+  },
+  "TESORO-15": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "carta_robada"
+    }
+   ],
+   "nota": "Roba una carta al azar del mazo de tesoro si la misión no define un tesoro especial."
+  },
+  "TESORO-16": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "texto_zona"
+    }
+   ],
+   "nota": "Emite el evento texto_zona de forma pública al robar una carta de tesoro para leerla."
+  },
+  "TESORO-17": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "estado",
+     "ref": "mazos"
+    }
+   ],
+   "nota": "Las cartas de oro y pociones quedan fuera del mazo de tesoro durante la misión actual."
+  },
+  "TESORO-18": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "dar_objeto"
+    },
+    {
+     "clase": "evento",
+     "ref": "objeto_transferido"
+    }
+   ],
+   "nota": "Permite transferir voluntariamente tesoros u objetos entre héroes en el turno del donante."
+  },
+  "TESORO-19": {
+   "via": [
+    {
+     "clase": "op_personaje",
+     "ref": "comprar"
+    },
+    {
+     "clase": "evento",
+     "ref": "compra_realizada"
+    }
+   ],
+   "nota": "Permite gastar tesoro y oro en la armería entre misiones para adquirir armas y armaduras."
+  },
+  "TESORO-20": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "carta_devuelta"
+    }
+   ],
+   "nota": "Las cartas de peligro o monstruo errante regresan al mazo mediante el evento carta_devuelta."
+  },
+  "TESORO-21": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "mazo_barajado"
+    }
+   ],
+   "nota": "El mazo de tesoro se baraja antes de robar emitiendo el evento mazo_barajado."
+  },
+  "TESORO-22": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "motivo",
+     "ref": "sala_ya_explorada"
+    }
+   ],
+   "nota": "Impide redescubrir tesoros especiales en habitaciones ya exploradas con sala_ya_explorada."
+  },
+  "TESORO-23": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "tesoro_encontrado"
+    }
+   ],
+   "nota": "El primer héroe que busca tesoro en la sala obtiene el tesoro especial de las notas."
+  },
+  "TESORO-24": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "carta_robada"
+    }
+   ],
+   "nota": "Al buscar en sala sin tesoro especial, el motor hace que el héroe robe del mazo de tesoro."
+  },
+  "TESORO-25": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "texto_zona"
+    }
+   ],
+   "nota": "El texto de una carta de peligro se hace público con el evento texto_zona al ser robada."
+  },
+  "TESORO-26": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "peligro_resuelto"
+    }
+   ],
+   "nota": "Aplica las consecuencias de la carta de peligro emitiendo el evento peligro_resuelto."
+  },
+  "TESORO-27": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "tesoro_encontrado"
+    }
+   ],
+   "nota": "El evento tesoro_encontrado asigna el tipo de tesoro correspondiente según indique la fuente."
+  },
+  "TESORO-28": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "usar_objeto"
+    },
+    {
+     "clase": "evento",
+     "ref": "efecto_aplicado"
+    }
+   ],
+   "nota": "Usar un artefacto aplica las propiedades y reglas definidas en su carta correspondiente."
+  },
+  "TESORO-29": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "artefacto_identificado"
+    }
+   ],
+   "nota": "Identifica la categoría y poderes del artefacto emitiendo artefacto_identificado."
+  },
+  "TESORO-30": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "dar_objeto"
+    },
+    {
+     "clase": "evento",
+     "ref": "objeto_transferido"
+    }
+   ],
+   "nota": "Permite transferir artefactos a otro héroe durante el turno del portador con dar_objeto."
+  },
+  "TESORO-31": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "beber_pocion"
+    },
+    {
+     "clase": "evento",
+     "ref": "pocion_bebida"
+    }
+   ],
+   "nota": "Beber poción puede realizarse en cualquier momento sin consumir la acción principal."
+  },
+  "TESORO-32": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "beber_pocion"
+    },
+    {
+     "clase": "evento",
+     "ref": "efecto_aplicado"
+    }
+   ],
+   "nota": "Aplica el efecto y la duración específica estipulados en la carta de la poción consumida."
+  },
+  "TESORO-33": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "beber_pocion"
+    },
+    {
+     "clase": "evento",
+     "ref": "pocion_bebida"
+    }
+   ],
+   "nota": "Permite beber múltiples pociones en el mismo turno combinando sus efectos activos."
+  },
+  "TESORO-34": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "dar_objeto"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_es_su_turno"
+    }
+   ],
+   "nota": "Rechaza transferir pociones fuera del turno del poseedor con el motivo no_es_su_turno."
+  },
+  "TESORO-35": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_permitido_a_figura"
+    }
+   ],
+   "nota": "Rechaza el intento de búsqueda de tesoro por parte de monstruos con no_permitido_a_figura."
+  },
+  "TESORO-36": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "recoger"
+    },
+    {
+     "clase": "evento",
+     "ref": "objeto_recogido"
+    }
+   ],
+   "nota": "Un héroe superviviente en la sala puede recoger el equipo del héroe difunto con recoger."
+  },
+  "TESORO-37": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "beber_pocion"
+    },
+    {
+     "clase": "evento",
+     "ref": "pm_cambiados"
+    }
+   ],
+   "nota": "Beber una poción de mente restaura hasta 2 puntos de mente emitiendo pm_cambiados."
+  },
+  "TESORO-38": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "equipar"
+    },
+    {
+     "clase": "evento",
+     "ref": "equipo_cambiado"
+    }
+   ],
+   "nota": "El escudo pequeño de Brynn incrementa en uno los dados de defensa al equiparse."
+  },
+  "TESORO-39": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "elegir_equipo"
+    },
+    {
+     "clase": "evento",
+     "ref": "equipo_asignado"
+    }
+   ],
+   "nota": "Galaden elige entre arco o espada corta como arma inicial mediante elegir_equipo."
+  },
+  "TESORO-40": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "elegir_equipo"
+    },
+    {
+     "clase": "evento",
+     "ref": "equipo_asignado"
+    }
+   ],
+   "nota": "Asigna bastón y túnica como equipo inicial de Syrus al inicio con la acción elegir_equipo."
+  },
+  "TESORO-41": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    }
+   ],
+   "nota": "El catalizador arcano habilita a Vaerix para realizar ataques a distancia con modalidad distancia."
+  },
+  "TESORO-42": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    }
+   ],
+   "nota": "Las dagas gemelas de Chance permiten ejecutar ataques rápidos cuerpo a cuerpo."
+  },
+  "TESORO-43": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "motivo",
+     "ref": "camino_bloqueado"
+    }
+   ],
+   "nota": "El manto de las sombras impide atravesar mobiliario rechazando el movimiento por camino_bloqueado."
+  },
+  "TRAMPA-01": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "quest.traps"
+    },
+    {
+     "clase": "estado",
+     "ref": "tablero.trampas"
+    },
+    {
+     "clase": "accion",
+     "ref": "iniciar_mision"
+    }
+   ],
+   "nota": "Las trampas definidas en la misión permanecen ocultas en el estado al iniciar la misión sin colocar fichas físicas."
+  },
+  "TRAMPA-02": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "quest.doors"
+    },
+    {
+     "clase": "estado",
+     "ref": "tablero.puertas"
+    },
+    {
+     "clase": "accion",
+     "ref": "iniciar_mision"
+    }
+   ],
+   "nota": "Las puertas secretas de la misión se configuran con estado secreta en el tablero sin revelarse al preparar la sala inicial."
+  },
+  "TRAMPA-03": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "abrir_puerta"
+    },
+    {
+     "clase": "evento",
+     "ref": "puerta_abierta"
+    },
+    {
+     "clase": "estado",
+     "ref": "tablero.trampas"
+    }
+   ],
+   "nota": "Al abrir una puerta o explorar una sala el motor revela elementos visibles pero mantiene las trampas ocultas."
+  },
+  "TRAMPA-04": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "abrir_puerta"
+    },
+    {
+     "clase": "evento",
+     "ref": "puerta_abierta"
+    },
+    {
+     "clase": "estado",
+     "ref": "tablero.puertas"
+    }
+   ],
+   "nota": "La apertura de puertas y revelación de casillas no revela puertas secretas, que permanecen en estado secreta."
+  },
+  "TRAMPA-05": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "declarar_desactivacion"
+    },
+    {
+     "clase": "evento",
+     "ref": "declaracion_registrada"
+    },
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    }
+   ],
+   "nota": "Permite al héroe registrar la declaración o intento de desactivar una trampa de cofre o mobiliario descubierta."
+  },
+  "TRAMPA-06": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    },
+    {
+     "clase": "evento",
+     "ref": "texto_zona"
+    }
+   ],
+   "nota": "Al activarse la trampa de mobiliario se emite trampa_activada y el texto con las consecuencias de las notas de la misión."
+  },
+  "TRAMPA-07": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "desactivacion_resuelta"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_eliminada"
+    }
+   ],
+   "nota": "Una tirada exitosa de desactivación resuelve la acción y elimina la trampa de la lista de trampas del tablero."
+  },
+  "TRAMPA-08": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    }
+   ],
+   "nota": "El movimiento de un héroe hacia una casilla con trampa no desactivada dispara trampa_activada y aplica daño."
+  },
+  "TRAMPA-09": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    },
+    {
+     "clase": "evento",
+     "ref": "busqueda_realizada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "declaracion_requerida"
+    }
+   ],
+   "nota": "La acción buscar_trampas exige el campo declarada en true o emite busqueda_realizada indicando que se buscó trampas."
+  },
+  "TRAMPA-10": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_descubierta"
+    }
+   ],
+   "nota": "Zargon emite un evento trampa_descubierta por cada trampa ubicada en la habitación o pasillo donde se busca."
+  },
+  "TRAMPA-11": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_descubierta"
+    },
+    {
+     "clase": "estado",
+     "ref": "tablero.trampas"
+    }
+   ],
+   "nota": "Las trampas descubiertas por búsqueda marcan descubierta=true en el estado sin poner ficha=true en el tablero."
+  },
+  "TRAMPA-12": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "declarar_desactivacion"
+    },
+    {
+     "clase": "accion",
+     "ref": "saltar_trampa"
+    },
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    }
+   ],
+   "nota": "Una trampa con descubierta=true permite al héroe ejecutar declarar_desactivacion o saltar_trampa en su turno."
+  },
+  "TRAMPA-13": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    }
+   ],
+   "nota": "El primer héroe que se mueve cruzando la puerta hacia la casilla contigua activa la trampa y recibe daño."
+  },
+  "TRAMPA-14": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    },
+    {
+     "clase": "motivo",
+     "ref": "fuera_de_sala"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    }
+   ],
+   "nota": "El motor rechaza buscar_trampas con motivo fuera_de_sala si el héroe intenta registrar una sala desde fuera."
+  },
+  "TRAMPA-15": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    },
+    {
+     "clase": "estado",
+     "ref": "tablero.trampas"
+    }
+   ],
+   "nota": "Cuando una figura con bando monstruo se mueve sobre una trampa no descubierta, esta permanece inactiva sin dañarlo."
+  },
+  "TRAMPA-16": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_descubierta"
+    }
+   ],
+   "nota": "Al descubrir un foso se emite trampa_descubierta con las coordenadas de la casilla y el anuncio correspondiente."
+  },
+  "TRAMPA-17": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_descubierta"
+    },
+    {
+     "clase": "estado",
+     "ref": "tablero.trampas"
+    }
+   ],
+   "nota": "Tras la búsqueda, el foso queda con descubierta=true pero activada=false y ficha=false en el estado del tablero."
+  },
+  "TRAMPA-18": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_detenido"
+    }
+   ],
+   "nota": "Mover a un héroe a la casilla de un foso oculto dispara trampa_activada con causa entrada y detiene el movimiento."
+  },
+  "TRAMPA-19": {
+   "via": [
+    {
+     "clase": "evento",
+     "ref": "ficha_trampa_colocada"
+    },
+    {
+     "clase": "estado",
+     "ref": "tablero.trampas"
+    }
+   ],
+   "nota": "La activación del foso emite ficha_trampa_colocada y establece ficha=true y en_foso=true bajo el héroe."
+  },
+  "TRAMPA-20": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    },
+    {
+     "clase": "motivo",
+     "ref": "trampa_no_desactivable"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    }
+   ],
+   "nota": "Desactivar un foso ya activado con ficha se rechaza con motivo trampa_no_desactivable."
+  },
+  "TRAMPA-21": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "saltar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada_pedida"
+    }
+   ],
+   "nota": "La acción saltar_trampa es aceptada sobre un foso con activada=true, solicitando la tirada correspondiente."
+  },
+  "TRAMPA-22": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_descubierta"
+    }
+   ],
+   "nota": "Al detectar un bloque movedizo se emite trampa_descubierta identificando la casilla y el tipo de trampa."
+  },
+  "TRAMPA-23": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_descubierta"
+    },
+    {
+     "clase": "estado",
+     "ref": "tablero.trampas"
+    }
+   ],
+   "nota": "El bloque movedizo detectado actualiza descubierta=true en el estado sin activar la trampa ni situar ficha."
+  },
+  "TRAMPA-24": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "saltar_trampa"
+    },
+    {
+     "clase": "accion",
+     "ref": "declarar_desactivacion"
+    },
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    },
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    },
+    {
+     "clase": "evento",
+     "ref": "busqueda_realizada"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_descubierta"
+    }
+   ],
+   "nota": "Estando descubierta la trampa de bloque movedizo, el héroe puede usar saltar_trampa o desactivar_trampa en su turno."
+  },
+  "TRAMPA-25": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    }
+   ],
+   "nota": "Al entrar en la casilla de un bloque movedizo no descubierto se emite trampa_activada con causa entrada."
+  },
+  "TRAMPA-26": {
+   "via": [
+    {
+     "clase": "evento",
+     "ref": "movimiento_detenido"
+    },
+    {
+     "clase": "estado",
+     "ref": "turno.movimiento"
+    }
+   ],
+   "nota": "El motor emite movimiento_detenido con motivo bloque_movedizo y agota el movimiento restante del héroe."
+  },
+  "TRAMPA-27": {
+   "via": [
+    {
+     "clase": "evento",
+     "ref": "ficha_trampa_colocada"
+    },
+    {
+     "clase": "estado",
+     "ref": "tablero.trampas"
+    }
+   ],
+   "nota": "Al activarse el bloque movedizo se emite ficha_trampa_colocada y se marca ficha=true debajo del héroe."
+  },
+  "TRAMPA-28": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "saltar_trampa"
+    },
+    {
+     "clase": "motivo",
+     "ref": "trampa_no_saltable"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    }
+   ],
+   "nota": "Saltar o desactivar un bloque movedizo con ficha colocada se rechaza con motivo trampa_no_saltable."
+  },
+  "TRAMPA-29": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_descubierta"
+    }
+   ],
+   "nota": "Buscar trampas en zona con lanza emite trampa_descubierta con el id y casilla correspondiente."
+  },
+  "TRAMPA-30": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "saltar_trampa"
+    },
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    },
+    {
+     "clase": "accion",
+     "ref": "declarar_desactivacion"
+    },
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    },
+    {
+     "clase": "evento",
+     "ref": "busqueda_realizada"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_descubierta"
+    }
+   ],
+   "nota": "Descubierta la trampa de lanza, el motor permite ejecutar saltar_trampa o desactivar_trampa sobre ella."
+  },
+  "TRAMPA-31": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    }
+   ],
+   "nota": "Entrar en una casilla con trampa de lanza activa dispara el evento trampa_activada."
+  },
+  "TRAMPA-32": {
+   "via": [
+    {
+     "clase": "evento",
+     "ref": "trampa_eliminada"
+    },
+    {
+     "clase": "estado",
+     "ref": "tablero.trampas"
+    }
+   ],
+   "nota": "Tras activarse la lanza se emite trampa_eliminada retirándola del tablero y dejando la casilla segura."
+  },
+  "TRAMPA-33": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "saltar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada_pedida"
+    }
+   ],
+   "nota": "Un héroe ante una trampa que intercepta su avance puede ejecutar saltar_trampa pidiendo los dados de salto."
+  },
+  "TRAMPA-34": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "saltar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "evento",
+     "ref": "salto_resuelto"
+    }
+   ],
+   "nota": "Una tirada de combate sin calavera emite salto_resuelto con exito=true aterrizando en el destino."
+  },
+  "TRAMPA-35": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "saltar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "salto_resuelto"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    },
+    {
+     "clase": "evento",
+     "ref": "dano_infligido"
+    }
+   ],
+   "nota": "Sacar calavera en la tirada emite salto_resuelto con exito=false, trampa_activada y dano_infligido."
+  },
+  "TRAMPA-36": {
+   "via": [
+    {
+     "clase": "evento",
+     "ref": "ficha_trampa_colocada"
+    },
+    {
+     "clase": "estado",
+     "ref": "tablero.trampas"
+    }
+   ],
+   "nota": "Al fallar el salto en trampa con ficha física (foso) se emite ficha_trampa_colocada situándola en la casilla."
+  },
+  "TRAMPA-37": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "saltar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada_pedida"
+    }
+   ],
+   "nota": "La presencia de ficha de foso activada no impide la acción saltar_trampa para franquear la casilla."
+  },
+  "TRAMPA-38": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "evento",
+     "ref": "desactivacion_resuelta"
+    }
+   ],
+   "nota": "La resolución de desactivar_trampa desplaza la figura a la casilla de la trampa y realiza la tirada de combate."
+  },
+  "TRAMPA-39": {
+   "via": [
+    {
+     "clase": "catalogo",
+     "ref": "equipo"
+    },
+    {
+     "clase": "accion",
+     "ref": "desactivar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_desactivada"
+    }
+   ],
+   "nota": "Tener equipado conjunto_herramientas y sacar escudo blanco o negro emite trampa_desactivada con éxito."
+  },
+  "TRAMPA-40": {
+   "via": [
+    {
+     "clase": "evento",
+     "ref": "trampa_eliminada"
+    },
+    {
+     "clase": "estado",
+     "ref": "tablero.trampas"
+    }
+   ],
+   "nota": "Al desactivarse una trampa se emite trampa_eliminada y se borra completamente de tablero.trampas."
+  },
+  "TRAMPA-41": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_puertas_secretas"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_permitido_a_figura"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    }
+   ],
+   "nota": "El motor rechaza buscar_puertas_secretas cuando el actor es un monstruo con motivo no_permitido_a_figura."
+  },
+  "TRAMPA-42": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    },
+    {
+     "clase": "estado",
+     "ref": "tablero.trampas"
+    }
+   ],
+   "nota": "Un monstruo que transita por una casilla con trampa no descubierta no la activa ni emite trampa_activada."
+  },
+  "TRAMPA-43": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "estado",
+     "ref": "tablero.trampas"
+    }
+   ],
+   "nota": "Las reglas de movimiento de monstruos ignoran la presencia de trampas ocultas sin requerir búsqueda previa."
+  },
+  "TURNO-01": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "accion",
+     "ref": "abrir_puerta"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    },
+    {
+     "clase": "evento",
+     "ref": "puerta_abierta"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-01 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-02": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "beber_pocion"
+    },
+    {
+     "clase": "evento",
+     "ref": "pocion_bebida"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-02 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-03": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    },
+    {
+     "clase": "evento",
+     "ref": "turno_heroe_terminado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-03 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-04": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "trampa_activada"
+    },
+    {
+     "clase": "evento",
+     "ref": "turno_heroe_terminado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-04 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-05": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "elegir"
+    },
+    {
+     "clase": "evento",
+     "ref": "figura_reubicada"
+    },
+    {
+     "clase": "evento",
+     "ref": "turno_heroe_terminado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-05 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-06": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "saltar_trampa"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "evento",
+     "ref": "salto_resuelto"
+    },
+    {
+     "clase": "evento",
+     "ref": "turno_heroe_terminado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-06 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-07": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "iniciar_mision"
+    },
+    {
+     "clase": "evento",
+     "ref": "mision_iniciada"
+    },
+    {
+     "clase": "evento",
+     "ref": "ronda_iniciada"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-07 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-08": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "terminar_turno"
+    },
+    {
+     "clase": "evento",
+     "ref": "turno_heroe_terminado"
+    },
+    {
+     "clase": "evento",
+     "ref": "fase_cambiada"
+    },
+    {
+     "clase": "evento",
+     "ref": "turno_zargon_iniciado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-08 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-09": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "terminar_turno"
+    },
+    {
+     "clase": "evento",
+     "ref": "turno_zargon_terminado"
+    },
+    {
+     "clase": "evento",
+     "ref": "ronda_iniciada"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-09 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-10": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-10 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-11": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    },
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "busqueda_realizada"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-11 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-12": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_declarado"
+    },
+    {
+     "clase": "accion",
+     "ref": "buscar_trampas"
+    },
+    {
+     "clase": "evento",
+     "ref": "busqueda_realizada"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-12 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-13": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_es_su_turno"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-13 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-14": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mirar"
+    },
+    {
+     "clase": "evento",
+     "ref": "visibilidad_calculada"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-14 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-15": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "terminar_turno"
+    },
+    {
+     "clase": "evento",
+     "ref": "turno_heroe_terminado"
+    },
+    {
+     "clase": "evento",
+     "ref": "fase_cambiada"
+    },
+    {
+     "clase": "evento",
+     "ref": "turno_zargon_iniciado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-15 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-16": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_monstruo"
+    },
+    {
+     "clase": "evento",
+     "ref": "monstruo_activado"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-16 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-17": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_monstruo"
+    },
+    {
+     "clase": "evento",
+     "ref": "monstruo_activado"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-17 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-18": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "accion_rechazada"
+    },
+    {
+     "clase": "motivo",
+     "ref": "no_es_su_turno"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-18 mediante el caso asociado y sus resultados observables."
+  },
+  "TURNO-19": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "empezar_turno"
+    },
+    {
+     "clase": "evento",
+     "ref": "turno_heroe_iniciado"
+    },
+    {
+     "clase": "accion",
+     "ref": "terminar_turno"
+    },
+    {
+     "clase": "evento",
+     "ref": "turno_heroe_terminado"
+    },
+    {
+     "clase": "evento",
+     "ref": "fase_cambiada"
+    },
+    {
+     "clase": "evento",
+     "ref": "turno_zargon_iniciado"
+    }
+   ],
+   "nota": "El contrato comprueba la regla TURNO-19 mediante el caso asociado y sus resultados observables."
+  },
+  "ZARGON-01": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "consultar"
+    },
+    {
+     "clase": "evento",
+     "ref": "informacion_consultada"
+    },
+    {
+     "clase": "paquete",
+     "ref": "quest"
+    }
+   ],
+   "nota": "Zargon consulta la información oculta de la misión mediante la acción consultar."
+  },
+  "ZARGON-02": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "consultar"
+    },
+    {
+     "clase": "motivo",
+     "ref": "solo_zargon"
+    }
+   ],
+   "nota": "Los héroes tienen prohibido consultar el libro de misiones con motivo solo_zargon."
+  },
+  "ZARGON-03": {
+   "via": [
+    {
+     "clase": "evento",
+     "ref": "texto_zona"
+    },
+    {
+     "clase": "paquete",
+     "ref": "texto.pergamino"
+    }
+   ],
+   "nota": "Las secciones públicas de la misión se leen en voz alta como texto de zona."
+  },
+  "ZARGON-04": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "texto_zona"
+    },
+    {
+     "clase": "paquete",
+     "ref": "texto.notas"
+    }
+   ],
+   "nota": "Entrar a una sala revela sus notas de misión emitiendo el evento texto_zona."
+  },
+  "ZARGON-05": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "motivo",
+     "ref": "casilla_ocupada"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "trampas"
+    }
+   ],
+   "nota": "Los monstruos saltan fosos automáticamente al mover si hay casilla libre al otro lado."
+  },
+  "ZARGON-06": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "movimiento_realizado"
+    },
+    {
+     "clase": "estado",
+     "ref": "figuras"
+    }
+   ],
+   "nota": "Entrar voluntariamente en un foso no inflige daño corporal a los monstruos."
+  },
+  "ZARGON-07": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "ejecutar_zargon"
+    },
+    {
+     "clase": "accion",
+     "ref": "activar_monstruo"
+    },
+    {
+     "clase": "evento",
+     "ref": "monstruo_activado"
+    }
+   ],
+   "nota": "Zargon activa y mueve a todos los monstruos presentes en el tablero en su turno."
+  },
+  "ZARGON-08": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "buscar_tesoro"
+    },
+    {
+     "clase": "evento",
+     "ref": "tesoro_encontrado"
+    },
+    {
+     "clase": "evento",
+     "ref": "texto_zona"
+    }
+   ],
+   "nota": "Buscar tesoro en sala con tesoro especial otorga dicho tesoro sin robar carta."
+  },
+  "ZARGON-09": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "colocar_monstruo"
+    },
+    {
+     "clase": "evento",
+     "ref": "monstruo_aparece"
+    },
+    {
+     "clase": "paquete",
+     "ref": "plan.monstruo_errante"
+    }
+   ],
+   "nota": "El tipo de monstruo errante se obtiene de las notas de la misión al colocarlo."
+  },
+  "ZARGON-10": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "colocar_monstruo"
+    },
+    {
+     "clase": "evento",
+     "ref": "monstruo_aparece"
+    }
+   ],
+   "nota": "El monstruo errante se coloca en una casilla adyacente al héroe buscador de tesoros."
+  },
+  "ZARGON-11": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    },
+    {
+     "clase": "estado",
+     "ref": "figuras"
+    }
+   ],
+   "nota": "El monstruo errante permanece sobre el tablero tras resolver su ataque inmediato."
+  },
+  "ZARGON-12": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "colocar_monstruo"
+    },
+    {
+     "clase": "evento",
+     "ref": "monstruo_aparece"
+    }
+   ],
+   "nota": "Si las casillas adyacentes están ocupadas, el errante se ubica lo más cerca posible."
+  },
+  "ZARGON-13": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_monstruo"
+    },
+    {
+     "clase": "evento",
+     "ref": "monstruo_activado"
+    }
+   ],
+   "nota": "El errante colocado sin ataque actúa con normalidad en el siguiente turno de Zargon."
+  },
+  "ZARGON-14": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "lanzar_hechizo"
+    },
+    {
+     "clase": "motivo",
+     "ref": "accion_ya_usada"
+    }
+   ],
+   "nota": "Un monstruo no puede atacar y lanzar un hechizo de Terror en la misma activación."
+  },
+  "ZARGON-15": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "colocar_monstruo"
+    },
+    {
+     "clase": "evento",
+     "ref": "monstruo_aparece"
+    }
+   ],
+   "nota": "Las figuras de monstruos aniquilados vuelven al juego si el libro de misiones lo exige."
+  },
+  "ZARGON-16": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "colocar_monstruo"
+    },
+    {
+     "clase": "evento",
+     "ref": "figura_sustituta_usada"
+    }
+   ],
+   "nota": "Se permite emplear una miniatura del mismo color como sustituta si se agotan las del tipo."
+  },
+  "ZARGON-17": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "plan.recompensa.arrastra"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "mobiliario_tesoros_elementos"
+    }
+   ],
+   "nota": "Los artefactos robados por monstruos se reintroducen como tesoro especial en la siguiente misión."
+  },
+  "ZARGON-18": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "consultar"
+    },
+    {
+     "clase": "estado",
+     "ref": "turno.fase"
+    }
+   ],
+   "nota": "El Director Zargon asume el control general de monstruos, tesoros y eventos."
+  },
+  "ZARGON-19": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "ejecutar_zargon"
+    },
+    {
+     "clase": "accion",
+     "ref": "activar_monstruo"
+    },
+    {
+     "clase": "evento",
+     "ref": "monstruo_activado"
+    }
+   ],
+   "nota": "El Director activa a los monstruos siguiendo las reglas oficiales del juego."
+  },
+  "ZARGON-20": {
+   "via": [
+    {
+     "clase": "paquete",
+     "ref": "quest.traps"
+    },
+    {
+     "clase": "catalogo",
+     "ref": "trampas"
+    }
+   ],
+   "nota": "El Director supervisa y resuelve las trampas presentes en el tablero según las reglas."
+  },
+  "ZARGON-21": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "activar_monstruo"
+    },
+    {
+     "clase": "evento",
+     "ref": "objetivo_elegido"
+    }
+   ],
+   "nota": "La IA elige al héroe con camino recorrible más corto y desempata por orden de equipo."
+  },
+  "ZARGON-22": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "evento",
+     "ref": "ataque_resuelto"
+    }
+   ],
+   "nota": "Un monstruo adyacente ataca; si no, se acerca todo lo posible respetando el movimiento."
+  },
+  "ZARGON-23": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "mover"
+    },
+    {
+     "clase": "estado",
+     "ref": "ajustes.zargon_persigue_tras_atacar"
+    }
+   ],
+   "nota": "Con el ajuste activo, el monstruo que atacó sin moverse se aparta para dejar hueco."
+  },
+  "ZARGON-24": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "ejecutar_zargon"
+    },
+    {
+     "clase": "evento",
+     "ref": "monstruo_activado"
+    },
+    {
+     "clase": "estado",
+     "ref": "turno.monstruos_activados"
+    }
+   ],
+   "nota": "Los monstruos se activan de uno en uno empezando por el más próximo y por orden de aparición."
+  },
+  "ZARGON-25": {
+   "via": [
+    {
+     "clase": "accion",
+     "ref": "atacar"
+    },
+    {
+     "clase": "evento",
+     "ref": "tirada"
+    },
+    {
+     "clase": "estado",
+     "ref": "rng.forzadas"
+    }
+   ],
+   "nota": "Las tiradas de combate de monstruos y héroes se registran deterministamente con la semilla."
+  }
+ }
+}

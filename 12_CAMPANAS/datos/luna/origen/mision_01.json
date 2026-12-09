@@ -1,0 +1,701 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_01",
+ "titulo": "Los Antiguos Canales Subterráneos",
+ "orden": 1,
+ "de": 10,
+ "campana_id": "luna",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8001,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 01",
+   "enemigos": [
+    "abominacion",
+    "asesina",
+    "espectro",
+    "esqueleto",
+    "sectario_terror",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "estatua_guerrero_elfico",
+    "mesa",
+    "mesa_hechicero",
+    "tumba"
+   ],
+   "trampas": [
+    "foso",
+    "trampa_abrojos"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 7,
+    "max": 7
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 4
+    },
+    {
+     "id": "asesina",
+     "cantidad": 1
+    },
+    {
+     "id": "espectro",
+     "cantidad": 2
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 8
+    },
+    {
+     "id": "sectario_terror",
+     "cantidad": 5
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "estatua_guerrero_elfico",
+    "mesa",
+    "mesa_hechicero",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "abominacion"
+  },
+  "expansion": "luna_del_terror"
+ },
+ "quest": {
+  "id": "mision_01",
+  "title": "Los Antiguos Canales Subterráneos",
+  "rock": [
+   "A1:N1",
+   "A2:I4",
+   "M2:N2",
+   "R2:Y2",
+   "R3:Z5",
+   "A5:A14",
+   "V6:Z9",
+   "P7:Q7",
+   "Q8:Q11",
+   "Y10:Z10",
+   "F11:G13",
+   "V11:Z14",
+   "J14:L14",
+   "O14:R14",
+   "A15:E18",
+   "J15:Z18",
+   "A19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "E11",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "M4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "N8",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K9",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "D10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "U11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "H11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Q2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z1",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "H12",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "banco_alquimista",
+    "at": "J2",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "B5",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "L6"
+   },
+   {
+    "kind": "mesa",
+    "at": "T6",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "tumba",
+    "at": "N11",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "estante_armas",
+    "at": "B12",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "estatua_guerrero_elfico",
+    "at": "S14"
+   },
+   {
+    "kind": "biblioteca",
+    "at": "F16",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "I18"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "P1"
+   },
+   {
+    "kind": "foso",
+    "at": "G7"
+   },
+   {
+    "kind": "foso",
+    "at": "J7"
+   },
+   {
+    "kind": "foso",
+    "at": "N9"
+   },
+   {
+    "kind": "foso",
+    "at": "C10"
+   },
+   {
+    "kind": "foso",
+    "at": "W10"
+   },
+   {
+    "kind": "trampa_abrojos",
+    "at": "E12"
+   }
+  ],
+  "blocked": [
+   "O1",
+   "Z2",
+   "L7",
+   "O7",
+   "B10",
+   "I10",
+   "R10",
+   "X10",
+   "Q12"
+  ],
+  "double_blocked": [
+   {
+    "at": "M3",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "abominacion",
+    "at": "G5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "O5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "P6"
+   },
+   {
+    "kind": "zombi",
+    "at": "S6"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S7"
+   },
+   {
+    "kind": "abominacion",
+    "at": "J8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S8"
+   },
+   {
+    "kind": "abominacion",
+    "at": "F9"
+   },
+   {
+    "kind": "espectro",
+    "at": "O9"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "B11"
+   },
+   {
+    "kind": "espectro",
+    "at": "L11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "D13"
+   },
+   {
+    "kind": "abominacion",
+    "at": "L13"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S13"
+   },
+   {
+    "kind": "zombi",
+    "at": "T13"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "E14"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T14"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "H16"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "G17"
+   },
+   {
+    "kind": "asesina",
+    "at": "H17"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "I17"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "B",
+    "at": "K5"
+   },
+   {
+    "letter": "C",
+    "at": "D8"
+   },
+   {
+    "letter": "E",
+    "at": "I11"
+   },
+   {
+    "letter": "A",
+    "at": "T12"
+   },
+   {
+    "letter": "D",
+    "at": "H14"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Atravesar los canales y alcanzar la escalera de salida.",
+   "donde": "H12"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "Z1",
+   "borde": "E"
+  },
+  "zonas": [
+   {
+    "letra": "B",
+    "at": "K5",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S3"
+   },
+   {
+    "letra": "C",
+    "at": "D8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S7"
+   },
+   {
+    "letra": "E",
+    "at": "I11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S14"
+   },
+   {
+    "letra": "A",
+    "at": "T12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S15"
+   },
+   {
+    "letra": "D",
+    "at": "H14",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S17"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 4
+   },
+   {
+    "id": "asesina",
+    "cantidad": 1
+   },
+   {
+    "id": "espectro",
+    "cantidad": 2
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 8
+   },
+   {
+    "id": "sectario_terror",
+    "cantidad": 5
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "corrientes_arrastran",
+   "estatua_que_cobra_vida"
+  ],
+  "momentos": [
+   {
+    "id": "m01_corrientes",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Aguas traicioneras",
+    "texto": "En los canales, una tirada doble de movimiento puede arrastrar a un héroe hacia el sumidero más próximo.",
+    "mesa": "En una zona de canal no se buscan trampas. Los fosos son visibles y no pueden desarmarse. Con dobles, aplica el arrastre descrito en las reglas especiales.",
+    "imagen": "escena.luna.canal",
+    "efectos": []
+   },
+   {
+    "id": "m01_hacha",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "T12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Armas entre los huesos",
+    "texto": "Bajo los restos de una batalla aparece un hacha dorada todavía útil.",
+    "mesa": null,
+    "imagen": "escena.luna.cofre",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "hacha_batalla"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m01_cofre_b",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "K5"
+     ]
+    },
+    "repite": false,
+    "titulo": "Botín del canal",
+    "texto": "El cofre conserva una pócima extraña y un pergamino de Ráfaga.",
+    "mesa": "Anota también un Pergamino de Hechizo de Ráfaga.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pocion_destino_imprevisible_luna"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m01_estatua",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "S10",
+      "borde": "N"
+     }
+    },
+    "repite": false,
+    "titulo": "La piedra despierta",
+    "texto": "La estatua se resquebraja y adopta la forma de una gárgola furiosa.",
+    "mesa": "Si antes se lanzó un hechizo de Aire en esta habitación, no coloquéis la gárgola.",
+    "imagen": "escena.general.jefe",
+    "efectos": [
+     {
+      "tipo": "quitar_mueble",
+      "at": "S14"
+     },
+     {
+      "tipo": "refuerzos",
+      "kind": "gargola",
+      "cantidad": 1,
+      "en": "S14",
+      "tope": 1
+     }
+    ]
+   },
+   {
+    "id": "m01_cofre_d",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "H14"
+     ]
+    },
+    "repite": false,
+    "titulo": "El gran alijo",
+    "texto": "El arcón rebosa de oro y equipo bien conservado.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 500,
+      "repartir": false,
+      "objetos": [
+       "bomba_humo_luna",
+       "bomba_humo_luna",
+       "brazaletes"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m01_salida",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "H12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Aire de la ciudad",
+    "texto": "Los peldaños ascienden hacia los barrios ocultos de Elethorn. Habéis encontrado la salida.",
+    "mesa": null,
+    "imagen": "escena.general.victoria",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.luna.m01",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "abominacion"
+  }
+ },
+ "texto": {
+  "historia": "Los centinelas cerraron la ciudad, pero un desconocido señaló una ruta olvidada bajo sus muros.",
+  "pergamino": "Entrad por los antiguos canales y buscad la escalera que conduce a Elethorn. El agua esconde corrientes capaces de arrastraros.",
+  "notas": {
+   "A": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "B": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "C": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "D": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "E": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+  },
+  "reglas_especiales": "Los canales impiden buscar trampas; sus fosos se ven y no se desarman. Los dobles de movimiento arrastran hacia el sumidero más próximo.",
+  "cierre": "Tras una marcha agotadora, el grupo emerge dentro de la ciudad sin llamar la atención."
+ },
+ "avisos": [
+  "Corrientes: al sacar dobles en un canal, no se mueve normalmente; se arrastra hacia el foso más cercano tantas casillas como marque un dado. El motor no detecta dobles ni calcula ese trayecto, así que se resuelve en mesa.",
+  "El cofre B incluye un Pergamino de Ráfaga, sin identificador específico en el catálogo; se anota en mesa.",
+  "La gárgola no despierta si ya se lanzó magia de Aire en la sala; el motor no conserva ese antecedente y los jugadores omiten el refuerzo.",
+  "Después de la misión no hay visita a puestos de venta; se aplica entre misiones."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "luna_m01_los_antiguos_canales_subterraneos",
+  "resumen": "Infiltración por canales peligrosos con tesoros, una estatua animada y una salida oculta.",
+  "fuente": {
+   "pdf": "11.1 - Luna Del Terror - Libro de Misiones.pdf",
+   "paginas": "15"
+  }
+ }
+}

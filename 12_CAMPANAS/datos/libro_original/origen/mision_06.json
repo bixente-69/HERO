@@ -1,0 +1,563 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_06",
+ "titulo": "El Legado del Caudillo Orco",
+ "orden": 6,
+ "de": 14,
+ "campana_id": "libro_original",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8006,
+  "jefe": "grak",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 06",
+   "enemigos": [
+    "abominacion",
+    "goblin",
+    "grak",
+    "orco"
+   ],
+   "jefes": [
+    "grak"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "chimenea",
+    "estante_armas",
+    "mesa",
+    "potro_tortura"
+   ],
+   "trampas": [
+    "foso"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 3,
+    "max": 3
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 3
+    },
+    {
+     "id": "goblin",
+     "cantidad": 11
+    },
+    {
+     "id": "grak",
+     "cantidad": 1
+    },
+    {
+     "id": "orco",
+     "cantidad": 11
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "chimenea",
+    "estante_armas",
+    "mesa",
+    "potro_tortura"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "abominacion"
+  }
+ },
+ "quest": {
+  "id": "mision_06",
+  "title": "El Legado del Caudillo Orco",
+  "rock": [
+   "F2:L2",
+   "O2:Y2",
+   "F3:Y4",
+   "B5:Y5",
+   "B6:Q7",
+   "V6:Y9",
+   "B8:I9",
+   "Q8",
+   "B11:E14",
+   "H11:I13",
+   "R11:Y13",
+   "O14:Y14",
+   "O15:R18",
+   "V15:Y18"
+  ],
+  "doors": [
+   {
+    "at": "B3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K9",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B18",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "G19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T19",
+    "edge": "N",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "F14",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "alacena",
+    "at": "B2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "estante_armas",
+    "at": "E2",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "potro_tortura",
+    "at": "T6",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "M9",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "S15",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "chimenea",
+    "at": "E16",
+    "w": 1,
+    "h": 3
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "Q13"
+   },
+   {
+    "kind": "foso",
+    "at": "A19"
+   },
+   {
+    "kind": "foso",
+    "at": "I19"
+   }
+  ],
+  "blocked": [
+   "J8",
+   "Q9",
+   "Q11",
+   "C19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M2",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "orco",
+    "at": "Z2"
+   },
+   {
+    "kind": "goblin",
+    "at": "D3"
+   },
+   {
+    "kind": "orco",
+    "at": "R6"
+   },
+   {
+    "kind": "abominacion",
+    "at": "S7"
+   },
+   {
+    "kind": "orco",
+    "at": "L9"
+   },
+   {
+    "kind": "orco",
+    "at": "O9"
+   },
+   {
+    "kind": "goblin",
+    "at": "U9"
+   },
+   {
+    "kind": "abominacion",
+    "at": "L10"
+   },
+   {
+    "kind": "orco",
+    "at": "O10"
+   },
+   {
+    "kind": "goblin",
+    "at": "R10"
+   },
+   {
+    "kind": "goblin",
+    "at": "Y10"
+   },
+   {
+    "kind": "orco",
+    "at": "L11"
+   },
+   {
+    "kind": "orco",
+    "at": "O11"
+   },
+   {
+    "kind": "abominacion",
+    "at": "M13"
+   },
+   {
+    "kind": "grak",
+    "at": "G16"
+   },
+   {
+    "kind": "goblin",
+    "at": "I16"
+   },
+   {
+    "kind": "orco",
+    "at": "D17"
+   },
+   {
+    "kind": "goblin",
+    "at": "F17"
+   },
+   {
+    "kind": "orco",
+    "at": "H17"
+   },
+   {
+    "kind": "goblin",
+    "at": "K17"
+   },
+   {
+    "kind": "orco",
+    "at": "H18"
+   },
+   {
+    "kind": "goblin",
+    "at": "J18"
+   },
+   {
+    "kind": "goblin",
+    "at": "L18"
+   },
+   {
+    "kind": "goblin",
+    "at": "F19"
+   },
+   {
+    "kind": "orco",
+    "at": "T19"
+   },
+   {
+    "kind": "goblin",
+    "at": "Y19"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "B4"
+   },
+   {
+    "letter": "B",
+    "at": "H14"
+   }
+  ],
+  "texts": [
+   {
+    "text": "CELDA",
+    "at": "G12"
+   },
+   {
+    "text": "GRAK",
+    "at": "G17"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Recuperar las pertenencias en el armario y escapar por la escalera.",
+   "donde": "F14"
+  },
+  "inicio": {
+   "modo": "sala",
+   "at": "G12"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "B4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En el armario de esta estancia yacen almacenadas las armas, armaduras y pertenencias sustraídas a los aventureros. "
+    },
+    "sala": "S1"
+   },
+   {
+    "letra": "B",
+    "at": "H14",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este tramo de peldaños de piedra marca el pasaje de salida hacia la superficie. "
+    },
+    "sala": "S17"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 3
+   },
+   {
+    "id": "goblin",
+    "cantidad": 11
+   },
+   {
+    "id": "grak",
+    "cantidad": 1
+   },
+   {
+    "id": "orco",
+    "cantidad": 11
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [
+    "capa_archimago"
+   ],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "inicio_sin_equipo",
+   "escape_contra_reloj"
+  ],
+  "momentos": [
+   {
+    "id": "m06_prisioneros",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "¡Sin armas ni hechizos!",
+    "texto": "Despertáis encerrados en las mazmorras de Grak tras forzar el cerrojo con un hueso de rata. Todo vuestro equipo ha sido confiscado.",
+    "mesa": "Hasta entrar en la sala del armario (A), atacáis con 1 dado, defendéis con 2 y no podéis usar armas, armaduras, pociones ni hechizos.",
+    "imagen": "escena.original.m06",
+    "efectos": []
+   },
+   {
+    "id": "m06_celda_vacia",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "G12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Celda desierta",
+    "texto": "Entre la paja húmeda y los grilletes rotos de vuestra celda no hay nada que pueda serviros para escapar.",
+    "mesa": "Está prohibido buscar tesoros en la celda.",
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m06_armario_a",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "B4"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Equipo recuperado!",
+    "texto": "Abrís el recio armario de madera y encontráis vuestras armas, escudos, pociones y libros de magia amontonados en su interior.",
+    "mesa": "Cada héroe recupera su equipo y vuelve a lanzar hechizos en cuanto entra físicamente en esta sala.",
+    "imagen": "escena.original.armario",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m06_guardia_central",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "L10"
+     ]
+    },
+    "repite": false,
+    "titulo": "Cámara de guardia orca",
+    "texto": "Al abrir la gran sala central os topáis con una nutrida patrulla de pieles verdes y abominaciones apostada alrededor de la mesa.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m06_escalera_vista",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "F14",
+      "H14"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡La ruta a la libertad!",
+    "texto": "Al otro lado del muro divisáis al fin los peldaños de piedra que suben hacia la superficie. Cada héroe que alcance la escalera estará a salvo.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   },
+   {
+    "id": "m06_grak_cae",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "G16"
+    },
+    "repite": false,
+    "titulo": "¡Cae el hechicero Grak!",
+    "texto": "Grak se derrumba sobre las losas y su bastón rueda por el suelo. Sobre su armadura aún brilla la Capa de Archimago, un trofeo preciado para Syrus.",
+    "mesa": "Al morir Grak, Syrus (el mago) puede reclamar la Capa de Archimago.",
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.original.m06",
+   "jefe": "escena.original.grak",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "grak",
+   "figura": "orco",
+   "at": "G16",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 8,
+    "ataque": 4,
+    "defensa": 4,
+    "cuerpo": 3,
+    "mente": 3,
+    "verificado": true,
+    "fuente": "Libro de Misiones original (texto de la misión)"
+   }
+  },
+  "monstruo_errante": {
+   "id": "abominacion"
+  }
+ },
+ "texto": {
+  "historia": "Tras abatir al temible Ulag, los aventureros se convirtieron en el blanco de una feroz cacería encabezada por su heredero Grak. Capturados por sorpresa en los caminos fronterizos, han terminado recluidos en un calabozo subterráneo desprovistos de armas y pertenencias mágicas. Su supervivencia pende de un hilo si no consiguen huir antes de que el cabecilla orco decida ejecutarlos.",
+  "pergamino": "Escuchadme con atención: el odio de los orcos es tenaz y la venganza de Grak ha caído sobre vosotros. El rencoroso hijo de Ulag os sorprendió en una emboscada y os mantiene confinados en lo más profundo de sus mazmorras. Aprovechando el descuido de un carcelero que dormita junto a los barrotes, habéis logrado abrir el cerrojo manipulándolo con un diminuto fragmento óseo. Debéis rastrear los pasadizos para recuperar vuestras armas y pertrechos en el armario donde los custodian. Acto seguido, ascended sin vacilar hacia la escalera que os devolverá a la libertad.",
+  "notas": {
+   "A": "En el armario de esta estancia yacen almacenadas las armas, armaduras y pertenencias sustraídas a los aventureros. El primer héroe que declare una búsqueda de tesoro en esta sala recupera el equipo confiscado de todos los miembros. No obstante, cada personaje debe acceder físicamente a la habitación para colocarse sus pertrechos y restablecer su facultad de lanzar conjuros mágicos.",
+   "B": "Este tramo de peldaños de piedra marca el pasaje de salida hacia la superficie. Aquel aventurero que alcance estas casillas con vida se considerará que ha escapado con éxito de las mazmorras."
+  },
+  "reglas_especiales": "La expedición comienza encerrada en la cámara rotulada como Celda. Queda terminantemente prohibido registrar o buscar tesoros dentro de dicha celda. Todo el armamento, armaduras, pociones y componentes mágicos han sido requisados; hasta que no alcancen el armario de la habitación A, los aventureros únicamente lanzan 1 dado de combate al atacar y 2 dados al defenderse, sin posibilidad de invocar hechizos. Para representar al jefe Grak se utiliza una figura de orco provista de bastón (Movimiento 8, Ataque 4, Defensa 4, Cuerpo 3, Mente 3). Una vez por turno, en lugar de combatir cuerpo a cuerpo, Grak puede invocar uno de sus tres hechizos del Terror: Miedo, Dormir o Tempestad. Al ser eliminado, el mago del grupo puede reclamar el artefacto Capa de Archimago.",
+  "cierre": "Con el botín personal recuperado y el hechicero orco derrotado en sus propias galerías, ganáis la escalera y dejáis atrás el hedor de las celdas. Vuestra fuga frustra los planes de venganza del clan orco y demuestra vuestro coraje aun desarmados."
+ },
+ "avisos": [
+  "Inicio sin armas ni magia: hasta entrar en la sala del armario (A), cada héroe ataca con 1 dado, defiende con 2 y no puede usar equipo ni hechizos (se aplica en mesa).",
+  "Prohibición permanente de buscar tesoros en la celda tras la primera búsqueda.",
+  "Hechizos de Grak (Miedo, Dormir y Tempestad, uno por turno en lugar de atacar) en mesa si la IA no los lanza."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "hq_m06_el_legado_del_caudillo_orco",
+  "resumen": "Apresados sin equipo en las mazmorras de Grak, los aventureros deben burlar el cerrojo de la celda, encontrar sus armas en un armario custodiado y ganar la escalera de salida abatiendo al hechicero orco.",
+  "fuente": {
+   "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+   "paginas": "14-15"
+  }
+ }
+}

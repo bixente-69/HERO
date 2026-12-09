@@ -1,0 +1,142 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 13,
+  "ficha": "original_13",
+  "historia_id": "hq_m13_en_busca_del_filo_del_espiritu",
+  "titulo": "En Busca del Filo del Espíritu",
+  "lugar": "Templo en ruinas",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Hallar y poner a salvo la legendaria espada Filo del Espíritu.",
+    "donde": "X16"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "O8"
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [
+      "filo_espiritu"
+    ],
+    "arrastra": []
+  },
+  "monstruo_errante": "guerrero_terror",
+  "dificultad": "media",
+  "texto": {
+    "historia": "El templo abandonado fue antaño un baluarte sagrado erigido contra las artes oscuras, pero hoy se desmorona bajo el peso de los siglos y la corrupción del Terror. Piedras inestables amenazan con aplastar a quienes osan profanar sus estancias sagradas. Los héroes deben desafiar el derrumbe inminente para recuperar la única salvación del Reino.",
+    "pergamino": "El alzamiento del Señor de los Brujos plantea un peligro funesto para la estabilidad de la corona en la inminente contienda. Resulta imperativo eliminar a ese caudillo de ultratumba antes de que una sus hordas cadavéricas con las tropas enemigas. Para destruirle debéis rescatar el Filo del Espíritu, legendaria hoja que los herreros enanos templaron en las cumbres del Fin del Mundo con aguas sagradas del manantial élfico de Leben. Dicha arma aguarda oculta entre los escombros de un vetusto santuario derruido que debéis registrar minuciosamente.",
+    "notas": {
+      "A": "El primer aventurero que inspeccione esta estancia en busca de tesoros descubrirá la espada mítica Filo del Espíritu. Se hace entrega al jugador de la carta de artefacto correspondiente para emplearla en el combate final.",
+      "B": "El arcón de este aposento guarda en su interior un botín de 200 monedas de oro, que pasa a manos del primer héroe que proceda a registrar el cofre."
+    },
+    "reglas_especiales": "Los bloques movedizos de esta aventura funcionan como derrumbes de techumbre y no como obstáculos fijos: no se colocan fichas de bloqueo en el tablero y no interrumpen el paso. Al pisar una casilla de derrumbe, el héroe lanza 1 dado rojo: si obtiene 4, 5 o 6 sufre 1 punto de daño corporal; si lleva equipado un Yelmo, únicamente sufre el daño al sacar un 6. Los monstruos son inmunes a estas casillas.",
+    "cierre": "Con la hoja bendecida en su poder, los aventureros emergen de las ruinas sintiendo el poder vibrante del metal sagrado. Ahora poseen el único filo capaz de cercenar la no-vida del Señor de los Brujos y poner fin a su reinado de terror."
+  },
+  "resumen": "Para vencer al resucitado Señor de los Brujos, el grupo se adentra en un santuario derruido plagado de derrumbes para recuperar el Filo del Espíritu, la mítica espada forjada por enanos capaz de destruirle.",
+  "pendientes": [
+    "Casillas de bloques movedizos con daño por tirada en lugar de bloqueo permanente → opción simple: nota de Zargon en mesa; los jugadores lanzan el dado rojo al pisar la casilla (daño con 4-6, o solo 6 con yelmo) sin colocar ficha física."
+  ],
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [],
+  "imagenes": {
+    "entrada": "escena.original.m13",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m13_templo_inestable",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Bóvedas que se desmoronan",
+      "texto": "Los pilares agrietados del santuario crujen sobre vuestras cabezas. Cada paso por las galerías en ruinas puede desprender cascotes del techo.",
+      "mesa": "No pongáis fichas de bloqueo por los bloques movedizos: no cierran el paso. Al caer en una, tirad 1 dado rojo: 4, 5 o 6 quita 1 punto corporal (con Yelmo, solo el 6). No afectan a monstruos.",
+      "imagen": "escena.original.bloque",
+      "efectos": []
+    },
+    {
+      "id": "m13_cofre_oro",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G12",
+          "G13"
+        ]
+      },
+      "repite": false,
+      "titulo": "Ofrenda del santuario",
+      "texto": "Entre los restos del cofre roto reluce un tesoro intacto: doscientas monedas de oro antiguas aguardaban a quien osara registrar la cámara.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 200
+        }
+      ]
+    },
+    {
+      "id": "m13_guardia_santuario",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "X16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Los guardianes del altar",
+      "texto": "La luz de la luna se filtra en el santuario interior, donde una momia, un Guerrero del Terror y cuatro esqueletos cierran el paso hacia el centro de la sala.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m13_filo_espiritu",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "X16",
+          "W16"
+        ]
+      },
+      "repite": false,
+      "titulo": "El Filo del Espíritu",
+      "texto": "Bajo el polvo del templo reluce una hoja plateada de brillo sereno. Habéis recobrado el Filo del Espíritu, la única arma temida por el Señor de los Brujos.",
+      "mesa": null,
+      "imagen": "escena.original.filo",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "objetos": [
+            "filo_espiritu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m13_regreso_con_filo",
+      "cuando": {
+        "tipo": "objetivo_cumplido"
+      },
+      "repite": false,
+      "titulo": "Rumbo a las escaleras",
+      "texto": "Con la espada sagrada a buen recaudo, el templo entero parece temblar a vuestro alrededor. Es hora de abrirse paso de regreso hasta la salida.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    }
+  ],
+  "fuente": {
+    "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+    "paginas": "28-29"
+  }
+}

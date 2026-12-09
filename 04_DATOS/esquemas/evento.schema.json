@@ -1,0 +1,5179 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://deshero.local/esquemas/evento.schema.json",
+ "title": "evento",
+ "description": "Todo lo que el motor (y la hoja de personaje) emite. Toda tirada va ya resuelta en un evento tirada. GENERADO por generar_esquemas.py desde vocabulario.json: no editar a mano.",
+ "type": "object",
+ "required": [
+  "tipo"
+ ],
+ "properties": {
+  "tipo": {
+   "enum": [
+    "accion_rechazada",
+    "ajuste_cambiado",
+    "figura_corregida",
+    "partida_deshecha",
+    "informacion_consultada",
+    "texto_zona",
+    "mision_iniciada",
+    "heroes_colocados",
+    "hechizos_asignados",
+    "equipo_asignado",
+    "elemento_colocado",
+    "habitacion_revelada",
+    "niebla_actualizada",
+    "visibilidad_calculada",
+    "ronda_iniciada",
+    "turno_heroe_iniciado",
+    "turno_heroe_terminado",
+    "fase_cambiada",
+    "turno_zargon_iniciado",
+    "turno_zargon_terminado",
+    "tirada",
+    "tirada_pedida",
+    "movimiento_asignado",
+    "movimiento_realizado",
+    "movimiento_detenido",
+    "figura_atravesada",
+    "figura_empujada",
+    "figura_reubicada",
+    "puerta_abierta",
+    "prueba_de_puerta",
+    "momento",
+    "avance",
+    "puerta_secreta_descubierta",
+    "busqueda_realizada",
+    "sala_explorada",
+    "declaracion_registrada",
+    "trampa_descubierta",
+    "trampa_activada",
+    "trampa_desactivada",
+    "bloque_despejado",
+    "trampa_eliminada",
+    "ficha_trampa_colocada",
+    "trampa_esquivada",
+    "salto_resuelto",
+    "desactivacion_resuelta",
+    "ataque_declarado",
+    "ataque_resuelto",
+    "dano_infligido",
+    "pc_recuperados",
+    "pm_cambiados",
+    "ficha_calavera_colocada",
+    "figura_muerta",
+    "heroe_a_cero",
+    "muerte_evitada",
+    "figura_retirada",
+    "ataque_adicional_concedido",
+    "penalizacion_aplicada",
+    "efecto_aplicado",
+    "efecto_terminado",
+    "proyectil_trazado",
+    "hechizo_lanzado",
+    "hechizo_descartado",
+    "habilidad_activada",
+    "pocion_bebida",
+    "objeto_recogido",
+    "carga_cogida",
+    "carga_soltada",
+    "carga_entregada",
+    "objeto_transferido",
+    "equipo_cambiado",
+    "carta_robada",
+    "carta_devuelta",
+    "mazo_barajado",
+    "tesoro_encontrado",
+    "artefacto_identificado",
+    "peligro_resuelto",
+    "monstruo_aparece",
+    "figura_sustituta_usada",
+    "monstruo_activado",
+    "objetivo_elegido",
+    "monstruo_inactivo",
+    "posesiones_reclamadas",
+    "objetivo_avanzado",
+    "objetivo_cumplido",
+    "heroe_a_salvo",
+    "heroe_en_espera",
+    "heroe_entra",
+    "heroe_sin_sitio",
+    "heroe_sale",
+    "mision_terminada",
+    "recompensa_sugerida",
+    "mision_cerrada",
+    "personaje_creado",
+    "personaje_ajustado",
+    "oro_cambiado",
+    "compra_realizada",
+    "venta_realizada",
+    "mision_anotada",
+    "recompensa_aplicada",
+    "recursos_restaurados",
+    "personaje_muerto",
+    "personaje_borrado",
+    "historial_borrado",
+    "personaje_renombrado",
+    "personaje_exportado",
+    "personaje_importado"
+   ]
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "accion_rechazada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/accion_rechazada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "ajuste_cambiado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/ajuste_cambiado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "figura_corregida"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/figura_corregida"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "partida_deshecha"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/partida_deshecha"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "informacion_consultada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/informacion_consultada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "texto_zona"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/texto_zona"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "mision_iniciada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/mision_iniciada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "heroes_colocados"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/heroes_colocados"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "hechizos_asignados"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/hechizos_asignados"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "equipo_asignado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/equipo_asignado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "elemento_colocado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/elemento_colocado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "habitacion_revelada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/habitacion_revelada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "niebla_actualizada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/niebla_actualizada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "visibilidad_calculada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/visibilidad_calculada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "ronda_iniciada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/ronda_iniciada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "turno_heroe_iniciado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/turno_heroe_iniciado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "turno_heroe_terminado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/turno_heroe_terminado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "fase_cambiada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/fase_cambiada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "turno_zargon_iniciado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/turno_zargon_iniciado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "turno_zargon_terminado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/turno_zargon_terminado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "tirada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/tirada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "tirada_pedida"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/tirada_pedida"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "movimiento_asignado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/movimiento_asignado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "movimiento_realizado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/movimiento_realizado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "movimiento_detenido"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/movimiento_detenido"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "figura_atravesada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/figura_atravesada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "figura_empujada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/figura_empujada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "figura_reubicada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/figura_reubicada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "puerta_abierta"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/puerta_abierta"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "prueba_de_puerta"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/prueba_de_puerta"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "momento"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/momento"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "avance"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/avance"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "puerta_secreta_descubierta"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/puerta_secreta_descubierta"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "busqueda_realizada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/busqueda_realizada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "sala_explorada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/sala_explorada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "declaracion_registrada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/declaracion_registrada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "trampa_descubierta"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/trampa_descubierta"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "trampa_activada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/trampa_activada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "trampa_desactivada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/trampa_desactivada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "bloque_despejado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/bloque_despejado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "trampa_eliminada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/trampa_eliminada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "ficha_trampa_colocada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/ficha_trampa_colocada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "trampa_esquivada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/trampa_esquivada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "salto_resuelto"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/salto_resuelto"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "desactivacion_resuelta"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/desactivacion_resuelta"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "ataque_declarado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/ataque_declarado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "ataque_resuelto"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/ataque_resuelto"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "dano_infligido"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/dano_infligido"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "pc_recuperados"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/pc_recuperados"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "pm_cambiados"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/pm_cambiados"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "ficha_calavera_colocada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/ficha_calavera_colocada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "figura_muerta"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/figura_muerta"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "heroe_a_cero"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/heroe_a_cero"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "muerte_evitada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/muerte_evitada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "figura_retirada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/figura_retirada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "ataque_adicional_concedido"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/ataque_adicional_concedido"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "penalizacion_aplicada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/penalizacion_aplicada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "efecto_aplicado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/efecto_aplicado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "efecto_terminado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/efecto_terminado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "proyectil_trazado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/proyectil_trazado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "hechizo_lanzado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/hechizo_lanzado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "hechizo_descartado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/hechizo_descartado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "habilidad_activada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/habilidad_activada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "pocion_bebida"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/pocion_bebida"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "objeto_recogido"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/objeto_recogido"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "carga_cogida"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/carga_cogida"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "carga_soltada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/carga_soltada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "carga_entregada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/carga_entregada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "objeto_transferido"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/objeto_transferido"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "equipo_cambiado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/equipo_cambiado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "carta_robada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/carta_robada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "carta_devuelta"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/carta_devuelta"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "mazo_barajado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/mazo_barajado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "tesoro_encontrado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/tesoro_encontrado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "artefacto_identificado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/artefacto_identificado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "peligro_resuelto"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/peligro_resuelto"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "monstruo_aparece"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/monstruo_aparece"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "figura_sustituta_usada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/figura_sustituta_usada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "monstruo_activado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/monstruo_activado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "objetivo_elegido"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/objetivo_elegido"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "monstruo_inactivo"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/monstruo_inactivo"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "posesiones_reclamadas"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/posesiones_reclamadas"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "objetivo_avanzado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/objetivo_avanzado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "objetivo_cumplido"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/objetivo_cumplido"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "heroe_a_salvo"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/heroe_a_salvo"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "heroe_en_espera"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/heroe_en_espera"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "heroe_entra"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/heroe_entra"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "heroe_sin_sitio"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/heroe_sin_sitio"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "heroe_sale"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/heroe_sale"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "mision_terminada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/mision_terminada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "recompensa_sugerida"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/recompensa_sugerida"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "mision_cerrada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/mision_cerrada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "personaje_creado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/personaje_creado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "personaje_ajustado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/personaje_ajustado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "oro_cambiado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/oro_cambiado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "compra_realizada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/compra_realizada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "venta_realizada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/venta_realizada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "mision_anotada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/mision_anotada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "recompensa_aplicada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/recompensa_aplicada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "recursos_restaurados"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/recursos_restaurados"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "personaje_muerto"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/personaje_muerto"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "personaje_borrado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/personaje_borrado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "historial_borrado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/historial_borrado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "personaje_renombrado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/personaje_renombrado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "personaje_exportado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/personaje_exportado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "personaje_importado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/personaje_importado"
+   }
+  }
+ ],
+ "$defs": {
+  "accion_rechazada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "accion",
+    "motivo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "accion_rechazada"
+    },
+    "accion": {
+     "type": "string",
+     "minLength": 1
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "motivo": {
+     "$ref": "vocabulario.schema.json#/$defs/motivo_rechazo"
+    },
+    "detalle": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "ajuste_cambiado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "clave",
+    "antes",
+    "despues"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "ajuste_cambiado"
+    },
+    "clave": {
+     "type": "string",
+     "minLength": 1
+    },
+    "antes": {
+     "type": "string",
+     "minLength": 1
+    },
+    "despues": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "figura_corregida": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "sobre",
+    "cambios"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "figura_corregida"
+    },
+    "sobre": {
+     "type": "object"
+    },
+    "cambios": {
+     "type": "object"
+    },
+    "antes": {
+     "type": "object"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "partida_deshecha": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "acciones_deshechas"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "partida_deshecha"
+    },
+    "acciones_deshechas": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "informacion_consultada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "sobre",
+    "publico"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "informacion_consultada"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "sobre": {
+     "type": "string",
+     "minLength": 1
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "publico": {
+     "type": "boolean"
+    },
+    "contenido": {},
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "texto_zona": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "clase",
+    "texto",
+    "publico"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "texto_zona"
+    },
+    "zona": {
+     "$ref": "comun.schema.json#/$defs/id_sala"
+    },
+    "letra": {
+     "type": "string",
+     "minLength": 1
+    },
+    "clase": {
+     "enum": [
+      "pergamino",
+      "notas",
+      "descripcion",
+      "carta",
+      "tesoro_especial",
+      "peligro"
+     ]
+    },
+    "texto": {
+     "type": "string",
+     "minLength": 1
+    },
+    "publico": {
+     "type": "boolean"
+    },
+    "leido_por": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "mision_iniciada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "heroes",
+    "ronda"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "mision_iniciada"
+    },
+    "mision": {
+     "type": "string",
+     "minLength": 1
+    },
+    "heroes": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_local"
+     }
+    },
+    "ronda": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "heroes_colocados": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "posiciones"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "heroes_colocados"
+    },
+    "posiciones": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "figura",
+       "pos"
+      ],
+      "properties": {
+       "figura": {
+        "$ref": "comun.schema.json#/$defs/id_local"
+       },
+       "pos": {
+        "$ref": "comun.schema.json#/$defs/coordenada"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "hechizos_asignados": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "heroe",
+    "hechizos"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "hechizos_asignados"
+    },
+    "heroe": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "hechizos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "grupos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_grupo"
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "equipo_asignado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "heroe",
+    "objetos"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "equipo_asignado"
+    },
+    "heroe": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "objetos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "elemento_colocado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "clase",
+    "id",
+    "pos"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "elemento_colocado"
+    },
+    "clase": {
+     "enum": [
+      "monstruo",
+      "aliado",
+      "mueble",
+      "puerta",
+      "trampa",
+      "casilla_bloqueada",
+      "objeto",
+      "escalera",
+      "ficha",
+      "texto"
+     ]
+    },
+    "id": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "ref": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "pos": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "w": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "h": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "visible": {
+     "type": "boolean"
+    },
+    "oculto": {
+     "type": "boolean"
+    },
+    "motivo": {
+     "enum": [
+      "preparacion",
+      "revelado",
+      "aparicion",
+      "ficha_trampa",
+      "sustituto"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "habitacion_revelada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "habitacion",
+    "motivo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "habitacion_revelada"
+    },
+    "habitacion": {
+     "$ref": "comun.schema.json#/$defs/id_sala"
+    },
+    "casillas": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/rango"
+     }
+    },
+    "por": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "motivo": {
+     "enum": [
+      "inicio",
+      "entrada",
+      "puerta_abierta",
+      "mirada",
+      "puerta_secreta"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "niebla_actualizada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "reveladas"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "niebla_actualizada"
+    },
+    "reveladas": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/rango"
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "visibilidad_calculada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "desde",
+    "visible"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "visibilidad_calculada"
+    },
+    "desde": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "hacia": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "visible": {
+     "type": "boolean"
+    },
+    "bloqueado_por": {
+     "enum": [
+      "pared",
+      "puerta_cerrada",
+      "figura",
+      "mueble_alto",
+      "casilla_bloqueada",
+      "ninguno"
+     ]
+    },
+    "figuras_visibles": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_local"
+     }
+    },
+    "elementos_visibles": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_local"
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "ronda_iniciada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "ronda"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "ronda_iniciada"
+    },
+    "ronda": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "turno_heroe_iniciado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "heroe"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "turno_heroe_iniciado"
+    },
+    "heroe": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "turno_heroe_terminado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "heroe",
+    "motivo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "turno_heroe_terminado"
+    },
+    "heroe": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "motivo": {
+     "enum": [
+      "voluntario",
+      "trampa",
+      "foso",
+      "salto_fallido",
+      "bloque_movedizo",
+      "cofre_trampa",
+      "muerte",
+      "sin_acciones",
+      "salida"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "fase_cambiada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "fase"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "fase_cambiada"
+    },
+    "fase": {
+     "enum": [
+      "preparacion",
+      "heroes",
+      "zargon",
+      "fin"
+     ]
+    },
+    "ronda": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "turno_zargon_iniciado": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "turno_zargon_iniciado"
+    },
+    "ronda": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "turno_zargon_terminado": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "turno_zargon_terminado"
+    },
+    "ronda": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "tirada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "para",
+    "dados",
+    "origen"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "tirada"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "para": {
+     "enum": [
+      "movimiento",
+      "ataque",
+      "defensa",
+      "salto",
+      "desactivacion",
+      "trampa",
+      "aparicion",
+      "otra"
+     ]
+    },
+    "dados": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "comun.schema.json#/$defs/tirada_dado"
+     }
+    },
+    "origen": {
+     "enum": [
+      "mesa",
+      "app",
+      "forzada"
+     ]
+    },
+    "resumen": {
+     "type": "object",
+     "properties": {
+      "golpes": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "escudos_blancos": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "escudos_negros": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "total": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "additionalProperties": false
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "tirada_pedida": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "para",
+    "dados"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "tirada_pedida"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "para": {
+     "$ref": "vocabulario.schema.json#/$defs/para_pendiente"
+    },
+    "dados": {
+     "$ref": "comun.schema.json#/$defs/dados_pedidos"
+    },
+    "motivo": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "movimiento_asignado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "casillas"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "movimiento_asignado"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "casillas": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "movimiento_realizado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "desde",
+    "hasta",
+    "ruta",
+    "gastadas"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "movimiento_realizado"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "desde": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "hasta": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "ruta": {
+     "$ref": "comun.schema.json#/$defs/ruta"
+    },
+    "gastadas": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "restante": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "movimiento_detenido": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "en",
+    "motivo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "movimiento_detenido"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "en": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "motivo": {
+     "enum": [
+      "trampa",
+      "foso",
+      "bloque_movedizo",
+      "casilla_ocupada",
+      "puerta_cerrada",
+      "sin_movimiento",
+      "destino_bloqueado",
+      "desactivacion",
+      "otro"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "figura_atravesada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "figura",
+    "en"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "figura_atravesada"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "figura": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "en": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "metodo": {
+     "enum": [
+      "paso_de_heroes",
+      "niebla",
+      "carga_imparable",
+      "roca"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "figura_empujada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "figura",
+    "desde",
+    "hasta"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "figura_empujada"
+    },
+    "figura": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "desde": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "hasta": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "figura_reubicada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "figura",
+    "desde",
+    "hasta",
+    "motivo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "figura_reubicada"
+    },
+    "figura": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "desde": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "hasta": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "motivo": {
+     "enum": [
+      "foso",
+      "bloque_movedizo",
+      "trampa",
+      "hechizo",
+      "correccion",
+      "muerte",
+      "otro"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "puerta_abierta": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "puerta",
+    "pos"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "puerta_abierta"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "puerta": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "pos": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "secreta": {
+     "type": "boolean"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "prueba_de_puerta": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "puerta",
+    "dados",
+    "cifra",
+    "valor",
+    "resultado"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "prueba_de_puerta"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "puerta": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "dados": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     }
+    },
+    "cifra": {
+     "enum": [
+      "cuerpo",
+      "mente"
+     ]
+    },
+    "valor": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "resultado": {
+     "type": "boolean"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "momento": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "id",
+    "titulo",
+    "texto",
+    "mesa",
+    "imagen",
+    "efectos",
+    "dados"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "momento"
+    },
+    "id": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "titulo": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "texto": {
+     "type": "string",
+     "minLength": 1
+    },
+    "mesa": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "imagen": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "efectos": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "dados": {
+     "type": "array",
+     "items": {}
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "avance": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "id",
+    "dados",
+    "desde",
+    "hasta",
+    "golpeados",
+    "terminado"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "avance"
+    },
+    "id": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "dados": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     }
+    },
+    "desde": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "hasta": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "casilla": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "golpeados": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "terminado": {
+     "type": "boolean"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "puerta_secreta_descubierta": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "puerta",
+    "pos"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "puerta_secreta_descubierta"
+    },
+    "puerta": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "pos": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "por": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "busqueda_realizada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "que"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "busqueda_realizada"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "que": {
+     "enum": [
+      "tesoro",
+      "trampas",
+      "puertas_secretas"
+     ]
+    },
+    "zona": {
+     "$ref": "comun.schema.json#/$defs/id_sala"
+    },
+    "hallazgos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_local"
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "sala_explorada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "habitacion",
+    "busqueda"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "sala_explorada"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "habitacion": {
+     "$ref": "comun.schema.json#/$defs/id_sala"
+    },
+    "busqueda": {
+     "enum": [
+      "tesoro",
+      "trampas",
+      "puertas_secretas"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "declaracion_registrada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "declaracion"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "declaracion_registrada"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "declaracion": {
+     "enum": [
+      "desactivacion",
+      "busqueda_tesoro",
+      "busqueda_trampas",
+      "busqueda_puertas_secretas"
+     ]
+    },
+    "objetivo": {
+     "$ref": "comun.schema.json#/$defs/ref_elemento"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "trampa_descubierta": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "trampa",
+    "pos",
+    "tipo_trampa"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "trampa_descubierta"
+    },
+    "trampa": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "pos": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "tipo_trampa": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "anuncio": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "trampa_activada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "trampa",
+    "actor",
+    "pos",
+    "tipo_trampa",
+    "causa"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "trampa_activada"
+    },
+    "trampa": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "pos": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "tipo_trampa": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "causa": {
+     "enum": [
+      "entrada",
+      "salto_fallido",
+      "desactivacion_fallida",
+      "busqueda_tesoro",
+      "abrir_cofre"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "trampa_desactivada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "trampa",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "trampa_desactivada"
+    },
+    "trampa": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "con": {
+     "enum": [
+      "herramientas",
+      "intuicion"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "bloque_despejado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "trampa",
+    "pos"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "bloque_despejado"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "trampa": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "pos": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "con": {
+     "enum": [
+      "herramientas",
+      "intuicion"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "trampa_eliminada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "trampa",
+    "pos"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "trampa_eliminada"
+    },
+    "trampa": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "pos": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "ficha_trampa_colocada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "trampa",
+    "pos"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "ficha_trampa_colocada"
+    },
+    "trampa": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "pos": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "ficha": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "trampa_esquivada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "trampa",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "trampa_esquivada"
+    },
+    "trampa": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "salto_resuelto": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "trampa",
+    "exito"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "salto_resuelto"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "trampa": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "exito": {
+     "type": "boolean"
+    },
+    "destino": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "casillas_gastadas": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "desactivacion_resuelta": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "trampa",
+    "exito"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "desactivacion_resuelta"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "trampa": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "exito": {
+     "type": "boolean"
+    },
+    "con": {
+     "enum": [
+      "herramientas",
+      "intuicion"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "ataque_declarado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "objetivo",
+    "modalidad",
+    "dados_ataque"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "ataque_declarado"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "objetivo": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "arma": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "modalidad": {
+     "enum": [
+      "cuerpo_a_cuerpo",
+      "diagonal",
+      "distancia"
+     ]
+    },
+    "dados_ataque": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "ataque_resuelto": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "objetivo",
+    "golpes",
+    "escudos",
+    "dano"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "ataque_resuelto"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "objetivo": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "golpes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "escudos": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "dano": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "dano_infligido": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "figura",
+    "cantidad",
+    "origen",
+    "pc_antes",
+    "pc_despues"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "dano_infligido"
+    },
+    "figura": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "cantidad": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "origen": {
+     "enum": [
+      "ataque",
+      "trampa",
+      "hechizo",
+      "habilidad",
+      "corporal",
+      "sistema"
+     ]
+    },
+    "fuente": {
+     "type": "string",
+     "minLength": 1
+    },
+    "pc_antes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "pc_despues": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "pc_recuperados": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "figura",
+    "cantidad",
+    "pc_antes",
+    "pc_despues"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "pc_recuperados"
+    },
+    "figura": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "cantidad": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "pc_antes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "pc_despues": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "origen": {
+     "enum": [
+      "pocion",
+      "hechizo",
+      "habilidad",
+      "descanso",
+      "correccion"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "pm_cambiados": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "figura",
+    "delta",
+    "motivo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "pm_cambiados"
+    },
+    "figura": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "delta": {
+     "type": "integer"
+    },
+    "pm_antes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "pm_despues": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "motivo": {
+     "enum": [
+      "hechizo",
+      "habilidad",
+      "descanso",
+      "pocion",
+      "correccion"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "ficha_calavera_colocada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "figura",
+    "total"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "ficha_calavera_colocada"
+    },
+    "figura": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "total": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "figura_muerta": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "figura",
+    "bando"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "figura_muerta"
+    },
+    "figura": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "bando": {
+     "enum": [
+      "heroe",
+      "monstruo",
+      "aliado",
+      "pnj"
+     ]
+    },
+    "causa": {
+     "type": "string",
+     "minLength": 1
+    },
+    "posesiones": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "heroe_a_cero": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "figura"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "heroe_a_cero"
+    },
+    "figura": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "muerte_evitada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "figura",
+    "con",
+    "pc_restaurados"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "muerte_evitada"
+    },
+    "figura": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "con": {
+     "enum": [
+      "pocion",
+      "hechizo"
+     ]
+    },
+    "objeto": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "pc_restaurados": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "figura_retirada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "figura"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "figura_retirada"
+    },
+    "figura": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "motivo": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "ataque_adicional_concedido": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "origen"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "ataque_adicional_concedido"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "origen": {
+     "$ref": "comun.schema.json#/$defs/id_habilidad"
+    },
+    "objetivos_permitidos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_local"
+     }
+    },
+    "inmediato": {
+     "type": "boolean"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "penalizacion_aplicada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "figura",
+    "que",
+    "delta",
+    "motivo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "penalizacion_aplicada"
+    },
+    "figura": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "que": {
+     "enum": [
+      "ataque_dados",
+      "defensa_dados"
+     ]
+    },
+    "delta": {
+     "type": "integer"
+    },
+    "motivo": {
+     "enum": [
+      "foso",
+      "hechizo",
+      "efecto"
+     ]
+    },
+    "minimo": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "efecto_aplicado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "sobre",
+    "efecto"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "efecto_aplicado"
+    },
+    "sobre": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "efecto": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "origen": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "duracion": {
+     "type": "string",
+     "minLength": 1
+    },
+    "valores": {
+     "type": "object"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "efecto_terminado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "sobre",
+    "efecto"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "efecto_terminado"
+    },
+    "sobre": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "efecto": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "proyectil_trazado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "desde",
+    "casillas"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "proyectil_trazado"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "desde": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "direccion": {
+     "$ref": "comun.schema.json#/$defs/direccion"
+    },
+    "casillas": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/coordenada"
+     }
+    },
+    "detenido_en": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "motivo_parada": {
+     "enum": [
+      "pared",
+      "puerta_cerrada",
+      "mueble_alto",
+      "casilla_bloqueada",
+      "figura",
+      "alcance",
+      "ninguno"
+     ]
+    },
+    "afectados": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_local"
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "hechizo_lanzado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "hechizo",
+    "objetivos"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "hechizo_lanzado"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "hechizo": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "objetivos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/ref_elemento"
+     }
+    },
+    "desde": {
+     "enum": [
+      "carta",
+      "pergamino",
+      "artefacto"
+     ]
+    },
+    "pm_gastados": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "hechizo_descartado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "hechizo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "hechizo_descartado"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "hechizo": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "motivo": {
+     "enum": [
+      "usado",
+      "mision"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "habilidad_activada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "habilidad"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "habilidad_activada"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "habilidad": {
+     "$ref": "comun.schema.json#/$defs/id_habilidad"
+    },
+    "pm_gastados": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "objetivo": {
+     "$ref": "comun.schema.json#/$defs/ref_elemento"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "pocion_bebida": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "pocion",
+    "efectos"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "pocion_bebida"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "pocion": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "destinatario": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "efectos": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "objeto_recogido": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "objeto"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "objeto_recogido"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "objeto": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "desde": {
+     "enum": [
+      "suelo",
+      "figura_muerta",
+      "cofre",
+      "carta"
+     ]
+    },
+    "pos": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "carga_cogida": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "carga"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "carga_cogida"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "carga": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "ref": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "pos": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "pieza": {
+     "$ref": "comun.schema.json#/$defs/texto"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "carga_soltada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "carga"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "carga_soltada"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "carga": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "pos": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "motivo": {
+     "enum": [
+      "muerte",
+      "soltada"
+     ]
+    },
+    "pieza": {
+     "$ref": "comun.schema.json#/$defs/texto"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "carga_entregada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "carga"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "carga_entregada"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "carga": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "pieza": {
+     "$ref": "comun.schema.json#/$defs/texto"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "objeto_transferido": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "de",
+    "a",
+    "objeto"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "objeto_transferido"
+    },
+    "de": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "a": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "objeto": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "equipo_cambiado": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "equipo_cambiado"
+    },
+    "figura": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "equipado": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "arma": {
+     "anyOf": [
+      {
+       "$ref": "comun.schema.json#/$defs/id_catalogo"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "ataque_dados": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "defensa_dados": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "carta_robada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "mazo",
+    "carta"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "carta_robada"
+    },
+    "mazo": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "carta": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "carta_devuelta": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "mazo",
+    "carta",
+    "barajado"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "carta_devuelta"
+    },
+    "mazo": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "carta": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "barajado": {
+     "type": "boolean"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "mazo_barajado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "mazo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "mazo_barajado"
+    },
+    "mazo": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "tesoro_encontrado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "hallazgo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "tesoro_encontrado"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "zona": {
+     "$ref": "comun.schema.json#/$defs/id_sala"
+    },
+    "carta": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "hallazgo": {
+     "enum": [
+      "oro",
+      "pocion",
+      "hechizo",
+      "artefacto",
+      "peligro",
+      "vacio",
+      "especial"
+     ]
+    },
+    "oro": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "objeto": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "especial": {
+     "type": "boolean"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "artefacto_identificado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "objeto"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "artefacto_identificado"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "objeto": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "poder": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "peligro_resuelto": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "carta"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "peligro_resuelto"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "carta": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "efectos": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "monstruo_aparece": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "monstruo",
+    "ref",
+    "pos",
+    "motivo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "monstruo_aparece"
+    },
+    "monstruo": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "ref": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "pos": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "junto_a": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "motivo": {
+     "enum": [
+      "errante",
+      "notas",
+      "refuerzo",
+      "trampa"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "figura_sustituta_usada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "ref",
+    "sustituta"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "figura_sustituta_usada"
+    },
+    "ref": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "sustituta": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "pos": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "monstruo_activado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "monstruo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "monstruo_activado"
+    },
+    "monstruo": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "orden": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "objetivo_elegido": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "monstruo",
+    "objetivo",
+    "criterio"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "objetivo_elegido"
+    },
+    "monstruo": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "objetivo": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "criterio": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "monstruo_inactivo": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "monstruo",
+    "motivo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "monstruo_inactivo"
+    },
+    "monstruo": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "motivo": {
+     "enum": [
+      "sin_objetivo",
+      "sin_camino",
+      "inmovil",
+      "hechizo_usado"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "posesiones_reclamadas": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "monstruo",
+    "heroe",
+    "objetos",
+    "eliminadas"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "posesiones_reclamadas"
+    },
+    "monstruo": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "heroe": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "objetos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "eliminadas": {
+     "type": "boolean"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "objetivo_avanzado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "rol",
+    "objetivo",
+    "hecho",
+    "total"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "objetivo_avanzado"
+    },
+    "rol": {
+     "enum": [
+      "principal",
+      "secundario"
+     ]
+    },
+    "id": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "objetivo": {
+     "type": "string",
+     "minLength": 1
+    },
+    "hecho": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "total": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "distancia": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "objetivo_cumplido": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "rol"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "objetivo_cumplido"
+    },
+    "objetivo": {
+     "type": "string",
+     "minLength": 1
+    },
+    "rol": {
+     "enum": [
+      "principal",
+      "secundario"
+     ]
+    },
+    "id": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "heroe_a_salvo": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "heroe",
+    "en"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "heroe_a_salvo"
+    },
+    "heroe": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "en": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "heroe_en_espera": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "heroe"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "heroe_en_espera"
+    },
+    "heroe": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "heroe_entra": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "heroe",
+    "pos"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "heroe_entra"
+    },
+    "heroe": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "pos": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "heroe_sin_sitio": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "heroe"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "heroe_sin_sitio"
+    },
+    "heroe": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "heroe_sale": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "heroe",
+    "cobra"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "heroe_sale"
+    },
+    "heroe": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "cobra": {
+     "type": "boolean"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "mision_terminada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "resultado",
+    "motivo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "mision_terminada"
+    },
+    "resultado": {
+     "enum": [
+      "victoria",
+      "derrota",
+      "abandono"
+     ]
+    },
+    "motivo": {
+     "type": "string",
+     "minLength": 1
+    },
+    "heroes_vivos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_local"
+     }
+    },
+    "heroes_muertos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_local"
+     }
+    },
+    "heroes_salidos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_local"
+     }
+    },
+    "cobran": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_local"
+     }
+    },
+    "sin_recompensa": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_local"
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "recompensa_sugerida": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "recompensa_sugerida"
+    },
+    "oro": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "objetos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "hechizos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "notas": {
+     "type": "string",
+     "minLength": 1
+    },
+    "reparto": {
+     "enum": [
+      "libre",
+      "equitativo"
+     ]
+    },
+    "heroes": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_local"
+     }
+    },
+    "reparto_oro": {
+     "enum": [
+      "cada_uno",
+      "equitativo"
+     ]
+    },
+    "por_heroe": {
+     "type": "object",
+     "propertyNames": {
+      "$ref": "comun.schema.json#/$defs/id_local"
+     },
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "oro_hallado",
+       "oro_recibido",
+       "objetos"
+      ],
+      "properties": {
+       "oro_hallado": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "oro_recibido": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "objetos": {
+        "type": "array",
+        "items": {
+         "$ref": "comun.schema.json#/$defs/id_catalogo"
+        }
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "mision_cerrada": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "mision_cerrada"
+    },
+    "resultado": {
+     "enum": [
+      "victoria",
+      "derrota",
+      "abandono"
+     ]
+    },
+    "recompensa_pendiente": {
+     "type": "boolean"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "personaje_creado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "personaje",
+    "heroe_base"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "personaje_creado"
+    },
+    "personaje": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "heroe_base": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "nombre": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "personaje_ajustado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "campo",
+    "antes",
+    "despues",
+    "delta"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "personaje_ajustado"
+    },
+    "campo": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "antes": {
+     "type": "integer"
+    },
+    "despues": {
+     "type": "integer"
+    },
+    "delta": {
+     "type": "integer"
+    },
+    "recortado": {
+     "type": "boolean"
+    },
+    "motivo": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "oro_cambiado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "antes",
+    "despues",
+    "delta"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "oro_cambiado"
+    },
+    "antes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "despues": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "delta": {
+     "type": "integer"
+    },
+    "motivo": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "compra_realizada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "articulos",
+    "coste"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "compra_realizada"
+    },
+    "articulos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "coste": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "venta_realizada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "articulos",
+    "ingreso"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "venta_realizada"
+    },
+    "articulos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "ingreso": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "mision_anotada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "mision"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "mision_anotada"
+    },
+    "mision": {
+     "type": "string",
+     "minLength": 1
+    },
+    "resultado": {
+     "enum": [
+      "victoria",
+      "derrota",
+      "abandono"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "recompensa_aplicada": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "recompensa_aplicada"
+    },
+    "oro": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "objetos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "hechizos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "recursos_restaurados": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "que"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "recursos_restaurados"
+    },
+    "que": {
+     "enum": [
+      "pc",
+      "pm",
+      "hechizos",
+      "todo"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "personaje_muerto": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "personaje"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "personaje_muerto"
+    },
+    "personaje": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "personaje_borrado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "personaje"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "personaje_borrado"
+    },
+    "personaje": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "historial_borrado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "personaje",
+    "cantidad"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "historial_borrado"
+    },
+    "personaje": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "cantidad": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "personaje_renombrado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "antes",
+    "despues"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "personaje_renombrado"
+    },
+    "antes": {
+     "type": "string",
+     "minLength": 1
+    },
+    "despues": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "personaje_exportado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "personaje",
+    "version",
+    "archivo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "personaje_exportado"
+    },
+    "personaje": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "version": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "archivo": {
+     "type": "object"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "personaje_importado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "personaje",
+    "version_origen",
+    "version_destino",
+    "migrado"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "personaje_importado"
+    },
+    "personaje": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "version_origen": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "version_destino": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "migrado": {
+     "type": "boolean"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+}

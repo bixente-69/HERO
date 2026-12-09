@@ -1,0 +1,1492 @@
+/* A8b */
+/* A8a-r4 */
+/* A8a-r5 */
+/* ==========================================================================
+   07_JUGAR/pantalla/mapa.css
+   Estilo visual del tablero real de HeroQuest (rejilla HTML+CSS Grid,
+   paredes, niebla semitransparente, roca, puertas, figuras y herramientas).
+   Todo bajo [data-jugar="raiz"]. El tablero lleva SIEMPRE su paleta de pergamino.
+   ========================================================================== */
+
+[data-jugar="raiz"] {
+  /* Paleta fija del tablero físico (pergamino) */
+  --m-pergamino: #efe2bd;
+  --m-marco: #8a6038;
+  --m-sala: #f5f0e8;
+  --m-pasillo: #d9cba8;
+  --m-rejilla: #9b8e75;
+  --m-roca: #c49e9e;
+  --m-muro: #6b0d2e;
+  --m-tinta: #4b2418;
+  --m-trampa-ficha: #b8860b;
+
+  /* Bandos de figuras */
+  --m-heroe: #1d4ed8;
+  --m-heroe-fondo: #dbeafe;
+  --m-monstruo: #b91c1c;
+  --m-monstruo-fondo: #fee2e2;
+  --m-aliado: #15803d;
+  --m-aliado-fondo: #dcfce7;
+  --m-anillo-activa: #f59e0b;
+
+  /* Movimiento y selección */
+  --m-alcanzable: #d1fae5;
+  --m-alcanzable-borde: #10b981;
+  --m-elegible: #fef3c7;
+  --m-elegible-borde: #f59e0b;
+
+  /* Herramientas e interfaz del mapa */
+  --m-btn-fondo: #efe2bd;
+  --m-btn-texto: #4b2418;
+  --m-btn-borde: #8a6038;
+}
+
+/* Modo oscuro: SOLO afecta a las herramientas y al panel de detalle exterior;
+   el tablero físico permanece inmutable en su paleta de pergamino */
+@media (prefers-color-scheme: dark) {
+  [data-jugar="raiz"] {
+    --m-btn-fondo: #2d261e;
+    --m-btn-texto: #efe2bd;
+    --m-btn-borde: #a87d54;
+  }
+}
+
+/* 1. Zona y Marco */
+[data-jugar="raiz"] .mapa-zona {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* En pantallas < 720 px: técnica a sangre, ≥ 95 % ancho de ventana sin scroll horizontal */
+@media (max-width: 719px) {
+  [data-jugar="raiz"] .mapa-zona {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    box-sizing: border-box;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  [data-jugar="raiz"] .mapa-marco {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+[data-jugar="raiz"] .mapa-marco {
+  position: relative;
+  width: 100%;
+  height: max(62dvh, 340px);
+  min-height: 340px;
+  background-color: #1c1a24;
+  border: 3px solid var(--m-marco);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+}
+
+@media (min-width: 720px) {
+  [data-jugar="raiz"] .mapa-marco {
+    height: clamp(60dvh, 78dvh, 920px);
+    min-height: 60dvh;
+  }
+}
+
+/* 2. Visor desplazable (fondo oscuro de mesa con degradado radial sutil) */
+[data-jugar="raiz"] .mapa-visor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  touch-action: none;
+  container-type: size;
+  display: flex;
+  box-sizing: border-box;
+  cursor: grab;
+  background-color: #1c1a24;
+  background-image: radial-gradient(circle at 50% 50%, #292534 0%, #1c1a24 80%);
+}
+
+[data-jugar="raiz"] .mapa-visor:active {
+  cursor: grabbing;
+}
+
+/* 3. Rejilla CSS (SOLO la rejilla lleva pergamino, marco con borde #8a6038, esquinas redondeadas y sombra)
+   Centrado exacto con números enteros en CSS con round(down, ..., 1px) sin margin: auto */
+[data-jugar="raiz"] .mapa-rejilla {
+  display: grid;
+  margin-top: round(down, max(0px, calc((100cqh - (var(--celda) * 19 + 8px)) / 2)), 1px);
+  margin-left: round(down, max(0px, calc((100cqw - (var(--celda) * 26 + 8px)) / 2)), 1px);
+  margin-right: 0;
+  margin-bottom: 0;
+  flex-shrink: 0;
+  align-self: flex-start; /* sin esto el visor (flex) estira el pergamino por debajo del tablero en «Ver todo» (arreglo de Claude tras ver la captura) */
+  position: relative;
+  background-color: var(--m-pergamino);
+  border: 4px solid var(--m-marco);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+}
+
+/* 4. Celdas */
+[data-jugar="raiz"] .mapa-celda {
+  position: relative;
+  width: var(--celda);
+  height: var(--celda);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(155, 142, 117, 0.15);
+  background-color: var(--m-pasillo);
+  user-select: none;
+}
+
+[data-jugar="raiz"] .mapa-celda[data-estado="revelada"] {
+  border: 1px solid rgba(155, 142, 117, 0.55);
+}
+
+[data-jugar="raiz"] .mapa-celda[data-estado="oculta"] {
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+[data-jugar="raiz"] .mapa-celda[data-tipo="sala"] {
+  background-color: var(--m-sala);
+}
+
+[data-jugar="raiz"] .mapa-celda[data-tipo="pasillo"] {
+  background-color: var(--m-pasillo);
+}
+
+[data-jugar="raiz"] .mapa-celda[data-estado="roca"] {
+  background-color: var(--m-roca);
+  background-image: repeating-linear-gradient(45deg, rgba(75, 36, 24, 0.12), rgba(75, 36, 24, 0.12) 4px, transparent 4px, transparent 8px);
+  box-shadow: inset 0 0 6px rgba(75, 36, 24, 0.45);
+  border: 1px solid rgba(75, 36, 24, 0.08);
+}
+
+[data-jugar="raiz"] .mapa-celda[data-estado="roca"] .roca-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 0;
+  display: block;
+}
+
+/* Paredes en la celda: pseudo-elemento ::before (z-index 1) */
+[data-jugar="raiz"] .mapa-celda::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 0 solid var(--m-muro);
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] {
+  --m-grosor: round(max(2px, calc(var(--celda) * 0.1)), 1px);
+}
+
+[data-jugar="raiz"] .mapa-celda.muro-n::before { border-top-width: var(--m-grosor); }
+[data-jugar="raiz"] .mapa-celda.muro-e::before { border-right-width: var(--m-grosor); }
+[data-jugar="raiz"] .mapa-celda.muro-s::before { border-bottom-width: var(--m-grosor); }
+[data-jugar="raiz"] .mapa-celda.muro-w::before { border-left-width: var(--m-grosor); }
+
+/* Niebla en la celda: pseudo-elemento ::after (z-index 2, sobre paredes pero bajo elementos)
+   Velo ligero sobre el tablero en las casillas por descubrir */
+[data-jugar="raiz"] .mapa-celda[data-estado="oculta"]::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  z-index: 2;
+  background-color: rgba(30, 38, 66, 0.50);
+}
+
+@keyframes nieblaDespejar {
+  0% {
+    opacity: 1;
+    background-color: rgba(30, 38, 66, 0.50);
+  }
+  100% {
+    opacity: 0;
+    background-color: transparent;
+  }
+}
+
+[data-jugar="raiz"] .mapa-celda[data-nueva="true"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  animation: nieblaDespejar 0.7s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-jugar="raiz"] .mapa-celda[data-nueva="true"]::after {
+    animation: none;
+    display: none;
+  }
+}
+
+/* Casillas alcanzables y elegibles (A8b: borde dorado + coste por encima de la niebla) */
+[data-jugar="raiz"] .mapa-celda[data-alcanzable="true"] {
+  background-color: var(--m-alcanzable) !important;
+  outline: 2px solid #f59e0b !important;
+  outline-offset: -2px;
+  cursor: pointer;
+  z-index: 3;
+  font-weight: bold;
+}
+
+[data-jugar="raiz"] .coste-movimiento {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  font-size: clamp(0.65rem, calc(var(--celda) * 0.35), 0.85rem);
+  font-weight: 800;
+  color: #4b2418;
+  background: #fbbf24;
+  padding: 0 4px;
+  border-radius: 4px;
+  line-height: 1.2;
+  z-index: 5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+/* A8o: casilla alcanzable pegada por un lado a un enemigo (desde ahí se puede atacar sin diagonales) */
+[data-jugar="raiz"] .marca-junto-enemigo {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  font-size: clamp(0.7rem, calc(var(--celda) * 0.4), 1rem);
+  line-height: 1;
+  color: #fff;
+  background: #b91c1c;
+  padding: 1px 3px;
+  border-radius: 4px;
+  z-index: 5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+/* Ruta de movimiento (vista previa) */
+[data-jugar="raiz"] .mapa-celda[data-ruta="true"] {
+  outline: 2px dashed #fbbf24 !important;
+  outline-offset: -2px;
+  z-index: 4;
+}
+
+[data-jugar="raiz"] .mapa-celda[data-ruta="true"]::before {
+  content: attr(data-paso);
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: clamp(14px, calc(var(--celda) * 0.4), 22px);
+  height: clamp(14px, calc(var(--celda) * 0.4), 22px);
+  border-radius: 50%;
+  background: #f59e0b;
+  color: #1c1a24;
+  font-size: clamp(0.6rem, calc(var(--celda) * 0.28), 0.8rem);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+/* Casilla destino de la vista previa */
+[data-jugar="raiz"] .mapa-celda[data-ruta-destino="true"] {
+  outline: 3px solid #f59e0b !important;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 12px rgba(245, 158, 11, 0.6), 0 0 8px rgba(245, 158, 11, 0.8);
+  z-index: 5 !important;
+}
+
+/* Casilla con trampa activa terminal */
+[data-jugar="raiz"] .mapa-celda[data-trampa-terminal="true"] {
+  outline: 3px solid #ef4444 !important;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 14px rgba(239, 68, 68, 0.7), 0 0 10px rgba(239, 68, 68, 0.8) !important;
+}
+
+[data-jugar="raiz"] .mapa-celda[data-elegible="true"],
+[data-jugar="raiz"] .elemento-mapa[data-elegible="true"] {
+  background-color: var(--m-elegible) !important;
+  outline: 3px solid var(--m-elegible-borde);
+  outline-offset: -2px;
+  cursor: pointer;
+  z-index: 6;
+}
+
+/* 5. Elementos de la partida */
+[data-jugar="raiz"] .elemento-mapa {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  z-index: 3;
+}
+
+[data-jugar="raiz"] .elemento-mapa.figura,
+[data-jugar="raiz"] .elemento-mapa.puerta {
+  pointer-events: auto;
+}
+
+[data-jugar="raiz"] .elemento-mapa.escalera,
+[data-jugar="raiz"] .elemento-mapa.trampa,
+[data-jugar="raiz"] .elemento-mapa.bloqueada,
+[data-jugar="raiz"] .elemento-mapa.mueble,
+[data-jugar="raiz"] .elemento-mapa.escalera *,
+[data-jugar="raiz"] .elemento-mapa.trampa *,
+[data-jugar="raiz"] .elemento-mapa.bloqueada *,
+[data-jugar="raiz"] .elemento-mapa.mueble *,
+[data-jugar="raiz"] .elemento-mapa.puerta[data-estado="abierta"],
+[data-jugar="raiz"] .elemento-mapa.puerta[data-estado="abierta"] * {
+  pointer-events: none !important;
+}
+
+/* Puertas (A8b: táctiles con área >= 44 px a lo largo del muro) */
+[data-jugar="raiz"] .elemento-mapa.puerta {
+  z-index: 3;
+  background-color: #8a6038;
+  border: 1px solid var(--m-tinta);
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+  pointer-events: auto;
+}
+
+[data-jugar="raiz"] .elemento-mapa.puerta::before {
+  content: '';
+  position: absolute;
+  pointer-events: auto;
+}
+
+[data-jugar="raiz"] .elemento-mapa.puerta.borde-n::before,
+[data-jugar="raiz"] .elemento-mapa.puerta.borde-s::before {
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(44px, 100%);
+  min-width: 44px;
+}
+
+[data-jugar="raiz"] .elemento-mapa.puerta.borde-w::before,
+[data-jugar="raiz"] .elemento-mapa.puerta.borde-e::before {
+  left: 0;
+  right: 0;
+  width: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  height: max(44px, 100%);
+  min-height: 44px;
+}
+
+[data-jugar="raiz"] .elemento-mapa.puerta.borde-n {
+  align-self: start;
+  justify-self: center;
+  width: calc(var(--celda) * 0.95);
+  height: calc(var(--celda) * 0.475);
+  transform: translateY(-50%);
+}
+
+[data-jugar="raiz"] .elemento-mapa.puerta.borde-s {
+  align-self: end;
+  justify-self: center;
+  width: calc(var(--celda) * 0.95);
+  height: calc(var(--celda) * 0.475);
+  transform: translateY(50%);
+}
+
+[data-jugar="raiz"] .elemento-mapa.puerta.borde-w {
+  align-self: center;
+  justify-self: start;
+  width: calc(var(--celda) * 0.475);
+  height: calc(var(--celda) * 0.95);
+  transform: translateX(-50%);
+}
+
+[data-jugar="raiz"] .elemento-mapa.puerta.borde-e {
+  align-self: center;
+  justify-self: end;
+  width: calc(var(--celda) * 0.475);
+  height: calc(var(--celda) * 0.95);
+  transform: translateX(50%);
+}
+
+/* Puerta abierta */
+[data-jugar="raiz"] .elemento-mapa.puerta[data-estado="abierta"] {
+  background-color: transparent;
+  border-style: dashed;
+}
+
+[data-jugar="raiz"] .elemento-mapa.puerta[data-estado="abierta"].borde-n {
+  transform: translateY(-50%) rotate(90deg);
+}
+
+[data-jugar="raiz"] .elemento-mapa.puerta[data-estado="abierta"].borde-s {
+  transform: translateY(50%) rotate(90deg);
+}
+
+[data-jugar="raiz"] .elemento-mapa.puerta[data-estado="abierta"].borde-w {
+  transform: translateX(-50%) rotate(90deg);
+}
+
+[data-jugar="raiz"] .elemento-mapa.puerta[data-estado="abierta"].borde-e {
+  transform: translateX(50%) rotate(90deg);
+}
+
+[data-jugar="raiz"] .puerta-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 1px 2px rgba(75, 36, 24, 0.4));
+}
+
+/* Escalera */
+[data-jugar="raiz"] .elemento-mapa.escalera {
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+[data-jugar="raiz"] .escalera-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 2px 4px rgba(75, 36, 24, 0.3));
+}
+
+[data-jugar="raiz"] .escalera-icono {
+  font-size: 1.4rem;
+}
+
+/* Muebles */
+[data-jugar="raiz"] .elemento-mapa.mueble {
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+[data-jugar="raiz"] .mueble-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 2px 4px rgba(75, 36, 24, 0.28));
+}
+
+[data-jugar="raiz"] .elemento-mapa.mueble.girado .mueble-img {
+  transform: rotate(90deg);
+}
+
+[data-jugar="raiz"] .mueble-nombre {
+  background: #713f12;
+  color: #fef08a;
+  padding: 2px 4px;
+  font-size: 0.7rem;
+  border-radius: 3px;
+  text-align: center;
+}
+
+/* Trampas */
+[data-jugar="raiz"] .elemento-mapa.trampa {
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+/* Campo misión 3 (30/11/2026): trampa disparada (foso abierto) con una figura encima → distintivo en la esquina, sobre la figura */
+[data-jugar="raiz"] .elemento-mapa.trampa.bajo-figura {
+  width: 46%;
+  height: 46%;
+  align-self: end;
+  justify-self: end;
+  z-index: 5;
+  background: #fff7ed;
+  border: 2px solid #7f1d1d;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+[data-jugar="raiz"] .elemento-mapa.trampa.bajo-figura .trampa-img {
+  width: 100%;
+  height: 100%;
+}
+
+[data-jugar="raiz"] .trampa-img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 1px 3px rgba(75, 36, 24, 0.35));
+}
+
+[data-jugar="raiz"] .trampa-simbolo {
+  color: var(--m-trampa-ficha);
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Bloqueadas no roca */
+[data-jugar="raiz"] .elemento-mapa.bloqueada {
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+[data-jugar="raiz"] .bloqueada-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+[data-jugar="raiz"] .elemento-mapa.bloqueada.girado .bloqueada-img {
+  transform: rotate(90deg);
+}
+
+[data-jugar="raiz"] .bloqueada-nombre {
+  font-size: 0.7rem;
+  color: var(--m-tinta);
+}
+
+/* Figuras: 90% (88-92%), borde grueso de bando, anillo dorado latiente en activa */
+[data-jugar="raiz"] .elemento-mapa.figura {
+  border-radius: 50%;
+  width: 90%;
+  height: 90%;
+  margin: auto;
+  z-index: 4;
+  cursor: pointer;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: max(3px, calc(var(--celda) * 0.08)) solid;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-jugar="raiz"] .elemento-mapa.figura.figura-capsula,
+[data-jugar="raiz"] .elemento-mapa.figura[data-multicasilla="true"] {
+  border-radius: 999px !important;
+}
+
+[data-jugar="raiz"] .elemento-mapa.figura.bando-heroe {
+  border-color: var(--m-heroe);
+  background-color: var(--m-heroe-fondo);
+  color: var(--m-heroe);
+}
+
+[data-jugar="raiz"] .elemento-mapa.figura.bando-monstruo {
+  border-color: var(--m-monstruo);
+  background-color: var(--m-monstruo-fondo);
+  color: var(--m-monstruo);
+}
+
+[data-jugar="raiz"] .elemento-mapa.figura.bando-aliado {
+  border-color: var(--m-aliado);
+  background-color: var(--m-aliado-fondo);
+  color: var(--m-aliado);
+}
+
+@keyframes anilloLatido {
+  0%, 100% {
+    box-shadow: 0 0 0 3px var(--m-anillo-activa), 0 0 8px rgba(245, 158, 11, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 5px #fbbf24, 0 0 16px rgba(251, 191, 36, 0.9);
+  }
+}
+
+[data-jugar="raiz"] .elemento-mapa.figura[data-activa="true"] {
+  animation: anilloLatido 2s infinite ease-in-out;
+  transform: scale(1.08);
+  z-index: 5;
+}
+
+[data-jugar="raiz"] .figura-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+[data-jugar="raiz"] .elemento-mapa.figura.figura-capsula .figura-img,
+[data-jugar="raiz"] .elemento-mapa.figura[data-multicasilla="true"] .figura-img {
+  border-radius: 999px !important;
+}
+
+/* Respaldo de miniatura (A8b: degradado radial, doble aro, brillo con volumen, 1-2 letras proporcionales y sello) */
+[data-jugar="raiz"] .figura-respaldo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 26%, transparent 52%),
+    radial-gradient(circle at 36% 36%, hsl(var(--respaldo-hue, 215), 72%, 34%), hsl(var(--respaldo-hue, 215), 85%, 14%));
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.45),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.5),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.3),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  user-select: none;
+}
+
+[data-jugar="raiz"] .elemento-mapa.figura.figura-capsula .figura-respaldo,
+[data-jugar="raiz"] .elemento-mapa.figura[data-multicasilla="true"] .figura-respaldo {
+  border-radius: 999px !important;
+}
+
+[data-jugar="raiz"] .elemento-mapa.figura.bando-heroe .figura-respaldo,
+[data-jugar="raiz"] .figura-respaldo.bando-heroe {
+  background:
+    radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 26%, transparent 52%),
+    radial-gradient(circle at 36% 36%, hsl(var(--respaldo-hue, 215), 72%, 34%), hsl(var(--respaldo-hue, 215), 85%, 14%));
+}
+
+[data-jugar="raiz"] .elemento-mapa.figura.bando-monstruo .figura-respaldo,
+[data-jugar="raiz"] .figura-respaldo.bando-monstruo {
+  background:
+    radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 26%, transparent 52%),
+    radial-gradient(circle at 36% 36%, hsl(var(--respaldo-hue, 0), 72%, 34%), hsl(var(--respaldo-hue, 0), 85%, 14%));
+}
+
+[data-jugar="raiz"] .elemento-mapa.figura.bando-aliado .figura-respaldo,
+[data-jugar="raiz"] .figura-respaldo.bando-aliado {
+  background:
+    radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 26%, transparent 52%),
+    radial-gradient(circle at 36% 36%, hsl(var(--respaldo-hue, 130), 72%, 30%), hsl(var(--respaldo-hue, 130), 85%, 13%));
+}
+
+[data-jugar="raiz"] .respaldo-letras {
+  font-size: calc(var(--celda, 48px) * 0.36);
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.9);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  max-width: 70%;
+  max-height: 70%;
+  z-index: 2;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] .respaldo-letras[data-letras="1"],
+[data-jugar="raiz"] .respaldo-letras.letras-1,
+[data-jugar="raiz"] .figura-respaldo[data-letras="1"] .respaldo-letras {
+  font-size: calc(var(--celda, 48px) * 0.44);
+}
+
+[data-jugar="raiz"] .respaldo-sello {
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  font-size: calc(var(--celda, 48px) * 0.2);
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
+  opacity: 0.85;
+  z-index: 2;
+  pointer-events: none;
+}
+
+[data-jugar="raiz"] .ficha-inicial {
+  font-size: clamp(0.7rem, calc(var(--celda) * 0.45), 1.3rem);
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* En casillas pequeñas (< 24 px) sin etiqueta de texto */
+[data-jugar="raiz"] .ficha-etiqueta {
+  font-size: clamp(0px, calc((var(--celda) - 23.5px) * 100), 0.62rem);
+  font-weight: 600;
+  line-height: 1;
+  margin-top: 1px;
+  overflow: hidden;
+  max-width: 90%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Etiqueta de figura con respaldo: pequeña pastilla oscura semitransparente que cabalga sobre el borde inferior */
+[data-jugar="raiz"] .elemento-mapa.figura[data-miniatura="respaldo"] .ficha-etiqueta,
+[data-jugar="raiz"] .elemento-mapa.figura:has(.figura-respaldo) .ficha-etiqueta {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(18, 16, 24, 0.82);
+  color: #ffffff;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  font-size: max(9px, calc(var(--celda, 48px) * 0.2));
+  font-weight: 600;
+  line-height: 1.1;
+  max-width: 90%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+[data-jugar="raiz"] .mapa-rejilla[data-celda="todo"] .ficha-etiqueta,
+[data-jugar="raiz"] .mapa-rejilla.celda-pequena .ficha-etiqueta {
+  display: none !important;
+}
+
+/* 6. Barra de herramientas vertical compacta pegada al borde derecho y centrada en vertical */
+[data-jugar="raiz"] .mapa-herramientas {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 10;
+  background: rgba(20, 18, 30, 0.55);
+  backdrop-filter: blur(6px);
+  padding: 5px;
+  border-radius: 26px;
+  border: 1px solid rgba(138, 96, 56, 0.5);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] .mapa-herramientas button[aria-pressed="true"] {
+  background: rgba(138, 96, 56, 0.95);
+  border-color: #fbbf24;
+  color: #ffffff;
+}
+
+[data-jugar="raiz"] .mapa-herramientas button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 44px;
+  max-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(239, 226, 189, 0.35);
+  background: rgba(45, 38, 30, 0.88);
+  color: #efe2bd;
+  font-size: 1.15rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+  line-height: 1;
+  box-sizing: border-box;
+  position: relative;
+}
+
+[data-jugar="raiz"] .mapa-herramientas button::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  pointer-events: auto;
+}
+
+[data-jugar="raiz"] .mapa-herramientas button:hover {
+  background: rgba(75, 36, 24, 0.95);
+  border-color: #efe2bd;
+  transform: scale(1.05);
+}
+
+[data-jugar="raiz"] .mapa-herramientas button:active {
+  transform: scale(0.95);
+}
+
+/* En móvil (< 720 px): objetivos táctiles reales de 44×44 px. */
+@media (max-width: 719px) {
+  [data-jugar="raiz"] .mapa-herramientas {
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    gap: 3px;
+    padding: 3px;
+    background: rgba(20, 18, 30, 0.55);
+    border-radius: 20px;
+  }
+
+  [data-jugar="raiz"] .mapa-herramientas button {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    max-width: 44px !important;
+    max-height: 44px !important;
+    font-size: 0.95rem;
+  }
+
+  [data-jugar="raiz"] .mapa-herramientas button::before {
+    inset: 0;
+  }
+}
+
+/* 7. Chip de movimiento (A8b: dentro de .mapa-marco, arriba a la izquierda) */
+[data-jugar="raiz"] .mapa-chip-movimiento {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(28, 26, 36, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(138, 96, 56, 0.7);
+  border-radius: 24px;
+  padding: 4px 10px;
+  color: #efe2bd;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  font-size: 0.8rem;
+  font-weight: 600;
+  user-select: none;
+  max-width: calc(100% - 64px);
+  max-height: 56px;
+  box-sizing: border-box;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+[data-jugar="raiz"] .chip-movimiento-texto {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+[data-jugar="raiz"] .chip-aviso-trampa {
+  background: #991b1b;
+  color: #fee2e2;
+  padding: 1px 5px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  white-space: nowrap;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-jugar="raiz"] .mapa-chip-movimiento button {
+  min-height: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fbbf24;
+  background: #8a6038;
+  color: #ffffff;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] .mapa-chip-movimiento button[data-accion="salir-mover"] {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(45, 38, 30, 0.88);
+  border: 1px solid rgba(239, 226, 189, 0.4);
+  color: #efe2bd;
+  font-size: 1.1rem;
+  line-height: 1;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+/* 7.1 Zona de detalle de figura flotante DENTRO de .mapa-marco (A8b) */
+[data-jugar="raiz"] .mapa-marco .mapa-detalle {
+  position: absolute;
+  bottom: 12px;
+  left: 8px;
+  right: 64px;
+  width: auto;
+  max-width: calc(100% - 72px);
+  max-height: 48%;
+  overflow-y: auto;
+  z-index: 20;
+  background: rgba(28, 26, 36, 0.95);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--m-marco);
+  border-radius: 12px;
+  padding: 12px;
+  color: #efe2bd;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.7);
+  box-sizing: border-box;
+}
+
+@media (min-width: 720px) {
+  [data-jugar="raiz"] .mapa-marco .mapa-detalle {
+    left: 12px;
+    right: auto;
+    width: min(440px, calc(100% - 84px));
+    max-width: min(440px, calc(100% - 84px));
+  }
+}
+
+[data-jugar="raiz"] .mapa-marco .detalle-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+[data-jugar="raiz"] .mapa-marco .detalle-miniatura {
+  --celda: 56px;
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  border: 2px solid var(--m-marco);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+[data-jugar="raiz"] .mapa-marco .detalle-miniatura-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-jugar="raiz"] .mapa-marco .detalle-info {
+  flex: 1;
+  min-width: 0;
+}
+
+[data-jugar="raiz"] .mapa-marco .detalle-info h4 {
+  margin: 0 0 2px 0;
+  color: #f59e0b;
+  font-size: 1rem;
+}
+
+[data-jugar="raiz"] .mapa-marco .detalle-bando {
+  margin: 0 0 4px 0;
+  font-size: 0.8rem;
+  color: #efe2bd;
+}
+
+[data-jugar="raiz"] .mapa-marco .detalle-stats,
+[data-jugar="raiz"] .detalle-stats {
+  margin: 4px 0 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-jugar="raiz"] .mapa-marco .detalle-stat-chip,
+[data-jugar="raiz"] .detalle-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #efe2bd;
+  background: rgba(45, 38, 30, 0.85);
+  border: 1px solid rgba(138, 96, 56, 0.6);
+  border-radius: 6px;
+  padding: 2px 7px;
+  line-height: 1.2;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+[data-jugar="raiz"] .mapa-marco .detalle-cerrar {
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  color: #efe2bd;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+[data-jugar="raiz"] .mapa-marco .detalle-carta-contenedor {
+  margin-top: 10px;
+  text-align: center;
+}
+
+[data-jugar="raiz"] .mapa-marco .detalle-carta-img {
+  max-width: 100%;
+  max-height: 180px;
+  border-radius: 8px;
+  object-fit: contain;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+[data-jugar="raiz"] .mapa-marco .sin-carta-aviso {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-top: 8px;
+  text-align: center;
+}
+
+[data-jugar="raiz"] .mapa-detalle {
+  padding: 1rem;
+  background-color: var(--j-tarjeta, #ffffff);
+  border: 1px solid var(--j-borde, #d1d5db);
+  border-radius: 10px;
+}
+
+/* 8. Panel de leyenda flotante desplegable */
+[data-jugar="raiz"] .mapa-leyenda {
+  position: absolute;
+  top: 12px;
+  right: 64px;
+  max-width: min(280px, calc(100% - 76px));
+  max-height: 60%;
+  overflow-y: auto;
+  z-index: 15;
+  background: rgba(28, 26, 36, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(138, 96, 56, 0.7);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  padding: 8px 12px;
+  color: #efe2bd;
+  box-sizing: border-box;
+}
+
+@media (max-width: 719px) {
+  [data-jugar="raiz"] .mapa-leyenda {
+    right: 52px;
+    max-width: min(280px, calc(100% - 60px));
+  }
+}
+
+[data-jugar="raiz"] .mapa-leyenda[hidden] {
+  display: none !important;
+}
+
+[data-jugar="raiz"] .mapa-leyenda-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(138, 96, 56, 0.4);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+[data-jugar="raiz"] .mapa-leyenda-titulo {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #efe2bd;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+[data-jugar="raiz"] .mapa-leyenda-cerrar {
+  background: transparent;
+  border: none;
+  color: #efe2bd;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+  min-width: 24px;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-jugar="raiz"] .mapa-leyenda-cerrar:hover {
+  color: #fbbf24;
+}
+
+[data-jugar="raiz"] .mapa-leyenda-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+[data-jugar="raiz"] .mapa-leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #efe2bd;
+}
+
+[data-jugar="raiz"] .leyenda-icono {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+[data-jugar="raiz"] .leyenda-muestra {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  border: 1px solid rgba(239, 226, 189, 0.4);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] .leyenda-muestra.muestra-sala {
+  background-color: var(--m-sala);
+}
+
+[data-jugar="raiz"] .leyenda-muestra.muestra-pasillo {
+  background-color: var(--m-pasillo);
+}
+
+[data-jugar="raiz"] .leyenda-muestra.muestra-roca {
+  background-color: var(--m-roca);
+}
+
+[data-jugar="raiz"] .leyenda-muestra.muestra-niebla {
+  background-color: rgba(14, 13, 22, 0.94);
+}
+
+[data-jugar="raiz"] .leyenda-muestra.muestra-vision-por-descubrir,
+.muestra-vision-por-descubrir {
+  background-color: var(--m-sala);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(239, 226, 189, 0.4);
+}
+
+[data-jugar="raiz"] .leyenda-muestra.muestra-vision-por-descubrir::after,
+.muestra-vision-por-descubrir::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(30, 38, 66, 0.50);
+  pointer-events: none;
+}
+
+[data-jugar="raiz"] .leyenda-muestra.muestra-vision-descubierto,
+.muestra-vision-descubierto {
+  background-color: var(--m-sala);
+  border: 1px solid rgba(239, 226, 189, 0.85);
+}
+
+[data-jugar="raiz"] .leyenda-muestra.muestra-heroe {
+  border-radius: 50%;
+  border: 2px solid var(--m-heroe);
+  background-color: var(--m-heroe-fondo);
+}
+
+[data-jugar="raiz"] .leyenda-muestra.muestra-monstruo {
+  border-radius: 50%;
+  border: 2px solid var(--m-monstruo);
+  background-color: var(--m-monstruo-fondo);
+}
+
+[data-jugar="raiz"] .leyenda-muestra.muestra-aliado {
+  border-radius: 50%;
+  border: 2px solid var(--m-aliado);
+  background-color: var(--m-aliado-fondo);
+}
+
+[data-jugar="raiz"] .leyenda-texto {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   PANTALLA COMPLETA (A8a-r5)
+   El marco pasa a ocupar TODA la ventana por encima de navegación y avisos.
+   ========================================================================== */
+[data-jugar="raiz"] .mapa-marco[data-pantalla-completa="true"],
+[data-jugar="raiz"] .mapa-marco.pantalla-completa {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: 100vw !important;
+  max-height: 100dvh !important;
+  min-width: 100vw !important;
+  min-height: 100dvh !important;
+  border-radius: 0 !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 99999 !important;
+  box-shadow: none !important;
+}
+
+[data-jugar="raiz"][data-pantalla-completa="true"],
+[data-jugar="raiz"]:has(.mapa-marco.pantalla-completa),
+[data-jugar="raiz"]:has(.mapa-marco[data-pantalla-completa="true"]) {
+  transform: none !important;
+  filter: none !important;
+  contain: none !important;
+  perspective: none !important;
+  will-change: auto !important;
+}
+
+[data-jugar="raiz"] [data-zona="mapa"][data-pantalla-completa="true"],
+[data-jugar="raiz"] [data-zona="mapa"]:has(.mapa-marco.pantalla-completa),
+[data-jugar="raiz"] [data-zona="mapa"]:has(.mapa-marco[data-pantalla-completa="true"]),
+[data-jugar="raiz"] .mapa-zona[data-pantalla-completa="true"],
+[data-jugar="raiz"] .mapa-zona:has(.mapa-marco.pantalla-completa),
+[data-jugar="raiz"] .mapa-zona:has(.mapa-marco[data-pantalla-completa="true"]) {
+  position: static !important;
+  transform: none !important;
+  filter: none !important;
+  contain: none !important;
+  perspective: none !important;
+  will-change: auto !important;
+}
+
+/* En pantalla completa el visor se desplaza con arrastre, rueda (zoom) y botones: sin barras de desplazamiento visibles, como hQuestMaster (Claude, tras ver la captura). */
+[data-jugar="raiz"] .mapa-marco[data-pantalla-completa="true"] .mapa-visor,
+[data-jugar="raiz"] .mapa-marco.pantalla-completa .mapa-visor {
+  scrollbar-width: none;
+}
+[data-jugar="raiz"] .mapa-marco[data-pantalla-completa="true"] .mapa-visor::-webkit-scrollbar,
+[data-jugar="raiz"] .mapa-marco.pantalla-completa .mapa-visor::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   A3f · P2: Marcado de objetivos y casillas de ataque sobre el mapa
+   ========================================================================== */
+
+/* Objetivo cuerpo a cuerpo (rojo) */
+[data-jugar="raiz"] .figura[data-marcado="rojo"],
+[data-jugar="raiz"] .figura.objetivo-rojo {
+  box-shadow: 0 0 0 3px #dc2626, 0 0 12px rgba(220, 38, 38, 0.6) !important;
+  cursor: pointer !important;
+}
+
+/* Objetivo diagonal (naranja con flecha) */
+[data-jugar="raiz"] .figura[data-marcado="naranja"],
+[data-jugar="raiz"] .figura.objetivo-naranja {
+  box-shadow: 0 0 0 3px #ea580c, 0 0 12px rgba(234, 88, 12, 0.6) !important;
+  cursor: pointer !important;
+}
+
+[data-jugar="raiz"] .indicador-flecha {
+  position: absolute !important;
+  top: -6px !important;
+  right: -6px !important;
+  background-color: #ea580c !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: bold !important;
+  width: 18px !important;
+  height: 18px !important;
+  line-height: 18px !important;
+  text-align: center !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Objetivo a distancia (rayo) */
+[data-jugar="raiz"] .figura[data-marcado="rayo"],
+[data-jugar="raiz"] .figura.objetivo-distancia {
+  box-shadow: 0 0 0 3px #ca8a04, 0 0 12px rgba(202, 138, 4, 0.6) !important;
+  cursor: pointer !important;
+}
+
+[data-jugar="raiz"] .indicador-rayo {
+  position: absolute !important;
+  top: -6px !important;
+  right: -6px !important;
+  background-color: #ca8a04 !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: bold !important;
+  width: 18px !important;
+  height: 18px !important;
+  line-height: 18px !important;
+  text-align: center !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Camino del rayo sobre las casillas */
+[data-jugar="raiz"] .mapa-celda[data-rayo="true"],
+[data-jugar="raiz"] .mapa-celda.camino-rayo {
+  background-color: rgba(254, 240, 138, 0.35) !important;
+  box-shadow: inset 0 0 0 1px rgba(202, 138, 4, 0.5) !important;
+}
+
+/* Figura no elegible / atenuada */
+[data-jugar="raiz"] .figura[data-atenuado="true"],
+[data-jugar="raiz"] .figura.objetivo-atenuado {
+  opacity: 0.45 !important;
+  filter: grayscale(0.5) !important;
+  cursor: not-allowed !important;
+}
+
+[data-jugar="raiz"] .motivo-ataque {
+  display: none !important;
+}
+
+/* Contenedor del mapa enfocado (A3f · P2 R2) */
+[data-jugar="raiz"] [data-zona="mapa"][data-mapa-enfocado="true"] {
+  outline: none;
+}
+
+/* Figura seleccionada como objetivo de ataque en el mapa (latido activo) */
+@keyframes objetivoSeleccionadoLatido {
+  0%, 100% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 4px #dc2626, 0 0 16px rgba(220, 38, 38, 0.85) !important;
+  }
+  50% {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 6px #ef4444, 0 0 24px rgba(239, 68, 68, 1) !important;
+  }
+}
+
+[data-jugar="raiz"] .figura[data-seleccionado="true"],
+[data-jugar="raiz"] .figura.seleccionado {
+  animation: objetivoSeleccionadoLatido 1.2s infinite ease-in-out !important;
+  z-index: 10 !important;
+}
+
+/* A3g: objetivos de hechizos y habilidades sobre aliados (curar…): aro verde, y latido verde al elegirlo */
+[data-jugar="raiz"] .figura[data-marcado="verde"],
+[data-jugar="raiz"] .figura.objetivo-verde {
+  box-shadow: 0 0 0 3px #16a34a, 0 0 12px rgba(22, 163, 74, 0.6) !important;
+  cursor: pointer !important;
+}
+
+@keyframes objetivoVerdeLatido {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 3px #16a34a, 0 0 12px rgba(22, 163, 74, 0.6);
+  }
+  50% {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 6px #22c55e, 0 0 24px rgba(34, 197, 94, 1);
+  }
+}
+
+[data-jugar="raiz"] .figura[data-marcado="verde"][data-seleccionado="true"] {
+  animation: objetivoVerdeLatido 1.2s infinite ease-in-out !important;
+}
+
+/* ==========================================================================
+   Aviso de movimiento no alcanzable (A8m-E5 · H30)
+   Pegado al mapa dentro del marco, claro y legible sobre fondo oscuro.
+   ========================================================================== */
+[data-jugar="raiz"] .mapa-aviso-mover {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: auto;
+  max-width: min(360px, calc(100% - 76px));
+  z-index: 20;
+  background: rgba(30, 24, 22, 0.95);
+  color: #fef3c7;
+  border: 1.5px solid #d97706;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  pointer-events: auto;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] .mapa-aviso-mover[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   A3g · visión
+   ========================================================================== */
+
+[data-jugar="raiz"] .mapa-celda[data-camino-elegido="true"] {
+  background-color: rgba(250, 204, 21, 0.65) !important;
+  box-shadow: inset 0 0 0 2px #ca8a04 !important;
+  z-index: 4 !important;
+}
+
+
+
+/* Campo misión 4 (01/12/2026): héroe que lleva un arcón: el arcón en la esquina de su ficha */
+.figura.con-carga { position: relative; }
+.figura .figura-carga {
+  position: absolute; right: -8%; bottom: -8%; width: 52%; height: 52%;
+  display: flex; align-items: center; justify-content: center;
+  background: #f3e6c8; border: 2px solid #7a4a12; border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.5); z-index: 6; pointer-events: none;
+  font-size: .8em; color: #7a4a12;
+}
+.figura .figura-carga img { width: 100%; height: 100%; object-fit: contain; }
+.puerta-mision { z-index:12; align-self:center; justify-self:center; padding:2px 4px; max-width:100%; overflow:hidden; color:#fff5cb; background:#17100a; border:2px solid #d5a846; border-radius:3px; font:800 7px/1 system-ui,sans-serif; letter-spacing:.04em; box-shadow:0 0 8px rgba(255,173,48,.75); pointer-events:none; }
+.puerta-mision-salida { color:#dfffe4; border-color:#70c77b; box-shadow:0 0 8px rgba(80,210,100,.65); }
+.peligro-rodante { z-index:13; align-self:center; justify-self:center; width:86%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 32% 28%,#d8d0c4,#7a7068 45%,#2e2823 80%); border:2px solid #ff9d2e; box-shadow:0 0 10px rgba(255,140,30,.85); pointer-events:none; }

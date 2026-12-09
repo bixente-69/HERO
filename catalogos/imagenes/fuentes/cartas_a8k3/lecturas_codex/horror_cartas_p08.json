@@ -1,0 +1,122 @@
+{
+  "hoja": "horror_cartas_p08.jpg",
+  "cartas": [
+    {
+      "recorte": "horror_cartas_p08_f1c1",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "horror_cartas_p08_f1c2",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "horror_cartas_p08_f1c3",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Bárbara",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres la Bárbara. La guerrera más formidable de todos. Pero ten cuidado con la magia, porque tu espada no te defenderá contra ella.",
+      "dudas": null
+    },
+    {
+      "recorte": "horror_cartas_p08_f2c1",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "horror_cartas_p08_f2c2",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "horror_cartas_p08_f2c3",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "horror_cartas_p08_f3c1",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "horror_cartas_p08_f3c2",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "horror_cartas_p08_f3c3",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    }
+  ]
+}

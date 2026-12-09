@@ -1,0 +1,247 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 6,
+  "ficha": "luna_06",
+  "historia_id": "luna_m06_los_tuneles_de_la_cuadrilla_secreta",
+  "titulo": "Los Túneles de la Cuadrilla Secreta",
+  "lugar": "Túneles del Velo del Cuervo",
+  "rol": "introduccion",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Explorar los recintos antiguos y alcanzar la escalera que conduce al templo.",
+    "donde": "D2"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "G19",
+    "borde": "S"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "espectro",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "Ithraeon revela por fin su nombre y conduce al grupo hasta pasadizos que custodian reliquias lunares.",
+    "pergamino": "Buscad una entrada olvidada al Templo de la Luna. Los agentes del Terror ya ocupan estos túneles.",
+    "notas": {
+      "A": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "B": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "C": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "D": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "E": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "F": "Consulta el momento o la regla especial correspondiente a la zona F; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "G": "Consulta el momento o la regla especial correspondiente a la zona G; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "reglas_especiales": "Ithraeon entrega un Amuleto Lunar. La escalera es la meta y varias cámaras exigen observar pistas o atravesar piedra.",
+    "cierre": "Los héroes alcanzan la escalera con nuevas reliquias y el camino al templo ante ellos."
+  },
+  "resumen": "Exploración de túneles secretos, invocadores, trampas y reliquias únicas.",
+  "pendientes": [
+    "La pista opcional de Ithraeon cuesta reputación; pagos y pistas no se automatizan.",
+    "La invocación requiere al menos dos sectarios y se repite al inicio de cada turno enemigo; el efecto solo comprueba uno, por lo que la mesa debe cancelar si queda menos de dos.",
+    "Los cofres B y E tienen trampas o un pergamino sin id específico; se resuelve y anota en mesa.",
+    "En C, buscar puertas secretas revela la pista del retrato; se narra en mesa.",
+    "La cámara D exige A través de la Roca y su salida secreta mueve una estatua y conecta trampillas; el acceso y montaje se resuelven en mesa.",
+    "Los esqueletos de G pueden usar Fuego de la Ira una vez; el motor no cambia conjuros por monstruo."
+  ],
+  "fuente": {
+    "pdf": "11.1 - Luna Del Terror - Libro de Misiones.pdf",
+    "paginas": "25"
+  },
+  "imagenes": {
+    "entrada": "escena.luna.m06",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m06_amuleto",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "G19"
+        ]
+      },
+      "repite": false,
+      "titulo": "El don de Ithraeon",
+      "texto": "Ithraeon deposita un Amuleto Lunar en manos del grupo. Su brillo parece señalar los muros.",
+      "mesa": null,
+      "imagen": "escena.luna.ithraeon",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "amuletos_lunares"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_invocacion",
+      "cuando": {
+        "tipo": "turno_zargon",
+        "desde_ronda": 1,
+        "si_vivo": "K14"
+      },
+      "repite": false,
+      "titulo": "El círculo responde",
+      "texto": "Los sectarios elevan sus voces y dos siluetas espectrales atraviesan el suelo.",
+      "mesa": "Solo ocurre si continúan al menos dos sectarios en la sala; si queda uno, ignorad este momento.",
+      "imagen": "escena.luna.sectarios",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "espectro",
+          "cantidad": 2,
+          "en": "K15",
+          "tope": 2
+        }
+      ]
+    },
+    {
+      "id": "m06_cofre_b",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Reliquias protegidas",
+      "texto": "La flecha de la estatua guarda un escudo y otro Amuleto Lunar.",
+      "mesa": "Si la trampa no fue detectada y desactivada, el héroe que abre sufre 3 puntos de daño.",
+      "imagen": "escena.luna.amuleto",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "escudo",
+            "amuletos_lunares"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_camara_d",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "F15"
+        ]
+      },
+      "repite": false,
+      "titulo": "Tras la piedra",
+      "texto": "La bendición lunar reduce a polvo a la momia y revela una estatua cubierta por un manto oscuro.",
+      "mesa": "Solo se accede usando A través de la Roca. Si quien entra porta un Amuleto Lunar, retira la momia.",
+      "imagen": "escena.luna.amuleto",
+      "efectos": []
+    },
+    {
+      "id": "m06_manto",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "F15"
+        ]
+      },
+      "repite": false,
+      "titulo": "Manto de las Sombras",
+      "texto": "El tejido negro cae de la estatua sin una mota de polvo.",
+      "mesa": "Esta cámara secreta solo se alcanza con el hechizo A través de la Roca.",
+      "imagen": "escena.luna.cofre",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "manto_sombras"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_cofre_e",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "D6"
+        ]
+      },
+      "repite": false,
+      "titulo": "Reserva del círculo",
+      "texto": "El cofre guarda oro y un escrito mágico para atravesar la piedra.",
+      "mesa": "Anota también el pergamino que permite atravesar una pared rocosa.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 500,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m06_garra",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G7"
+        ]
+      },
+      "repite": false,
+      "titulo": "La Garra de Cuervo",
+      "texto": "Una daga legendaria reposa sobre la tumba, envuelta en seda.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "garra_cuervo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_espectros_g",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G7"
+        ]
+      },
+      "repite": false,
+      "titulo": "Guardianes de la Garra",
+      "texto": "Al levantar la daga, dos espectros brotan junto a la tumba.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": [
+        {
+          "tipo": "refuerzos",
+          "kind": "espectro",
+          "cantidad": 2,
+          "en": "G7",
+          "tope": 2
+        }
+      ]
+    }
+  ]
+}

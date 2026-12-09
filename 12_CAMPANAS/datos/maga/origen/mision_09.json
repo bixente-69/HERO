@@ -1,0 +1,972 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_09",
+ "titulo": "La Guarida de Sinestra",
+ "orden": 9,
+ "de": 10,
+ "campana_id": "maga",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8009,
+  "jefe": "sinestra",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 09",
+   "enemigos": [
+    "abominacion",
+    "arquero_elfico",
+    "esqueleto",
+    "goblin",
+    "guerrero_elfico",
+    "guerrero_terror",
+    "lobo_gigante",
+    "ogro",
+    "orco",
+    "sinestra",
+    "zombi"
+   ],
+   "jefes": [
+    "sinestra"
+   ],
+   "pnj": [],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero"
+   ],
+   "trampas": [
+    "bloque",
+    "foso",
+    "lanza",
+    "trampa_monstruo_errante",
+    "trampa_trampillas"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 17,
+    "max": 17
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 6
+    },
+    {
+     "id": "arquero_elfico",
+     "cantidad": 6
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 8
+    },
+    {
+     "id": "goblin",
+     "cantidad": 10
+    },
+    {
+     "id": "guerrero_elfico",
+     "cantidad": 3
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 7
+    },
+    {
+     "id": "lobo_gigante",
+     "cantidad": 4
+    },
+    {
+     "id": "ogro",
+     "cantidad": 5
+    },
+    {
+     "id": "orco",
+     "cantidad": 8
+    },
+    {
+     "id": "sinestra",
+     "cantidad": 1
+    },
+    {
+     "id": "zombi",
+     "cantidad": 5
+    }
+   ],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": null
+  },
+  "expansion": "maga_del_espejo"
+ },
+ "quest": {
+  "id": "mision_09",
+  "title": "La Guarida de Sinestra",
+  "rock": [
+   "A1:J1",
+   "A2:L7",
+   "A8:J8",
+   "L8:M8",
+   "A9:K9",
+   "N9:P9",
+   "A10:J10",
+   "P10",
+   "A11:K11",
+   "N11:P11",
+   "A12:J12",
+   "L12:M12",
+   "A13:L18",
+   "A19:K19"
+  ],
+  "doors": [
+   {
+    "at": "R5",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "V8",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "V15",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "V5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "T10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V17",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "X2",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "estante_armas",
+    "at": "R2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "O3",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "L9",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "W11",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "mesa",
+    "at": "Q14",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "W15",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "X16"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "Q8"
+   },
+   {
+    "kind": "lanza",
+    "at": "Q9"
+   },
+   {
+    "kind": "foso",
+    "at": "Q10"
+   },
+   {
+    "kind": "lanza",
+    "at": "R10"
+   },
+   {
+    "kind": "lanza",
+    "at": "Q11"
+   },
+   {
+    "kind": "foso",
+    "at": "S11"
+   },
+   {
+    "kind": "bloque",
+    "at": "U11"
+   },
+   {
+    "kind": "lanza",
+    "at": "Q12"
+   },
+   {
+    "kind": "bloque",
+    "at": "T12"
+   },
+   {
+    "kind": "bloque",
+    "at": "S13"
+   },
+   {
+    "kind": "lanza",
+    "at": "V16"
+   },
+   {
+    "kind": "foso",
+    "at": "W16"
+   },
+   {
+    "kind": "foso",
+    "at": "V17"
+   },
+   {
+    "kind": "bloque",
+    "at": "W17"
+   },
+   {
+    "kind": "bloque",
+    "at": "X17"
+   },
+   {
+    "kind": "trampa_monstruo_errante",
+    "at": "Z19"
+   },
+   {
+    "kind": "trampa_trampillas",
+    "at": "S16"
+   }
+  ],
+  "blocked": [
+   "K1",
+   "V10",
+   "L19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M7",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M13",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "ogro",
+    "at": "X1"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "Q2",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "kind": "orco",
+    "at": "P3"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "S3"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "U3"
+   },
+   {
+    "kind": "abominacion",
+    "at": "V3"
+   },
+   {
+    "kind": "orco",
+    "at": "P4"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "S4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "V4"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "W4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "X4"
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "M5"
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "N5"
+   },
+   {
+    "kind": "orco",
+    "at": "P5"
+   },
+   {
+    "kind": "abominacion",
+    "at": "S5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "W5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Y5"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "P6",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "T6"
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "R7"
+   },
+   {
+    "kind": "ogro",
+    "at": "U7"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "W7"
+   },
+   {
+    "kind": "zombi",
+    "at": "X7"
+   },
+   {
+    "kind": "zombi",
+    "at": "Y7"
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "K8"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "N8",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "S8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "W8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Y8"
+   },
+   {
+    "kind": "goblin",
+    "at": "T9"
+   },
+   {
+    "kind": "ogro",
+    "at": "O10"
+   },
+   {
+    "kind": "zombi",
+    "at": "W10"
+   },
+   {
+    "kind": "zombi",
+    "at": "X10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Y10"
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "K12"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "N12",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "goblin",
+    "at": "S12"
+   },
+   {
+    "kind": "abominacion",
+    "at": "U12"
+   },
+   {
+    "kind": "goblin",
+    "at": "T13"
+   },
+   {
+    "kind": "orco",
+    "at": "V13"
+   },
+   {
+    "kind": "orco",
+    "at": "W13"
+   },
+   {
+    "kind": "orco",
+    "at": "X13"
+   },
+   {
+    "kind": "orco",
+    "at": "P14"
+   },
+   {
+    "kind": "zombi",
+    "at": "M15"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "N15"
+   },
+   {
+    "kind": "ogro",
+    "at": "P15"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "T15"
+   },
+   {
+    "kind": "abominacion",
+    "at": "M16"
+   },
+   {
+    "kind": "orco",
+    "at": "O16"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "T16"
+   },
+   {
+    "kind": "goblin",
+    "at": "Y16"
+   },
+   {
+    "kind": "abominacion",
+    "at": "M17"
+   },
+   {
+    "kind": "abominacion",
+    "at": "N17"
+   },
+   {
+    "kind": "ogro",
+    "at": "R17"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "T17"
+   },
+   {
+    "kind": "goblin",
+    "at": "Y17"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "T18"
+   },
+   {
+    "kind": "goblin",
+    "at": "V18"
+   },
+   {
+    "kind": "goblin",
+    "at": "W18"
+   },
+   {
+    "kind": "goblin",
+    "at": "P19"
+   },
+   {
+    "kind": "goblin",
+    "at": "Q19"
+   },
+   {
+    "kind": "goblin",
+    "at": "R19"
+   },
+   {
+    "kind": "sinestra",
+    "at": "K10"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "B",
+    "at": "O2"
+   },
+   {
+    "letter": "A",
+    "at": "U2"
+   },
+   {
+    "letter": "F",
+    "at": "N10"
+   },
+   {
+    "letter": "C",
+    "at": "V11"
+   },
+   {
+    "letter": "E",
+    "at": "S15"
+   },
+   {
+    "letter": "D",
+    "at": "V15"
+   }
+  ],
+  "texts": [
+   {
+    "text": "MIR",
+    "at": "P2"
+   },
+   {
+    "text": "SIN",
+    "at": "K10"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Consigue la Llave de Cobre, enfréntate a Sinestra en su Sanctasanctórum y cruza el gran espejo mágico con el Lunarium (o la trampilla de la sala E) hacia el Reino del Reflejo.",
+   "donde": "P2"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "X2"
+  },
+  "zonas": [
+   {
+    "letra": "B",
+    "at": "O2",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El gran espejo muestra la imagen de la Princesa Millandriel. "
+    },
+    "sala": "S4"
+   },
+   {
+    "letra": "A",
+    "at": "U2",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En el estante de armas se guarda una Llave de Cobre que abre la celda G de la Misión 10."
+    },
+    "sala": "S5"
+   },
+   {
+    "letra": "F",
+    "at": "N10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Sanctasanctórum de Sinestra (Mov 8, Atq 4, Def 4, PC 4, PM 9), armada con ocho conjuros del Terror: Espejo Mágico, Invocar Lobos, Contrahechizo, Reanimación, Estallido Mental, Maldición del Hombre Lobo, Tormenta de Fuego y Restaurar Terror."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "C",
+    "at": "V11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Sobre el banco de alquimista hay una Poción de Velocidad Élfica (exclusiva para Galaden: 12 casillas y dos ataques por turno hasta recibir 1 Punto de Daño Corporal)."
+    },
+    "sala": "S16"
+   },
+   {
+    "letra": "E",
+    "at": "S15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Esta trampilla conecta mediante un túnel peligroso con la sala K de la Misión 10 (1 dado de combate: 1 Punto Corporal si sale calavera, fin de turno)."
+    },
+    "sala": "S21"
+   },
+   {
+    "letra": "D",
+    "at": "V15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Oculta en la librería reposa una Poción de Visión Élfica (exclusiva para Galaden: revela puertas secretas y trampas en línea de visión hasta sufrir 1 Punto de Daño Corporal)."
+    },
+    "sala": "S22"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 6
+   },
+   {
+    "id": "arquero_elfico",
+    "cantidad": 6
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 8
+   },
+   {
+    "id": "goblin",
+    "cantidad": 10
+   },
+   {
+    "id": "guerrero_elfico",
+    "cantidad": 3
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 7
+   },
+   {
+    "id": "lobo_gigante",
+    "cantidad": 4
+   },
+   {
+    "id": "ogro",
+    "cantidad": 5
+   },
+   {
+    "id": "orco",
+    "cantidad": 8
+   },
+   {
+    "id": "sinestra",
+    "cantidad": 1
+   },
+   {
+    "id": "zombi",
+    "cantidad": 5
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "mision_doble",
+   "portales_espejo",
+   "jefe_final",
+   "objeto_clave"
+  ],
+  "momentos": [
+   {
+    "id": "m09_llave_a",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "U2",
+      "R2"
+     ]
+    },
+    "repite": false,
+    "titulo": "Llave de Cobre en el armero",
+    "texto": "Entre las alabardas y espadas del estante de armas encontráis una Llave de Cobre esencial para abrir la prisión de la princesa al otro lado del espejo.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "llave_cobre"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m09_ver_espejo_b",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "P2",
+      "O2"
+     ]
+    },
+    "repite": false,
+    "titulo": "El espejo de Millandriel",
+    "texto": "Un espejo monumental de marco élfico domina la cámara; tras su cristal brilla la figura atrapada de la pequeña Princesa Millandriel.",
+    "mesa": "En cuanto un héroe se acerque junto al espejo con el Lunarium, el grupo cruzará a la Misión 10. Explorad antes el resto de este nivel si lo necesitáis.",
+    "imagen": "escena.maga.millandriell",
+    "efectos": []
+   },
+   {
+    "id": "m09_cruzar_espejo_b",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "O2",
+      "P2",
+      "O3",
+      "P3"
+     ]
+    },
+    "repite": false,
+    "titulo": "El espejo se vuelve negro",
+    "texto": "El Lunarium se extiende sobre la superficie plateada y el cristal se torna negro como tinta líquida. Al cruzarlo no podréis regresar por este portal.",
+    "mesa": "Pasáis a la Misión 10 (en el Reino del Reflejo) conservando sin curar vuestros Puntos Corporales y Mentales actuales.",
+    "imagen": "escena.maga.lunarium",
+    "efectos": [
+     {
+      "tipo": "cumplir_objetivo"
+     }
+    ]
+   },
+   {
+    "id": "m09_pocion_c",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "V11",
+      "W11"
+     ]
+    },
+    "repite": false,
+    "titulo": "Poción de Velocidad Élfica",
+    "texto": "Sobre el banco de alquimista reposa un denso elixir verdoso: una Poción de Velocidad Élfica destinada a Galaden.",
+    "mesa": "Solo la puede usar Galaden: otorga 12 casillas de movimiento y 2 ataques por turno hasta sufrir 1 Punto de Daño Corporal.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pocion_velocidad_maga"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m09_pocion_d",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "V15",
+      "W15",
+      "X16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Poción de Visión Élfica",
+    "texto": "Oculto entre los volúmenes de la librería aparece un frasco cristalino de Poción de Visión Élfica para Galaden.",
+    "mesa": "Solo la puede usar Galaden: revela puertas secretas y trampas en línea de visión hasta sufrir 1 Punto de Daño Corporal. Si aplicáis la regla al cofre vecino, sumad 200 de oro al grupo.",
+    "imagen": "escena.maga.m09",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pocion_vision_maga"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m09_trampilla_e",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "S16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Trampilla al Reino del Reflejo",
+    "texto": "La trampilla se abre bajo tus pies y te arrastra por un túnel subterráneo peligroso que conecta directamente con la sala K de la Misión 10.",
+    "mesa": "En el libro doble, esta trampilla comunica con la sala K de la Misión 10 (y el turno termina tras cruzar). Al continuar, pasáis a la Misión 10 sin restaurar vida ni mente.",
+    "imagen": "escena.maga.trampillas",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "dados": 1,
+      "cifra": "cuerpo",
+      "a": "heroe"
+     },
+     {
+      "tipo": "cumplir_objetivo"
+     }
+    ]
+   },
+   {
+    "id": "m09_sanctasanctorum_f",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "Q10",
+      "Q9",
+      "Q11",
+      "R10"
+     ]
+    },
+    "repite": false,
+    "titulo": "Sanctasanctórum de Sinestra",
+    "texto": "Tras esa puerta palpita el centro de mando de la Archimaga Sinestra, rodeada de sus guardianes y de energía arcana del Terror.",
+    "mesa": "Coloca la losa del Sanctasanctórum y su pared posterior (sus casillas son transitables en mesa aunque la app las muestre como roca). Sinestra (Mov 8, Atq 4, Def 4, PC 4, PM 9) conoce 8 hechizos del Terror.",
+    "imagen": "escena.maga.sinestra",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.maga.m09",
+   "jefe": "escena.maga.sinestra",
+   "victoria": null,
+   "derrota": null
+  },
+  "fin_al_cumplir": true,
+  "jefe": {
+   "id": "sinestra",
+   "figura": "guerrero_terror",
+   "at": "K10",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 8,
+    "ataque": 4,
+    "defensa": 4,
+    "cuerpo": 4,
+    "mente": 9,
+    "verificado": true,
+    "fuente": "La Maga del Espejo, libro de misiones (PDF solo imagen), misión 9 «La Guarida de Sinestra», p. 17-18, nota F; cifras leídas por agy y contrastadas con el resumen de Gemini"
+   }
+  }
+ },
+ "texto": {
+  "historia": "Primera mitad de la aventura doble final. Los héroes descienden hasta los aposentos privados de Sinestra, donde aguarda la archimaga en su Sanctasanctórum y se alza el gran espejo que comunica con el Reino del Reflejo.",
+  "pergamino": "Habéis descendido hasta los aposentos íntimos de la archimaga. Localizad el espejo monumental que abre paso al Reino del Reflejo, donde la Princesa Millandriel aguarda cautiva, y cubrid su cristal con Lunarium. Pero tendréis que plantar cara también a la propia Sinestra. Empezad desde la escalera de caracol y rescatad a la niña.",
+  "notas": {
+   "A": "En el estante de armas se guarda una Llave de Cobre que abre la celda G de la Misión 10.",
+   "B": "El gran espejo muestra la imagen de la Princesa Millandriel. Al acercarse el portador del Lunarium, el cristal se vuelve negro como la noche y permite cruzar a la Misión 10 (sin posibilidad de regreso por el espejo).",
+   "C": "Sobre el banco de alquimista hay una Poción de Velocidad Élfica (exclusiva para Galaden: 12 casillas y dos ataques por turno hasta recibir 1 Punto de Daño Corporal).",
+   "D": "Oculta en la librería reposa una Poción de Visión Élfica (exclusiva para Galaden: revela puertas secretas y trampas en línea de visión hasta sufrir 1 Punto de Daño Corporal).",
+   "E": "Esta trampilla conecta mediante un túnel peligroso con la sala K de la Misión 10 (1 dado de combate: 1 Punto Corporal si sale calavera, fin de turno).",
+   "F": "Sanctasanctórum de Sinestra (Mov 8, Atq 4, Def 4, PC 4, PM 9), armada con ocho conjuros del Terror: Espejo Mágico, Invocar Lobos, Contrahechizo, Reanimación, Estallido Mental, Maldición del Hombre Lobo, Tormenta de Fuego y Restaurar Terror."
+  },
+  "reglas_especiales": "Primera parte de la misión doble (continúa directamente en la Misión 10 sin recuperar Puntos Corporales ni Mentales entre ambas). El Sanctasanctórum figura como losa especial en el mapa; en el tablero físico se coloca la losa y la pared posterior al abrir su puerta. No hay monstruos errantes en esta parte.",
+  "cierre": "Cuando el líquido plateado del Lunarium tiñe de negro el gran espejo (o al cruzar el túnel oculto), los héroes traspasan el umbral hacia el Reino del Reflejo para rescatar a Millandriel."
+ },
+ "avisos": [
+  "Misión doble (primera mitad): los Puntos Corporales y Mentales no se restauran al pasar a la Misión 10, y los objetos clave (como la Llave de Cobre y el Lunarium) continúan con el grupo.",
+  "La trampilla de la sala E (S16) conecta por un túnel con la trampilla de la sala K (E17) de la Misión 10; el regreso por el espejo está bloqueado.",
+  "El Sanctasanctórum (K8:P12) es una losa especial del corpus cuyas casillas de borde aparecen como roca en el mapa digital; al abrir su puerta en mesa se coloca la losa con su pared posterior y se resuelve el combate contra Sinestra y sus 8 hechizos en el tablero físico.",
+  "miniaturas pendientes (sin fichero): archimaga_sinestra, sinestra"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "maga_m09_la_guarida_de_sinestra",
+  "resumen": "Primera mitad de la aventura doble final en la guarida de Sinestra. El grupo busca la Llave de Cobre, desafía a la archimaga y cruza el espejo hacia el Reino del Reflejo.",
+  "fuente": {
+   "pdf": "LA MAGA DEL ESPEJO.pdf",
+   "paginas": "17-18"
+  }
+ }
+}

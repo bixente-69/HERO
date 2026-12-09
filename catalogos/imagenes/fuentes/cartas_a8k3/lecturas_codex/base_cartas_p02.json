@@ -1,0 +1,122 @@
+{
+  "hoja": "base_cartas_p02.jpg",
+  "cartas": [
+    {
+      "recorte": "base_cartas_p02_f1c1",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Elfa",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres la Elfa, una experta tanto en el uso de la magia como de la espada. Debes usar bien ambas si quieres triunfar. Tienes el poder de lanzar tres Hechizos Mágicos, todos relacionados con un elemento.",
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p02_f1c2",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Enano",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres el Enano. Eres un gran guerrero y tienes la habilidad única de desarmar Trampas sin un Conjunto de Herramientas. Para conseguirlo, no puedes sacar un Escudo Negro en un Dado de Combate.",
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p02_f1c3",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Bárbaro",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres el Bárbaro, el guerrero más formidable de todos. Pero ten cuidado con la magia, porque tu espada no te defenderá contra ella.",
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p02_f2c1",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Elfo",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres el Elfo, un experto tanto en el uso de la magia como de la espada. Debes usar bien ambas si quieres triunfar. Tienes el poder de lanzar tres Hechizos Mágicos, todos relacionados con un elemento.",
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p02_f2c2",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Bárbara",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres la Bárbara, la guerrera más formidable de todas. Pero ten cuidado con la magia, porque tu espada no te defenderá contra ella.",
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p02_f2c3",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Mago",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres el Mago. Tienes la capacidad de lanzar muchos Hechizos diferentes. Sin embargo, no puedes llevar Armadura ni utilizar Armas grandes. Por lo tanto, debes utilizar tus Hechizos con sabiduría y evitar el combate físico.",
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p02_f3c1",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Mago",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres el Mago. Tienes la capacidad de lanzar muchos Hechizos diferentes. Sin embargo, no puedes llevar Armadura ni utilizar Armas grandes. Por lo tanto, debes utilizar tus Hechizos con sabiduría y evitar el combate físico.",
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p02_f3c2",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Maga",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres la Maga. Tienes la capacidad de lanzar muchos Hechizos diferentes. Sin embargo, no puedes llevar Armadura ni utilizar Armas grandes. Por lo tanto, debes utilizar tus Hechizos con sabiduría y evitar el combate físico.",
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p02_f3c3",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Enana",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres la Enana, Eres una gran guerrera y tienes la habilidad única de desarmar Trampas sin un Conjunto de Herramientas. Para conseguirlo, no puedes sacar un Escudo Negro en un Dado de Combate.",
+      "dudas": null
+    }
+  ]
+}

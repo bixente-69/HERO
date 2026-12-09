@@ -1,0 +1,355 @@
+import {
+  comprobarBando,
+  esActorEspecial,
+  obtenerFiguraActor,
+} from '../nucleo/comprobaciones.js';
+import { figuraPorId } from '../nucleo/estado.js';
+import {
+  reconstruirTrampaPendiente,
+  resolverDadosTrampa,
+  resolverDestinoTrasTrampa,
+  entrarEnCasilla,
+} from '../nucleo/trampas.js';
+import {
+  comprobarMovimientoNoTerminado,
+  comprobarTurnoDeFigura,
+  gastarMovimiento,
+} from '../nucleo/turno.js';
+import { casillasAlcanzables, evaluarRuta } from '../geometria/movimiento.js';
+import {
+  caducar,
+  estaInactiva,
+  gastarGuardados,
+  puedeAtravesar,
+} from '../nucleo/estados.js';
+import { resolverDadosEfecto } from '../nucleo/efectos.js';
+import { casillasDePieza, parseCasilla, vecina } from '../nucleo/coordenadas.js';
+import { tieneAtravesarEnemigo } from '../nucleo/habilidades.js';
+import { tratarDanoRecibido } from '../nucleo/muerte.js';
+import { infoGeometria, puedePasar } from '../geometria/geometria.js';
+import { mirarDesde } from './mirar.js';
+
+export const tipo = 'mover';
+export const tanda = 'A3b';
+
+function esHeroeOAliado(figura) {
+  return figura.bando === 'heroe' || figura.bando === 'aliado';
+}
+
+function primeraTrampaActiva(estado, figura, ruta) {
+  if (!esHeroeOAliado(figura)) return -1;
+  const trampas = estado.tablero.trampas ?? [];
+  return ruta.findIndex((casilla) => trampas.some(
+    (trampa) => trampa?.pos === casilla && trampa.desactivada !== true
+  ));
+}
+
+function emitirAtravesadas(ctx, figura, evaluacion, soloEspeciales) {
+  for (const paso of evaluacion.casillas) {
+    for (const id of paso.atraviesa) {
+      const evento = {
+        tipo: 'figura_atravesada',
+        actor: figura.id,
+        figura: id,
+        en: paso.pos,
+      };
+      const metodoEspecial = paso.metodosAtravesar?.[id];
+      if (soloEspeciales !== (metodoEspecial != null)) continue;
+      if (metodoEspecial) evento.metodo = metodoEspecial;
+      else if (esHeroeOAliado(figura)) evento.metodo = 'paso_de_heroes';
+      ctx.emitir(evento);
+    }
+  }
+}
+
+function direccionDePaso(desde, hacia) {
+  const pa = parseCasilla(desde);
+  const pb = parseCasilla(hacia);
+  if (!pa || !pb) return null;
+  if (pb.c > pa.c) return 'E';
+  if (pb.c < pa.c) return 'W';
+  if (pb.r > pa.r) return 'S';
+  if (pb.r < pa.r) return 'N';
+  return null;
+}
+
+function direccionOpuesta(dir) {
+  switch (dir) {
+    case 'N': return 'S';
+    case 'S': return 'N';
+    case 'E': return 'W';
+    case 'W': return 'E';
+    default: return null;
+  }
+}
+
+function casillaLibreParaEmpujar(estado, origen, destino, enemigoId) {
+  const geom = estado.datos?.geometria;
+  const info = geom ? infoGeometria(geom) : null;
+  const p = parseCasilla(destino);
+  if (!p || (info && !info.dentroDelTablero(p))) return false;
+
+  const paso = puedePasar(estado, origen, destino, { figuras: false });
+  if (!paso.permitido) return false;
+
+  const bloqueada = (estado.tablero?.casillas_bloqueadas ?? []).some(
+    (cb) => casillasDePieza(cb).includes(destino)
+  );
+  if (bloqueada) return false;
+
+  const mueble = (estado.tablero?.muebles ?? []).some(
+    (m) => casillasDePieza(m).includes(destino)
+  );
+  if (mueble) return false;
+
+  const figuraViva = (estado.figuras ?? []).some(
+    (f) => f && f.id !== enemigoId && f.vivo !== false && f.pos && casillasDePieza(f).includes(destino)
+  );
+  if (figuraViva) return false;
+
+  return true;
+}
+
+function evaluarRutaConCarga(estado, idFigura, ruta, tieneCarga) {
+  if (!tieneCarga || !Array.isArray(ruta) || ruta.length === 0) {
+    return evaluarRuta(estado, idFigura, ruta);
+  }
+
+  const figuras = estado.figuras ?? [];
+  const destino = ruta[ruta.length - 1];
+  const ocupanteFinal = figuras.find(
+    (f) => f && f.id !== idFigura && f.vivo !== false && f.pos && casillasDePieza(f).includes(destino)
+  );
+  if (ocupanteFinal) {
+    return { ok: false, motivo: 'casilla_ocupada' };
+  }
+
+  const intermedias = ruta.slice(0, -1);
+  const figurasModificadas = figuras.map((f) => {
+    if (f && f.bando === 'monstruo' && f.pos && intermedias.includes(f.pos)) {
+      return { ...f, bando: 'aliado' };
+    }
+    return f;
+  });
+  const estadoTemp = { ...estado, figuras: figurasModificadas };
+  const res = evaluarRuta(estadoTemp, idFigura, ruta);
+  if (!res.ok) return res;
+  for (const paso of res.casillas ?? []) {
+    for (const f of figuras) {
+      if (f && f.bando === 'monstruo' && f.pos && casillasDePieza(f).includes(paso.pos)) {
+        if (!paso.metodosAtravesar) paso.metodosAtravesar = {};
+        paso.metodosAtravesar[f.id] = 'carga_imparable';
+      }
+    }
+  }
+  return res;
+}
+
+export function ejecutarRuta(ctx, figura, ruta) {
+  if (!Array.isArray(ruta) || ruta.length === 0) return;
+  const tieneCarga = tieneAtravesarEnemigo(ctx.estado.datos?.catalogo, figura);
+  const indiceTrampa = primeraTrampaActiva(ctx.estado, figura, ruta);
+  const recorrida = indiceTrampa >= 0 ? ruta.slice(0, indiceTrampa + 1) : [...ruta];
+  const restante = indiceTrampa >= 0 ? ruta.slice(indiceTrampa + 1) : [];
+  const evaluacion = evaluarRutaConCarga(ctx.estado, figura.id, recorrida, Boolean(tieneCarga));
+  if (!evaluacion.ok) ctx.rechazar(evaluacion.motivo, evaluacion.detalle);
+
+  const desde = figura.pos;
+  figura.pos = recorrida[recorrida.length - 1];
+  if (figura.en_foso === true) figura.en_foso = false;
+  gastarMovimiento(ctx, evaluacion.coste);
+  // Los efectos de niebla/roca anuncian la figura atravesada antes del resumen
+  // de movimiento (contrato MAGIA-C28); el paso normal de aliados conserva A3b.
+  emitirAtravesadas(ctx, figura, evaluacion, true);
+
+  // Procesar carga imparable en casillas intermedias
+  if (tieneCarga) {
+    const efectoCarga = tieneCarga.efecto ?? { dano: 1, empuja: 1 };
+    let desdePaso = desde;
+    for (let i = 0; i < recorrida.length - 1; i++) {
+      const haciaPaso = recorrida[i];
+      const enemigo = (ctx.estado.figuras ?? []).find(
+        (f) => f && f.bando === 'monstruo' && f.vivo !== false && f.pos && casillasDePieza(f).includes(haciaPaso)
+      );
+      if (enemigo) {
+        const dir = direccionDePaso(desdePaso, haciaPaso);
+        const dirDetras = direccionOpuesta(dir);
+        const casillaDetras = dirDetras ? vecina(haciaPaso, dirDetras) : null;
+        if (casillaDetras && casillaLibreParaEmpujar(ctx.estado, haciaPaso, casillaDetras, enemigo.id)) {
+          const posAntes = enemigo.pos;
+          enemigo.pos = casillaDetras;
+          ctx.emitir({
+            tipo: 'figura_empujada',
+            figura: enemigo.id,
+            desde: posAntes,
+            hasta: casillaDetras,
+          });
+        }
+
+        const dano = efectoCarga.dano ?? 1;
+        const pcAntes = enemigo.pc ?? 0;
+        const pcDespues = Math.max(0, pcAntes - dano);
+        enemigo.pc = pcDespues;
+        const evDano = {
+          tipo: 'dano_infligido',
+          figura: enemigo.id,
+          cantidad: dano,
+          origen: 'habilidad',
+          pc_antes: pcAntes,
+          pc_despues: pcDespues,
+        };
+        if (typeof figura?.ref === 'string' && figura.ref.length > 0) evDano.fuente = figura.ref;
+        ctx.emitir(evDano);
+        tratarDanoRecibido(ctx, enemigo, { origen: 'habilidad', atacante: figura.id });
+      }
+      desdePaso = haciaPaso;
+    }
+  }
+
+  ctx.emitir({
+    tipo: 'movimiento_realizado',
+    actor: figura.id,
+    desde,
+    hasta: figura.pos,
+    ruta: recorrida,
+    gastadas: evaluacion.coste,
+    restante: ctx.estado.turno.movimiento.restante,
+  });
+  emitirAtravesadas(ctx, figura, evaluacion, false);
+
+  if (!esHeroeOAliado(figura)) {
+    finalizarMovimientoConEstado(ctx, figura);
+    return;
+  }
+  let resultado = { detenido: false, suspendido: false, continuar: false };
+  for (let i = 0; i < recorrida.length; i++) {
+    const esUltima = i === recorrida.length - 1;
+    resultado = entrarEnCasilla(ctx, figura, recorrida[i], {
+      causa: 'entrada',
+      rutaRestante: esUltima ? restante : [],
+    });
+    // A8l (decisión 50): el héroe mira desde CADA casilla del recorrido, no solo desde la última.
+    // La figura ya tiene la posición final; se la coloca un instante en la casilla del paso para mirar desde ahí.
+    const posFinal = figura.pos;
+    figura.pos = recorrida[i];
+    try { mirarDesde(ctx, figura.id, recorrida[i]); } finally { figura.pos = posFinal; }
+  }
+  if (resultado.continuar && restante.length > 0) ejecutarRuta(ctx, figura, restante);
+  if (ctx.estado.pendiente == null) finalizarMovimientoConEstado(ctx, figura);
+}
+
+export function aplicar(ctx, accion) {
+  if (esActorEspecial(accion.actor)) ctx.rechazar('no_permitido_a_figura');
+  const figura = obtenerFiguraActor(ctx);
+  comprobarBando(ctx, figura, ['heroe', 'aliado', 'monstruo', 'pnj']);
+  if (estaInactiva(ctx.estado, figura)) ctx.rechazar('no_permitido_a_figura');
+  comprobarTurnoDeFigura(ctx, figura);
+
+  const tieneCarga = tieneAtravesarEnemigo(ctx.estado.datos?.catalogo, figura);
+  const evaluacion = evaluarRutaConCarga(ctx.estado, figura.id, accion.ruta, Boolean(tieneCarga));
+  if (!evaluacion.ok && evaluacion.motivo === 'ruta_invalida') {
+    ctx.rechazar('ruta_invalida', evaluacion.detalle);
+  }
+  comprobarMovimientoNoTerminado(ctx);
+  const restante = ctx.estado.turno.movimiento.restante;
+  if (restante <= 0 || accion.ruta.length > restante) {
+    ctx.rechazar('sin_movimiento');
+  }
+  if (!evaluacion.ok) ctx.rechazar(evaluacion.motivo, evaluacion.detalle);
+
+  const indiceTrampa = primeraTrampaActiva(ctx.estado, figura, accion.ruta);
+  if (indiceTrampa >= 0 && indiceTrampa < accion.ruta.length - 1) {
+    const prefijo = evaluarRutaConCarga(
+      ctx.estado,
+      figura.id,
+      accion.ruta.slice(0, indiceTrampa + 1),
+      Boolean(tieneCarga)
+    );
+    if (!prefijo.ok) ctx.rechazar(prefijo.motivo, prefijo.detalle);
+  }
+
+  ejecutarRuta(ctx, figura, accion.ruta);
+  if (ctx.estado.pendiente == null) finalizarMovimientoConEstado(ctx, figura);
+}
+
+function estaEnCasillaBloqueada(estado, figura) {
+  return (estado.tablero?.casillas_bloqueadas ?? []).some(
+    (bloqueada) => casillasDePieza(bloqueada).includes(figura.pos)
+  );
+}
+
+function finalizarMovimientoConEstado(ctx, figura) {
+  const atravesar = puedeAtravesar(ctx.estado, figura);
+  if (atravesar.paredes && estaEnCasillaBloqueada(ctx.estado, figura)) {
+    if (!Array.isArray(figura.estados)) figura.estados = [];
+    if (!figura.estados.some((estado) => estado?.ref === 'atrapada')) {
+      figura.estados.push({ ref: 'atrapada' });
+    }
+  }
+  caducar(ctx, 'movimiento', figura);
+  gastarGuardados(ctx, figura);
+}
+
+function resolverTrampaDados(ctx, { pendiente, dados }) {
+  if (
+    pendiente?.contexto?.tipo === 'resistencia'
+    || pendiente?.contexto?.tipo === 'efecto_dados'
+  ) {
+    resolverDadosEfecto(ctx, { pendiente, dados });
+    return;
+  }
+  const figura = figuraPorId(ctx.estado, pendiente.actor);
+  if (!figura) ctx.rechazar('no_encontrado');
+  const contexto = pendiente.contexto ?? {};
+  const trampa = reconstruirTrampaPendiente(ctx, contexto);
+  if (!trampa) ctx.rechazar('no_encontrado');
+  const resultado = resolverDadosTrampa(ctx, figura, trampa, dados, {
+    causa: contexto.causa,
+    rutaRestante: contexto.rutaRestante,
+    danoAplicado: contexto.danoAplicado,
+    detencionEmitida: contexto.detencionEmitida,
+  });
+  if (resultado.continuar && contexto.rutaRestante?.length > 0) {
+    ejecutarRuta(ctx, figura, contexto.rutaRestante);
+  }
+  if (ctx.estado.pendiente == null) finalizarMovimientoConEstado(ctx, figura);
+}
+
+export const resolutores = {
+  trampa_dados: resolverTrampaDados,
+  destino_tras_trampa: resolverDestinoTrasTrampa,
+};
+
+function actorDe(accion) {
+  return typeof accion === 'string' ? accion : accion?.actor;
+}
+
+function puedeMover(estado, actor) {
+  const figura = figuraPorId(estado, actor);
+  if (!figura || figura.vivo === false || !figura.pos) return false;
+  if (estaInactiva(estado, figura)) return false;
+  if (!['heroe', 'aliado', 'monstruo', 'pnj'].includes(figura.bando)) return false;
+  if (figura.bando === 'heroe' || figura.bando === 'aliado') {
+    if (estado?.turno?.fase !== 'heroes' || estado?.turno?.actor !== actor) return false;
+  } else if (estado?.turno?.fase !== 'zargon' || estado?.turno?.actor !== actor) {
+    return false;
+  }
+  const movimiento = estado?.turno?.movimiento;
+  return movimiento?.estado !== 'terminado'
+    && movimiento?.restante > 0
+    && casillasAlcanzables(estado, actor).casillas.length > 0;
+}
+
+// La plantilla lleva una ruta de ejemplo (la más corta hasta la casilla alcanzable más cercana) para que `accionesPosibles` pueda decir si mover está
+// habilitado; la pantalla elige la ruta real con `casillasAlcanzables`.
+export function plantillas(estado, actor) {
+  if (!puedeMover(estado, actor)) return [];
+  const primera = casillasAlcanzables(estado, actor).casillas[0];
+  return [{ tipo, actor, ruta: [...primera.ruta] }];
+}
+
+export function objetivos(estado, accion) {
+  const actor = actorDe(accion);
+  if (!puedeMover(estado, actor)) return [];
+  return casillasAlcanzables(estado, actor).casillas.map((item) => item.pos);
+}

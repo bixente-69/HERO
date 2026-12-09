@@ -1,0 +1,253 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 7,
+  "ficha": "luna_07",
+  "historia_id": "luna_m07_el_templo_elfico_de_la_luna",
+  "titulo": "El Templo Élfico de la Luna",
+  "lugar": "Templo de la Luna",
+  "rol": "introduccion",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Reunir cuantos Amuletos Lunares sea posible y alcanzar la escalera.",
+    "donde": "X17"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "N19",
+    "borde": "S"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "asesina",
+  "dificultad": "muy_dificil",
+  "texto": {
+    "historia": "El templo ha sido saqueado, pero algunas reliquias sagradas aún resisten entre humo y mármol roto.",
+    "pergamino": "Recuperad los Amuletos Lunares antes de que lleguen más fuerzas enemigas y escapad por la escalera.",
+    "notas": {
+      "A": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "B": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "C": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "D": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "E": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "F": "Consulta el momento o la regla especial correspondiente a la zona F; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "G": "Consulta el momento o la regla especial correspondiente a la zona G; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "H": "Consulta el momento o la regla especial correspondiente a la zona H; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "reglas_especiales": "La Luna del Terror concede un dado de ataque adicional a todos los monstruos. Los Amuletos Lunares protegen de varias amenazas.",
+    "cierre": "Cargados de amuletos, los héroes dejan atrás el templo mientras la luna violeta domina el cielo."
+  },
+  "resumen": "Saqueo contrarreloj de un templo maldito con reliquias lunares y portales espejo.",
+  "pendientes": [
+    "El dado adicional de ataque de todos los monstruos se aplica en mesa; no existe efecto para modificar estadísticas.",
+    "Las salas B usan una carta de tesoro y entregan el amuleto de forma distinta según peligro, tesoro o monstruo errante; el motor no inspecciona el tipo de carta.",
+    "Las salas D y F afectan solo a héroes sin amuleto y una vez por héroe; la condición de inventario se comprueba en mesa.",
+    "En E se obtiene amuleto y poción al azar; la poción se entrega en mesa.",
+    "Los portales requieren amuleto y, tras el primer cruce, permiten pasar a espectros; ambas condiciones se controlan en mesa.",
+    "En G el recipiente es una ilusión y el cofre está vacío; se narra al registrar la sala."
+  ],
+  "fuente": {
+    "pdf": "11.1 - Luna Del Terror - Libro de Misiones.pdf",
+    "paginas": "27"
+  },
+  "imagenes": {
+    "entrada": "escena.luna.m07",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m07_luna",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "La Luna del Terror",
+      "texto": "La luz violeta fortalece a cada enemigo del templo.",
+      "mesa": "Todos los monstruos lanzan un dado de ataque adicional durante esta misión.",
+      "imagen": "escena.luna.luna",
+      "efectos": []
+    },
+    {
+      "id": "m07_amuleto_a",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "S15"
+        ]
+      },
+      "repite": false,
+      "titulo": "La estatua intacta",
+      "texto": "El guerrero de mármol sostiene un Amuleto Lunar entre sus manos.",
+      "mesa": null,
+      "imagen": "escena.luna.amuleto",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "amuletos_lunares"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_escamas",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "V4"
+        ]
+      },
+      "repite": false,
+      "titulo": "El cofre de la luna",
+      "texto": "Bajo el emblema lunar descansan las Escamas de Elethorn.",
+      "mesa": "Si quien abre no posee un Amuleto Lunar, pierde 2 puntos de Cuerpo; la trampa no se detecta ni desarma.",
+      "imagen": "escena.luna.cofre",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "escamas_elethorn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_estatua_d",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "M10"
+        ]
+      },
+      "repite": false,
+      "titulo": "La mirada de piedra",
+      "texto": "La estatua vierte una oleada de terror sobre quien entra sin protección lunar.",
+      "mesa": "La primera vez que cada héroe sin Amuleto Lunar entre aquí, la estatua le lanza un Hechizo de Terror.",
+      "imagen": "escena.general.trampa",
+      "efectos": []
+    },
+    {
+      "id": "m07_sombra_f",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "X8"
+        ]
+      },
+      "repite": false,
+      "titulo": "Oscuridad cortante",
+      "texto": "La grieta opuesta apenas ilumina esta cámara helada.",
+      "mesa": "Solo tira si este héroe entra por primera vez y no lleva Amuleto Lunar.",
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "azar",
+          "dados_rojos": 1,
+          "tabla": [
+            {
+              "de": 1,
+              "a": 4,
+              "texto": "La oscuridad muerde: pierdes 1 punto de Cuerpo.",
+              "efectos": [
+                {
+                  "tipo": "dano",
+                  "puntos": 1,
+                  "cifra": "cuerpo",
+                  "a": "heroe"
+                }
+              ]
+            },
+            {
+              "de": 5,
+              "a": 6,
+              "texto": "La sombra retrocede y sales ileso.",
+              "efectos": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_amuleto_f",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "X8"
+        ]
+      },
+      "repite": false,
+      "titulo": "Luz entre las ruinas",
+      "texto": "Un Amuleto Lunar y un frasco intacto brillan en la estancia.",
+      "mesa": "Entrega además una poción al azar.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "amuletos_lunares"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_portal",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "K5"
+        ]
+      },
+      "repite": false,
+      "titulo": "El espejo se vuelve líquido",
+      "texto": "El reflejo se abre hacia una versión oscura e invertida del templo.",
+      "mesa": "Solo puede cruzar quien porte un Amuleto Lunar. Desde el primer cruce, los espectros también usan ambos portales.",
+      "imagen": "escena.luna.portal",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "K15"
+        }
+      ]
+    },
+    {
+      "id": "m07_cenizas",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "K15"
+        ]
+      },
+      "repite": false,
+      "titulo": "Cenizas de Fénix",
+      "texto": "En la biblioteca del reflejo espera una urna cálida junto a una poción.",
+      "mesa": "Entrega también una poción al azar.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "cenizas_fenix"
+          ]
+        }
+      ]
+    }
+  ]
+}

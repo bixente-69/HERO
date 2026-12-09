@@ -1,0 +1,196 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 8,
+  "ficha": "kellar_08",
+  "historia_id": "kellar_m08_la_mina_de_belorn",
+  "titulo": "La Mina de Belorn",
+  "lugar": "Montañas del Fin del Mundo — Mina de Belorn",
+  "rol": "desarrollo",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Sortear los túneles abandonados y las trampillas de la Mina de Belorn hasta alcanzar la puerta de salida hacia la Puerta Oriental.",
+    "donde": "A19"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "Z1",
+    "borde": "N"
+  },
+  "salida": {
+    "at": "A19",
+    "borde": "S"
+  },
+  "transporte": null,
+  "cambios_mapa": [],
+  "imagenes": {
+    "entrada": "escena.kellar.m08",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "guerrero_terror",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "Con la vía directa hacia la Puerta Oriental bloqueada por orden de Zargon, los héroes descienden por los antiguos socavones de la Mina de Belorn. Sus galerías, antaño las más ricas de la comarca, amenazan ruina y atraen a bandas de saqueadores codiciosos de oro.",
+    "pergamino": "Zargon ha cegado el camino principal hasta la puerta oriental, mas Loretome revela un atajo a través de la mina de Belorn. Fue en su tiempo la explotación más próspera de estos montes, pero sus galerías llevan años abandonadas y pueden venirse abajo. Monstruos avariciosos rondan sus túneles buscando el oro oculto. Hallad la puerta de salida que conduce al exterior de la mina.",
+    "notas": {
+      "A": "La gárgola de la cámara noroeste está bien viva y lista para combatir. Sus tres cofres están protegidos por trampas de gas venenoso: si alguien busca tesoro antes de desarmar los tres mecanismos de uno en uno, todos los presentes pierden dos puntos corporales. Cada cofre alberga doscientas monedas de oro.",
+      "B": "Esta banda de pieles verdes y una abominación registra los escombros en busca de oro.",
+      "C": "Ambas trampillas comunican entre sí mediante un angosto túnel subterráneo: quien pisa una aparece al instante en la opuesta, tira un dado de combate sufriendo un punto corporal si obtiene calavera, y finaliza su turno.",
+      "D": "Las marcas grabadas sobre la puerta meridional confirman que el pasaje desemboca frente a la Puerta Oriental."
+    },
+    "reglas_especiales": "Las dos trampillas teletransportan al héroe de un sector a otro de la mina tirando un dado de combate y poniendo fin a su turno, y los tres cofres del noroeste comparten una trampa de gas venenoso.",
+    "cierre": "Tras sortear derrumbes, trampillas traicioneras y codiciosos saqueadores, los cuatro aventureros cruzan la salida de madera frente a la ansiada Puerta Oriental."
+  },
+  "resumen": "Travesía por la Mina de Belorn con dos trampillas conectadas, saqueadores codiciosos, una gárgola viva y tres cofres protegidos por gas venenoso.",
+  "pendientes": [
+    "Cada trampilla funciona una vez en cada sentido y los monstruos no la usan."
+  ],
+  "fuente": {
+    "pdf": "03.1 - La Torre De Kellar - Libro de Misiones.pdf",
+    "paginas": "23"
+  },
+  "momentos": [
+    {
+      "id": "m08_trampilla_norte",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "P6"
+        ]
+      },
+      "repite": true,
+      "titulo": "Trampilla al sector sur",
+      "texto": "Una losa cede bajo tus pies y te deslizas por un angosto conducto minero apuntalado con maderos astillados hasta caer en las galerías inferiores.",
+      "mesa": null,
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "U15"
+        },
+        {
+          "tipo": "dano",
+          "dados": 1,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        }
+      ]
+    },
+    {
+      "id": "m08_trampilla_sur",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "T15"
+        ]
+      },
+      "repite": true,
+      "titulo": "Trampilla al sector norte",
+      "texto": "El suelo bascula de golpe y te precipitas por un pasadizo subterráneo húmedo hasta emerger en la galería superior.",
+      "mesa": null,
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "O5"
+        },
+        {
+          "tipo": "dano",
+          "dados": 1,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        }
+      ]
+    },
+    {
+      "id": "m08_patrulla_oro",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "R19",
+          "T19",
+          "X19"
+        ]
+      },
+      "repite": false,
+      "titulo": "Buscadores de oro",
+      "texto": "Entre vagonetas volcadas y picos oxidados, una banda de goblins, orcos y una abominación escarba la grava buscando vetas abandonadas.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m08_sala_cofres_gargola",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "D2",
+          "D3",
+          "C2"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Gárgola al acecho!",
+      "texto": "Esta vez no se trata de una estatua inerte: una gárgola viva despliega sus alas junto a dos abominaciones frente a tres cofres reforzados.",
+      "mesa": null,
+      "imagen": "escena.kellar.guardian",
+      "efectos": []
+    },
+    {
+      "id": "m08_tres_cofres_gas",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "C2",
+          "E3",
+          "D4",
+          "D2"
+        ]
+      },
+      "repite": false,
+      "titulo": "Tres arcones y gas tóxico",
+      "texto": "Los tres cofres están unidos por conductos de gas venenoso. Si no desactivasteis los tres cierres uno a uno antes de abrirlos, una nube verdosa inunda la sala.",
+      "mesa": null,
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 2,
+          "cifra": "cuerpo",
+          "a": "sala"
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 600,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m08_salida_oriental",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "A18",
+          "A19"
+        ]
+      },
+      "repite": false,
+      "titulo": "Rumbo a la Puerta Oriental",
+      "texto": "Sobre los tablones de la salida brillan las mismas marcas rúnicas de la entrada: este socavón conduce por fin ante la Puerta Oriental.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    }
+  ]
+}

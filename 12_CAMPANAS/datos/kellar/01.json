@@ -1,0 +1,225 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 1,
+  "ficha": "kellar_01",
+  "historia_id": "kellar_m01_la_gran_puerta",
+  "titulo": "La Gran Puerta",
+  "lugar": "Salones de Belorn — La Gran Puerta",
+  "rol": "introduccion",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Abrir paso entre los invasores de la entrada de Belorn y alcanzar la puerta de salida de madera hacia los Salones de los Guerreros.",
+    "donde": "Z19"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A1",
+    "borde": "W"
+  },
+  "salida": {
+    "at": "Z19",
+    "borde": "E"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "quitar_monstruo": "T8"
+    },
+    {
+      "poner_mueble": {
+        "kind": "estatua_gargola",
+        "at": "T8"
+      }
+    }
+  ],
+  "imagenes": {
+    "entrada": "escena.kellar.m01",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "orco",
+  "dificultad": "media",
+  "texto": {
+    "historia": "La expedición parte ante la imponente Puerta de Hierro que sella el umbral de los Salones de Belorn. Los antiguos pasajes sagrados han caído en manos de patrullas orcas y goblins, y Zargon acecha con sortilegios preparados para cortar la retirada de los cuatro héroes.",
+    "pergamino": "Os acompaño hasta el umbral de hierro, campeones; más allá aguardan hordas dispuestas a impedir vuestro paso. Observaré vuestros pasos desde la distancia para socorreros cuando sea posible. Vuestra primera meta es dar con la puerta de salida de madera que da acceso a los Salones de los Guerreros.",
+    "notas": {
+      "A": "Al abrir este arcón no aparece botín alguno: ha sido desvalijado hace tiempo.",
+      "B": "Tres pasadizos secretos están vinculados a la hechicería de Zargon y permanecen ocultos a cualquier búsqueda ordinaria; se abren de improviso para lanzar una emboscada por ambos flancos.",
+      "C": "Una gárgola permanece inmóvil como si fuera simple piedra tallada frente a un cofre con doscientas monedas de oro. Si alguien registra el tesoro sin inutilizar antes el mecanismo oculto, la estatua cobra vida para atacar."
+    },
+    "reglas_especiales": "Las tres puertas secretas mágicas se abren por sorpresa al avanzar hacia el sector oriental y la gárgola vigila su cofre como una estatua inerte hasta que alguien busca tesoro en su sala.",
+    "cierre": "Tras sortear las emboscadas y cruzar el dintel de madera, los cuatro aventureros dejan atrás las primeras galerías y se internan hacia los Salones de los Guerreros."
+  },
+  "resumen": "Incursión inicial en Belorn por la Gran Puerta. Los héroes afrontan patrullas orcas, puertas secretas mágicas y una gárgola centinela antes de alcanzar la salida de madera.",
+  "pendientes": [
+    "La trampa del cofre de la gárgola no se puede desactivar en la app: la gárgola despierta al buscar tesoro en su sala."
+  ],
+  "fuente": {
+    "pdf": "03.1 - La Torre De Kellar - Libro de Misiones.pdf",
+    "paginas": "9"
+  },
+  "momentos": [
+    {
+      "id": "m01_primer_choque",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "B6",
+          "C6",
+          "D7"
+        ]
+      },
+      "repite": false,
+      "titulo": "Pieles verdes tras el umbral",
+      "texto": "Los faroles revelan las primeras estancias invadidas. Goblins y orcos charlan junto a las mesas saqueadas mientras afilan sus hojas herrumbrosas.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m01_cofre_vacio",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "L2"
+        ]
+      },
+      "repite": false,
+      "titulo": "Un cofre desvalijado",
+      "texto": "Levantáis la pesada tapa esperando encontrar reliquias enanas, pero el fondo de madera solo guarda polvo y telarañas.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m01_deteccion_este",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "M5",
+          "N3",
+          "M7",
+          "Z3"
+        ]
+      },
+      "repite": false,
+      "titulo": null,
+      "texto": "",
+      "mesa": null,
+      "imagen": null,
+      "efectos": []
+    },
+    {
+      "id": "m01_emboscada_magica",
+      "cuando": {
+        "tipo": "turno_zargon",
+        "tras": "m01_deteccion_este"
+      },
+      "repite": false,
+      "titulo": "¡Emboscada tras los muros!",
+      "texto": "Un chasquido arcano recorre la piedra y tres pasadizos secretos se abren de par en par al instante. Las criaturas ocultas al otro lado irrumpen para rodearos.",
+      "mesa": null,
+      "imagen": "escena.kellar.emboscada",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "R3",
+              "borde": "W"
+            },
+            {
+              "at": "O4",
+              "borde": "W"
+            },
+            {
+              "at": "S6",
+              "borde": "N"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m01_estatua_gargola",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "T8",
+          "U9"
+        ]
+      },
+      "repite": false,
+      "titulo": "El centinela de piedra",
+      "texto": "Junto a la biblioteca enana se alza una gárgola esculpida en granito gris, con las alas plegadas y los ojos clavados sobre un cofre sellado.",
+      "mesa": "La gárgola permanece inerte e invulnerable mientras no sea activada.",
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    },
+    {
+      "id": "m01_despertar_gargola",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "U9"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡La piedra cobra vida!",
+      "texto": "Apenas rozáis el cierre del cofre, la gárgola estremece sus alas de granito, ruge con furia y se abalanza sobre vosotros. Entre el botín relucen doscientas monedas de oro.",
+      "mesa": "Quitad la estatua del tablero y poned en su sitio la miniatura de la gárgola.",
+      "imagen": "escena.kellar.guardian",
+      "efectos": [
+        {
+          "tipo": "quitar_mueble",
+          "at": "T8"
+        },
+        {
+          "tipo": "refuerzos",
+          "kind": "gargola",
+          "cantidad": 1,
+          "en": "T8",
+          "tope": 1
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 200,
+          "repartir": true,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m01_recta_salida",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "M14",
+          "Z17"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hacia la puerta de madera",
+      "texto": "Al final de las galerías meridionales aguardan los últimos centinelas custodiando el umbral hacia la siguiente sección de la fortaleza.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    }
+  ]
+}

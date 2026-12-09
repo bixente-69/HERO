@@ -1,0 +1,33 @@
+{
+ "formato": "deshero_ayudas",
+ "version": 1,
+ "pieza": "nucleo",
+ "por_accion": {
+  "cerrar": "Quita este aviso de la pantalla.",
+  "actualizar": "Carga la versión nueva de la app que ya está lista para usar.",
+  "abrir-acceso": "Abre el apartado que has elegido para jugar o preparar la partida.",
+  "abrir-juego": "Entra en el juego elegido y muestra sus opciones disponibles.",
+  "cambiar-juego": "Vuelve a la pantalla donde puedes elegir otro juego.",
+  "inicio": "Abre la pantalla principal de DesHero.",
+  "ajustes": "Abre las opciones para decidir cómo se juega y dónde se guardan las copias.",
+  "volver": "Regresa a la pantalla anterior.",
+  "importar": "Elige una copia guardada para añadir su personaje, partida o misión.",
+  "exportar": "Descarga una copia de este personaje, partida o misión en tu aparato.",
+  "guardar-carpeta": "Guarda una copia de este personaje, partida o misión en la carpeta elegida."
+ },
+ "por_atributo": {
+  "data-ficheros-accion=usar": "Carga esta misión, personaje o partida guardada para continuar con ella.",
+  "data-ficheros-accion=borrar": "Pide confirmación antes de eliminar esta copia guardada.",
+  "data-ficheros-accion=confirmar-borrar": "Elimina definitivamente la copia guardada que has elegido.",
+  "data-ficheros-accion=cancelar-borrar": "Conserva la copia guardada y cierra la pregunta de confirmación.",
+  "data-ajuste=dados_heroes": "Elige si tiras los dados de los héroes en la mesa o si la tirada se hace aquí.",
+  "data-ajuste=zargon_auto": "Activa o desactiva que Zargon juegue sus turnos automáticamente.",
+  "data-ajuste=modo_desarrollo": "Activa o desactiva el acceso a la pantalla de piezas desde los ajustes.",
+  "data-ajuste=zargon_persigue_tras_atacar": "Decide si un monstruo se acerca al héroe después de atacar cuando aún puede moverse.",
+  "data-ficheros=resumen-lista": "Abre o cierra la lista de copias guardadas en la carpeta de la app.",
+  "type=file": "Elige un archivo guardado en este aparato para traerlo a la app."
+ },
+ "por_texto": {
+  "aún no se puede": "Esta opción todavía no está disponible."
+ }
+}

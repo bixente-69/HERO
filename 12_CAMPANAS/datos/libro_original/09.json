@@ -1,0 +1,153 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 9,
+  "ficha": "original_09",
+  "historia_id": "hq_m09_la_carrera_contra_el_tiempo",
+  "titulo": "La Carrera Contra el Tiempo",
+  "lugar": "Laberinto Subterráneo",
+  "rol": "desarrollo",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Escapar del laberinto subterráneo y alcanzar las escaleras.",
+    "donde": "H5"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "sala",
+    "at": "T17"
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [
+      "elixir_vida"
+    ],
+    "arrastra": []
+  },
+  "monstruo_errante": "abominacion",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "Lo que prometía ser una lucrativa incursión tras los misterios de una red de cavernas olvidadas devino en una trampa orquestada por las huestes del Terror. Privados de iluminación y en medio de galerías laberínticas colmadas de abominaciones y orcos sedientos de sangre, los aventureros afrontan una carrera desesperada por sobrevivir. El único propósito razonable es hallar la salida antes de sucumbir a las emboscadas.",
+    "pergamino": "Un explorador prometió guiaros hasta una galería subterránea que presuntamente custodiaba un legendario misterio. Tras adentraros por angostos desfiladeros y sinuosos corredores, habéis alcanzado una estancia provista de tres accesos cerrados. En ese instante crucial, el sujeto sofoca intencionadamente la antorcha y sus carcajadas burlonas resuenan en las sombras mientras huye a la carrera. Con amargura comprendéis que habéis sido traicionados y que debéis abrir paso velozmente hasta las escaleras de escape si queréis salvar la vida.",
+    "notas": {
+      "A": "Esta estancia constituye el punto de inicio de la aventura para los cuatro personajes, abandonados en la penumbra tras la huida del explorador traidor.",
+      "B": "Ambos muebles encierran riquezas: en cada arcón hay 100 piezas doradas, de modo que el botín conjunto suma 200 monedas.",
+      "C": "Este arcón incorpora un dispositivo con emanaciones de gas asfixiante. Si alguien busca tesoros sin neutralizar el resorte, inhala los vapores y pierde 3 puntos corporales. En su interior se custodia el artefacto Elixir de Vida, cuyas virtudes curativas constan en su respectiva carta."
+    },
+    "reglas_especiales": "Los héroes comienzan la expedición congregados en la cámara marcada con la letra A. No existe recompensa monetaria estipulada por la Corona para esta huida; el objetivo consiste en franquear los corredores y alcanzar las escaleras de salida en H5. El cofre de la habitación C posee una trampa de emanación tóxica que inflige 3 puntos corporales a quien lo abra sin desactivarlo.",
+    "cierre": "Tras eludir una sucesión de emboscadas y sortear pasajes asfixiantes infestados de abominaciones, vislumbráis el aire fresco que desciende por la escalera. Habéis burlado la trampa del falso explorador y asegurado el milagroso Elixir de Vida antes de abandonar el oscuro dédalo."
+  },
+  "resumen": "Abandonados a oscuras por un guía falso en un dédalo subterráneo colmado de abominaciones, los cuatro héroes deben abrirse paso hacia las escaleras de escape y recuperar el Elixir de Vida de un cofre tóxico.",
+  "pendientes": [],
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [],
+  "imagenes": {
+    "entrada": "escena.original.m09",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m09_traicion_guia",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "¡Atrapados en la penumbra!",
+      "texto": "El farol del guía se apaga de golpe y sus carcajadas se pierden por la galería. Brynn, Galaden, Kehli y Syrus quedan aislados en una cámara cerrada; solo queda hallar la escalera.",
+      "mesa": null,
+      "imagen": "escena.original.guia",
+      "efectos": []
+    },
+    {
+      "id": "m09_sala_cofres",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "G12"
+        ]
+      },
+      "repite": false,
+      "titulo": "La cámara de los arcones",
+      "texto": "Dos centinelas orcos vigilan un par de cofres pesados apoyados contra los muros de piedra. El brillo del hierro sugiere que esconden algo valioso.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m09_cofres_oro",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G11",
+          "G12",
+          "G13"
+        ]
+      },
+      "repite": false,
+      "titulo": "Botín entre los orcos",
+      "texto": "Al forzar las cerraduras de ambos arcones aparecen dos bolsas repletas con cien monedas de oro cada una.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 200
+        }
+      ]
+    },
+    {
+      "id": "m09_cofre_elixir",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "I11",
+          "I12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Gas tóxico y Elixir de Vida",
+      "texto": "Un chasquido libera una nube verdosa y asfixiante al abrir el cofre oculto. Entre la bruma, el héroe alcanza un frasco cristalino: el Elixir de Vida.",
+      "mesa": "Si ya habíais buscado y neutralizado trampas en la sala antes de abrir el cofre, el grupo puede acordar ignorar el daño del gas.",
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 3,
+          "a": "heroe"
+        },
+        {
+          "tipo": "tesoro",
+          "objetos": [
+            "elixir_vida"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09_escalera_vista",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "H5",
+          "I5",
+          "H6",
+          "I6"
+        ]
+      },
+      "repite": false,
+      "titulo": "Aire fresco en la escalera",
+      "texto": "Una brisa limpia desciende por los peldaños al final del pasadizo. El laberinto queda atrás si lográis alcanzar la salida con vida.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    }
+  ],
+  "fuente": {
+    "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+    "paginas": "20-21"
+  }
+}

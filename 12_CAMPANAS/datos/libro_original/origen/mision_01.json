@@ -1,0 +1,706 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_01",
+ "titulo": "La Prueba",
+ "orden": 1,
+ "de": 14,
+ "campana_id": "libro_original",
+ "peticion": {
+  "tipo": "jefe",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8001,
+  "jefe": "verag",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 01",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "goblin",
+    "guerrero_terror",
+    "momia",
+    "momia_fellmarg",
+    "orco",
+    "verag",
+    "zombi"
+   ],
+   "jefes": [
+    "verag"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura",
+    "trono",
+    "tumba"
+   ],
+   "trampas": [],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 0,
+    "max": 0
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 1
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 4
+    },
+    {
+     "id": "goblin",
+     "cantidad": 5
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 3
+    },
+    {
+     "id": "momia",
+     "cantidad": 1
+    },
+    {
+     "id": "momia_fellmarg",
+     "cantidad": 1
+    },
+    {
+     "id": "orco",
+     "cantidad": 6
+    },
+    {
+     "id": "verag",
+     "cantidad": 1
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura",
+    "trono",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "orco"
+  }
+ },
+ "quest": {
+  "id": "mision_01",
+  "title": "La Prueba",
+  "rock": [
+   "A1:Z1",
+   "M2:Z5",
+   "O6:Z6",
+   "R7:Z9",
+   "S10:Z10",
+   "F11:I13",
+   "R11:Z13",
+   "S14:Z18",
+   "P19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "F3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "D5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "D10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "D19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H19",
+    "edge": "N",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "B15",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "tumba",
+    "at": "K2",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "B6",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "G6",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "cofre",
+    "at": "K6"
+   },
+   {
+    "kind": "cofre",
+    "at": "L8"
+   },
+   {
+    "kind": "chimenea",
+    "at": "M8",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "trono",
+    "at": "K9"
+   },
+   {
+    "kind": "mesa",
+    "at": "L10",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "potro_tortura",
+    "at": "D11",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "F14",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "alacena",
+    "at": "P14",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "F16",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "L16",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "R17"
+   },
+   {
+    "kind": "biblioteca",
+    "at": "P18",
+    "w": 3,
+    "h": 1
+   }
+  ],
+  "traps": [],
+  "blocked": [
+   "A2",
+   "R10",
+   "O19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M6",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "zombi",
+    "at": "G2"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "J2"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "D3"
+   },
+   {
+    "kind": "momia_fellmarg",
+    "at": "G3"
+   },
+   {
+    "kind": "zombi",
+    "at": "G4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "J4"
+   },
+   {
+    "kind": "momia",
+    "at": "J5"
+   },
+   {
+    "kind": "orco",
+    "at": "E6"
+   },
+   {
+    "kind": "goblin",
+    "at": "D7"
+   },
+   {
+    "kind": "goblin",
+    "at": "G8"
+   },
+   {
+    "kind": "goblin",
+    "at": "H8"
+   },
+   {
+    "kind": "verag",
+    "at": "M9"
+   },
+   {
+    "kind": "orco",
+    "at": "O9"
+   },
+   {
+    "kind": "goblin",
+    "at": "C12"
+   },
+   {
+    "kind": "orco",
+    "at": "L12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "O12"
+   },
+   {
+    "kind": "orco",
+    "at": "C13"
+   },
+   {
+    "kind": "orco",
+    "at": "H15"
+   },
+   {
+    "kind": "goblin",
+    "at": "K15"
+   },
+   {
+    "kind": "orco",
+    "at": "I16"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Q16"
+   },
+   {
+    "kind": "abominacion",
+    "at": "K17"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "P17"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "C",
+    "at": "H3"
+   },
+   {
+    "letter": "D",
+    "at": "L6"
+   },
+   {
+    "letter": "E",
+    "at": "K8"
+   },
+   {
+    "letter": "A",
+    "at": "L15"
+   },
+   {
+    "letter": "B",
+    "at": "R16"
+   }
+  ],
+  "texts": [
+   {
+    "text": "VERAG",
+    "at": "N9"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "matar_jefe",
+   "descripcion": "Localizar y destruir a la monstruosa gárgola Verag en las catacumbas de Fellmarg.",
+   "donde": "M9"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "B15"
+  },
+  "zonas": [
+   {
+    "letra": "C",
+    "at": "H3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este sepulcro cobija al antiguo paladín que custodia el reposo de Fellmarg, ahora alzado como momia protectora. "
+    },
+    "sala": "S2"
+   },
+   {
+    "letra": "D",
+    "at": "L6",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El aventurero que registre primero este baúl en busca de riquezas recolecta 84 monedas de oro."
+    },
+    "sala": "S3"
+   },
+   {
+    "letra": "E",
+    "at": "K8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Quien inspeccione en primer lugar este cofre del tesoro se apodera de 120 monedas de oro."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "A",
+    "at": "L15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al examinar este armero, los aventureros solo aprecian filos mellados, maderas carcomidas y hierros inservibles consumidos por el óxido. "
+    },
+    "sala": "S18"
+   },
+   {
+    "letra": "B",
+    "at": "R16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El arca se encuentra completamente desprovista de objetos o riquezas en su interior."
+    },
+    "sala": "S19"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 1
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 4
+   },
+   {
+    "id": "goblin",
+    "cantidad": 5
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 3
+   },
+   {
+    "id": "momia",
+    "cantidad": 1
+   },
+   {
+    "id": "momia_fellmarg",
+    "cantidad": 1
+   },
+   {
+    "id": "orco",
+    "cantidad": 6
+   },
+   {
+    "id": "verag",
+    "cantidad": 1
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "mision_de_entrenamiento",
+   "sin_trampas"
+  ],
+  "momentos": [
+   {
+    "id": "m01_sin_trampas",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Sin trampas ni secretos",
+    "texto": "Mentor os advierte antes de bajar: en estas catacumbas no hallaréis trampas ni puertas secretas. Aun así, las estancias están plagadas de enemigos; manteneos unidos y cubríos las espaldas.",
+    "mesa": null,
+    "imagen": "escena.original.m01",
+    "efectos": []
+   },
+   {
+    "id": "m01_armero_a",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "L15"
+     ]
+    },
+    "repite": false,
+    "titulo": "Armero herrumbroso",
+    "texto": "Revisáis el estante de armas esperando hallar buen acero, pero solo encontráis hojas melladas, astas partidas y hierro devorado por la herrumbre. No hay nada aprovechable.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m01_cofre_b",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "R16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Arcón saqueado",
+    "texto": "Alzáis la pesada tapa del arcón esperando monedas antiguas, pero dentro solo queda polvo seco y telarañas. Alguien vació este cofre mucho antes de vuestra llegada.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m01_momia_c",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "G3",
+      "H3"
+     ]
+    },
+    "repite": false,
+    "titulo": "El guardián de Fellmarg",
+    "texto": "Entre el polvo sepulcral se incorpora una momia de porte marcial. En vida fue un paladín formidable, y ni siquiera la muerte ha apagado su furia protectora.",
+    "mesa": "Esta momia guardiana ataca con 4 dados de combate en lugar de 3.",
+    "imagen": "escena.original.momia",
+    "efectos": []
+   },
+   {
+    "id": "m01_cofre_d",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "L6"
+     ]
+    },
+    "repite": false,
+    "titulo": "Cofre del trono",
+    "texto": "Forzáis el primero de los cofres de la cámara central y el brillo dorado ilumina las losas: recogéis 84 monedas de oro intactas.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 84,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m01_cofre_e",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "K8"
+     ]
+    },
+    "repite": false,
+    "titulo": "Segundo arcón real",
+    "texto": "Inspeccionáis el otro cofre de la estancia y bajo su tapa asegurada halláis un botín de 120 monedas de oro.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 120,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m01_verag_cae",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "M9"
+    },
+    "repite": false,
+    "titulo": "¡Verag se desmorona!",
+    "texto": "Vuestro último golpe resquebraja el pecho pétreo de la gárgola, que se desploma hecha añicos sobre el suelo de la cripta. La amenaza de Fellmarg ha terminado.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.original.m01",
+   "jefe": "escena.original.gargola",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "verag",
+   "figura": "gargola",
+   "at": "M9",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 6,
+    "ataque": 4,
+    "defensa": 5,
+    "cuerpo": 3,
+    "mente": 4,
+    "verificado": true,
+    "fuente": "Carta de monstruo de la caja base (JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3), leída por dos IAs y comprobada a ojo; decisión del usuario del 19/11/2026: mandan las cartas"
+   }
+  },
+  "monstruo_errante": {
+   "id": "orco"
+  }
+ },
+ "texto": {
+  "historia": "Mentor ha culminado la instrucción básica de los recién llegados al estudio. Para evaluar si su temple es digno de acometer empresas mayores, los envía a los oscuros corredores subterráneos de Fellmarg. Bajo esas bóvedas derruidas aguardan fieras criaturas del Terror y un guardián alado de piedra que deberán aniquilar.",
+  "pergamino": "Vuestro periodo de aprendizaje ha concluido favorablemente, valientes discípulos. Ha llegado la hora de afrontar vuestro bautismo de fuego en los sepulcros olvidados de Fellmarg. Vuestra meta consiste en rastrear y abatir a Verag, una sanguinaria gárgola agazapada en las profundidades. Avanzad coordinando cada movimiento, pues en este primer desafío vuestra unión marcará la diferencia entre la victoria y la caída. Que la fortuna acompañe vuestro acero.",
+  "notas": {
+   "A": "Al examinar este armero, los aventureros solo aprecian filos mellados, maderas carcomidas y hierros inservibles consumidos por el óxido. Ninguna pieza puede ser aprovechada.",
+   "B": "El arca se encuentra completamente desprovista de objetos o riquezas en su interior.",
+   "C": "Este sepulcro cobija al antiguo paladín que custodia el reposo de Fellmarg, ahora alzado como momia protectora. En el combate ofensivo ataca empleando cuatro dados, superando la dotación ordinaria de su especie.",
+   "D": "El aventurero que registre primero este baúl en busca de riquezas recolecta 84 monedas de oro.",
+   "E": "Quien inspeccione en primer lugar este cofre del tesoro se apodera de 120 monedas de oro."
+  },
+  "reglas_especiales": "Zargon debe advertir al grupo de que en este recorrido inicial no encontrarán trampas ocultas ni puertas secretas, aunque la ferocidad y abundancia de monstruos convierten la incursión en un desafío muy exigente.",
+  "cierre": "Con la caída de Verag y la cripta asegurada, los héroes regresan junto a Mentor con la satisfacción del deber cumplido. El sabio hechicero asiente complacido: han superado la prueba inicial y demostrado su valía para defender el Reino."
+ },
+ "avisos": [],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "hq_m01_la_prueba",
+  "resumen": "Primera prueba de los héroes en las catacumbas de Fellmarg. Deberán coordinarse para recorrer estancias plagadas de muertos vivientes y orcos, hasta hallar y exterminar a la salvaje gárgola Verag.",
+  "fuente": {
+   "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+   "paginas": "4-5"
+  }
+ }
+}

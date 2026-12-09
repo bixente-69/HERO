@@ -1,0 +1,122 @@
+{
+  "hoja": "base_cartas_p03.jpg",
+  "cartas": [
+    {
+      "recorte": "base_cartas_p03_f1c1",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Goblin",
+      "cifras": {"movimiento": 10, "ataque": 2, "defensa": 1, "cuerpo": 1, "mente": 1},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p03_f1c2",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Orco",
+      "cifras": {"movimiento": 8, "ataque": 3, "defensa": 2, "cuerpo": 1, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p03_f1c3",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Abominación",
+      "cifras": {"movimiento": 6, "ataque": 3, "defensa": 3, "cuerpo": 2, "mente": 3},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p03_f2c1",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Zombi",
+      "cifras": {"movimiento": 5, "ataque": 2, "defensa": 3, "cuerpo": 1, "mente": 0},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p03_f2c2",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Esqueleto",
+      "cifras": {"movimiento": 6, "ataque": 2, "defensa": 2, "cuerpo": 1, "mente": 0},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p03_f2c3",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Momia",
+      "cifras": {"movimiento": 4, "ataque": 3, "defensa": 4, "cuerpo": 2, "mente": 0},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p03_f3c1",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Guerrero del Terror",
+      "cifras": {"movimiento": 7, "ataque": 4, "defensa": 4, "cuerpo": 3, "mente": 3},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p03_f3c2",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Gárgola",
+      "cifras": {"movimiento": 6, "ataque": 4, "defensa": 5, "cuerpo": 3, "mente": 4},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p03_f3c3",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Fimir",
+      "cifras": {"movimiento": 6, "ataque": 3, "defensa": 3, "cuerpo": 2, "mente": 3},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    }
+  ]
+}

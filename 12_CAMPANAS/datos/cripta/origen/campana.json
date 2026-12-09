@@ -1,0 +1,151 @@
+{
+ "formato": "deshero_campana",
+ "version": 1,
+ "id": "cripta",
+ "titulo": "La Cripta de la Oscuridad Perpetua",
+ "peticion": {
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil"
+ },
+ "arco": [
+  {
+   "orden": 1,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Ciudad ocupada",
+   "arrastra_de": []
+  },
+  {
+   "orden": 2,
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "La prisión de la ciudad ocupada",
+   "arrastra_de": []
+  },
+  {
+   "orden": 3,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "El Pantano de las Penas",
+   "arrastra_de": []
+  },
+  {
+   "orden": 4,
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Minas enanas de Tyjit Shaleaxe",
+   "arrastra_de": []
+  },
+  {
+   "orden": 5,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "La ciudad hundida bajo las minas",
+   "arrastra_de": []
+  },
+  {
+   "orden": 6,
+   "rol": "climax",
+   "tipo": "huir",
+   "lugar": "La Tumba del Odio",
+   "arrastra_de": []
+  },
+  {
+   "orden": 7,
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "Catacumbas bajo la Tumba del Odio",
+   "arrastra_de": []
+  },
+  {
+   "orden": 8,
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "La Forja del Rey de la Montaña",
+   "arrastra_de": []
+  },
+  {
+   "orden": 9,
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "Santuario de Kedrick Gilbane",
+   "arrastra_de": []
+  },
+  {
+   "orden": 10,
+   "rol": "climax",
+   "tipo": "huir",
+   "lugar": "Las profundidades de la cripta",
+   "arrastra_de": []
+  }
+ ],
+ "misiones": [
+  "mision_01.json",
+  "mision_02.json",
+  "mision_03.json",
+  "mision_04.json",
+  "mision_05.json",
+  "mision_06.json",
+  "mision_07.json",
+  "mision_08.json",
+  "mision_09.json",
+  "mision_10.json"
+ ],
+ "localizaciones": [
+  {
+   "orden": 1,
+   "nombre": "La Taberna «La Rata y la Vela»"
+  },
+  {
+   "orden": 2,
+   "nombre": "La Fuga"
+  },
+  {
+   "orden": 3,
+   "nombre": "El Pantano de las Penas"
+  },
+  {
+   "orden": 4,
+   "nombre": "La Mina Perdida de Tyjit Shaleaxe"
+  },
+  {
+   "orden": 5,
+   "nombre": "La Ciudad Hundida de Buubhealxea"
+  },
+  {
+   "orden": 6,
+   "nombre": "La Tumba del Odio"
+  },
+  {
+   "orden": 7,
+   "nombre": "Salas de la Perdición"
+  },
+  {
+   "orden": 8,
+   "nombre": "La Forja del Rey de la Montaña"
+  },
+  {
+   "orden": 9,
+   "nombre": "El Trono del Caballero de la Muerte"
+  },
+  {
+   "orden": 10,
+   "nombre": "La Cripta de la Oscuridad Perpetua"
+  }
+ ],
+ "villano": "kedrick_gilbane",
+ "texto": {
+  "relato": "Vuestra ciudad natal ha caído bajo el yugo de Zargon. Como una oleada imparable de hierro y acero, sus legiones de orcos y goblins han ocupado las calles, confiscado los negocios y arrojado a prisión o al patíbulo a cualquiera que osara resistirse. Tras reponer fuerzas en vuestro refugio clandestino, decidís acercaros juntos a vuestra taberna de siempre, «La Rata y la Vela», en busca de un poco de aliento y noticias frescas. Allí, el posadero Toni corre apurado sirviendo jarras a los soldados invasores. Entre el alboroto del local, un gnomo anciano pasado de copas presume a voces de cierto pergamino recién hallado que señala el camino hacia una reliquia legendaria, oculta en la tumba de un adalid no muerto bajo una ciénaga maldita. Todos conocéis viejas historias sobre aventureros y parientes que perdieron la vida buscando ese sepulcro olvidado. Si aquel mapa conduce de verdad al túmulo perdido de Kedrick Gilbane, jamás deberá caer en poder de los ejércitos de Zargon: el porvenir de toda la comarca pende de un hilo.",
+  "epilogo": "Habéis superado la empresa más ardua hasta el momento, aunque no siempre con elegancia, pero por suerte nadie reparte medallas al estilo bajo tierra. Con la caída de Kedrick Gilbane, la derrota del dragón Venim y la recuperación de las reliquias ocultas en las profundidades, habéis impedido que los esbirros de Zargon se apoderen de un poder devastador. Sin embargo, las noches siguientes no traen sosiego. Cada vez que cerráis los ojos os asaltan pesadillas idénticas: un erial volcánico reseco bajo un cielo ceniciento y una imponente torre de obsidiana alzándose en la lejanía. Quien empuña y ciñe la Corona de las Sombras siente esas visiones con un dolor cada día más agudo. Pronto comprendéis que la corona encierra una mácula oscura que deberá ser destruida, ligada de algún modo a aquella fortaleza remota. No hay descanso duradero para quienes defienden el reino: apenas termina una campaña, otra amenaza ya aguarda en el horizonte."
+ },
+ "imagenes": {
+  "portada": "escena.cripta.portada",
+  "prologo": "escena.cripta.consejo",
+  "epilogo": "escena.cripta.epilogo"
+ }
+}

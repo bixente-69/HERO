@@ -1,0 +1,192 @@
+{
+ "_meta": {
+  "catalogo": "losetas",
+  "descripcion": "Losetas y tableros que NO son el tablero estandar de HeroQuest (suelos, plazas, arenas). Solo contiene lo MEDIDO o citado en el estudio de patrones (08_estudio_patrones); lo no medido va con `medido: false` y sin cifras inventadas. El generador de misiones NO lo usa todavia (tajo P16); la app lo muestra en «Base de datos».",
+  "version": 1,
+  "actualizado": "2026-11-30",
+  "filtrable_por_expansion": false,
+  "campos": {
+   "id": "identificador unico",
+   "tipo": "tablero | loseta",
+   "w,h": "casillas de ancho y alto (null = no medido)",
+   "suelo": "como es el suelo (texto libre)",
+   "medido": "true si hay un modelo medido del plano; false si solo se sabe que existe",
+   "origen": "heroquest | descent | mezo | propia | fan:<paquete>",
+   "expansion": "expansion o libro del que sale la pieza",
+   "fuente": "de donde sale el dato (informe, pagina)",
+   "modelo": "(opcional) ruta, desde la carpeta del kit, del fichero con el plano medido",
+   "juegos": "(opcional) lista de juegos para los que vale la pieza: deshero | herodes; si falta o va vacia vale para los dos",
+   "notas": "(opcional) lo que haya que saber"
+  },
+  "esquema": {
+   "version": 1,
+   "obligatorios": [
+    "origen",
+    "tipo",
+    "medido",
+    "fuente"
+   ],
+   "tipos": {
+    "tipo": "str",
+    "suelo": "str",
+    "medido": "bool",
+    "expansion": "str",
+    "fuente": "str",
+    "modelo": [
+     "str",
+     "null"
+    ],
+    "notas": "str",
+    "juegos": "list",
+    "juegos[]": "str"
+   },
+   "enums": {
+    "tipo": [
+     "tablero",
+     "loseta"
+    ],
+    "juegos[]": [
+     "deshero",
+     "herodes"
+    ]
+   }
+  },
+  "ayuda_jugador": {
+   "id": {
+    "etiqueta": "Código interno",
+    "ayuda": "Nombre corto, sin espacios ni tildes, con el que la app reconoce esta pieza. No se puede repetir."
+   },
+   "nombre": {
+    "etiqueta": "Nombre visible",
+    "ayuda": "Es el nombre que verá el jugador al elegir este tablero o loseta en la app."
+   },
+   "fuente": {
+    "etiqueta": "Referencia de origen",
+    "ayuda": "Indica dónde se comprobó la información de la pieza, como un libro o un plano. Sirve para poder revisarla después."
+   },
+   "medido": {
+    "etiqueta": "Plano comprobado",
+    "ayuda": "Señala si ya existe un plano con medidas comprobadas. Si no está marcado, solo se sabe que la pieza existe."
+   },
+   "origen": {
+    "etiqueta": "Juego de procedencia",
+    "ayuda": "Indica de qué juego o creación procede la pieza, por ejemplo HeroQuest, Descent o una creación propia.",
+    "opciones": {"propia": "Creación propia", "heroquest": "HeroQuest", "descent": "Descent", "mezo": "Mezo", "fan": "De aficionados"}
+   },
+   "tipo": {
+    "etiqueta": "Clase de pieza",
+    "ayuda": "Distingue si la pieza es una zona completa de juego o una sección pequeña que se coloca en la mesa.",
+    "opciones": {
+     "tablero": "Tablero completo",
+     "loseta": "Loseta adicional"
+    }
+   },
+   "expansion": {
+    "etiqueta": "Caja o expansión",
+    "ayuda": "Indica la caja, expansión o libro donde aparece la pieza. Ayuda a saber qué material hace falta para usarla."
+   },
+   "juegos": {
+    "etiqueta": "Juegos compatibles",
+    "ayuda": "Permite elegir en qué juegos de la app puede usarse la pieza. Si no eliges ninguno, estará disponible en ambos.",
+    "opciones": {
+     "deshero": "DesHero",
+     "herodes": "HeroDes"
+    }
+   },
+   "modelo": {
+    "etiqueta": "Plano preparado",
+    "ayuda": "Señala dónde está el plano medido que usa la app, con sus casillas y paredes. Se deja vacío si todavía no existe."
+   },
+   "notas": {
+    "etiqueta": "Detalles adicionales",
+    "ayuda": "Añade cualquier detalle útil sobre la pieza, como otras misiones que la usan o alguna limitación conocida."
+   },
+   "suelo": {
+    "etiqueta": "Aspecto del suelo",
+    "ayuda": "Describe cómo se ve el terreno, por ejemplo piedra de mazmorra, arena o plaza. Ayuda a reconocer el ambiente de juego."
+   }
+  }
+ },
+ "entradas": [
+  {
+   "id": "tablero_estandar",
+   "nombre": "Tablero estandar de HeroQuest",
+   "tipo": "tablero",
+   "w": 26,
+   "h": 19,
+   "suelo": "mazmorra de HeroQuest: salas y pasillos de baldosa de piedra",
+   "medido": true,
+   "origen": "heroquest",
+   "expansion": "caja_base",
+   "fuente": "04_generador_mapas/board.json: 494 casillas y 184+167 paredes verificadas por pixeles contra la pagina 32 del libro (14/10/2026)",
+   "modelo": "04_generador_mapas/board.json",
+   "notas": "Es el unico tablero que usa el generador hoy. Tambien lo usan Las Junglas de Delthrak y Los Salones de Durrag-Dol (medido en P13)."
+  },
+  {
+   "id": "tablero_gris_despertar",
+   "nombre": "Tablero de El Despertar, cara gris",
+   "tipo": "tablero",
+   "w": 26,
+   "h": 19,
+   "suelo": "el mismo suelo que el tablero estandar",
+   "medido": true,
+   "origen": "heroquest",
+   "expansion": "el_despertar",
+   "fuente": "08_estudio_patrones/piezas_heval/LEEME_P13.md: la cara gris del tablero reversible (p. 34) coincide en 494 de 494 casillas con el estandar girado 90 grados",
+   "notas": "No es un tablero nuevo: es el estandar impreso en la cara gris del tablero reversible."
+  },
+  {
+   "id": "tablero_naranja_despertar",
+   "nombre": "Tablero de El Despertar, cara naranja",
+   "tipo": "tablero",
+   "w": 26,
+   "h": 19,
+   "suelo": "roca naranja con grano de impresion",
+   "medido": true,
+   "origen": "heroquest",
+   "expansion": "el_despertar",
+   "fuente": "08_estudio_patrones/piezas_heval/LEEME_P13.md: modelo por consenso de 10 paginas (21 salas, 321 casillas de sala y 173 de pasillo), comparado con la p. 34 girada",
+   "modelo": "08_estudio_patrones/piezas_heval/board_naranja.json",
+   "notas": "Tablero NUEVO: otro plano de salas y pasillos. El generador todavia no sabe usarlo (tajo P16)."
+  },
+  {
+   "id": "loseta_arena_horda",
+   "nombre": "Loseta de arena en cruz de La Horda del Ogro",
+   "tipo": "loseta",
+   "w": null,
+   "h": null,
+   "suelo": "arena en cruz: combate de arena sin puertas y con fichas de torneo",
+   "medido": false,
+   "origen": "heroquest",
+   "expansion": "horda_del_ogro",
+   "fuente": "08_estudio_patrones/piezas_heval/LEEME_P13.md: misiones 1 a 3 de La Horda (pp. 20, 22 y 24); no se hizo ficha de mapa",
+   "notas": "Medidas pendientes: solo se sabe que no es el tablero de 26 x 19 casillas."
+  },
+  {
+   "id": "plaza_luna_del_terror",
+   "nombre": "Plaza de La Luna del Terror",
+   "tipo": "loseta",
+   "w": null,
+   "h": null,
+   "suelo": "baldosa de plaza colocada sobre una sala, con un anillo de pasillos alrededor",
+   "medido": false,
+   "origen": "heroquest",
+   "expansion": "luna_del_terror",
+   "fuente": "08_estudio_patrones/piezas_luna/LEEME_P4.md: losa grande detectada por plantilla (regla del libro, p. 4)",
+   "notas": "Se pone sobre el tablero estandar; su huella cambia en cada mision y no esta medida como pieza."
+  },
+  {
+   "id": "escondite_luna_del_terror",
+   "nombre": "Escondite de La Luna del Terror",
+   "tipo": "loseta",
+   "w": null,
+   "h": null,
+   "suelo": "losa de escondite sobre el tablero estandar",
+   "medido": false,
+   "origen": "heroquest",
+   "expansion": "luna_del_terror",
+   "fuente": "08_estudio_patrones/piezas_luna/LEEME_P4.md: losa detectada por plantilla (puntuacion 0,81-0,85)",
+   "notas": "Se parece a la baldosa del tablero: sus casillas no se cuentan como suelo nuevo."
+  }
+ ]
+}

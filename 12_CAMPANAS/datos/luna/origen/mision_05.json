@@ -1,0 +1,826 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_05",
+ "titulo": "Caos en las Calles",
+ "orden": 5,
+ "de": 10,
+ "campana_id": "luna",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8005,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 05",
+   "enemigos": [
+    "arquero_elfico",
+    "asesina",
+    "espectro",
+    "esqueleto",
+    "guardia_magico",
+    "guerrero_elfico",
+    "guerrero_terror",
+    "momia",
+    "sectario_terror",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero",
+    "tumba"
+   ],
+   "trampas": [
+    "bloque",
+    "foso",
+    "trampa_abrojos"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 9,
+    "max": 9
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "arquero_elfico",
+     "cantidad": 4
+    },
+    {
+     "id": "asesina",
+     "cantidad": 3
+    },
+    {
+     "id": "espectro",
+     "cantidad": 6
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 3
+    },
+    {
+     "id": "guardia_magico",
+     "cantidad": 3
+    },
+    {
+     "id": "guerrero_elfico",
+     "cantidad": 2
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 3
+    },
+    {
+     "id": "momia",
+     "cantidad": 1
+    },
+    {
+     "id": "sectario_terror",
+     "cantidad": 7
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "guardia_magico"
+  },
+  "expansion": "luna_del_terror"
+ },
+ "quest": {
+  "id": "mision_05",
+  "title": "Caos en las Calles",
+  "rock": [
+   "A1:K1",
+   "A2:I4",
+   "A5:E10",
+   "R6:U9",
+   "S10:Y10",
+   "A11:G13",
+   "R11:Z13",
+   "A14:I18",
+   "S14:Z14",
+   "S15:U18",
+   "Z15:Z17",
+   "A19:K19"
+  ],
+  "doors": [
+   {
+    "at": "U2",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "M4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "X6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J9",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "I11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "X19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "O4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z19",
+    "edge": "E",
+    "type": "open"
+   },
+   {
+    "at": "Z9",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "biblioteca",
+    "at": "J2",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "Q2"
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "W2",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "estante_armas",
+    "at": "F6",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "alacena",
+    "at": "O6",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "V8",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "mesa",
+    "at": "M9",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "cofre",
+    "at": "H12"
+   },
+   {
+    "kind": "chimenea",
+    "at": "W15",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "tumba",
+    "at": "J17",
+    "w": 3,
+    "h": 2
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_abrojos",
+    "at": "M3"
+   },
+   {
+    "kind": "trampa_abrojos",
+    "at": "N3"
+   },
+   {
+    "kind": "foso",
+    "at": "R3"
+   },
+   {
+    "kind": "trampa_abrojos",
+    "at": "T3"
+   },
+   {
+    "kind": "trampa_abrojos",
+    "at": "Z7"
+   },
+   {
+    "kind": "bloque",
+    "at": "J11"
+   },
+   {
+    "kind": "trampa_abrojos",
+    "at": "M11"
+   },
+   {
+    "kind": "trampa_abrojos",
+    "at": "Y16"
+   },
+   {
+    "kind": "trampa_abrojos",
+    "at": "W18"
+   }
+  ],
+  "blocked": [
+   "L1",
+   "R1",
+   "Z3",
+   "J7",
+   "F10",
+   "R10",
+   "Z10",
+   "Q12",
+   "Z18",
+   "L19"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "arquero_elfico",
+    "at": "M1"
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "N1"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "S3"
+   },
+   {
+    "kind": "guardia_magico",
+    "at": "N4"
+   },
+   {
+    "kind": "asesina",
+    "at": "S4"
+   },
+   {
+    "kind": "momia",
+    "at": "W4"
+   },
+   {
+    "kind": "espectro",
+    "at": "X4"
+   },
+   {
+    "kind": "asesina",
+    "at": "Z4"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "K5"
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "T5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "W5"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "X5"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "J6"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "G7"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G8"
+   },
+   {
+    "kind": "zombi",
+    "at": "H8"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "L8"
+   },
+   {
+    "kind": "espectro",
+    "at": "M8"
+   },
+   {
+    "kind": "guardia_magico",
+    "at": "M12"
+   },
+   {
+    "kind": "espectro",
+    "at": "N12"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "O12"
+   },
+   {
+    "kind": "guardia_magico",
+    "at": "N14"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "P14"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "Q14"
+   },
+   {
+    "kind": "espectro",
+    "at": "J15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "L15"
+   },
+   {
+    "kind": "espectro",
+    "at": "Q15"
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "V15"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "J16"
+   },
+   {
+    "kind": "espectro",
+    "at": "K16"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "R16"
+   },
+   {
+    "kind": "zombi",
+    "at": "Q17"
+   },
+   {
+    "kind": "asesina",
+    "at": "V17"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "X17"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "E",
+    "at": "J5"
+   },
+   {
+    "letter": "G",
+    "at": "P5"
+   },
+   {
+    "letter": "F",
+    "at": "W7"
+   },
+   {
+    "letter": "C",
+    "at": "H9"
+   },
+   {
+    "letter": "D",
+    "at": "I11"
+   },
+   {
+    "letter": "X",
+    "at": "J12"
+   },
+   {
+    "letter": "B",
+    "at": "X18"
+   },
+   {
+    "letter": "A",
+    "at": "S19"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Encontrar aliados o rescatar al mercader y escapar por la salida.",
+   "donde": "Z9"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "Z19",
+   "borde": "E"
+  },
+  "zonas": [
+   {
+    "letra": "E",
+    "at": "J5",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S3"
+   },
+   {
+    "letra": "G",
+    "at": "P5",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona G; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S4"
+   },
+   {
+    "letra": "F",
+    "at": "W7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona F; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "C",
+    "at": "H9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "D",
+    "at": "I11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S14"
+   },
+   {
+    "letra": "X",
+    "at": "J12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona X; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    }
+   },
+   {
+    "letra": "B",
+    "at": "X18",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S22"
+   },
+   {
+    "letra": "A",
+    "at": "S19",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    }
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "arquero_elfico",
+    "cantidad": 4
+   },
+   {
+    "id": "asesina",
+    "cantidad": 3
+   },
+   {
+    "id": "espectro",
+    "cantidad": 6
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 3
+   },
+   {
+    "id": "guardia_magico",
+    "cantidad": 3
+   },
+   {
+    "id": "guerrero_elfico",
+    "cantidad": 2
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 3
+   },
+   {
+    "id": "momia",
+    "cantidad": 1
+   },
+   {
+    "id": "sectario_terror",
+    "cantidad": 7
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "defender_a_pnj",
+   "cofre_trampa",
+   "disfraz_y_sigilo",
+   "mecanismo_oculto"
+  ],
+  "salida": {
+   "at": "Z9",
+   "borde": "E"
+  },
+  "momentos": [
+   {
+    "id": "m05_disfraces",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Ocultos entre la multitud",
+    "texto": "Las patrullas registran cada calle. Los héroes pueden tomar disfraces antes de avanzar.",
+    "mesa": "Cada héroe decide si toma una ficha de disfraz.",
+    "imagen": "escena.luna.m05",
+    "efectos": []
+   },
+   {
+    "id": "m05_bloque",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "S19"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡La calle se cierra!",
+    "texto": "Un mecanismo ruge sobre el arco de entrada.",
+    "mesa": "Si el héroe no está disfrazado, coloca el bloque móvil marcado en J12 y cierra ese paso.",
+    "imagen": "escena.general.trampa",
+    "efectos": []
+   },
+   {
+    "id": "m05_elfos",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "X18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Prueba de lealtad",
+    "texto": "Los elfos escondidos exigen una señal de confianza antes de revelar a quién debéis salvar.",
+    "mesa": "Podéis gastar reputación. Si lo hacéis, retira a estos enemigos y no coloques la patrulla indicada de la plaza; revela además la puerta de C.",
+    "imagen": "escena.luna.informante",
+    "efectos": []
+   },
+   {
+    "id": "m05_mercader",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "H9"
+     ]
+    },
+    "repite": false,
+    "titulo": "Un mercader acorralado",
+    "texto": "Un comerciante herido resiste mientras los atacantes destrozan su local.",
+    "mesa": "Tiene 2 puntos de Cuerpo y defiende con 2 dados. Si sobrevive a los monstruos de la sala, el grupo gana 400 monedas y revela la trampilla.",
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m05_cerradura",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "I11"
+     ]
+    },
+    "repite": false,
+    "titulo": "El arcón de la estrella",
+    "texto": "El amuleto encaja en la puerta y permite alcanzar un tesoro excepcional.",
+    "mesa": "Solo puede obtenerse si el grupo consiguió el amuleto con forma de estrella en la misión anterior.",
+    "imagen": "escena.luna.amuleto",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 700,
+      "repartir": false,
+      "objetos": [
+       "pocion_curacion_luna",
+       "pocion_curacion_luna"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m05_alquimia",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "W7"
+     ]
+    },
+    "repite": false,
+    "titulo": "Frascos abandonados",
+    "texto": "Dos preparados intactos esperan en el banco del alquimista.",
+    "mesa": "Entrega dos pociones al azar; no robes carta de tesoro.",
+    "imagen": "escena.luna.cofre",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m05_cofre_g",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "P5"
+     ]
+    },
+    "repite": false,
+    "titulo": "Dardo venenoso",
+    "texto": "Un clic revela demasiado tarde el mecanismo del cofre.",
+    "mesa": "Si la trampa no fue desarmada, aplica 3 puntos de daño al héroe que lo abre antes de entregar el tesoro.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 400,
+      "repartir": false,
+      "objetos": [
+       "pocion_destino_imprevisible_luna"
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.luna.m05",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "sin_muros": [
+   "L13:S19"
+  ],
+  "monstruo_errante": {
+   "id": "guardia_magico"
+  }
+ },
+ "texto": {
+  "historia": "Rumores falsos han vuelto a la ciudad contra sus defensores y los guardias estrechan el cerco.",
+  "pergamino": "Encontrad a quienes aún confían en vosotros. Una puerta de estas calles debe ocultar un camino seguro.",
+  "notas": {
+   "A": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "B": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "C": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "D": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "E": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "F": "Consulta el momento o la regla especial correspondiente a la zona F; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "G": "Consulta el momento o la regla especial correspondiente a la zona G; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "X": "Consulta el momento o la regla especial correspondiente a la zona X; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+  },
+  "reglas_especiales": "Los disfraces permiten cruzar ciertas zonas sin disparar alarmas. Varias rutas dependen de decisiones tomadas en misiones anteriores.",
+  "cierre": "Entre disturbios y patrullas, el grupo alcanza una ruta de fuga antes de volver a caer preso."
+ },
+ "avisos": [
+  "Disfraces y el bloque de la entrada se controlan en mesa porque el motor no guarda ese estado.",
+  "En B, gastar reputación cambia qué enemigos aparecen en la plaza y descubre una puerta; no hay efectos condicionales de pago ni retirada múltiple.",
+  "La sala C cambia según el lado de entrada; tampoco puede seguirse automáticamente la vida del mercader ni premiar su supervivencia.",
+  "La puerta D solo se abre con el amuleto estelar de la misión 4; se valida en mesa.",
+  "La barrera de E puede romperse voluntariamente; se sustituye por puerta abierta en mesa.",
+  "El dardo del cofre G solo daña si no se desarmó antes; el motor no conoce esa condición.",
+  "El monstruo errante depende del disfraz: Espectro o Guardia Mágico."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "luna_m05_caos_en_las_calles",
+  "resumen": "Huida urbana con disfraces, una alianza opcional y la defensa de un mercader.",
+  "fuente": {
+   "pdf": "11.1 - Luna Del Terror - Libro de Misiones.pdf",
+   "paginas": "23"
+  }
+ }
+}

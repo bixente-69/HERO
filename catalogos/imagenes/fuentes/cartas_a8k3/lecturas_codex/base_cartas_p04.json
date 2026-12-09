@@ -1,0 +1,122 @@
+{
+  "hoja": "base_cartas_p04.jpg",
+  "cartas": [
+    {
+      "recorte": "base_cartas_p04_f1c1",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p04_f1c2",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p04_f1c3",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p04_f2c1",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p04_f2c2",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p04_f2c3",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p04_f3c1",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p04_f3c2",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "base_cartas_p04_f3c3",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    }
+  ]
+}

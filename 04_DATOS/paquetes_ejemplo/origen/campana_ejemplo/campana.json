@@ -1,0 +1,98 @@
+{
+  "formato": "deshero_campana",
+  "version": 1,
+  "sistema": "deshero",
+  "id": "campana_ejemplo",
+  "titulo": null,
+  "peticion": {
+    "modo": "guiada",
+    "heroes": [
+      "brynn",
+      "kehli"
+    ],
+    "heroes_por_mision": {},
+    "dificultad": "media",
+    "n_misiones": 3,
+    "tema": "mixto",
+    "semilla": 21,
+    "mapa": "distribuido"
+  },
+  "arco": [
+    {
+      "orden": 1,
+      "rol": "presentacion",
+      "tipo": "limpieza",
+      "lugar": null,
+      "jefe": null,
+      "protagonista": "brynn",
+      "arrastra_de": [],
+      "giro": false
+    },
+    {
+      "orden": 2,
+      "rol": "giro",
+      "tipo": "huida",
+      "lugar": null,
+      "jefe": null,
+      "protagonista": "kehli",
+      "arrastra_de": [
+        "arco"
+      ],
+      "giro": true
+    },
+    {
+      "orden": 3,
+      "rol": "climax",
+      "tipo": "jefe",
+      "lugar": null,
+      "jefe": "wardoz",
+      "protagonista": "brynn",
+      "arrastra_de": [
+        "pocion_fuerza_gelida_horror",
+        "pista_2"
+      ],
+      "giro": false
+    }
+  ],
+  "misiones": [
+    "mision_01.json",
+    "mision_02.json",
+    "mision_03.json"
+  ],
+  "pnj": [],
+  "villano": "wardoz",
+  "localizaciones": [
+    {
+      "orden": 1,
+      "id": null,
+      "nombre": null
+    },
+    {
+      "orden": 2,
+      "id": null,
+      "nombre": null
+    },
+    {
+      "orden": 3,
+      "id": null,
+      "nombre": null
+    }
+  ],
+  "reglas_campana": [],
+  "texto": {
+    "relato": null,
+    "epilogo": null,
+    "pnj": {}
+  },
+  "avisos": [
+    "mueble mesa: colocacion no declarada; se infiere 'centro'",
+    "mueble cofre: colocacion no declarada; se infiere 'centro'",
+    "mueble alacena: colocacion no declarada; se infiere 'pared'",
+    "mueble biblioteca: colocacion no declarada; se infiere 'pared'",
+    "mueble trono: colocacion no declarada; se infiere 'centro'",
+    "mueble chimenea: colocacion no declarada; se infiere 'pared'",
+    "mueble estante_armas: colocacion no declarada; se infiere 'pared'",
+    "mueble tumba: colocacion no declarada; se infiere 'centro'",
+    "ficha de jefe disenada: wardoz"
+  ]
+}

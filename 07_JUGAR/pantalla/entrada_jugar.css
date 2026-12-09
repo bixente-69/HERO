@@ -1,0 +1,564 @@
+/* Quitar marco exterior del contenedor en pasos 3a y 3b */
+[data-nucleo="app"]:has([data-jugar="raiz"][data-vista="nueva"]) [data-zona="pantalla"],
+[data-nucleo="app"]:has([data-jugar="raiz"][data-vista="continuar"]) [data-zona="pantalla"],
+[data-zona="pantalla"]:has([data-jugar="raiz"][data-vista="nueva"]),
+[data-zona="pantalla"]:has([data-jugar="raiz"][data-vista="continuar"]) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* Variables de tema para la entrada (pasos 3a y 3b) */
+[data-jugar="raiz"] {
+  --e-fondo: #f9f8f5;
+  --e-tarjeta: #ffffff;
+  --e-texto: #1f2937;
+  --e-suave: #4b5563;
+  --e-borde: #6b7280;
+  --e-boton: #991b1b;
+  --e-boton-texto: #ffffff;
+  --e-cinta: #fef3c7;
+  --e-cinta-texto: #78350f;
+  --e-aviso-bg: #dcfce7;
+  --e-aviso-txt: #166534;
+  --e-enlace: #1d4ed8;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-jugar="raiz"] {
+    --e-fondo: #111827;
+    --e-tarjeta: #1f2937;
+    --e-texto: #f3f4f6;
+    --e-suave: #b6bcc8;
+    --e-borde: #9ca3af;
+    --e-boton: #dc2626;
+    --e-boton-texto: #ffffff;
+    --e-cinta: #451a03;
+    --e-cinta-texto: #fde68a;
+    --e-aviso-bg: #14532d;
+    --e-aviso-txt: #dcfce7;
+    --e-enlace: #93c5fd;
+  }
+}
+
+[data-jugar="raiz"][data-tema="oscuro"],
+[data-tema="oscuro"] [data-jugar="raiz"] {
+  --e-fondo: #111827;
+  --e-tarjeta: #1f2937;
+  --e-texto: #f3f4f6;
+  --e-suave: #b6bcc8;
+  --e-borde: #9ca3af;
+  --e-boton: #dc2626;
+  --e-boton-texto: #ffffff;
+  --e-cinta: #451a03;
+  --e-cinta-texto: #fde68a;
+  --e-aviso-bg: #14532d;
+  --e-aviso-txt: #dcfce7;
+  --e-enlace: #93c5fd;
+}
+
+[data-jugar="raiz"][data-tema="claro"],
+[data-tema="claro"] [data-jugar="raiz"] {
+  --e-fondo: #f9f8f5;
+  --e-tarjeta: #ffffff;
+  --e-texto: #1f2937;
+  --e-suave: #4b5563;
+  --e-borde: #6b7280;
+  --e-boton: #991b1b;
+  --e-boton-texto: #ffffff;
+  --e-cinta: #fef3c7;
+  --e-cinta-texto: #78350f;
+  --e-aviso-bg: #dcfce7;
+  --e-aviso-txt: #166534;
+  --e-enlace: #1d4ed8;
+}
+
+/* Entrada común pasos 3a y 3b */
+[data-jugar="raiz"][data-vista="nueva"],
+[data-jugar="raiz"][data-vista="continuar"] {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--e-texto);
+  background: var(--e-fondo);
+  border: none;
+  box-shadow: none;
+  padding: 0 16px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Titulares con tipografía del sistema, negrita y color del tema (sin serifa antigua) */
+[data-jugar="raiz"][data-vista="nueva"] h1,
+[data-jugar="raiz"][data-vista="continuar"] h1 {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--e-texto);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-top: 0;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+@media (max-width: 420px) {
+  [data-jugar="raiz"][data-vista="nueva"] h1,
+  [data-jugar="raiz"][data-vista="continuar"] h1 {
+    font-size: 24px;
+    overflow-wrap: anywhere;
+  }
+}
+
+[data-jugar="raiz"][data-vista="nueva"] h2,
+[data-jugar="raiz"][data-vista="continuar"] h2 {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--e-texto);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+[data-jugar="raiz"] .btn-enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--e-enlace);
+  font: 600 16px inherit;
+  cursor: pointer;
+}
+
+/* Paso 3a: lista de misiones */
+[data-jugar="raiz"] .grid-nueva {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.seccion-paso1 { order: 1; }
+.tarjeta-inventar { order: 2; }
+.seccion-paso2 { order: 3; }
+
+[data-jugar="raiz"] .lista-misiones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tarjeta-mision {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 14px 18px;
+  border: 2px solid color-mix(in srgb, var(--e-texto) 14%, transparent);
+  border-radius: 14px;
+  background: var(--e-tarjeta);
+  color: var(--e-texto);
+  cursor: pointer;
+  text-align: left;
+}
+
+.tarjeta-mision[aria-checked="true"] {
+  border: 3px solid var(--e-boton);
+  background: color-mix(in srgb, var(--e-boton) 4%, var(--e-tarjeta));
+}
+
+.tarjeta-mision-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tarjeta-mision-titulo { font-size: 17px; }
+.tarjeta-mision-meta {
+  font-size: 15px;
+  color: var(--e-suave);
+}
+
+.tarjeta-mision-check {
+  display: none;
+  color: var(--e-boton);
+  font-size: 20px;
+  font-weight: bold;
+}
+.tarjeta-mision[aria-checked="true"] .tarjeta-mision-check { display: block; }
+
+[data-jugar="raiz"] .detalles-misiones summary,
+[data-jugar="raiz"] [data-lista="partidas-mas"] summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--e-enlace);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contenedor-misiones-scroll {
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 4px 8px 0;
+}
+
+.btn-buscar-archivo {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--e-enlace);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px 0;
+  text-align: left;
+  font-weight: 600;
+  min-height: 48px;
+  font-family: inherit;
+}
+
+.btn-buscar-archivo:hover {
+  text-decoration: underline;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Paso 3a: héroes y dados */
+[data-jugar="raiz"] .tarjeta-inventar {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--e-tarjeta);
+  border: 1px solid var(--e-borde);
+  border-radius: 16px;
+}
+
+.tarjeta-inventar p { color: var(--e-suave); }
+.paso2-bloqueado {
+  padding: 18px;
+  background: color-mix(in srgb, var(--e-texto) 5%, transparent);
+  border-radius: 14px;
+  color: var(--e-suave);
+  font-style: italic;
+}
+
+.paso2-activo {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--e-tarjeta);
+  border: 1px solid var(--e-borde);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.control-segmentado {
+  display: flex;
+  gap: 8px;
+  padding: 4px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--e-texto) 6%, transparent);
+}
+
+.btn-segmento {
+  flex: 1;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--e-texto);
+  font-weight: 600;
+}
+
+.btn-segmento.activo {
+  background: var(--e-tarjeta);
+  box-shadow: 0 2px 8px #0002;
+}
+
+/* Paso 3a: pie fijo */
+[data-jugar="raiz"] .pie-fijo-nueva {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 -16px -24px;
+  padding: 14px 16px;
+  background: var(--e-tarjeta);
+  border-top: 1px solid var(--e-borde);
+  box-shadow: 0 -4px 16px #0002;
+  border-radius: 16px 16px 0 0;
+}
+
+.texto-estado-pie {
+  text-align: center;
+  color: var(--e-suave);
+  font-weight: 500;
+}
+
+.btn-ancho {
+  width: 100%;
+  min-height: 48px;
+}
+
+/* Paso 3b: partidas guardadas */
+[data-jugar="raiz"] .lista-guardadas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tarjeta-guardada {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--e-tarjeta);
+  border: 1px solid var(--e-borde);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px #0001;
+}
+
+.tarjeta-guardada-linea {
+  font-size: 15px;
+  color: var(--e-suave);
+}
+
+.tarjeta-guardada-botones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bloque-confirmar-borrado {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.bloque-vacio-guardadas {
+  text-align: center;
+  padding: 40px 16px;
+}
+
+.icono-vacio-guardadas {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: #0b1020;
+}
+
+.fila-avatares {
+  display: flex;
+  align-items: center;
+}
+
+[data-jugar="raiz"] .fila-avatares img.avatar,
+[data-jugar="raiz"] .fila-avatares .avatar {
+  width: 40px;
+  height: 40px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--e-tarjeta);
+  margin-left: -10px;
+  object-fit: cover;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+[data-jugar="raiz"] .fila-avatares img.avatar:first-child,
+[data-jugar="raiz"] .fila-avatares .avatar:first-child {
+  margin-left: 0;
+}
+
+[data-jugar="raiz"] .fila-avatares .figura-respaldo {
+  width: 40px;
+  height: 40px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--e-tarjeta);
+  margin-left: -10px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  --celda: 40px;
+}
+
+[data-jugar="raiz"] .fila-avatares .figura-respaldo:first-child {
+  margin-left: 0;
+}
+
+[data-jugar="raiz"] img:not(.avatar) {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #0b1020;
+}
+
+/* Adaptación de escritorio */
+@media (min-width: 900px) {
+  [data-jugar="raiz"] .grid-nueva {
+    display: grid;
+    grid-template-columns: 62% 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .seccion-paso1 {
+    grid-column: 1;
+    grid-row: 1;
+    order: initial;
+  }
+
+  .seccion-paso2 {
+    grid-column: 1;
+    grid-row: 2;
+    order: initial;
+  }
+
+  .tarjeta-inventar {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    order: initial;
+    align-self: start;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-jugar="raiz"] { color-scheme: dark; }
+}
+
+/* H23: Zona de avisos en entrada como bloque único en una sola fila */
+[data-jugar="raiz"] [data-zona="avisos"] {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+  gap: 12px;
+}
+
+[data-jugar="raiz"] [data-zona="avisos"][data-tipo="info"],
+[data-jugar="raiz"] .aviso-info {
+  background-color: var(--e-aviso-bg);
+  color: var(--e-aviso-txt);
+  border: 1px solid color-mix(in srgb, var(--e-aviso-txt) 20%, transparent);
+}
+
+[data-jugar="raiz"] [data-zona="avisos"][data-tipo="error"],
+[data-jugar="raiz"] .aviso-error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #991b1b;
+}
+
+[data-jugar="raiz"] [data-zona="avisos"] [data-accion="cerrar-aviso"] {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0 8px;
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* H20: Botón grande seguir última partida guardada */
+[data-jugar="raiz"] .btn-seguir-ultima,
+[data-jugar="raiz"] [data-accion="seguir-ultima"] {
+  font-size: 17px;
+  font-weight: 700;
+  padding: 14px 20px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+[data-jugar="raiz"] button.btn-seguir-ultima[data-accion="seguir-ultima"] {
+  background-color: var(--e-boton);
+  color: var(--e-boton-texto);
+  border: 2px solid var(--e-boton);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+[data-jugar="raiz"] button.btn-seguir-ultima[data-accion="seguir-ultima"]:hover {
+  filter: brightness(1.1);
+}
+
+/* 28/11/2026 · Opción elegida bien visible (queja repetida del usuario:
+   «no se ve cuál está marcada, parecen iguales los botones»).
+   Causa: la regla general `[data-jugar="raiz"] button` pintaba los dos
+   segmentos de blanco con borde, y el «activo» solo añadía una sombra.
+   Regla para todos los botones de elección de la entrada de Jugar:
+   sin elegir = blanco con borde gris; elegido = relleno del color del
+   botón principal, texto blanco y marca ✓. */
+[data-jugar="raiz"] .control-segmentado {
+  background: transparent;
+  padding: 0;
+}
+
+[data-jugar="raiz"] .control-segmentado .btn-segmento {
+  background: var(--e-tarjeta);
+  color: var(--e-texto);
+  border: 2px solid var(--e-borde);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+[data-jugar="raiz"] .control-segmentado .btn-segmento.activo,
+[data-jugar="raiz"] .control-segmentado .btn-segmento[aria-checked="true"] {
+  background: var(--e-boton);
+  color: var(--e-boton-texto);
+  border-color: var(--e-boton);
+  font-weight: 800;
+}
+
+[data-jugar="raiz"] .control-segmentado .btn-segmento.activo::before,
+[data-jugar="raiz"] .control-segmentado .btn-segmento[aria-checked="true"]::before {
+  content: "✓ ";
+}
+
+/* Pestañas de «¿Quién juega?»: la elegida, rellena y con barra del color del botón. */
+[data-jugar="raiz"] button[data-pestana][aria-selected="true"] {
+  background: var(--e-cinta);
+  color: var(--e-cinta-texto);
+  border: 2px solid var(--e-boton);
+  border-bottom: 5px solid var(--e-boton);
+  font-weight: 800;
+}
+
+/* Interruptor «Partida de práctica»: encendido = borde grueso y ✓ delante. */
+[data-jugar="raiz"] button[data-campo="practica"][aria-checked="true"] {
+  border: 2px solid var(--e-boton);
+  box-shadow: inset 6px 0 0 var(--e-boton);
+}
+
+[data-jugar="raiz"] button[data-campo="practica"][aria-checked="true"] .practica-rotulo::before {
+  content: "✓ ";
+}

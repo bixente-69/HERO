@@ -1,0 +1,42 @@
+{
+ "formato": "deshero_ayudas",
+ "version": 1,
+ "pieza": "generar",
+ "por_accion": {
+  "aplicar": "Añade a la campaña los textos revisados que aparecen en la vista previa.",
+  "campana-aleatoria": "Abre una campaña rápida en la que solo eliges el número de misiones.",
+  "campana-guiada": "Abre una campaña a tu gusto para elegir héroes, tema y dificultad.",
+  "cancelar": "Detiene la preparación de la copia del libro para imprimir.",
+  "cancelar-campana": "Detiene la creación de la campaña y vuelve a la pantalla anterior.",
+  "copiar-peticion": "Copia el encargo para llevarlo a quien redactará los textos de la aventura.",
+  "deshacer": "Quita los últimos textos añadidos y recupera la versión anterior de la campaña.",
+  "generar": "Monta una misión con las opciones elegidas y muestra su vista previa.",
+  "guardar": "Guarda esta misión o campaña para encontrarla después en su lista.",
+  "guardar-html": "Guarda una copia del libro que podrás abrir y leer más tarde.",
+  "guardar-y-jugar": "Guarda esta misión o campaña y abre el lugar desde donde puedes jugarla.",
+  "hacer-pdf": "Prepara una copia del libro lista para guardar e imprimir.",
+  "montar-campana": "Monta una campaña con las opciones elegidas y muestra todas sus misiones.",
+  "otra": "Crea una misión o campaña distinta sin guardar la que estás viendo.",
+  "reintentar": "Intenta cargar de nuevo esta pantalla después del problema encontrado.",
+  "revisar": "Comprueba los textos pegados y enseña los cambios antes de añadirlos a la campaña.",
+  "volver": "Regresa a la pantalla anterior sin guardar lo que aún no hayas guardado."
+ },
+ "por_atributo": {
+  "data-id=sorprendeme": "Crea al azar una misión lista para jugar sin tener que elegir cada detalle.",
+  "data-id=a-mi-gusto": "Abre las opciones para crear una misión eligiendo tú mismo cada detalle.",
+  "data-id=campana": "Abre las opciones para crear una campaña de varias misiones enlazadas.",
+  "data-id=biblioteca": "Todavía no está hecha: aquí podrás elegir una historia de tu biblioteca para jugarla.",
+  "data-id=libro": "Todavía no está hecha: aquí podrás convertir un libro, una película o una idea en una aventura de tablero.",
+  "data-campo=heroe": "Elige el héroe o grupo de héroes con el que vas a jugar.",
+  "data-campo=tipo": "Elige qué clase de misión u objetivo quieres para esta partida.",
+  "data-campo=tema": "Elige la ambientación y el estilo que tendrá esta aventura.",
+  "data-campo=dificultad": "Elige lo duro que será el reto contra Zargon y sus monstruos.",
+  "data-campo=misiones": "Indica cuántas misiones enlazadas tendrá esta campaña.",
+  "data-campo=nombre": "Escribe el título que quieres ponerle a esta misión o campaña.",
+  "data-campo=semilla": "Escribe una palabra o número si quieres repetir o compartir exactamente la misma aventura.",
+  "data-generar-expansion": "Activa o desactiva esta expansión para decidir si entra en la misión o campaña."
+ },
+ "por_etiqueta": {
+  "summary": "Abre o cierra este apartado para mostrar u ocultar lo que lleva dentro."
+ }
+}

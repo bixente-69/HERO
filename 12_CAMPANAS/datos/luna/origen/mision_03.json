@@ -1,0 +1,832 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_03",
+ "titulo": "Terror bajo la Lluvia",
+ "orden": 3,
+ "de": 10,
+ "campana_id": "luna",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8003,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 03",
+   "enemigos": [
+    "arquero_elfico",
+    "asesina",
+    "espectro",
+    "esqueleto",
+    "goblin",
+    "guardia_magico",
+    "guerrero_elfico",
+    "guerrero_terror",
+    "orco",
+    "sectario_terror",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "tumba"
+   ],
+   "trampas": [
+    "trampa_abrojos"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 2,
+    "max": 2
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "arquero_elfico",
+     "cantidad": 2
+    },
+    {
+     "id": "asesina",
+     "cantidad": 3
+    },
+    {
+     "id": "espectro",
+     "cantidad": 2
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 4
+    },
+    {
+     "id": "goblin",
+     "cantidad": 1
+    },
+    {
+     "id": "guardia_magico",
+     "cantidad": 2
+    },
+    {
+     "id": "guerrero_elfico",
+     "cantidad": 1
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 1
+    },
+    {
+     "id": "orco",
+     "cantidad": 1
+    },
+    {
+     "id": "sectario_terror",
+     "cantidad": 10
+    },
+    {
+     "id": "zombi",
+     "cantidad": 3
+    }
+   ],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "espectro"
+  },
+  "expansion": "luna_del_terror"
+ },
+ "quest": {
+  "id": "mision_03",
+  "title": "Terror bajo la Lluvia",
+  "rock": [
+   "A1:L5",
+   "O1:Z1",
+   "V2:Z5",
+   "A6:J6",
+   "L6",
+   "Z6:Z8",
+   "A7:I8",
+   "A9:C9",
+   "E9:F9",
+   "H9:I9",
+   "H11",
+   "V11:Y11",
+   "H12:I13",
+   "V12:X12",
+   "V13:Y14",
+   "J14:L14",
+   "B15:E16",
+   "J15:K15",
+   "S15:U17",
+   "J16:L18",
+   "C17:E17",
+   "B18:E18",
+   "S18",
+   "U18"
+  ],
+  "doors": [
+   {
+    "at": "T6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "D10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "X10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "D11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "I11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "H19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Q19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V19",
+    "edge": "N",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "X17",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "biblioteca",
+    "at": "R2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "R6"
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "W6",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "estante_armas",
+    "at": "G11",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "tumba",
+    "at": "C13",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "chimenea",
+    "at": "G14",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "P14",
+    "w": 3,
+    "h": 1
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_abrojos",
+    "at": "T11"
+   },
+   {
+    "kind": "trampa_abrojos",
+    "at": "B13"
+   }
+  ],
+  "blocked": [
+   "M4",
+   "N6",
+   "Z9",
+   "N14",
+   "M16",
+   "N18"
+  ],
+  "double_blocked": [
+   {
+    "at": "M1",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "A10",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "asesina",
+    "at": "M3"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "P3"
+   },
+   {
+    "kind": "espectro",
+    "at": "Q3"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "T3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "O4"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "P4"
+   },
+   {
+    "kind": "asesina",
+    "at": "S4"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "T4"
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "S6"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "U6"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "V7"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "Y8"
+   },
+   {
+    "kind": "zombi",
+    "at": "X9"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Y9"
+   },
+   {
+    "kind": "guardia_magico",
+    "at": "K10"
+   },
+   {
+    "kind": "guardia_magico",
+    "at": "P10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "E11"
+   },
+   {
+    "kind": "goblin",
+    "at": "R11"
+   },
+   {
+    "kind": "orco",
+    "at": "U11"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "D12"
+   },
+   {
+    "kind": "espectro",
+    "at": "E12"
+   },
+   {
+    "kind": "zombi",
+    "at": "T12"
+   },
+   {
+    "kind": "zombi",
+    "at": "A13"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "T13"
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "I15"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "P15"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "Q15"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "R15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q17"
+   },
+   {
+    "kind": "asesina",
+    "at": "I18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "X",
+    "at": "K6"
+   },
+   {
+    "letter": "C",
+    "at": "T6"
+   },
+   {
+    "letter": "X",
+    "at": "D9"
+   },
+   {
+    "letter": "X",
+    "at": "G9"
+   },
+   {
+    "letter": "D",
+    "at": "N9"
+   },
+   {
+    "letter": "B",
+    "at": "F11"
+   },
+   {
+    "letter": "X",
+    "at": "I11"
+   },
+   {
+    "letter": "X",
+    "at": "Y12"
+   },
+   {
+    "letter": "X",
+    "at": "L15"
+   },
+   {
+    "letter": "A",
+    "at": "X16"
+   },
+   {
+    "letter": "X",
+    "at": "B17"
+   },
+   {
+    "letter": "X",
+    "at": "T18"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Dar con la puerta del Velo del Cuervo entre las marcadas con una X y, cuando la encontréis, volver todos a la escalera."
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "X17"
+  },
+  "zonas": [
+   {
+    "letra": "X",
+    "at": "K6",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona X; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S3"
+   },
+   {
+    "letra": "C",
+    "at": "T6",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S9"
+   },
+   {
+    "letra": "X",
+    "at": "D9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona X; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S7"
+   },
+   {
+    "letra": "X",
+    "at": "G9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona X; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "D",
+    "at": "N9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "B",
+    "at": "F11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S13"
+   },
+   {
+    "letra": "X",
+    "at": "I11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona X; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S14"
+   },
+   {
+    "letra": "X",
+    "at": "Y12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona X; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S16"
+   },
+   {
+    "letra": "X",
+    "at": "L15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona X; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S18"
+   },
+   {
+    "letra": "A",
+    "at": "X16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S22"
+   },
+   {
+    "letra": "X",
+    "at": "B17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona X; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S20"
+   },
+   {
+    "letra": "X",
+    "at": "T18",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona X; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S21"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "arquero_elfico",
+    "cantidad": 2
+   },
+   {
+    "id": "asesina",
+    "cantidad": 3
+   },
+   {
+    "id": "espectro",
+    "cantidad": 2
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 4
+   },
+   {
+    "id": "goblin",
+    "cantidad": 1
+   },
+   {
+    "id": "guardia_magico",
+    "cantidad": 2
+   },
+   {
+    "id": "guerrero_elfico",
+    "cantidad": 1
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 1
+   },
+   {
+    "id": "orco",
+    "cantidad": 1
+   },
+   {
+    "id": "sectario_terror",
+    "cantidad": 10
+   },
+   {
+    "id": "zombi",
+    "cantidad": 3
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "pesquisa_por_tiradas",
+   "emboscada",
+   "reputacion_y_soborno"
+  ],
+  "momentos": [
+   {
+    "id": "m03_disfraces",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Bajo capas oscuras",
+    "texto": "Antes de salir a la lluvia, cada héroe puede ocultar su identidad.",
+    "mesa": "Quien quiera empieza con una ficha de disfraz y respeta sus limitaciones.",
+    "imagen": "escena.luna.m03",
+    "efectos": []
+   },
+   {
+    "id": "m03_pesquisa",
+    "cuando": {
+     "tipo": "puerta",
+     "cualquiera_de": [
+      {
+       "at": "K7",
+       "borde": "N"
+      },
+      {
+       "at": "D10",
+       "borde": "N"
+      },
+      {
+       "at": "G10",
+       "borde": "N"
+      },
+      {
+       "at": "I11",
+       "borde": "N"
+      },
+      {
+       "at": "T19",
+       "borde": "N"
+      }
+     ]
+    },
+    "repite": false,
+    "titulo": "Una voz tras la puerta",
+    "texto": "Alguien escucha al otro lado y susurra: «No es aquí. La Cuadrilla se reúne lejos de esta calle, hacia el oeste.»",
+    "mesa": "Si queréis jugarlo como el libro, llamad en vez de abrir: tirad un dado de combate; una calavera es una pista.",
+    "imagen": "escena.luna.informante",
+    "efectos": []
+   },
+   {
+    "id": "m03_puerta_correcta",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "B17",
+      "borde": "W"
+     }
+    },
+    "repite": false,
+    "titulo": "La señal del cuervo",
+    "texto": "La puerta cede y una talla de cuervo sobre el dintel confirma que habéis dado con el Velo del Cuervo. Ya no hay más que buscar en estas calles: volved a la escalera.",
+    "mesa": null,
+    "imagen": "escena.luna.cuervo",
+    "efectos": [
+     {
+      "tipo": "cumplir_objetivo"
+     }
+    ]
+   },
+   {
+    "id": "m03_veterano",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "F11"
+     ]
+    },
+    "repite": false,
+    "titulo": "Un veterano dispuesto",
+    "texto": "Un viejo amigo de Galaden aún conserva voluntad de combatir.",
+    "mesa": "El grupo puede gastar una ficha de reputación para desbloquear un mercenario élfico.",
+    "imagen": "escena.luna.informante",
+    "efectos": []
+   },
+   {
+    "id": "m03_arsenal",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "T6"
+     ]
+    },
+    "repite": false,
+    "titulo": "Armas para la revuelta",
+    "texto": "La habitación guarda un generoso alijo arrebatado a las patrullas.",
+    "mesa": "Añadid también dos pociones al azar.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 200,
+      "repartir": false,
+      "objetos": [
+       "bomba_humo_luna",
+       "espada_larga",
+       "ballesta"
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.luna.m03",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "sin_muros": [
+   "J7:Q13"
+  ],
+  "monstruo_errante": {
+   "id": "espectro"
+  }
+ },
+ "texto": {
+  "historia": "La lluvia vacía las calles mientras las patrullas buscan a quienes preguntan demasiado.",
+  "pergamino": "Interrogad con cautela a los ciudadanos ocultos. Tres respuestas acertadas os conducirán al Velo del Cuervo.",
+  "notas": {
+   "A": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "B": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "C": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "D": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "X": "Consulta el momento o la regla especial correspondiente a la zona X; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+  },
+  "reglas_especiales": "Las puertas marcadas se interrogan sin abrirse. Cada calavera es una pista; con tres, la siguiente puerta marcada conduce al destino.",
+  "cierre": "Detrás de la puerta correcta aguarda la primera pista firme sobre la conspiración."
+ },
+ "avisos": [
+  "En B puede gastarse reputación para desbloquear un mercenario; se resuelve en mesa.",
+  "En C puede gastarse reputación para retirar enemigos; si no, se abre la puerta y aparecen los del mapa. El motor no ofrece decisiones con pago.",
+  "Los enemigos inactivos de la plaza pueden retirarse al quedar adyacentes a un héroe disfrazado; no hay estado de disfraz o inactividad.",
+  "El monstruo errante depende del disfraz: Espectro si lo conserva y Guardia Mágico si no. Se elige en mesa.",
+  "No se visitan puestos de venta tras la misión.",
+  "La app no cuenta pistas: la puerta correcta del Velo del Cuervo es siempre la del extremo oeste (B17 O) y al abrirla se cumple el objetivo."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "luna_m03_terror_bajo_la_lluvia",
+  "resumen": "Pesquisa urbana por puertas marcadas, con disfraces, sobornos y una posible batalla.",
+  "fuente": {
+   "pdf": "11.1 - Luna Del Terror - Libro de Misiones.pdf",
+   "paginas": "19"
+  }
+ }
+}

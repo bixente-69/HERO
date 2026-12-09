@@ -1,0 +1,199 @@
+{
+ "formato": "deshero_campana",
+ "version": 1,
+ "id": "libro_original",
+ "titulo": "Las catorce misiones del libro",
+ "peticion": {
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media"
+ },
+ "arco": [
+  {
+   "orden": 1,
+   "rol": "introduccion",
+   "tipo": "matar_jefe",
+   "lugar": "Catacumbas de Fellmarg",
+   "arrastra_de": []
+  },
+  {
+   "orden": 2,
+   "rol": "desarrollo",
+   "tipo": "rescatar",
+   "lugar": "Prisión de Ulag",
+   "arrastra_de": []
+  },
+  {
+   "orden": 3,
+   "rol": "desarrollo",
+   "tipo": "matar_jefe",
+   "lugar": "Fortaleza de Ulag",
+   "arrastra_de": []
+  },
+  {
+   "orden": 4,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Montañas Oscuras",
+   "arrastra_de": []
+  },
+  {
+   "orden": 5,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Laboratorio de Melar",
+   "arrastra_de": []
+  },
+  {
+   "orden": 6,
+   "rol": "desarrollo",
+   "tipo": "huir",
+   "lugar": "Mazmorras de Grak",
+   "arrastra_de": []
+  },
+  {
+   "orden": 7,
+   "rol": "desarrollo",
+   "tipo": "matar_jefe",
+   "lugar": "Fortaleza de Wardoz",
+   "arrastra_de": []
+  },
+  {
+   "orden": 8,
+   "rol": "desarrollo",
+   "tipo": "matar_jefe",
+   "lugar": "Darkfire Crag",
+   "arrastra_de": []
+  },
+  {
+   "orden": 9,
+   "rol": "desarrollo",
+   "tipo": "huir",
+   "lugar": "Laberinto Subterráneo",
+   "arrastra_de": []
+  },
+  {
+   "orden": 10,
+   "rol": "desarrollo",
+   "tipo": "limpiar",
+   "lugar": "Castillo de Ollar",
+   "arrastra_de": []
+  },
+  {
+   "orden": 11,
+   "rol": "desarrollo",
+   "tipo": "limpiar",
+   "lugar": "Bastión del Terror",
+   "arrastra_de": []
+  },
+  {
+   "orden": 12,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Barak Tor",
+   "arrastra_de": []
+  },
+  {
+   "orden": 13,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Templo en ruinas",
+   "arrastra_de": []
+  },
+  {
+   "orden": 14,
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "Barak Tor",
+   "arrastra_de": []
+  }
+ ],
+ "misiones": [
+  "mision_01.json",
+  "mision_02.json",
+  "mision_03.json",
+  "mision_04.json",
+  "mision_05.json",
+  "mision_06.json",
+  "mision_07.json",
+  "mision_08.json",
+  "mision_09.json",
+  "mision_10.json",
+  "mision_11.json",
+  "mision_12.json",
+  "mision_13.json",
+  "mision_14.json"
+ ],
+ "localizaciones": [
+  {
+   "orden": 1,
+   "nombre": "La Prueba"
+  },
+  {
+   "orden": 2,
+   "nombre": "El Rescate de Sir Ragnar"
+  },
+  {
+   "orden": 3,
+   "nombre": "La Guarida del Caudillo Orco"
+  },
+  {
+   "orden": 4,
+   "nombre": "El Oro del Príncipe Magnus"
+  },
+  {
+   "orden": 5,
+   "nombre": "El Laberinto de Melar"
+  },
+  {
+   "orden": 6,
+   "nombre": "El Legado del Caudillo Orco"
+  },
+  {
+   "orden": 7,
+   "nombre": "El Mago Perdido"
+  },
+  {
+   "orden": 8,
+   "nombre": "La Magia de Fuego"
+  },
+  {
+   "orden": 9,
+   "nombre": "La Carrera Contra el Tiempo"
+  },
+  {
+   "orden": 10,
+   "nombre": "El Castillo Misterioso"
+  },
+  {
+   "orden": 11,
+   "nombre": "El Bastión del Terror"
+  },
+  {
+   "orden": 12,
+   "nombre": "Barak Tor: La Tumba del Señor de los Brujos"
+  },
+  {
+   "orden": 13,
+   "nombre": "En Busca del Filo del Espíritu"
+  },
+  {
+   "orden": 14,
+   "nombre": "Retorno a Barak Tor"
+  }
+ ],
+ "villano": "senor_de_los_brujos",
+ "texto": {
+  "relato": "Las llamas crepitan en la chimenea de mi estudio arrojando destellos vacilantes sobre los incontables pergaminos acumulados en las estanterías. Vuestro adiestramiento inicial ha concluido satisfactoriamente, mas todavía debéis templar vuestro coraje en verdaderas pruebas de fuego para convertiros en auténticos héroes. Debéis saber que hace varias centurias mi antiguo discípulo Zargon sucumbió a la impaciencia y a la soberbia, buscando el poder prohibido en los textos arcanos que hurtó de mi custodia. Desoyendo mis advertencias sobre los temibles sacrificios que exige la oscuridad, juró servidumbre a las fuerzas del Terror y desató una guerra despiadada antes de huir a los gélidos Páramos del Norte. Rogar le detuvo en el pasado, pero ahora sus huestes marchan de nuevo contra nuestras fronteras y amenazan con consumir el Reino entero si cejo en mi vigilia. Afrontaréis catorce peligrosas gestas a lo largo y ancho de estas tierras para contener el avance de sus lugartenientes. Aquellos que perseveren y regresen con vida serán honrados con el título de Caballeros del Soberano.",
+  "epilogo": "Habéis combatido con admirable bravura, mas la verdadera encrucijada del Reino no ha hecho más que comenzar. El ejército real marchó hacia el Paso del Fuego Oscuro para plantar cara a las hordas invasoras, pero la abrumadora hechicería de Zargon resquebrajó nuestras líneas defensivas. Los defensores supervivientes han tenido que replegarse apresuradamente tras los muros de la ciudadela enana de Kaba Karn para resistir un asedio implacable. Para mayor inquietud, en las criptas de Barak Tor descubrimos que el Señor de los Brujos poseía salvaguardas oscuras que le permitieron sobreponerse incluso al castigo del Filo del Espíritu. El soberano no-muerto huyó malherido hacia los abismos de las Montañas Oscuras, donde ya reúne nuevas legiones de ultratumba para reanudar su marcha. Mi deber me obliga a permanecer concentrado en contrarrestar las artes de Zargon para impedir que su influjo maligno asole nuestras tierras. Nuevas y más cruentas batallas aguardan en el horizonte, valerosos campeones, y el Reino volverá a convocar vuestras armas muy pronto."
+ },
+ "imagenes": {
+  "portada": "escena.original.portada",
+  "prologo": "escena.original.consejo",
+  "epilogo": "escena.original.epilogo"
+ }
+}

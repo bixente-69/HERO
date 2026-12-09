@@ -1,0 +1,70 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://deshero.local/esquemas/personaje.schema.json",
+ "title": "personaje",
+ "description": "La hoja de personaje que lleva el jugador: persiste entre misiones y días; sumar/restar recalcula con el equipo; exportable e importable (envoltorio #/$defs/archivo). La app nunca da recompensas por su cuenta. `version` es la versión del FORMATO (migración al importar).",
+ "type": "object",
+ "required": ["formato", "version", "id", "nombre", "heroe_base", "sistema", "caracteristicas", "estado", "creado", "historial"],
+ "properties": {
+  "formato": {"const": "deshero_personaje"},
+  "version": {"type": "integer", "minimum": 1},
+  "id": {"$ref": "comun.schema.json#/$defs/id_local"},
+  "nombre": {"type": "string", "minLength": 1},
+  "jugador": {"type": "string"},
+  "heroe_base": {"$ref": "comun.schema.json#/$defs/id_catalogo"},
+  "clase": {"type": "string", "minLength": 1},
+  "origen": {"type": "string", "pattern": "^(suelto|campana:[a-z0-9_]+)$"},
+  "sistema": {"$ref": "comun.schema.json#/$defs/sistema"},
+  "caracteristicas": {
+   "type": "object",
+   "required": ["base", "actuales"],
+   "properties": {
+    "base": {"$ref": "#/$defs/cifras"},
+    "actuales": {"$ref": "#/$defs/cifras"},
+    "ajustes": {"type": "object", "propertyNames": {"$ref": "comun.schema.json#/$defs/id_local"}, "additionalProperties": {"type": "integer"}, "description": "Suma de los ajustes manuales por característica (sobre la base y el equipo)."}
+   },
+   "additionalProperties": false,
+   "description": "base = carta del héroe sin equipo; actuales = base + equipo + ajustes (lo que se ve y se usa al empezar una misión)."
+  },
+  "equipo": {"type": "array", "items": {"type": "object", "required": ["ref"], "properties": {"ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "equipado": {"type": "boolean"}, "cantidad": {"type": "integer", "minimum": 1}, "origen": {"enum": ["inicial", "tesoro", "compra", "recompensa", "otro"]}, "nota": {"type": "string"}}, "additionalProperties": false}},
+  "hechizos": {"type": "array", "items": {"type": "object", "required": ["ref"], "properties": {"ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "usado": {"type": "boolean"}, "grupo": {"$ref": "comun.schema.json#/$defs/id_grupo"}}, "additionalProperties": false}},
+  "habilidades": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_habilidad"}},
+  "oro": {"type": "integer", "minimum": 0},
+  "misiones_hechas": {"type": "array", "items": {"type": "object", "required": ["mision"], "properties": {"mision": {"type": "string", "minLength": 1}, "resultado": {"enum": ["victoria", "derrota", "abandono"]}, "fecha": {"$ref": "comun.schema.json#/$defs/fecha"}, "oro_ganado": {"type": "integer", "minimum": 0}}, "additionalProperties": false}},
+  "estado": {"enum": ["activo", "muerto", "retirado"]},
+  "notas": {"type": "string"},
+  "creado": {"$ref": "comun.schema.json#/$defs/fecha"},
+  "modificado": {"$ref": "comun.schema.json#/$defs/fecha"},
+  "historial": {"type": "array", "items": {"type": "object", "required": ["fecha", "tipo"], "properties": {"fecha": {"$ref": "comun.schema.json#/$defs/fecha"}, "tipo": {"type": "string", "minLength": 1}, "campo": {"type": "string"}, "antes": {}, "despues": {}, "delta": {"type": "integer"}, "motivo": {"type": "string"}, "nota": {"type": "string"}}, "additionalProperties": false}, "description": "Cada cambio queda anotado con fecha: de ahí sale el deshacer manual y la prueba de lo ocurrido."}
+ },
+ "additionalProperties": false,
+ "$defs": {
+  "cifras": {
+   "type": "object",
+   "properties": {
+    "pc": {"type": "integer", "minimum": 0},
+    "pc_max": {"type": "integer", "minimum": 0},
+    "pm": {"type": "integer", "minimum": 0},
+    "pm_max": {"type": "integer", "minimum": 0},
+    "ataque_dados": {"type": "integer", "minimum": 0},
+    "defensa_dados": {"type": "integer", "minimum": 0},
+    "movimiento_dados": {"type": "integer", "minimum": 0},
+    "ataque_por_modalidad": {"type": "object", "propertyNames": {"enum": ["cuerpo_a_cuerpo", "diagonal", "distancia", "arrojada"]}, "additionalProperties": {"type": "integer", "minimum": 0}}
+   },
+   "additionalProperties": {"type": "integer"}
+  },
+  "archivo": {
+   "type": "object",
+   "required": ["formato", "version", "exportado", "personaje"],
+   "properties": {
+    "formato": {"const": "deshero_personaje_archivo"},
+    "version": {"type": "integer", "minimum": 1},
+    "exportado": {"$ref": "comun.schema.json#/$defs/fecha"},
+    "app": {"type": "string"},
+    "personaje": {"$ref": "#"}
+   },
+   "additionalProperties": false,
+   "description": "Archivo de copia de seguridad: lo que se exporta e importa."
+  }
+ }
+}

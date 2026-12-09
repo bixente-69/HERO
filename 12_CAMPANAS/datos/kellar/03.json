@@ -1,0 +1,202 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 3,
+  "ficha": "kellar_03",
+  "historia_id": "kellar_m03_el_pasaje_en_espiral",
+  "titulo": "El Pasaje en Espiral",
+  "lugar": "Salones de Belorn — El Pasaje en Espiral",
+  "rol": "desarrollo",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Sobrevivir a los corredores helicoidales y sus trampas ocultas hasta alcanzar la escalera de caracol que desciende a la Gran Ciudadela.",
+    "donde": "H11"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A1",
+    "borde": "W"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [],
+  "imagenes": {
+    "entrada": "escena.kellar.m03",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "orco",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "Una serie de galerías en espiral rodea el corazón rocoso de la montaña camino de la Gran Ciudadela. Los invasores han sembrado estos pasadizos de mecanismos traicioneros y un antiguo ingenio de piedra aguarda en lo alto para aplastar a cualquier intruso.",
+    "pergamino": "Otra puerta de hierro se abre ante vosotros. Más allá descienden los corredores que rodean sin descanso el núcleo de la montaña hasta la Gran Ciudadela. Vuestra meta es encontrar la escalera de caracol que os llevará a las profundidades. Tened los sentidos alerta: las huestes orcas han plagado estos pasajes de trampas.",
+    "notas": {
+      "A": "Al avanzar por la galería norte, una colosal esfera de roca cae del techo y rueda hacia la esquina oriental con la suma de dos dados rojos en cada turno de Zargon. Todo héroe alcanzado sufre cinco dados de combate sin defensa posible hasta que la bola se estrella al final del corredor. Esta trampa no puede buscarse ni desactivarse.",
+      "B": "Las trampas dispuestas en los corredores sur, central y oriental están tan bien camufladas que al buscar solo se localiza la más cercana; una vez activada o desarmada, habrá que buscar de nuevo para detectar la siguiente.",
+      "C": "Una puerta de madera colocada en la sala oriental sirve de señuelo para hacer creer al grupo que ha encontrado la salida.",
+      "D": "La escalera de caracol en el corazón de la espiral marca el éxito de la travesía hacia la Gran Ciudadela."
+    },
+    "reglas_especiales": "La Gran Bola de Piedra rueda por el pasillo norte persiguiendo a los héroes, una puerta falsa sirve de trampa psicológica en el sector este y la misión concluye al alcanzar la escalera de caracol.",
+    "cierre": "Agotados pero enteros, los cuatro aventureros descienden por la escalera de caracol rumbo al corazón de los salones donde se alza la Gran Ciudadela."
+  },
+  "resumen": "Carrera por el Pasaje en Espiral huyendo de una gran esfera de piedra rodante, esquivando trampas ocultas y una puerta falsa hasta alcanzar la escalera de caracol.",
+  "pendientes": [
+    "La Gran Bola de Piedra desaparece al terminar su recorrido; en el libro deja cerrado el pasillo.",
+    "Las trampas seguidas de los pasillos se descubren al buscar trampas como las demás, no de una en una."
+  ],
+  "fuente": {
+    "pdf": "03.1 - La Torre De Kellar - Libro de Misiones.pdf",
+    "paginas": "13"
+  },
+  "momentos": [
+    {
+      "id": "m03_bola_de_piedra",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "K1",
+          "L1",
+          "M1",
+          "N1",
+          "O1",
+          "P1",
+          "Q1",
+          "R1",
+          "S1",
+          "T1",
+          "U1",
+          "V1",
+          "W1",
+          "X1",
+          "Y1",
+          "Z1"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Gran Bola de Piedra!",
+      "texto": "Un estruendo ensordecedor sacude la bóveda a vuestras espaldas: una mole esférica de granito se desprende del techo y rueda a toda velocidad por el corredor norte.",
+      "mesa": null,
+      "imagen": "escena.kellar.alarma",
+      "efectos": [
+        {
+          "tipo": "avance",
+          "camino": [
+            "C1",
+            "D1",
+            "E1",
+            "F1",
+            "G1",
+            "H1",
+            "I1",
+            "J1",
+            "K1",
+            "L1",
+            "M1",
+            "N1",
+            "O1",
+            "P1",
+            "Q1",
+            "R1",
+            "S1",
+            "T1",
+            "U1",
+            "V1",
+            "W1",
+            "X1",
+            "Y1",
+            "Z1"
+          ],
+          "dados_rojos": 2,
+          "dados": 5
+        }
+      ]
+    },
+    {
+      "id": "m03_salas_noreste",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "S3",
+          "O3"
+        ]
+      },
+      "repite": false,
+      "titulo": "Guarnición del cuadrante norte",
+      "texto": "Detrás de las puertas del tramo superior se apiñan orcos, goblins y abominaciones que custodian el descenso hacia el interior de la espiral.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m03_puerta_falsa",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "Q8"
+        ]
+      },
+      "repite": false,
+      "titulo": "¿Una salida tan cerca?",
+      "texto": "Al fondo del pasaje distinguís una robusta puerta de madera igual a las salidas de Belorn. Sin embargo, tras sus tablones resuenan gruñidos guturales en lugar del aire libre.",
+      "mesa": "Si usáis las piezas del tablero, poned la puerta de salida de madera como señuelo en la pared que tenéis delante.",
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    },
+    {
+      "id": "m03_emboscada_senuelo",
+      "cuando": {
+        "tipo": "puerta",
+        "puerta": {
+          "at": "R8",
+          "borde": "W"
+        }
+      },
+      "repite": false,
+      "titulo": "¡Era un señuelo!",
+      "texto": "La falsa salida se abre sobre una sala repleta de guerreros orcos liderados por un Guerrero del Terror. El verdadero camino aún gira hacia el corazón de la montaña.",
+      "mesa": null,
+      "imagen": "escena.kellar.emboscada",
+      "efectos": []
+    },
+    {
+      "id": "m03_tramo_sur",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "W16",
+          "T17"
+        ]
+      },
+      "repite": false,
+      "titulo": "La recta inferior",
+      "texto": "La espiral se cierra hacia el sur entre chimeneas apagadas y nuevas patrullas enemigas que bloquean el último giro.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    },
+    {
+      "id": "m03_escalera_espiral",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "H11",
+          "I11"
+        ]
+      },
+      "repite": false,
+      "titulo": "La escalera de caracol",
+      "texto": "En el núcleo más profundo de la espiral desciende por fin una antigua escalera de caracol tallada en piedra negra. ¡Solo falta alcanzar sus peldaños!",
+      "mesa": null,
+      "imagen": "escena.general.victoria",
+      "efectos": []
+    }
+  ]
+}

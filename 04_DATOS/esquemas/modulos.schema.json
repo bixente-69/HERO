@@ -1,0 +1,36 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://deshero.local/esquemas/modulos.schema.json",
+ "title": "modulos",
+ "description": "Manifiesto de piezas (modulos.json): qué piezas hay, de qué versión, en qué ruta, de cuáles dependen y qué contratos cumplen. 05_NUCLEO lo lee al arrancar; sustituir una pieza = cambiar su línea.",
+ "type": "object",
+ "required": ["formato", "version", "app", "contratos", "modulos"],
+ "properties": {
+  "formato": {"const": "deshero_modulos"},
+  "version": {"const": 1},
+  "app": {"type": "object", "required": ["nombre", "version"], "properties": {"nombre": {"type": "string", "minLength": 1}, "version": {"$ref": "comun.schema.json#/$defs/semver"}}, "additionalProperties": false},
+  "contratos": {"type": "array", "items": {"type": "object", "required": ["id", "version"], "properties": {"id": {"$ref": "comun.schema.json#/$defs/id_local"}, "version": {"type": "integer", "minimum": 1}, "esquema": {"type": "string", "pattern": "^[a-z_]+\\.schema\\.json(#.*)?$"}, "descripcion": {"type": "string"}}, "additionalProperties": false}, "description": "Contratos conocidos (motor@1 se escribe como id motor, version 1)."},
+  "modulos": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": ["id", "ruta", "version", "cumple"],
+    "properties": {
+     "id": {"$ref": "comun.schema.json#/$defs/id_local"},
+     "ruta": {"type": "string", "minLength": 1, "pattern": "^[^/\\\\:][^:]*$", "description": "Carpeta de la pieza, relativa a la app (nunca absoluta)."},
+     "version": {"$ref": "comun.schema.json#/$defs/semver"},
+     "punto_entrada": {"type": "string", "minLength": 1},
+     "depende_de": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}, "uniqueItems": true},
+     "cumple": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["contrato", "version"], "properties": {"contrato": {"$ref": "comun.schema.json#/$defs/id_local"}, "version": {"type": "integer", "minimum": 1}}, "additionalProperties": false}},
+     "activo": {"type": "boolean"},
+     "sustituye": {"$ref": "comun.schema.json#/$defs/id_local"},
+     "ayudas": {"type": "string", "minLength": 1, "description": "Fichero (relativo a la carpeta de la pieza) con las ayudas al pasar el ratón: formato deshero_ayudas, A10b-3."},
+     "descripcion": {"type": "string"}
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ "additionalProperties": false
+}

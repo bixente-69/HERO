@@ -1,0 +1,209 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 5,
+  "ficha": "maga_05",
+  "historia_id": "maga_m05_el_laboratorio_del_alquimista",
+  "titulo": "El Laboratorio del Alquimista",
+  "lugar": "Laboratorio del Gran Alquimista",
+  "rol": "introduccion",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Escolta al Prospector Real hasta el laboratorio central, vence al Gran Alquimista para identificar el Lunarium auténtico y sácalo hacia la salida de madera.",
+    "donde": "L11"
+  },
+  "transporte": {
+    "pieza": "lunarium",
+    "at": "L11",
+    "cantidad": 1,
+    "dados_movimiento": 2,
+    "nombre": "el Frasco de Lunarium"
+  },
+  "cambios_mapa": [
+    {
+      "poner_monstruo": {
+        "at": "M10",
+        "kind": "gran_alquimista_jefe"
+      }
+    }
+  ],
+  "jefe": {
+    "id": "gran_alquimista_jefe",
+    "figura_kind": "guerrero_terror",
+    "at": "M10",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "Z10",
+    "borde": "E"
+  },
+  "salida": {
+    "at": "A8",
+    "borde": "W"
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "zombi",
+  "dificultad": "dificil",
+  "imagenes": {
+    "entrada": "escena.maga.m05",
+    "jefe": "escena.maga.gran_alquimista",
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Con el Prospector Real, los héroes marchan a la frontera occidental, donde un hechicero renegado, el Gran Alquimista, destila el último depósito conocido de Lunarium.",
+    "pergamino": "La única reserva de Lunarium conocida se oculta en el laboratorio del pérfido Gran Alquimista, junto al límite oeste del reino. Deberéis proteger y conducir hasta allí al Prospector, pues solo este mineral plateado puede franquear el espejo hacia el Reino del Reflejo. Atraviesa la Puerta de Hierro, apodérate del Frasco de Lunarium y huye hacia el portón de madera exterior.",
+    "notas": {
+      "A": "El Gran Alquimista aguarda aquí (Mov 8, Atq 3, Def 3, PC 4, PM 4) armado con Invocar Lobos, Maldición del Hombre Lobo, Estallido Mental y Restaurar el Terror. Solo si el Prospector acompaña al grupo distingue el Frasco de Lunarium entre cientos de viales.",
+      "B": "Cofre con trampa de dardo envenenado (2 Puntos Corporales si no se desactiva). Guarda la Llave de Cobre y las Botas Élficas.",
+      "C": "El primer héroe en buscar tesoros halla 2 Pociones Curativas (4 Puntos Corporales cada una) y 750 monedas de oro para repartir.",
+      "D": "Si el portador del Prospector cae durante la incursión, los enemigos lo encierran tras el rastrillo de esta celda; liberarlo exige la Llave de Cobre y derrotar a dos nuevos Guerreros del Terror."
+    },
+    "reglas_especiales": "Los monstruos errantes aparecen de tres en tres (3 Zombis). Si muere quien lleva al Prospector, es trasladado en secreto a la sala D. Sin el Prospector presente, no se puede reconocer el Lunarium auténtico.",
+    "cierre": "Abatido el Gran Alquimista y con el destellante Frasco de Lunarium a buen recaudo, el grupo abandona el laboratorio subterráneo por la puerta de madera. El puente hacia la otra dimensión está al alcance de la mano."
+  },
+  "resumen": "Asalto grupal al laboratorio del Gran Alquimista escoltando al Prospector Real. Tras derrotar al brujo, identifican el Lunarium auténtico y huyen.",
+  "momentos": [
+    {
+      "id": "m05_alquimista",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "M10",
+          "L11"
+        ]
+      },
+      "repite": false,
+      "titulo": "El Gran Alquimista",
+      "texto": "Entre mesas repletas de alambiques y cientos de frascos plateados se alza el Gran Alquimista, blandiendo su báculo envuelto en vapores verdosos y energía oscura.",
+      "mesa": "Atributos del Gran Alquimista: Mov 8, Atq 3, Def 3, PC 4, PM 4. Conjuros del Terror: Invocar Lobos, Maldición del Hombre Lobo, Estallido Mental y Restaurar el Terror.",
+      "imagen": "escena.maga.gran_alquimista",
+      "efectos": []
+    },
+    {
+      "id": "m05_lunarium",
+      "cuando": {
+        "tipo": "coger_pieza",
+        "pieza": "lunarium"
+      },
+      "repite": false,
+      "titulo": "El Frasco de Lunarium",
+      "texto": "Ante hileras interminables de líquidos idénticos, el Prospector examina el brillo y el peso de un frasco sellado y asiente con firmeza: ¡este es el Lunarium verdadero!",
+      "mesa": "Si el Prospector fue capturado tras caer su escolta, no podéis llevaros el Lunarium hasta rescatarlo primero de la sala D.",
+      "imagen": "escena.maga.lunarium",
+      "efectos": []
+    },
+    {
+      "id": "m05_cofre_b",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "U7",
+          "U6"
+        ]
+      },
+      "repite": false,
+      "titulo": "Dardo envenenado y tesoro",
+      "texto": "Un dardo silencioso sale disparado de la cerradura al forzar el cofre. Dentro descansan unas ágiles Botas Élficas junto a la Llave de Cobre.",
+      "mesa": "Si habías desactivado antes la trampa del cofre en el tablero, recupera esos 2 Puntos Corporales.",
+      "imagen": "escena.maga.cofre_trampa",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 2,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "llave_cobre",
+            "botas_elficas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m05_cofre_c",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "L6",
+          "L5"
+        ]
+      },
+      "repite": false,
+      "titulo": "Reserva del laboratorio",
+      "texto": "El cofre oculta dos frascos de Poción Curativa bien conservados y un saco con 750 monedas de oro para el grupo.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 750,
+          "repartir": true,
+          "objetos": [
+            "pocion_curativa",
+            "pocion_curativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m05_celda_d",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "I4"
+        ]
+      },
+      "repite": false,
+      "titulo": "La celda oculta",
+      "texto": "Un rastrillo de hierro divide esta cámara reservada para prisioneros de gran valor.",
+      "mesa": "Si el portador del Prospector murió en la misión, el anciano está encerrado aquí tras la verja custodiado por 2 Guerreros del Terror extra y requiere la Llave de Cobre.",
+      "imagen": "escena.maga.prospector",
+      "efectos": []
+    },
+    {
+      "id": "m05_cofre_sur",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "N18",
+          "P16",
+          "P18"
+        ]
+      },
+      "repite": false,
+      "titulo": "Riquezas élficas",
+      "texto": "Al abrir el cofre de esta amplia sala del ala sur descubrís un alijo olvidado de 200 monedas de oro.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 200,
+          "repartir": true,
+          "objetos": []
+        }
+      ]
+    }
+  ],
+  "pendientes": [
+    "Los monstruos errantes son 3 Zombis; la app coloca 1 por defecto y los dos restantes se añaden en mesa.",
+    "Los conjuros propios del Gran Alquimista (Invocar Lobos, Maldición del Hombre Lobo, Estallido Mental y Restaurar el Terror) se resuelven en mesa.",
+    "La escolta del Prospector y su posible traslado a la celda D (con rastrillo, Llave de Cobre y 2 Guerreros del Terror) si cae su portador se gestionan en mesa."
+  ],
+  "fuente": {
+    "pdf": "LA MAGA DEL ESPEJO.pdf",
+    "paginas": "13"
+  }
+}

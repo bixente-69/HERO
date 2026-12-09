@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7f1d1d">
+  <title>HERO</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="HERO">
+  <link rel="apple-touch-icon" href="iconos/icono-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="entrada.css">
+  <link rel="icon" href="iconos/icono-192.png" type="image/png">
+  <script type="importmap">
+  {
+    "imports": {
+      "node:fs": "./src/stubs/fs.js",
+      "node:path": "./src/stubs/path.js",
+      "node:process": "./src/stubs/process.js",
+      "node:url": "./src/stubs/url.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">Cargando…</div>
+  <noscript>
+    <p>DesHero necesita JavaScript para funcionar.</p>
+  </noscript>
+  <script type="module">
+    import { iniciar } from './src/index.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const host = window.location.hostname;
+    const dev = params.get('dev') === '1' || host === 'localhost' || host === '127.0.0.1';
+
+    const app = await iniciar(document.getElementById('app'), { dev });
+    globalThis.deshero = app;
+  </script>
+</body>
+</html>

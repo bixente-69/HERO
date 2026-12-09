@@ -1,0 +1,108 @@
+{
+ "formato": "deshero_campanas_indice",
+ "version": 1,
+ "campanas": [
+  {
+   "id": "forthyn",
+   "titulo": "Las sombras de Forthyn",
+   "grupo": "propia",
+   "descripcion": "En la baronía de Forthyn, dos compañías de élite fueron vendidas a los Uthuk Y'llan: los Alguaciles de la Ciudadela, a los que pertenecía Brynn, y la banda de guardabosques de Galaden. Las dos emboscadas llevaban la misma firma, aunque nadie lo sabe todavía.",
+   "misiones": 5,
+   "heroes_sugeridos": [
+    "brynn",
+    "galaden",
+    "kehli",
+    "syrus",
+    "vaerix",
+    "chance"
+   ],
+   "dificultad": "media",
+   "ruta": "forthyn"
+  },
+  {
+   "id": "campana_ejemplo",
+   "titulo": "Campaña de ejemplo",
+   "grupo": "prueba",
+   "descripcion": "Campaña de 3 misiones.",
+   "misiones": 3,
+   "heroes_sugeridos": [
+    "brynn",
+    "kehli"
+   ],
+   "dificultad": "media",
+   "ruta": "campana_ejemplo"
+  },
+  {
+   "id": "libro_original",
+   "titulo": "Las catorce misiones del libro",
+   "grupo": "oficial",
+   "descripcion": "Las llamas crepitan en la chimenea de mi estudio arrojando destellos vacilantes sobre los incontables pergaminos acumulados en las estanterías.",
+   "misiones": 14,
+   "heroes_sugeridos": [
+    "brynn",
+    "galaden",
+    "kehli",
+    "syrus"
+   ],
+   "dificultad": "media",
+   "ruta": "libro_original",
+   "imagenes": {
+    "portada": "escena.original.portada"
+   }
+  },
+  {
+   "id": "kellar",
+   "titulo": "La Torre de Kellar",
+   "grupo": "oficial",
+   "descripcion": "Las noticias que llegan desde las Montañas del Fin del Mundo son sombrías: el Rey y los suyos resisten sitiados en la Torre de Kellar, el último bastión subterráneo de Kaba Karn. Las provisiones menguan mientras las huestes de Zargon multiplican su asedio día tras día.",
+   "misiones": 10,
+   "heroes_sugeridos": [
+    "brynn",
+    "galaden",
+    "kehli",
+    "syrus"
+   ],
+   "dificultad": "dificil",
+   "ruta": "kellar",
+   "imagenes": {
+    "portada": "escena.kellar.portada"
+   }
+  },
+  {
+   "id": "luna",
+   "titulo": "La Luna del Terror",
+   "grupo": "oficial",
+   "descripcion": "Elethorn se consume entre disturbios mientras una luna violeta fortalece la magia del Terror. Los Portales Espejo han sido alterados y Sir Ragnar conspira con fuerzas oscuras.",
+   "misiones": 10,
+   "heroes_sugeridos": [
+    "brynn",
+    "galaden",
+    "kehli",
+    "syrus"
+   ],
+   "dificultad": "dificil",
+   "ruta": "luna",
+   "imagenes": {
+    "portada": "escena.luna.portada"
+   }
+  },
+  {
+   "id": "maga",
+   "titulo": "La Maga del Espejo",
+   "grupo": "oficial",
+   "descripcion": "El Reino de los Elfos atraviesa sus horas más sombrías. La malvada Archimaga Sinestra, hermana traidora de la Reina Terrellia, ha secuestrado a la pequeña Princesa Millandriel, de apenas cinco años, y exige la abdicación de la soberana para devolverla con vida.",
+   "misiones": 10,
+   "heroes_sugeridos": [
+    "brynn",
+    "galaden",
+    "kehli",
+    "syrus"
+   ],
+   "dificultad": "dificil",
+   "ruta": "maga",
+   "imagenes": {
+    "portada": "escena.maga.portada"
+   }
+  }
+ ]
+}

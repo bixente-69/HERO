@@ -1,0 +1,176 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 6,
+  "ficha": "cripta_06",
+  "historia_id": "cripta_m06_la_tumba_del_odio",
+  "titulo": "La Tumba del Odio",
+  "lugar": "La Tumba del Odio",
+  "rol": "climax",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Abrirte paso por las galerías gélidas frente a las hordas del Rey Archaloneus y alcanzar la escalera descendente hacia las catacumbas.",
+    "donde": "Q17"
+  },
+  "jefe": {
+    "id": "rey_archaloneus",
+    "figura_kind": "momia",
+    "at": "O10",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "Z10",
+    "borde": "E"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "O10",
+        "kind": "rey_archaloneus"
+      }
+    }
+  ],
+  "imagenes": {
+    "entrada": "escena.cripta.m06",
+    "jefe": "escena.cripta.archaloneus",
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "momia",
+  "dificultad": "media",
+  "texto": {
+    "historia": "Apenas el grupo cruza el umbral hacia la Tumba del Odio, unas manos fantasmales cierran y aseguran desde fuera la pesada puerta de hierro. Atrapados en pasillos helados y húmedos, deben derrotar al rey momia Archaloneus y hallar el descenso a las catacumbas.",
+    "pergamino": "Un escalofrío recorre vuestra piel y enseguida os golpea un vaho helado impregnado de podredumbre. Nada más desenvainar las armas, unas manos espectrales empujan la pesada puerta de hierro a vuestras espaldas y corren el cerrojo desde el otro lado. Algo antiguo os aguarda delante y ya sabe que habéis entrado: cruzad estos pasadizos sin demora.",
+    "notas": {
+      "A": "El primer aventurero que registre esta estancia consigue un pergamino de Tempestad y otro de Rayo Mortífero.",
+      "B": "Esta momia es el Rey Archaloneus (6 movimiento, 4 ataque, 4 defensa, 4 Cuerpo, 3 Mente), señor embalsamado capaz de lanzar Dormir, Oxidación y Dominación.",
+      "C": "Quien busque primero tesoro en esta sala halla 300 monedas de oro a repartir y una Poción curativa en el cofre. La escalera conduce al nivel inferior."
+    },
+    "reglas_especiales": "Los héroes entran por la puerta de hierro del borde este, que queda sellada mágicamente sin posibilidad de retirada. Las 300 monedas del cofre C se reparten entre los héroes supervivientes.",
+    "cierre": "Vencido el soberano embalsamado y asegurado el botín de su cámara funeraria, descendéis por los peldaños de piedra hacia las catacumbas inferiores mientras los lamentos retumban a lo lejos."
+  },
+  "resumen": "Encierro en la necrópolis helada tras sellarse la puerta de hierro, donde el grupo se enfrenta al Rey Archaloneus hasta alcanzar la escalera descendente.",
+  "pendientes": [
+    "Los hechizos de Terror del Rey Archaloneus en O10 (Dormir, Oxidación y Dominación) se gestionan en la mesa.",
+    "Los dos pergaminos de la sala A (R12) corresponden específicamente a Tempestad y Rayo Mortífero del mazo de artefactos."
+  ],
+  "momentos": [
+    {
+      "id": "m06_manos_espectrales",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Cerrojo espectral",
+      "texto": "Un frío sepulcral congela vuestro aliento mientras manos translúcidas cierran de golpe la puerta de hierro a vuestras espaldas. No hay marcha atrás: la única salida espera abajo.",
+      "mesa": null,
+      "imagen": "escena.cripta.m06",
+      "efectos": [
+        {
+          "tipo": "sellar",
+          "puertas": [
+            {
+              "at": "Z10",
+              "borde": "E"
+            }
+          ],
+          "hasta": null,
+          "motivo": "Unas manos fantasmales echaron el cerrojo desde fuera; la puerta de hierro no puede abrirse."
+        }
+      ]
+    },
+    {
+      "id": "m06_pergaminos_a",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "R12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Pergaminos funerarios",
+      "texto": "Sobre la mesa de brujería reposan dos rollos sellados con cera negra, listos para desencadenar tormentas y descargas letales.",
+      "mesa": "Uno es el pergamino de Tempestad y el otro el de Rayo Mortífero (ambos se consumen tras un único uso).",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pergamino_hechizo_artefactos",
+            "pergamino_hechizo_artefactos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_rey_archaloneus",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "O10",
+          "P10"
+        ]
+      },
+      "repite": false,
+      "titulo": "El Rey Archaloneus",
+      "texto": "Envuelto en vendajes milenarios y joyas oxidadas, el señor de las momias alza los brazos entre volutas de bruma gélida dispuesto a quebrar vuestra voluntad.",
+      "mesa": "Archaloneus (6 mov, 4 atk, 4 def, 4 PC, 3 Mente) dispone de los hechizos Dormir, Oxidación y Dominación.",
+      "imagen": "escena.cripta.archaloneus",
+      "efectos": []
+    },
+    {
+      "id": "m06_cofre_escalera",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "O17"
+        ]
+      },
+      "repite": false,
+      "titulo": "Ofrendas de la tumba",
+      "texto": "El cofre junto al descenso guarda 300 monedas de oro antiguas para repartir entre todos y un frasco de curación intacto.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 300,
+          "repartir": true,
+          "objetos": [
+            "pocion_curativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_escaleras_inferiores",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "Q17"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hacia las catacumbas",
+      "texto": "Al pie de la cámara se abre la escalera de caracol que desciende a los niveles más sombríos de la necrópolis.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    }
+  ],
+  "fuente": {
+    "pdf": "12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF",
+    "paginas": "9"
+  }
+}

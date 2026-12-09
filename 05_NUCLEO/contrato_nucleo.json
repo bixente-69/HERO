@@ -1,0 +1,90 @@
+{
+ "_ayuda": "Datos del núcleo que HOY no están en forma legible por máquina en los contratos (04_DATOS/esquemas/HUECOS_DE_CONTRATO.md, huecos 6 y 9). PROVISIONAL: cuando vocabulario.json los absorba, este fichero se borra. El núcleo no tiene ninguna lista tecleada en el código: todo sale de aquí, de modulos.json y de los esquemas.",
+ "mensajes": {
+  "accion_solicitada": {"$ref": "accion.schema.json"},
+  "eventos_emitidos": {"type": "array", "items": {"$ref": "evento.schema.json"}},
+  "estado_cambiado": {"$ref": "estado_partida.schema.json#/$defs/completo"},
+  "operacion_personaje": {"$ref": "op_personaje.schema.json"},
+  "personaje_cambiado": {"$ref": "personaje.schema.json"},
+  "paquete_cargado": {"$ref": "paquete_mision.schema.json"},
+  "partida_guardada": {"$ref": "partida.schema.json"},
+  "campana_heroes_unidos": {
+   "type": "object",
+   "required": ["libro", "mision", "partida", "heroes"],
+   "properties": {
+    "libro": {"type": "string", "minLength": 1},
+    "mision": {"type": "integer", "minimum": 1},
+    "partida": {"type": "string", "minLength": 1},
+    "heroes": {"type": "array", "items": {"type": "object", "required": ["personaje"], "properties": {"personaje": {"type": "string", "minLength": 1}, "copiado_de": {"type": ["string", "null"]}}}}
+   }
+  },
+  "campana_mision_cerrada": {
+   "type": "object",
+   "required": ["tipo", "libro", "mision", "partida", "resultado", "heroes", "premios", "pistas"],
+   "properties": {
+    "tipo": {"const": "campana_mision_cerrada"},
+    "libro": {"type": "string", "minLength": 1},
+    "mision": {"type": "integer", "minimum": 1},
+    "partida": {"type": "string", "minLength": 1},
+    "paquete": {"type": ["string", "null"]},
+    "resultado": {"enum": ["victoria", "derrota", "abandono"]},
+    "objetivo_principal": {"type": "boolean"},
+    "reparto_oro": {"type": ["string", "null"]},
+    "heroes": {"type": "array", "items": {"type": "object", "required": ["personaje", "entro", "vivo", "equipo_final", "oro_total"]}},
+    "premios": {"type": "array", "items": {"type": "string"}},
+    "pistas": {"type": "array", "items": {"type": "string"}},
+    "arrastra_de": {"type": "array", "items": {"type": "string"}}
+   }
+  },
+  "navegar": {
+   "type": "object",
+   "required": ["area"],
+   "properties": {
+    "area": {"enum": ["jugar", "generar", "personajes", "base_de_datos", "inicio", "juego", "ajustes", "piezas", "campanas"]},
+    "parametros": {"type": "object"}
+   },
+   "additionalProperties": false
+  },
+  "error_de_pieza": {
+   "type": "object",
+   "required": ["pieza", "mensaje"],
+   "properties": {
+    "pieza": {"type": "string", "minLength": 1},
+    "mensaje": {"type": "string"},
+    "detalle": {}
+   },
+   "additionalProperties": false
+  }
+ },
+ "firmas": {
+  "nucleo@1": ["iniciar"],
+  "motor@1": ["nuevaPartida", "aplicar", "crearPartida", "aplicarEnPartida"],
+  "dados@1": ["montar"],
+  "mapa@1": ["montar"],
+  "turno@1": ["montar"],
+  "registro@1": ["montar"],
+  "hoja@1": ["montar"],
+  "personaje@1": ["crearPersonaje", "aplicarOp", "recalcular"],
+  "campanas@1": ["montar", "paqueteDeMision", "libro", "personajesDeCampana"],
+  "generar@1": ["montar", "generarPaquete"],
+  "catalogos@1": ["listarCatalogos", "leerEntrada", "guardarEntrada"]
+ },
+ "formatos": {
+  "deshero_personaje": {"coleccion": "personajes", "esquema": "personaje.schema.json", "version_actual": 1, "archivo": "deshero_personaje_archivo", "esquema_archivo": "personaje.schema.json#/$defs/archivo"},
+  "deshero_partida": {"coleccion": "partidas", "esquema": "partida.schema.json", "version_actual": 1},
+  "deshero_paquete": {"coleccion": "paquetes", "esquema": "paquete_mision.schema.json", "version_actual": 1}
+ },
+ "colecciones": {
+  "partidas": {"almacen": "datos"},
+  "paquetes": {"almacen": "datos"},
+  "ajustes": {"almacen": "datos"},
+  "campanas": {"almacen": "datos"},
+  "personajes": {"almacen": "personajes"}
+ },
+ "almacenes": {
+  "datos": {"bd": "deshero_datos", "version": 2},
+  "personajes": {"bd": "deshero_personajes", "version": 1}
+ },
+ "ajustes_defecto": {"dados_heroes": "mesa", "zargon_auto": true, "zargon_persigue_tras_atacar": true, "modo_desarrollo": false},
+ "ajustes_esquema": "estado_partida.schema.json#/$defs/ajustes"
+}

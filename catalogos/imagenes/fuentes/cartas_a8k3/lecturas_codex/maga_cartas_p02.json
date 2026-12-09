@@ -1,0 +1,100 @@
+{
+  "hoja": "maga_cartas_p02.jpg",
+  "cartas": [
+    {
+      "recorte": "maga_cartas_p02_f1c1",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {
+        "movimiento": null,
+        "ataque": null,
+        "defensa": null,
+        "cuerpo": null,
+        "mente": null
+      },
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "maga_cartas_p02_f1c2",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {
+        "movimiento": null,
+        "ataque": null,
+        "defensa": null,
+        "cuerpo": null,
+        "mente": null
+      },
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "maga_cartas_p02_f1c3",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Elfo",
+      "cifras": {
+        "movimiento": null,
+        "ataque": null,
+        "defensa": null,
+        "cuerpo": null,
+        "mente": null
+      },
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "maga_cartas_p02_f2c2",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {
+        "movimiento": null,
+        "ataque": null,
+        "defensa": null,
+        "cuerpo": null,
+        "mente": null
+      },
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "maga_cartas_p02_f2c3",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {
+        "movimiento": null,
+        "ataque": null,
+        "defensa": null,
+        "cuerpo": null,
+        "mente": null
+      },
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://deshero.local/esquemas/paquete_mision.schema.json",
+ "title": "paquete_mision",
+ "description": "Lo que fabrica el puente (tajo A4, Python) a partir de una misión deshero_mision v1 del generador y entrega a la app: quest + plan + texto + geometría del tablero + extracto de catálogos (cada entrada con TODOS sus campos y la ruta de su miniatura) + ajustes. Autosuficiente: el motor y las pantallas no leen nada más. Es de solo lectura para la app.",
+ "type": "object",
+ "required": ["formato", "version", "sistema", "id", "tablero", "quest", "plan", "texto", "catalogo", "miniaturas"],
+ "properties": {
+  "formato": {"const": "deshero_paquete"},
+  "version": {"const": 1},
+  "sistema": {"$ref": "comun.schema.json#/$defs/sistema"},
+  "id": {"$ref": "comun.schema.json#/$defs/id_local"},
+  "titulo": {"type": ["string", "null"]},
+  "orden": {"type": "integer", "minimum": 1},
+  "de": {"type": "integer", "minimum": 1},
+  "campana_id": {"anyOf": [{"$ref": "comun.schema.json#/$defs/id_local"}, {"type": "null"}]},
+  "peticion": {"type": "object", "description": "La petición del generador, tal cual (heroes, dificultad, tema, semilla, composicion…)."},
+  "tablero": {"$ref": "comun.schema.json#/$defs/geometria"},
+  "quest": {
+   "type": "object",
+   "required": ["id"],
+   "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "title": {"type": "string"},
+    "rock": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/rango"}},
+    "doors": {"type": "array", "items": {"type": "object", "required": ["at", "edge", "type"], "properties": {"at": {"$ref": "comun.schema.json#/$defs/coordenada"}, "edge": {"$ref": "comun.schema.json#/$defs/direccion"}, "type": {"enum": ["open", "closed", "secret"]}}}},
+    "stairs": {"type": "object", "required": ["at"], "properties": {"at": {"$ref": "comun.schema.json#/$defs/coordenada"}, "w": {"type": "integer", "minimum": 1}, "h": {"type": "integer", "minimum": 1}}},
+    "furniture": {"type": "array", "items": {"type": "object", "required": ["kind", "at"], "properties": {"kind": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "at": {"$ref": "comun.schema.json#/$defs/coordenada"}, "w": {"type": "integer", "minimum": 1}, "h": {"type": "integer", "minimum": 1}}}},
+    "traps": {"type": "array", "items": {"type": "object", "required": ["kind", "at"], "properties": {"kind": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "at": {"$ref": "comun.schema.json#/$defs/coordenada"}}}},
+    "blocked": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/coordenada"}},
+    "double_blocked": {"type": "array", "items": {"type": "object", "required": ["at"], "properties": {"at": {"$ref": "comun.schema.json#/$defs/coordenada"}, "w": {"type": "integer", "minimum": 1}, "h": {"type": "integer", "minimum": 1}}}},
+    "monsters": {"type": "array", "items": {"type": "object", "required": ["kind", "at"], "properties": {"kind": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "at": {"$ref": "comun.schema.json#/$defs/coordenada"}}}},
+    "markers": {"type": "array", "items": {"type": "object", "required": ["letter", "at"], "properties": {"letter": {"type": "string", "minLength": 1}, "at": {"$ref": "comun.schema.json#/$defs/coordenada"}}}},
+    "texts": {"type": "array", "items": {"type": "object", "required": ["at", "text"], "properties": {"at": {"$ref": "comun.schema.json#/$defs/coordenada"}, "text": {"type": "string"}}}}
+   },
+   "description": "quest.json EXACTO que entiende maprender.py (tolerante: se aceptan campos nuevos). Los `kind` del quest son ids de catálogo o claves cortas del generador: el puente los resuelve y deja la tabla en `catalogo`."
+  },
+  "plan": {
+   "type": "object",
+   "required": ["objetivo", "inicio"],
+   "properties": {
+    "objetivo": {"type": "object", "required": ["tipo"], "properties": {"tipo": {"type": "string", "minLength": 1}, "donde": {"$ref": "comun.schema.json#/$defs/coordenada"}, "descripcion": {"type": "string"}, "transporte": {"type": "object", "required": ["pieza", "cantidad", "destino", "dados_movimiento", "nombre", "gasta_accion"], "properties": {"pieza": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "cantidad": {"type": "integer", "minimum": 1}, "destino": {"const": "escalera"}, "dados_movimiento": {"type": "integer", "minimum": 1}, "nombre": {"type": "string", "minLength": 1}, "gasta_accion": {"const": true}}}}},
+    "inicio": {"type": "object", "required": ["modo", "at"], "properties": {"modo": {"enum": ["escalera", "sala", "entrada"]}, "at": {"$ref": "comun.schema.json#/$defs/coordenada"}, "borde": {"$ref": "comun.schema.json#/$defs/direccion"}}},
+    "salida": {"anyOf": [{"type": "null"}, {"type": "object", "required": ["at", "borde"], "properties": {"at": {"$ref": "comun.schema.json#/$defs/coordenada"}, "borde": {"$ref": "comun.schema.json#/$defs/direccion"}}, "additionalProperties": false}]},
+    "momentos": {"type": "array", "items": {"type": "object"}},
+    "sin_muros": {"type": "array", "items": {"type": "string", "minLength": 2}},
+    "fin_al_cumplir": {"type": "boolean"},
+    "imagenes": {"type": "object", "additionalProperties": {"type": ["string", "null"]}},
+    "salas": {"type": "array", "items": {"type": "object", "required": ["id"], "properties": {"id": {"type": "string", "minLength": 1}, "rol": {"type": "string"}, "puertas": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/coordenada"}}}}},
+    "zonas": {"type": "array", "items": {"type": "object", "required": ["letra", "at", "clase"], "properties": {"letra": {"type": "string", "minLength": 1}, "at": {"$ref": "comun.schema.json#/$defs/coordenada"}, "sala": {"type": "string"}, "clase": {"type": "string", "minLength": 1}, "contenido": {"type": "object"}}}},
+    "enemigos": {"type": "array", "items": {"type": "object", "required": ["id", "cantidad"], "properties": {"id": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "cantidad": {"type": "integer", "minimum": 1}}}},
+    "presupuesto": {"type": "object"},
+    "pnj": {"type": "object"},
+    "jefe": {"type": "object"},
+    "monstruo_errante": {"type": "object"},
+    "recompensa": {"type": "object", "properties": {"oro": {"type": "integer", "minimum": 0}, "objetos": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_catalogo"}}, "arrastra": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_catalogo"}}}},
+    "examinar_mueble": {"type": "array"},
+    "leyenda": {"type": "object"},
+    "mecanicas_tags": {"type": "array", "items": {"type": "string"}},
+    "patrones": {"type": "array", "items": {"type": "string"}}
+   },
+   "description": "El plan del generador (tolerante: lo que el motor no conoce se ignora)."
+  },
+  "texto": {
+   "type": "object",
+   "properties": {
+    "historia": {"type": ["string", "null"]},
+    "pergamino": {"type": ["string", "null"]},
+    "notas": {"type": "object", "additionalProperties": {"type": ["string", "null"]}},
+    "reglas_especiales": {"type": ["string", "null"]},
+    "cierre": {"type": ["string", "null"]}
+   },
+   "additionalProperties": false
+  },
+  "catalogo": {"$ref": "comun.schema.json#/$defs/catalogo_extracto"},
+  "miniaturas": {"type": "object", "propertyNames": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "additionalProperties": {"type": "string", "minLength": 1}, "description": "id de catálogo → ruta de su miniatura relativa a la carpeta del kit (miniaturas/orco.png)."},
+  "ajustes": {"type": "object", "description": "Valores por defecto de la partida: dados_heroes, zargon_auto… (ver estado_partida.ajustes)."},
+  "guia_mesa": {"type": "object", "required": ["pasos"], "properties": {"pasos": {"type": "array", "items": {"type": "object", "required": ["orden", "texto"], "properties": {"orden": {"type": "integer", "minimum": 1}, "tipo": {"type": "string"}, "texto": {"type": "string", "minLength": 1}, "zona": {"type": "string"}}, "additionalProperties": false}}}, "additionalProperties": false, "description": "Pasos de preparación en la mesa que la app muestra (montar el tablero, repartir hojas…): lo físico que el motor no ejecuta."},
+  "avisos": {"type": "array", "items": {"type": "string"}},
+  "procedencia": {"type": "object", "properties": {"generado": {"$ref": "comun.schema.json#/$defs/fecha"}, "motor": {"type": "integer"}, "semilla": {"type": "integer"}, "catalogos": {"type": "object"}, "origen": {"type": "string"}}}
+ },
+ "additionalProperties": false
+}

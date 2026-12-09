@@ -1,0 +1,193 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 1,
+  "ficha": "luna_01",
+  "historia_id": "luna_m01_los_antiguos_canales_subterraneos",
+  "titulo": "Los Antiguos Canales Subterráneos",
+  "lugar": "Canales bajo Elethorn",
+  "rol": "introduccion",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Atravesar los canales y alcanzar la escalera de salida.",
+    "donde": "H12"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "Z1",
+    "borde": "E"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "abominacion",
+  "dificultad": "media",
+  "texto": {
+    "historia": "Los centinelas cerraron la ciudad, pero un desconocido señaló una ruta olvidada bajo sus muros.",
+    "pergamino": "Entrad por los antiguos canales y buscad la escalera que conduce a Elethorn. El agua esconde corrientes capaces de arrastraros.",
+    "notas": {
+      "A": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "B": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "C": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "D": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "E": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "reglas_especiales": "Los canales impiden buscar trampas; sus fosos se ven y no se desarman. Los dobles de movimiento arrastran hacia el sumidero más próximo.",
+    "cierre": "Tras una marcha agotadora, el grupo emerge dentro de la ciudad sin llamar la atención."
+  },
+  "resumen": "Infiltración por canales peligrosos con tesoros, una estatua animada y una salida oculta.",
+  "pendientes": [
+    "Corrientes: al sacar dobles en un canal, no se mueve normalmente; se arrastra hacia el foso más cercano tantas casillas como marque un dado. El motor no detecta dobles ni calcula ese trayecto, así que se resuelve en mesa.",
+    "El cofre B incluye un Pergamino de Ráfaga, sin identificador específico en el catálogo; se anota en mesa.",
+    "La gárgola no despierta si ya se lanzó magia de Aire en la sala; el motor no conserva ese antecedente y los jugadores omiten el refuerzo.",
+    "Después de la misión no hay visita a puestos de venta; se aplica entre misiones."
+  ],
+  "fuente": {
+    "pdf": "11.1 - Luna Del Terror - Libro de Misiones.pdf",
+    "paginas": "15"
+  },
+  "imagenes": {
+    "entrada": "escena.luna.m01",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m01_corrientes",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Aguas traicioneras",
+      "texto": "En los canales, una tirada doble de movimiento puede arrastrar a un héroe hacia el sumidero más próximo.",
+      "mesa": "En una zona de canal no se buscan trampas. Los fosos son visibles y no pueden desarmarse. Con dobles, aplica el arrastre descrito en las reglas especiales.",
+      "imagen": "escena.luna.canal",
+      "efectos": []
+    },
+    {
+      "id": "m01_hacha",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Armas entre los huesos",
+      "texto": "Bajo los restos de una batalla aparece un hacha dorada todavía útil.",
+      "mesa": null,
+      "imagen": "escena.luna.cofre",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "hacha_batalla"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m01_cofre_b",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "K5"
+        ]
+      },
+      "repite": false,
+      "titulo": "Botín del canal",
+      "texto": "El cofre conserva una pócima extraña y un pergamino de Ráfaga.",
+      "mesa": "Anota también un Pergamino de Hechizo de Ráfaga.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_destino_imprevisible_luna"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m01_estatua",
+      "cuando": {
+        "tipo": "puerta",
+        "puerta": {
+          "at": "S10",
+          "borde": "N"
+        }
+      },
+      "repite": false,
+      "titulo": "La piedra despierta",
+      "texto": "La estatua se resquebraja y adopta la forma de una gárgola furiosa.",
+      "mesa": "Si antes se lanzó un hechizo de Aire en esta habitación, no coloquéis la gárgola.",
+      "imagen": "escena.general.jefe",
+      "efectos": [
+        {
+          "tipo": "quitar_mueble",
+          "at": "S14"
+        },
+        {
+          "tipo": "refuerzos",
+          "kind": "gargola",
+          "cantidad": 1,
+          "en": "S14",
+          "tope": 1
+        }
+      ]
+    },
+    {
+      "id": "m01_cofre_d",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "H14"
+        ]
+      },
+      "repite": false,
+      "titulo": "El gran alijo",
+      "texto": "El arcón rebosa de oro y equipo bien conservado.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 500,
+          "repartir": false,
+          "objetos": [
+            "bomba_humo_luna",
+            "bomba_humo_luna",
+            "brazaletes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m01_salida",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "H12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Aire de la ciudad",
+      "texto": "Los peldaños ascienden hacia los barrios ocultos de Elethorn. Habéis encontrado la salida.",
+      "mesa": null,
+      "imagen": "escena.general.victoria",
+      "efectos": []
+    }
+  ]
+}

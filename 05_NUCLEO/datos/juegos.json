@@ -1,0 +1,30 @@
+{
+ "formato": "deshero_juegos",
+ "version": 1,
+ "descripcion": "Los juegos que ofrece la entrada de la app (paso 1). Añadir o activar un juego = tocar este fichero, no el código. estado: activo | en_construccion. Las imagenes van relativas a 05_NUCLEO; heroes_provisional son ids de miniaturas del catalogo (solo mientras el juego no tenga logo).",
+ "juegos": [
+  {
+   "id": "deshero",
+   "nombre": "DesHero",
+   "estado": "activo",
+   "eslogan": "Descent en HeroQuest",
+   "imagen": "marca/logo_deshero_800.jpg",
+   "imagen_grande": "marca/logo_deshero.jpg",
+   "alt": "DesHero: Descent en HeroQuest",
+   "texto": "Los héroes de Descent recorren el tablero de HeroQuest. La app hace de Zargon y tú pones los dados y la mesa.",
+   "boton": "Jugar a DesHero"
+  },
+  {
+   "id": "herodes",
+   "nombre": "Herodes",
+   "estado": "en_construccion",
+   "eslogan": "HeroQuest en Descent",
+   "imagen": null,
+   "imagen_grande": null,
+   "heroes_provisional": ["barbaro", "enano", "elfo", "mago"],
+   "texto": "Los héroes de HeroQuest en las campañas de Descent. Todavía lo estamos construyendo.",
+   "boton": "Aún no se puede jugar",
+   "tema_pendiente": "Herodes"
+  }
+ ]
+}

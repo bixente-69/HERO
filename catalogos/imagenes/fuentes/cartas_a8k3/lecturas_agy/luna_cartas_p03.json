@@ -1,0 +1,122 @@
+{
+  "hoja": "luna_cartas_p03.jpg",
+  "cartas": [
+    {
+      "recorte": "luna_cartas_p03_f1c1",
+      "cara": "anverso",
+      "tipo_carta": "habilidad",
+      "nombre": "Habilidad de Caballero",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": "Solo se ve el nombre."
+    },
+    {
+      "recorte": "luna_cartas_p03_f1c2",
+      "cara": "anverso",
+      "tipo_carta": "habilidad",
+      "nombre": "Habilidad de Caballero",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": "Solo se ve el nombre."
+    },
+    {
+      "recorte": "luna_cartas_p03_f1c3",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Caballero",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "luna_cartas_p03_f2c1",
+      "cara": "anverso",
+      "tipo_carta": "mercenario",
+      "nombre": "Mercenario",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "luna_cartas_p03_f2c2",
+      "cara": "anverso",
+      "tipo_carta": "mercenario",
+      "nombre": "Mercenario",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "luna_cartas_p03_f2c3",
+      "cara": "anverso",
+      "tipo_carta": "habilidad",
+      "nombre": "Habilidad de Caballero",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": "Solo se ve el nombre."
+    },
+    {
+      "recorte": "luna_cartas_p03_f3c1",
+      "cara": "reverso",
+      "tipo_carta": "monstruo",
+      "nombre": null,
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "luna_cartas_p03_f3c2",
+      "cara": "anverso",
+      "tipo_carta": "mercenario",
+      "nombre": "Mercenario",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "luna_cartas_p03_f3c3",
+      "cara": "anverso",
+      "tipo_carta": "mercenario",
+      "nombre": "Mercenario",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    }
+  ]
+}

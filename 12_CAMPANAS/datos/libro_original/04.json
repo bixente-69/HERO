@@ -1,0 +1,143 @@
+{
+ "formato": "deshero_libro_original_mision",
+ "version": 1,
+ "orden": 4,
+ "ficha": "original_04",
+ "historia_id": "hq_m04_el_oro_del_principe_magnus",
+ "titulo": "El Oro del Príncipe Magnus",
+ "lugar": "Montañas Oscuras",
+ "rol": "desarrollo",
+ "tipo_objetivo": "hallazgo",
+ "objetivo": {
+  "descripcion": "Recuperar los tres cofres del tesoro real y transportarlos hasta la escalera.",
+  "donde": "K12",
+  "transporte": {
+   "pieza": "cofre",
+   "nombre": "el arcón",
+   "nombre_plural": "arcones",
+   "cantidad": 3,
+   "destino": "escalera",
+   "dados_movimiento": 1,
+   "sin_oro": true
+  }
+ },
+ "jefe": {
+  "id": "gulthor",
+  "figura_kind": "guerrero_terror",
+  "etiqueta": "GULTHOR"
+ },
+ "pnj": [],
+ "inicio": {
+  "modo": "escalera",
+  "at": "T15"
+ },
+ "salida": null,
+ "transporte": null,
+ "cambios_mapa": [],
+ "imagenes": {
+  "entrada": "escena.original.m04",
+  "jefe": "escena.original.gulthor",
+  "victoria": null,
+  "derrota": null
+ },
+ "recompensa": {
+  "oro": 240,
+  "objetos": [],
+  "arrastra": []
+ },
+ "monstruo_errante": "abominacion",
+ "dificultad": "media",
+ "texto": {
+  "historia": "Una caravana que transportaba tributos destinados a las arcas del monarca ha sufrido una emboscada en los desfiladeros. Los asaltantes, una partida de orcos afincada en las Montañas Oscuras bajo el mando del temible Gulthor, huyeron con tres pesados arcones repletos de caudales. El príncipe Magnus moviliza a los aventureros para asaltar el escondrijo y reintegrar intacto el patrimonio de la corona.",
+  "pergamino": "Un convoy real que portaba tres cofres colmados de riquezas hacia la capital fue interceptado por salteadores. La facción responsable se cobija en las entrañas de las Montañas Oscuras y está capitaneada por Gulthor, un implacable Guerrero del Terror. Se promete una gratificación de 240 monedas de oro a los intrépidos que penetren en la guarida, rescaten las tres arcas selladas y restituyan hasta la última pieza. Devolved el tesoro íntegro a la escalera y la corona sabrá corresponder vuestro servicio.",
+  "notas": {
+   "A": "En esta cámara reposan las tres arcas selladas con el blasón del príncipe Magnus. Cada cofre permanece cerrado y resguarda 250 monedas de oro junto a valiosas joyas reales. Cada miembro del grupo solo puede acarrear un arcón a la vez, lo que limita su avance a 1 dado rojo de movimiento. Queda estrictamente vetado apropiarse del oro contenido en estos baúles."
+  },
+  "reglas_especiales": "Cada aventurero puede cargar un único cofre de forma simultánea, viendo reducido su desplazamiento a la tirada de 1 solo dado rojo mientras lo transporte. Los caudales contenidos en las tres arcas recuperadas son propiedad exclusiva de la corona y no pueden ser sustraídos por el grupo.",
+  "cierre": "Arrastrando los tres pesados arcones sellados con la insignia del príncipe, la comitiva alcanza la seguridad de la escalera. Con Gulthor vencido y el tesoro real a salvo de la rapacidad enemiga, el emisario de Magnus hace entrega de las 240 monedas de recompensa acordadas."
+ },
+ "resumen": "Los orcos de las Montañas Oscuras, dirigidos por Gulthor, robaron tres arcas del tesoro real. Los aventureros deben internarse en su cubil, recuperar los tres cofres y sacarlos con lentitud para obtener su recompensa.",
+ "momentos": [
+  {
+   "id": "m04_campamento",
+   "cuando": {
+    "tipo": "descubrir",
+    "casillas": [
+     "W8",
+     "V9"
+    ]
+   },
+   "repite": false,
+   "titulo": "Guarida en las cumbres",
+   "texto": "El resplandor de la chimenea ilumina a una partida de orcos que vigila los accesos de la cueva. Habéis dado con la madriguera de los salteadores.",
+   "mesa": null,
+   "imagen": "escena.general.mazmorra",
+   "efectos": []
+  },
+  {
+   "id": "m04_puerta_secreta",
+   "cuando": {
+    "tipo": "puerta",
+    "puerta": {
+     "at": "M3",
+     "borde": "W"
+    }
+   },
+   "repite": false,
+   "titulo": "Atajo en la roca",
+   "texto": "La pared cede revelando un pasaje oculto tras el armario de la cámara norte, abriendo una ruta directa hacia el corazón del complejo.",
+   "mesa": null,
+   "imagen": "escena.general.mazmorra",
+   "efectos": []
+  },
+  {
+   "id": "m04_sala_cofres",
+   "cuando": {
+    "tipo": "descubrir",
+    "casillas": [
+     "K10",
+     "K12"
+    ]
+   },
+   "repite": false,
+   "titulo": "Los tres cofres del rey",
+   "texto": "En la cámara central descansan los tres pesados arcones marcados con el sello real del príncipe Magnus, custodiados por una guardia feroz.",
+   "mesa": null,
+   "imagen": "escena.original.cofres",
+   "efectos": []
+  },
+  {
+   "id": "m04_coger_cofre",
+   "cuando": {
+    "tipo": "coger_pieza",
+    "pieza": "cofre"
+   },
+   "repite": false,
+   "titulo": "Cargando el tesoro real",
+   "texto": "Alzáis uno de los pesados cofres sellados. Cada arcón guarda 250 monedas y joyas de la corona, pero su enorme peso frena el paso.",
+   "mesa": "Un héroe solo puede llevar un cofre a la vez y tira 1 dado rojo de movimiento mientras lo transporta. El oro de estos cofres pertenece al rey.",
+   "imagen": "escena.original.cofres",
+   "efectos": []
+  },
+  {
+   "id": "m04_gulthor_cae",
+   "cuando": {
+    "tipo": "derrotar",
+    "en": "L10"
+   },
+   "repite": false,
+   "titulo": "¡Gulthor ha caído!",
+   "texto": "El guerrero acorazado se desploma con estrépito metálico. Sin su cabecilla, la ruta de regreso hacia la escalera queda algo más despejada.",
+   "mesa": null,
+   "imagen": "escena.general.batalla",
+   "efectos": []
+  }
+ ],
+ "pendientes": [
+  "Límite de un cofre simultáneo por héroe: si se intenta que un mismo personaje transporte más de un cofre a la vez, aplicarlo en mesa."
+ ],
+ "fuente": {
+  "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+  "paginas": "10-11"
+ }
+}

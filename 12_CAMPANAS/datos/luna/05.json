@@ -1,0 +1,204 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 5,
+  "ficha": "luna_05",
+  "historia_id": "luna_m05_caos_en_las_calles",
+  "titulo": "Caos en las Calles",
+  "lugar": "Plazas de Elethorn",
+  "rol": "introduccion",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Encontrar aliados o rescatar al mercader y escapar por la salida.",
+    "donde": "Z9"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "Z19",
+    "borde": "E"
+  },
+  "salida": {
+    "at": "Z9",
+    "borde": "E"
+  },
+  "transporte": null,
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "guardia_magico",
+  "dificultad": "media",
+  "texto": {
+    "historia": "Rumores falsos han vuelto a la ciudad contra sus defensores y los guardias estrechan el cerco.",
+    "pergamino": "Encontrad a quienes aún confían en vosotros. Una puerta de estas calles debe ocultar un camino seguro.",
+    "notas": {
+      "A": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "B": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "C": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "D": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "E": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "F": "Consulta el momento o la regla especial correspondiente a la zona F; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "G": "Consulta el momento o la regla especial correspondiente a la zona G; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "X": "Consulta el momento o la regla especial correspondiente a la zona X; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "reglas_especiales": "Los disfraces permiten cruzar ciertas zonas sin disparar alarmas. Varias rutas dependen de decisiones tomadas en misiones anteriores.",
+    "cierre": "Entre disturbios y patrullas, el grupo alcanza una ruta de fuga antes de volver a caer preso."
+  },
+  "resumen": "Huida urbana con disfraces, una alianza opcional y la defensa de un mercader.",
+  "pendientes": [
+    "Disfraces y el bloque de la entrada se controlan en mesa porque el motor no guarda ese estado.",
+    "En B, gastar reputación cambia qué enemigos aparecen en la plaza y descubre una puerta; no hay efectos condicionales de pago ni retirada múltiple.",
+    "La sala C cambia según el lado de entrada; tampoco puede seguirse automáticamente la vida del mercader ni premiar su supervivencia.",
+    "La puerta D solo se abre con el amuleto estelar de la misión 4; se valida en mesa.",
+    "La barrera de E puede romperse voluntariamente; se sustituye por puerta abierta en mesa.",
+    "El dardo del cofre G solo daña si no se desarmó antes; el motor no conoce esa condición.",
+    "El monstruo errante depende del disfraz: Espectro o Guardia Mágico."
+  ],
+  "fuente": {
+    "pdf": "11.1 - Luna Del Terror - Libro de Misiones.pdf",
+    "paginas": "23"
+  },
+  "imagenes": {
+    "entrada": "escena.luna.m05",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m05_disfraces",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Ocultos entre la multitud",
+      "texto": "Las patrullas registran cada calle. Los héroes pueden tomar disfraces antes de avanzar.",
+      "mesa": "Cada héroe decide si toma una ficha de disfraz.",
+      "imagen": "escena.luna.m05",
+      "efectos": []
+    },
+    {
+      "id": "m05_bloque",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "S19"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡La calle se cierra!",
+      "texto": "Un mecanismo ruge sobre el arco de entrada.",
+      "mesa": "Si el héroe no está disfrazado, coloca el bloque móvil marcado en J12 y cierra ese paso.",
+      "imagen": "escena.general.trampa",
+      "efectos": []
+    },
+    {
+      "id": "m05_elfos",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "X18"
+        ]
+      },
+      "repite": false,
+      "titulo": "Prueba de lealtad",
+      "texto": "Los elfos escondidos exigen una señal de confianza antes de revelar a quién debéis salvar.",
+      "mesa": "Podéis gastar reputación. Si lo hacéis, retira a estos enemigos y no coloques la patrulla indicada de la plaza; revela además la puerta de C.",
+      "imagen": "escena.luna.informante",
+      "efectos": []
+    },
+    {
+      "id": "m05_mercader",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "H9"
+        ]
+      },
+      "repite": false,
+      "titulo": "Un mercader acorralado",
+      "texto": "Un comerciante herido resiste mientras los atacantes destrozan su local.",
+      "mesa": "Tiene 2 puntos de Cuerpo y defiende con 2 dados. Si sobrevive a los monstruos de la sala, el grupo gana 400 monedas y revela la trampilla.",
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m05_cerradura",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "I11"
+        ]
+      },
+      "repite": false,
+      "titulo": "El arcón de la estrella",
+      "texto": "El amuleto encaja en la puerta y permite alcanzar un tesoro excepcional.",
+      "mesa": "Solo puede obtenerse si el grupo consiguió el amuleto con forma de estrella en la misión anterior.",
+      "imagen": "escena.luna.amuleto",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 700,
+          "repartir": false,
+          "objetos": [
+            "pocion_curacion_luna",
+            "pocion_curacion_luna"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m05_alquimia",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "W7"
+        ]
+      },
+      "repite": false,
+      "titulo": "Frascos abandonados",
+      "texto": "Dos preparados intactos esperan en el banco del alquimista.",
+      "mesa": "Entrega dos pociones al azar; no robes carta de tesoro.",
+      "imagen": "escena.luna.cofre",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m05_cofre_g",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "P5"
+        ]
+      },
+      "repite": false,
+      "titulo": "Dardo venenoso",
+      "texto": "Un clic revela demasiado tarde el mecanismo del cofre.",
+      "mesa": "Si la trampa no fue desarmada, aplica 3 puntos de daño al héroe que lo abre antes de entregar el tesoro.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 400,
+          "repartir": false,
+          "objetos": [
+            "pocion_destino_imprevisible_luna"
+          ]
+        }
+      ]
+    }
+  ],
+  "sin_muros": [
+    "L13:S19"
+  ]
+}

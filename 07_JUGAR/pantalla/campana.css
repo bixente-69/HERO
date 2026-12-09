@@ -1,0 +1,214 @@
+/* 07_JUGAR/pantalla/campana.css · Estilos para la pantalla en modo campaña (Contrato A8g) */
+
+/* Tarjeta de misión fija en Partida nueva de campaña */
+[data-campana-mision="fija"] {
+  background: var(--e-tarjeta, #ffffff);
+  border: 2px solid var(--e-borde, #d1d5db);
+  border-radius: 12px;
+  padding: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-campana-linea="orden"] {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--e-boton, #991b1b);
+  letter-spacing: 0.02em;
+}
+
+.tarjeta-mision-fija-titulo {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--e-texto, #1f2937);
+  font-weight: 700;
+}
+
+.tarjeta-mision-fija-meta {
+  font-size: 0.9rem;
+  color: var(--e-borde, #4b5563);
+}
+
+/* Etiqueta de campaña en la lista de Continuar */
+[data-campana-etiqueta="campana"],
+.etiqueta-campana {
+  display: inline-block;
+  background: var(--e-boton, #991b1b);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  vertical-align: middle;
+  margin-left: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Chip de copia en los puestos de jugadores */
+[data-etiqueta="copia"] {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+
+/* Avisos y notas de copia en la pestaña Mis héroes */
+[data-campana-aviso="copia"] {
+  background: var(--e-tarjeta, #fefce8);
+  border: 1px solid #fde047;
+  color: var(--e-texto, #713f12);
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin: 0 0 12px 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+[data-campana-nota="copia"] {
+  font-size: 0.8rem;
+  color: #b45309;
+  font-style: italic;
+  display: block;
+  margin-top: 2px;
+}
+
+/* Aviso de fin de misión en campaña */
+[data-campana-zona="fin-aviso"] {
+  background: var(--e-tarjeta, #f0fdf4);
+  border: 1px solid #86efac;
+  color: var(--e-texto, #166534);
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 12px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+/* Botón volver al libro de la campaña */
+[data-accion="volver-al-libro"] {
+  display: inline-block;
+  background: var(--e-boton, #991b1b);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  box-sizing: border-box;
+  margin-top: 8px;
+}
+
+[data-accion="volver-al-libro"]:hover {
+  filter: brightness(1.1);
+}
+
+/* Pantalla de error de campaña */
+[data-campana-error] {
+  background: var(--e-tarjeta, #ffffff);
+  border: 2px solid #ef4444;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 20px auto;
+  max-width: 600px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+[data-campana-error] h2 {
+  margin: 0;
+  color: #dc2626;
+  font-size: 1.3rem;
+}
+
+[data-campana-error] p {
+  margin: 0;
+  color: var(--e-texto, #1f2937);
+  line-height: 1.5;
+}
+
+[data-campana-accion="volver"] {
+  align-self: flex-start;
+  padding: 10px 20px;
+  background: var(--e-boton, #991b1b);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Modo oscuro */
+@media (prefers-color-scheme: dark) {
+  [data-campana-mision="fija"] {
+    background: var(--e-tarjeta, #1f2937);
+    border-color: var(--e-borde, #4b5563);
+  }
+  [data-campana-linea="orden"] {
+    color: #f87171;
+  }
+  .tarjeta-mision-fija-titulo {
+    color: var(--e-texto, #f3f4f6);
+  }
+  [data-etiqueta="copia"] {
+    background: #451a03;
+    color: #fde047;
+    border-color: #b45309;
+  }
+  [data-campana-aviso="copia"] {
+    background: #422006;
+    border-color: #a16207;
+    color: #fef08a;
+  }
+  [data-campana-nota="copia"] {
+    color: #fde047;
+  }
+  [data-campana-zona="fin-aviso"] {
+    background: #052e16;
+    border-color: #15803d;
+    color: #bbf7d0;
+  }
+  [data-campana-error] {
+    background: var(--e-tarjeta, #1f2937);
+    border-color: #dc2626;
+  }
+  [data-campana-error] p {
+    color: var(--e-texto, #f3f4f6);
+  }
+}
+
+[data-tema="oscuro"] [data-campana-mision="fija"],
+[data-jugar="raiz"][data-tema="oscuro"] [data-campana-mision="fija"] {
+  background: var(--e-tarjeta, #1f2937);
+  border-color: var(--e-borde, #4b5563);
+}
+
+[data-tema="oscuro"] [data-etiqueta="copia"],
+[data-jugar="raiz"][data-tema="oscuro"] [data-etiqueta="copia"] {
+  background: #451a03;
+  color: #fde047;
+  border-color: #b45309;
+}
+
+[data-tema="oscuro"] [data-campana-aviso="copia"],
+[data-jugar="raiz"][data-tema="oscuro"] [data-campana-aviso="copia"] {
+  background: #422006;
+  border-color: #a16207;
+  color: #fef08a;
+}
+
+[data-tema="oscuro"] [data-campana-zona="fin-aviso"],
+[data-jugar="raiz"][data-tema="oscuro"] [data-campana-zona="fin-aviso"] {
+  background: #052e16;
+  border-color: #15803d;
+  color: #bbf7d0;
+}

@@ -1,0 +1,759 @@
+{
+  "formato": "deshero_graficos",
+  "version": 1,
+  "ayuda": "Registro de los gráficos de la interfaz por NOMBRE LÓGICO (el rol que cumplen), no por pantalla. El código pide «dado.calavera» y este fichero dice qué fichero es y en qué estado está. Si un gráfico no está «listo», el código usa su alternativa (fallback) y la app sigue funcionando igual. Para cambiar un gráfico: copia el fichero nuevo con el nombre indicado en la carpeta del grupo, pon su estado en «listo» y NO se toca código. Las rutas son relativas a esta carpeta y se sirven como /05_NUCLEO/graficos/…; los gráficos del catálogo (cartas, miniaturas) NO van aquí: están en DESHERO KIT\\05_catalogos\\imagenes y miniaturas.",
+  "estados": {
+    "pendiente": "todavía no existe; se usa el fallback",
+    "provisional": "existe pero se va a cambiar; se usa",
+    "listo": "existe y es el definitivo; se usa"
+  },
+  "grupos": {
+    "dados": {
+      "carpeta": "dados",
+      "tam_px": 512,
+      "formato": "PNG con fondo transparente, cuadrado; se pide a 1024x1024 y la app lo reduce (≈ 48-96 px en pantalla)",
+      "entradas": {
+        "dado.calavera": {
+          "archivo": "dado_calavera.png",
+          "estado": "listo",
+          "fallback": "SVG propio ICONOS_DADO.calavera en 07_JUGAR\\pantalla\\escena_vista.js",
+          "usado_en": [
+            "escena de enfrentamiento (A8k)"
+          ],
+          "prompt": "PROMPTS.md#dados",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-19; original en graficos/_originales/dados/dado_calavera__original.webp",
+          "tam_final": "512x512"
+        },
+        "dado.escudo_blanco": {
+          "archivo": "dado_escudo_blanco.png",
+          "estado": "listo",
+          "fallback": "SVG propio ICONOS_DADO.escudo_blanco",
+          "usado_en": [
+            "escena de enfrentamiento (A8k)"
+          ],
+          "prompt": "PROMPTS.md#dados",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-19; original en graficos/_originales/dados/dado_escudo_blanco__original.webp",
+          "tam_final": "512x512"
+        },
+        "dado.escudo_negro": {
+          "archivo": "dado_escudo_negro.png",
+          "estado": "listo",
+          "fallback": "SVG propio ICONOS_DADO.escudo_negro",
+          "usado_en": [
+            "escena de enfrentamiento (A8k)"
+          ],
+          "prompt": "PROMPTS.md#dados",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-19; original en graficos/_originales/dados/dado_escudo_negro__original.webp",
+          "tam_final": "512x512"
+        }
+      }
+    },
+    "iconos": {
+      "carpeta": "iconos",
+      "tam_px": 256,
+      "formato": "PNG con fondo transparente, cuadrado, se pide a 512x512",
+      "entradas": {
+        "icono.ataque": {
+          "archivo": "icono_ataque.png",
+          "estado": "listo",
+          "fallback": "texto «Atq»",
+          "usado_en": [
+            "cartas generadas",
+            "escena"
+          ],
+          "prompt": "PROMPTS.md#iconos",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-19; original en graficos/_originales/iconos/icono_ataque__original.png",
+          "tam_final": "256x256"
+        },
+        "icono.defensa": {
+          "archivo": "icono_defensa.png",
+          "estado": "listo",
+          "fallback": "texto «Def»",
+          "usado_en": [
+            "cartas generadas",
+            "escena"
+          ],
+          "prompt": "PROMPTS.md#iconos",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-19; original en graficos/_originales/iconos/icono_defensa__original.png",
+          "tam_final": "256x256"
+        },
+        "icono.movimiento": {
+          "archivo": "icono_movimiento.png",
+          "estado": "listo",
+          "fallback": "texto «Mov»",
+          "usado_en": [
+            "cartas generadas",
+            "escena"
+          ],
+          "prompt": "PROMPTS.md#iconos",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-19; original en graficos/_originales/iconos/icono_movimiento__original.png",
+          "tam_final": "256x256"
+        },
+        "icono.pc": {
+          "archivo": "icono_pc.png",
+          "estado": "listo",
+          "fallback": "texto «PC»",
+          "usado_en": [
+            "cartas generadas",
+            "escena"
+          ],
+          "prompt": "PROMPTS.md#iconos",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-19; original en graficos/_originales/iconos/icono_pc__original.png",
+          "tam_final": "256x256"
+        },
+        "icono.pm": {
+          "archivo": "icono_pm.png",
+          "estado": "listo",
+          "fallback": "texto «PM»",
+          "usado_en": [
+            "cartas generadas",
+            "escena"
+          ],
+          "prompt": "PROMPTS.md#iconos",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-19; original en graficos/_originales/iconos/icono_pm__original.png",
+          "tam_final": "256x256"
+        },
+        "icono.modo_contacto": {
+          "archivo": "icono_modo_contacto.png",
+          "estado": "listo",
+          "fallback": "texto «Contacto»",
+          "usado_en": [
+            "selector de arma",
+            "escena de ataque"
+          ],
+          "prompt": "PROMPTS.md#combate",
+          "descripcion": "icono de modalidad de ataque: golpe a la casilla contigua",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-20; original en graficos/_originales/iconos/icono_modo_contacto__original.png",
+          "tam_final": "256x256"
+        },
+        "icono.modo_diagonal": {
+          "archivo": "icono_modo_diagonal.png",
+          "estado": "listo",
+          "fallback": "texto «Diagonal»",
+          "usado_en": [
+            "selector de arma",
+            "escena de ataque"
+          ],
+          "prompt": "PROMPTS.md#combate",
+          "descripcion": "icono de modalidad de ataque: arma larga en diagonal",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-20; original en graficos/_originales/iconos/icono_modo_diagonal__original.png",
+          "tam_final": "256x256"
+        },
+        "icono.modo_distancia": {
+          "archivo": "icono_modo_distancia.png",
+          "estado": "listo",
+          "fallback": "texto «Distancia»",
+          "usado_en": [
+            "selector de arma",
+            "escena de ataque"
+          ],
+          "prompt": "PROMPTS.md#combate",
+          "descripcion": "icono de modalidad de ataque: arco, ballesta, varita",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-20; original en graficos/_originales/iconos/icono_modo_distancia__original.png",
+          "tam_final": "256x256"
+        },
+        "icono.modo_arrojada": {
+          "archivo": "icono_modo_arrojada.png",
+          "estado": "listo",
+          "fallback": "texto «Arrojada»",
+          "usado_en": [
+            "selector de arma",
+            "escena de ataque"
+          ],
+          "prompt": "PROMPTS.md#combate",
+          "descripcion": "icono de modalidad de ataque: arma arrojadiza",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-20; original en graficos/_originales/iconos/icono_modo_arrojada__original.png",
+          "tam_final": "256x256"
+        },
+        "icono.modo_rapido": {
+          "archivo": "icono_modo_rapido.png",
+          "estado": "listo",
+          "fallback": "texto «Rápido»",
+          "usado_en": [
+            "selector de arma",
+            "escena de ataque"
+          ],
+          "prompt": "PROMPTS.md#combate",
+          "descripcion": "icono de ataque rápido (dagas gemelas)",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-20; original en graficos/_originales/iconos/icono_modo_rapido__original.png",
+          "tam_final": "256x256"
+        },
+        "icono.moneda": {
+          "archivo": "icono_moneda.png",
+          "estado": "listo",
+          "fallback": "círculo dorado dibujado con CSS",
+          "usado_en": [
+            "tiendas: precios y oro del héroe (A8h)"
+          ],
+          "prompt": "PROMPTS_TIENDAS.md",
+          "descripcion": "moneda de oro vista de frente",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-27; original en graficos/_originales/iconos/icono_moneda__original.png",
+          "tam_final": "256x256"
+        },
+        "icono.bolsa_oro": {
+          "archivo": "icono_bolsa_oro.png",
+          "estado": "listo",
+          "fallback": "texto «Oro»",
+          "usado_en": [
+            "tiendas: cesta y balance de oro (A8h)"
+          ],
+          "prompt": "PROMPTS_TIENDAS.md",
+          "descripcion": "bolsa de cuero atada con monedas asomando",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-27; original en graficos/_originales/iconos/icono_bolsa_oro__original.png",
+          "tam_final": "256x256"
+        }
+      }
+    },
+    "marcos": {
+      "carpeta": "marcos",
+      "formato": "PNG con fondo transparente",
+      "entradas": {
+        "marco.carta_generada": {
+          "archivo": "marco_carta_generada.png",
+          "estado": "pendiente",
+          "fallback": "marco dibujado con CSS",
+          "usado_en": [
+            "(ninguna: reservado)"
+          ],
+          "prompt": "PROMPTS.md#marcos",
+          "tam_recomendado": "750x1050 (proporción de carta)",
+          "tam_px": [
+            750,
+            1050
+          ],
+          "nota": "Ya no es necesario (A8k2, 19/11/2026): las cartas originales no llevan marco dibujado y la carta generada dibuja su orla con CSS. Se deja pendiente por si algún día se quiere."
+        },
+        "medallon.vs": {
+          "archivo": "medallon_vs.png",
+          "estado": "listo",
+          "fallback": "círculo dorado con «VS» en CSS",
+          "usado_en": [
+            "escena de enfrentamiento"
+          ],
+          "prompt": "PROMPTS.md#marcos",
+          "tam_recomendado": "512x512",
+          "tam_px": 256,
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-19; original en graficos/_originales/marcos/medallon_vs__original.png",
+          "tam_final": "256x256"
+        }
+      }
+    },
+    "fondos": {
+      "carpeta": "fondos",
+      "formato": "JPG u PNG; se pide 1600x1000; la app lo oscurece por encima",
+      "entradas": {
+        "fondo.escena": {
+          "archivo": "fondo_escena.jpg",
+          "tam_px": [
+            1600,
+            1000
+          ],
+          "estado": "listo",
+          "fallback": "color liso del tema",
+          "usado_en": [
+            "escena de enfrentamiento"
+          ],
+          "prompt": "PROMPTS.md#fondos",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-19; original en graficos/_originales/fondos/fondo_escena__original.jpg",
+          "tam_final": "1600x1000"
+        },
+        "roca.1": {
+          "archivo": "roca_1.jpg",
+          "tam_px": [
+            512,
+            512
+          ],
+          "estado": "listo",
+          "fallback": "pieza oficial casilla_bloqueada del catálogo (iconos/casilla_bloqueada.png)",
+          "usado_en": [
+            "mapa: roca descubierta (07_JUGAR\\pantalla\\mapa_vista.js), una variante por roca, repartida en trozos de 3×3 casillas"
+          ],
+          "prompt": "PROMPTS.md#textura-de-roca",
+          "fuente": "variante 1 (grandes losas con pocas grietas) generada por IA externa y aportada por el usuario el 2026-11-20; hecha teselable (mezcla de bordes) y reducida a 512 px; original en graficos/_originales/fondos/roca_1__original.webp",
+          "tam_final": "512x512"
+        },
+        "roca.2": {
+          "archivo": "roca_2.jpg",
+          "tam_px": [
+            512,
+            512
+          ],
+          "estado": "listo",
+          "fallback": "pieza oficial casilla_bloqueada del catálogo (iconos/casilla_bloqueada.png)",
+          "usado_en": [
+            "mapa: roca descubierta (07_JUGAR\\pantalla\\mapa_vista.js), una variante por roca, repartida en trozos de 3×3 casillas"
+          ],
+          "prompt": "PROMPTS.md#textura-de-roca",
+          "fuente": "variante 2 (escombro de piedras medianas) generada por IA externa y aportada por el usuario el 2026-11-20; hecha teselable (mezcla de bordes) y reducida a 512 px; original en graficos/_originales/fondos/roca_2__original.webp",
+          "tam_final": "512x512"
+        },
+        "roca.3": {
+          "archivo": "roca_3.jpg",
+          "tam_px": [
+            512,
+            512
+          ],
+          "estado": "listo",
+          "fallback": "pieza oficial casilla_bloqueada del catálogo (iconos/casilla_bloqueada.png)",
+          "usado_en": [
+            "mapa: roca descubierta (07_JUGAR\\pantalla\\mapa_vista.js), una variante por roca, repartida en trozos de 3×3 casillas"
+          ],
+          "prompt": "PROMPTS.md#textura-de-roca",
+          "fuente": "variante 3 (peñasco con huecos redondeados) generada por IA externa y aportada por el usuario el 2026-11-20; hecha teselable (mezcla de bordes) y reducida a 512 px; original en graficos/_originales/fondos/roca_3__original.webp",
+          "tam_final": "512x512"
+        }
+      }
+    },
+    "marca": {
+      "carpeta": "../marca",
+      "formato": "ya existente (logos de la app)",
+      "entradas": {
+        "marca.logo_deshero": {
+          "archivo": "logo_deshero_800.jpg",
+          "estado": "listo",
+          "fallback": "texto «DesHero»",
+          "usado_en": [
+            "entrada de la app"
+          ]
+        }
+      }
+    },
+    "efectos": {
+      "carpeta": "efectos",
+      "tam_px": 256,
+      "formato": "PNG con fondo transparente, cuadrado, se pide a 512x512 o más",
+      "entradas": {
+        "efecto.impacto": {
+          "archivo": "efecto_impacto.png",
+          "estado": "listo",
+          "fallback": "destello CSS",
+          "usado_en": [
+            "escena de ataque",
+            "escena de hechizo"
+          ],
+          "prompt": "PROMPTS.md#combate",
+          "descripcion": "destello del golpe que acierta",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-20; original en graficos/_originales/efectos/efecto_impacto__original.png",
+          "tam_final": "256x256"
+        },
+        "efecto.escudo_para": {
+          "archivo": "efecto_escudo_para.png",
+          "estado": "listo",
+          "fallback": "icono de escudo SVG",
+          "usado_en": [
+            "escena de ataque",
+            "escena de hechizo"
+          ],
+          "prompt": "PROMPTS.md#combate",
+          "descripcion": "escudo que para el golpe",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-20; original en graficos/_originales/efectos/efecto_escudo_para__original.png",
+          "tam_final": "256x256"
+        },
+        "efecto.llama": {
+          "archivo": "efecto_llama.png",
+          "estado": "listo",
+          "fallback": "halo naranja CSS",
+          "usado_en": [
+            "escena de ataque",
+            "escena de hechizo"
+          ],
+          "prompt": "PROMPTS.md#combate",
+          "descripcion": "hechizo de fuego",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-20; original en graficos/_originales/efectos/efecto_llama__original.png",
+          "tam_final": "256x256"
+        },
+        "efecto.rayo": {
+          "archivo": "efecto_rayo.png",
+          "estado": "listo",
+          "fallback": "halo amarillo CSS",
+          "usado_en": [
+            "escena de ataque",
+            "escena de hechizo"
+          ],
+          "prompt": "PROMPTS.md#combate",
+          "descripcion": "hechizo de rayo",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-20; original en graficos/_originales/efectos/efecto_rayo__original.png",
+          "tam_final": "256x256"
+        },
+        "efecto.hielo": {
+          "archivo": "efecto_hielo.png",
+          "estado": "listo",
+          "fallback": "halo celeste CSS",
+          "usado_en": [
+            "escena de ataque",
+            "escena de hechizo"
+          ],
+          "prompt": "PROMPTS.md#combate",
+          "descripcion": "hechizo de hielo",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-20; original en graficos/_originales/efectos/efecto_hielo__original.png",
+          "tam_final": "256x256"
+        },
+        "efecto.curacion": {
+          "archivo": "efecto_curacion.png",
+          "estado": "listo",
+          "fallback": "halo verde CSS",
+          "usado_en": [
+            "escena de ataque",
+            "escena de hechizo"
+          ],
+          "prompt": "PROMPTS.md#combate",
+          "descripcion": "hechizo de curación",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-20; original en graficos/_originales/efectos/efecto_curacion__original.png",
+          "tam_final": "256x256"
+        },
+        "efecto.sueno": {
+          "archivo": "efecto_sueno.png",
+          "estado": "listo",
+          "fallback": "halo violeta CSS",
+          "usado_en": [
+            "escena de ataque",
+            "escena de hechizo"
+          ],
+          "prompt": "PROMPTS.md#combate",
+          "descripcion": "hechizo de sueño",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-20; original en graficos/_originales/efectos/efecto_sueno__original.png",
+          "tam_final": "256x256"
+        },
+        "efecto.monedas": {
+          "archivo": "efecto_monedas.png",
+          "estado": "listo",
+          "fallback": "monedas dibujadas con CSS",
+          "usado_en": [
+            "tiendas: animación al confirmar una venta (A8h)"
+          ],
+          "prompt": "PROMPTS_TIENDAS.md",
+          "descripcion": "chorro de monedas de oro con destellos",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-27; original en graficos/_originales/efectos/efecto_monedas__original.png",
+          "tam_final": "256x256"
+        }
+      }
+    },
+    "trampas": {
+      "carpeta": "trampas",
+      "tam_px": [
+        960,
+        640
+      ],
+      "formato": "JPG horizontal 3:2, ilustración con su propio fondo (sin transparencia); se pide a 1536x1024 o más. Se pide por FAMILIA (trampa.foso, trampa.lanza…) y, si algún día existe, por trampa concreta (trampa.<id del catálogo>)",
+      "entradas": {
+        "trampa.foso": {
+          "archivo": "trampa_foso.jpg",
+          "estado": "listo",
+          "fallback": "carta con piedra, brillo y icono",
+          "usado_en": [
+            "escena de salto, desactivación y trampa que se dispara"
+          ],
+          "prompt": "PROMPTS_TRAMPAS.md",
+          "descripcion": "foso abierto con pinchos (foso, foso largo, foso en el muro, arenas movedizas, pozo de ácido)",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-22; original en graficos/_originales/trampas/trampa_foso__original.webp",
+          "tam_final": "960x640"
+        },
+        "trampa.lanza": {
+          "archivo": "trampa_lanza.jpg",
+          "estado": "listo",
+          "fallback": "carta con piedra, brillo y icono",
+          "usado_en": [
+            "escena de salto, desactivación y trampa que se dispara"
+          ],
+          "prompt": "PROMPTS_TRAMPAS.md",
+          "descripcion": "lanza que sale de un muro (también hacha oscilante y calavera del terror)",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-22; original en graficos/_originales/trampas/trampa_lanza__original.webp",
+          "tam_final": "960x640"
+        },
+        "trampa.bloque": {
+          "archivo": "trampa_bloque.jpg",
+          "estado": "listo",
+          "fallback": "carta con piedra, brillo y icono",
+          "usado_en": [
+            "escena de salto, desactivación y trampa que se dispara"
+          ],
+          "prompt": "PROMPTS_TRAMPAS.md",
+          "descripcion": "bloque de piedra que cae (bloque movedizo, de cierre, estalactita, gran bola de piedra)",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-22; original en graficos/_originales/trampas/trampa_bloque__original.webp",
+          "tam_final": "960x640"
+        },
+        "trampa.cofre": {
+          "archivo": "trampa_cofre.jpg",
+          "estado": "listo",
+          "fallback": "carta con piedra, brillo y icono",
+          "usado_en": [
+            "escena de salto, desactivación y trampa que se dispara"
+          ],
+          "prompt": "PROMPTS_TRAMPAS.md",
+          "descripcion": "cofre o mueble con trampa (aguja, dardos, cuchilla, gas, explosivo, glifo, objeto vigilado…)",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-22; original en graficos/_originales/trampas/trampa_cofre__original.webp",
+          "tam_final": "960x640"
+        },
+        "trampa.pinchos": {
+          "archivo": "trampa_pinchos.jpg",
+          "estado": "listo",
+          "fallback": "carta con piedra, brillo y icono",
+          "usado_en": [
+            "escena de salto, desactivación y trampa que se dispara"
+          ],
+          "prompt": "PROMPTS_TRAMPAS.md",
+          "descripcion": "suelo de pinchos y abrojos",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-23; original en graficos/_originales/trampas/trampa_pinchos__original.webp",
+          "tam_final": "960x640"
+        },
+        "trampa.fuego": {
+          "archivo": "trampa_fuego.jpg",
+          "estado": "listo",
+          "fallback": "carta con piedra, brillo y icono",
+          "usado_en": [
+            "escena de salto, desactivación y trampa que se dispara"
+          ],
+          "prompt": "PROMPTS_TRAMPAS.md",
+          "descripcion": "brasas y suelo ardiente (ascuas, horno ardiente)",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-23; original en graficos/_originales/trampas/trampa_fuego__original.webp",
+          "tam_final": "960x640"
+        },
+        "trampa.veneno": {
+          "archivo": "trampa_veneno.jpg",
+          "estado": "listo",
+          "fallback": "carta con piedra, brillo y icono",
+          "usado_en": [
+            "escena de salto, desactivación y trampa que se dispara"
+          ],
+          "prompt": "PROMPTS_TRAMPAS.md",
+          "descripcion": "cieno, veneno y ácido (casilla de veneno, cieno fosforescente, enredaderas)",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-23; original en graficos/_originales/trampas/trampa_veneno__original.webp",
+          "tam_final": "960x640"
+        },
+        "trampa.emboscada": {
+          "archivo": "trampa_emboscada.jpg",
+          "estado": "listo",
+          "fallback": "carta con piedra, brillo y icono",
+          "usado_en": [
+            "escena de salto, desactivación y trampa que se dispara"
+          ],
+          "prompt": "PROMPTS_TRAMPAS.md",
+          "descripcion": "emboscada (puerta secreta, placa de presión, rastrillo, goblins en los baches, monstruo dormido, sala sellada…)",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-23; original en graficos/_originales/trampas/trampa_emboscada__original.webp",
+          "tam_final": "960x640"
+        },
+        "trampa.estatua": {
+          "archivo": "trampa_estatua.jpg",
+          "estado": "listo",
+          "fallback": "carta con piedra, brillo y icono",
+          "usado_en": [
+            "escena de salto, desactivación y trampa que se dispara"
+          ],
+          "prompt": "PROMPTS_TRAMPAS.md",
+          "descripcion": "estatua que cobra vida y fisura espectral",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-23; original en graficos/_originales/trampas/trampa_estatua__original.webp",
+          "tam_final": "960x640"
+        },
+        "trampa.otra": {
+          "archivo": "trampa_otra.jpg",
+          "estado": "listo",
+          "fallback": "carta con piedra, brillo y icono",
+          "usado_en": [
+            "escena de salto, desactivación y trampa que se dispara"
+          ],
+          "prompt": "PROMPTS_TRAMPAS.md",
+          "descripcion": "cualquier otra trampa: runa mágica de peligro",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-23; original en graficos/_originales/trampas/trampa_otra__original.webp",
+          "tam_final": "960x640"
+        }
+      }
+    },
+    "tiendas": {
+      "carpeta": "tiendas",
+      "tam_px": [
+        960,
+        640
+      ],
+      "formato": "JPG horizontal 3:2, ilustración con su propio fondo (sin transparencia); se pide a 1536x1024 o más. Una por tienda (tienda.armeria, tienda.alquimista…)",
+      "entradas": {
+        "tienda.armeria": {
+          "archivo": "tienda_armeria.jpg",
+          "estado": "listo",
+          "fallback": "cabecera de color liso con el nombre de la tienda",
+          "usado_en": [
+            "pueblo: pestaña de la Armería (A8h)"
+          ],
+          "prompt": "PROMPTS_TIENDAS.md",
+          "descripcion": "interior de la Armería: mostrador, armas, escudos y armaduras en soportes",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-27; original en graficos/_originales/tiendas/tienda_armeria__original.png",
+          "tam_final": "960x640"
+        },
+        "tienda.alquimista": {
+          "archivo": "tienda_alquimista.jpg",
+          "estado": "listo",
+          "fallback": "cabecera de color liso con el nombre de la tienda",
+          "usado_en": [
+            "pueblo: pestaña de la Tienda del Alquimista (A8h)"
+          ],
+          "prompt": "PROMPTS_TIENDAS.md",
+          "descripcion": "botica del alquimista: frascos, calderos, hierbas y libros",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-27; original en graficos/_originales/tiendas/tienda_alquimista__original.png",
+          "tam_final": "960x640"
+        }
+      }
+    },
+    "escenas": {
+      "carpeta": "escenas",
+      "tam_px": [1280, 853],
+      "formato": "JPEG horizontal 3:2",
+      "entradas": {
+        "escena.general.mazmorra": { "archivo": "general_mazmorra.jpg", "estado": "listo" },
+        "escena.general.batalla": { "archivo": "general_batalla.jpg", "estado": "listo" },
+        "escena.general.jefe": { "archivo": "general_jefe.jpg", "estado": "listo" },
+        "escena.general.tesoro": { "archivo": "general_tesoro.jpg", "estado": "listo" },
+        "escena.general.trampa": { "archivo": "general_trampa.jpg", "estado": "listo" },
+        "escena.general.victoria": { "archivo": "general_victoria.jpg", "estado": "listo" },
+        "escena.general.derrota": { "archivo": "general_derrota.jpg", "estado": "listo" },
+        "escena.kellar.portada": { "archivo": "kellar_portada.jpg", "estado": "listo" },
+        "escena.kellar.consejo": { "archivo": "kellar_consejo.jpg", "estado": "listo" },
+        "escena.kellar.epilogo": { "archivo": "kellar_epilogo.jpg", "estado": "listo" },
+        "escena.kellar.emboscada": { "archivo": "kellar_emboscada.jpg", "estado": "listo" },
+        "escena.kellar.alarma": { "archivo": "kellar_alarma.jpg", "estado": "listo" },
+        "escena.kellar.guerra": { "archivo": "kellar_guerra.jpg", "estado": "listo" },
+        "escena.kellar.fuego": { "archivo": "kellar_fuego.jpg", "estado": "listo" },
+        "escena.kellar.mapa": { "archivo": "kellar_mapa.jpg", "estado": "listo" },
+        "escena.kellar.nube": { "archivo": "kellar_nube.jpg", "estado": "listo" },
+        "escena.kellar.guardian": { "archivo": "kellar_guardian.jpg", "estado": "listo" },
+        "escena.kellar.m01": { "archivo": "kellar_m01.jpg", "estado": "listo" },
+        "escena.kellar.m02": { "archivo": "kellar_m02.jpg", "estado": "listo" },
+        "escena.kellar.m03": { "archivo": "kellar_m03.jpg", "estado": "listo" },
+        "escena.kellar.m04": { "archivo": "kellar_m04.jpg", "estado": "listo" },
+        "escena.kellar.m05": { "archivo": "kellar_m05.jpg", "estado": "listo" },
+        "escena.kellar.m06": { "archivo": "kellar_m06.jpg", "estado": "listo" },
+        "escena.kellar.m07": { "archivo": "kellar_m07.jpg", "estado": "listo" },
+        "escena.kellar.m08": { "archivo": "kellar_m08.jpg", "estado": "listo" },
+        "escena.kellar.m09": { "archivo": "kellar_m09.jpg", "estado": "listo" },
+        "escena.kellar.m10": { "archivo": "kellar_m10.jpg", "estado": "listo" },
+        "escena.original.alarma": { "archivo": "original_alarma.jpg", "estado": "listo" },
+        "escena.original.armario": { "archivo": "original_armario.jpg", "estado": "listo" },
+        "escena.original.balur": { "archivo": "original_balur.jpg", "estado": "listo" },
+        "escena.original.bloque": { "archivo": "original_bloque.jpg", "estado": "listo" },
+        "escena.original.cofres": { "archivo": "original_cofres.jpg", "estado": "listo" },
+        "escena.original.consejo": { "archivo": "original_consejo.jpg", "estado": "listo" },
+        "escena.original.epilogo": { "archivo": "original_epilogo.jpg", "estado": "listo" },
+        "escena.original.estrella": { "archivo": "original_estrella.jpg", "estado": "listo" },
+        "escena.original.fantasma": { "archivo": "original_fantasma.jpg", "estado": "listo" },
+        "escena.original.filo": { "archivo": "original_filo.jpg", "estado": "listo" },
+        "escena.original.fuego": { "archivo": "original_fuego.jpg", "estado": "listo" },
+        "escena.original.gargola": { "archivo": "original_gargola.jpg", "estado": "listo" },
+        "escena.original.grak": { "archivo": "original_grak.jpg", "estado": "listo" },
+        "escena.original.guia": { "archivo": "original_guia.jpg", "estado": "listo" },
+        "escena.original.gulthor": { "archivo": "original_gulthor.jpg", "estado": "listo" },
+        "escena.original.laboratorio": { "archivo": "original_laboratorio.jpg", "estado": "listo" },
+        "escena.original.m01": { "archivo": "original_m01.jpg", "estado": "listo" },
+        "escena.original.m02": { "archivo": "original_m02.jpg", "estado": "listo" },
+        "escena.original.m03": { "archivo": "original_m03.jpg", "estado": "listo" },
+        "escena.original.m04": { "archivo": "original_m04.jpg", "estado": "listo" },
+        "escena.original.m05": { "archivo": "original_m05.jpg", "estado": "listo" },
+        "escena.original.m06": { "archivo": "original_m06.jpg", "estado": "listo" },
+        "escena.original.m07": { "archivo": "original_m07.jpg", "estado": "listo" },
+        "escena.original.m08": { "archivo": "original_m08.jpg", "estado": "listo" },
+        "escena.original.m09": { "archivo": "original_m09.jpg", "estado": "listo" },
+        "escena.original.m10": { "archivo": "original_m10.jpg", "estado": "listo" },
+        "escena.original.m11": { "archivo": "original_m11.jpg", "estado": "listo" },
+        "escena.original.m12": { "archivo": "original_m12.jpg", "estado": "listo" },
+        "escena.original.m13": { "archivo": "original_m13.jpg", "estado": "listo" },
+        "escena.original.m14": { "archivo": "original_m14.jpg", "estado": "listo" },
+        "escena.original.momia": { "archivo": "original_momia.jpg", "estado": "listo" },
+        "escena.original.oro_ilusorio": { "archivo": "original_oro_ilusorio.jpg", "estado": "listo" },
+        "escena.original.petreos": { "archivo": "original_petreos.jpg", "estado": "listo" },
+        "escena.original.portada": { "archivo": "original_portada.jpg", "estado": "listo" },
+        "escena.original.portal": { "archivo": "original_portal.jpg", "estado": "listo" },
+        "escena.original.ragnar": { "archivo": "original_ragnar.jpg", "estado": "listo" },
+        "escena.original.senor_brujos": { "archivo": "original_senor_brujos.jpg", "estado": "listo" },
+        "escena.original.talisman": { "archivo": "original_talisman.jpg", "estado": "listo" },
+        "escena.original.trono": { "archivo": "original_trono.jpg", "estado": "listo" },
+        "escena.original.ulag": { "archivo": "original_ulag.jpg", "estado": "listo" },
+        "escena.original.wardoz": { "archivo": "original_wardoz.jpg", "estado": "listo" },
+        "escena.original.zargon": { "archivo": "original_zargon.jpg", "estado": "listo" },
+        "escena.luna.amuleto": { "archivo": "luna_amuleto.jpg", "estado": "listo" },
+        "escena.luna.asesina": { "archivo": "luna_asesina.jpg", "estado": "listo" },
+        "escena.luna.canal": { "archivo": "luna_canal.jpg", "estado": "listo" },
+        "escena.luna.cofre": { "archivo": "luna_cofre.jpg", "estado": "listo" },
+        "escena.luna.consejo": { "archivo": "luna_consejo.jpg", "estado": "listo" },
+        "escena.luna.cuervo": { "archivo": "luna_cuervo.jpg", "estado": "listo" },
+        "escena.luna.epilogo": { "archivo": "luna_epilogo.jpg", "estado": "listo" },
+        "escena.luna.guardia": { "archivo": "luna_guardia.jpg", "estado": "listo" },
+        "escena.luna.informante": { "archivo": "luna_informante.jpg", "estado": "listo" },
+        "escena.luna.ithraeon": { "archivo": "luna_ithraeon.jpg", "estado": "listo" },
+        "escena.luna.luna": { "archivo": "luna_luna.jpg", "estado": "listo" },
+        "escena.luna.m01": { "archivo": "luna_m01.jpg", "estado": "listo" },
+        "escena.luna.m02": { "archivo": "luna_m02.jpg", "estado": "listo" },
+        "escena.luna.m03": { "archivo": "luna_m03.jpg", "estado": "listo" },
+        "escena.luna.m04": { "archivo": "luna_m04.jpg", "estado": "listo" },
+        "escena.luna.m05": { "archivo": "luna_m05.jpg", "estado": "listo" },
+        "escena.luna.m06": { "archivo": "luna_m06.jpg", "estado": "listo" },
+        "escena.luna.m07": { "archivo": "luna_m07.jpg", "estado": "listo" },
+        "escena.luna.m08": { "archivo": "luna_m08.jpg", "estado": "listo" },
+        "escena.luna.m09": { "archivo": "luna_m09.jpg", "estado": "listo" },
+        "escena.luna.m10": { "archivo": "luna_m10.jpg", "estado": "listo" },
+        "escena.luna.magrian": { "archivo": "luna_magrian.jpg", "estado": "listo" },
+        "escena.luna.portada": { "archivo": "luna_portada.jpg", "estado": "listo" },
+        "escena.luna.portal": { "archivo": "luna_portal.jpg", "estado": "listo" },
+        "escena.luna.ragnar": { "archivo": "luna_ragnar.jpg", "estado": "listo" },
+        "escena.luna.reflejo": { "archivo": "luna_reflejo.jpg", "estado": "listo" },
+        "escena.luna.reina": { "archivo": "luna_reina.jpg", "estado": "listo" },
+        "escena.luna.ritual": { "archivo": "luna_ritual.jpg", "estado": "listo" },
+        "escena.luna.sectarios": { "archivo": "luna_sectarios.jpg", "estado": "listo" },
+        "escena.maga.arco_venganza": { "archivo": "maga_arco_venganza.jpg", "estado": "listo" },
+        "escena.maga.arenas_movedizas": { "archivo": "maga_arenas_movedizas.jpg", "estado": "listo" },
+        "escena.maga.arquero_elfo": { "archivo": "maga_arquero_elfo.jpg", "estado": "listo" },
+        "escena.maga.cofre_trampa": { "archivo": "maga_cofre_trampa.jpg", "estado": "listo" },
+        "escena.maga.consejo": { "archivo": "maga_consejo.jpg", "estado": "listo" },
+        "escena.maga.epilogo": { "archivo": "maga_epilogo.jpg", "estado": "listo" },
+        "escena.maga.esfera_celestial": { "archivo": "maga_esfera_celestial.jpg", "estado": "listo" },
+        "escena.maga.espada_soberana": { "archivo": "maga_espada_soberana.jpg", "estado": "listo" },
+        "escena.maga.gran_alquimista": { "archivo": "maga_gran_alquimista.jpg", "estado": "listo" },
+        "escena.maga.lobos_gigantes": { "archivo": "maga_lobos_gigantes.jpg", "estado": "listo" },
+        "escena.maga.lunarium": { "archivo": "maga_lunarium.jpg", "estado": "listo" },
+        "escena.maga.m01": { "archivo": "maga_m01.jpg", "estado": "listo" },
+        "escena.maga.m02": { "archivo": "maga_m02.jpg", "estado": "listo" },
+        "escena.maga.m03": { "archivo": "maga_m03.jpg", "estado": "listo" },
+        "escena.maga.m04": { "archivo": "maga_m04.jpg", "estado": "listo" },
+        "escena.maga.m05": { "archivo": "maga_m05.jpg", "estado": "listo" },
+        "escena.maga.m06": { "archivo": "maga_m06.jpg", "estado": "listo" },
+        "escena.maga.m07": { "archivo": "maga_m07.jpg", "estado": "listo" },
+        "escena.maga.m08": { "archivo": "maga_m08.jpg", "estado": "listo" },
+        "escena.maga.m09": { "archivo": "maga_m09.jpg", "estado": "listo" },
+        "escena.maga.m10": { "archivo": "maga_m10.jpg", "estado": "listo" },
+        "escena.maga.maldicion_lobo": { "archivo": "maga_maldicion_lobo.jpg", "estado": "listo" },
+        "escena.maga.millandriell": { "archivo": "maga_millandriell.jpg", "estado": "listo" },
+        "escena.maga.ogro": { "archivo": "maga_ogro.jpg", "estado": "listo" },
+        "escena.maga.portada": { "archivo": "maga_portada.jpg", "estado": "listo" },
+        "escena.maga.prospector": { "archivo": "maga_prospector.jpg", "estado": "listo" },
+        "escena.maga.sinestra": { "archivo": "maga_sinestra.jpg", "estado": "listo" },
+        "escena.maga.tormuk": { "archivo": "maga_tormuk.jpg", "estado": "listo" },
+        "escena.maga.trampillas": { "archivo": "maga_trampillas.jpg", "estado": "listo" }
+      }
+    },
+    "interacciones": {
+      "carpeta": "trampas",
+      "tam_px": [
+        960,
+        640
+      ],
+      "formato": "JPG horizontal 3:2, ilustración con su propio fondo (sin transparencia); se pide a 1536x1024 o más. Se pide por FAMILIA (trampa.foso, trampa.lanza…) y, si algún día existe, por trampa concreta (trampa.<id del catálogo>)",
+      "ayuda": "Ilustración (o animación) de cada interacción narrativa entre Zargon y los héroes en una misión (coger un arcón, sacarlo por la escalera…). Se pide con Codex más adelante; mientras esté «pendiente» la escena se ve con la carta del héroe y el texto.",
+      "entradas": {
+        "interaccion.coger_carga": {
+          "archivo": "interaccion_coger_carga.jpg",
+          "estado": "pendiente",
+          "fallback": "carta del héroe y el texto",
+          "usado_en": [
+            "escena «INTERACCIÓN» al buscar tesoro junto a una pieza que la misión manda llevar (arcones de El Oro del Príncipe Magnus)"
+          ],
+          "descripcion": "un héroe levanta un pesado arcón sellado con el blasón real y se lo carga a la espalda"
+        },
+        "interaccion.sacar_carga": {
+          "archivo": "interaccion_sacar_carga.jpg",
+          "estado": "pendiente",
+          "fallback": "carta del héroe y el texto",
+          "usado_en": [
+            "escena «INTERACCIÓN» cuando un portador llega a la escalera con la pieza"
+          ],
+          "descripcion": "un héroe sube la escalera de la mazmorra cargando un arcón hacia la luz"
+        }
+      }
+    }
+  }
+}

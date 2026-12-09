@@ -1,0 +1,888 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_08",
+ "titulo": "Se avecina la Tormenta",
+ "orden": 8,
+ "de": 10,
+ "campana_id": "maga",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8008,
+  "jefe": "gargola",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 08",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "gargola",
+    "guerrero_terror",
+    "lobo_gigante",
+    "momia",
+    "ogro",
+    "orco",
+    "zombi"
+   ],
+   "jefes": [
+    "gargola"
+   ],
+   "pnj": [],
+   "muebles": [
+    "banco_alquimista",
+    "cofre",
+    "mesa",
+    "tumba"
+   ],
+   "trampas": [
+    "bloque",
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 9,
+    "max": 9
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 2
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 15
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 8
+    },
+    {
+     "id": "lobo_gigante",
+     "cantidad": 12
+    },
+    {
+     "id": "momia",
+     "cantidad": 5
+    },
+    {
+     "id": "ogro",
+     "cantidad": 3
+    },
+    {
+     "id": "orco",
+     "cantidad": 1
+    },
+    {
+     "id": "zombi",
+     "cantidad": 9
+    }
+   ],
+   "muebles": [
+    "banco_alquimista",
+    "cofre",
+    "mesa",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "guerrero_terror"
+  },
+  "expansion": "maga_del_espejo"
+ },
+ "quest": {
+  "id": "mision_08",
+  "title": "Se avecina la Tormenta",
+  "rock": [
+   "A1:L6",
+   "O1:Z1",
+   "Z2:Z8",
+   "A7:I8",
+   "K8:P8",
+   "B9:I9",
+   "L9:O9",
+   "L10:N10",
+   "P10",
+   "B11:I13",
+   "K11:P11",
+   "R11:U13",
+   "K12:M12",
+   "O12:P12",
+   "B14:E14",
+   "S14:U14"
+  ],
+  "doors": [
+   {
+    "at": "V3",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "T6",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "X6",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "J16",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "O7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Q9",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V9",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "X10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "X15",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "R4",
+    "edge": "W",
+    "type": "secret"
+   }
+  ],
+  "stairs": {
+   "at": "B17",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "tumba",
+    "at": "R7",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "K9"
+   },
+   {
+    "kind": "cofre",
+    "at": "T9"
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "J14",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "cofre",
+    "at": "M15"
+   },
+   {
+    "kind": "mesa",
+    "at": "S17",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "mesa",
+    "at": "W17",
+    "w": 3,
+    "h": 2
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "R4"
+   },
+   {
+    "kind": "bloque",
+    "at": "W5"
+   },
+   {
+    "kind": "bloque",
+    "at": "X5"
+   },
+   {
+    "kind": "bloque",
+    "at": "Y5"
+   },
+   {
+    "kind": "lanza",
+    "at": "Q7"
+   },
+   {
+    "kind": "lanza",
+    "at": "Q8"
+   },
+   {
+    "kind": "foso",
+    "at": "P9"
+   },
+   {
+    "kind": "lanza",
+    "at": "Q12"
+   },
+   {
+    "kind": "lanza",
+    "at": "Q13"
+   }
+  ],
+  "blocked": [
+   "M1",
+   "N1",
+   "A9",
+   "Z9",
+   "J11",
+   "Z11",
+   "N15",
+   "M18",
+   "N18"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "lobo_gigante",
+    "at": "Q2",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T2"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "R3",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "esqueleto",
+    "at": "U3"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "O4",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "S4",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "zombi",
+    "at": "U4"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "M5"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "O5"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Q5"
+   },
+   {
+    "kind": "zombi",
+    "at": "T5"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "M6"
+   },
+   {
+    "kind": "zombi",
+    "at": "W6"
+   },
+   {
+    "kind": "zombi",
+    "at": "Y6"
+   },
+   {
+    "kind": "orco",
+    "at": "U7"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "W7",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Y7"
+   },
+   {
+    "kind": "abominacion",
+    "at": "T8"
+   },
+   {
+    "kind": "abominacion",
+    "at": "U8"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "V8",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "kind": "esqueleto",
+    "at": "X9"
+   },
+   {
+    "kind": "zombi",
+    "at": "B10"
+   },
+   {
+    "kind": "zombi",
+    "at": "C10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "D10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "E10"
+   },
+   {
+    "kind": "momia",
+    "at": "F10"
+   },
+   {
+    "kind": "momia",
+    "at": "G10"
+   },
+   {
+    "kind": "gargola",
+    "at": "K10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "X12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "V13"
+   },
+   {
+    "kind": "momia",
+    "at": "X13"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Z13"
+   },
+   {
+    "kind": "zombi",
+    "at": "G14"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "V14",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "zombi",
+    "at": "Z14"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "B15",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "ogro",
+    "at": "E15"
+   },
+   {
+    "kind": "momia",
+    "at": "H15"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "P15"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Q15"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "V15",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "zombi",
+    "at": "Z15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G16"
+   },
+   {
+    "kind": "ogro",
+    "at": "I16"
+   },
+   {
+    "kind": "ogro",
+    "at": "U16"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "W16",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "momia",
+    "at": "Z16"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "E17",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "kind": "esqueleto",
+    "at": "F17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "H17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "J17"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "K17"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "L17",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "P17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Z17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "I18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "W3"
+   },
+   {
+    "letter": "B",
+    "at": "T7"
+   },
+   {
+    "letter": "C",
+    "at": "O10"
+   },
+   {
+    "letter": "E",
+    "at": "D16"
+   },
+   {
+    "letter": "D",
+    "at": "K16"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Atraviesa el segundo nivel subterráneo, supera el foso de arenas movedizas y alcanza la escalera de caracol descendente en el suroeste (B17).",
+   "donde": "B17"
+  },
+  "inicio": {
+   "modo": "sala",
+   "at": "W3"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "W3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al dejar la escalera inicial, el suelo húmedo cede levemente bajo vuestras pisadas y un intenso olor a moho impregna el aire."
+    },
+    "sala": "S6"
+   },
+   {
+    "letra": "B",
+    "at": "T7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El cofre encierra 500 monedas de oro para repartir junto con una Varita de Hueso."
+    },
+    "sala": "S9"
+   },
+   {
+    "letra": "C",
+    "at": "O10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La Gárgola lanza Tormenta de Fuego y Orden imperiosa. "
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "E",
+    "at": "D16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La escalera de caracol conduce al nivel más profundo del castillo."
+    },
+    "sala": "S20"
+   },
+   {
+    "letra": "D",
+    "at": "K16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Aquí se encuentra una bolsa con Poción Heroica."
+    },
+    "sala": "S18"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 2
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 15
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 8
+   },
+   {
+    "id": "lobo_gigante",
+    "cantidad": 12
+   },
+   {
+    "id": "momia",
+    "cantidad": 5
+   },
+   {
+    "id": "ogro",
+    "cantidad": 3
+   },
+   {
+    "id": "orco",
+    "cantidad": 1
+   },
+   {
+    "id": "zombi",
+    "cantidad": 9
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "arenas_movedizas",
+   "terreno_peligroso"
+  ],
+  "momentos": [
+   {
+    "id": "m08_suelo_humedo_a",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "U3",
+      "X6"
+     ]
+    },
+    "repite": false,
+    "titulo": "Suelo húmedo y moho",
+    "texto": "Al abandonar la cámara de la escalera, vuestras botas se hunden levemente en las losas reblandecidas. Un penetrante hedor a moho y ciénaga os envuelve desde los pasillos.",
+    "mesa": null,
+    "imagen": "escena.maga.m08",
+    "efectos": []
+   },
+   {
+    "id": "m08_varita_b",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "T7",
+      "T9"
+     ]
+    },
+    "repite": false,
+    "titulo": "La Varita de Hueso",
+    "texto": "Dentro del cofre halláis una enigmática Varita de Hueso tallada junto a 500 monedas de oro que repartís entre el grupo.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 500,
+      "repartir": true,
+      "objetos": [
+       "varita_hueso"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m08_arenas_c",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "P9",
+      "O10",
+      "K10"
+     ]
+    },
+    "repite": false,
+    "titulo": "Foso de arenas movedizas",
+    "texto": "Una enorme estancia se abre partida en dos por un cauce pálido y burbujeante de arenas movedizas. En la orilla opuesta aguarda una Gárgola envuelta en ascuas mágicas.",
+    "mesa": "La Gárgola lanza Orden imperiosa y Tormenta de Fuego. Saltar las arenas exige un Escudo Negro en 1 dado de combate; si fallas, te hundes y descartas 2 objetos para salir en tu próximo turno. Usa el tablero físico para esta losa.",
+    "imagen": "escena.maga.arenas_movedizas",
+    "efectos": []
+   },
+   {
+    "id": "m08_gema_c",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "K9",
+      "O10",
+      "P9"
+     ]
+    },
+    "repite": false,
+    "titulo": "Gema entre las arenas",
+    "texto": "En el cofre junto al borde del foso refulge una gema impecable valorada en 900 monedas de oro.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "gema_900_oro"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m08_pocion_d",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "K16",
+      "J14"
+     ]
+    },
+    "repite": false,
+    "titulo": "Poción Heroica",
+    "texto": "Sobre el banco de alquimista encontráis una bolsa con una dosis de Poción Heroica lista para el combate decisivo.",
+    "mesa": null,
+    "imagen": "escena.maga.m08",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "tesoro_pocion_heroica"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m08_cofre_sur",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "M15",
+      "M14",
+      "M16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Riquezas élficas",
+    "texto": "El cofre custodiado por los guerreros del Terror en el ala sur guarda 200 monedas de oro para repartir.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 200,
+      "repartir": true,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m08_escalera_e",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "D16",
+      "B17"
+     ]
+    },
+    "repite": false,
+    "titulo": "Hacia la guarida final",
+    "texto": "Tras los últimos guardianes distinguís la escalera de caracol descendente. Más abajo os esperan los aposentos privados de Sinestra.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.maga.m08",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "gargola",
+   "figura": "gargola",
+   "at": "K10",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 6,
+    "ataque": 4,
+    "defensa": 5,
+    "cuerpo": 3,
+    "mente": 4,
+    "verificado": true,
+    "fuente": "Carta de monstruo de la caja base (JUEGO BASE\\01.2 - Heroquest - Cartas (1).pdf, p. 3), leída por dos IAs y comprobada a ojo; decisión del usuario del 19/11/2026: mandan las cartas"
+   }
+  },
+  "monstruo_errante": {
+   "id": "guerrero_terror"
+  }
+ },
+ "texto": {
+  "historia": "Alertada de la intrusión, Sinestra ha reforzado el segundo nivel subterráneo bajo su castillo. Entre estancias mohosas y suelos húmedos aguarda una enorme cámara partida por arenas movedizas.",
+  "pergamino": "Sinestra ya conoce vuestra llegada y ha movilizado a sus huestes para cortaros el paso. Avanzad sin demora, pues cada instante que pasa acrecienta el peligro sobre la Princesa Millandriel. Desde la escalera de caracol por la que acabáis de descender, recorred este segundo nivel hasta hallar la siguiente escalera que baja hacia las profundidades.",
+  "notas": {
+   "A": "Al dejar la escalera inicial, el suelo húmedo cede levemente bajo vuestras pisadas y un intenso olor a moho impregna el aire.",
+   "B": "El cofre encierra 500 monedas de oro para repartir junto con una Varita de Hueso.",
+   "C": "La Gárgola lanza Tormenta de Fuego y Orden imperiosa. Un foso de arenas movedizas parte la sala: saltar requiere un Escudo Negro en un dado de combate; si falla, el héroe se hunde y debe descartar 2 objetos a su elección para no ahogarse antes de trepar al otro borde en su siguiente turno. El cofre guarda una gema de 900 monedas de oro.",
+   "D": "Aquí se encuentra una bolsa con Poción Heroica.",
+   "E": "La escalera de caracol conduce al nivel más profundo del castillo."
+  },
+  "reglas_especiales": "La sala central contiene la losa especial de Arenas Movedizas (con un cauce de dos columnas de ancho). Al estar representada como losa especial en el mapa, las casillas interiores y el salto de las arenas movedizas se resuelven sobre el tablero físico.",
+  "cierre": "Habiendo cruzado las traicioneras arenas movedizas y derrotado o burlado a sus guardianes, los héroes descienden por la última escalera de caracol hacia la guarida privada de Sinestra."
+ },
+ "avisos": [
+  "La habitación central de las arenas movedizas (K8:P12) figura como losa especial en el corpus y algunas baldosas aparecen como roca en el mapa digital; su cruce (Escudo Negro con 1 dado de combate o descarte de 2 objetos al hundirse) y los hechizos de la Gárgola (Orden imperiosa y Tormenta de Fuego) se resuelven en el tablero físico."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "maga_m08_se_avecina_la_tormenta",
+  "resumen": "Travesía por el segundo nivel subterráneo de Sinestra. El grupo sortea un foso de arenas movedizas custodiado por una gárgola hechicera hasta la escalera descendente.",
+  "fuente": {
+   "pdf": "LA MAGA DEL ESPEJO.pdf",
+   "paginas": "16"
+  }
+ }
+}

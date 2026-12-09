@@ -1,0 +1,830 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_05",
+ "titulo": "El Laboratorio del Alquimista",
+ "orden": 5,
+ "de": 10,
+ "campana_id": "maga",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8005,
+  "jefe": "gran_alquimista_jefe",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 05",
+   "enemigos": [
+    "abominacion",
+    "goblin",
+    "gran_alquimista_jefe",
+    "guerrero_elfico",
+    "guerrero_terror",
+    "lobo_gigante",
+    "ogro",
+    "orco"
+   ],
+   "jefes": [
+    "gran_alquimista_jefe"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "lunarium",
+    "mesa",
+    "mesa_hechicero"
+   ],
+   "trampas": [
+    "foso",
+    "lanza",
+    "trampa_foso_largo",
+    "trampa_monstruo_errante"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 13,
+    "max": 13
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 3
+    },
+    {
+     "id": "goblin",
+     "cantidad": 3
+    },
+    {
+     "id": "gran_alquimista_jefe",
+     "cantidad": 2
+    },
+    {
+     "id": "guerrero_elfico",
+     "cantidad": 9
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 15
+    },
+    {
+     "id": "lobo_gigante",
+     "cantidad": 5
+    },
+    {
+     "id": "ogro",
+     "cantidad": 3
+    },
+    {
+     "id": "orco",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "lunarium",
+    "mesa",
+    "mesa_hechicero"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "zombi"
+  },
+  "expansion": "maga_del_espejo"
+ },
+ "quest": {
+  "id": "mision_05",
+  "title": "El Laboratorio del Alquimista",
+  "rock": [
+   "O2:Y5",
+   "B5:I9",
+   "O6:Q6",
+   "B11:I13",
+   "V11:Y18",
+   "B14:L18"
+  ],
+  "doors": [
+   {
+    "at": "F3",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "M4",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "T15",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "B3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "T11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "P19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "B13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z10",
+    "edge": "E",
+    "type": "open"
+   },
+   {
+    "at": "A8",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "cofre",
+    "at": "L5"
+   },
+   {
+    "kind": "biblioteca",
+    "at": "R6",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "U6"
+   },
+   {
+    "kind": "mesa",
+    "at": "V6",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "K8",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "alacena",
+    "at": "N8",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "R9",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "chimenea",
+    "at": "V9",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "O10",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "R11",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "S17",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "cofre",
+    "at": "N18"
+   },
+   {
+    "kind": "lunarium",
+    "at": "L11"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_monstruo_errante",
+    "at": "A5"
+   },
+   {
+    "kind": "trampa_monstruo_errante",
+    "at": "Q9"
+   },
+   {
+    "kind": "foso",
+    "at": "X10"
+   },
+   {
+    "kind": "foso",
+    "at": "Y10"
+   },
+   {
+    "kind": "trampa_foso_largo",
+    "at": "A12",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "kind": "lanza",
+    "at": "E19"
+   },
+   {
+    "kind": "lanza",
+    "at": "F19"
+   },
+   {
+    "kind": "lanza",
+    "at": "G19"
+   },
+   {
+    "kind": "lanza",
+    "at": "H19"
+   },
+   {
+    "kind": "lanza",
+    "at": "S19"
+   },
+   {
+    "kind": "lanza",
+    "at": "T19"
+   },
+   {
+    "kind": "lanza",
+    "at": "U19"
+   },
+   {
+    "kind": "lanza",
+    "at": "V19"
+   }
+  ],
+  "blocked": [
+   "O1",
+   "Z1",
+   "H2",
+   "H3",
+   "L7",
+   "A9",
+   "R10",
+   "M18",
+   "Z18"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "guerrero_terror",
+    "at": "J1"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "K1"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "L1"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "D2"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "F2"
+   },
+   {
+    "kind": "orco",
+    "at": "J2"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "C3",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "ogro",
+    "at": "L3"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "B4"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "F4"
+   },
+   {
+    "kind": "orco",
+    "at": "K4"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "J5",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "K7"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "S7"
+   },
+   {
+    "kind": "abominacion",
+    "at": "J8"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "T8"
+   },
+   {
+    "kind": "ogro",
+    "at": "W8"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Z8"
+   },
+   {
+    "kind": "abominacion",
+    "at": "J9"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "O9"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "B10"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "C10"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "K10"
+   },
+   {
+    "kind": "goblin",
+    "at": "J11"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "K11"
+   },
+   {
+    "kind": "gran_alquimista_jefe",
+    "at": "M11"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "U11",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "kind": "goblin",
+    "at": "J12"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "T12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Z12"
+   },
+   {
+    "kind": "goblin",
+    "at": "J13"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "S13"
+   },
+   {
+    "kind": "abominacion",
+    "at": "T14"
+   },
+   {
+    "kind": "ogro",
+    "at": "O15"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Q15"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "P16"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "Q17",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "P18"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "K19",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "N19"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "Q19"
+   },
+   {
+    "kind": "gran_alquimista_jefe",
+    "at": "M10"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "D",
+    "at": "I4"
+   },
+   {
+    "letter": "C",
+    "at": "L6"
+   },
+   {
+    "letter": "B",
+    "at": "U7"
+   },
+   {
+    "letter": "A",
+    "at": "L11"
+   }
+  ],
+  "texts": [
+   {
+    "text": "ALC",
+    "at": "M10"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Escolta al Prospector Real hasta el laboratorio central, vence al Gran Alquimista para identificar el Lunarium auténtico y sácalo hacia la salida de madera.",
+   "donde": "L11",
+   "transporte": {
+    "pieza": "lunarium",
+    "cantidad": 1,
+    "destino": "escalera",
+    "dados_movimiento": 2,
+    "nombre": "el Frasco de Lunarium",
+    "gasta_accion": true
+   }
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "Z10",
+   "borde": "E"
+  },
+  "zonas": [
+   {
+    "letra": "D",
+    "at": "I4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Si el portador del Prospector cae durante la incursión, los enemigos lo encierran tras el rastrillo de esta celda; liberarlo exige la Llave de Cobre y derrotar a dos nuevos Guerreros del Terror."
+    },
+    "sala": "S2"
+   },
+   {
+    "letra": "C",
+    "at": "L6",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El primer héroe en buscar tesoros halla 2 Pociones Curativas (4 Puntos Corporales cada una) y 750 monedas de oro para repartir."
+    },
+    "sala": "S3"
+   },
+   {
+    "letra": "B",
+    "at": "U7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Cofre con trampa de dardo envenenado (2 Puntos Corporales si no se desactiva). "
+    },
+    "sala": "S9"
+   },
+   {
+    "letra": "A",
+    "at": "L11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El Gran Alquimista aguarda aquí (Mov 8, Atq 3, Def 3, PC 4, PM 4) armado con Invocar Lobos, Maldición del Hombre Lobo, Estallido Mental y Restaurar el Terror. "
+    },
+    "sala": "S11"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 3
+   },
+   {
+    "id": "goblin",
+    "cantidad": 3
+   },
+   {
+    "id": "gran_alquimista_jefe",
+    "cantidad": 2
+   },
+   {
+    "id": "guerrero_elfico",
+    "cantidad": 9
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 15
+   },
+   {
+    "id": "lobo_gigante",
+    "cantidad": 5
+   },
+   {
+    "id": "ogro",
+    "cantidad": 3
+   },
+   {
+    "id": "orco",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "escolta_de_pnj",
+   "objeto_clave",
+   "llave_y_rastrillo",
+   "cofre_trampa"
+  ],
+  "salida": {
+   "at": "A8",
+   "borde": "W"
+  },
+  "momentos": [
+   {
+    "id": "m05_alquimista",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "M10",
+      "L11"
+     ]
+    },
+    "repite": false,
+    "titulo": "El Gran Alquimista",
+    "texto": "Entre mesas repletas de alambiques y cientos de frascos plateados se alza el Gran Alquimista, blandiendo su báculo envuelto en vapores verdosos y energía oscura.",
+    "mesa": "Atributos del Gran Alquimista: Mov 8, Atq 3, Def 3, PC 4, PM 4. Conjuros del Terror: Invocar Lobos, Maldición del Hombre Lobo, Estallido Mental y Restaurar el Terror.",
+    "imagen": "escena.maga.gran_alquimista",
+    "efectos": []
+   },
+   {
+    "id": "m05_lunarium",
+    "cuando": {
+     "tipo": "coger_pieza",
+     "pieza": "lunarium"
+    },
+    "repite": false,
+    "titulo": "El Frasco de Lunarium",
+    "texto": "Ante hileras interminables de líquidos idénticos, el Prospector examina el brillo y el peso de un frasco sellado y asiente con firmeza: ¡este es el Lunarium verdadero!",
+    "mesa": "Si el Prospector fue capturado tras caer su escolta, no podéis llevaros el Lunarium hasta rescatarlo primero de la sala D.",
+    "imagen": "escena.maga.lunarium",
+    "efectos": []
+   },
+   {
+    "id": "m05_cofre_b",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "U7",
+      "U6"
+     ]
+    },
+    "repite": false,
+    "titulo": "Dardo envenenado y tesoro",
+    "texto": "Un dardo silencioso sale disparado de la cerradura al forzar el cofre. Dentro descansan unas ágiles Botas Élficas junto a la Llave de Cobre.",
+    "mesa": "Si habías desactivado antes la trampa del cofre en el tablero, recupera esos 2 Puntos Corporales.",
+    "imagen": "escena.maga.cofre_trampa",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 2,
+      "cifra": "cuerpo",
+      "a": "heroe"
+     },
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "llave_cobre",
+       "botas_elficas"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m05_cofre_c",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "L6",
+      "L5"
+     ]
+    },
+    "repite": false,
+    "titulo": "Reserva del laboratorio",
+    "texto": "El cofre oculta dos frascos de Poción Curativa bien conservados y un saco con 750 monedas de oro para el grupo.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 750,
+      "repartir": true,
+      "objetos": [
+       "pocion_curativa",
+       "pocion_curativa"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m05_celda_d",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "I4"
+     ]
+    },
+    "repite": false,
+    "titulo": "La celda oculta",
+    "texto": "Un rastrillo de hierro divide esta cámara reservada para prisioneros de gran valor.",
+    "mesa": "Si el portador del Prospector murió en la misión, el anciano está encerrado aquí tras la verja custodiado por 2 Guerreros del Terror extra y requiere la Llave de Cobre.",
+    "imagen": "escena.maga.prospector",
+    "efectos": []
+   },
+   {
+    "id": "m05_cofre_sur",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "N18",
+      "P16",
+      "P18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Riquezas élficas",
+    "texto": "Al abrir el cofre de esta amplia sala del ala sur descubrís un alijo olvidado de 200 monedas de oro.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 200,
+      "repartir": true,
+      "objetos": []
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.maga.m05",
+   "jefe": "escena.maga.gran_alquimista",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "gran_alquimista_jefe",
+   "figura": "guerrero_terror",
+   "at": "M11",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 8,
+    "ataque": 3,
+    "defensa": 3,
+    "cuerpo": 4,
+    "mente": 4,
+    "verificado": true,
+    "fuente": "La Maga del Espejo, libro de misiones (PDF solo imagen), misión 5 «El Laboratorio del Alquimista», p. 23, nota A; cifras leídas por agy y contrastadas con el resumen de Gemini; comprobadas a ojo sobre la imagen"
+   }
+  },
+  "monstruo_errante": {
+   "id": "zombi"
+  }
+ },
+ "texto": {
+  "historia": "Con el Prospector Real, los héroes marchan a la frontera occidental, donde un hechicero renegado, el Gran Alquimista, destila el último depósito conocido de Lunarium.",
+  "pergamino": "La única reserva de Lunarium conocida se oculta en el laboratorio del pérfido Gran Alquimista, junto al límite oeste del reino. Deberéis proteger y conducir hasta allí al Prospector, pues solo este mineral plateado puede franquear el espejo hacia el Reino del Reflejo. Atraviesa la Puerta de Hierro, apodérate del Frasco de Lunarium y huye hacia el portón de madera exterior.",
+  "notas": {
+   "A": "El Gran Alquimista aguarda aquí (Mov 8, Atq 3, Def 3, PC 4, PM 4) armado con Invocar Lobos, Maldición del Hombre Lobo, Estallido Mental y Restaurar el Terror. Solo si el Prospector acompaña al grupo distingue el Frasco de Lunarium entre cientos de viales.",
+   "B": "Cofre con trampa de dardo envenenado (2 Puntos Corporales si no se desactiva). Guarda la Llave de Cobre y las Botas Élficas.",
+   "C": "El primer héroe en buscar tesoros halla 2 Pociones Curativas (4 Puntos Corporales cada una) y 750 monedas de oro para repartir.",
+   "D": "Si el portador del Prospector cae durante la incursión, los enemigos lo encierran tras el rastrillo de esta celda; liberarlo exige la Llave de Cobre y derrotar a dos nuevos Guerreros del Terror."
+  },
+  "reglas_especiales": "Los monstruos errantes aparecen de tres en tres (3 Zombis). Si muere quien lleva al Prospector, es trasladado en secreto a la sala D. Sin el Prospector presente, no se puede reconocer el Lunarium auténtico.",
+  "cierre": "Abatido el Gran Alquimista y con el destellante Frasco de Lunarium a buen recaudo, el grupo abandona el laboratorio subterráneo por la puerta de madera. El puente hacia la otra dimensión está al alcance de la mano."
+ },
+ "avisos": [
+  "Los monstruos errantes son 3 Zombis; la app coloca 1 por defecto y los dos restantes se añaden en mesa.",
+  "Los conjuros propios del Gran Alquimista (Invocar Lobos, Maldición del Hombre Lobo, Estallido Mental y Restaurar el Terror) se resuelven en mesa.",
+  "La escolta del Prospector y su posible traslado a la celda D (con rastrillo, Llave de Cobre y 2 Guerreros del Terror) si cae su portador se gestionan en mesa.",
+  "entradas sin miniatura (clave miniatura omitida): lunarium",
+  "miniaturas pendientes (sin fichero): gran_alquimista, gran_alquimista_jefe"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "maga_m05_el_laboratorio_del_alquimista",
+  "resumen": "Asalto grupal al laboratorio del Gran Alquimista escoltando al Prospector Real. Tras derrotar al brujo, identifican el Lunarium auténtico y huyen.",
+  "fuente": {
+   "pdf": "LA MAGA DEL ESPEJO.pdf",
+   "paginas": "13"
+  }
+ }
+}

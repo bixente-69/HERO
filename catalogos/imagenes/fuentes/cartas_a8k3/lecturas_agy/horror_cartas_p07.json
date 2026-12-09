@@ -1,0 +1,122 @@
+{
+  "hoja": "horror_cartas_p07.jpg",
+  "cartas": [
+    {
+      "recorte": "horror_cartas_p07_f1c1",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Bárbara",
+      "cifras": {"movimiento": null, "ataque": 3, "defensa": 2, "cuerpo": 8, "mente": 2},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Espada Ancha",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "horror_cartas_p07_f1c2",
+      "cara": "anverso",
+      "tipo_carta": "mercenario",
+      "nombre": "El Ballestero",
+      "cifras": {"movimiento": 6, "ataque": 3, "defensa": 3, "cuerpo": 2, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": "Precio........................... 75 Monedas de Oro",
+      "habilidad": "Habilidad Especial........ Empuña una Balesta",
+      "dudas": null
+    },
+    {
+      "recorte": "horror_cartas_p07_f1c3",
+      "cara": "anverso",
+      "tipo_carta": "mercenario",
+      "nombre": "La Alabardera",
+      "cifras": {"movimiento": 6, "ataque": 3, "defensa": 3, "cuerpo": 2, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": "Precio........................... 75 Monedas de Oro",
+      "habilidad": "Habilidad Especial.... Puede Atacar en Diagonal",
+      "dudas": null
+    },
+    {
+      "recorte": "horror_cartas_p07_f2c1",
+      "cara": "anverso",
+      "tipo_carta": "mercenario",
+      "nombre": "El Espadachín",
+      "cifras": {"movimiento": 5, "ataque": 4, "defensa": 5, "cuerpo": 2, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": "Precio........................... 100 Monedas de Oro",
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "horror_cartas_p07_f2c2",
+      "cara": "anverso",
+      "tipo_carta": "mercenario",
+      "nombre": "La Exploradora",
+      "cifras": {"movimiento": 9, "ataque": 2, "defensa": 3, "cuerpo": 2, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": "Precio........................... 50 Monedas de Oro",
+      "habilidad": "Habilidad Especial.... Habilidad Similar al Enano para Desactivar Trampas",
+      "dudas": null
+    },
+    {
+      "recorte": "horror_cartas_p07_f2c3",
+      "cara": "anverso",
+      "tipo_carta": "aliado",
+      "nombre": "Oso de Guerra Polar",
+      "cifras": {"movimiento": 6, "ataque": 4, "defensa": 3, "cuerpo": 6, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Habilidad Especial.......................... Dos Ataques; Ataque 4/4",
+      "dudas": null
+    },
+    {
+      "recorte": "horror_cartas_p07_f3c1",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Gremlin de Hielo",
+      "cifras": {"movimiento": 10, "ataque": 2, "defensa": 3, "cuerpo": 3, "mente": 3},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Habilidad Especial.......................... Robar Objetos",
+      "dudas": null
+    },
+    {
+      "recorte": "horror_cartas_p07_f3c2",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Yeti",
+      "cifras": {"movimiento": 8, "ataque": 3, "defensa": 3, "cuerpo": 5, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Habilidad Especial.......................... Ataque de Abrazo",
+      "dudas": null
+    },
+    {
+      "recorte": "horror_cartas_p07_f3c3",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Horror Congelado",
+      "cifras": {"movimiento": 8, "ataque": 5, "defensa": 4, "cuerpo": 6, "mente": 4},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Habilidad Especial.......................... Lanzar Hechizos",
+      "dudas": null
+    }
+  ]
+}

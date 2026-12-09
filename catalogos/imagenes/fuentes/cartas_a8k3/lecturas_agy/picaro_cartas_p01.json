@@ -1,0 +1,83 @@
+{
+  "hoja": "picaro_cartas_p01.jpg",
+  "cartas": [
+    {
+      "recorte": "picaro_cartas_p01_f1c1",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Pícara",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 2, "cuerpo": 5, "mente": 4},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Daga",
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "picaro_cartas_p01_f1c2",
+      "cara": "anverso",
+      "tipo_carta": "equipo",
+      "nombre": "Bandolera",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": "300 Monedas de Oro",
+      "habilidad": "Funciona como un Conjunto de Herramientas para desactivar Trampas y además siempre estarás armada con una Daga. Solo puede ser utilizado por la Pícara.",
+      "dudas": null
+    },
+    {
+      "recorte": "picaro_cartas_p01_f1c3",
+      "cara": "anverso",
+      "tipo_carta": "equipo",
+      "nombre": "Daga",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": "25 Monedas de Oro",
+      "habilidad": "Arma: Este afilado cuchillo te otorga una Fuerza de Ataque de 1 Dado de Combate. Una Daga también puede lanzarse a cualquier Monstruo que puedas ver, pero se pierde una vez lanzada.",
+      "dudas": null
+    },
+    {
+      "recorte": "picaro_cartas_p01_f2c1",
+      "cara": "anverso",
+      "tipo_carta": "habilidad",
+      "nombre": "Ambidiestra",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Una vez por turno, cuando atacas con una Espada Corta o una Daga podrás realizar un ataque adicional con una Daga. No se descarta después de usar.",
+      "dudas": null
+    },
+    {
+      "recorte": "picaro_cartas_p01_f2c2",
+      "cara": "anverso",
+      "tipo_carta": "habilidad",
+      "nombre": "Ataque de Oportunidad",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Una vez por turno, puedes lanzar 1 Dado de Combate adicional cuando ataques a un Monstruo que esté junto a otro Héroe. No se descarta después de usar.",
+      "dudas": null
+    },
+    {
+      "recorte": "picaro_cartas_p01_f2c3",
+      "cara": "anverso",
+      "tipo_carta": "habilidad",
+      "nombre": "Movilidad de Combate",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Puedes moverte sin ser vista a través de espacios ocupados por Monstruos. No se descarta después de usar.",
+      "dudas": null
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "formato": "deshero_libro_original_campana",
+  "version": 1,
+  "id": "maga",
+  "expansion": "maga_del_espejo",
+  "corpus_prefijo": "maga",
+  "titulo": "La Maga del Espejo",
+  "relato": "El Reino de los Elfos atraviesa sus horas más sombrías. La malvada Archimaga Sinestra, hermana traidora de la Reina Terrellia, ha secuestrado a la pequeña Princesa Millandriel, de apenas cinco años, y exige la abdicación de la soberana para devolverla con vida. Detrás de este chantaje se percibe la oscura influencia de Zargon, ansioso por someter a todo el pueblo élfico. Antes de autorizar una incursión completa hacia la fortaleza enemiga, Terrellia exige que Galaden supere en solitario tres pruebas de coraje y destreza. Una vez demostrada su valía, Brynn, Kehli y Syrus se reunirán con él para rescatar al Prospector Real, destilar Lunarium y cruzar al Reino del Reflejo.",
+  "epilogo": "Con la derrota de Sinestra y la caída de su círculo oscuro, la superficie del gran espejo se apaga para siempre y el Reino del Reflejo queda sellado. En el salón real bañado por una cálida luz dorada, la pequeña Princesa Millandriel corre a abrazar a su madre, la Reina Terrellia, mientras los cuatro héroes alzan sus armas en señal de triunfo. El Arco Élfico de la Venganza regresa al tesoro de la corona y Mentor agradece el coraje del grupo con un espléndido botín de gratitud. La paz vuelve, al fin, a las tierras élficas.",
+  "villano": "sinestra",
+  "dificultad": "dificil",
+  "heroes_sugeridos": [
+    "brynn",
+    "galaden",
+    "kehli",
+    "syrus"
+  ],
+  "imagenes": {
+    "portada": "escena.maga.portada",
+    "prologo": "escena.maga.consejo",
+    "epilogo": "escena.maga.epilogo"
+  }
+}

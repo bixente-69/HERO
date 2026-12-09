@@ -1,0 +1,530 @@
+/* ==========================================================================
+   06_PERSONAJES · resumen.css
+   Estilos del resumen de héroe y del panel de creación de personajes.
+   Compatible con temas claro y oscuro, 375 px y 1100 px, sin scroll horizontal.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. RESUMEN DE HÉROE ([data-resumen])
+   -------------------------------------------------------------------------- */
+[data-resumen] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--h-tarjeta, #fffdf9);
+  border: 1px solid var(--h-borde, #d4c5b9);
+  border-radius: 8px;
+  box-sizing: border-box;
+  color: var(--h-texto, #2c221e);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  width: 100%;
+}
+
+[data-resumen] [hidden] {
+  display: none !important;
+}
+
+/* Cifras */
+[data-resumen] [data-zona="cifras"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+[data-resumen] [data-zona="cifras"] li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  padding: 0.15rem 0.45rem;
+  background: transparent;
+  border: none;
+  box-sizing: border-box;
+}
+
+[data-resumen] [data-cifra="pc"] {
+  color: var(--h-pc, #c0392b);
+  font-weight: 700;
+}
+
+[data-resumen] [data-cifra="pm"] {
+  color: var(--h-pm, #2980b9);
+  font-weight: 700;
+}
+
+[data-resumen] [data-cifra="oro"] {
+  color: #855a00;
+  font-weight: 700;
+}
+
+[data-resumen] [data-cifra="ataque"],
+[data-resumen] [data-cifra="defensa"],
+[data-resumen] [data-cifra="movimiento"] {
+  color: var(--h-texto, #2c221e);
+  font-weight: 600;
+}
+
+.h-resumen-cifra-eti {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  opacity: 1;
+  color: inherit;
+}
+
+.h-resumen-cifra-val {
+  font-size: 0.95rem;
+}
+
+/* Rejilla de piezas y hechizos */
+[data-resumen] [data-zona="piezas"],
+[data-resumen] [data-zona="hechizos"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-resumen] [data-zona="piezas"] li,
+[data-resumen] [data-zona="hechizos"] li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.4rem 0.25rem;
+  background-color: var(--h-tarjeta, #fffdf9);
+  border: 1px solid var(--h-borde, #d4c5b9);
+  border-radius: 6px;
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+}
+
+/* Equipadas con borde visible; no equipadas atenuadas */
+[data-resumen] [data-zona="piezas"] li[data-equipado="si"] {
+  border: 2px solid var(--h-destacado, #8b0000);
+  background-color: var(--h-tarjeta, #fffdf9);
+}
+
+[data-resumen] [data-zona="piezas"] li[data-equipado="no"] {
+  border-style: dashed;
+}
+
+[data-resumen] [data-zona="hechizos"] li[data-usado="si"] {
+  border-style: dotted;
+}
+
+/* Miniaturas 44-56 px */
+[data-resumen] img[data-miniatura="imagen"] {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 4px;
+  display: block;
+  margin: 0 auto 0.25rem;
+}
+
+[data-resumen] span[data-miniatura="respaldo"] {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ede6dc;
+  border: 1px solid var(--h-borde, #d4c5b9);
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--h-texto, #2c221e);
+  margin: 0 auto 0.25rem;
+}
+
+.h-resumen-nombre {
+  font-size: 0.75rem;
+  line-height: 1.15;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  color: var(--h-texto, #2c221e);
+}
+
+.h-resumen-cantidad {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background-color: var(--h-destacado, #8b0000);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 0.05rem 0.35rem;
+  line-height: 1.2;
+}
+
+[data-resumen] [data-vacio="piezas"] {
+  grid-column: 1 / -1;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--h-texto, #2c221e);
+  opacity: 1;
+  padding: 0.3rem 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
+/* Misiones */
+[data-resumen] [data-zona="misiones"] {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--h-texto, #2c221e);
+  opacity: 1;
+  border-top: 1px solid var(--h-borde, #d4c5b9);
+  padding-top: 0.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. PANEL DE CREACIÓN DE PERSONAJE ([data-hoja="creacion"])
+   -------------------------------------------------------------------------- */
+[data-hoja="creacion"] {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 1rem 0;
+  align-items: center;
+  scroll-margin-top: 10px;
+}
+
+[data-hoja="creacion"] button * {
+  pointer-events: none;
+}
+
+[data-hoja="creacion"] [hidden] {
+  display: none !important;
+}
+
+/* 1. Tira de héroes horizontal con scroll-snap */
+[data-hoja="creacion"] [data-zona="elegir-heroe"] {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.4rem 0.25rem;
+  margin: 0;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--h-destacado, #8b0000) transparent;
+}
+
+[data-hoja="creacion"] [data-zona="elegir-heroe"]::-webkit-scrollbar {
+  height: 7px;
+}
+
+[data-hoja="creacion"] [data-zona="elegir-heroe"]::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[data-hoja="creacion"] [data-zona="elegir-heroe"]::-webkit-scrollbar-thumb {
+  background-color: var(--h-destacado, #8b0000);
+  border-radius: 999px;
+}
+
+[data-hoja="creacion"] [data-zona="elegir-heroe"] button[data-heroe] {
+  flex: 0 0 80px;
+  width: 80px;
+  min-width: 72px;
+  max-width: 88px;
+  min-height: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0.4rem 0.25rem;
+  border: 2px solid var(--h-borde, #d4c5b9);
+  border-radius: 8px;
+  background-color: var(--h-tarjeta, #fffdf9);
+  color: var(--h-texto, #2c221e);
+  cursor: pointer;
+  scroll-snap-align: start;
+  box-sizing: border-box;
+  text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+[data-hoja="creacion"] [data-zona="elegir-heroe"] button[data-heroe][data-seleccionado="si"] {
+  border-color: var(--h-destacado, #8b0000);
+  background-color: rgba(139, 0, 0, 0.08);
+  box-shadow: 0 0 0 1px var(--h-destacado, #8b0000);
+}
+
+[data-hoja="creacion"] [data-zona="elegir-heroe"] button[data-heroe]:focus-visible {
+  outline: 3px solid var(--h-destacado, #8b0000);
+  outline-offset: 2px;
+}
+
+[data-hoja="creacion"] [data-zona="elegir-heroe"] .creacion-heroe-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 4px;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+[data-hoja="creacion"] [data-zona="elegir-heroe"] .creacion-heroe-respaldo {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ede6dc;
+  border: 1px solid var(--h-borde, #d4c5b9);
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+  color: var(--h-texto, #2c221e);
+}
+
+.creacion-heroe-nombre {
+  font-size: 0.75rem;
+  line-height: 1.15;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+/* 2. Carta grande centrada con máx ~360 px */
+[data-hoja="creacion"] [data-zona="carta-grande"] {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* 3. Resumen en panel */
+[data-hoja="creacion"] [data-zona="resumen"] {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* 4. Campos de texto */
+.creacion-campos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.creacion-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--h-texto, #2c221e);
+}
+
+.creacion-campo input {
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  font-size: 1rem;
+  border: 1px solid var(--h-borde, #d4c5b9);
+  border-radius: 6px;
+  background-color: var(--h-tarjeta, #fffdf9);
+  color: var(--h-texto, #2c221e);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.creacion-campo input:focus-visible {
+  outline: 3px solid var(--h-destacado, #8b0000);
+  outline-offset: 2px;
+}
+
+/* 5. Botones de acción */
+.creacion-acciones {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 420px;
+  margin: 0.25rem auto 0 auto;
+  box-sizing: border-box;
+}
+
+[data-hoja="creacion"] button[data-accion="crear"] {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--h-boton, #8b0000);
+  background-color: var(--h-boton, #8b0000);
+  color: #ffffff !important;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+[data-hoja="creacion"] button[data-accion="crear"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[data-hoja="creacion"] button[data-accion="cancelar"] {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 1.25rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--h-borde, #d4c5b9);
+  background-color: var(--h-tarjeta, #fffdf9);
+  color: var(--h-texto, #2c221e);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+[data-hoja="creacion"] button:focus-visible {
+  outline: 3px solid var(--h-destacado, #8b0000);
+  outline-offset: 2px;
+}
+
+.creacion-aviso-sin-catalogo {
+  padding: 0.75rem 1rem;
+  background-color: var(--h-error-bg, #fadbd8);
+  color: var(--h-error-txt, #78281f);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. TEMA OSCURO
+   -------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  [data-resumen] {
+    background-color: var(--h-tarjeta, #262320);
+    border-color: var(--h-borde, #443c35);
+    color: var(--h-texto, #e8e2d9);
+  }
+
+  [data-resumen] [data-zona="cifras"] li {
+    background: transparent;
+    border: none;
+  }
+
+  [data-resumen] [data-cifra="pc"] {
+    color: var(--h-pc, #e74c3c);
+  }
+
+  [data-resumen] [data-cifra="pm"] {
+    color: var(--h-pm, #3498db);
+  }
+
+  [data-resumen] [data-cifra="oro"] {
+    color: var(--h-oro, #f1c40f);
+  }
+
+  [data-resumen] [data-cifra="ataque"],
+  [data-resumen] [data-cifra="defensa"],
+  [data-resumen] [data-cifra="movimiento"] {
+    color: var(--h-texto, #e8e2d9);
+  }
+
+  [data-resumen] [data-zona="piezas"] li,
+  [data-resumen] [data-zona="hechizos"] li {
+    background-color: var(--h-tarjeta, #262320);
+    border-color: var(--h-borde, #443c35);
+  }
+
+  [data-resumen] [data-zona="piezas"] li[data-equipado="si"] {
+    border-color: var(--h-destacado, #e74c3c);
+    background-color: var(--h-tarjeta, #262320);
+  }
+
+  [data-resumen] span[data-miniatura="respaldo"] {
+    background-color: #38332e;
+    border: 1px solid var(--h-borde, #443c35);
+    color: var(--h-texto, #e8e2d9);
+  }
+
+  .h-resumen-nombre {
+    color: var(--h-texto, #e8e2d9);
+  }
+
+  [data-hoja="creacion"] [data-zona="elegir-heroe"] button[data-heroe] {
+    background-color: var(--h-tarjeta, #262320);
+    border-color: var(--h-borde, #443c35);
+    color: var(--h-texto, #e8e2d9);
+  }
+
+  [data-hoja="creacion"] [data-zona="elegir-heroe"] button[data-heroe][data-seleccionado="si"] {
+    border-color: var(--h-destacado, #e74c3c);
+    background-color: rgba(231, 76, 60, 0.15);
+    box-shadow: 0 0 0 1px var(--h-destacado, #e74c3c);
+  }
+
+  [data-hoja="creacion"] [data-zona="elegir-heroe"] .creacion-heroe-respaldo {
+    background-color: #38332e;
+    border: 1px solid var(--h-borde, #443c35);
+    color: var(--h-texto, #e8e2d9);
+  }
+
+  .creacion-campo {
+    color: var(--h-texto, #e8e2d9);
+  }
+
+  .creacion-campo input {
+    background-color: var(--h-tarjeta, #262320);
+    border-color: var(--h-borde, #443c35);
+    color: var(--h-texto, #e8e2d9);
+  }
+
+  [data-hoja="creacion"] button[data-accion="crear"] {
+    background-color: var(--h-boton, #c0392b);
+    border-color: var(--h-boton, #c0392b);
+  }
+
+  [data-hoja="creacion"] button[data-accion="cancelar"] {
+    background-color: var(--h-tarjeta, #262320);
+    border-color: var(--h-borde, #443c35);
+    color: var(--h-texto, #e8e2d9);
+  }
+
+  .creacion-aviso-sin-catalogo {
+    background-color: var(--h-error-bg, #641e16);
+    color: var(--h-error-txt, #fadbd8);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-hoja="creacion"] *,
+  [data-resumen] * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "formato": "deshero_cartas_formato",
+  "version": 1,
+  "descripcion": "Tamaño de las cartas impresas y de la hoja donde se imprimen. Cambiar el tamaño de una carta es cambiar este fichero: nada de esto está escrito en el código.",
+  "carta": { "ancho_mm": 63, "alto_mm": 88 },
+  "sangrado_mm": 1,
+  "hoja": { "papel": "A4", "ancho_mm": 210, "alto_mm": 297, "columnas": 3, "filas": 3, "separacion_mm": 4 },
+  "marcas": { "largo_mm": 2, "distancia_mm": 1.5, "grosor_mm": 0.25, "color": "#000000" },
+  "imagen": { "ancho_px": 750, "alto_px": 1050 },
+  "limites": { "copias_max": 9, "cartas_max": 450, "html_max_bytes": 8388608 }
+}

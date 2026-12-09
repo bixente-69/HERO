@@ -1,0 +1,44 @@
+{
+  "formato": "deshero_tiendas",
+  "version": 1,
+  "tiendas": {
+    "armeria": {
+      "nombre": "La Armería",
+      "lema": "Armas, armaduras y herramientas listas para cualquier peligro.",
+      "grafico": "tienda.armeria",
+      "orden": 1
+    },
+    "alquimista": {
+      "nombre": "La Tienda del Alquimista",
+      "lema": "Pociones curativas, brebajes y reactivos para tus aventuras.",
+      "grafico": "tienda.alquimista",
+      "orden": 2
+    }
+  },
+  "categorias": {
+    "arma": {
+      "nombre": "Armas",
+      "orden": 1
+    },
+    "armadura": {
+      "nombre": "Armaduras y escudos",
+      "orden": 2
+    },
+    "herramienta": {
+      "nombre": "Herramientas",
+      "orden": 3
+    },
+    "objeto": {
+      "nombre": "Objetos",
+      "orden": 4
+    },
+    "pocion": {
+      "nombre": "Pociones",
+      "orden": 1
+    },
+    "reactivo": {
+      "nombre": "Reactivos",
+      "orden": 2
+    }
+  }
+}

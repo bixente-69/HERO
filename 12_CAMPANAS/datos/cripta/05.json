@@ -1,0 +1,246 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 5,
+  "ficha": "cripta_05",
+  "historia_id": "cripta_m05_la_ciudad_hundida_de_buubhealxea",
+  "titulo": "La Ciudad Hundida de Buubhealxea",
+  "lugar": "La ciudad hundida bajo las minas",
+  "rol": "introduccion",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Abrirte paso por las ruinas sumergidas, vencer a la reina goblin Buubhealxea para obtener la Llave esquelética y escapar por la puerta de salida norte.",
+    "donde": "C1"
+  },
+  "jefe": {
+    "id": "reina_goblin_buubhealxea",
+    "figura_kind": "goblin",
+    "at": "L9",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A1",
+    "borde": "N"
+  },
+  "salida": {
+    "at": "C1",
+    "borde": "N"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "poner_monstruo": {
+        "at": "L9",
+        "kind": "reina_goblin_buubhealxea"
+      }
+    },
+    {
+      "poner_puerta": {
+        "at": "L6",
+        "borde": "N",
+        "tipo": "secret"
+      }
+    }
+  ],
+  "imagenes": {
+    "entrada": "escena.cripta.m05",
+    "jefe": "escena.cripta.buubhealxea",
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "abominacion",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "Bajo las minas yace una antigua ciudad humana sepultada por un remoto terremoto. Allí se atrinchera la reina goblin Buubhealxea entre pasadizos anegados, conductos ocultos y muebles desplazables.",
+    "pergamino": "Al franquear la pesada puerta de hierro os golpea una bocanada de aire viciado y descubrís peldaños toscos que descienden aún más bajo la montaña. Conforme bajáis, el rumor de agua corriente crece en la penumbra: habéis dado con los vestigios de una metrópoli humana tragada por la tierra siglos atrás, hoy guarida de los esbirros de la reina goblin.",
+    "notas": {
+      "A": "Al buscar puertas secretas se descubre un panel suelto en el muro que comunica mediante un gatera estrecha con la otra estancia marcada con A.",
+      "B": "Al buscar puertas secretas aparece un angosto conducto por la chimenea hasta la puerta secreta de la sala B superior. La puerta del muro este rezuma agua y contiene un torrente: está atrancada y es imposible abrirla.",
+      "C": "El primer registro de tesoro revela un ratón que intenta alcanzar queso añejo en lo alto del armario. Quien decida ayudarle obtiene una miniatura de rata capaz de espiar tras una puerta cerrada en cualquier aventura futura antes de marcharse.",
+      "D": "Al buscar puertas secretas, el banco de alquimista se aparta un espacio hacia el norte siguiendo la flecha marcada y destapa un acceso oculto detrás.",
+      "E": "La reina goblin Buubhealxea (8 movimiento, 3 ataque, 3 defensa, 3 Cuerpo, 2 Mente) lanza Dominación, Miedo y Huida Fugaz hacia la estancia X. Su arcón guarda un fémur roído, 400 monedas de oro a repartir y la Llave esquelética.",
+      "X": "La puerta de salida está cerrada y solo cede ante la Llave esquelética del cofre de Buubhealxea."
+    },
+    "reglas_especiales": "Los héroes entran por el borde norte (A1) y deben salir por la puerta cerrada X (C1) tras derrotar a la reina y conseguir la Llave esquelética. Las 400 monedas del cofre real se reparten entre los supervivientes.",
+    "cierre": "Abatida la reina goblin y abierta la cerradura con la macabra llave de hueso, los aventureros cruzan el umbral antes de que las aguas retenidas inunden las galerías."
+  },
+  "resumen": "Persecución subterránea contra la reina goblin Buubhealxea por las ruinas sumergidas, atravesando gateras, chimeneas y pasadizos tras muebles.",
+  "pendientes": [
+    "Los hechizos de Buubhealxea (Dominación, Miedo y Huida Fugaz hacia la zona de la salida X) se resuelven en la mesa.",
+    "La puerta del muro este de la sala B (V11:Y14) que contiene el agua es narrativa y no figura como puerta transitable en el tablero.",
+    "El ratón familiar hallado en la sala C (S9) permite espiar una sala cerrada en una misión posterior antes de marcharse.",
+    "En la aplicación, el paso oculto por el banco de alquimista se modela con una puerta secreta en L6 norte, y las gateras A y B trasladan al héroe que pisa sus casillas."
+  ],
+  "momentos": [
+    {
+      "id": "m05_inicio_hundida",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "La ciudad sepultada",
+      "texto": "Las aguas rezuman entre los arcos partidos de la antigua ciudad humana. Hacia el este, la puerta de salida aguarda sellada por un mecanismo que solo cederá ante la llave de la reina goblin.",
+      "mesa": null,
+      "imagen": "escena.cripta.m05",
+      "efectos": [
+        {
+          "tipo": "sellar",
+          "puertas": [
+            {
+              "at": "C1",
+              "borde": "N"
+            }
+          ],
+          "hasta": "derrotar:L9",
+          "motivo": "La puerta está cerrada; necesitáis vencer a Buubhealxea y tomar la Llave esquelética de su cofre."
+        }
+      ]
+    },
+    {
+      "id": "m05_panel_a_descubrir",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "D17"
+        ]
+      },
+      "repite": false,
+      "titulo": "Panel suelto en el muro",
+      "texto": "Una losa mal encajada deja entrever una estrecha gatera que horada la roca. Quien se arrastre por la marca del suelo saldrá al otro extremo de las ruinas.",
+      "mesa": "Pisar la casilla del pasaje (D17) traslada al héroe al otro lado de la ciudad hundida.",
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    },
+    {
+      "id": "m05_gatera_a",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "D17"
+        ]
+      },
+      "repite": true,
+      "titulo": "Por la gatera oculta",
+      "texto": "Te deslizas a rastras por el angosto conducto polvoriento hasta desembocar en una cámara lejana de la ciudad sepultada.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "V17"
+        }
+      ]
+    },
+    {
+      "id": "m05_chimenea_descubrir",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "V12"
+        ]
+      },
+      "repite": false,
+      "titulo": "El tiro de la chimenea",
+      "texto": "Un hilillo de agua se cuela bajo la puerta del este, claramente atrancada frente a un diluvio. En cambio, por la chimenea asciende un conducto estrecho hacia el nivel superior.",
+      "mesa": "La puerta este no puede abrirse. Pisar la casilla de la chimenea (V12) permite trepar hasta la sala B superior.",
+      "imagen": "escena.general.trampa",
+      "efectos": []
+    },
+    {
+      "id": "m05_chimenea_b",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "V12"
+        ]
+      },
+      "repite": true,
+      "titulo": "A través de la chimenea",
+      "texto": "Trepas por el conducto tiznado de hollín y sales tras la puerta secreta de la estancia superior.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "W9"
+        }
+      ]
+    },
+    {
+      "id": "m05_raton_queso",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "S9"
+        ]
+      },
+      "repite": false,
+      "titulo": "Un ratón goloso",
+      "texto": "En el estante alto del armario, un ratón pugna por alcanzar un trozo de queso añejo. Si le ayudas, se unirá al grupo como familiar capaz de espiar tras una puerta cerrada.",
+      "mesa": "Si ayudas al ratón con el queso, colócalo delante de cualquier puerta cerrada de otra misión para revelar monstruos y muebles una vez.",
+      "imagen": "escena.cripta.raton",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "familiar_de_mago"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m05_reina_buubhealxea",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "L9",
+          "L6"
+        ]
+      },
+      "repite": false,
+      "titulo": "La reina Buubhealxea",
+      "texto": "Entre frascos y mesas de alquimia os aguarda la soberana goblin junto a su arcón. Detrás del banco de trabajo, una flecha grabada apunta hacia un paso secreto.",
+      "mesa": "Buubhealxea (8 mov, 3 atk, 3 def, 3 PC) lanza Dominación, Miedo y Huida Fugaz hacia X. Buscad puerta secreta para apartar el banco hacia el norte.",
+      "imagen": "escena.cripta.buubhealxea",
+      "efectos": []
+    },
+    {
+      "id": "m05_cofre_reina",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "L9",
+          "K9"
+        ]
+      },
+      "repite": false,
+      "titulo": "El tesoro de la reina goblin",
+      "texto": "Dentro del cofre real yacen un fémur roído, 400 monedas de oro para todo el grupo y una mano ósea tallada cuyo índice hace las veces de llave.",
+      "mesa": "Con la Llave esquelética y Buubhealxea vencida, abrid la puerta de salida al norte.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 400,
+          "repartir": true,
+          "objetos": [
+            "llave_esqueletica"
+          ]
+        }
+      ]
+    }
+  ],
+  "fuente": {
+    "pdf": "12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF",
+    "paginas": "8"
+  }
+}

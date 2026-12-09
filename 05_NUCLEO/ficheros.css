@@ -1,0 +1,454 @@
+/* DesHero · estilos del selector de ficheros (A8e). Los carga src/selector_ficheros.js la primera vez que se dibuja. */
+.ficheros-contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ficheros-titulo-seccion {
+  color: var(--color-acento-dorado);
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.ficheros-estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  background-color: var(--color-superficie-alt);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  font-size: 0.95rem;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ficheros-estado-texto {
+  word-break: break-word;
+}
+
+.ficheros-elegir {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background-color: var(--color-superficie-alt);
+  border: 1px dashed var(--color-acento-dorado);
+  border-radius: 4px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ficheros-pregunta {
+  font-weight: bold;
+}
+
+.ficheros-sugerencia {
+  font-size: 0.9rem;
+  color: var(--color-texto-atenuado);
+}
+
+.ficheros-no-deja {
+  font-size: 0.9rem;
+  color: var(--color-ambar);
+}
+
+.ficheros-elegir-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ficheros-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0.5rem 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ficheros-desplegable {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ficheros-resumen {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.6rem;
+  box-sizing: border-box;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.ficheros-resumen {
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: bold;
+  list-style: none;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+}
+
+.ficheros-resumen::-webkit-details-marker {
+  display: none;
+}
+
+/* Flecha que dice «esto se despliega» (con display:flex el triángulo de serie desaparece). */
+.ficheros-resumen::after {
+  content: "▾";
+  flex: 0 0 auto;
+  font-size: 1.1rem;
+}
+
+.ficheros-desplegable[open] > .ficheros-resumen::after {
+  content: "▴";
+}
+
+.ficheros-desplegable[open] > .ficheros-lista {
+  max-height: min(50vh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ficheros-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  background-color: var(--color-fondo);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ficheros-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  flex: 1 1 160px;
+  word-break: break-word;
+}
+
+.ficheros-titulo {
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.ficheros-detalle {
+  font-size: 0.85rem;
+  color: var(--color-texto-atenuado);
+}
+
+.ficheros-fecha {
+  font-size: 0.8rem;
+  color: var(--color-texto-atenuado);
+}
+
+.ficheros-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ficheros-boton {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 0.85rem;
+  box-sizing: border-box;
+  background-color: var(--color-superficie-alt, #242220);
+  color: var(--color-texto, #e8e2d9);
+  border: 1px solid var(--color-borde, #443c35);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.ficheros-buscar-otro {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.4rem 0;
+  cursor: pointer;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: var(--color-acento-dorado, #d4af37);
+}
+
+.ficheros-input-file {
+  min-height: 44px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ficheros-aviso {
+  color: var(--color-rojo-brillante);
+  font-size: 0.9rem;
+  padding: 0.25rem 0;
+  word-break: break-word;
+}
+
+.ficheros-confirmacion {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--color-ambar);
+}
+
+.ficheros-vacia {
+  font-style: italic;
+  color: var(--color-texto-atenuado);
+  padding: 0.5rem 0;
+}
+
+.ficheros-error-archivo {
+  color: var(--color-rojo-brillante);
+  font-size: 0.9rem;
+}
+
+.ficheros-modal {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border: 2px solid var(--color-acento-dorado);
+  border-radius: 6px;
+  background-color: var(--color-superficie-alt);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+[data-ficheros-clase] {
+  margin-top: 1rem;
+  border-top: 1px solid var(--color-borde);
+  padding-top: 0.75rem;
+}
+
+/* El selector también vive dentro de la tarjeta clara/oscura de Jugar. */
+[data-jugar="raiz"] .ficheros-contenedor {
+  color: var(--j-texto);
+  background-color: var(--j-tarjeta);
+}
+
+[data-jugar="raiz"] .ficheros-titulo-seccion,
+[data-jugar="raiz"] .ficheros-titulo {
+  color: var(--j-texto);
+}
+
+[data-jugar="raiz"] .ficheros-estado,
+[data-jugar="raiz"] .ficheros-elegir {
+  color: var(--j-texto);
+  background-color: var(--j-fondo);
+  border-color: var(--j-borde);
+}
+
+[data-jugar="raiz"] .ficheros-fila {
+  color: var(--j-texto);
+  background-color: var(--j-tarjeta);
+  border-color: var(--j-borde);
+}
+
+[data-jugar="raiz"] .ficheros-desplegable,
+[data-jugar="raiz"] .ficheros-resumen,
+[data-jugar="raiz"] [data-ficheros-clase] {
+  color: var(--j-texto);
+  border-color: var(--j-borde);
+}
+
+[data-jugar="raiz"] .ficheros-sugerencia,
+[data-jugar="raiz"] .ficheros-detalle,
+[data-jugar="raiz"] .ficheros-fecha,
+[data-jugar="raiz"] .ficheros-vacia {
+  color: var(--j-texto-suave);
+}
+
+[data-jugar="raiz"] .ficheros-elegir {
+  border-color: var(--j-primario);
+}
+
+[data-jugar="raiz"] .ficheros-resumen {
+  background: var(--j-fondo);
+}
+
+[data-jugar="raiz"] .ficheros-boton {
+  background-color: var(--j-tarjeta);
+  color: var(--j-texto);
+  border-color: var(--j-borde);
+}
+
+[data-jugar="raiz"] .ficheros-buscar-otro {
+  color: var(--j-primario);
+}
+
+/* El selector dentro de entrada / jugar pasos 3a y 3b */
+[data-jugar="raiz"][data-vista="nueva"] .ficheros-contenedor,
+[data-jugar="raiz"][data-vista="continuar"] .ficheros-contenedor,
+[data-estilo="entrada"] .ficheros-contenedor {
+  color: var(--e-texto);
+  background-color: var(--e-tarjeta);
+}
+
+[data-jugar="raiz"][data-vista="nueva"] .ficheros-titulo-seccion,
+[data-jugar="raiz"][data-vista="continuar"] .ficheros-titulo-seccion,
+[data-estilo="entrada"] .ficheros-titulo-seccion,
+[data-jugar="raiz"][data-vista="nueva"] .ficheros-titulo,
+[data-jugar="raiz"][data-vista="continuar"] .ficheros-titulo,
+[data-estilo="entrada"] .ficheros-titulo {
+  color: var(--e-texto);
+}
+
+[data-jugar="raiz"][data-vista="nueva"] .ficheros-estado,
+[data-jugar="raiz"][data-vista="continuar"] .ficheros-estado,
+[data-estilo="entrada"] .ficheros-estado,
+[data-jugar="raiz"][data-vista="nueva"] .ficheros-elegir,
+[data-jugar="raiz"][data-vista="continuar"] .ficheros-elegir,
+[data-estilo="entrada"] .ficheros-elegir {
+  color: var(--e-texto);
+  background-color: var(--e-fondo);
+  border-color: var(--e-borde);
+}
+
+[data-jugar="raiz"][data-vista="nueva"] .ficheros-fila,
+[data-jugar="raiz"][data-vista="continuar"] .ficheros-fila,
+[data-estilo="entrada"] .ficheros-fila {
+  color: var(--e-texto);
+  background-color: var(--e-tarjeta);
+  border-color: var(--e-borde);
+}
+
+[data-jugar="raiz"][data-vista="nueva"] .ficheros-desplegable,
+[data-jugar="raiz"][data-vista="continuar"] .ficheros-desplegable,
+[data-estilo="entrada"] .ficheros-desplegable,
+[data-jugar="raiz"][data-vista="nueva"] .ficheros-resumen,
+[data-jugar="raiz"][data-vista="continuar"] .ficheros-resumen,
+[data-estilo="entrada"] .ficheros-resumen {
+  color: var(--e-texto);
+  border-color: var(--e-borde);
+  background: var(--e-fondo);
+}
+
+[data-jugar="raiz"][data-vista="nueva"] .ficheros-sugerencia,
+[data-jugar="raiz"][data-vista="continuar"] .ficheros-sugerencia,
+[data-estilo="entrada"] .ficheros-sugerencia,
+[data-jugar="raiz"][data-vista="nueva"] .ficheros-detalle,
+[data-jugar="raiz"][data-vista="continuar"] .ficheros-detalle,
+[data-estilo="entrada"] .ficheros-detalle,
+[data-jugar="raiz"][data-vista="nueva"] .ficheros-fecha,
+[data-jugar="raiz"][data-vista="continuar"] .ficheros-fecha,
+[data-estilo="entrada"] .ficheros-fecha,
+[data-jugar="raiz"][data-vista="nueva"] .ficheros-vacia,
+[data-jugar="raiz"][data-vista="continuar"] .ficheros-vacia,
+[data-estilo="entrada"] .ficheros-vacia {
+  color: var(--e-suave);
+}
+
+[data-jugar="raiz"][data-vista="nueva"] .ficheros-boton,
+[data-jugar="raiz"][data-vista="continuar"] .ficheros-boton,
+[data-estilo="entrada"] .ficheros-boton {
+  background-color: var(--e-tarjeta);
+  color: var(--e-texto);
+  border: 1px solid var(--e-borde);
+}
+
+[data-jugar="raiz"][data-vista="nueva"] .ficheros-buscar-otro,
+[data-jugar="raiz"][data-vista="continuar"] .ficheros-buscar-otro,
+[data-estilo="entrada"] .ficheros-buscar-otro {
+  color: var(--e-enlace);
+}
+
+/* El selector también vive dentro de la hoja de Personajes */
+[data-hoja="raiz"] .ficheros-contenedor,
+.ficheros-importar-personaje .ficheros-contenedor {
+  color: var(--h-texto);
+  background-color: var(--h-tarjeta);
+}
+
+[data-hoja="raiz"] .ficheros-titulo-seccion,
+[data-hoja="raiz"] .ficheros-titulo,
+.ficheros-importar-personaje .ficheros-titulo-seccion,
+.ficheros-importar-personaje .ficheros-titulo {
+  color: var(--h-texto);
+}
+
+[data-hoja="raiz"] .ficheros-estado,
+[data-hoja="raiz"] .ficheros-elegir,
+.ficheros-importar-personaje .ficheros-estado,
+.ficheros-importar-personaje .ficheros-elegir {
+  color: var(--h-texto);
+  background-color: var(--h-fondo);
+  border-color: var(--h-borde);
+}
+
+[data-hoja="raiz"] .ficheros-fila,
+.ficheros-importar-personaje .ficheros-fila {
+  color: var(--h-texto);
+  background-color: var(--h-tarjeta);
+  border-color: var(--h-borde);
+}
+
+[data-hoja="raiz"] .ficheros-desplegable,
+[data-hoja="raiz"] .ficheros-resumen,
+[data-hoja="raiz"] [data-ficheros-clase],
+.ficheros-importar-personaje .ficheros-desplegable,
+.ficheros-importar-personaje .ficheros-resumen,
+.ficheros-importar-personaje [data-ficheros-clase] {
+  color: var(--h-texto);
+  border-color: var(--h-borde);
+}
+
+[data-hoja="raiz"] .ficheros-sugerencia,
+[data-hoja="raiz"] .ficheros-detalle,
+[data-hoja="raiz"] .ficheros-fecha,
+[data-hoja="raiz"] .ficheros-vacia,
+.ficheros-importar-personaje .ficheros-sugerencia,
+.ficheros-importar-personaje .ficheros-detalle,
+.ficheros-importar-personaje .ficheros-fecha,
+.ficheros-importar-personaje .ficheros-vacia {
+  color: var(--h-texto);
+  opacity: 0.85;
+}
+
+[data-hoja="raiz"] .ficheros-elegir,
+.ficheros-importar-personaje .ficheros-elegir {
+  border-color: var(--h-destacado);
+}
+
+[data-hoja="raiz"] .ficheros-resumen,
+.ficheros-importar-personaje .ficheros-resumen {
+  background: var(--h-fondo);
+}
+
+[data-hoja="raiz"] .ficheros-boton,
+.ficheros-importar-personaje .ficheros-boton {
+  background-color: var(--h-tarjeta);
+  color: var(--h-texto);
+  border: 1px solid var(--h-borde);
+}
+
+[data-hoja="raiz"] .ficheros-buscar-otro,
+.ficheros-importar-personaje .ficheros-buscar-otro {
+  color: var(--h-destacado);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-hoja="raiz"] .ficheros-buscar-otro,
+  .ficheros-importar-personaje .ficheros-buscar-otro {
+    color: var(--h-oro);
+  }
+}

@@ -1,0 +1,965 @@
+{
+  "peligros": [
+    {
+      "nombre_en_libro": "Suelo de cambio de fase",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "suelo que de repente se vuelve sólido o insustancial"
+      ],
+      "misiones": [
+        "M14"
+      ],
+      "paginas": "p17",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Al entrar un héroe en la casilla de la trampa (representadas por las fichas de piedra caída y pozos del mapa).",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": true,
+        "regla_dano": "Tienen las mismas mecánicas que las trampas normales (trampas de piedra caída y pozos)."
+      },
+      "desactivable": "Se desactivan con las mecánicas de las trampas normales (búsqueda de trampas, herramientas, enano).",
+      "saltable": "Sí, con las mecánicas de las trampas normales.",
+      "queda_en_tablero": "La ficha correspondiente (pozo o piedra caída) permanece en el tablero según las reglas normales.",
+      "reglas": [
+        "En esta misión, todas las trampas de piedra caída y pozos representan un suelo que de repente se vuelve sólido o insustancial.",
+        "Tienen las mismas mecánicas que las trampas normales."
+      ],
+      "cita": "piedra caída y pozos representan un suelo que de repente se vuelve ",
+      "notas": "Ambientación especial en la Aguja de los Espíritus: las trampas estándar de foso y bloque de piedra caída se reinterpretan como suelo que cambia de fase entre sólido e insustancial."
+    },
+    {
+      "nombre_en_libro": "Suelo de tierra suelta",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "tierra suelta"
+      ],
+      "misiones": [
+        "M10"
+      ],
+      "paginas": "p13",
+      "tipo_propuesto": "terreno",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": false,
+      "activacion": "Cuando un héroe entre o atraviese esta habitación, si el resultado de los dados de movimiento es impar.",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": true,
+        "regla_dano": "El héroe sufrirá 1 Punto de Cuerpo de daño y se quedará atascado en la primera casilla de su movimiento."
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "El terreno de la sala permanece como tierra suelta durante toda la misión.",
+      "reglas": [
+        "Zargon indica a los héroes que el suelo de esta habitación es tierra suelta.",
+        "Cuando un héroe entre o atraviese esta habitación, si el resultado de los dados de movimiento es impar, se quedará atascado en la primera casilla de su movimiento y sufrirá 1 Punto de Cuerpo de daño.",
+        "Una vez atascado, un héroe sólo podrá tirar 1 dado para moverse, y solo se moverá si el resultado del dado es un número par."
+      ],
+      "cita": "suelta. Cuando un héroe entre o atraviese esta habitación, si el ",
+      "notas": "Afecta a los héroes que entren o intenten atravesar la sala B de la Torre de la Tierra. Una vez atascados, tiran solo 1 dado de movimiento y requieren resultado par para avanzar."
+    },
+    {
+      "nombre_en_libro": "Torbellinos brillantes",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "torbellino",
+        "pozos"
+      ],
+      "misiones": [
+        "M12"
+      ],
+      "paginas": "p15",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "casilla",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Al entrar un héroe en la casilla del torbellino.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "desconocido",
+      "queda_en_tablero": "Permanecen en el tablero como puntos de teletransporte bidireccionales entre las salas B.",
+      "reglas": [
+        "Los pozos en el mapa indican torbellinos brillantes, que son visibles para los héroes.",
+        "Entrar en un torbellino transportará al héroe a la otra habitación marcada con una B."
+      ],
+      "cita": "B.  Los pozos en el mapa indican torbellinos brillantes, que son visibles ",
+      "notas": "Mecanismo de teletransporte representado físicamente mediante fichas de pozo en el mapa de la Torre del Aire. Conecta ambas habitaciones marcadas con B."
+    },
+    {
+      "nombre_en_libro": "Cofre con trampa de aguja envenenada",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "trampa con una aguja envenenada",
+        "trampas de aguja envenenada"
+      ],
+      "misiones": [
+        "M01",
+        "M04"
+      ],
+      "paginas": "p04, p07",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": "trampa_cofre_proyectil",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Si un héroe busca tesoros antes de que se desactive la trampa.",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "El héroe perderá 1 Punto de Cuerpo."
+      },
+      "desactivable": "Buscar trampas antes de abrir y acción de desarmar trampas",
+      "saltable": "No",
+      "queda_en_tablero": "El cofre queda abierto en la sala.",
+      "reglas": [
+        "Si un héroe busca tesoros antes de que se desactive la trampa, perderá 1 Punto de Cuerpo."
+      ],
+      "cita": "B.  El cofre del tesoro tiene una trampa con una aguja envenenada. ",
+      "notas": "Aparece en M01 (área B, cofre vacío) y en M04 (área C, dos cofres, cada uno con 80 monedas de oro)."
+    },
+    {
+      "nombre_en_libro": "Cofre con trampa de gas venenoso",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "trampa de gas venenoso"
+      ],
+      "misiones": [
+        "M01"
+      ],
+      "paginas": "p04",
+      "tipo_propuesto": "trampa",
+      "ambito": "sala",
+      "parecido_a_id": "trampa_cofre_gas",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Si un héroe busca tesoros en esta sala antes de que se desactive la trampa.",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Cada héroe en la sala pierde 1 Punto de Cuerpo."
+      },
+      "desactivable": "Buscar trampas antes de abrir y acción de desarmar trampas",
+      "saltable": "No",
+      "queda_en_tablero": "El cofre queda abierto y vacío en la sala.",
+      "reglas": [
+        "Si un héroe busca tesoros en esta sala antes de que se desactive la trampa, cada héroe en la sala pierde 1 Punto de Cuerpo.",
+        "El cofre está vacío. No extraigas carta del mazo de tesoros."
+      ],
+      "cita": "de gas venenoso. Si un héroe busca tesoros en esta sala antes de ",
+      "notas": "Variante de trampa de gas en la que el veneno afecta simultáneamente a todos los héroes presentes en la sala."
+    },
+    {
+      "nombre_en_libro": "Puerta cerrada con barrotes",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "puerta cerrada con barrotes"
+      ],
+      "misiones": [
+        "M02"
+      ],
+      "paginas": "p05",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Al intentar abrir la puerta un héroe adyacente.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": true,
+        "regla_dano": "sin dano; si el resultado del dado de combate es una calavera, el héroe finaliza inmediatamente su turno"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "La puerta se abre en el tablero.",
+      "reglas": [
+        "Para abrir la puerta, un héroe adyacente debe tirar 1 dado de combate.",
+        "La puerta se abrirá, pero si el resultado es una calavera, el héroe finaliza inmediatamente su turno."
+      ],
+      "cita": "la puerta, un héroe adyacente debe tirar 1 dado de combate. La ",
+      "notas": "Puerta atrancada por los goblins para frenar a los no muertos. Se abre siempre, pero sacar calavera gasta el turno completo del héroe."
+    },
+    {
+      "nombre_en_libro": "Cofre con trampa mágica de Bola en Llamas",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "trampa mágica",
+        "trampa"
+      ],
+      "misiones": [
+        "M02",
+        "M06"
+      ],
+      "paginas": "p05, p09",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": "trampa_cofre_mobiliario",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Si un héroe busca tesoros antes de que se desactive la trampa.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": 2,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Lanza sobre el héroe inmediatamente el hechizo de Terror Bola en Llamas."
+      },
+      "desactivable": "La trampa se puede desarmar con normalidad",
+      "saltable": "No",
+      "queda_en_tablero": "El cofre permanece en la sala.",
+      "reglas": [
+        "Si un héroe busca tesoros antes de que se desactive la trampa, lanza sobre él inmediatamente el hechizo de Terror Bola en Llamas.",
+        "La trampa se puede desarmar con normalidad."
+      ],
+      "cita": "héroe busca tesoros antes de que se desactive la trampa, lanza sobre ",
+      "notas": "Aparece en M02 (área C) y en M06 (área B, tres cofres con esta trampa mágica)."
+    },
+    {
+      "nombre_en_libro": "Emboscada tras la estantería",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "momia se esconde detrás de la estantería"
+      ],
+      "misiones": [
+        "M03"
+      ],
+      "paginas": "p06",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": "trampa_monstruo_durmiente",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Al moverse un héroe al espacio frente a la puerta de la habitación E sin haber buscado trampas antes.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": true,
+        "termina_turno": false,
+        "regla_dano": "La momia se moverá y atacará inmediatamente al héroe con sus dados de ataque normales."
+      },
+      "desactivable": "Buscar trampas antes de moverse al espacio frente a la puerta",
+      "saltable": "No",
+      "queda_en_tablero": "La momia entra en combate en el tablero.",
+      "reglas": [
+        "Una momia se esconde detrás de la estantería.",
+        "A menos que un héroe busque trampas antes de moverse al espacio frente a la puerta de la habitación E, la momia se moverá y atacará inmediatamente.",
+        "Después los héroes pueden continuar con sus acciones."
+      ],
+      "cita": "héroe busque trampas antes de moverse al espacio frente a la puerta ",
+      "notas": "Trampa de emboscada que se previene explícitamente mediante una acción previa de buscar trampas."
+    },
+    {
+      "nombre_en_libro": "Mesa de brebajes",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "extraños brebajes en esta mesa"
+      ],
+      "misiones": [
+        "M04"
+      ],
+      "paginas": "p07",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Al decidir un héroe beber una de las tres pociones de la mesa.",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Si saca cualquier resultado que no sea Escudo ni Calavera en 1 dado blanco, es veneno y pierde 1 Punto de Cuerpo."
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Hay tres pociones disponibles en la mesa.",
+      "reglas": [
+        "Hay tres pociones en la mesa.",
+        "Si un héroe decide beber una poción, haz que tire 1 dado blanco.",
+        "Escudo: poción curativa débil, restaura hasta 2 Puntos de Cuerpo perdidos.",
+        "Calavera: poción de batalla, permite repetir una tirada de dados de Ataque durante esta misión.",
+        "Cualquier otro resultado: veneno, pierde 1 Punto de Cuerpo."
+      ],
+      "cita": "B.  Los orcos y los goblins están preparando extraños brebajes en esta ",
+      "notas": "Mobiliario interactivo con tirada de azar para determinar si el brebaje cura, otorga bonificación o causa daño por veneno."
+    },
+    {
+      "nombre_en_libro": "Cofre con trampa mágica de Dormir",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "trampa mágica"
+      ],
+      "misiones": [
+        "M04"
+      ],
+      "paginas": "p07",
+      "tipo_propuesto": "trampa",
+      "ambito": "sala",
+      "parecido_a_id": "trampa_cofre_mobiliario",
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Si un héroe busca tesoros en esta sala antes de que se desactive la trampa.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano directo; se lanza el hechizo Dormir sobre hasta dos de los héroes de esta sala y ambas puertas secretas se abren"
+      },
+      "desactivable": "Buscar trampas antes de buscar tesoros y acción de desarmar trampas",
+      "saltable": "No",
+      "queda_en_tablero": "El cofre permanece en la sala y ambas puertas secretas se abren.",
+      "reglas": [
+        "Si un héroe busca tesoros en esta sala antes de que se desactive la trampa, se lanzará el hechizo Dormir sobre hasta dos de los héroes de esta sala.",
+        "Ambas puertas secretas se abren."
+      ],
+      "cita": "esta sala antes de que se desactive la trampa, se lanzará el hechizo ",
+      "notas": "La activación del cofre duerme a hasta dos héroes en la sala y simultáneamente abre ambas puertas secretas."
+    },
+    {
+      "nombre_en_libro": "Puertas trampa de las celdas",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "Ambas puertas tienen una trampa"
+      ],
+      "misiones": [
+        "M05"
+      ],
+      "paginas": "p08",
+      "tipo_propuesto": "trampa",
+      "ambito": "puerta",
+      "parecido_a_id": "trampa_emboscada_sincronizada",
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Si cualquiera de las puertas se abre sin desarmar la trampa.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": true,
+        "termina_turno": false,
+        "regla_dano": "sin dano directo; ambas puertas se abrirán y los muertos vivientes se moverán y atacarán inmediatamente"
+      },
+      "desactivable": "Desarmar la trampa antes de abrir cualquiera de las puertas",
+      "saltable": "No",
+      "queda_en_tablero": "Ambas puertas quedan abiertas y los monstruos atacan.",
+      "reglas": [
+        "Ambas puertas tienen una trampa.",
+        "Si cualquiera de las puertas se abre sin desarmar la trampa, ¡ambas puertas se abrirán y los muertos vivientes se moverán y atacarán inmediatamente!"
+      ],
+      "cita": "puertas se abre sin desarmar la trampa, ¡ambas puertas se abrirán y ",
+      "notas": "Trampa en dos puertas comunicadas que provoca una emboscada sincronizada e inmediata de los muertos vivientes encarcelados."
+    },
+    {
+      "nombre_en_libro": "Refuerzos de persecución",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "persecución de las fuerzas de Zargon"
+      ],
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p09",
+      "tipo_propuesto": "regla_de_mision",
+      "ambito": "mision",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": false,
+      "activacion": "Cada vez que los héroes salgan de una habitación por primera vez, o cada vez que se active una trampa.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano directo; genera monstruos que persiguen a los héroes"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Se colocan tres goblins o dos orcos en la entrada.",
+      "reglas": [
+        "Cada vez que los héroes salgan de una habitación por primera vez, o cada vez que se active una trampa, coloca tres goblins o dos orcos (a elección de Zargon) alineados fuera de la puerta de entrada.",
+        "¡Estos monstruos entran en juego y persiguen a los héroes, representando la persecución de las fuerzas de Zargon!"
+      ],
+      "cita": "Cada vez que los héroes salgan de una habitación por primera vez, o ",
+      "notas": "Mecánica continua de presión y generación de enemigos al abandonar salas o activar trampas durante la huida."
+    },
+    {
+      "nombre_en_libro": "Gárgola guardiana por proximidad",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "gárgola cobra vida"
+      ],
+      "misiones": [
+        "M06"
+      ],
+      "paginas": "p09",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": "trampa_estatua_gargola",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cuando un héroe se acerca a 2 casillas de ella.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": true,
+        "termina_turno": false,
+        "regla_dano": "Cobra vida y entra en combate; no se le puede dañar hasta entonces."
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "La gárgola queda activa como monstruo en el tablero.",
+      "reglas": [
+        "Cada uno de los cuadrados marcados con A contiene una gárgola.",
+        "Cada gárgola cobra vida cuando un héroe se acerca a 2 casillas de ella.",
+        "No se les puede dañar hasta entonces."
+      ],
+      "cita": "Cada gárgola cobra vida cuando un héroe se acerca a 2 casillas de ",
+      "notas": "Estatua inmune a todo daño hasta que un héroe entra dentro del radio de 2 casillas, momento en que cobra vida."
+    },
+    {
+      "nombre_en_libro": "Emboscada de momia por avance rápido",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "la momia comienza inmediatamente su turno y sorprende al héroe"
+      ],
+      "misiones": [
+        "M07"
+      ],
+      "paginas": "p10",
+      "tipo_propuesto": "trampa",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Si un héroe se mueve más de 3 casillas dentro de estas habitaciones antes de haber buscado trampas.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": true,
+        "termina_turno": false,
+        "regla_dano": "La momia comienza inmediatamente su turno y sorprende al héroe."
+      },
+      "desactivable": "Buscar trampas antes de moverse más de 3 casillas dentro de la habitación",
+      "saltable": "No",
+      "queda_en_tablero": "La momia entra en combate en el tablero.",
+      "reglas": [
+        "Si un héroe se mueve más de 3 casillas dentro de estas habitaciones antes de haber buscado trampas, la momia comienza inmediatamente su turno y sorprende al héroe."
+      ],
+      "cita": "B.  Si un héroe se mueve más de 3 casillas dentro de estas habitaciones ",
+      "notas": "Penaliza el avance rápido sin cautela ni búsqueda previa de trampas dentro de las salas B."
+    },
+    {
+      "nombre_en_libro": "Puzle del ataúd y las gemas",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "ataúd ornamentado",
+        "rayos y truenos"
+      ],
+      "misiones": [
+        "M07"
+      ],
+      "paginas": "p10",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Al colocar las tres gemas en el ataúd en orden incorrecto.",
+      "dano": {
+        "pc_fijo": 2,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Rayos y truenos golpean a cada héroe, restando 2 Puntos de Cuerpo."
+      },
+      "desactivable": "Colocar las gemas en el orden del arco iris: rojo (rubí), verde (esmeralda) y violeta (amatista)",
+      "saltable": "No",
+      "queda_en_tablero": "Al resolverse correctamente, el espíritu orco habla y otorga dones a los héroes.",
+      "reglas": [
+        "Este puzle se resuelve colocando las gemas en el orden del arco iris: rojo, verde y violeta.",
+        "Si se hace de manera incorrecta, rayos y truenos golpean a cada héroe, restando 2 Puntos de Cuerpo.",
+        "Una vez resuelto correctamente, el espíritu de un orco se levanta y habla."
+      ],
+      "cita": "del arco iris: rojo, verde y violeta. Si se hace de manera incorrecta, rayos ",
+      "notas": "Mecanismo de acertijo con tres hendiduras y tres gemas de colores. El fallo inflige 2 PC a todos los héroes presentes."
+    },
+    {
+      "nombre_en_libro": "Daño espiritual a los Puntos de Mente",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "todos los monstruos son espíritus",
+        "daño que reciben los héroes se descuenta de sus Puntos de Mente"
+      ],
+      "misiones": [
+        "M08",
+        "M09"
+      ],
+      "paginas": "p11, p12",
+      "tipo_propuesto": "regla_de_mision",
+      "ambito": "mision",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": false,
+      "activacion": "Permanente en las misiones sumergidas: cuando un monstruo espíritu inflige daño a un héroe.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": true,
+        "termina_turno": false,
+        "regla_dano": "Todo el daño que reciben los héroes se descuenta de sus Puntos de Mente, no de sus Puntos de Cuerpo."
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Regla vigente en toda la misión.",
+      "reglas": [
+        "A menos que se indique lo contrario, todos los monstruos son espíritus.",
+        "Todo el daño que reciben los héroes se descuenta de sus Puntos de Mente, no de sus Puntos de Cuerpo.",
+        "Los héroes infligen daño normal a los monstruos."
+      ],
+      "cita": "se descuenta de sus Puntos de Mente, no de sus Puntos de Cuerpo! Los ",
+      "notas": "Regla de daño mental de las Catacumbas Inundadas y El Exilio del Sabio. Además en M08 los héroes tiran 1 dado adicional de movimiento por nadar."
+    },
+    {
+      "nombre_en_libro": "Asfixia bajo el agua",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "conteniendo la respiración"
+      ],
+      "misiones": [
+        "M11"
+      ],
+      "paginas": "p14",
+      "tipo_propuesto": "regla_de_mision",
+      "ambito": "mision",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": false,
+      "activacion": "Al inicio de la misión 11 y tras cada turno transcurrido sin encontrar una fuente de aire.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Si pasan siete turnos sin encontrar una fuente de aire, ¡los héroes mueren!"
+      },
+      "desactivable": "Encontrar los orbes azules brillantes del cofre en A",
+      "saltable": "No",
+      "queda_en_tablero": "Contador de turnos en la hoja de personaje hasta conseguir los orbes.",
+      "reglas": [
+        "Los héroes comienzan la misión conteniendo la respiración.",
+        "Deben marcar cada turno que pasa en su hoja.",
+        "Si pasan siete turnos sin encontrar una fuente de aire, ¡mueren!"
+      ],
+      "cita": "su hoja, y si pasan siete turnos sin encontrar una fuente de aire, ",
+      "notas": "Límite mortal de 7 rondas completas antes de ahogarse en la Torre del Agua si no consiguen los orbes azules del área A."
+    },
+    {
+      "nombre_en_libro": "Corrientes de agua adversas",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "las corrientes en estas habitaciones empujan a los héroes"
+      ],
+      "misiones": [
+        "M11"
+      ],
+      "paginas": "p14",
+      "tipo_propuesto": "terreno",
+      "ambito": "sala",
+      "parecido_a_id": "trampa_corriente_canal",
+      "ficha_fisica": "no",
+      "oculta": false,
+      "activacion": "Al moverse un héroe por las casillas de estas habitaciones.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Efecto permanente en las salas marcadas.",
+      "reglas": [
+        "Las corrientes en estas habitaciones empujan a los héroes.",
+        "Cada casilla en estas habitaciones requiere 2 puntos de movimiento para ser atravesadas.",
+        "Los monstruos no se ven afectados."
+      ],
+      "cita": "B.  Las corrientes en estas habitaciones empujan a los héroes. Cada ",
+      "notas": "Terreno acuático difícil que dobla el coste de movimiento de cada casilla para los héroes, pero no afecta a los monstruos."
+    },
+    {
+      "nombre_en_libro": "Corrientes de agua favorables",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "las corrientes en estas habitaciones o pasillos facilitan la natación"
+      ],
+      "misiones": [
+        "M11"
+      ],
+      "paginas": "p14",
+      "tipo_propuesto": "terreno",
+      "ambito": "zona",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": false,
+      "activacion": "Cuando un héroe entra por primera vez en esta área.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Permanente en las zonas marcadas con C.",
+      "reglas": [
+        "Las corrientes en estas habitaciones o pasillos facilitan la natación de los héroes.",
+        "Un héroe puede moverse 2 casillas adicionales cuando entra por primera vez en esta área."
+      ],
+      "cita": "C.  Las corrientes en estas habitaciones o pasillos facilitan la natación de ",
+      "notas": "Corriente propulsora favorable que otorga +2 casillas de movimiento extra la primera vez que un héroe entra en el área."
+    },
+    {
+      "nombre_en_libro": "Corrientes de aire en pasillos",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "fuertes corrientes de aire se mueven por los pasillos"
+      ],
+      "misiones": [
+        "M12"
+      ],
+      "paginas": "p15",
+      "tipo_propuesto": "terreno",
+      "ambito": "pasillo",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": false,
+      "activacion": "Cuando un héroe finaliza su movimiento en un pasillo.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Efecto ambiental permanente en todos los pasillos de la Torre del Aire.",
+      "reglas": [
+        "Fuertes corrientes de aire se mueven por los pasillos.",
+        "Cuando un héroe finaliza su movimiento en un pasillo, debe tirar 1 dado de combate blanco.",
+        "Si el resultado es un escudo, este puede moverse 2 casillas adicionales en la dirección que elija.",
+        "Si el resultado es una calavera, puede ser movido 2 casillas en la dirección que Zargon elija."
+      ],
+      "cita": "un pasillo, debe tirar 1 dado de combate blanco. Si el resultado es un ",
+      "notas": "Condición ambiental en los pasillos de la Torre del Aire. El tiro de dado blanco decide si el empuje favorece al héroe o lo controla Zargon."
+    },
+    {
+      "nombre_en_libro": "Viento huracanado de gárgola",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "soplar poderosos vientos por la boca"
+      ],
+      "misiones": [
+        "M12"
+      ],
+      "paginas": "p15",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "En el turno de la gárgola de la sala C, antes o después de atacar.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano; Zargon puede alejar al héroe 4 espacios de la gárgola"
+      },
+      "desactivable": "Derrotar a la gárgola",
+      "saltable": "No",
+      "queda_en_tablero": "La gárgola permanece hasta ser derrotada.",
+      "reglas": [
+        "En su turno, la gárgola de esta habitación puede soplar poderosos vientos por la boca antes o después de atacar.",
+        "Cualquier héroe en la sala debe tirar 1 dado de combate.",
+        "Si el resultado es una calavera, Zargon puede alejar al héroe 4 espacios de la gárgola."
+      ],
+      "cita": "C.  En su turno, la gárgola de esta habitación puede soplar poderosos ",
+      "notas": "Habilidad mecánica de la estatua de gárgola en el área C que repele a los héroes 4 casillas si obtienen calavera en 1 dado de combate."
+    },
+    {
+      "nombre_en_libro": "Horno ardiente",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "gran horno que irradia calor",
+        "hornos"
+      ],
+      "misiones": [
+        "M13"
+      ],
+      "paginas": "p16",
+      "tipo_propuesto": "trampa",
+      "ambito": "sala",
+      "parecido_a_id": "peligro_sala_calurosa",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cuando un héroe termina su turno en esta sala antes de que el horno sea desarmado.",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Deberá tirar 1 dado blanco, perdiendo 1 Punto de Cuerpo si saca una calavera (el ungüento protector puede absorber hasta 2 PC)."
+      },
+      "desactivable": "Los héroes podrán desarmar estos hornos como si fueran una trampa",
+      "saltable": "No",
+      "queda_en_tablero": "El mobiliario del horno queda en la sala desarmado.",
+      "reglas": [
+        "El mobiliario de cada una de estas habitaciones representa un gran horno que irradia calor.",
+        "Los héroes podrán desarmar estos hornos como si fueran una trampa.",
+        "Hasta que esto ocurra, un héroe que termine su turno en esta sala deberá tirar 1 dado blanco, perdiendo 1 Punto de Cuerpo, si saca una calavera.",
+        "Los monstruos están acostumbrados al calor y no reciben este daño."
+      ],
+      "cita": "A. El mobiliario de cada una de estas habitaciones representa un gran ",
+      "notas": "Peligro ambiental de calor en las salas A de la Torre de Fuego. Se desarma como si fuera una trampa."
+    },
+    {
+      "nombre_en_libro": "Gárgola trampa de Dormir",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "gárgola en esta peligrosa habitación"
+      ],
+      "misiones": [
+        "M13"
+      ],
+      "paginas": "p16",
+      "tipo_propuesto": "trampa",
+      "ambito": "sala",
+      "parecido_a_id": "trampa_estatua_hechizo",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cada ronda, lanza el hechizo del Terror Dormir sobre un héroe.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano directo; lanza el hechizo del Terror Dormir"
+      },
+      "desactivable": "La gárgola se puede destruir, o se puede desarmar como si fuera una trampa",
+      "saltable": "No",
+      "queda_en_tablero": "Permanece hasta ser destruida o desarmada.",
+      "reglas": [
+        "La gárgola en esta peligrosa habitación no ataca.",
+        "En cambio, cada ronda lanza el hechizo del Terror Dormir sobre un héroe.",
+        "La gárgola se puede destruir, o se puede desarmar como si fuera una trampa."
+      ],
+      "cita": "C.  La gárgola en esta peligrosa habitación no ataca. En cambio, cada ",
+      "notas": "Gárgola mágica en la Torre de Fuego que funciona como mecanismo/trampa desactivable o destruible mediante combate."
+    },
+    {
+      "nombre_en_libro": "Poder de volverse insustancial",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "volverse insustancial"
+      ],
+      "misiones": [
+        "M14"
+      ],
+      "paginas": "p17",
+      "tipo_propuesto": "regla_de_mision",
+      "ambito": "mision",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": false,
+      "activacion": "A elección del héroe hasta un máximo de tres veces durante la misión.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano; si terminan en una casilla sólida mueren"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Contador de tres usos por héroe en la misión.",
+      "reglas": [
+        "Cada héroe puede volverse insustancial tres veces.",
+        "Cada uso se puede usar para ignorar cualquier fuente de daño, para atravesar paredes u objetos sólidos en el próximo movimiento del héroe (mueren si terminan en una casilla sólida) o para tirar 2 dados adicionales para el movimiento."
+      ],
+      "cita": "Cada héroe puede volverse insustancial tres veces. ",
+      "notas": "Regla especial que empodera a los héroes en la Aguja de los Espíritus gracias a los cuatro artefactos elementales reunidos."
+    }
+  ],
+  "hechizos": [
+    {
+      "nombre": "Tempestad",
+      "misiones": [
+        "M07"
+      ],
+      "paginas": "p10, p19",
+      "texto_literal": "Tempestad - Este Hechizo crea una pequeña Tempestad que rodea a un Monstruo de tu elección. Ese Monstruo pierde su siguiente turno. El pergamino se convierte en polvo después de usarlo.",
+      "quien_lo_lanza": "héroe (pergamino de hechizo)",
+      "efecto_resumido": "Rodea a un monstruo a elección y hace que pierda su siguiente turno.",
+      "cita": "Tempestad - Este Hechizo crea ",
+      "notas": "Aparece como pergamino de hechizo en el escritorio de la habitación C de la misión 7. El texto completo está impreso en la página 19."
+    },
+    {
+      "nombre": "Fuego de la Ira",
+      "misiones": [
+        "M07"
+      ],
+      "paginas": "p10, p19",
+      "texto_literal": "Fuego de la Ira - Este Hechizo puede lanzarse sobre cualquier Monstruo, envolviéndolo en llamas. Causará 1 Punto de Daño Corporal, a menos que el Monstruo inmediatamente saque un 5 o un 6 con un Dado Rojo. El pergamino se convierte en polvo después de usarlo.",
+      "quien_lo_lanza": "héroe (pergamino de hechizo)",
+      "efecto_resumido": "Causa 1 punto de daño corporal a cualquier monstruo, a menos que saque un 5 o 6 con un dado rojo.",
+      "cita": "Fuego de la Ira - Este Hechizo puede ",
+      "notas": "Aparece como pergamino de hechizo en el escritorio de la habitación C de la misión 7. El texto completo está impreso en la página 19."
+    },
+    {
+      "nombre": "Valentía",
+      "misiones": [
+        "M04",
+        "M06"
+      ],
+      "paginas": "p07, p09, p19",
+      "texto_literal": "Valentía - Este Hechizo puede lanzarse sobre cualquier Héroe, incluido tú mismo. En los siguientes turnos del Héroe, éste, podrá tirar 2 Dados extra de Combate. El Hechizo se rompe cuando no hay Monstruos en la Línea de Visión del Héroe. El pergamino se convierte en polvo después de usarlo.",
+      "quien_lo_lanza": "héroe (pergamino de hechizo)",
+      "efecto_resumido": "Permite tirar 2 dados extra de combate en los siguientes turnos del héroe hasta que no haya monstruos en su línea de visión.",
+      "cita": "Valentía - Este Hechizo puede ",
+      "notas": "Aparece como pergamino de hechizo en los cofres de M04 (área D) y M06 (área B). El texto completo está impreso en la página 19."
+    },
+    {
+      "nombre": "Hechizo de voz lejana",
+      "misiones": [
+        "M01",
+        "M02",
+        "M08",
+        "M11",
+        "M13"
+      ],
+      "paginas": "p04, p05, p11, p14, p16",
+      "texto_literal": "",
+      "quien_lo_lanza": "Silvana",
+      "efecto_resumido": "solo se nombra",
+      "cita": "usa el “hechizo de voz lejana” para contactar con vosotros. ",
+      "notas": "Solo se nombra en los mensajes de introducción de las misiones para que Silvana hable a distancia con los héroes. No se detalla ficha de hechizo con reglas de combate."
+    },
+    {
+      "nombre": "Bola en Llamas",
+      "misiones": [
+        "M02",
+        "M03",
+        "M06",
+        "M12",
+        "M13"
+      ],
+      "paginas": "p05, p06, p09, p15, p16",
+      "texto_literal": "",
+      "quien_lo_lanza": "trampa mágica de cofre, monstruo (Kavra, Guerrero del Terror), héroe (mediante Anillo de Hechizos)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "hechizo de Terror Bola en Llamas. La trampa se ",
+      "notas": "Solo se nombra en las notas de misión; corresponde al hechizo de Terror estándar de la caja básica (inflige 2 puntos de daño corporal)."
+    },
+    {
+      "nombre": "Rayo Mortífero",
+      "misiones": [
+        "M03",
+        "M14"
+      ],
+      "paginas": "p06, p17",
+      "texto_literal": "",
+      "quien_lo_lanza": "monstruo (Kavra, Reina de los Espíritus)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "hechizos del Terror Rayo Mortífero y Bola en Llamas. ",
+      "notas": "Solo se nombra en las notas de misión de M03 y M14; corresponde al hechizo de Terror estándar."
+    },
+    {
+      "nombre": "Dormir",
+      "misiones": [
+        "M04",
+        "M13"
+      ],
+      "paginas": "p07, p16",
+      "texto_literal": "",
+      "quien_lo_lanza": "trampa mágica de cofre, monstruo (Gárgola)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Dormir sobre hasta dos de los héroes de esta sala. Ambas puertas ",
+      "notas": "Solo se nombra en las notas de misión de M04 (activado por trampa de cofre sobre hasta dos héroes) y M13 (lanzado cada ronda por la gárgola de la sala C)."
+    },
+    {
+      "nombre": "Nube del Terror",
+      "misiones": [
+        "M10"
+      ],
+      "paginas": "p13",
+      "texto_literal": "",
+      "quien_lo_lanza": "monstruo (Gárgola)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "hechizo Nube del Terror una vez. El primer héroe en buscar tesoros ",
+      "notas": "Solo se nombra en la misión 10 (área A), lanzado una vez por la gárgola animada; corresponde al hechizo de Terror estándar."
+    },
+    {
+      "nombre": "Miedo",
+      "misiones": [
+        "M12",
+        "M14"
+      ],
+      "paginas": "p15, p17",
+      "texto_literal": "",
+      "quien_lo_lanza": "monstruo (Guerrero del Terror, Reina de los Espíritus)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "lanzar los hechizos del Terror, Miedo y Bola en Llamas. Solo en su ",
+      "notas": "Solo se nombra en las notas de misión de M12 (área A) y M14 (área C); corresponde al hechizo de Terror estándar."
+    },
+    {
+      "nombre": "Dominación",
+      "misiones": [
+        "M14"
+      ],
+      "paginas": "p17",
+      "texto_literal": "",
+      "quien_lo_lanza": "monstruo (Reina de los Espíritus)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Dominación, Miedo, Rayo Mortífero y Tormenta de Fuego. ¡Puede ",
+      "notas": "Solo se nombra en las notas de misión de M14 (área C); corresponde al hechizo de Terror estándar."
+    },
+    {
+      "nombre": "Tormenta de Fuego",
+      "misiones": [
+        "M14"
+      ],
+      "paginas": "p17",
+      "texto_literal": "",
+      "quien_lo_lanza": "monstruo (Reina de los Espíritus)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Dominación, Miedo, Rayo Mortífero y Tormenta de Fuego. ¡Puede ",
+      "notas": "Solo se nombra en las notas de misión de M14 (área C); corresponde al hechizo de Terror (Firestorm)."
+    }
+  ]
+}

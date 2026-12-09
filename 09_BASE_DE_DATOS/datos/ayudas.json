@@ -1,0 +1,84 @@
+{
+ "formato": "deshero_ayudas",
+ "version": 1,
+ "pieza": "base_de_datos",
+ "por_accion": {
+  "carta-sello": "Dice si es la carta original del juego, una dibujada por la app o una guardada como imagen.",
+  "copias": "Cuántas veces sale cada carta en la hoja que vas a imprimir.",
+  "anadir": "Abre una ficha vacía para crear una pieza nueva en esta colección.",
+  "anadir-elemento": "Añade otra línea a esta lista para que completes sus datos.",
+  "aplicacion": "Indica si este dato se usa durante la partida o sirve solo como texto.",
+  "ayuda": "Muestra la explicación de este dato para que sepas qué debes escribir.",
+  "borrar": "Prepara el borrado de esta pieza y te pide confirmación antes de hacerlo.",
+  "buscador": "Reduce la lista mientras escribes un nombre conocido de la pieza.",
+  "campos-obligatorios": "Reúne los datos que debes completar para poder guardar la pieza.",
+  "cancelar": "Cierra la edición y descarta todos los cambios que no hayas guardado.",
+  "cancelar-borrar": "Cancela el borrado y conserva esta pieza tal como estaba.",
+  "confirmar-borrar": "Borra esta pieza de las tuyas y vuelve a la lista. Después podrás deshacerlo una vez.",
+  "correcto": "Confirma que los datos revisados son válidos y no tienen errores.",
+  "deshacer": "Restaura la colección a su versión anterior y anula el último cambio guardado.",
+  "editar": "Abre esta pieza para cambiarla. Si viene del juego, crea una copia tuya.",
+  "elemento": "Contiene una línea de esta lista y sus datos editables.",
+  "fila": "Abre la ficha completa de esta pieza para consultar sus datos y acciones.",
+  "filas": "Muestra las piezas que coinciden con la búsqueda y los filtros elegidos.",
+  "filtros": "Despliega u oculta las opciones para filtrar por expansión, juego y origen.",
+  "formulario": "Muestra los datos con los que crearás o cambiarás esta pieza.",
+  "franja": "Muestra los problemas generales que debes corregir antes de guardar.",
+  "guardar": "Revisa y guarda la pieza. Si algo está mal, señala lo que debes corregir.",
+  "lista": "Muestra la colección elegida con su buscador, filtros y piezas disponibles.",
+  "mas-campos": "Despliega u oculta los datos opcionales de esta pieza.",
+  "miniatura-error": "Avisa si la imagen elegida no se puede usar como miniatura.",
+  "miniatura-fichero": "Abre tus archivos para que elijas la imagen de la miniatura.",
+  "opcion": "Marca o desmarca esta opción para cambiar el dato de la pieza.",
+  "pestana": "Cambia a esta colección y muestra sus piezas con los filtros limpios.",
+  "pestanas": "Permite elegir qué colección de piezas quieres consultar.",
+  "pie": "Reúne las acciones para comprobar, guardar o cancelar la edición.",
+  "quitar-elemento": "Quita esta línea de la lista mientras editas la pieza.",
+  "quitar-miniatura": "Retira la miniatura actual y deja la pieza pendiente de otra imagen.",
+  "resumen": "Indica cuántas piezas quedan visibles con la búsqueda y los filtros actuales.",
+  "subir-miniatura": "Abre tus archivos para elegir una foto y usarla como miniatura de la pieza.",
+  "sugerencia": "Copia esta frase en el dato correspondiente y la deja seleccionada.",
+  "validar": "Comprueba los datos sin guardarlos y señala lo que necesitas corregir.",
+  "ver-ayuda": "Despliega u oculta una explicación sencilla sobre este dato.",
+  "volver": "Cierra esta ficha y vuelve a la lista sin cambiar la pieza."
+  ,"imprimir": "Abre las opciones para preparar cartas en hojas listas para imprimir."
+  ,"marcar": "Incluye o quita esta carta del grupo que quieres imprimir."
+  ,"quitar-marcas": "Deja vacía la selección de cartas que habías preparado."
+  ,"hacer-pdf": "Prepara las hojas y guarda el documento en la carpeta de cartas de DesHero."
+  ,"imprimir-ahora": "Abre la ventana de tu impresora para sacar las cartas en papel con su tamaño exacto."
+  ,"abrir-pdf": "Abre el PDF en una pestaña nueva para verlo, imprimirlo o guardarlo donde quieras."
+  ,"cerrar-visor": "Cierra la vista grande y vuelve a la ficha de esta pieza."
+  ,"abrir-visor": "Amplía la carta para verla con comodidad en toda la pantalla."
+  ,"cerrar-impresion": "Cierra estas opciones sin preparar ningún documento."
+  ,"guardar-imagen": "Guarda esta carta como una imagen en la carpeta de cartas de DesHero."
+  ,"quitar-imagen": "Recupera la carta dibujada para que vuelva a cambiar al editar la ficha."
+  ,"abrir-imagen": "Abre la imagen guardada de la carta en una pestaña nueva."
+  ,"mision-fuente": "Elige la misión o campaña cuyas cartas quieres preparar."
+  ,"mision-heroes": "Incluye también las cartas de los héroes, su equipo y sus hechizos."
+  ,"cambiar-dibujo": "Pone un dibujo tuyo en esta ficha para el tablero y las listas. El original no se pierde."
+  ,"volver-dibujo": "Quita el dibujo que pusiste y vuelve a mostrar el original de la ficha."
+  ,"cambiar-carta": "Pone una imagen tuya como carta de esta ficha. La original no se pierde."
+  ,"volver-carta": "Quita la carta que pusiste y vuelve a mostrar la original de la ficha."
+  ,"peticion-dibujo": "Copia un texto listo para pegar en ChatGPT o Gemini y que te hagan el dibujo."
+  ,"peticion-carta": "Copia un texto listo para pegar en ChatGPT o Gemini y que te hagan la carta entera."
+  ,"confirmar-imagen": "Confirma que quieres cambiar la imagen tuya anterior por la nueva."
+  ,"cancelar-imagen": "Cancela el cambio y deja la imagen de la ficha tal como estaba."
+  ,"deshacer-imagen": "Anula el último cambio de imagen y recupera la anterior."
+  ,"fichero-imagen": "Permite elegir una foto o un dibujo guardado en tu aparato."
+  ,"imagenes-ficha": "Apartado de imágenes de la ficha para cambiar o recuperar su dibujo y su carta."
+  ,"peticion-texto": "Muestra el texto de la petición para copiarlo a mano si no se copió solo."
+ },
+ "por_atributo": {
+  "data-basedatos=alcance": "Elige qué cartas se imprimen: la de esta ficha, las que has marcado o todas las de la lista.",
+  "data-basedatos=copias": "Elige cuántas copias de cada carta saldrán en las hojas.",
+  "data-basedatos=filtro-expansion": "Elige una expansión para ver solo las fichas del juego que pertenecen a ella.",
+  "data-basedatos=filtro-juego": "Elige el juego que quieres consultar para ver solo sus fichas en la lista.",
+  "data-basedatos=filtro-origen": "Elige de dónde vienen las fichas para ver en la lista solo las de ese origen."
+ },
+ "por_rol": {
+  "tab": "Cambia a esta pestaña para ver en la lista las fichas de este grupo del juego."
+ },
+ "por_etiqueta": {
+  "summary": "Abre o cierra esta parte para ver u ocultar lo que hay dentro."
+ }
+}

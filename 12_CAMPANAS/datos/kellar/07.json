@@ -1,0 +1,217 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 7,
+  "ficha": "kellar_07",
+  "historia_id": "kellar_m07_el_pasaje_del_este",
+  "titulo": "El Pasaje del Este",
+  "lugar": "Salones de Belorn — El Pasaje del Este",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Abrir paso por el Pasaje del Este, obtener la pieza final del mapa de piedra de Grin y salir por la puerta de madera hacia la Mina de Belorn.",
+    "donde": "I11"
+  },
+  "jefe": {
+    "id": "ograk",
+    "figura_kind": "ograk",
+    "at": "R7",
+    "etiqueta": "OGRAK"
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "N19",
+    "borde": "S"
+  },
+  "salida": {
+    "at": "A1",
+    "borde": "W"
+  },
+  "transporte": {
+    "pieza": "mapa_piedra_grin_parte_4",
+    "at": "I11",
+    "cantidad": 1,
+    "dados_movimiento": 2,
+    "nombre": "el fragmento final del mapa de Grin"
+  },
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "R7",
+        "kind": "ograk"
+      }
+    },
+    {
+      "quitar_monstruo": "X3"
+    },
+    {
+      "poner_mueble": {
+        "kind": "estatua_gargola",
+        "at": "X3"
+      }
+    }
+  ],
+  "imagenes": {
+    "entrada": "escena.kellar.m07",
+    "jefe": "escena.general.jefe",
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "guerrero_terror",
+  "dificultad": "media",
+  "texto": {
+    "historia": "La Puerta Oriental señala la frontera de los Salones de Belorn, pero el paso directo está estrechamente defendido por el infame caudillo orco Ograk. Solo queda abrirse camino por el Pasaje del Este para completar al fin la tablilla de Grin.",
+    "pergamino": "La puerta oriental marca el término de los Salones de Belorn. Para alcanzarla tendréis que superar varias pruebas más, empezando por atravesar el Pasaje del Este. Está densamente vigilado, así que avanzad con cautela. En el trayecto deberéis recoger el último fragmento del mapa de Grin y abrir la salida de madera hacia la mina.",
+    "notas": {
+      "A": "Ograk, temible capitán de saqueadores fronterizos, combate con el temple de un Guerrero del Terror y puede abrir por sorpresa una puerta secreta en su bastión.",
+      "B": "Al final del corredor plagado de trampas del sureste hay una puerta que no cede ante ningún esfuerzo.",
+      "C": "Sobre la mesa de la estancia oriental aguarda un frasco del Elixir de Vida.",
+      "D": "La gárgola de la cámara noreste es solo una estatua de piedra inofensiva que no puede atacar ni recibir daño.",
+      "E": "El cofre de la cámara occidental guarda la cuarta y última pieza del Mapa de Piedra de Grin.",
+      "F": "La puerta de salida de madera exhibe pequeños signos de advertencia: conduce directamente a la Mina de Belorn."
+    },
+    "reglas_especiales": "Ograk abre la puerta secreta de su sala al descubrirse su posición, la gárgola del noreste es una escultura inmune e inofensiva, y la cuarta pieza del mapa completa la losa de Grin.",
+    "cierre": "Con los cuatro fragmentos de la tablilla de piedra reunidos por fin, los héroes cruzan la puerta marcada con runas de peligro y descienden hacia la Mina de Belorn."
+  },
+  "resumen": "Cruce del Pasaje del Este para completar la losa de Grin, enfrentando al caudillo Ograk y su puerta secreta, un Elixir de Vida y una gárgola inerte de piedra.",
+  "pendientes": [
+    "La puerta hermética que no cede (nota B en el extremo Z19) no figura en la capa de puertas de la ficha; se narra como paso imposible de abrir al descubrir esa esquina."
+  ],
+  "fuente": {
+    "pdf": "03.1 - La Torre De Kellar - Libro de Misiones.pdf",
+    "paginas": "21"
+  },
+  "momentos": [
+    {
+      "id": "m07_puerta_hermetica",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "Z19"
+        ]
+      },
+      "repite": false,
+      "titulo": "Una puerta que no cede",
+      "texto": "Tras sortear una hilera interminable de trampas en el corredor sur, encontráis el muro rematado por una puerta bloqueada a cal y canto. Por mucho que empujéis, no se mueve.",
+      "mesa": "Si habéis puesto una puerta al fondo del pasillo, abajo a la derecha del tablero, no se puede abrir de ninguna forma.",
+      "imagen": "escena.general.trampa",
+      "efectos": []
+    },
+    {
+      "id": "m07_mapa_parte_4",
+      "cuando": {
+        "tipo": "coger_pieza",
+        "pieza": "mapa_piedra_grin_parte_4"
+      },
+      "repite": false,
+      "titulo": "¡El último fragmento del mapa!",
+      "texto": "Dentro del cofre reposa la cuarta pieza de piedra tallada. Al juntarla con las anteriores, el trazo del Risco de Grin cobra sentido al fin.",
+      "mesa": "Llevad la pieza final hasta la salida.",
+      "imagen": "escena.kellar.mapa",
+      "efectos": []
+    },
+    {
+      "id": "m07_ograk_descubierto",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "S7",
+          "T8",
+          "U7"
+        ]
+      },
+      "repite": false,
+      "titulo": "Ograk, el capitán saqueador",
+      "texto": "Un orco descomunal de armadura negra y espada dentada brama órdenes a su escuadra. Es Ograk, azote de las fronteras del Reino.",
+      "mesa": null,
+      "imagen": "escena.general.jefe",
+      "efectos": []
+    },
+    {
+      "id": "m07_emboscada_ograk",
+      "cuando": {
+        "tipo": "turno_zargon",
+        "tras": "m07_ograk_descubierto"
+      },
+      "repite": false,
+      "titulo": "Pasadizo oculto en el bastión",
+      "texto": "Ograk golpea una losa oculta en el muro norte y una puerta secreta gira sobre sus goznes para flanquear vuestro avance.",
+      "mesa": null,
+      "imagen": "escena.kellar.emboscada",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "R6",
+              "borde": "W"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_elixir_vida",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "W7",
+          "Y8"
+        ]
+      },
+      "repite": false,
+      "titulo": "Elixir de Vida",
+      "texto": "Sobre la gran mesa del ala este brilla un vial intacto de cristal dorado que irradia un resplandor reconfortante.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "elixir_vida"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_estatua_inerte",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "X3",
+          "X4"
+        ]
+      },
+      "repite": false,
+      "titulo": "La gárgola silenciosa",
+      "texto": "Un goblin merodea junto a una gárgola de piedra que alza sus garras en silencio. ¿Cobrará vida como la de la Gran Puerta o solo es granito?",
+      "mesa": null,
+      "imagen": "escena.kellar.guardian",
+      "efectos": []
+    },
+    {
+      "id": "m07_salida_peligro",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "A1",
+          "B1"
+        ]
+      },
+      "repite": false,
+      "titulo": "Runas de derrumbe",
+      "texto": "En el dintel de madera de la salida aparecen grabados unos diminutos símbolos de peligro. Más allá os aguardan los socavones de la Mina de Belorn.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    }
+  ]
+}

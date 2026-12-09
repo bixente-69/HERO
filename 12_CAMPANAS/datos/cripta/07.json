@@ -1,0 +1,204 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 7,
+  "ficha": "cripta_07",
+  "historia_id": "cripta_m07_salas_de_la_perdicion",
+  "titulo": "Salas de la Perdición",
+  "lugar": "Catacumbas bajo la Tumba del Odio",
+  "rol": "climax",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Recorrer las catacumbas sorteando cofres falsos y peligros corrosivos hasta localizar la puerta de salida al norte y escapar por ella.",
+    "donde": "N1"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "V17"
+  },
+  "salida": {
+    "at": "N1",
+    "borde": "N"
+  },
+  "transporte": null,
+  "cambios_mapa": [],
+  "imagenes": {
+    "entrada": "escena.cripta.m07",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "guerrero_terror",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "Los aventureros bajan a las lúgubres Salas de la Perdición, unas catacumbas infestadas de trampas y guardianes acorazados que separan la necrópolis de Archaloneus del santuario de Kedrick Gilbane.",
+    "pergamino": "Alaridos desgarradores resuenan por los muros de piedra mientras os internáis en las hondas catacumbas del rey Archaloneus. Si el pergamino del gnomo acierta, estáis ya muy cerca de la cámara donde reposa el malvado caballero de la muerte Kedrick Gilbane, más allá de estas otrora majestuosas Salas de la Perdición.",
+    "notas": {
+      "A": "Este cofre contiene una trampa de aguja envenenada que resta 2 Puntos de Cuerpo a quien busque tesoro sin haberla desarmado antes; por lo demás, está vacío.",
+      "B": "Al registrar la habitación, algo viscoso y helado se aferra a la mano del héroe: un cieno fosforescente contra cuyos 3 puntos de daño debe tirar sus dados de defensa. En los estantes aguarda un frasco de Agua Bendita.",
+      "C": "Igual que el primero, este cofre está vacío salvo por una aguja envenenada que inflige 2 Puntos de Cuerpo si no se desactiva previamente.",
+      "D": "Quien registre primero esta sala descubre un ladrillo flojo tras un cadáver encadenado. El escondite oculta 75 monedas de oro y una Poción de Restablecimiento capaz de sanar 4 puntos físicos y devolver 1 punto mental perdidos."
+    },
+    "reglas_especiales": "El grupo comienza en la escalera y debe salir por la puerta de madera del borde norte.",
+    "cierre": "Tras sortear cofres envenenados, cieno corrosivo y patrullas de la guardia del Terror, alcanzáis el umbral norte. Más allá el aire se vuelve cálido, anunciando unas antiguas galerías subterráneas."
+  },
+  "resumen": "Travesía por las catacumbas de Archaloneus plagadas de cofres señuelo con agujas venenosas, cieno fosforescente y guerreros del Terror.",
+  "pendientes": [
+    "Cofres trampa A (J18) y C (F12): vacíos, pero quien busque tesoro en esas salas sin haber desarmado antes la trampa pierde 2 Puntos de Cuerpo en la mesa.",
+    "Cieno fosforescente en la sala B (S8): el primer buscador de tesoro debe defenderse lanzando sus dados frente a un impacto de 3 puntos en la mesa.",
+    "La Poción de Restablecimiento de la sala D (D8) recupera en esta aventura un máximo de 4 Puntos de Cuerpo y también 1 Punto de Mente (más potente que la de tienda entre misiones).",
+    "El mapa de corpus presenta zonas desconectadas en los corredores (semillas C5, A1, M1); en partidas automáticas puede requerirse alcance de pasillos alternativos."
+  ],
+  "momentos": [
+    {
+      "id": "m07_inicio_salas",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Lamentos en las catacumbas",
+      "texto": "Los ecos de agonía recorren la piedra húmeda desde la escalera. Cada rincón parece preparado para castigar a los saqueadores descuidados.",
+      "mesa": null,
+      "imagen": "escena.cripta.m07",
+      "efectos": []
+    },
+    {
+      "id": "m07_patrulla_terror",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "P15",
+          "Q16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Escolta acorazada",
+      "texto": "Entre las tumbas avanzan guerreros de armadura negra y espada ancha dispuestos a cerrar las galerías.",
+      "mesa": null,
+      "imagen": "escena.cripta.guerrero_terror",
+      "efectos": []
+    },
+    {
+      "id": "m07_cofre_sur",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "J18"
+        ]
+      },
+      "repite": false,
+      "titulo": "Un cofre señuelo",
+      "texto": "Al tantear la cerradura descubrís un resorte diminuto y un interior completamente vacío: solo era un cebo preparado para herir a intrusos.",
+      "mesa": "Si ningún héroe desarmó antes la trampa de aguja venenosa de este cofre, quien busca pierde 2 Puntos de Cuerpo.",
+      "imagen": "escena.cripta.cofre_dardo",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m07_cieno_estanteria",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "S8"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Cieno fosforescente!",
+      "texto": "Al alargar el brazo hacia un frasco brillante de la estantería, una masa fría y pegajosa de cieno verde se adhiere a tu mano. Aun así logras rescatar el Agua Bendita.",
+      "mesa": "Quien buscó tesoro debe defenderse tirando sus dados ante un ataque ácido de 3 puntos causado por el cieno.",
+      "imagen": "escena.cripta.cieno",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "agua_bendita"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_cofre_oeste",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "F12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Otro arcón vacío",
+      "texto": "La tapa cede con un chasquido metálico, pero dentro no hay ni rastro de oro ni reliquias.",
+      "mesa": "Si nadie desarmó previamente la aguja envenenada de este cofre, quien registra pierde 2 Puntos de Cuerpo.",
+      "imagen": "escena.cripta.cofre_dardo",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m07_escondite_ladrillo",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "D8"
+        ]
+      },
+      "repite": false,
+      "titulo": "Tras el ladrillo suelto",
+      "texto": "Detrás de un prisionero encadenado halláis un sillar desencajado que ocultaba 75 monedas de oro y un potente elixir revitalizante.",
+      "mesa": "Esta Poción de Restablecimiento permite sanar un máximo de 4 puntos de vida y recuperar 1 punto mental.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 75,
+          "repartir": false,
+          "objetos": [
+            "pocion_restablecimiento_luna"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_umbral_cripta",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "N1"
+        ]
+      },
+      "repite": false,
+      "titulo": "Salida de las catacumbas",
+      "texto": "Al norte se abre la puerta de salida. Una corriente templada sugiere enormes cámaras subterráneas más allá.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    }
+  ],
+  "fuente": {
+    "pdf": "12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF",
+    "paginas": "10"
+  }
+}

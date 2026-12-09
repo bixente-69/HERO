@@ -1,0 +1,752 @@
+/* 07_JUGAR/pantalla/quien_juega.css · Estilos para «2 · ¿Quién juega?» (Contrato A8y) */
+
+/* Contenedor principal de ¿Quién juega? */
+[data-zona="quien-juega"] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+
+  /* Mapeo de variables --h-* de 06_PERSONAJES para resumen y carta viva */
+  --h-tarjeta: var(--e-tarjeta, #ffffff);
+  --h-texto: var(--e-texto, #1f2937);
+  --h-borde: var(--e-borde, #6b7280);
+  --h-destacado: var(--e-boton, #991b1b);
+  --h-pc: #b91c1c;
+  --h-pm: #1d4ed8;
+  --h-oro: #854d0e;
+  --h-boton: var(--e-boton, #991b1b);
+  --h-error-bg: #fee2e2;
+  --h-error-txt: #991b1b;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-zona="quien-juega"] {
+    --h-tarjeta: var(--e-tarjeta, #1f2937);
+    --h-texto: var(--e-texto, #f3f4f6);
+    --h-borde: var(--e-borde, #9ca3af);
+    --h-destacado: #f87171;
+    --h-pc: #f87171;
+    --h-pm: #93c5fd;
+    --h-oro: #fde047;
+    --h-boton: #dc2626;
+    --h-error-bg: #450a0a;
+    --h-error-txt: #fca5a5;
+  }
+}
+
+[data-tema="oscuro"] [data-zona="quien-juega"],
+[data-jugar="raiz"][data-tema="oscuro"] [data-zona="quien-juega"] {
+  --h-tarjeta: var(--e-tarjeta, #1f2937);
+  --h-texto: var(--e-texto, #f3f4f6);
+  --h-borde: var(--e-borde, #9ca3af);
+  --h-destacado: #f87171;
+  --h-pc: #f87171;
+  --h-pm: #93c5fd;
+  --h-oro: #fde047;
+  --h-boton: #dc2626;
+  --h-error-bg: #450a0a;
+  --h-error-txt: #fca5a5;
+}
+
+[data-tema="claro"] [data-zona="quien-juega"],
+[data-jugar="raiz"][data-tema="claro"] [data-zona="quien-juega"] {
+  --h-tarjeta: var(--e-tarjeta, #ffffff);
+  --h-texto: var(--e-texto, #1f2937);
+  --h-borde: var(--e-borde, #6b7280);
+  --h-destacado: var(--e-boton, #991b1b);
+  --h-pc: #b91c1c;
+  --h-pm: #1d4ed8;
+  --h-oro: #854d0e;
+  --h-boton: var(--e-boton, #991b1b);
+  --h-error-bg: #fee2e2;
+  --h-error-txt: #991b1b;
+}
+
+/* Ocultación accesible estándar (evita desborde a 375px) */
+[data-jugar="raiz"] .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mesa de jugadores (envuelve dibujarOrdenMesa) */
+[data-zona="mesa-jugadores"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+[data-zona="mesa-jugadores"] [data-zona="orden-mesa"] {
+  background: var(--e-tarjeta, #ffffff);
+  border: 1px solid var(--e-borde, #6b7280);
+  border-radius: 12px;
+  padding: 12px;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* Puesto extra: chips y botón de quitar */
+.quien-juega-puesto-extra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  width: 100%;
+}
+
+/* Chips / Etiquetas de estado de puesto */
+.quien-juega-chip,
+[data-etiqueta="mision"],
+[data-etiqueta="guardado"],
+[data-etiqueta="nuevo"] {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 3px 8px;
+  border-radius: 999px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+[data-etiqueta="mision"] {
+  background: var(--e-cinta, #fef3c7);
+  color: var(--e-cinta-texto, #78350f);
+  border: 1px solid currentColor;
+}
+
+[data-etiqueta="guardado"] {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+}
+
+[data-etiqueta="nuevo"] {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-etiqueta="guardado"] {
+    background: #1e3a8a;
+    color: #bfdbfe;
+    border-color: #3b82f6;
+  }
+  [data-etiqueta="nuevo"] {
+    background: #14532d;
+    color: #bbf7d0;
+    border-color: #22c55e;
+  }
+}
+
+[data-tema="oscuro"] [data-etiqueta="guardado"] {
+  background: #1e3a8a;
+  color: #bfdbfe;
+  border-color: #3b82f6;
+}
+[data-tema="oscuro"] [data-etiqueta="nuevo"] {
+  background: #14532d;
+  color: #bbf7d0;
+  border-color: #22c55e;
+}
+
+/* Botón quitar jugador: tamaño mínimo táctil 44x44px */
+button[data-accion="quitar-jugador"] {
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--e-borde, #6b7280);
+  background: var(--e-tarjeta, #ffffff);
+  color: var(--e-boton, #991b1b);
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+button[data-accion="quitar-jugador"]:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #ef4444;
+}
+
+button[data-accion="quitar-jugador"]:active {
+  transform: scale(0.95);
+}
+
+/* Texto de recuento de héroes */
+[data-zona="juegan-n"] {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--e-texto, #1f2937);
+  background: var(--e-tarjeta, #ffffff);
+  border: 1px solid var(--e-borde, #6b7280);
+  border-radius: 8px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+}
+
+/* Bloque de adaptación al número de héroes (Contrato A8f) */
+[data-zona="adaptacion"] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: var(--e-tarjeta, #ffffff);
+  border: 1px solid var(--e-borde, #6b7280);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 0;
+  color: var(--e-texto, #1f2937);
+  overflow-wrap: break-word;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-zona="adaptacion"] {
+    background: var(--e-tarjeta, #1f2937);
+    color: var(--e-texto, #f3f4f6);
+    border-color: var(--e-borde, #9ca3af);
+  }
+}
+
+[data-tema="oscuro"] [data-zona="adaptacion"] {
+  background: var(--e-tarjeta, #1f2937);
+  color: var(--e-texto, #f3f4f6);
+  border-color: var(--e-borde, #9ca3af);
+}
+
+[data-tema="claro"] [data-zona="adaptacion"] {
+  background: var(--e-tarjeta, #ffffff);
+  color: var(--e-texto, #1f2937);
+  border-color: var(--e-borde, #6b7280);
+}
+
+/* Interruptor / casilla de adaptación: control táctil mínimo 44px */
+button[data-accion="adaptar-mision"] {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--e-texto, #1f2937);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: left;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.interruptor-adaptar {
+  min-height: 44px;
+}
+
+button[data-accion="adaptar-mision"]:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.interruptor-adaptar:focus-visible {
+  outline: 3px solid var(--h-destacado, var(--e-boton, #991b1b));
+  outline-offset: 2px;
+}
+
+.adaptar-marca {
+  display: inline-flex;
+  flex: 0 0 1.6rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 2px solid var(--h-borde, var(--e-borde, #6b7280));
+  border-radius: 0.3rem;
+  color: transparent;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.interruptor-adaptar.activo .adaptar-marca {
+  border-color: var(--h-destacado, var(--e-boton, #991b1b));
+  background: var(--h-destacado, var(--e-boton, #991b1b));
+  color: var(--h-tarjeta, #ffffff);
+}
+
+.adaptar-textos {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.adaptar-ayuda {
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--h-borde, var(--e-borde, #6b7280));
+}
+
+@media (prefers-color-scheme: dark) {
+  button[data-accion="adaptar-mision"] {
+    background: transparent;
+    color: var(--e-texto, #f3f4f6);
+  }
+  button[data-accion="adaptar-mision"]:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+[data-tema="oscuro"] button[data-accion="adaptar-mision"] {
+  background: transparent;
+  color: var(--e-texto, #f3f4f6);
+}
+
+/* Frase resumen de adaptación */
+.adaptacion-resumen,
+[data-zona="adaptacion-resumen"],
+.adaptacion-partida-linea,
+[data-zona="adaptacion-partida-resumen"] {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--e-texto, #1f2937);
+  overflow-wrap: break-word;
+}
+
+@media (prefers-color-scheme: dark) {
+  .adaptacion-resumen,
+  [data-zona="adaptacion-resumen"],
+  .adaptacion-partida-linea,
+  [data-zona="adaptacion-partida-resumen"] {
+    color: var(--e-texto, #f3f4f6);
+  }
+}
+
+[data-tema="oscuro"] .adaptacion-resumen,
+[data-tema="oscuro"] [data-zona="adaptacion-resumen"],
+[data-tema="oscuro"] .adaptacion-partida-linea,
+[data-tema="oscuro"] [data-zona="adaptacion-partida-resumen"] {
+  color: var(--e-texto, #f3f4f6);
+}
+
+/* Detalle desplegable de cambios */
+[data-zona="adaptacion-detalle"],
+[data-zona="adaptacion-partida-detalle"] {
+  margin-top: 4px;
+  border-top: 1px dashed var(--e-borde, #d1d5db);
+  padding-top: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+[data-zona="adaptacion-detalle"] summary,
+[data-zona="adaptacion-partida-detalle"] summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--e-boton, #991b1b);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  touch-action: manipulation;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-zona="adaptacion-detalle"] summary,
+  [data-zona="adaptacion-partida-detalle"] summary {
+    color: #f87171;
+  }
+}
+
+[data-tema="oscuro"] [data-zona="adaptacion-detalle"] summary,
+[data-tema="oscuro"] [data-zona="adaptacion-partida-detalle"] summary {
+  color: #f87171;
+}
+
+.adaptacion-detalle-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 2px 2px 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.adaptacion-subtitulo {
+  margin: 4px 0 2px 0;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.adaptacion-lista {
+  margin: 0 0 6px 0;
+  padding-left: 20px;
+}
+
+.adaptacion-lista li {
+  margin: 2px 0;
+}
+
+.adaptacion-jefe,
+.adaptacion-oro {
+  margin: 2px 0;
+  font-weight: 600;
+}
+
+/* Confirmar orden */
+[data-zona="confirmar-orden"] {
+  margin: 0;
+  font-size: 14px;
+  color: var(--e-suave, #4b5563);
+  font-style: italic;
+  padding: 6px 4px;
+}
+
+[data-zona="confirmar-orden"][hidden] {
+  display: none !important;
+}
+
+/* Avisos específicos de jugadores */
+[data-zona="avisos-jugadores"] {
+  font-size: 14px;
+  font-weight: 500;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #f87171;
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+}
+
+[data-zona="avisos-jugadores"]:empty {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-zona="avisos-jugadores"] {
+    color: #fca5a5;
+    background: #450a0a;
+    border-color: #991b1b;
+  }
+}
+[data-tema="oscuro"] [data-zona="avisos-jugadores"] {
+  color: #fca5a5;
+  background: #450a0a;
+  border-color: #991b1b;
+}
+
+/* Pestañas de origen de candidatos: Mis héroes / Nuevos */
+[data-zona="origen-candidatos"] {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  border-bottom: 2px solid var(--e-borde, #6b7280);
+  padding-bottom: 4px;
+  margin-top: 8px;
+}
+
+button[data-pestana] {
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--e-texto, #1f2937);
+  background: var(--e-tarjeta, #ffffff);
+  border: 1px solid var(--e-borde, #6b7280);
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  box-sizing: border-box;
+}
+
+button[data-pestana][aria-selected="true"] {
+  font-weight: 800;
+  color: var(--e-texto, #1f2937);
+  background: var(--e-tarjeta, #ffffff);
+  border: 2px solid var(--e-borde, #6b7280);
+  border-bottom: 3px solid var(--e-texto, #1f2937);
+}
+
+button[data-pestana]:hover {
+  color: var(--e-texto, #1f2937);
+  border-color: var(--e-texto, #1f2937);
+}
+
+/* Paneles de candidatos */
+[data-zona="candidatos-guardados"],
+[data-zona="candidatos-nuevos"] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Tira de candidatos guardados: desplazamiento horizontal INTERNO */
+[data-zona="elegir-guardado"] {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  gap: 10px;
+  padding: 6px 2px 10px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Botón individual de guardado en la tira */
+button[data-guardado] {
+  min-width: 80px;
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 2px solid var(--e-borde, #6b7280);
+  border-radius: 10px;
+  background: var(--e-tarjeta, #ffffff);
+  color: var(--e-texto, #1f2937);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  box-sizing: border-box;
+}
+
+button[data-guardado][aria-checked="true"] {
+  border-color: var(--e-boton, #991b1b);
+  background: var(--e-cinta, #fef3c7);
+  color: var(--e-cinta-texto, #78350f);
+  box-shadow: 0 0 0 1px var(--e-boton, #991b1b);
+}
+
+/* Respaldo de miniatura en tira y puesto */
+.quien-juega-respaldo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--e-borde, #6b7280);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+/* Carta grande y resumen */
+[data-zona="carta-grande"] {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+[data-zona="resumen"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Botón Añadir a la partida */
+button[data-accion="anadir-guardado"] {
+  min-height: 44px;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 8px;
+  border: none;
+  background: var(--e-boton, #991b1b);
+  color: var(--e-boton-texto, #ffffff);
+  cursor: pointer;
+  touch-action: manipulation;
+  align-self: flex-start;
+  transition: opacity 0.15s ease;
+}
+
+button[data-accion="anadir-guardado"]:disabled,
+button[data-accion="anadir-guardado"][disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Motivo visible de rechazo para guardado */
+[data-motivo="guardado"] {
+  margin: -8px 0 0;
+  font-size: 13px;
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+/* Mensaje vacío para guardados */
+[data-vacio="guardados"] {
+  font-size: 15px;
+  color: var(--e-suave, #4b5563);
+  background: var(--e-tarjeta, #ffffff);
+  border: 1px dashed var(--e-borde, #6b7280);
+  border-radius: 10px;
+  padding: 24px;
+  text-align: center;
+  margin: 8px 0;
+}
+
+/* Interruptor de práctica */
+button[data-campo="practica"] {
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--e-borde, #6b7280);
+  background: var(--e-tarjeta, #ffffff);
+  color: var(--e-texto, #1f2937);
+  cursor: pointer;
+  touch-action: manipulation;
+  margin-top: 10px;
+  text-align: left;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+button[data-campo="practica"][aria-checked="true"] {
+  border-color: var(--e-boton, #991b1b);
+  background: #fef2f2;
+}
+
+@media (prefers-color-scheme: dark) {
+  button[data-campo="practica"][aria-checked="true"] {
+    background: #450a0a;
+    border-color: #dc2626;
+  }
+}
+[data-tema="oscuro"] button[data-campo="practica"][aria-checked="true"] {
+  background: #450a0a;
+  border-color: #dc2626;
+}
+
+.practica-rotulo {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.practica-aviso {
+  font-size: 12px;
+  color: var(--e-suave, #4b5563);
+}
+
+/* Pastilla práctica en cabecera de partida */
+[data-zona="pastilla-practica"] {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  margin-left: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-zona="pastilla-practica"] {
+    background: #78350f;
+    color: #fde68a;
+    border-color: #d97706;
+  }
+}
+[data-tema="oscuro"] [data-zona="pastilla-practica"] {
+  background: #78350f;
+  color: #fde68a;
+  border-color: #d97706;
+}
+
+/* Recompensa de fin en práctica */
+[data-zona="recompensa"][data-practica="si"] {
+  background: var(--e-tarjeta, #ffffff);
+  border: 1px dashed var(--e-borde, #6b7280);
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--e-suave, #4b5563);
+}
+
+/* Foco visible accesible */
+button:focus-visible,
+[tabindex="0"]:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--e-enlace, #1d4ed8) !important;
+  outline-offset: 2px !important;
+}
+
+/* Adaptación a pantallas estrechas (375px) sin scroll horizontal de la página */
+@media (max-width: 600px) {
+  [data-zona="quien-juega"] {
+    padding: 0;
+  }
+  [data-zona="mesa-jugadores"] [data-zona="orden-mesa"] {
+    padding: 8px;
+  }
+  button[data-guardado] {
+    min-width: 72px;
+    padding: 6px 8px;
+  }
+}
+
+/* Motivo por el que «Añadir a la partida» está desactivado: legible en tema claro y oscuro */
+@media (prefers-color-scheme: dark) {
+  [data-motivo="guardado"] { color: #fca5a5; }
+}
+[data-tema="oscuro"] [data-motivo="guardado"] { color: #fca5a5; }
+[data-tema="claro"] [data-motivo="guardado"] { color: #b91c1c; }
+
+/* El selector de archivo oculto no debe ensanchar la página en el móvil (con 27 px de ancho propio se salía 10 px por la derecha) */
+[data-jugar="raiz"] input.sr-only[type="file"] {
+  left: 0;
+  top: 0;
+  width: 1px;
+  max-width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

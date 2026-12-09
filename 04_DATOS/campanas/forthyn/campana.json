@@ -1,0 +1,150 @@
+{
+ "formato": "deshero_campana_app",
+ "version": 1,
+ "id": "forthyn",
+ "titulo": "Las sombras de Forthyn",
+ "grupo": "propia",
+ "descripcion": "En la baronía de Forthyn, dos compañías de élite fueron vendidas a los Uthuk Y'llan: los Alguaciles de la Ciudadela, a los que pertenecía Brynn, y la banda de guardabosques de Galaden. Las dos emboscadas llevaban la misma firma, aunque nadie lo sabe todavía.",
+ "relato": "En la baronía de Forthyn, dos compañías de élite fueron vendidas a los Uthuk Y'llan: los Alguaciles de la Ciudadela, a los que pertenecía Brynn, y la banda de guardabosques de Galaden. Las dos emboscadas llevaban la misma firma, aunque nadie lo sabe todavía. Ahora la tía de Brynn la llama a casa como heredera de la baronía y, mientras la Hueste de Waiqar se alza en los bosques y las legiones de los Señores de los Dragones esperan en la frontera, cinco aventureros siguen un hilo de pistas que conduce hasta el corazón del propio castillo. Cada misión da protagonismo a uno de ellos y a una herida de su pasado; cada misión deja una pista más clara sobre quién traicionó a Forthyn.",
+ "epilogo": "El Consejo de los Barones se levanta en pie cuando el Canciller cae. Cuatro pistas, cuatro piezas de un mismo rompecabezas: el lacre de la cancillería, el cifrado de las rutas, los pagos firmados con iniciales y el testimonio de un alguacil que no quiso morir sin hablar. La tía de Brynn, con la voz rota por la traición de su consejero de confianza, nombra heredera de la baronía a su sobrina delante de todos. Los barones que sobrevivieron al combate firman su apoyo; cada barón caído deja un asiento vacío y una promesa por cumplir. Brynn ya no es una superviviente que huye de su pasado: es la señora de Forthyn. Pero los Uthuk Y'llan y la Hueste de Waiqar siguen ahí fuera, y la baronía va a necesitar a todos sus héroes.",
+ "villano": "centurion_hibrido_de_dragon",
+ "heroes_sugeridos": [
+  "brynn",
+  "galaden",
+  "kehli",
+  "syrus",
+  "vaerix",
+  "chance"
+ ],
+ "dificultad": "media",
+ "misiones": [
+  {
+   "orden": 1,
+   "paquete": "mision_01.json",
+   "paquete_id": "forthyn_las_sombras_mision_01",
+   "titulo": "El campamento de los Alguaciles",
+   "rol": "presentacion",
+   "tipo": "jefe",
+   "lugar": "",
+   "resumen": "Una carta lacrada de la tía de Brynn la ha traído de vuelta a Forthyn: el campamento donde sus compañeros, los Alguaciles de la Ciudadela, fueron aniquilados durante un entrenamiento sigue en manos de los Uthuk Y'llan...",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 360,
+    "objetos": [],
+    "arrastra": [
+     "pista_1"
+    ]
+   }
+  },
+  {
+   "orden": 2,
+   "paquete": "mision_02.json",
+   "paquete_id": "forthyn_las_sombras_mision_02",
+   "titulo": "El bosque del silencio",
+   "rol": "lugarteniente",
+   "tipo": "jefe",
+   "lugar": "",
+   "resumen": "Galaden guía al grupo hasta el último campamento de su banda de guardabosques, ahora tomado por no muertos de la Hueste de Waiqar. Los pájaros no cantan y el aire huele a tierra removida.",
+   "arrastra_de": [
+    "pista_1"
+   ],
+   "recompensa": {
+    "oro": 360,
+    "objetos": [
+     "pista_1"
+    ],
+    "arrastra": [
+     "pista_1",
+     "pista_2"
+    ]
+   }
+  },
+  {
+   "orden": 3,
+   "paquete": "mision_03.json",
+   "paquete_id": "forthyn_las_sombras_mision_03",
+   "titulo": "La forja bajo la colina",
+   "rol": "giro",
+   "tipo": "jefe",
+   "lugar": "",
+   "resumen": "Una vieja forja que compartían el Gremio de Herreros y la Liga de Alquimistas esconde lo necesario para fabricar el arma que hará falta contra los comandantes de los dragones.",
+   "arrastra_de": [
+    "pista_1",
+    "pista_2"
+   ],
+   "recompensa": {
+    "oro": 450,
+    "objetos": [
+     "pista_1",
+     "pista_2"
+    ],
+    "arrastra": [
+     "pista_1",
+     "pista_2",
+     "pista_3",
+     "arma_forjada"
+    ]
+   }
+  },
+  {
+   "orden": 4,
+   "paquete": "mision_04.json",
+   "paquete_id": "forthyn_las_sombras_mision_04",
+   "titulo": "La cripta de Indris",
+   "rol": "lugarteniente",
+   "tipo": "jefe",
+   "lugar": "",
+   "resumen": "Syrus y su fénix Indris descienden por una escalera de piedra a una cripta en llamas para reanimar, un instante, a un testigo clave: un alguacil que sobrevivió a la emboscada, escapó herido y murió después.",
+   "arrastra_de": [
+    "pista_1",
+    "pista_2",
+    "pista_3",
+    "arma_forjada"
+   ],
+   "recompensa": {
+    "oro": 480,
+    "objetos": [
+     "pista_1",
+     "pista_2",
+     "pista_3",
+     "arma_forjada"
+    ],
+    "arrastra": [
+     "pista_1",
+     "pista_2",
+     "pista_3",
+     "pista_4",
+     "arma_forjada"
+    ]
+   }
+  },
+  {
+   "orden": 5,
+   "paquete": "mision_05.json",
+   "paquete_id": "forthyn_las_sombras_mision_05",
+   "titulo": "El castillo de Forthyn",
+   "rol": "climax",
+   "tipo": "jefe",
+   "lugar": "",
+   "resumen": "Final en el castillo de Forthyn, durante el Consejo de los Barones. El Canciller intenta cerrar un pacto con un centurión híbrido de dragón mientras los barones, la tía de Brynn y los héroes están en la misma sala.",
+   "arrastra_de": [
+    "pista_1",
+    "pista_2",
+    "pista_3",
+    "pista_4",
+    "arma_forjada"
+   ],
+   "recompensa": {
+    "oro": 720,
+    "objetos": [
+     "pista_1",
+     "pista_2",
+     "pista_3",
+     "pista_4",
+     "arma_forjada"
+    ],
+    "arrastra": []
+   }
+  }
+ ]
+}

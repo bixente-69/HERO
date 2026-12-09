@@ -1,0 +1,1177 @@
+{
+  "formato": "deshero_mision",
+  "version": 1,
+  "sistema": "deshero",
+  "id": "mision_01",
+  "titulo": "La Prueba",
+  "orden": 1,
+  "de": 1,
+  "campana_id": "adaptacion_hq_m01_la_prueba",
+  "peticion": {
+    "tipo": "jefe",
+    "heroes": [
+      "brynn",
+      "galaden",
+      "kehli",
+      "syrus"
+    ],
+    "dificultad": "dificil",
+    "tema": "mixto",
+    "semilla": 151445,
+    "jefe": "verag",
+    "protagonista": "brynn",
+    "arrastra": [],
+    "tema_inline": {
+      "nombre": "Adaptacion hq_m01_la_prueba",
+      "enemigos": [
+        "orco",
+        "momia",
+        "gargola"
+      ],
+      "jefes": [
+        "verag"
+      ],
+      "pnj": [
+        "sir_ragnar"
+      ],
+      "muebles": [
+        "estante_armas",
+        "cofre",
+        "oro",
+        "mesa",
+        "biblioteca",
+        "chimenea",
+        "alacena",
+        "tumba"
+      ],
+      "trampas": [
+        "foso",
+        "lanza",
+        "bloque"
+      ],
+      "alias_narrativo": {}
+    },
+    "composicion": {
+      "nota": "Composicion leida a ojo del mapa de la pagina 4 del Libro de Misiones original (14/10/2026) y de las notas A-E de la pagina 5.",
+      "trampas": {
+        "min": 0,
+        "max": 0
+      },
+      "presupuesto": "libre",
+      "jefe_ficha": "figura_base",
+      "enemigos": [
+        {
+          "id": "goblin",
+          "cantidad": 5
+        },
+        {
+          "id": "orco",
+          "cantidad": 6
+        },
+        {
+          "id": "abominacion",
+          "cantidad": 1
+        },
+        {
+          "id": "esqueleto",
+          "cantidad": 4
+        },
+        {
+          "id": "zombi",
+          "cantidad": 2
+        },
+        {
+          "id": "momia",
+          "cantidad": 1
+        },
+        {
+          "id": "momia_fellmarg",
+          "cantidad": 1,
+          "donde": "con_mueble:tumba"
+        },
+        {
+          "id": "guerrero_terror",
+          "cantidad": 3
+        }
+      ],
+      "muebles": [
+        "estante_armas",
+        "tumba"
+      ],
+      "cofres": [
+        {
+          "oro": 0
+        },
+        {
+          "oro": 84
+        },
+        {
+          "oro": 120
+        }
+      ],
+      "recompensa_oro": 0,
+      "monstruo_errante": "orco",
+      "fichas": {
+        "momia_fellmarg": {
+          "base": "momia",
+          "ajustes": {
+            "ataque": 4
+          },
+          "origen": "Libro de Misiones original, mision 1, nota C: tira 4 dados de ataque en lugar de 3"
+        }
+      },
+      "zonas_extra": [
+        {
+          "clave": "estante_inservible",
+          "clase": "mueble",
+          "mueble": "estante_armas",
+          "contenido": {
+            "nota": "armas astilladas, oxidadas y rotas: sin valor"
+          }
+        }
+      ],
+      "sin_carta": [
+        "estante_armas"
+      ]
+    },
+    "mapa": "distribuido",
+    "estilo": "oficial"
+  },
+  "quest": {
+    "id": "mision_01",
+    "title": "",
+    "rock": [
+      "B2:E2",
+      "B3:E3",
+      "B4:E4",
+      "R2:U2",
+      "R3:U3",
+      "R4:U4",
+      "R5:U5",
+      "B5:E5",
+      "B6:E6",
+      "B7:E7",
+      "B8:E8",
+      "B9:E9",
+      "V6:Y6",
+      "V7:Y7",
+      "V8:Y8",
+      "V9:Y9",
+      "F11:G11",
+      "F12:G12",
+      "F13:G13",
+      "H11:I11",
+      "H12:I12",
+      "H13:I13",
+      "R11:U11",
+      "R12:U12",
+      "R13:U13",
+      "S14:U14",
+      "J14:L14",
+      "J15:L15",
+      "J16:L16",
+      "J17:L17",
+      "J18:L18",
+      "B15:E15",
+      "B16:E16",
+      "B17:E17",
+      "B18:E18",
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "E1",
+      "A2",
+      "M2",
+      "A3",
+      "M3",
+      "A4",
+      "M4",
+      "A5",
+      "M5",
+      "A6",
+      "M6",
+      "A7",
+      "A8",
+      "A9",
+      "A10",
+      "A11",
+      "J11",
+      "A12",
+      "J12",
+      "A13",
+      "J13",
+      "K13",
+      "L13",
+      "M13",
+      "A14",
+      "M14",
+      "A15",
+      "M15",
+      "A16",
+      "M16",
+      "A17",
+      "M17",
+      "A18",
+      "M18",
+      "A19",
+      "B19",
+      "C19",
+      "D19",
+      "E19",
+      "F19"
+    ],
+    "doors": [
+      {
+        "at": "V2",
+        "edge": "N",
+        "type": "open"
+      },
+      {
+        "at": "L8",
+        "edge": "N",
+        "type": "open"
+      },
+      {
+        "at": "Y12",
+        "edge": "E",
+        "type": "open"
+      },
+      {
+        "at": "Y16",
+        "edge": "E",
+        "type": "open"
+      },
+      {
+        "at": "F2",
+        "edge": "N",
+        "type": "open"
+      },
+      {
+        "at": "I7",
+        "edge": "E",
+        "type": "open"
+      },
+      {
+        "at": "B11",
+        "edge": "N",
+        "type": "closed"
+      },
+      {
+        "at": "L2",
+        "edge": "N",
+        "type": "open"
+      },
+      {
+        "at": "T18",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "P18",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "G18",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "O2",
+        "edge": "W",
+        "type": "open"
+      },
+      {
+        "at": "T9",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "I4",
+        "edge": "S",
+        "type": "open"
+      },
+      {
+        "at": "J5",
+        "edge": "W",
+        "type": "open"
+      },
+      {
+        "at": "R17",
+        "edge": "E",
+        "type": "open"
+      }
+    ],
+    "stairs": {
+      "at": "X2",
+      "w": 2,
+      "h": 2
+    },
+    "furniture": [
+      {
+        "kind": "estante_armas",
+        "at": "Q2",
+        "w": 1,
+        "h": 3
+      },
+      {
+        "kind": "tumba",
+        "at": "K10",
+        "w": 3,
+        "h": 2
+      },
+      {
+        "kind": "cofre",
+        "at": "U16",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "kind": "cofre",
+        "at": "R6",
+        "w": 1,
+        "h": 1
+      },
+      {
+        "kind": "cofre",
+        "at": "G4",
+        "w": 1,
+        "h": 1
+      }
+    ],
+    "traps": [],
+    "blocked": [],
+    "double_blocked": [],
+    "monsters": [
+      {
+        "kind": "verag",
+        "at": "E14"
+      },
+      {
+        "kind": "orco",
+        "at": "R14"
+      },
+      {
+        "kind": "orco",
+        "at": "O15"
+      },
+      {
+        "kind": "guerrero_terror",
+        "at": "Q16"
+      },
+      {
+        "kind": "orco",
+        "at": "Q6"
+      },
+      {
+        "kind": "esqueleto",
+        "at": "P4"
+      },
+      {
+        "kind": "goblin",
+        "at": "P12"
+      },
+      {
+        "kind": "orco",
+        "at": "K12"
+      },
+      {
+        "kind": "zombi",
+        "at": "P8"
+      },
+      {
+        "kind": "momia_fellmarg",
+        "at": "N10"
+      },
+      {
+        "kind": "orco",
+        "at": "J6"
+      },
+      {
+        "kind": "esqueleto",
+        "at": "J3"
+      },
+      {
+        "kind": "goblin",
+        "at": "F5"
+      },
+      {
+        "kind": "abominacion",
+        "at": "G9"
+      },
+      {
+        "kind": "momia",
+        "at": "I9"
+      },
+      {
+        "kind": "goblin",
+        "at": "U6"
+      },
+      {
+        "kind": "esqueleto",
+        "at": "R8"
+      },
+      {
+        "kind": "guerrero_terror",
+        "at": "U8"
+      },
+      {
+        "kind": "goblin",
+        "at": "I14"
+      },
+      {
+        "kind": "orco",
+        "at": "F15"
+      },
+      {
+        "kind": "zombi",
+        "at": "I17"
+      },
+      {
+        "kind": "goblin",
+        "at": "V18"
+      },
+      {
+        "kind": "esqueleto",
+        "at": "V15"
+      },
+      {
+        "kind": "guerrero_terror",
+        "at": "Y18"
+      }
+    ],
+    "markers": [
+      {
+        "letter": "A",
+        "at": "U6"
+      },
+      {
+        "letter": "B",
+        "at": "Q2"
+      },
+      {
+        "letter": "C",
+        "at": "R6"
+      },
+      {
+        "letter": "D",
+        "at": "Q6"
+      },
+      {
+        "letter": "E",
+        "at": "U16"
+      },
+      {
+        "letter": "F",
+        "at": "J6"
+      },
+      {
+        "letter": "G",
+        "at": "P12"
+      },
+      {
+        "letter": "H",
+        "at": "R14"
+      },
+      {
+        "letter": "I",
+        "at": "V18"
+      },
+      {
+        "letter": "J",
+        "at": "G4"
+      },
+      {
+        "letter": "K",
+        "at": "F5"
+      },
+      {
+        "letter": "L",
+        "at": "I14"
+      },
+      {
+        "letter": "M",
+        "at": "E14"
+      }
+    ],
+    "texts": []
+  },
+  "plan": {
+    "objetivo": {
+      "tipo": "matar_jefe",
+      "donde": "E14",
+      "descripcion": "Encontrar y derrotar a Verag."
+    },
+    "salas": [
+      {
+        "id": "S2",
+        "rol": "mobiliario",
+        "puertas": [
+          "F2",
+          "I4"
+        ]
+      },
+      {
+        "id": "S3",
+        "rol": "combate",
+        "puertas": [
+          "L2",
+          "J5"
+        ]
+      },
+      {
+        "id": "S4",
+        "rol": "combate",
+        "puertas": [
+          "O2"
+        ]
+      },
+      {
+        "id": "S6",
+        "rol": "inicio",
+        "puertas": [
+          "V2"
+        ]
+      },
+      {
+        "id": "S8",
+        "rol": "combate",
+        "puertas": [
+          "I7",
+          "I4",
+          "J5"
+        ]
+      },
+      {
+        "id": "S9",
+        "rol": "combate",
+        "puertas": [
+          "T9"
+        ]
+      },
+      {
+        "id": "S11",
+        "rol": "combate",
+        "puertas": [
+          "L8"
+        ]
+      },
+      {
+        "id": "S12",
+        "rol": "jefe",
+        "puertas": [
+          "B11"
+        ]
+      },
+      {
+        "id": "S16",
+        "rol": "vacia",
+        "puertas": [
+          "Y12"
+        ]
+      },
+      {
+        "id": "S17",
+        "rol": "combate",
+        "puertas": [
+          "G18"
+        ]
+      },
+      {
+        "id": "S19",
+        "rol": "combate",
+        "puertas": [
+          "P18",
+          "R17"
+        ]
+      },
+      {
+        "id": "S21",
+        "rol": "especial",
+        "puertas": [
+          "T18",
+          "R17"
+        ]
+      },
+      {
+        "id": "S22",
+        "rol": "combate",
+        "puertas": [
+          "Y16"
+        ]
+      }
+    ],
+    "zonas": [
+      {
+        "at": "U6",
+        "sala": "S9",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "goblin",
+            "esqueleto",
+            "guerrero_terror"
+          ]
+        },
+        "letra": "A"
+      },
+      {
+        "at": "Q2",
+        "sala": "S4",
+        "clase": "mueble",
+        "contenido": {
+          "nota": "armas astilladas, oxidadas y rotas: sin valor",
+          "clave": "estante_inservible",
+          "mueble": "estante_armas",
+          "mueble_at": "Q2"
+        },
+        "letra": "B"
+      },
+      {
+        "at": "R6",
+        "sala": "S9",
+        "clase": "tesoro",
+        "contenido": {
+          "oro": 84,
+          "trampa": false
+        },
+        "letra": "C"
+      },
+      {
+        "at": "Q6",
+        "sala": "S4",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "orco",
+            "esqueleto"
+          ]
+        },
+        "letra": "D"
+      },
+      {
+        "at": "U16",
+        "sala": "S21",
+        "clase": "tesoro",
+        "contenido": {
+          "oro": 0,
+          "trampa": false
+        },
+        "letra": "E"
+      },
+      {
+        "at": "J6",
+        "sala": "S3",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "orco",
+            "esqueleto"
+          ]
+        },
+        "letra": "F"
+      },
+      {
+        "at": "P12",
+        "sala": "S11",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "goblin",
+            "orco",
+            "zombi",
+            "momia_fellmarg"
+          ]
+        },
+        "letra": "G"
+      },
+      {
+        "at": "R14",
+        "sala": "S19",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "orco",
+            "orco",
+            "guerrero_terror"
+          ]
+        },
+        "letra": "H"
+      },
+      {
+        "at": "V18",
+        "sala": "S22",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "goblin",
+            "esqueleto",
+            "guerrero_terror"
+          ]
+        },
+        "letra": "I"
+      },
+      {
+        "at": "G4",
+        "sala": "S2",
+        "clase": "tesoro",
+        "contenido": {
+          "oro": 120,
+          "trampa": false
+        },
+        "letra": "J"
+      },
+      {
+        "at": "F5",
+        "sala": "S8",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "goblin",
+            "abominacion",
+            "momia"
+          ]
+        },
+        "letra": "K"
+      },
+      {
+        "at": "I14",
+        "sala": "S17",
+        "clase": "enemigos",
+        "contenido": {
+          "ids": [
+            "goblin",
+            "orco",
+            "zombi"
+          ]
+        },
+        "letra": "L"
+      },
+      {
+        "at": "E14",
+        "sala": "S12",
+        "clase": "jefe",
+        "contenido": {
+          "id": "verag"
+        },
+        "letra": "M"
+      }
+    ],
+    "enemigos": [
+      {
+        "id": "abominacion",
+        "cantidad": 1,
+        "coste_unidad": 7,
+        "stats": {
+          "movimiento": 6,
+          "ataque": 3,
+          "defensa": 3,
+          "cuerpo": 2,
+          "mente": 3
+        },
+        "zonas": [
+          "K"
+        ]
+      },
+      {
+        "id": "esqueleto",
+        "cantidad": 4,
+        "coste_unidad": 5,
+        "stats": {
+          "movimiento": 6,
+          "ataque": 2,
+          "defensa": 2,
+          "cuerpo": 1,
+          "mente": 0
+        },
+        "zonas": [
+          "A",
+          "D",
+          "F",
+          "I"
+        ]
+      },
+      {
+        "id": "goblin",
+        "cantidad": 5,
+        "coste_unidad": 4,
+        "stats": {
+          "movimiento": 10,
+          "ataque": 2,
+          "defensa": 1,
+          "cuerpo": 1,
+          "mente": 1
+        },
+        "zonas": [
+          "A",
+          "G",
+          "I",
+          "K",
+          "L"
+        ]
+      },
+      {
+        "id": "guerrero_terror",
+        "cantidad": 3,
+        "coste_unidad": 8,
+        "stats": {
+          "movimiento": 7,
+          "ataque": 4,
+          "defensa": 4,
+          "cuerpo": 3,
+          "mente": 3
+        },
+        "zonas": [
+          "A",
+          "H",
+          "I"
+        ]
+      },
+      {
+        "id": "momia",
+        "cantidad": 1,
+        "coste_unidad": 8,
+        "stats": {
+          "movimiento": 4,
+          "ataque": 3,
+          "defensa": 4,
+          "cuerpo": 2,
+          "mente": 0
+        },
+        "zonas": [
+          "K"
+        ]
+      },
+      {
+        "id": "momia_fellmarg",
+        "cantidad": 1,
+        "coste_unidad": 9,
+        "stats": {
+          "movimiento": 4,
+          "ataque": 4,
+          "defensa": 4,
+          "cuerpo": 1,
+          "mente": 0
+        },
+        "zonas": [
+          "G"
+        ]
+      },
+      {
+        "id": "orco",
+        "cantidad": 6,
+        "coste_unidad": 6,
+        "stats": {
+          "movimiento": 8,
+          "ataque": 3,
+          "defensa": 2,
+          "cuerpo": 1,
+          "mente": 2
+        },
+        "zonas": [
+          "D",
+          "F",
+          "G",
+          "H",
+          "L"
+        ]
+      },
+      {
+        "id": "zombi",
+        "cantidad": 2,
+        "coste_unidad": 6,
+        "stats": {
+          "movimiento": 5,
+          "ataque": 2,
+          "defensa": 3,
+          "cuerpo": 1,
+          "mente": 0
+        },
+        "zonas": [
+          "G",
+          "L"
+        ]
+      }
+    ],
+    "presupuesto": {
+      "limite": 209,
+      "usado": 136,
+      "formula": "ver datos/distribucion.json y datos/presupuesto.json",
+      "progreso": 0,
+      "limite_base": 209,
+      "objetivo_monstruos": 31,
+      "coste_medio_reserva": 6.727273,
+      "coste_max_unidad": 7,
+      "modo": "libre",
+      "excedido": false
+    },
+    "inicio": {
+      "modo": "escalera",
+      "at": "X2"
+    },
+    "pnj": null,
+    "jefe": {
+      "id": "verag",
+      "figura": "gargola",
+      "at": "E14",
+      "stats": {
+        "movimiento": 6,
+        "ataque": 4,
+        "defensa": 5,
+        "cuerpo": 1,
+        "mente": 4
+      },
+      "stats_origen": "figura_base"
+    },
+    "monstruo_errante": {
+      "id": "orco"
+    },
+    "puertas_secretas": [],
+    "recompensa": {
+      "oro": 0,
+      "objetos": [],
+      "arrastra": []
+    },
+    "examinar_mueble": [
+      {
+        "mueble": "estante_armas",
+        "at": "Q2",
+        "carta": null
+      },
+      {
+        "mueble": "tumba",
+        "at": "K10",
+        "carta": "carta_mob_tumba_2"
+      }
+    ],
+    "leyenda": {
+      "heroe": "brynn",
+      "habilidad": "Hoja del Destino",
+      "momento": "A"
+    },
+    "mecanicas_tags": [
+      "jefe_final"
+    ],
+    "patrones": [
+      "cripta_m10_la_cripta_de_la_oscuridad_perpetua",
+      "despertar_m10_el_poder_de_la_sincroforma",
+      "forthyn_m5_el_consejo_de_los_barones",
+      "horda_m09_la_fortaleza_del_senor_de_los_ogros",
+      "horror_m09_el_corazon_de_hielo"
+    ],
+    "topologia": {
+      "rocas_pasillo": [
+        "A1",
+        "B1",
+        "C1",
+        "D1",
+        "E1",
+        "A2",
+        "M2",
+        "A3",
+        "M3",
+        "A4",
+        "M4",
+        "A5",
+        "M5",
+        "A6",
+        "M6",
+        "A7",
+        "A8",
+        "A9",
+        "A10",
+        "A11",
+        "J11",
+        "A12",
+        "J12",
+        "A13",
+        "J13",
+        "K13",
+        "L13",
+        "M13",
+        "A14",
+        "M14",
+        "A15",
+        "M15",
+        "A16",
+        "M16",
+        "A17",
+        "M17",
+        "A18",
+        "M18",
+        "A19",
+        "B19",
+        "C19",
+        "D19",
+        "E19",
+        "F19"
+      ],
+      "rocas_rodeo": [],
+      "zonas_selladas": [
+        [
+          "A1",
+          "B1",
+          "C1",
+          "D1",
+          "E1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8",
+          "A9",
+          "A10",
+          "A11",
+          "A12",
+          "A13",
+          "A14",
+          "A15",
+          "A16",
+          "A17",
+          "A18",
+          "A19",
+          "B19",
+          "C19",
+          "D19",
+          "E19",
+          "F19"
+        ],
+        [
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6"
+        ],
+        [
+          "J11",
+          "J12",
+          "J13",
+          "K13",
+          "L13",
+          "M13",
+          "M14",
+          "M15",
+          "M16",
+          "M17",
+          "M18"
+        ]
+      ],
+      "sellado_pct": 29.73,
+      "salas_puente": [],
+      "puertas_repetidas_excepcion": 0,
+      "puertas_entre_salas": 3,
+      "rodeo": 1.0
+    },
+    "distribucion": {
+      "salas": {
+        "min": 9,
+        "max": 13
+      },
+      "contiguas": 2,
+      "rocas_max": 2,
+      "desvio_min": 1.1,
+      "densidad_puertas": 0.4,
+      "patrullas": {
+        "min": 2,
+        "max": 4
+      },
+      "trampas_pasillo": {
+        "min": 1,
+        "max": 2
+      },
+      "muebles_extra": 3,
+      "sellado_pasillo": {
+        "pct_min": 1.621621,
+        "pct_max": 62.162162
+      },
+      "monstruos": {
+        "por_4_heroes": 28,
+        "variacion_pct": 15
+      },
+      "puertas_secretas": {
+        "pct_min": 0.0,
+        "pct_max": 25.0
+      },
+      "reparto_enemigos": {
+        "concentracion": 0.2
+      },
+      "estilo": "oficial",
+      "roles": {
+        "vacia": 0.1,
+        "mobiliario": 0.1,
+        "especial": 0.1
+      },
+      "ocupacion_max_sala": 0.35,
+      "salas_usadas": 13,
+      "puertas_secretas_pct_sorteado": 5.414246,
+      "sellado_objetivo_pct": 46.98,
+      "sellado_alcanzado_pct": 29.73
+    },
+    "jefes_extra": [],
+    "peligros": [],
+    "composicion_no_colocada": []
+  },
+  "texto": {
+    "historia": null,
+    "pergamino": null,
+    "notas": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "D": null,
+      "E": null,
+      "F": null,
+      "G": null,
+      "H": null,
+      "I": null,
+      "J": null,
+      "K": null,
+      "L": null,
+      "M": null
+    },
+    "reglas_especiales": null,
+    "cierre": null
+  },
+  "avisos": [
+    "mueble sin existencias ignorado: oro",
+    "ficha de jefe = la de su figura base (gargola): el libro no le da ficha propia: verag",
+    "mueble estante_armas: colocacion no declarada; se infiere 'pared'",
+    "mueble tumba: colocacion no declarada; se infiere 'centro'",
+    "mueble cofre: colocacion no declarada; se infiere 'centro'",
+    "mueble cofre: colocacion no declarada; se infiere 'centro'",
+    "mueble cofre: colocacion no declarada; se infiere 'centro'"
+  ],
+  "procedencia": {
+    "catalogos": {
+      "enemigos": 7,
+      "equipo": 4,
+      "hechizos": 5,
+      "historias": 3,
+      "mobiliario_tesoros_elementos": 9,
+      "personajes": 6,
+      "trampas": 5
+    },
+    "generado": "2026-11-07",
+    "motor": 2
+  },
+  "adaptacion": {
+    "historia_id": "hq_m01_la_prueba",
+    "mision_id": "hq_m01_la_prueba",
+    "resumen": "Mentor guía a los aventureros a las catacumbas donde yace la tumba de Fellmarg para completar su adiestramiento inicial. La partida debe explorar los pasadizos y enfrentarse al poderoso guardián momia que custodia la cripta. Tras colaborar estrechamente para sobrevivir a las hostilidades, acaban con la gárgola Verag.",
+    "objetivo": "Eliminar a la gárgola Verag en las catacumbas.",
+    "jefe": "Verag (gárgola despiadada oculta en la tumba)",
+    "tono": "exploracion inicial, prueba de fuego",
+    "recompensa": "204 monedas de oro repartidas en los cofres.",
+    "monstruo_errante": "Orco",
+    "mecanicas_especiales": [
+      {
+        "nombre": "Prueba sin trampas",
+        "descripcion": "ausente de trampas y puertas secretas; requiere coordinación estrecha por su elevada dificultad."
+      }
+    ]
+  }
+}

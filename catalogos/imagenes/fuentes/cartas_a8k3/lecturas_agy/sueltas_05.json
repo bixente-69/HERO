@@ -1,0 +1,122 @@
+{
+  "hoja": "sueltas_05.jpg",
+  "cartas": [
+    {
+      "recorte": "carta_monje_f",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Monje",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 3, "cuerpo": 6, "mente": 4},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Cuando ataca sin arma, tira un Dado de Ataque adicional.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_monje_f_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Monje",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres la Monje, estudiante de Técnicas de combate sin armas.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_monje_m",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Monje",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 3, "cuerpo": 6, "mente": 4},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Cuando ataca sin arma, tira un Dado de Ataque adicional.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_monje_m_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Monje",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres el Monje, estudiante de Técnicas de combate sin armas.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_picara",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Pícara",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 2, "cuerpo": 5, "mente": 4},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Daga",
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_picaro",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Pícaro",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 2, "cuerpo": 5, "mente": 4},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Daga",
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_syrus_anverso",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Syrus",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 2, "cuerpo": 4, "mente": 6},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Daga",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_syrus_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Syrus",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "SYRUX Indahlu, un estudiante de magia ambicioso y dedicado.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_vaerix_anverso",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Vaerix",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 3, "cuerpo": 7, "mente": 4},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Baston",
+      "armadura_inicial": "Cota de Malla",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    }
+  ]
+}

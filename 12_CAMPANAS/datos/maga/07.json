@@ -1,0 +1,326 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 7,
+  "ficha": "maga_07",
+  "historia_id": "maga_m07_el_pantano_de_gliness",
+  "titulo": "El Pantano de Gliness",
+  "lugar": "Pantano de Gliness (Nivel 1)",
+  "rol": "introduccion",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Explora el primer nivel subterráneo de la fortaleza de Sinestra, busca la Esfera Celestial y alcanza la escalera de caracol descendente (J5:K6).",
+    "donde": "J5"
+  },
+  "transporte": null,
+  "fin_al_cumplir": true,
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "T3",
+        "kind": "hombre_lobo"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "R4",
+        "kind": "hombre_lobo"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "H15",
+        "kind": "hombre_lobo"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "H16",
+        "kind": "hombre_lobo"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "Z18",
+        "kind": "hombre_lobo"
+      }
+    }
+  ],
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "F11"
+  },
+  "salida": null,
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "hombre_lobo",
+  "dificultad": "dificil",
+  "imagenes": {
+    "entrada": "escena.maga.m07",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Los héroes se internan en las brumas del Pantano de Gliness y descienden al primer nivel del castillo de Sinestra. Entre sus pasadizos húmedos acechan feroces Hombres Lobo capaces de contagiar la licantropía con sus garras.",
+    "pergamino": "Ha llegado el momento de asaltar el bastión de Sinestra en las ciénagas del Pantano de Gliness. Nuestros exploradores confirman que el acceso al Reino del Reflejo yace en la mazmorra más profunda. Desde esta escalera de caracol de entrada, abriros paso por el nivel superior y localizad otra escalera de caracol que descienda hacia abajo. La vida de la Princesa Millandriel depende de vuestro arrojo.",
+    "notas": {
+      "A": "Escalera de caracol de partida de los cuatro héroes.",
+      "B": "Cofre con trampa de gas venenoso: si se busca antes de desactivarla, cada héroe presente en la sala pierde 1 Punto Corporal. Contiene 650 monedas de oro para repartir.",
+      "C": "En el estante de armas esperan un Conjunto de Herramientas y la Llave de Cobre.",
+      "D": "Este rastrillo exige la Llave de Cobre de la sala C. El cofre oculta dos Pociones Curativas (4 Puntos Corporales cada una).",
+      "E": "En esta estancia se hallan dos frascos curativos contra la maldición licántropa.",
+      "F": "Dos trampillas unidas por un túnel peligroso: quien pisa una se traslada a la otra, tira 1 dado de combate (1 Punto Corporal si sale calavera) y acaba su turno.",
+      "G": "Bajo la mesa reposa la Esfera Celestial (absorbe hasta 4 Puntos de Daño Mental). Esta escalera descendente baja hacia la segunda planta subterránea.",
+      "H": "El cofre contiene 500 monedas de oro para repartir entre los supervivientes."
+    },
+    "reglas_especiales": "Regla 15 (Hombres Lobo): en esta misión los Lobos Gigantes representan Hombres Lobo. Cualquier héroe herido por uno (o afectado por el hechizo correspondiente) queda maldito y al inicio de cada turno tira 2 dados rojos: con 10–12 se transforma en lobo controlado por Zargon ese turno y deja caer sus pertenencias en un montón de armas hasta curarse con la poción específica o la de restauración.",
+    "cierre": "Tras sortear las fauces de los Hombres Lobo y asegurarse la Esfera Celestial, los aventureros alcanzan la escalera de caracol que se hunde hacia el segundo nivel subterráneo."
+  },
+  "resumen": "Asalto al primer nivel del castillo de Sinestra. Frente a Hombres Lobo y un rastrillo cerrado, el grupo halla la Esfera Celestial y alcanza la escalera descendente.",
+  "momentos": [
+    {
+      "id": "m07_gas_b",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "I12",
+          "I11"
+        ]
+      },
+      "repite": false,
+      "titulo": "Gas venenoso en el cofre",
+      "texto": "Al forzar el cierre del cofre escapa una nube verdosa que envuelve a todo el grupo en la sala. Entre los restos halláis 650 monedas de oro.",
+      "mesa": "Si habías desactivado antes la trampa del cofre en el tablero, los héroes de la sala recuperan ese Punto Corporal.",
+      "imagen": "escena.maga.cofre_trampa",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 1,
+          "cifra": "cuerpo",
+          "a": "sala"
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 650,
+          "repartir": true,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m07_herramientas_c",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "K15",
+          "J14"
+        ]
+      },
+      "repite": false,
+      "titulo": "Herramientas y Llave de Cobre",
+      "texto": "Entre las armas del estante recuperáis un completo Conjunto de Herramientas y una Llave de Cobre indispensable para abrir un rastrillo cercano.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "conjunto_herramientas",
+            "llave_cobre"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_pociones_d",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "U17",
+          "T16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Pociones tras la reja",
+      "texto": "Dentro del cofre protegido tras el rastrillo brillan dos frascos de Poción Curativa capaces de sanar hasta 4 Puntos Corporales cada uno.",
+      "mesa": "Recuerda que este rastrillo solo puede abrirse si el grupo consiguió la Llave de Cobre de la sala C.",
+      "imagen": "escena.maga.m07",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_curativa",
+            "pocion_curativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_antidoto_e",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "L8",
+          "K9"
+        ]
+      },
+      "repite": false,
+      "titulo": "Antídoto licántropo",
+      "texto": "Sobre el banco del laboratorio encontráis dos frascos curativos frente a la maldición licántropa, vitales contra las bestias de este nivel.",
+      "mesa": "Regla de licantropía: quien sea herido por un Hombre Lobo tira 2 dados rojos al empezar su turno; con 10–12 actúa como lobo de Zargon y suelta su equipo hasta beber este antídoto.",
+      "imagen": "escena.maga.maldicion_lobo",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_curacion_hombre_lobo",
+            "pocion_curacion_hombre_lobo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_trampilla_oeste",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "H3"
+        ]
+      },
+      "repite": true,
+      "titulo": "Trampilla al túnel",
+      "texto": "El suelo se abre bajo vuestros pasos y os deslizáis por un conducto peligroso hacia la cámara oriental.",
+      "mesa": "Los monstruos que caigan en la trampilla también cruzan al otro lado y terminan su turno.",
+      "imagen": "escena.maga.trampillas",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "W4"
+        },
+        {
+          "tipo": "dano",
+          "dados": 1,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        }
+      ]
+    },
+    {
+      "id": "m07_trampilla_este",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "W4"
+        ]
+      },
+      "repite": true,
+      "titulo": "Trampilla al túnel",
+      "texto": "Caéis por la trampilla oculta y atravesáis a trompicones el túnel húmedo hasta emerger en la sala occidental.",
+      "mesa": "Los monstruos que caigan en la trampilla también cruzan al otro lado y terminan su turno.",
+      "imagen": "escena.maga.trampillas",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "H3"
+        },
+        {
+          "tipo": "dano",
+          "dados": 1,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        }
+      ]
+    },
+    {
+      "id": "m07_esfera_g",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "J2",
+          "K2"
+        ]
+      },
+      "repite": false,
+      "titulo": "La Esfera Celestial",
+      "texto": "Bajo la mesa de hechicero reluce un orbe místico en cuyo interior flotan cuatro chispas blancas: la Esfera Celestial, escudo contra los ataques mentales.",
+      "mesa": "Anota 4 puntos de luz en la Esfera Celestial; cada Punto de Daño Mental sufrido gasta una luz en vez de dañar al portador hasta agotarse.",
+      "imagen": "escena.maga.esfera_celestial",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "esfera_celestial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_cofre_h",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T2",
+          "R2"
+        ]
+      },
+      "repite": false,
+      "titulo": "Botín del nivel superior",
+      "texto": "El cofre de la esquina guarda 500 monedas de oro que el grupo se reparte para costear la campaña.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 500,
+          "repartir": true,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m07_escalera_g",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "J5",
+          "K5",
+          "J6",
+          "K6"
+        ]
+      },
+      "repite": false,
+      "titulo": "Descenso al segundo nivel",
+      "texto": "Ante vosotros se abren los peldaños de piedra de la escalera de caracol descendente. Una corriente fría y húmeda sube desde las profundidades del castillo.",
+      "mesa": "En el libro, todos los héroes supervivientes deben alcanzar esta escalera antes de bajar al segundo nivel.",
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    }
+  ],
+  "pendientes": [
+    "La maldición del Hombre Lobo (regla 15: tirada de 2 dados rojos al inicio del turno para transformarse con 10–12 en lobo y soltar el equipo hasta beber el antídoto) y las 4 fichas de luz de la Esfera Celestial se controlan en mesa.",
+    "El rastrillo de la sala D (U18) solo debe franquearse en mesa tras obtener la Llave de Cobre en la sala C.",
+    "La salida del nivel es la segunda escalera de caracol (J5:K6); al no ser salida de borde, la app completa la misión al llegar allí un héroe y en mesa se verifica que todos los supervivientes hayan descendido."
+  ],
+  "fuente": {
+    "pdf": "LA MAGA DEL ESPEJO.pdf",
+    "paginas": "15"
+  }
+}

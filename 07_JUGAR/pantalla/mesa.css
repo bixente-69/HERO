@@ -1,0 +1,685 @@
+/* ==========================================================================
+   07_JUGAR/pantalla/mesa.css  ·  A8o · MODO MESA
+   Mientras dura la misión (fase de héroes o de Zargon) la raíz ocupa TODA la ventana:
+   el tablero llena la pantalla, la barra de arriba es fina y todo lo demás vive en la
+   «ventanita de juego» (movible, con pestañas pequeñas) o en avisos que flotan sobre el
+   plano. Nada empuja al jugador fuera del tablero. Va dentro de la raíz para que la
+   pantalla completa del navegador (requestFullscreen sobre la raíz) lo lleve todo.
+   ========================================================================== */
+
+[data-jugar="raiz"][data-vista="partida"][data-mesa="true"] {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99990;
+  display: block !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background-color: #1c1a24;
+  --mesa-barra: 44px;
+}
+
+/* ----- barra de arriba: fina, una sola fila ----- */
+[data-jugar="raiz"][data-mesa="true"] [data-zona="cabecera"] {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 70;
+  height: var(--mesa-barra);
+  max-height: var(--mesa-barra) !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  border-radius: 0 !important;
+  border: 0;
+  border-bottom: 1px solid var(--j-borde, #d1d5db);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+[data-jugar="raiz"][data-mesa="true"] [data-zona="cabecera"] h1 {
+  flex: 0 1 auto !important;
+  min-width: 0;
+  max-width: 34vw;
+  margin: 0;
+  font-size: 15px !important;
+  line-height: 20px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-jugar="raiz"][data-mesa="true"] .cabecera-meta {
+  flex: 1 1 auto !important;
+  min-width: 0;
+  flex-wrap: nowrap !important;
+  overflow: hidden;
+  gap: 6px !important;
+  font-size: 13px !important;
+}
+
+[data-jugar="raiz"][data-mesa="true"] .cabecera-meta > * {
+  flex: 0 0 auto !important;
+  white-space: nowrap;
+}
+
+[data-jugar="raiz"][data-mesa="true"] .cabecera-meta [data-zona="objetivo-estado"] {
+  flex: 1 1 9rem !important;
+  min-width: 5.5rem;
+  min-height: 44px;
+  overflow: hidden;
+}
+
+[data-jugar="raiz"][data-mesa="true"] .cabecera-botones {
+  flex: 0 0 auto;
+  gap: 6px !important;
+}
+
+[data-jugar="raiz"][data-mesa="true"] .cabecera-botones button {
+  min-height: 32px;
+  padding: 2px 10px;
+  font-size: 13px;
+}
+
+/* ----- el tablero llena el resto de la pantalla ----- */
+[data-jugar="raiz"][data-mesa="true"] [data-zona="mapa"],
+[data-jugar="raiz"][data-mesa="true"] .mapa-zona {
+  position: absolute !important;
+  top: var(--mesa-barra);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block;
+  gap: 0;
+}
+
+/* El último suceso tiene su propia franja: no tapa casillas (hay misiones que
+   empiezan por la esquina de arriba). En pantallas estrechas no se muestra. */
+@media (min-width: 720px) {
+  [data-jugar="raiz"][data-mesa="true"]:has([data-zona="franja-ultimo"]) [data-zona="mapa"],
+  [data-jugar="raiz"][data-mesa="true"]:has([data-zona="franja-ultimo"]) .mapa-zona {
+    top: calc(var(--mesa-barra) + 48px);
+  }
+  /* el contador de movimiento, abajo: arriba taparía al héroe que entra por la esquina */
+  [data-jugar="raiz"][data-mesa="true"] .mapa-chip-movimiento {
+    top: auto;
+    bottom: 10px;
+  }
+}
+
+[data-jugar="raiz"][data-mesa="true"] .mapa-marco {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  z-index: 1 !important;
+}
+
+/* sin barras de desplazamiento: se arrastra y se hace zoom (como en pantalla completa) */
+[data-jugar="raiz"][data-mesa="true"] .mapa-visor {
+  scrollbar-width: none;
+}
+[data-jugar="raiz"][data-mesa="true"] .mapa-visor::-webkit-scrollbar {
+  display: none;
+}
+
+/* ----- avisos y último suceso: flotan sobre el plano, sin empujar nada ----- */
+[data-jugar="raiz"][data-mesa="true"] [data-zona="avisos"] {
+  position: absolute !important;
+  top: calc(var(--mesa-barra) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 24px));
+  margin: 0 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .4);
+}
+[data-jugar="raiz"][data-mesa="true"] [data-zona="avisos"][hidden] {
+  display: none !important;
+}
+
+[data-jugar="raiz"][data-mesa="true"] [data-zona="aviso-retorno"] {
+  position: absolute !important;
+  top: calc(var(--mesa-barra) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 61;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 24px));
+  margin: 0 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .4);
+}
+
+[data-jugar="raiz"][data-mesa="true"] [data-zona="franja-ultimo"] {
+  position: absolute !important;
+  top: calc(var(--mesa-barra) + 8px);
+  left: 8px;
+  z-index: 35; /* por debajo de la ventana de juego: no la tapa si se arrastra hasta ahí */
+  max-width: min(40vw, 420px);
+  margin: 0 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+}
+
+/* ----- una elección pendiente (si no cabe en la ventana) flota sobre el plano ----- */
+[data-jugar="raiz"][data-mesa="true"] > [data-zona="eleccion"] {
+  position: absolute !important;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 65;
+  width: min(560px, calc(100vw - 24px));
+  max-height: 50dvh;
+  overflow: auto;
+  margin: 0 !important;
+}
+
+/* ==========================================================================
+   LA VENTANITA DE JUEGO · pequeña de arranque (dos filas), movible y AGRANDABLE
+   Fila 1: asa ⠿ · Turno · Héroe · Registro · Objetivo · ⤓
+   Fila 2: Mover · Acción · Terminar turno · ⋯   (o el panel de la pestaña abierta)
+   Se agranda con el tirador de la esquina de abajo a la derecha (ancho y alto). El CONTENIDO de las
+   pestañas se ajusta al tamaño: se encoge (--vj-escala, 0,82–1) en ventanas estrechas y no hay más scroll que
+   el de la propia ventana.
+   ========================================================================== */
+[data-jugar="raiz"] .ventana-juego {
+  position: absolute;
+  z-index: 40;
+  width: min(var(--vj-ancho, 460px), calc(100vw - 12px));
+  /* centrada SIN transform (un transform haría de la ventana el bloque contenedor de lo que va en position:fixed) */
+  left: calc((100% - min(var(--vj-ancho, 460px), 100vw - 12px)) / 2);
+  bottom: 14px;
+  box-sizing: border-box;
+  background-color: var(--j-tarjeta, #ffffff);
+  border: 1px solid var(--j-borde, #d1d5db);
+  border-radius: 14px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, .5);
+  overflow: hidden;
+}
+
+[data-jugar="raiz"] .ventana-juego[data-moviendo="true"],
+[data-jugar="raiz"] .ventana-juego[data-redimensionando="true"] {
+  opacity: .92;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .6);
+  user-select: none;
+}
+
+[data-jugar="raiz"] .vj-escala {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-jugar="raiz"] .vj-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 5px;
+  border-bottom: 1px solid var(--j-borde, #d1d5db);
+  background: var(--j-fondo, #f9f8f5);
+}
+
+[data-jugar="raiz"] .vj-asa {
+  flex: 0 0 auto;
+  width: 26px;
+  min-width: 26px;
+  height: 32px;
+  min-height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--j-borde, #d1d5db);
+  border-radius: 9px;
+  background: var(--j-tarjeta, #ffffff);
+  color: var(--j-texto-suave, #4b5563);
+  font-size: 16px;
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+[data-jugar="raiz"] .vj-asa:active,
+[data-jugar="raiz"] .ventana-juego[data-moviendo="true"] .vj-asa {
+  cursor: grabbing;
+  background: var(--j-borde, #d1d5db);
+}
+
+[data-jugar="raiz"] .vj-pestanas {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 3px;
+}
+
+[data-jugar="raiz"] .vj-pestana {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 32px;
+  padding: 2px 3px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  border-radius: 9px;
+  background: var(--j-tarjeta, #ffffff);
+  color: var(--j-texto, #1f2937);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+[data-jugar="raiz"] .vj-pestana[aria-selected="true"] {
+  background: var(--j-boton, #991b1b);
+  border-color: var(--j-boton, #991b1b);
+  color: #ffffff;
+}
+[data-jugar="raiz"] .vj-pestana:focus-visible,
+[data-jugar="raiz"] .vj-asa:focus-visible,
+[data-jugar="raiz"] .vj-centrar:focus-visible,
+[data-jugar="raiz"] .vj-redim:focus-visible {
+  outline: 3px solid var(--j-destacado, #991b1b);
+  outline-offset: 1px;
+}
+
+[data-jugar="raiz"] .vj-centrar {
+  flex: 0 0 auto;
+  min-width: 30px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 1px solid var(--j-borde, #d1d5db);
+  border-radius: 9px;
+  background: var(--j-tarjeta, #ffffff);
+  color: var(--j-texto, #1f2937);
+  cursor: pointer;
+}
+[data-jugar="raiz"] .vj-centrar[hidden] {
+  display: none;
+}
+
+[data-jugar="raiz"] .vj-cuerpo {
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* lo que se ve de la pestaña abierta: el alto elegido con el tirador o el de fábrica (38 % de la pantalla, entre 160 y 360 px) */
+  max-height: min(var(--vj-cuerpo-alto, clamp(160px, 38dvh, 360px)), var(--vj-espacio, calc(100dvh - 200px)));
+  overscroll-behavior: contain;
+  scrollbar-width: thin; /* scroll fino: la ventana se mantiene mesurada y con él se recorre todo el contenido */
+  scrollbar-color: var(--j-texto-suave, #6b7280) transparent;
+}
+[data-jugar="raiz"] .vj-cuerpo::-webkit-scrollbar {
+  width: 7px;
+}
+[data-jugar="raiz"] .vj-cuerpo::-webkit-scrollbar-thumb {
+  background: var(--j-texto-suave, #6b7280);
+  border-radius: 4px;
+}
+[data-jugar="raiz"] .vj-cuerpo::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[data-jugar="raiz"] .vj-panel[data-activo="false"] {
+  display: none;
+}
+
+/* tirador de la esquina de abajo a la derecha */
+[data-jugar="raiz"] .vj-redim {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 22px;
+  height: 22px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0 0 13px 0;
+  background: transparent;
+  color: var(--j-texto-suave, #4b5563);
+  cursor: nwse-resize;
+  touch-action: none;
+}
+[data-jugar="raiz"] .vj-redim::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 12px;
+  height: 12px;
+  opacity: .8;
+  background: linear-gradient(135deg, transparent 0 42%, currentColor 42% 54%, transparent 54% 68%, currentColor 68% 80%, transparent 80%);
+}
+
+/* ----- el CONTENIDO se ajusta a la miniventana: más pequeño y con un solo scroll (el de la ventana) ----- */
+[data-jugar="raiz"][data-mesa="true"] .vj-panel > [data-zona="hoja"],
+[data-jugar="raiz"][data-mesa="true"] .vj-panel > [data-zona="registro"],
+[data-jugar="raiz"][data-mesa="true"] .vj-panel > [data-zona="objetivo"],
+[data-jugar="raiz"][data-mesa="true"] .vj-panel > .vj-turno > [data-zona="zargon"],
+[data-jugar="raiz"][data-mesa="true"] .vj-panel > .vj-turno > [data-zona="eleccion"],
+[data-jugar="raiz"][data-mesa="true"] .vj-panel .vj-vacio,
+[data-jugar="raiz"][data-mesa="true"] .vj-panel [data-zona="menu-turno"],
+[data-jugar="raiz"][data-mesa="true"] .vj-panel [data-zona="parametro"],
+[data-jugar="raiz"][data-mesa="true"] .vj-panel [data-zona="atacar-hoja"] {
+  zoom: var(--vj-escala, 0.82);
+}
+
+/* sin scrolls dentro del scroll: las listas de dentro se despliegan enteras */
+[data-jugar="raiz"][data-mesa="true"] .vj-panel .lista-desplegable-contenido,
+[data-jugar="raiz"][data-mesa="true"] .vj-panel .registro-entradas,
+[data-jugar="raiz"][data-mesa="true"] .vj-panel .lista-objetivos-ataque {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* ----- pestaña Turno: la barra Mover · Acción · Terminar dentro de la ventana ----- */
+[data-jugar="raiz"][data-mesa="true"] .vj-panel [data-zona="turno"] {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  z-index: auto !important;
+  margin: 0 !important;
+  padding: 6px 8px 8px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+[data-jugar="raiz"][data-mesa="true"] .vj-panel [data-zona="turno"] {
+  gap: 4px !important;
+  padding: 5px 14px 8px 6px !important; /* hueco a la derecha y abajo para el tirador de la esquina */
+  align-items: stretch !important;
+}
+
+/* con el menú de Acción abierto la barra Mover · Acción · Terminar sigue a la vista (pegada abajo del cuerpo) */
+[data-jugar="raiz"][data-mesa="true"] .vj-panel [data-zona="turno"] {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 2 !important;
+  background: var(--j-tarjeta, #ffffff) !important;
+  border-top: 1px solid var(--j-borde, #d1d5db) !important;
+}
+
+/* fila 2 compacta: icono a la izquierda, nombre arriba y frase pequeña debajo */
+[data-jugar="raiz"][data-mesa="true"] .vj-panel .opcion-turno {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: "icono etiqueta" "icono sub";
+  align-items: center;
+  column-gap: 5px;
+  row-gap: 0;
+  min-width: 0;
+  min-height: 44px;
+  max-height: none;
+  padding: 3px 5px;
+  text-align: left;
+}
+[data-jugar="raiz"][data-mesa="true"] .vj-panel .opcion-turno::before {
+  grid-area: icono;
+  font-size: 17px;
+  height: auto;
+  line-height: 1;
+}
+[data-jugar="raiz"][data-mesa="true"] .vj-panel .opcion-turno .turno-etiqueta {
+  grid-area: etiqueta;
+  font-size: 12px;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-jugar="raiz"][data-mesa="true"] .vj-panel .opcion-turno .turno-sub {
+  grid-area: sub;
+  font-size: 10px;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-jugar="raiz"][data-mesa="true"] .vj-panel .opcion-turno[data-opcion-turno="gratis"] {
+  display: flex;
+  flex: 0 0 34px;
+  min-width: 34px;
+  justify-content: center;
+}
+
+
+/* los paneles de Acción, ⋯ y parámetros salen DENTRO de la ventana, encima de la barra */
+[data-jugar="raiz"][data-mesa="true"] .vj-panel [data-zona="acciones"] {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+[data-jugar="raiz"][data-mesa="true"] .vj-panel [data-zona="menu-turno"],
+[data-jugar="raiz"][data-mesa="true"] .vj-panel [data-zona="parametro"],
+[data-jugar="raiz"][data-mesa="true"] .vj-panel [data-zona="atacar-hoja"] {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  width: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  z-index: auto !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--j-borde, #d1d5db) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* tocar fuera del menú lo cierra: el fondo vive dentro de la ventana pero POR DEBAJO de su contenido
+   (z-index negativo), así cubre el plano y NO tapa ni el asa ni las pestañas ni los botones */
+[data-jugar="raiz"][data-mesa="true"] [data-zona="menu-fondo"] {
+  z-index: -1 !important;
+}
+
+/* ----- pestañas Héroe, Registro y Objetivo: sin marcos propios, ya los pone la ventana ----- */
+[data-jugar="raiz"][data-mesa="true"] .vj-panel [data-zona="hoja"],
+[data-jugar="raiz"][data-mesa="true"] .vj-panel [data-zona="registro"],
+[data-jugar="raiz"][data-mesa="true"] .vj-panel [data-zona="objetivo"],
+[data-jugar="raiz"][data-mesa="true"] .vj-panel [data-zona="zargon"],
+[data-jugar="raiz"][data-mesa="true"] .vj-panel [data-zona="eleccion"] {
+  position: static !important;
+  grid-column: auto !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 8px 10px !important;
+  transform: none !important;
+}
+
+/* ----- el objetivo, legible ----- */
+[data-jugar="raiz"] .zona-objetivo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+[data-jugar="raiz"] .zona-objetivo h2 {
+  margin: 0;
+  font-size: 18px;
+}
+[data-jugar="raiz"] .zona-objetivo p {
+  margin: 0;
+  line-height: 1.35;
+}
+[data-jugar="raiz"] .zona-objetivo [data-objetivo="etiqueta"] {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--j-destacado, #991b1b);
+}
+[data-jugar="raiz"] .zona-objetivo [data-objetivo="texto"] {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--j-texto, #1f2937);
+}
+[data-jugar="raiz"] .zona-objetivo [data-objetivo="estado"] {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, #f59e0b 24%, var(--j-tarjeta, #ffffff));
+  color: var(--j-texto, #1f2937);
+  font-weight: 600;
+}
+[data-jugar="raiz"] .zona-objetivo[data-cumplido="true"] [data-objetivo="estado"] {
+  background: color-mix(in srgb, #16a34a 26%, var(--j-tarjeta, #ffffff));
+}
+[data-jugar="raiz"] .zona-objetivo [data-objetivo="ganar"],
+[data-jugar="raiz"] .zona-objetivo [data-objetivo="perder"] {
+  font-size: 14px;
+  color: var(--j-texto-suave, #4b5563);
+}
+[data-jugar="raiz"] [data-zona="preparacion"] .zona-objetivo {
+  padding: 12px 14px;
+  border: 2px solid var(--j-destacado, #991b1b);
+  border-radius: 12px;
+  background: var(--j-fondo, #f9f8f5);
+  color: var(--j-texto, #1f2937);
+  margin: 4px 0 8px;
+}
+
+/* ----- móvil: la ventana ocupa el ancho de abajo ----- */
+@media (max-width: 719px) {
+  [data-jugar="raiz"][data-vista="partida"][data-mesa="true"] {
+    --mesa-barra: 40px;
+  }
+  [data-jugar="raiz"][data-mesa="true"] [data-zona="cabecera"] h1 {
+    max-width: 21vw;
+    font-size: 13px !important;
+  }
+  [data-jugar="raiz"][data-mesa="true"] .cabecera-meta {
+    flex: 0 0 auto !important;
+  }
+  /* A8v: en el móvil la pastilla del objetivo NO va dentro de la cabecera (empujaba fuera de la pantalla Dados, Deshacer y Guardar):
+     queda fija justo debajo de la barra, arriba a la derecha; tocarla abre la pestaña Objetivo */
+  [data-jugar="raiz"][data-mesa="true"] .cabecera-meta [data-zona="objetivo-estado"] {
+    position: fixed !important;
+    top: calc(var(--mesa-barra, 40px) + 6px);
+    right: 8px;
+    left: auto;
+    flex: none !important;
+    min-width: 0;
+    width: auto;
+    max-width: min(15rem, calc(100vw - 16px));
+    min-height: 36px;
+    z-index: 30;
+    font-size: 12px !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+  [data-jugar="raiz"][data-mesa="true"] .cabecera-botones {
+    gap: 4px !important;
+    margin-left: auto;
+  }
+  [data-jugar="raiz"][data-mesa="true"] .cabecera-botones button {
+    padding: 2px 7px;
+    font-size: 12px;
+  }
+  [data-jugar="raiz"][data-mesa="true"] [data-valor="fase"],
+  [data-jugar="raiz"][data-mesa="true"] [data-valor="guardado"] {
+    display: none !important;
+  }
+  [data-jugar="raiz"][data-mesa="true"] [data-zona="franja-ultimo"] {
+    display: none;
+  }
+  [data-jugar="raiz"] .ventana-juego {
+    bottom: 6px;
+  }
+  /* sin icono en la fila 2 para que quepan los nombres enteros */
+  [data-jugar="raiz"][data-mesa="true"] .vj-panel .opcion-turno::before {
+    display: none;
+  }
+  [data-jugar="raiz"][data-mesa="true"] .vj-panel .opcion-turno {
+    grid-template-columns: 1fr;
+    grid-template-areas: "etiqueta" "sub";
+  }
+}
+
+/* ----- tableta y portátil pequeño: sin las etiquetas repetidas, para que «Dados» no quede tapado por Deshacer ----- */
+@media (min-width: 720px) and (max-width: 1279px) {
+  [data-jugar="raiz"][data-mesa="true"] [data-valor="fase"],
+  [data-jugar="raiz"][data-mesa="true"] [data-valor="guardado"] {
+    display: none !important;
+  }
+  [data-jugar="raiz"][data-mesa="true"] [data-zona="cabecera"] h1 {
+    max-width: 20vw;
+  }
+}
+
+@media (min-width: 720px) and (max-width: 899px) {
+  [data-jugar="raiz"][data-mesa="true"] [data-zona="cabecera"] h1 {
+    display: none;
+  }
+}
+
+/* ----- móvil: la barra va en dos filas para que «Guardar / Salir» no se quede fuera ----- */
+@media (max-width: 719px) {
+  [data-jugar="raiz"][data-vista="partida"][data-mesa="true"] {
+    --mesa-barra: 90px;
+  }
+  [data-jugar="raiz"][data-mesa="true"] [data-zona="cabecera"] {
+    flex-wrap: wrap !important;
+    align-content: center;
+    row-gap: 2px !important;
+  }
+  [data-jugar="raiz"][data-mesa="true"] [data-zona="cabecera"] h1 {
+    display: none;
+  }
+  [data-jugar="raiz"][data-mesa="true"] .cabecera-botones {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* ----- pantalla completa del navegador sobre la raíz ----- */
+[data-jugar="raiz"]:fullscreen {
+  background-color: #1c1a24;
+}
+
+/* A8o / A9b2: bloques de texto dentro de la ventanita de juego y fin de misión */
+[data-jugar="raiz"][data-mesa="true"] [data-vj-panel="objetivo"] [data-jugar="bloques-textos"] {
+  margin: 10px 0;
+  width: 100%;
+}
+
+[data-jugar="raiz"][data-mesa="true"] [data-vj-panel="objetivo"] [data-jugar="bloque-jugadores"] > summary,
+[data-jugar="raiz"][data-mesa="true"] [data-vj-panel="objetivo"] [data-jugar="bloque-zargon"] > summary {
+  min-height: 44px;
+}
+
+[data-zona="fin"] [data-jugar="bloques-textos"] {
+  margin: 14px 0;
+  width: 100%;
+  max-width: 600px;
+}

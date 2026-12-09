@@ -1,0 +1,254 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 1,
+  "ficha": "maga_01",
+  "historia_id": "maga_m01_el_regreso_de_la_espada_soberana",
+  "titulo": "El Regreso de la Espada Soberana",
+  "lugar": "Fortaleza Fronteriza del Sur",
+  "rol": "introduccion",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Recupera la Espada Soberana en la cámara del sepulcro y sal con vida por la Puerta de Hierro.",
+    "donde": "P3"
+  },
+  "transporte": {
+    "pieza": "espada_soberana",
+    "at": "P3",
+    "cantidad": 1,
+    "dados_movimiento": 2,
+    "nombre": "la Espada Soberana"
+  },
+  "cambios_mapa": [
+    {
+      "quitar_monstruo": "T2"
+    },
+    {
+      "quitar_monstruo": "S4"
+    },
+    {
+      "quitar_monstruo": "R5"
+    }
+  ],
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A1",
+    "borde": "W"
+  },
+  "salida": {
+    "at": "A1",
+    "borde": "W"
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [
+      "cota_malla_elfica_magica"
+    ],
+    "arrastra": []
+  },
+  "monstruo_errante": "momia",
+  "dificultad": "media",
+  "imagenes": {
+    "entrada": "escena.maga.m01",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Como primer examen en solitario, la Reina Terrellia encomienda a Galaden infiltrarse en un antiguo bastión cercano a la linde meridional del reino. Allí custodian los esbirros de Zargon una reliquia dinástica recién sustraída: la legendaria Espada Soberana.",
+    "pergamino": "Para probar tu temple, la Reina Terrellia te envía a recuperar una reliquia familiar arrebatada por los agentes de Zargon. Se trata de la mítica Espada Soberana, oculta en un fortín próximo a la frontera sur. La Puerta de Hierro es el único acceso para entrar y volver a salir. Cuando la hoja esté en tus manos, escapa por esa misma puerta y devuélvesela a la soberana.",
+    "notas": {
+      "A": "Dos trampillas conectan mediante un pasadizo subterráneo peligroso; quien cae en una aparece al instante en la otra, tira un dado de combate (pierde 1 Punto Corporal si sale calavera) y termina su turno.",
+      "B": "Al registrar los estantes de las librerías se descubre un Elixir de Vida oculto.",
+      "C": "Los monstruos de esta cámara yacen quietos como estatuas y no intervienen ni pueden ser dañados mientras no salte la trampa de la sala D.",
+      "D": "El cofre tiene trampa; si se registra antes de desactivarla, despiertan los guardianes de la sala C. La tumba guarda la Espada Soberana.",
+      "E": "El cofre de esta estancia oculta los Brazaletes Élficos."
+    },
+    "reglas_especiales": "Aventura en solitario pensada únicamente para Galaden (no se permite contratar mercenarios). Si completa la incursión, la reina le concede una Cota de Malla Élfica Mágica.",
+    "cierre": "Con la Espada Soberana de nuevo en poder de la corona, Galaden demuestra que su agilidad y coraje están a la altura del linaje élfico. La Reina Terrellia premia su hazaña entregándole una reluciente Cota de Malla Élfica Mágica."
+  },
+  "resumen": "Primera prueba en solitario de Galaden. Debe infiltrarse en una fortaleza fronteriza, sortear trampillas conectadas y estatuas vivientes, recuperar la Espada Soberana de una tumba y escapar por la Puerta de Hierro.",
+  "momentos": [
+    {
+      "id": "m01_pasillo_interior",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "F3",
+          "G3"
+        ]
+      },
+      "repite": false,
+      "titulo": "Silencio en la frontera",
+      "texto": "La luz vacilante de las antorchas alarga tu sombra sobre los muros antiguos. Tras las puertas de esta ala aguardan centinelas y mecanismos que llevan años en reposo.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    },
+    {
+      "id": "m01_trampilla_norte",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "K12"
+        ]
+      },
+      "repite": true,
+      "titulo": "Trampilla al túnel",
+      "texto": "Las tablas ceden bajo tus botas y caes por un angosto conducto subterráneo hasta emerger por la trampilla opuesta, golpeado por las piedras del túnel.",
+      "mesa": "Si un monstruo pisa una trampilla, también se traslada al otro extremo y termina su turno.",
+      "imagen": "escena.maga.trampillas",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "M17"
+        },
+        {
+          "tipo": "dano",
+          "dados": 1,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        }
+      ]
+    },
+    {
+      "id": "m01_trampilla_sur",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "M17"
+        ]
+      },
+      "repite": true,
+      "titulo": "Trampilla al túnel",
+      "texto": "El suelo se abre bajo tus pies y te precipitas por un pasadizo oscuro y traicionero que te devuelve a la estancia superior.",
+      "mesa": "Si un monstruo pisa una trampilla, también se traslada al otro extremo y termina su turno.",
+      "imagen": "escena.maga.trampillas",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "K12"
+        },
+        {
+          "tipo": "dano",
+          "dados": 1,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        }
+      ]
+    },
+    {
+      "id": "m01_tesoro_b",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "L16",
+          "J14",
+          "J16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Elixir entre los tomos",
+      "texto": "Al apartar unos viejos volúmenes de la librería, tus dedos tropiezan con un frasco sellado que encierra un Elixir de Vida.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "elixir_vida"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m01_sala_c",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "T3",
+          "S4",
+          "T2"
+        ]
+      },
+      "repite": false,
+      "titulo": "Guardianes inmóviles",
+      "texto": "Dos esqueletos y un zombi permanecen petrificados en mitad de la sala, con las armas alzadas y la mirada vacía. Ni siquiera parpadean ante tu presencia.",
+      "mesa": "Mientras no salte la trampa del cofre de la cámara funeraria, estas criaturas quedan inmóviles y no atacan ni sufren daño.",
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    },
+    {
+      "id": "m01_espada_d",
+      "cuando": {
+        "tipo": "coger_pieza",
+        "pieza": "espada_soberana"
+      },
+      "repite": false,
+      "titulo": "¡La Espada Soberana!",
+      "texto": "Al apartar la losa del sepulcro recoges la Espada Soberana, cuya hoja reluce con un destello limpio. Pero el cofre vecino activa un resorte oculto que abre el muro secreto y despierta a los no muertos.",
+      "mesa": "Si habías desactivado antes la trampa del cofre sobre el tablero, ignora los refuerzos de la sala contigua.",
+      "imagen": "escena.maga.espada_soberana",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "R4",
+              "borde": "W"
+            }
+          ]
+        },
+        {
+          "tipo": "refuerzos",
+          "kind": "esqueleto",
+          "cantidad": 2,
+          "en": "T3"
+        },
+        {
+          "tipo": "refuerzos",
+          "kind": "zombi",
+          "cantidad": 1,
+          "en": "S4"
+        }
+      ]
+    },
+    {
+      "id": "m01_tesoro_e",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "K3",
+          "L6"
+        ]
+      },
+      "repite": false,
+      "titulo": "Brazaletes Élficos",
+      "texto": "Dentro del cofre, envueltos en terciopelo gastado, reposan unos finos Brazaletes Élficos grabados con runas protectoras.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "brazaletes_elficos"
+          ]
+        }
+      ]
+    }
+  ],
+  "pendientes": [
+    "En solitario en el libro: se juega con un solo héroe (Galaden).",
+    "Los monstruos de la sala C (dos esqueletos y un zombi) permanecen inmóviles y no actúan hasta que salta la trampa del cofre en la sala D; en la app llegan como refuerzos al abrir el cofre."
+  ],
+  "fuente": {
+    "pdf": "LA MAGA DEL ESPEJO.pdf",
+    "paginas": "9"
+  }
+}

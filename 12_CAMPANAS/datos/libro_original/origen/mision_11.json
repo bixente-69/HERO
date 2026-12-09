@@ -1,0 +1,611 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_11",
+ "titulo": "El Bastión del Terror",
+ "orden": 11,
+ "de": 14,
+ "campana_id": "libro_original",
+ "peticion": {
+  "tipo": "limpieza",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8011,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 11",
+   "enemigos": [
+    "abominacion",
+    "goblin",
+    "guerrero_terror",
+    "orco"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "estatua_gargola",
+    "mesa",
+    "potro_tortura",
+    "trono"
+   ],
+   "trampas": [
+    "foso"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 4,
+    "max": 4
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 2
+    },
+    {
+     "id": "goblin",
+     "cantidad": 9
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 4
+    },
+    {
+     "id": "orco",
+     "cantidad": 7
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "estatua_gargola",
+    "mesa",
+    "potro_tortura",
+    "trono"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "abominacion"
+  }
+ },
+ "quest": {
+  "id": "mision_11",
+  "title": "El Bastión del Terror",
+  "rock": [
+   "A1:Z1",
+   "A2:I3",
+   "M2:Z5",
+   "B4:I4",
+   "N6:Z7",
+   "Q8:Z8",
+   "R9:Y9",
+   "V11:Y14",
+   "O14:R18"
+  ],
+  "doors": [
+   {
+    "at": "J5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "L8",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K9",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "C11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F12",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "N13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "C19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "W19",
+    "edge": "N",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "H11",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "potro_tortura",
+    "at": "J2",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "biblioteca",
+    "at": "E5",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "F5",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "mesa",
+    "at": "M9",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "trono",
+    "at": "P10"
+   },
+   {
+    "kind": "cofre",
+    "at": "F11"
+   },
+   {
+    "kind": "alacena",
+    "at": "U11",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "B13",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "chimenea",
+    "at": "J14",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "estante_armas",
+    "at": "S15",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "estatua_gargola",
+    "at": "F13"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "J13"
+   },
+   {
+    "kind": "foso",
+    "at": "M14"
+   },
+   {
+    "kind": "foso",
+    "at": "N14"
+   },
+   {
+    "kind": "foso",
+    "at": "Z19"
+   }
+  ],
+  "blocked": [
+   "A4",
+   "J8",
+   "Q9",
+   "Z9",
+   "B10"
+  ],
+  "double_blocked": [
+   {
+    "at": "M6",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "at": "M17",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "orco",
+    "at": "K4"
+   },
+   {
+    "kind": "abominacion",
+    "at": "H7"
+   },
+   {
+    "kind": "abominacion",
+    "at": "D8"
+   },
+   {
+    "kind": "goblin",
+    "at": "N8"
+   },
+   {
+    "kind": "orco",
+    "at": "O9"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "O10"
+   },
+   {
+    "kind": "orco",
+    "at": "O11"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "C12"
+   },
+   {
+    "kind": "goblin",
+    "at": "O12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "S12"
+   },
+   {
+    "kind": "goblin",
+    "at": "G16"
+   },
+   {
+    "kind": "goblin",
+    "at": "H16"
+   },
+   {
+    "kind": "goblin",
+    "at": "K16"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "T16"
+   },
+   {
+    "kind": "orco",
+    "at": "W16"
+   },
+   {
+    "kind": "goblin",
+    "at": "K17"
+   },
+   {
+    "kind": "orco",
+    "at": "L17"
+   },
+   {
+    "kind": "orco",
+    "at": "U17"
+   },
+   {
+    "kind": "orco",
+    "at": "X17"
+   },
+   {
+    "kind": "goblin",
+    "at": "K18"
+   },
+   {
+    "kind": "goblin",
+    "at": "M18"
+   },
+   {
+    "kind": "goblin",
+    "at": "N18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "C",
+    "at": "P11"
+   },
+   {
+    "letter": "B",
+    "at": "G12"
+   },
+   {
+    "letter": "A",
+    "at": "T15"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "limpiar",
+   "descripcion": "Erradicar a todos los enemigos que guarnecen la fortaleza subterránea."
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "H11"
+  },
+  "zonas": [
+   {
+    "letra": "C",
+    "at": "P11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El Guerrero del Terror emplazado en este sector blande una hoja encantada. "
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "B",
+    "at": "G12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La gárgola situada aquí permanece inmóvil como si fuese una simple escultura de piedra, resultando completamente invulnerable mientras no actúe ni ataque. "
+    },
+    "sala": "S13"
+   },
+   {
+    "letra": "A",
+    "at": "T15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Aposento de armería. "
+    },
+    "sala": "S21"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 2
+   },
+   {
+    "id": "goblin",
+    "cantidad": 9
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 4
+   },
+   {
+    "id": "orco",
+    "cantidad": 7
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [
+    "azote_orcos"
+   ],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "limpieza_por_recompensa",
+   "estatua_que_cobra_vida",
+   "cofre_trampa"
+  ],
+  "momentos": [
+   {
+    "id": "m11_salon_trono",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "O10",
+      "P10"
+     ]
+    },
+    "repite": false,
+    "titulo": "El corazón del bastión",
+    "texto": "Ante un trono de piedra se reúne la guardia del complejo. Un Guerrero del Terror empuña una espada de filo encantado mientras da órdenes a orcos y goblins.",
+    "mesa": "Recordad anotar las bajas de cada héroe (10 oro por goblin, 20 por orco, 30 por abominación y 50 por Guerrero del Terror).",
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m11_azote_orcos",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "O10"
+    },
+    "repite": false,
+    "titulo": "La hoja mágica",
+    "texto": "El capitán cae sobre las losas y su arma tintinea con un fulgor azulado. Es Azote de Orcos, una espada forjada para partir las filas pieles verdes.",
+    "mesa": "El héroe que dio el golpe definitivo puede reclamar la carta de artefacto Azote de Orcos.",
+    "imagen": "escena.general.tesoro",
+    "efectos": []
+   },
+   {
+    "id": "m11_armeria",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "T15",
+      "S15",
+      "S16",
+      "S17"
+     ]
+    },
+    "repite": false,
+    "titulo": "La vieja armería",
+    "texto": "Casi todo el acero de los estantes está comido por el óxido, pero tras una hilera de astas rotas aparece un sólido Escudo intacto.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "objetos": [
+       "escudo"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m11_camara_estatua",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "F13"
+     ]
+    },
+    "repite": false,
+    "titulo": "La efigie silenciosa",
+    "texto": "En esta cámara apartada reposa un cofre solitario vigilado por una imponente gárgola de granito inmóvil, como esculpida siglos atrás.",
+    "mesa": "La estatua parece inerte e invulnerable mientras no actúe.",
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   },
+   {
+    "id": "m11_gargola_despierta",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "F11",
+      "G12",
+      "F13"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡La piedra cobra vida!",
+    "texto": "Al forzar el arcón, la roca cruje y dos ojos de brasa se encienden en la estatua: ¡el cofre era el señuelo que despierta a la gárgola!",
+    "mesa": "La gárgola despierta y ataca de inmediato en su primer impulso. Si ya habíais desactivado la trampa del cofre antes de abrirlo, descubrís el resorte sin sufrir su emboscada.",
+    "imagen": "escena.original.gargola",
+    "efectos": [
+     {
+      "tipo": "quitar_mueble",
+      "at": "F13"
+     },
+     {
+      "tipo": "refuerzos",
+      "kind": "gargola",
+      "cantidad": 1,
+      "en": "F13"
+     },
+     {
+      "tipo": "tesoro",
+      "oro": 0
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.original.m11",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "abominacion"
+  }
+ },
+ "texto": {
+  "historia": "Tras desbaratar las intrigas menores en las tierras altas, los aventureros reciben el encargo regio de golpear el corazón militar del enemigo. El Bastión del Terror funciona como cuartel de reunión y aprovisionamiento para las incursiones en la frontera. Erradicar a sus defensores desarticulará la vanguardia oriental de Zargon.",
+  "pergamino": "Incursiones de pieles verdes leales a Zargon están devastando las provincias orientales sin piedad. El soberano exige una intervención implacable para purgar su reducto fortificado, el Bastión del Terror. Una guardia selecta de Guerreros del Terror dirige las defensas del complejo. Vuestra misión consiste en penetrar en el baluarte y aniquilar a todas las criaturas hostiles que lo ocupan. La corona gratificará cada baja confirmada con piezas de oro según la peligrosidad del adversario abatido.",
+  "notas": {
+   "A": "Aposento de armería. Quien registre la estancia en busca de tesoros por primera vez consigue un Escudo en buen estado, con las propiedades habituales de la armería. Todo el armamento restante que cuelga en las paredes se encuentra inservible por la herrumbre.",
+   "B": "La gárgola situada aquí permanece inmóvil como si fuese una simple escultura de piedra, resultando completamente invulnerable mientras no actúe ni ataque. El arcón próximo oculta un mecanismo trampa: si un personaje busca tesoros sin desarmarlo previamente, la efigie despierta de inmediato y asesta un golpe al intruso. Si el aventurero desactiva el resorte con éxito, Zargon le revelará el peligroso ardid que acaba de neutralizar.",
+   "C": "El Guerrero del Terror emplazado en este sector blande una hoja encantada. El aventurero que aseste el golpe de gracia a este campeón se apodera de dicha arma, que corresponde al artefacto Azote de Orcos."
+  },
+  "reglas_especiales": "La corona retribuye la eliminación de adversarios con una tarifa fija por pieza: 10 monedas de oro por goblin, 20 por orco, 30 por abominación y 50 por Guerrero del Terror. Zargon debe llevar la cuenta de las bajas infligidas por cada aventurero para liquidar el botín al finalizar la incursión.",
+  "cierre": "Con el último ocupante derrotado, el eco de la batalla se apaga en las galerías del bastión. Los héroes aseguran el complejo para las tropas del Rey y recogen las armas mágicas confiscadas a los líderes caídos."
+ },
+ "avisos": [
+  "Cobro por monstruo eliminado (10 po goblin, 20 po orco, 30 po abominación, 50 po guerrero del terror) → opción simple: recompensa.oro en 0 y Zargon anota las bajas en la mesa para repartir el oro manualmente.",
+  "entradas sin miniatura (clave miniatura omitida): estatua_gargola"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "hq_m11_el_bastion_del_terror",
+  "resumen": "El grupo asalta el Bastión del Terror para eliminar la guarnición enemiga que asola el este, neutralizar una gárgola latente vinculada a un cofre trampa y reclamar la espada mágica Azote de Orcos.",
+  "fuente": {
+   "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+   "paginas": "24-25"
+  }
+ }
+}

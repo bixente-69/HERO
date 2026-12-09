@@ -1,0 +1,359 @@
+/* ==========================================================================
+   DesHero Core — Hoja de Estilos Principal (Tema Mazmorra / Pergamino)
+   ========================================================================== */
+
+/* Variables globales de color y tipografía */
+:root {
+  --color-fondo: #0f0d13;
+  --color-superficie: #1a1622;
+  --color-superficie-alt: #241f2e;
+  --color-borde: #3d3448;
+  --color-texto: #e8e2d5;
+  --color-texto-atenuado: #a89f91;
+  --color-acento-dorado: #c9a038;
+  --color-acento-rojo: #8b1a1a;
+  --color-rojo-brillante: #d32f2f;
+  --color-rojo-fondo: #381416;
+  --color-ambar: #ffa000;
+  --color-ambar-fondo: #382c12;
+  --color-verde: #388e3c;
+  --color-verde-fondo: #122b15;
+  --color-gris-inactivo: #5c554e;
+  --fuente-base: system-ui, -apple-system, sans-serif;
+}
+
+/* Reset básico (Móvil primero) */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-base);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* Estructura principal del contenedor de la aplicación */
+[data-nucleo="app"] {
+  display: flex;
+  flex-direction: column;
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 0.75rem;
+  gap: 0.75rem;
+}
+
+/* Zonas principales */
+[data-zona="cabecera"] {
+  border-bottom: 2px solid var(--color-acento-dorado);
+  padding-bottom: 0.5rem;
+  text-align: center;
+}
+
+[data-zona="cabecera"] h1 {
+  color: var(--color-acento-dorado);
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+}
+
+[data-zona="navegacion"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 61px;
+  padding: 0 0 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+}
+
+[data-zona="navegacion"][data-nav="oculta"] {
+  display: none;
+}
+
+[data-zona="navegacion"] .barra-superior-marca {
+  justify-content: flex-start;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.25rem;
+  border: 0;
+  background: transparent;
+}
+
+.barra-superior-icono {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.barra-superior-titulo {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.0125rem;
+}
+
+.barra-superior-ajustes {
+  font-size: 0.875rem;
+}
+
+[data-estilo="entrada"] {
+  color: var(--e-texto, var(--color-texto));
+  background-color: var(--e-superficie, var(--color-superficie));
+}
+
+[data-nucleo="app"]:has([data-estilo="entrada"]) [data-zona="navegacion"] {
+  color: var(--e-texto, var(--color-texto));
+  background-color: var(--e-fondo, var(--color-fondo));
+}
+
+[data-zona="avisos"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+[data-zona="pantalla"] {
+  flex: 1;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+/* Botones y elementos táctiles (altura y anchura mínima 44px) */
+button,
+[data-area],
+[data-accion] {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--color-acento-dorado);
+  border-radius: 4px;
+  background-color: var(--color-superficie-alt);
+  color: var(--color-texto);
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button:hover,
+[data-area]:hover,
+[data-accion]:hover {
+  background-color: var(--color-borde);
+  border-color: var(--color-acento-dorado);
+}
+
+/* Resaltado de la página / sección activa */
+[aria-current="page"] {
+  background-color: var(--color-acento-rojo);
+  color: #ffffff;
+  border-color: var(--color-acento-dorado);
+  font-weight: bold;
+}
+
+/* Lista de piezas y estados de carga */
+[data-lista="piezas"] {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+[data-pieza] {
+  padding: 0.65rem 0.85rem;
+  border-radius: 4px;
+  border-left: 5px solid var(--color-gris-inactivo);
+  background-color: var(--color-fondo);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+[data-estado="cargada"] {
+  border-left-color: var(--color-verde);
+  background-color: var(--color-verde-fondo);
+}
+[data-estado="cargada"]::before {
+  content: "✓";
+  color: var(--color-verde);
+  font-weight: bold;
+}
+
+[data-estado="fallida"] {
+  border-left-color: var(--color-rojo-brillante);
+  background-color: var(--color-rojo-fondo);
+}
+[data-estado="fallida"]::before {
+  content: "✕";
+  color: var(--color-rojo-brillante);
+  font-weight: bold;
+}
+
+[data-estado="inactiva"] {
+  border-left-color: var(--color-gris-inactivo);
+  color: var(--color-texto-atenuado);
+  opacity: 0.75;
+}
+[data-estado="inactiva"]::before {
+  content: "⊝";
+  color: var(--color-gris-inactivo);
+}
+
+[data-estado="sustituida"] {
+  border-left-color: var(--color-ambar);
+  background-color: var(--color-ambar-fondo);
+}
+[data-estado="sustituida"]::before {
+  content: "⇄";
+  color: var(--color-ambar);
+  font-weight: bold;
+}
+
+/* Avisos: informativos en ámbar, errores en rojo */
+[data-aviso] {
+  padding: 0.65rem 0.85rem;
+  border-radius: 4px;
+  border: 1px solid var(--color-ambar);
+  background-color: var(--color-ambar-fondo);
+  color: var(--color-texto);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+[data-aviso][data-pieza] {
+  border-color: var(--color-rojo-brillante);
+  background-color: var(--color-rojo-fondo);
+}
+
+/* Pantallas específicas */
+[data-pantalla="error"] {
+  border: 2px solid var(--color-rojo-brillante);
+  background-color: var(--color-rojo-fondo);
+  color: var(--color-texto);
+  padding: 1.25rem;
+  text-align: center;
+  border-radius: 6px;
+}
+
+[data-pantalla="cargando"] {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  font-size: 1.15rem;
+  color: var(--color-acento-dorado);
+}
+
+/* Contenido vacío */
+[data-vacia="true"] {
+  padding: 1.5rem;
+  text-align: center;
+  font-style: italic;
+  color: var(--color-texto-atenuado);
+  border: 1px dashed var(--color-borde);
+  border-radius: 4px;
+}
+
+/* Ajustes y controles de formulario */
+[data-ajuste] {
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+input[type="checkbox"][data-ajuste] {
+  min-width: 24px;
+  min-height: 24px;
+  accent-color: var(--color-acento-dorado);
+  cursor: pointer;
+}
+
+/* Elemento para copias de seguridad */
+[data-copia] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-borde);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+[data-pantalla="ajustes"] input[type="file"] {
+  min-height: 44px;
+  max-width: 100%;
+}
+
+/* Módulos o piezas montadas */
+[data-montada] {
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  padding: 0.75rem;
+  margin-top: 0.75rem;
+  background-color: var(--color-fondo);
+}
+
+/* Componente específico para dados */
+[data-dados] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background-color: var(--color-superficie-alt);
+  border: 1px solid var(--color-acento-dorado);
+  border-radius: 4px;
+}
+
+/* Adaptación para pantallas tipo tableta */
+@media (min-width: 600px) {
+  [data-nucleo="app"] {
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+  [data-zona="cabecera"] h1 {
+    font-size: 1.8rem;
+  }
+  [data-zona="navegacion"] {
+    justify-content: space-between;
+  }
+}
+
+/* Accesibilidad: preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Lo oculto con el atributo hidden debe ocultarse aunque el botón tenga su propio display */
+[hidden] {
+  display: none !important;
+}
+
+/* Cada ajuste en su línea: etiqueta a la izquierda y control a la derecha */
+[data-pantalla="ajustes"] label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 30rem;
+  padding: 0.35rem 0;
+}

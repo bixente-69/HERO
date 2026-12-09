@@ -1,0 +1,204 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 2,
+  "ficha": "maga_02",
+  "historia_id": "maga_m02_en_tierra_sagrada",
+  "titulo": "En Tierra Sagrada",
+  "lugar": "Cavernas Subterráneas Sagradas",
+  "rol": "introduccion",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Encuentra la celda de los dos cortesanos cautivos al sur de las cavernas y abate al guardián que la vigila: con él caído, los cortesanos quedan libres.",
+    "donde": null
+  },
+  "transporte": null,
+  "cambios_mapa": [],
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "F5"
+  },
+  "salida": null,
+  "recompensa": {
+    "oro": 150,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "orco",
+  "dificultad": "media",
+  "imagenes": {
+    "entrada": "escena.maga.m02",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Superada la primera prueba, la Reina Terrellia encomienda a Galaden su segunda misión en solitario: descender a unas grutas al sur del reino donde dos sirvientes de la corte han sido apresados por las fuerzas del Terror.",
+    "pergamino": "Tu segundo desafío exige liberar a dos cortesanos raptados recientemente por las fuerzas del Terror. Los captores escondieron a ambos elfos dentro de unas cavernas subterráneas al sur del reino, accesibles únicamente por una escalera de caracol. Ábrete paso desde esos peldaños, rescátalos y guíalos de vuelta hacia la superficie.",
+    "notas": {
+      "A": "Al registrar la sala se hallan jirones de seda y joyas partidas sin valor, además de 300 monedas de oro en el cofre.",
+      "B": "Quien busque tesoros en esta estancia encuentra un Yelmo igual al de la Armería.",
+      "C": "Entre los estantes de la biblioteca hay una Poción Curativa que restablece hasta 4 Puntos Corporales.",
+      "D": "Aquí aguardan los dos palaciegos. Tras vencer al guardián de la estancia, el héroe puede escoltarlos hasta la escalera de caracol. El cofre guarda 200 monedas de oro."
+    },
+    "reglas_especiales": "Aventura en solitario para Galaden (sin mercenarios). Los monstruos errantes aparecen de dos en dos (2 Orcos). Al regresar a salvo con los cortesanos, la Reina entrega 150 monedas de oro.",
+    "cierre": "De vuelta en la superficie con ambos palaciegos ilesos, Galaden recibe el agradecimiento personal de la Reina Terrellia y una bolsa con 150 monedas de oro."
+  },
+  "resumen": "Segunda prueba en solitario de Galaden en cavernas del sur. Abate al guardián de una abominación y escolta a dos cortesanos hasta la escalera.",
+  "momentos": [
+    {
+      "id": "m02_tesoro_a",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G3",
+          "F3"
+        ]
+      },
+      "repite": false,
+      "titulo": "Seda rasgada y oro",
+      "texto": "Sobre las losas húmedas yacen jirones de seda palaciega y abalorios rotos sin valor alguno, prueba del rapto reciente. Dentro del cofre relucen 300 monedas de oro.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 300,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m02_tesoro_b",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "S7"
+        ]
+      },
+      "repite": false,
+      "titulo": "Yelmo en el hogar",
+      "texto": "Junto a la chimenea encuentras un robusto Yelmo de acero en perfecto estado, digno de la guardia del reino.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "yelmo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02_tesoro_c",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "X8"
+        ]
+      },
+      "repite": false,
+      "titulo": "Poción Curativa",
+      "texto": "Escondido tras los pergaminos polvorientos aparece un vial con Poción Curativa, capaz de sanar hasta 4 Puntos Corporales.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_curativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02_encuentro_lobo",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "O17",
+          "P17"
+        ]
+      },
+      "repite": false,
+      "titulo": "Aullido en la galería",
+      "texto": "Un rugido gutural retumba entre las paredes rezumantes de humedad: un enorme Lobo Gigante acecha la antesala de la prisión.",
+      "mesa": "Recuerda que un monstruo de dos casillas puede atacar en diagonal a cualquier casilla adyacente, aunque mire hacia otro lado.",
+      "imagen": "escena.maga.lobos_gigantes",
+      "efectos": []
+    },
+    {
+      "id": "m02_cautivos_d",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "T16",
+          "T17"
+        ]
+      },
+      "repite": false,
+      "titulo": "Los cortesanos cautivos",
+      "texto": "Al fondo de la caverna distinguen tu silueta dos cortesanos de la Reina, acurrucados tras una monstruosa abominación que custodia su celda.",
+      "mesa": "No puedes guiar a los dos palaciegos fuera de la sala hasta abatir al monstruo que los vigila.",
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m02_guardian_abatido",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "T17"
+      },
+      "repite": false,
+      "titulo": "¡Camino despejado!",
+      "texto": "La bestia se desploma sobre la piedra fría. Los dos cortesanos se ponen en pie aliviados y se preparan para seguirte de vuelta hacia la escalera de caracol.",
+      "mesa": "Coloca dos fichas de aliado junto a Galaden; muévelos con su misma velocidad hasta la escalera de caracol.",
+      "imagen": "escena.general.victoria",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    },
+    {
+      "id": "m02_tesoro_d",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T16",
+          "T18"
+        ]
+      },
+      "repite": false,
+      "titulo": "Cofre de la celda",
+      "texto": "Antes de partir, registras el cofre de la estancia y recoges 200 monedas de oro acumuladas por los carceleros.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 200,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    }
+  ],
+  "pendientes": [
+    "En solitario en el libro: se juega con un solo héroe (Galaden).",
+    "Los monstruos errantes aparecen de dos en dos (2 Orcos); la app coloca 1 por defecto y el segundo se añade en mesa.",
+    "Los dos cortesanos liberados se escoltan físicamente en el tablero hasta la escalera de caracol tras derrotar al guardián en T17."
+  ],
+  "fuente": {
+    "pdf": "LA MAGA DEL ESPEJO.pdf",
+    "paginas": "10"
+  }
+}

@@ -1,0 +1,240 @@
+// nucleo.js — Bucle central del motor (aplicar), registro de resolutores y ganchos para DesHero (A3a).
+
+import {
+  Rechazo,
+  AccionNoImplementada,
+  ResolutorNoImplementado,
+  DocumentoInvalido,
+  AccionSinEventos,
+} from './errores.js';
+import { normalizarEstado, entradaCatalogo } from './estado.js';
+import { comprobarPartidaTerminada, comprobarPendiente } from './comprobaciones.js';
+import { tirar, pedirTirada } from './tiradas.js';
+import { TIPOS_ACCION, MANEJADORES, RESOLUTORES, tandaDe } from '../acciones/index.js';
+import { tratarDanoRecibido, resolverRescate } from './muerte.js';
+import { comprobarFin } from './fin.js';
+import { caducar } from './estados.js';
+import { alEmitirEvento } from './rotura_estados.js';
+import { esAliadoDeMision, ACCIONES_DEL_ALIADO_DE_MISION } from './turno.js';
+import { evaluarMomentos } from './momentos.js';
+
+// Registro de resolutores para pendientes (tiradas, elecciones, etc.)
+const resolutores = new Map();
+
+export function registrarResolutor(para, fn) {
+  resolutores.set(para, fn);
+}
+
+export function obtenerResolutor(para) {
+  return resolutores.get(para) ?? RESOLUTORES[para] ?? null;
+}
+
+// Registro de ganchos del ciclo de vida del motor
+export const ganchos = {};
+
+export function registrarGancho(nombre, fn) {
+  if (!ganchos[nombre]) {
+    ganchos[nombre] = [];
+  }
+  ganchos[nombre].push(fn);
+}
+
+export function ejecutarGancho(nombre, ctx, ...args) {
+  const lista = ganchos[nombre];
+  if (!lista || lista.length === 0) return;
+  for (const fn of lista) {
+    fn(ctx, ...args);
+  }
+}
+
+registrarGancho('despuesDeDano', (ctx, figura, info) => tratarDanoRecibido(ctx, figura, info));
+registrarGancho('despuesDeCorregir', (ctx, sobre) => {
+  if (sobre?.clase === 'figura') {
+    const figura = ctx.estado.figuras?.find((f) => f && f.id === sobre.id);
+    if (figura && figura.pc === 0 && figura.vivo !== false) {
+      tratarDanoRecibido(ctx, figura, { origen: 'correccion' });
+    }
+  }
+});
+
+/**
+ * Función pura central del motor: aplica una acción sobre un estado y devuelve
+ * { estado, eventos }.
+ * - Si el documento es inválido (no es objeto, tipo no reconocido, falta datos.geometria) -> lanza DocumentoInvalido.
+ * - Si la acción está en el vocabulario pero no tiene manejador registrado -> lanza AccionNoImplementada.
+ * - Si la acción es rechazada por reglas -> devuelve { estado: copia normalizada de la entrada, eventos: [accion_rechazada] }.
+ * - Si es aceptada -> devuelve el estado modificado y la lista de eventos emitidos (>= 1).
+ * Nunca modifica los documentos de entrada.
+ */
+export function aplicar(estado, accion) {
+  // 1. Validar forma de documento de estado
+  if (!estado || typeof estado !== 'object' || Array.isArray(estado)) {
+    throw new DocumentoInvalido('El estado debe ser un objeto');
+  }
+  if (!estado.datos || !estado.datos.geometria) {
+    throw new DocumentoInvalido('Falta datos.geometria en el estado');
+  }
+
+  // Validar forma de documento de acción
+  if (!accion || typeof accion !== 'object' || Array.isArray(accion)) {
+    throw new DocumentoInvalido('La acción debe ser un objeto');
+  }
+  if (typeof accion.tipo !== 'string') {
+    throw new DocumentoInvalido('La acción debe tener un tipo de texto');
+  }
+  if (!TIPOS_ACCION.includes(accion.tipo)) {
+    throw new DocumentoInvalido(`Tipo de acción desconocido: ${accion.tipo}`);
+  }
+  if (typeof accion.actor !== 'string') {
+    throw new DocumentoInvalido('La acción debe especificar un actor');
+  }
+
+  // 2. Trabajar sobre una copia normalizada
+  const estadoTrabajo = normalizarEstado(estado);
+
+  // 3. Buscar manejador
+  const manejador = MANEJADORES[accion.tipo];
+  if (!manejador || typeof manejador.aplicar !== 'function') {
+    throw new AccionNoImplementada(accion.tipo, tandaDe(accion.tipo));
+  }
+
+  // 4. Preparar contexto
+  const eventos = [];
+  const ctx = {
+    estado: estadoTrabajo,
+    accion,
+    eventos,
+    emitir: (ev) => {
+      eventos.push(ev);
+      alEmitirEvento(ctx, ev);
+    },
+    rechazar: (motivo, detalle) => {
+      throw new Rechazo(motivo, detalle);
+    },
+    get rng() {
+      return estadoTrabajo.rng;
+    },
+    tirar: (args) => tirar(ctx, args),
+    pedirTirada: (args) => pedirTirada(ctx, args),
+    // catalogo(id) busca en todos los catálogos; catalogo(nombre, id) en uno concreto
+    catalogo: (a, b) => (b === undefined ? entradaCatalogo(estadoTrabajo, a) : estadoTrabajo.datos?.catalogo?.[a]?.[b] ?? null),
+    get geometria() {
+      return estadoTrabajo.datos.geometria;
+    },
+    ganchos,
+  };
+  ctx.evaluarMomentos = () => evaluarMomentos(ctx);
+
+  // 5. Ejecutar manejador. El núcleo hace él mismo las dos comprobaciones comunes de CONTRATOS §2.7 y «partida terminada»,
+  //    salvo que el manejador declare `exento = {pendiente: true, fin: true}` (consultar, corregir, deshacer, aportar_tirada, elegir).
+  const exento = manejador.exento ?? {};
+  try {
+    if (!exento.fin) comprobarPartidaTerminada(ctx);
+    const movimientoAntes = estadoTrabajo.turno?.movimiento?.estado;
+    const actorAntes = estadoTrabajo.turno?.actor;
+    const misionAntes = estadoTrabajo.mision?.estado;
+    if (!exento.pendiente) {
+      if (
+        estadoTrabajo.pendiente?.para === 'salvar_heroe'
+        && (accion.tipo === 'beber_pocion' || accion.tipo === 'lanzar_hechizo')
+      ) {
+        if (accion.actor !== estadoTrabajo.pendiente.actor) {
+          ctx.rechazar('objetivo_invalido', 'El rescate solo puede realizarlo el héroe en peligro');
+        }
+        if (
+          accion.tipo === 'lanzar_hechizo'
+          && estadoTrabajo.turno?.fase === 'heroes'
+          && estadoTrabajo.turno?.actor === accion.actor
+          && estadoTrabajo.turno?.accion_usada === true
+        ) {
+          ctx.rechazar('ya_actuo', 'El héroe ya actuó en su turno');
+        }
+        const ref = accion.tipo === 'beber_pocion' ? accion.pocion : accion.hechizo;
+        const opcionId = `${accion.tipo === 'beber_pocion' ? 'pocion' : 'hechizo'}:${ref}`;
+        const esCandidato = (estadoTrabajo.pendiente.opciones ?? []).some((opt) =>
+          (typeof opt === 'string' ? opt === opcionId : opt?.id === opcionId)
+        );
+        if (!esCandidato) {
+          ctx.rechazar('objetivo_invalido', 'La opción no está entre los candidatos de rescate');
+        }
+        const pendiente = estadoTrabajo.pendiente;
+        estadoTrabajo.pendiente = null;
+        resolverRescate(ctx, {
+          pendiente,
+          accion: {
+            tipo: 'elegir',
+            actor: accion.actor,
+            opcion: opcionId,
+            objetivos: accion.objetivos,
+          },
+        });
+        comprobarFin(ctx);
+        if (
+          misionAntes === 'en_curso'
+          && estadoTrabajo.mision?.estado !== 'en_curso'
+        ) {
+          caducar(ctx, 'mision');
+        }
+        if (eventos.length === 0) {
+          throw new AccionSinEventos(accion.tipo);
+        }
+        return {
+          estado: normalizarEstado(estadoTrabajo),
+          eventos,
+        };
+      }
+      comprobarPendiente(ctx);
+    }
+    const figuraActor = estadoTrabajo.figuras?.find((f) => f && f.id === accion.actor);
+    if (figuraActor && esAliadoDeMision(figuraActor)) {
+      if (!ACCIONES_DEL_ALIADO_DE_MISION.includes(accion.tipo)) {
+        ctx.rechazar('no_permitido_a_figura');
+      }
+    }
+    manejador.aplicar(ctx, accion);
+    if (
+      movimientoAntes !== 'terminado'
+      && estadoTrabajo.turno?.movimiento?.estado === 'terminado'
+    ) {
+      const figura = estadoTrabajo.figuras?.find((item) => item?.id === actorAntes);
+      if (figura) caducar(ctx, 'movimiento', figura);
+    }
+    comprobarFin(ctx);
+    evaluarMomentos(ctx);
+    comprobarFin(ctx);
+    if (
+      misionAntes === 'en_curso'
+      && estadoTrabajo.mision?.estado !== 'en_curso'
+    ) {
+      caducar(ctx, 'mision');
+    }
+  } catch (err) {
+    if (err instanceof Rechazo) {
+      const evRechazo = {
+        tipo: 'accion_rechazada',
+        accion: accion.tipo,
+        actor: accion.actor,
+        motivo: err.motivo,
+      };
+      if (err.detalle !== undefined && err.detalle !== null) {
+        evRechazo.detalle = String(err.detalle);
+      }
+      return {
+        estado: normalizarEstado(estado),
+        eventos: [evRechazo],
+      };
+    }
+    throw err;
+  }
+
+  // 6. Validar que la acción aceptada emitió al menos 1 evento
+  if (eventos.length === 0 && !exento.sin_eventos) {
+    throw new AccionSinEventos(accion.tipo);
+  }
+
+  // El estado que sale siempre está normalizado (un manejador puede haber reemplazado una sección entera sin los valores por defecto).
+  return {
+    estado: normalizarEstado(estadoTrabajo),
+    eventos,
+  };
+}

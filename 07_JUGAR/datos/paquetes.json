@@ -1,0 +1,70 @@
+{
+ "formato": "deshero_lista_paquetes",
+ "version": 1,
+ "paquetes": [
+  {
+   "id": "campana_ejemplo_mision_01",
+   "titulo": "campana ejemplo mision 01",
+   "heroes": 2,
+   "dificultad": "facil",
+   "tipo": "limpieza",
+   "archivo": "../04_DATOS/paquetes_ejemplo/campana_ejemplo_mision_01.json"
+  },
+  {
+   "id": "campana_ejemplo_mision_02",
+   "titulo": "campana ejemplo mision 02",
+   "heroes": 2,
+   "dificultad": "media",
+   "tipo": "huida",
+   "archivo": "../04_DATOS/paquetes_ejemplo/campana_ejemplo_mision_02.json"
+  },
+  {
+   "id": "campana_ejemplo_mision_03",
+   "titulo": "campana ejemplo mision 03",
+   "heroes": 2,
+   "dificultad": "dificil",
+   "tipo": "jefe",
+   "archivo": "../04_DATOS/paquetes_ejemplo/campana_ejemplo_mision_03.json"
+  },
+  {
+   "id": "ejemplo_escolta_4h",
+   "titulo": "ejemplo escolta 4h",
+   "heroes": 4,
+   "dificultad": "media",
+   "tipo": "escolta",
+   "archivo": "../04_DATOS/paquetes_ejemplo/ejemplo_escolta_4h.json"
+  },
+  {
+   "id": "ejemplo_huida_3h",
+   "titulo": "ejemplo huida 3h",
+   "heroes": 3,
+   "dificultad": "facil",
+   "tipo": "huida",
+   "archivo": "../04_DATOS/paquetes_ejemplo/ejemplo_huida_3h.json"
+  },
+  {
+   "id": "ejemplo_jefe_4h",
+   "titulo": "ejemplo jefe 4h",
+   "heroes": 4,
+   "dificultad": "dificil",
+   "tipo": "jefe",
+   "archivo": "../04_DATOS/paquetes_ejemplo/ejemplo_jefe_4h.json"
+  },
+  {
+   "id": "ejemplo_la_prueba",
+   "titulo": "La Prueba",
+   "heroes": 4,
+   "dificultad": "dificil",
+   "tipo": "jefe",
+   "archivo": "../04_DATOS/paquetes_ejemplo/ejemplo_la_prueba.json"
+  },
+  {
+   "id": "ejemplo_rescate_2h",
+   "titulo": "ejemplo rescate 2h",
+   "heroes": 2,
+   "dificultad": "media",
+   "tipo": "rescate",
+   "archivo": "../04_DATOS/paquetes_ejemplo/ejemplo_rescate_2h.json"
+  }
+ ]
+}

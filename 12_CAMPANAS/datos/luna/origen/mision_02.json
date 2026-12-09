@@ -1,0 +1,802 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_02",
+ "titulo": "La Guarida de los Contrabandistas",
+ "orden": 2,
+ "de": 10,
+ "campana_id": "luna",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "facil",
+  "tema": "mixto",
+  "semilla": 8002,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 02",
+   "enemigos": [
+    "abominacion",
+    "arquero_elfico",
+    "asesina",
+    "espectro",
+    "esqueleto",
+    "goblin",
+    "guardia_magico",
+    "guerrero_elfico",
+    "orco",
+    "sectario_terror"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa_hechicero",
+    "tumba"
+   ],
+   "trampas": [
+    "bloque",
+    "foso",
+    "lanza",
+    "trampa_abrojos"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 9,
+    "max": 9
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 2
+    },
+    {
+     "id": "arquero_elfico",
+     "cantidad": 2
+    },
+    {
+     "id": "asesina",
+     "cantidad": 3
+    },
+    {
+     "id": "espectro",
+     "cantidad": 3
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 5
+    },
+    {
+     "id": "goblin",
+     "cantidad": 2
+    },
+    {
+     "id": "guardia_magico",
+     "cantidad": 1
+    },
+    {
+     "id": "guerrero_elfico",
+     "cantidad": 2
+    },
+    {
+     "id": "orco",
+     "cantidad": 1
+    },
+    {
+     "id": "sectario_terror",
+     "cantidad": 11
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa_hechicero",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "goblin"
+  },
+  "expansion": "luna_del_terror"
+ },
+ "quest": {
+  "id": "mision_02",
+  "title": "La Guarida de los Contrabandistas",
+  "rock": [
+   "M1:Z1",
+   "A2:A18",
+   "O2:Z6",
+   "F5:I9",
+   "R7:Z8",
+   "R9:T9",
+   "Z9:Z11",
+   "S10:T10",
+   "H11:I13",
+   "R11:T13",
+   "F14:I18",
+   "S14:T14",
+   "A19:H19"
+  ],
+  "doors": [
+   {
+    "at": "F11",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "Q14",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "E2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "D5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "C10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "D15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Q19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "X19",
+    "edge": "N",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "B17",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "estante_armas",
+    "at": "F2",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "tumba",
+    "at": "J2",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "biblioteca",
+    "at": "B5",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "N8",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "B11"
+   },
+   {
+    "kind": "alacena",
+    "at": "N12",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "chimenea",
+    "at": "J14",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "O14"
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "S15",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "X15",
+    "w": 2,
+    "h": 3
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_abrojos",
+    "at": "D1"
+   },
+   {
+    "kind": "trampa_abrojos",
+    "at": "H1"
+   },
+   {
+    "kind": "trampa_abrojos",
+    "at": "M9"
+   },
+   {
+    "kind": "bloque",
+    "at": "H10"
+   },
+   {
+    "kind": "trampa_abrojos",
+    "at": "L11"
+   },
+   {
+    "kind": "lanza",
+    "at": "M14"
+   },
+   {
+    "kind": "lanza",
+    "at": "N16"
+   },
+   {
+    "kind": "foso",
+    "at": "Q16"
+   },
+   {
+    "kind": "lanza",
+    "at": "M18"
+   }
+  ],
+  "blocked": [
+   "A1",
+   "L1",
+   "J7",
+   "B10",
+   "R10",
+   "Z12",
+   "J13",
+   "P13",
+   "I19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M2",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "arquero_elfico",
+    "at": "B1"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "J1"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "K1"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "B2"
+   },
+   {
+    "kind": "asesina",
+    "at": "G2"
+   },
+   {
+    "kind": "asesina",
+    "at": "I2"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C3"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "E3"
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "H4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "J4"
+   },
+   {
+    "kind": "espectro",
+    "at": "K4"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "L4"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "C5"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "E5"
+   },
+   {
+    "kind": "espectro",
+    "at": "K5"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "L5"
+   },
+   {
+    "kind": "espectro",
+    "at": "D6"
+   },
+   {
+    "kind": "guardia_magico",
+    "at": "C7"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "O9"
+   },
+   {
+    "kind": "goblin",
+    "at": "J10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "M10"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "O10"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "C11"
+   },
+   {
+    "kind": "orco",
+    "at": "J11"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "O11"
+   },
+   {
+    "kind": "abominacion",
+    "at": "R14"
+   },
+   {
+    "kind": "goblin",
+    "at": "O15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S17"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "T17"
+   },
+   {
+    "kind": "abominacion",
+    "at": "P18"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T18"
+   },
+   {
+    "kind": "asesina",
+    "at": "U18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "D",
+    "at": "C8"
+   },
+   {
+    "letter": "C",
+    "at": "F10"
+   },
+   {
+    "letter": "B",
+    "at": "D12"
+   },
+   {
+    "letter": "H",
+    "at": "W12"
+   },
+   {
+    "letter": "A",
+    "at": "D16"
+   },
+   {
+    "letter": "F",
+    "at": "K16"
+   },
+   {
+    "letter": "G",
+    "at": "W16"
+   },
+   {
+    "letter": "E",
+    "at": "P17"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Recuperar la llave del escondite y reunir allí a todos los héroes.",
+   "donde": "W12"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "B17"
+  },
+  "zonas": [
+   {
+    "letra": "D",
+    "at": "C8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S7"
+   },
+   {
+    "letra": "C",
+    "at": "F10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    }
+   },
+   {
+    "letra": "B",
+    "at": "D12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S12"
+   },
+   {
+    "letra": "H",
+    "at": "W12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona H; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S16"
+   },
+   {
+    "letra": "A",
+    "at": "D16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S20"
+   },
+   {
+    "letra": "F",
+    "at": "K16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona F; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S18"
+   },
+   {
+    "letra": "G",
+    "at": "W16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona G; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S22"
+   },
+   {
+    "letra": "E",
+    "at": "P17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S19"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 2
+   },
+   {
+    "id": "arquero_elfico",
+    "cantidad": 2
+   },
+   {
+    "id": "asesina",
+    "cantidad": 3
+   },
+   {
+    "id": "espectro",
+    "cantidad": 3
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 5
+   },
+   {
+    "id": "goblin",
+    "cantidad": 2
+   },
+   {
+    "id": "guardia_magico",
+    "cantidad": 1
+   },
+   {
+    "id": "guerrero_elfico",
+    "cantidad": 2
+   },
+   {
+    "id": "orco",
+    "cantidad": 1
+   },
+   {
+    "id": "sectario_terror",
+    "cantidad": 11
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "laberinto",
+   "disfraz_y_sigilo",
+   "mercado_negro"
+  ],
+  "momentos": [
+   {
+    "id": "m02_disfraces",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Rostros prestados",
+    "texto": "Un ciudadano ofrece ropas locales. Cada héroe puede comenzar disfrazado y pasar por un vecino más.",
+    "mesa": "Quien acepte toma una ficha de disfraz. Conservadla hasta romper las restricciones de armas, armadura o magia.",
+    "imagen": "escena.luna.informante",
+    "efectos": []
+   },
+   {
+    "id": "m02_botin_b",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "D12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Golpe silencioso",
+    "texto": "Tras el puesto del guardia hay dinero y material para continuar ocultos.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 100,
+      "repartir": false,
+      "objetos": [
+       "bomba_humo_luna",
+       "bomba_humo_luna",
+       "pocion_curacion_luna",
+       "yelmo"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m02_trampa",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "J10"
+     ]
+    },
+    "repite": false,
+    "titulo": "El vigía goblin",
+    "texto": "Un goblin custodia el mecanismo del corredor. Si reconoce a un intruso, hará caer el bloque.",
+    "mesa": "Si quien entra en su línea de visión no está disfrazado, activa el bloque móvil del mapa. Un héroe disfrazado adyacente puede retirar al goblin sin acción.",
+    "imagen": "escena.general.trampa",
+    "efectos": []
+   },
+   {
+    "id": "m02_llave",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "P17"
+     ]
+    },
+    "repite": false,
+    "titulo": "La llave robada",
+    "texto": "Entre las monedas del arcón aparece la llave del escondite.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 200,
+      "repartir": false,
+      "objetos": [
+       "llave_escondite"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m02_zerese",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "W16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Zerese, vieja aliada",
+    "texto": "La mercader revela dónde se oculta el refugio, aunque su llave fue robada.",
+    "mesa": "Aquí puede usarse el Mercado Negro. Buscar tesoro en esta sala no entrega nada.",
+    "imagen": "escena.luna.informante",
+    "efectos": []
+   },
+   {
+    "id": "m02_refugio",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "W12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Refugio seguro",
+    "texto": "La puerta del escondite cede ante la llave recuperada. Dentro, por fin, hay calma.",
+    "mesa": "Solo se entra con la llave. La misión termina cuando estén dentro todos los héroes.",
+    "imagen": "escena.general.victoria",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.luna.m02",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "goblin"
+  }
+ },
+ "texto": {
+  "historia": "Bajo Elethorn prospera una ciudad clandestina llena de refugiados, comerciantes y patrullas nerviosas.",
+  "pergamino": "Mezclaos con la población, recuperad fuerzas y averiguad cómo entrar en el escondite secreto.",
+  "notas": {
+   "A": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "B": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "C": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "D": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "E": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "F": "Consulta el momento o la regla especial correspondiente a la zona F; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "G": "Consulta el momento o la regla especial correspondiente a la zona G; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "H": "Consulta el momento o la regla especial correspondiente a la zona H; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+  },
+  "reglas_especiales": "Los disfraces evitan algunas alarmas y permiten neutralizar en silencio a ciertos vigilantes.",
+  "cierre": "Con la llave recuperada, la compañía cierra la puerta del refugio y descansa lejos de las patrullas."
+ },
+ "avisos": [
+  "Las cartas de monstruo errante representan a un ladrón que quita 25 monedas salvo a un héroe disfrazado; el motor no modifica el mazo según estado.",
+  "Disfraces, inactividad de guardias y eliminaciones silenciosas se controlan en mesa porque no existen efectos de estado o retirada de monstruos.",
+  "El Guardia Mágico de D rechaza al héroe disfrazado y cierra la puerta; se resuelve en mesa.",
+  "En F pueden donarse 200 monedas para ganar reputación y desbloquear un mercenario; reputación, pagos y desbloqueos no tienen efecto compatible.",
+  "El escondite permite curación y búsquedas especiales según las reglas generales de campaña; se gestiona en mesa."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "luna_m02_la_guarida_de_los_contrabandistas",
+  "resumen": "Una misión social y de sigilo: conseguir una llave y alcanzar el escondite.",
+  "fuente": {
+   "pdf": "11.1 - Luna Del Terror - Libro de Misiones.pdf",
+   "paginas": "17"
+  }
+ }
+}

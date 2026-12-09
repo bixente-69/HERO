@@ -1,0 +1,184 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 1,
+  "ficha": "cripta_01",
+  "historia_id": "cripta_m01_la_taberna_la_rata_y_la_vela",
+  "titulo": "La Taberna «La Rata y la Vela»",
+  "lugar": "Ciudad ocupada",
+  "rol": "introduccion",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Escapar de la taberna asaltada, recuperar la pista del mapa entre las patrullas enemigas y llegar a la escalera del escondite secreto.",
+    "donde": "X2"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "sala",
+    "at": "K18"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [],
+  "imagenes": {
+    "entrada": "escena.cripta.m01",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "orco",
+  "dificultad": "facil",
+  "texto": {
+    "historia": "La ciudad permanece tomada por las tropas de Zargon mientras Brynn, Galaden, Kehli y Syrus descansan brevemente en su taberna habitual. Un gnomo ebrio les muestra un viejo mapa rumbo a una cripta bajo el Pantano de las Penas, pero un asesino goblin lo apuñala delante de todos y huye con el documento.",
+    "pergamino": "Toda gran gesta da comienzo entre jarras en una taberna. Mientras os tomáis un respiro en la ciudad ocupada, un gnomo achispado parlotea sobre una cripta perdida en el Pantano de las Penas donde reposa una antigua arma forjada por enanos. Extrae un mapa arrugado y os promete parte del botín si lo acompañáis, cuando de pronto un alarido hiela la sala: el gnomo cae inerte sobre la mesa y un goblin esgrime una hoja manchada, sonriendo con malicia mientras os arrebata el pergamino.",
+    "notas": {
+      "A": "El grupo comienza sentado alrededor de la mesa principal de la taberna «La Rata y la Vela».",
+      "B": "Al estallar la reyerta, el posadero Toni escapa por un pasadizo secreto hasta esta estancia. Si los aventureros hallan la puerta oculta y entran, el asustado tabernero les obsequia el Anillo del Retorno, aunque en esta incursión no sirve para volver al refugio porque la partida arrancó en el local.",
+      "C": "El taller de herrería quedó reducido a escombros. Al registrar el recinto por primera vez, el héroe rescata a la herrera atrapada bajo unas vigas caídas y recibe en agradecimiento una Daga Mágica Arrojadiza.",
+      "D": "Los guardias vigilan el arcón de provisiones del invasor, protegido con un dardo venenoso. Quien intente abrirlo sin haber desarmado antes el mecanismo sufrirá 2 Puntos de Cuerpo de daño; dentro aguardan dos Pociones de Velocidad."
+    },
+    "reglas_especiales": "Al iniciar la aventura ya se coloca la sala de la escalera con sus dos puertas cerradas, pues los héroes conocen dónde queda su refugio secreto. El Anillo del Retorno obtenido del tabernero no puede emplearse para regresar a dicho escondite durante esta primera misión.",
+    "cierre": "Tras abrirse paso entre los orcos y goblins que patrullan el barrio y rescatar a los vecinos en apuros, el grupo logra escabullirse hasta su refugio subterráneo con el mapa recobrado. A salvo tras los muros de piedra, llega el momento de examinar con calma qué secretos encierran sus trazos."
+  },
+  "resumen": "Emboscada en la taberna ocupada tras el asesinato del gnomo del mapa. Los héroes deben abrirse camino por las calles invadidas hasta su escondite secreto.",
+  "pendientes": [
+    "Trampa de dardo venenoso en el cofre de suministros (sala D, H2): el primer héroe que busque tesoro allí sin haber buscado y desarmado antes la trampa pierde 2 Puntos de Cuerpo en la mesa.",
+    "El Anillo del Retorno recibido de Toni (sala B) no puede activarse durante esta primera misión para teletransportarse al escondite, pues la partida comenzó en la taberna.",
+    "El gnomo ebrio y la herrera atrapada son personajes narrativos sin ficha independiente en la aplicación."
+  ],
+  "momentos": [
+    {
+      "id": "m01_inicio_taberna",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Sangre sobre la mesa",
+      "texto": "El gnomo se desploma ante vuestros ojos mientras un goblin huye con el mapa hacia las calles tomadas. Desenfundáis las armas al instante: debéis alcanzar la escalera de vuestro refugio secreto.",
+      "mesa": "La ubicación del escondite (sala de la escalera, con sus dos puertas cerradas) ya es conocida por el grupo.",
+      "imagen": "escena.cripta.gnomo",
+      "efectos": []
+    },
+    {
+      "id": "m01_toni_escondite",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "F11",
+          "G11",
+          "F12",
+          "G12",
+          "F13",
+          "G13"
+        ]
+      },
+      "repite": false,
+      "titulo": "El refugio de Toni",
+      "texto": "Tras franquear la entrada secreta dais con Toni, agazapado entre sacos y barriles. Agradecido por apartar de allí a los invasores, os confía una sortija encantada.",
+      "mesa": "Toni entrega el Anillo del Retorno al héroe. Recordad que en esta misión no puede usarse para volver al escondite.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "anillo_retorno"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m01_herreria_ruinas",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G6"
+        ]
+      },
+      "repite": false,
+      "titulo": "Rescate entre los escombros",
+      "texto": "Al apartar los maderos quemados de la fragua derruida escucháis un gemido. Lográis liberar a la herrera atrapada, quien os tiende una pequeña hoja mágica como muestra de gratitud.",
+      "mesa": "La Daga Mágica Arrojadiza inflige 1 punto de daño automático sin defensa a un enemigo visible y se pierde tras lanzarla.",
+      "imagen": "escena.cripta.herreria",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "daga_magica_arrojadiza"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m01_cofre_suministros",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "H3"
+        ]
+      },
+      "repite": false,
+      "titulo": "El arcón de suministros",
+      "texto": "Forzáis la tapa del cofre que custodiaban los monstruos y descubrís dos frascos de vidrio brillante entre los pertrechos saqueados por la guarnición.",
+      "mesa": "Si ningún héroe buscó y desarmó antes la trampa de dardo venenoso del cofre, quien lo registra pierde 2 Puntos de Cuerpo.",
+      "imagen": "escena.cripta.cofre_dardo",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_velocidad",
+            "pocion_velocidad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m01_patrulla_terror",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "J7",
+          "Q13"
+        ]
+      },
+      "repite": false,
+      "titulo": "Guardias de la ocupación",
+      "texto": "El choque metálico de armaduras pesadas resuena en la avenida. Un Guerrero del Terror cierra la marcha de los pieles verdes, dispuesto a impedir que alcancéis el escondite.",
+      "mesa": null,
+      "imagen": "escena.cripta.guerrero_terror",
+      "efectos": []
+    },
+    {
+      "id": "m01_vista_escondite",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "V2",
+          "X2",
+          "Y5"
+        ]
+      },
+      "repite": false,
+      "titulo": "Las puertas del refugio",
+      "texto": "Al doblar la última esquina divisáis al fin el acceso a vuestro escondite clandestino. Solo unos pasos os separan de la escalera que conduce bajo tierra.",
+      "mesa": null,
+      "imagen": "escena.cripta.consejo",
+      "efectos": []
+    }
+  ],
+  "fuente": {
+    "pdf": "12_1_La_Cripta_De_La_Oscuridad_Perpetua_Libro_de_Misiones.PDF",
+    "paginas": "4"
+  }
+}

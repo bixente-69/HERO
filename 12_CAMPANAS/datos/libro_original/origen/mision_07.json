@@ -1,0 +1,619 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_07",
+ "titulo": "El Mago Perdido",
+ "orden": 7,
+ "de": 14,
+ "campana_id": "libro_original",
+ "peticion": {
+  "tipo": "jefe",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8007,
+  "jefe": "wardoz",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 07",
+   "enemigos": [
+    "esqueleto",
+    "gargola",
+    "guerrero_terror",
+    "momia",
+    "wardoz"
+   ],
+   "jefes": [
+    "wardoz"
+   ],
+   "pnj": [],
+   "muebles": [
+    "banco_alquimista",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa"
+   ],
+   "trampas": [
+    "foso"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 2,
+    "max": 2
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 10
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 4
+    },
+    {
+     "id": "momia",
+     "cantidad": 1
+    },
+    {
+     "id": "wardoz",
+     "cantidad": 1
+    }
+   ],
+   "muebles": [
+    "banco_alquimista",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa"
+   ],
+   "recompensa_oro": 400,
+   "monstruo_errante": "momia"
+  }
+ },
+ "quest": {
+  "id": "mision_07",
+  "title": "El Mago Perdido",
+  "rock": [
+   "A1:Z4",
+   "A5:A19",
+   "J5:Z5",
+   "J6:L6",
+   "O6:Z6",
+   "R7:Z9",
+   "K8:P12",
+   "V10:Z14",
+   "H11:I13",
+   "J14:L14",
+   "J15:N18",
+   "Z15:Z18",
+   "K19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "F7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "D10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "C15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "C19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H19",
+    "edge": "N",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "H5",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "chimenea",
+    "at": "B6",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "T11",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "H14"
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "O14",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "Y15",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "O18"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "H15"
+   },
+   {
+    "kind": "foso",
+    "at": "H18"
+   }
+  ],
+  "blocked": [
+   "B10",
+   "U10",
+   "B19",
+   "J19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M6",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "esqueleto",
+    "at": "D7"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "J7"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Q7"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "E8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "B12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C13"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "J13"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Q13"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "D14"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S14"
+   },
+   {
+    "kind": "wardoz",
+    "at": "Q15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "W15"
+   },
+   {
+    "kind": "momia",
+    "at": "W16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "B17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "W17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C18"
+   },
+   {
+    "kind": "gargola",
+    "at": "T18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "K7"
+   },
+   {
+    "letter": "A",
+    "at": "P7"
+   },
+   {
+    "letter": "A",
+    "at": "J12"
+   },
+   {
+    "letter": "A",
+    "at": "Q12"
+   },
+   {
+    "letter": "C",
+    "at": "I14"
+   },
+   {
+    "letter": "D",
+    "at": "P18"
+   },
+   {
+    "letter": "B",
+    "at": "Y18"
+   }
+  ],
+  "texts": [
+   {
+    "text": "WARDOZ",
+    "at": "Q16"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "matar_jefe",
+   "descripcion": "Eliminar a Wardoz y descubrir su destino regresando a la escalera.",
+   "donde": "Q15"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "H5"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "K7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Zargon, advierte que estos centinelas son Guerreros del Terror pétreos. "
+    }
+   },
+   {
+    "letra": "A",
+    "at": "P7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Zargon, advierte que estos centinelas son Guerreros del Terror pétreos. "
+    }
+   },
+   {
+    "letra": "A",
+    "at": "J12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Zargon, advierte que estos centinelas son Guerreros del Terror pétreos. "
+    }
+   },
+   {
+    "letra": "A",
+    "at": "Q12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Zargon, advierte que estos centinelas son Guerreros del Terror pétreos. "
+    }
+   },
+   {
+    "letra": "C",
+    "at": "I14",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El cofre oculta un mecanismo traicionero de aguja ponzoñosa. "
+    },
+    "sala": "S17"
+   },
+   {
+    "letra": "D",
+    "at": "P18",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El zombi ataviado con ropajes ceremoniales de hechicero es el propio Wardoz, consumido por las artes oscuras. "
+    },
+    "sala": "S19"
+   },
+   {
+    "letra": "B",
+    "at": "Y18",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Esta dependencia servía como sala de armamento. "
+    },
+    "sala": "S22"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 10
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 4
+   },
+   {
+    "id": "momia",
+    "cantidad": 1
+   },
+   {
+    "id": "wardoz",
+    "cantidad": 1
+   }
+  ],
+  "recompensa": {
+   "oro": 400,
+   "objetos": [
+    "armadura_borin"
+   ],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "bonus_dado_monstruos",
+   "efecto_aturdidor_de_zona",
+   "cofre_trampa"
+  ],
+  "momentos": [
+   {
+    "id": "m07_umbral",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "D7"
+     ]
+    },
+    "repite": false,
+    "titulo": "El bastión silencioso",
+    "texto": "Las brasas de la chimenea iluminan un vestíbulo frío donde esqueletos armados aguardan junto a las puertas.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   },
+   {
+    "id": "m07_guerreros_petreos",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "J7",
+      "Q7",
+      "J13",
+      "Q13"
+     ]
+    },
+    "repite": false,
+    "titulo": "Guerreros de piedra",
+    "texto": "Estatuas acorazadas de granito cobran impulso en las salas de guardia. Su dura piel mineral resiste los golpes mejor que el hierro.",
+    "mesa": "Los guerreros acorazados de piedra lanzan 1 dado adicional al defenderse durante toda la aventura.",
+    "imagen": "escena.original.petreos",
+    "efectos": []
+   },
+   {
+    "id": "m07_cofre_purpura_c",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "I14"
+     ]
+    },
+    "repite": false,
+    "titulo": "Aguja y frasco púrpura",
+    "texto": "Una aguja envenenada hiere a quien abre el cofre. En su interior solo hay un frasco sellado con un líquido violáceo imposible de identificar.",
+    "mesa": "Si ya desactivasteis la aguja en mesa, ignorad los 2 puntos de daño. Guardad el frasco hasta que alguien decida beberlo.",
+    "imagen": "escena.general.trampa",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 2,
+      "cifra": "cuerpo",
+      "a": "heroe"
+     },
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "objetos": [
+       "brebaje_purpura"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m07_armadura_b",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "Y18"
+     ]
+    },
+    "repite": false,
+    "titulo": "La Armadura de Borin",
+    "texto": "En el viejo arsenal halláis una coraza enana prodigiosamente intacta: es la legendaria Armadura de Borin.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "objetos": [
+       "armadura_borin"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m07_wardoz_cae",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "Q15"
+    },
+    "repite": false,
+    "titulo": "El trágico fin de Wardoz",
+    "texto": "Al caer el zombi envuelto en andrajos de hechicero comprendéis con pesar la verdad: la magia oscura consumió al propio Wardoz.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m07_cofre_wardoz_d",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "P18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Diario y oro de Wardoz",
+    "texto": "Los pergaminos del banco de alquimista confirman cómo el Terror corrompió a Wardoz. Dentro del cofre recogéis 144 monedas de oro.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 144,
+      "objetos": []
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.original.m07",
+   "jefe": "escena.original.wardoz",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "wardoz",
+   "figura": "zombi",
+   "at": "Q15",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 5,
+    "ataque": 2,
+    "defensa": 3,
+    "cuerpo": 1,
+    "mente": 0,
+    "verificado": false,
+    "fuente": "memoria del modelo (HeroQuest 2021); confirmar con la Pantalla del Controlador o las cartas de monstruo"
+   }
+  },
+  "monstruo_errante": {
+   "id": "momia"
+  }
+ },
+ "texto": {
+  "historia": "La corte real se halla sumida en la incertidumbre tras la súbita ausencia de Wardoz, el hechicero de confianza del monarca. Temiendo que haya caído bajo el influjo corruptor de Zargon, el Rey encomienda a los aventureros una incursión en su morada para esclarecer su aciago destino. El recinto oculta autómatas petrificados y peligrosos brebajes arcanos.",
+  "pergamino": "Graves noticias turban la paz de palacio: Wardoz, consejero arcano de Su Majestad, lleva semanas sin comparecer ante el trono. Se sospecha que el sabio pudo perecer a manos de traidores o haber sucumbido a las siniestras tentaciones del Terror. Vuestro cometido consiste en infiltraros en su bastión y determinar la suerte corrida por el mago. Si lográis desentrañar el enigma y retornar a la escalera de entrada, el monarca retribuirá a cada superviviente con una bolsa de cien monedas áureas.",
+  "notas": {
+   "A": "Zargon, advierte que estos centinelas son Guerreros del Terror pétreos. Debido a su composición mineral reforzada, añaden 1 dado extra a sus tiradas de defensa frente a cualquier acometida.",
+   "B": "Esta dependencia servía como sala de armamento. El aventurero pionero en realizar una búsqueda de tesoros en este aposento descubre el valioso artefacto conocido como Armadura de Borin.",
+   "C": "El cofre oculta un mecanismo traicionero de aguja ponzoñosa. Quien registre el mueble sin anular previamente el resorte sufre 2 puntos corporales de daño por veneno. En su interior reposa una ampolla con un líquido violáceo misterioso. Si un héroe ingiere el brebaje, sufre un gusto repugnante y queda petrificado durante 5 turnos completos: en ese lapso permanece completamente inmóvil, pero resulta inmune e invulnerable a cualquier daño. Transcurridos esos cinco turnos, recupera su estado habitual.",
+   "D": "El zombi ataviado con ropajes ceremoniales de hechicero es el propio Wardoz, consumido por las artes oscuras. Una vez abatido el no-muerto, la primera búsqueda de tesoro en la sala revela 144 monedas de oro en el cofre y una serie de manuscritos sobre la mesa de trabajo que atestiguan la trágica degradación mental del mago bajo la influencia del Terror."
+  },
+  "reglas_especiales": "Los Guerreros del Terror que custodian esta fortaleza están esculpidos en sólida roca mágica, lo que les confiere 1 dado de defensa adicional en cualquier combate. Para representar a Wardoz se emplea la figura de zombi situada en la cámara D, reconociéndolo por sus andrajosas vestiduras talares. La misión se cumple al abatir a Wardoz y retornar con vida a los escalones de partida.",
+  "cierre": "Con los escritos de Wardoz bajo el brazo y tras comprobar con pesar su trágica transformación, abandonáis el baluarte y regresáis al campamento. El monarca recompensa vuestro valor con el oro convenido, lamentando la pérdida de su antiguo consejero."
+ },
+ "avisos": [
+  "La gratificación real es de 100 monedas por cada héroe que regrese con vida a la escalera (400 en total para el grupo completo).",
+  "Guerreros pétreos: los enemigos acorazados de piedra suman 1 dado extra al defenderse en mesa durante esta aventura.",
+  "La trampa de aguja envenenada del cofre C no puede detectarse ni desactivarse previamente en la aplicación; salta al buscar tesoro.",
+  "Brebaje púrpura del cofre C: si un héroe lo bebe, queda petrificado durante 5 turnos completos (sin moverse, pero invulnerable a cualquier daño) y luego vuelve a la normalidad; se aplica en mesa."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "hq_m07_el_mago_perdido",
+  "resumen": "El mago de la corte ha desaparecido y el monarca encarga investigar su paradero. En su fortaleza protegida por guerreros de piedra, los héroes descubren que Wardoz ha mutado en zombi por culpa de la magia del Terror.",
+  "fuente": {
+   "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+   "paginas": "16-17"
+  }
+ }
+}

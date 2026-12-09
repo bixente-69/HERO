@@ -1,0 +1,176 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 3,
+  "ficha": "luna_03",
+  "historia_id": "luna_m03_terror_bajo_la_lluvia",
+  "titulo": "Terror bajo la Lluvia",
+  "lugar": "Calles de Elethorn",
+  "rol": "introduccion",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Dar con la puerta del Velo del Cuervo entre las marcadas con una X y, cuando la encontréis, volver todos a la escalera.",
+    "donde": null
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "X17"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "espectro",
+  "dificultad": "media",
+  "texto": {
+    "historia": "La lluvia vacía las calles mientras las patrullas buscan a quienes preguntan demasiado.",
+    "pergamino": "Interrogad con cautela a los ciudadanos ocultos. Tres respuestas acertadas os conducirán al Velo del Cuervo.",
+    "notas": {
+      "A": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "B": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "C": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "D": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+      "X": "Consulta el momento o la regla especial correspondiente a la zona X; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "reglas_especiales": "Las puertas marcadas se interrogan sin abrirse. Cada calavera es una pista; con tres, la siguiente puerta marcada conduce al destino.",
+    "cierre": "Detrás de la puerta correcta aguarda la primera pista firme sobre la conspiración."
+  },
+  "resumen": "Pesquisa urbana por puertas marcadas, con disfraces, sobornos y una posible batalla.",
+  "pendientes": [
+    "En B puede gastarse reputación para desbloquear un mercenario; se resuelve en mesa.",
+    "En C puede gastarse reputación para retirar enemigos; si no, se abre la puerta y aparecen los del mapa. El motor no ofrece decisiones con pago.",
+    "Los enemigos inactivos de la plaza pueden retirarse al quedar adyacentes a un héroe disfrazado; no hay estado de disfraz o inactividad.",
+    "El monstruo errante depende del disfraz: Espectro si lo conserva y Guardia Mágico si no. Se elige en mesa.",
+    "No se visitan puestos de venta tras la misión.",
+    "La app no cuenta pistas: la puerta correcta del Velo del Cuervo es siempre la del extremo oeste (B17 O) y al abrirla se cumple el objetivo.",
+    "La app no cuenta pistas: la puerta correcta del Velo del Cuervo es siempre la del extremo oeste (B17 O) y al abrirla se cumple el objetivo."
+  ],
+  "fuente": {
+    "pdf": "11.1 - Luna Del Terror - Libro de Misiones.pdf",
+    "paginas": "19"
+  },
+  "imagenes": {
+    "entrada": "escena.luna.m03",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m03_disfraces",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Bajo capas oscuras",
+      "texto": "Antes de salir a la lluvia, cada héroe puede ocultar su identidad.",
+      "mesa": "Quien quiera empieza con una ficha de disfraz y respeta sus limitaciones.",
+      "imagen": "escena.luna.m03",
+      "efectos": []
+    },
+    {
+      "id": "m03_pesquisa",
+      "cuando": {
+        "tipo": "puerta",
+        "cualquiera_de": [
+          {
+            "at": "K7",
+            "borde": "N"
+          },
+          {
+            "at": "D10",
+            "borde": "N"
+          },
+          {
+            "at": "G10",
+            "borde": "N"
+          },
+          {
+            "at": "I11",
+            "borde": "N"
+          },
+          {
+            "at": "T19",
+            "borde": "N"
+          }
+        ]
+      },
+      "repite": false,
+      "titulo": "Una voz tras la puerta",
+      "texto": "Alguien escucha al otro lado y susurra: «No es aquí. La Cuadrilla se reúne lejos de esta calle, hacia el oeste.»",
+      "mesa": "Si queréis jugarlo como el libro, llamad en vez de abrir: tirad un dado de combate; una calavera es una pista.",
+      "imagen": "escena.luna.informante",
+      "efectos": []
+    },
+    {
+      "id": "m03_puerta_correcta",
+      "cuando": {
+        "tipo": "puerta",
+        "puerta": {
+          "at": "B17",
+          "borde": "W"
+        }
+      },
+      "repite": false,
+      "titulo": "La señal del cuervo",
+      "texto": "La puerta cede y una talla de cuervo sobre el dintel confirma que habéis dado con el Velo del Cuervo. Ya no hay más que buscar en estas calles: volved a la escalera.",
+      "mesa": null,
+      "imagen": "escena.luna.cuervo",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    },
+    {
+      "id": "m03_veterano",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "F11"
+        ]
+      },
+      "repite": false,
+      "titulo": "Un veterano dispuesto",
+      "texto": "Un viejo amigo de Galaden aún conserva voluntad de combatir.",
+      "mesa": "El grupo puede gastar una ficha de reputación para desbloquear un mercenario élfico.",
+      "imagen": "escena.luna.informante",
+      "efectos": []
+    },
+    {
+      "id": "m03_arsenal",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T6"
+        ]
+      },
+      "repite": false,
+      "titulo": "Armas para la revuelta",
+      "texto": "La habitación guarda un generoso alijo arrebatado a las patrullas.",
+      "mesa": "Añadid también dos pociones al azar.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 200,
+          "repartir": false,
+          "objetos": [
+            "bomba_humo_luna",
+            "espada_larga",
+            "ballesta"
+          ]
+        }
+      ]
+    }
+  ],
+  "sin_muros": [
+    "J7:Q13"
+  ]
+}

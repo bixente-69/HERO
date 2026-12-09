@@ -1,0 +1,832 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_08",
+ "titulo": "Voces del Otro Lado",
+ "orden": 8,
+ "de": 10,
+ "campana_id": "luna",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8008,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 08",
+   "enemigos": [
+    "abominacion",
+    "arquero_elfico",
+    "asesina",
+    "goblin",
+    "guardia_magico",
+    "guerrero_elfico",
+    "guerrero_terror",
+    "orco",
+    "sectario_terror"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "estante_armas",
+    "estatua_guerrero_elfico",
+    "mesa",
+    "mesa_hechicero",
+    "tumba"
+   ],
+   "trampas": [
+    "foso",
+    "lanza",
+    "trampa_abrojos"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 11,
+    "max": 11
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 8
+    },
+    {
+     "id": "arquero_elfico",
+     "cantidad": 1
+    },
+    {
+     "id": "asesina",
+     "cantidad": 5
+    },
+    {
+     "id": "goblin",
+     "cantidad": 8
+    },
+    {
+     "id": "guardia_magico",
+     "cantidad": 3
+    },
+    {
+     "id": "guerrero_elfico",
+     "cantidad": 2
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 2
+    },
+    {
+     "id": "orco",
+     "cantidad": 7
+    },
+    {
+     "id": "sectario_terror",
+     "cantidad": 6
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "estante_armas",
+    "estatua_guerrero_elfico",
+    "mesa",
+    "mesa_hechicero",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "guerrero_terror"
+  },
+  "expansion": "luna_del_terror"
+ },
+ "quest": {
+  "id": "mision_08",
+  "title": "Voces del Otro Lado",
+  "rock": [
+   "A1:I1",
+   "R1:Z5",
+   "A2:E4",
+   "B5:E9",
+   "V6:Y9",
+   "F11:G13",
+   "R11:U13",
+   "J14:L18",
+   "T14:U14",
+   "T15:Y15",
+   "T16:X16",
+   "T17:Y18",
+   "A19:N19",
+   "T19:X19"
+  ],
+  "doors": [
+   {
+    "at": "O15",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "J3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "G5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "T10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J11",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "H14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "B16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "A10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z19",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "chimenea",
+    "at": "I6",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "estatua_guerrero_elfico",
+    "at": "M6"
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "S6",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "tumba",
+    "at": "K9",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "B11",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "estante_armas",
+    "at": "V11",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "V12",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "alacena",
+    "at": "B14",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "estatua_guerrero_elfico",
+    "at": "M14"
+   },
+   {
+    "kind": "mesa",
+    "at": "G15",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "estatua_guerrero_elfico",
+    "at": "N15"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_abrojos",
+    "at": "J2"
+   },
+   {
+    "kind": "foso",
+    "at": "K3"
+   },
+   {
+    "kind": "trampa_abrojos",
+    "at": "J5"
+   },
+   {
+    "kind": "foso",
+    "at": "N9"
+   },
+   {
+    "kind": "trampa_abrojos",
+    "at": "Z9"
+   },
+   {
+    "kind": "foso",
+    "at": "N11"
+   },
+   {
+    "kind": "foso",
+    "at": "H12"
+   },
+   {
+    "kind": "trampa_abrojos",
+    "at": "I12"
+   },
+   {
+    "kind": "lanza",
+    "at": "D16"
+   },
+   {
+    "kind": "foso",
+    "at": "M16"
+   },
+   {
+    "kind": "lanza",
+    "at": "C17"
+   }
+  ],
+  "blocked": [
+   "J1",
+   "Q1",
+   "M2",
+   "N4",
+   "A5",
+   "Z6",
+   "I10",
+   "N16",
+   "A18",
+   "Y19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M18",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "abominacion",
+    "at": "K1"
+   },
+   {
+    "kind": "abominacion",
+    "at": "P1"
+   },
+   {
+    "kind": "goblin",
+    "at": "G2"
+   },
+   {
+    "kind": "asesina",
+    "at": "L2"
+   },
+   {
+    "kind": "abominacion",
+    "at": "F3"
+   },
+   {
+    "kind": "abominacion",
+    "at": "H3"
+   },
+   {
+    "kind": "abominacion",
+    "at": "G4"
+   },
+   {
+    "kind": "arquero_elfico",
+    "at": "F6"
+   },
+   {
+    "kind": "asesina",
+    "at": "K6"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "G7"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "R7"
+   },
+   {
+    "kind": "asesina",
+    "at": "Z7"
+   },
+   {
+    "kind": "guardia_magico",
+    "at": "G8"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "M8"
+   },
+   {
+    "kind": "goblin",
+    "at": "N8"
+   },
+   {
+    "kind": "orco",
+    "at": "O8"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "S8"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "U8"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "H9"
+   },
+   {
+    "kind": "abominacion",
+    "at": "P9"
+   },
+   {
+    "kind": "abominacion",
+    "at": "T9"
+   },
+   {
+    "kind": "asesina",
+    "at": "H11"
+   },
+   {
+    "kind": "guerrero_elfico",
+    "at": "I11"
+   },
+   {
+    "kind": "abominacion",
+    "at": "P11"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "M12"
+   },
+   {
+    "kind": "goblin",
+    "at": "N12"
+   },
+   {
+    "kind": "orco",
+    "at": "O12"
+   },
+   {
+    "kind": "goblin",
+    "at": "B15"
+   },
+   {
+    "kind": "orco",
+    "at": "I15"
+   },
+   {
+    "kind": "guardia_magico",
+    "at": "Z15"
+   },
+   {
+    "kind": "goblin",
+    "at": "C16"
+   },
+   {
+    "kind": "orco",
+    "at": "Z16"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "D17"
+   },
+   {
+    "kind": "orco",
+    "at": "I17"
+   },
+   {
+    "kind": "asesina",
+    "at": "N17"
+   },
+   {
+    "kind": "goblin",
+    "at": "Z17"
+   },
+   {
+    "kind": "orco",
+    "at": "C18"
+   },
+   {
+    "kind": "orco",
+    "at": "D18"
+   },
+   {
+    "kind": "guardia_magico",
+    "at": "F18"
+   },
+   {
+    "kind": "sectario_terror",
+    "at": "I18"
+   },
+   {
+    "kind": "goblin",
+    "at": "Z18"
+   },
+   {
+    "kind": "goblin",
+    "at": "Z19"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "D",
+    "at": "P4"
+   },
+   {
+    "letter": "C",
+    "at": "M10"
+   },
+   {
+    "letter": "A",
+    "at": "C12"
+   },
+   {
+    "letter": "E",
+    "at": "X12"
+   },
+   {
+    "letter": "B",
+    "at": "F16"
+   },
+   {
+    "letter": "F",
+    "at": "Y16"
+   }
+  ],
+  "texts": [
+   {
+    "text": "ESP",
+    "at": "P3"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Contener la magia del reflejo, proteger a los refugiados y alcanzar la salida al Palacio.",
+   "donde": "Z19"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A10",
+   "borde": "W"
+  },
+  "zonas": [
+   {
+    "letra": "D",
+    "at": "P4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S4"
+   },
+   {
+    "letra": "C",
+    "at": "M10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "A",
+    "at": "C12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S12"
+   },
+   {
+    "letra": "E",
+    "at": "X12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S16"
+   },
+   {
+    "letra": "B",
+    "at": "F16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S17"
+   },
+   {
+    "letra": "F",
+    "at": "Y16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Consulta el momento o la regla especial correspondiente a la zona F; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+    },
+    "sala": "S22"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 8
+   },
+   {
+    "id": "arquero_elfico",
+    "cantidad": 1
+   },
+   {
+    "id": "asesina",
+    "cantidad": 5
+   },
+   {
+    "id": "goblin",
+    "cantidad": 8
+   },
+   {
+    "id": "guardia_magico",
+    "cantidad": 3
+   },
+   {
+    "id": "guerrero_elfico",
+    "cantidad": 2
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 2
+   },
+   {
+    "id": "orco",
+    "cantidad": 7
+   },
+   {
+    "id": "sectario_terror",
+    "cantidad": 6
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "reanimacion_de_monstruos",
+   "defender_a_pnj",
+   "escape_contra_reloj"
+  ],
+  "salida": {
+   "at": "Z19",
+   "borde": "E"
+  },
+  "momentos": [
+   {
+    "id": "m08_reanimacion",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "Los muertos no descansan",
+    "texto": "La magia de los espejos intenta devolver a la lucha a cada enemigo abatido.",
+    "mesa": "La primera vez que muera un monstruo que no sea zombi, tira un dado de combate. Con escudo negro, sustitúyelo por un zombi.",
+    "imagen": "escena.luna.reflejo",
+    "efectos": []
+   },
+   {
+    "id": "m08_forastero",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "C12"
+     ]
+    },
+    "repite": false,
+    "titulo": "El comprador encapuchado",
+    "texto": "Una figura fantasmal ofrece doscientas monedas por cada ficha de reputación y luego se desvanece.",
+    "mesa": "Decidid cuántas fichas vender y sumad 200 monedas por cada una. Si se le ataca, desaparece sin comerciar.",
+    "imagen": "escena.luna.informante",
+    "efectos": []
+   },
+   {
+    "id": "m08_mercenario",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "F16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Lealtad en armas",
+    "texto": "Un soldado fiel a la Reina se ofrece a contener a los invasores.",
+    "mesa": "Desbloquead un mercenario élfico y colocadlo. Los monstruos lo atacan primero; si sobrevive a esta sala, acompaña al grupo.",
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m08_escudo",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "M10"
+     ]
+    },
+    "repite": false,
+    "titulo": "El Escudo del Alba",
+    "texto": "Tras la batalla, el forastero surge detrás de la tumba, entrega un escudo radiante y desaparece.",
+    "mesa": "Solo buscad aquí después de derrotar a todos los monstruos de la sala C.",
+    "imagen": "escena.luna.amuleto",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "escudo_alba"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m08_fisura",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "P7",
+      "borde": "N"
+     }
+    },
+    "repite": false,
+    "titulo": "Una grieta en la realidad",
+    "texto": "La fisura muestra un mundo de Terror. La mente de quien abrió la puerta decidirá qué logra cruzar.",
+    "mesa": "Tira un dado rojo y suma la Mente del héroe: 1–4, coloca tres Espectros; 5–6, pierde 1 punto de Mente; más de 6, queda ileso. Después la fisura se cierra.",
+    "imagen": "escena.luna.reflejo",
+    "efectos": []
+   },
+   {
+    "id": "m08_zerese",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "X12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Última parada",
+    "texto": "Zerese abre su baúl de mercancías: esta será la última ocasión de comprar antes del palacio.",
+    "mesa": "Permitid una visita al Mercado Negro.",
+    "imagen": "escena.general.tesoro",
+    "efectos": []
+   },
+   {
+    "id": "m08_salida",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "Z19"
+     ]
+    },
+    "repite": false,
+    "titulo": "Camino al Palacio",
+    "texto": "Los refugiados quedan atrás y el paso secreto asciende hacia el recinto real.",
+    "mesa": null,
+    "imagen": "escena.general.victoria",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.luna.m08",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "guerrero_terror"
+  }
+ },
+ "texto": {
+  "historia": "Los Portales Espejo reaniman a los caídos y abren grietas hacia un reino hostil.",
+  "pergamino": "Detened el ritual, salvad a quienes se refugian bajo la ciudad y encontrad el paso hacia el Palacio Real.",
+  "notas": {
+   "A": "Consulta el momento o la regla especial correspondiente a la zona A; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "B": "Consulta el momento o la regla especial correspondiente a la zona B; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "C": "Consulta el momento o la regla especial correspondiente a la zona C; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "D": "Consulta el momento o la regla especial correspondiente a la zona D; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "E": "Consulta el momento o la regla especial correspondiente a la zona E; cualquier decisión y montaje físico indicado se resuelve en la mesa.",
+   "F": "Consulta el momento o la regla especial correspondiente a la zona F; cualquier decisión y montaje físico indicado se resuelve en la mesa."
+  },
+  "reglas_especiales": "Cada enemigo no zombi puede reanimarse una vez como zombi. Los refugiados y la puerta final deben protegerse.",
+  "cierre": "La ruta queda asegurada y los supervivientes pueden ocultarse mientras los héroes marchan al palacio."
+ },
+ "avisos": [
+  "La reanimación exige una tirada por la primera muerte de cada monstruo no zombi; el motor no ofrece un disparador genérico por derrota ni sustitución condicional.",
+  "Compra de reputación y gestión de mercenarios se resuelven en mesa.",
+  "El Escudo del Alba se entrega solo cuando han caído todos los monstruos de C; el disparador se aproxima con un enemigo representativo y la mesa confirma la condición.",
+  "La fisura suma un dado rojo a la Mente del héroe, combinación no admitida por azar; se tira y aplica en mesa.",
+  "La puerta F tiene 2 puntos de Cuerpo, defiende con 3 dados y concede reputación si sobrevive hasta eliminar a los atacantes; el motor no gestiona objetos atacables.",
+  "No se visitan puestos de venta tras la misión."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "luna_m08_voces_del_otro_lado",
+  "resumen": "Defensa de refugiados frente a reanimados, una fisura planar y un asalto a la salida.",
+  "fuente": {
+   "pdf": "11.1 - Luna Del Terror - Libro de Misiones.pdf",
+   "paginas": "29"
+  }
+ }
+}

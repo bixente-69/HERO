@@ -1,0 +1,1826 @@
+/* ==========================================================================
+   07_JUGAR/pantalla/turno.css
+   Estilo visual del turno (A8d · E2): barra fija Mover · Acción · Terminar,
+   panel de opciones de acción/gratis, hoja inferior de parámetros.
+   Móvil primero (375 px), botones grandes (>= 56 px), sin scroll horizontal.
+   ========================================================================== */
+
+[data-jugar="raiz"] {
+  --turno-alto: 84px;
+}
+
+[data-jugar="raiz"][data-con-barra="true"],
+[data-jugar="raiz"]:has([data-zona="turno"]) {
+  padding-bottom: calc(var(--turno-alto) + 16px) !important;
+}
+
+/* ==========================================================================
+   BARRA FIJA DE TURNO
+   ========================================================================== */
+
+[data-jugar="raiz"] [data-zona="turno"] {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99998;
+  height: var(--turno-alto, 84px);
+  min-height: 80px;
+  max-height: var(--turno-alto, 84px);
+  background-color: var(--j-tarjeta, #ffffff);
+  border-top: 1px solid var(--j-borde, #d1d5db);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.12);
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (min-width: 720px) {
+  [data-jugar="raiz"] [data-zona="turno"] {
+    width: min(720px, calc(100vw - 32px));
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    bottom: 16px;
+    height: auto;
+    min-height: 80px;
+    max-height: none;
+    border-radius: 16px;
+    border: 1px solid var(--j-borde, #d1d5db);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    padding: 8px 12px;
+    gap: 8px;
+  }
+}
+
+/* Botones principales de la barra */
+[data-jugar="raiz"] .opcion-turno {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: 88px;
+  min-height: 64px;
+  height: auto;
+  max-height: 68px;
+  padding: 5px 3px;
+  border-radius: 12px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-tarjeta, #ffffff);
+  color: var(--j-texto, #1f2937);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-sizing: border-box;
+  font-family: inherit;
+  user-select: none;
+  text-decoration: none;
+  overflow: visible;
+  text-align: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+@media (min-width: 720px) {
+  [data-jugar="raiz"] .opcion-turno {
+    padding: 6px 8px;
+    max-height: none;
+  }
+}
+
+[data-jugar="raiz"] .opcion-turno:hover:not(:disabled) {
+  background-color: var(--j-fondo, #f9f8f5);
+}
+
+[data-jugar="raiz"] .opcion-turno:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+[data-jugar="raiz"] .opcion-turno:focus-visible {
+  outline: 3px solid var(--j-destacado, #991b1b);
+  outline-offset: 2px;
+}
+
+/* Iconos de los botones principales mediante ::before */
+[data-jugar="raiz"] [data-opcion-turno="mover"]::before,
+[data-jugar="raiz"] [data-opcion-turno="accion"]::before,
+[data-jugar="raiz"] [data-opcion-turno="terminar"]::before {
+  font-size: 20px;
+  line-height: 1;
+  height: 20px;
+  display: block;
+}
+
+[data-jugar="raiz"] [data-opcion-turno="mover"]::before {
+  content: "\1F463";
+}
+
+[data-jugar="raiz"] [data-opcion-turno="accion"]::before {
+  content: "\2694\FE0F";
+}
+
+[data-jugar="raiz"] [data-opcion-turno="terminar"]::before {
+  content: "\23ED\FE0F";
+}
+
+[data-jugar="raiz"] .turno-etiqueta {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  text-align: center;
+  margin: 0;
+}
+
+@media (min-width: 720px) {
+  [data-jugar="raiz"] .turno-etiqueta {
+    font-size: 16px;
+  }
+}
+
+[data-jugar="raiz"] [data-valor="turno-sub"] {
+  display: block;
+  font-size: 11px;
+  color: var(--j-texto-suave, #4b5563);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  text-align: center;
+  margin: 0;
+}
+
+@media (min-width: 720px) {
+  [data-jugar="raiz"] [data-valor="turno-sub"] {
+    font-size: 11.5px;
+  }
+}
+
+/* Botón Mover activo */
+[data-jugar="raiz"] [data-opcion-turno="mover"][aria-pressed="true"] {
+  border-color: var(--j-alcanzable-borde, #10b981);
+  background-color: var(--j-alcanzable, #d1fae5);
+  color: var(--j-texto, #1f2937);
+}
+
+/* Botón Terminar en tono rojo suave */
+[data-jugar="raiz"] [data-opcion-turno="terminar"] {
+  border-color: rgba(153, 27, 27, 0.4);
+  color: var(--j-destacado, #991b1b);
+}
+
+[data-jugar="raiz"] [data-opcion-turno="terminar"]:hover:not(:disabled) {
+  background-color: var(--j-error-bg, #fee2e2);
+}
+
+/* Botón Gratis cuadrado y discreto de 48x48 centrado verticalmente */
+[data-jugar="raiz"] [data-opcion-turno="gratis"] {
+  flex: 0 0 48px;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  min-height: 48px !important;
+  max-height: 48px;
+  align-self: center;
+  border-radius: 12px;
+  font-size: 22px;
+  font-weight: bold;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+@media (min-width: 720px) {
+  [data-jugar="raiz"] [data-opcion-turno="gratis"] {
+    flex: 0 0 48px;
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+  }
+}
+
+/* Botones bloqueados en la barra */
+[data-jugar="raiz"] .opcion-turno[data-estado="bloqueada"],
+[data-jugar="raiz"] .opcion-turno:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Botón elegir héroe */
+[data-jugar="raiz"] .turno-elegir-titulo {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--j-destacado, #991b1b);
+  white-space: nowrap;
+  margin-right: 4px;
+}
+
+[data-jugar="raiz"] .opcion-elegir-heroe {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   FONDO TRANSPARENTE
+   ========================================================================== */
+
+[data-jugar="raiz"] [data-zona="menu-fondo"] {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  inset: 0;
+  z-index: 99997;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   PANEL DE MENÚ Y HOJA DE PARÁMETROS
+   ========================================================================== */
+
+[data-jugar="raiz"] [data-zona="menu-turno"],
+[data-jugar="raiz"] [data-zona="parametro"] {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  bottom: calc(var(--turno-alto) + 8px);
+  z-index: 99998;
+  max-height: min(60dvh, 440px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: var(--j-tarjeta, #ffffff);
+  border: 1px solid var(--j-borde, #d1d5db);
+  border-radius: 16px 16px 8px 8px;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* A3f · P2 R2: Hoja compacta de Atacar (altura máxima 36vh) */
+[data-jugar="raiz"] [data-zona="atacar-hoja"] {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  bottom: calc(var(--turno-alto) + 8px);
+  z-index: 99998;
+  max-height: 36vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: var(--j-tarjeta, #ffffff);
+  border: 1px solid var(--j-borde, #d1d5db);
+  border-radius: 16px 16px 8px 8px;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  margin: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (min-width: 720px) {
+  [data-jugar="raiz"] [data-zona="menu-turno"],
+  [data-jugar="raiz"] [data-zona="parametro"] {
+    width: min(720px, calc(100vw - 32px));
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    bottom: calc(var(--turno-alto) + 40px);
+    border-radius: 16px;
+  }
+}
+
+@media (min-width: 900px) {
+  [data-jugar="raiz"] [data-zona="atacar-hoja"] {
+    width: 340px;
+    left: auto;
+    right: 16px;
+    bottom: calc(var(--turno-alto) + 16px);
+    max-height: calc(100vh - var(--turno-alto) - 48px);
+    transform: none;
+    border-radius: 16px;
+  }
+}
+
+/* Cabecera del menú */
+[data-jugar="raiz"] .menu-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--j-borde, #d1d5db);
+}
+
+[data-jugar="raiz"] .menu-titulo {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--j-destacado, #991b1b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1 1 auto;
+}
+
+[data-jugar="raiz"] .menu-cerrar {
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  min-width: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-fondo, #f9f8f5);
+  color: var(--j-texto, #1f2937);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  padding: 0;
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+
+[data-jugar="raiz"] .menu-cerrar:focus-visible {
+  outline: 3px solid var(--j-destacado, #991b1b);
+  outline-offset: 2px;
+}
+
+[data-jugar="raiz"] .menu-volver {
+  min-height: 48px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-fondo, #f9f8f5);
+  color: var(--j-texto, #1f2937);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+
+[data-jugar="raiz"] .menu-volver:focus-visible {
+  outline: 3px solid var(--j-destacado, #991b1b);
+  outline-offset: 2px;
+}
+
+/* Cuadrícula de baldosas */
+[data-jugar="raiz"] .menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 720px) {
+  [data-jugar="raiz"] .menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* Baldosas del menú */
+[data-jugar="raiz"] .menu-baldosa-contenedor {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+[data-jugar="raiz"] .menu-baldosa {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-tarjeta, #ffffff);
+  color: var(--j-texto, #1f2937);
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  touch-action: manipulation;
+  font-family: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+[data-jugar="raiz"] .menu-baldosa:hover:not(:disabled) {
+  background-color: var(--j-fondo, #f9f8f5);
+  border-color: var(--j-primario, #1d4ed8);
+}
+
+[data-jugar="raiz"] .menu-baldosa:focus-visible {
+  outline: 3px solid var(--j-destacado, #991b1b);
+  outline-offset: 2px;
+}
+
+[data-jugar="raiz"] .menu-baldosa[data-estado="bloqueada"],
+[data-jugar="raiz"] .menu-baldosa:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+[data-jugar="raiz"] .baldosa-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+[data-jugar="raiz"] .baldosa-etiqueta {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+[data-jugar="raiz"] .menu-baldosa [data-valor="motivo"],
+[data-jugar="raiz"] .menu-baldosa-contenedor [data-valor="motivo"],
+[data-jugar="raiz"] .menu-variante-contenedor [data-valor="motivo"] {
+  font-size: 12px;
+  color: var(--j-destacado, #991b1b);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+[data-jugar="raiz"] .ayuda-descansar {
+  font-size: 11px;
+  color: var(--j-texto-suave, #4b5563);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+/* Iconos de las baldosas por ::before */
+[data-jugar="raiz"] [data-icono]::before {
+  font-size: 24px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+[data-jugar="raiz"] [data-icono="atacar"]::before { content: "\2694\FE0F"; }
+[data-jugar="raiz"] [data-icono="lanzar_hechizo"]::before { content: "\2728"; }
+[data-jugar="raiz"] [data-icono="buscar_tesoro"]::before { content: "\1F4B0"; }
+[data-jugar="raiz"] [data-icono="buscar_trampas"]::before { content: "\1F50E"; }
+[data-jugar="raiz"] [data-icono="buscar_puertas_secretas"]::before { content: "\1F5DD\FE0F"; }
+[data-jugar="raiz"] [data-icono="trampas"]::before { content: "\26A0\FE0F"; }
+[data-jugar="raiz"] [data-icono="usar_objeto"]::before { content: "\1F392"; }
+[data-jugar="raiz"] [data-icono="activar_habilidad"]::before { content: "\1F3AF"; }
+[data-jugar="raiz"] [data-icono="descansar"]::before { content: "\1F6CF\FE0F"; }
+[data-jugar="raiz"] [data-icono="abrir_puerta"]::before { content: "\1F6AA"; }
+[data-jugar="raiz"] [data-icono="abrir_puerta_secreta"]::before { content: "\1F511"; }
+[data-jugar="raiz"] [data-icono="cerrar_puerta"]::before { content: "\1F512"; }
+[data-jugar="raiz"] [data-icono="beber_pocion"]::before { content: "\1F9EA"; }
+[data-jugar="raiz"] [data-icono="equipar"]::before { content: "\1F6E1\FE0F"; }
+[data-jugar="raiz"] [data-icono="dar_objeto"]::before { content: "\1F91D"; }
+[data-jugar="raiz"] [data-icono="recoger"]::before { content: "\1F932"; }
+[data-jugar="raiz"] [data-icono="asignar_hechizos"]::before { content: "\1F4D6"; }
+[data-jugar="raiz"] [data-icono="elegir_equipo"]::before { content: "\1F9F0"; }
+[data-jugar="raiz"] [data-icono="abandonar"]::before { content: "\1F3C3"; }
+[data-jugar="raiz"] [data-icono="salir"]::before { content: "\21AA"; }
+
+[data-jugar="raiz"] .baldosa-salir {
+  border-color: var(--color-borde, currentColor);
+}
+
+[data-jugar="raiz"] .confirmacion-salir {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+[data-jugar="raiz"] [data-icono="otras"]::before { content: "\25FB\FE0F"; }
+
+/* Lista de variantes (Nivel 2) */
+[data-jugar="raiz"] .menu-variantes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-jugar="raiz"] .menu-variante-contenedor {
+  width: 100%;
+}
+
+[data-jugar="raiz"] .baldosa-variante {
+  width: 100%;
+  min-height: 56px;
+}
+
+/* Zona Abandonar misión */
+[data-jugar="raiz"] .menu-zona-mas {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--j-borde, #d1d5db);
+}
+
+[data-jugar="raiz"] .baldosa-abandonar {
+  border-color: rgba(153, 27, 27, 0.4);
+}
+
+[data-jugar="raiz"] .baldosa-abandonar:hover:not(:disabled) {
+  background-color: var(--j-error-bg, #fee2e2);
+}
+
+[data-jugar="raiz"] .confirmacion-abandonar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  background-color: var(--j-error-bg, #fee2e2);
+  border: 1px solid var(--j-destacado, #991b1b);
+  border-radius: 10px;
+}
+
+[data-jugar="raiz"] .boton-confirmar-abandonar {
+  flex: 1 1 0;
+  min-height: 48px;
+  background-color: var(--j-destacado, #991b1b);
+  color: #ffffff;
+  border: 1px solid var(--j-destacado, #991b1b);
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+[data-jugar="raiz"] .boton-cancelar-abandonar {
+  flex: 1 1 0;
+  min-height: 48px;
+  background-color: var(--j-fondo, #f9f8f5);
+  color: var(--j-texto, #1f2937);
+  border: 1px solid var(--j-borde, #d1d5db);
+  border-radius: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* ==========================================================================
+   HOJA DE PARÁMETRO
+   ========================================================================== */
+
+[data-jugar="raiz"] [data-zona="parametro"] h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  color: var(--j-destacado, #991b1b);
+}
+
+[data-jugar="raiz"] [data-zona="parametro"] .opciones-parametro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+[data-jugar="raiz"] [data-zona="parametro"] button {
+  min-height: 48px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-tarjeta, #ffffff);
+  color: var(--j-texto, #1f2937);
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+[data-jugar="raiz"] [data-zona="parametro"] button:focus-visible {
+  outline: 3px solid var(--j-destacado, #991b1b);
+  outline-offset: 2px;
+}
+
+[data-jugar="raiz"] [data-zona="parametro"] button[aria-pressed="true"] {
+  background-color: var(--j-alcanzable, #d1fae5);
+  border-color: var(--j-alcanzable-borde, #10b981);
+}
+
+[data-jugar="raiz"] [data-zona="parametro"] button[data-accion="confirmar-parametro"] {
+  background-color: var(--j-destacado, #991b1b);
+  color: #ffffff;
+  border-color: var(--j-destacado, #991b1b);
+  font-weight: bold;
+}
+
+[data-jugar="raiz"] [data-zona="parametro"] button[data-accion="cancelar-parametro"] {
+  background-color: var(--j-fondo, #f9f8f5);
+  color: var(--j-texto, #1f2937);
+}
+
+/* ==========================================================================
+   MODO OSCURO
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  [data-jugar="raiz"] [data-zona="turno"],
+  [data-jugar="raiz"] [data-zona="menu-turno"],
+  [data-jugar="raiz"] [data-zona="parametro"] {
+    background-color: var(--j-tarjeta, #1e293b);
+    border-color: var(--j-borde, #475569);
+  }
+
+  [data-jugar="raiz"] .opcion-turno,
+  [data-jugar="raiz"] .menu-baldosa,
+  [data-jugar="raiz"] [data-zona="parametro"] button {
+    background-color: var(--j-tarjeta, #1e293b);
+    border-color: var(--j-borde, #475569);
+    color: var(--j-texto, #f3f4f6);
+  }
+
+  [data-jugar="raiz"] .opcion-turno:hover:not(:disabled),
+  [data-jugar="raiz"] .menu-baldosa:hover:not(:disabled) {
+    background-color: #334155;
+  }
+
+  [data-jugar="raiz"] .menu-cerrar,
+  [data-jugar="raiz"] .menu-volver {
+    background-color: #334155;
+    border-color: #475569;
+    color: #f3f4f6;
+  }
+
+  [data-jugar="raiz"] [data-valor="turno-sub"],
+  [data-jugar="raiz"] .ayuda-descansar {
+    color: #94a3b8;
+  }
+
+  [data-jugar="raiz"] .boton-cancelar-abandonar,
+  [data-jugar="raiz"] [data-zona="parametro"] button[data-accion="cancelar-parametro"] {
+    background-color: #334155;
+    color: #f3f4f6;
+    border-color: #475569;
+  }
+}
+
+/* A8d (Claude, tras ver la captura a 375 px): «Terminar turno» no cabía y salía «Terminar t…» */
+@media (max-width: 719px) {
+  [data-jugar="raiz"] [data-zona="turno"] .opcion-turno[data-opcion-turno="terminar"] {
+    flex: 1.4 1 0;
+  }
+  [data-jugar="raiz"] [data-zona="turno"] .opcion-turno {
+    min-width: 0;
+  }
+  [data-jugar="raiz"] [data-zona="turno"] .turno-etiqueta {
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+}
+
+/* El botón «Acción» sin nada posible sigue siendo pulsable (el panel explica por qué) */
+[data-jugar="raiz"] .opcion-turno.opcion-accion[data-estado="bloqueada"]:not(:disabled) {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   A3f · P2: Selector de arma y modalidades en el turno
+   ========================================================================== */
+
+[data-jugar="raiz"] .selector-arma {
+  margin: 6px 0 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+[data-jugar="raiz"] .selector-arma-titulo {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--j-subtexto, #64748b);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Tarjetas de arma en fila horizontal con scroll (mín. 120×84 px) */
+[data-jugar="raiz"] [data-zona="selector-arma"] .selector-arma-lista,
+[data-jugar="raiz"] .selector-arma-lista {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 4px 2px 8px 2px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+[data-jugar="raiz"] [data-zona="selector-arma"] .arma-tarjeta,
+[data-jugar="raiz"] .arma-tarjeta {
+  min-width: 120px;
+  min-height: 84px;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--j-borde, #cbd5e1);
+  background-color: var(--j-tarjeta, #ffffff);
+  color: rgb(31, 41, 55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Arma activa con borde dorado y marca «En mano» */
+[data-jugar="raiz"] [data-zona="selector-arma"] .arma-tarjeta[data-activa="true"],
+[data-jugar="raiz"] [data-zona="selector-arma"] .arma-tarjeta.activa,
+[data-jugar="raiz"] .arma-tarjeta[data-activa="true"],
+[data-jugar="raiz"] .arma-tarjeta.activa {
+  border: 2px solid #b8862b !important;
+  box-shadow: 0 0 10px rgba(184, 134, 43, 0.45);
+}
+
+[data-jugar="raiz"] .arma-marca-en-mano {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background-color: #b8862b;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  line-height: 1.2;
+}
+
+/* Miniatura del arma: 48 px o recuadro con nombre */
+[data-jugar="raiz"] .arma-miniatura-contenedor {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+[data-jugar="raiz"] .arma-miniatura-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+[data-jugar="raiz"] .arma-miniatura-respaldo {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background-color: var(--j-fondo-suave, #f1f5f9);
+  border: 1px solid var(--j-borde, #cbd5e1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--j-texto, #334155);
+  text-align: center;
+  padding: 2px;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+/* Nombre del arma en 15 px negrita */
+[data-jugar="raiz"] .arma-nombre {
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.2;
+  margin: 2px 0 4px 0;
+  color: var(--j-texto, #1f2937);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+[data-jugar="raiz"] .opcion-arma-modalidades,
+[data-jugar="raiz"] .arma-modalidades {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+/* Iconos de modalidad de 28 px con dados */
+[data-jugar="raiz"] .btn-modalidad {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--j-borde, #cbd5e1);
+  background-color: #ffffff;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+[data-jugar="raiz"] .btn-modalidad.activa,
+[data-jugar="raiz"] .btn-modalidad[data-activa="true"] {
+  background-color: #dbeafe !important;
+  border-color: #3b82f6 !important;
+  color: #1d4ed8 !important;
+  font-weight: 600;
+}
+
+[data-jugar="raiz"] .icono-modo-contenedor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+}
+
+[data-jugar="raiz"] .icono-modo-img {
+  width: 28px !important;
+  height: 28px !important;
+  object-fit: contain !important;
+  background: none !important;
+}
+
+[data-jugar="raiz"] .icono-modo-respaldo {
+  font-size: 22px;
+  line-height: 1;
+}
+
+[data-jugar="raiz"] .arma-dados {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--j-texto, #1f2937);
+}
+
+[data-jugar="raiz"] .btn-modalidad-texto {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--j-texto, #334155);
+}
+
+/* ==========================================================================
+   A3f · P2 R2: Lista de objetivos de ataque (tarjetas de 56 px)
+   ========================================================================== */
+
+[data-jugar="raiz"] .lista-objetivos-ataque {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+[data-jugar="raiz"] .objetivo-tarjeta {
+  min-height: 56px;
+  height: 56px;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-tarjeta, #ffffff);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  position: relative;
+  width: 100%;
+}
+
+[data-jugar="raiz"] .objetivo-tarjeta:hover:not(:disabled) {
+  background-color: var(--j-fondo-suave, #f8fafc);
+}
+
+[data-jugar="raiz"] .objetivo-tarjeta[data-seleccionada="true"],
+[data-jugar="raiz"] .objetivo-tarjeta.seleccionada {
+  border-color: #dc2626 !important;
+  background-color: #fef2f2 !important;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.4);
+}
+
+[data-jugar="raiz"] .objetivo-tarjeta[data-atenuado="true"],
+[data-jugar="raiz"] .objetivo-tarjeta.objetivo-atenuado {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: var(--j-fondo, #f9f8f5);
+}
+
+[data-jugar="raiz"] .objetivo-miniatura-contenedor {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--j-fondo-suave, #f1f5f9);
+  border: 1px solid var(--j-borde, #cbd5e1);
+  flex-shrink: 0;
+}
+
+[data-jugar="raiz"] .objetivo-miniatura-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-jugar="raiz"] .objetivo-miniatura-respaldo {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--j-texto, #1f2937);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+[data-jugar="raiz"] .objetivo-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 2px;
+}
+
+[data-jugar="raiz"] .objetivo-fila-superior {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Círculo de color según modalidad (rojo contacto, naranja diagonal, ámbar distancia) */
+[data-jugar="raiz"] .objetivo-circulo-modalidad {
+  width: 10px;
+  height: 10px;
+  min-width: 10px;
+  min-height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+[data-jugar="raiz"] .objetivo-circulo-modalidad[data-modalidad="cuerpo_a_cuerpo"],
+[data-jugar="raiz"] .objetivo-circulo-modalidad[data-modalidad="contacto"] {
+  background-color: #dc2626; /* rojo contacto */
+}
+
+[data-jugar="raiz"] .objetivo-circulo-modalidad[data-modalidad="diagonal"] {
+  background-color: #ea580c; /* naranja diagonal */
+}
+
+[data-jugar="raiz"] .objetivo-circulo-modalidad[data-modalidad="distancia"],
+[data-jugar="raiz"] .objetivo-circulo-modalidad[data-modalidad="arrojada"] {
+  background-color: #d97706; /* ámbar distancia */
+}
+
+[data-jugar="raiz"] .objetivo-nombre {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--j-texto, #1f2937);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-jugar="raiz"] .objetivo-dist-dados {
+  font-size: 12px;
+  color: var(--j-subtexto, #64748b);
+  white-space: nowrap;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+[data-jugar="raiz"] .objetivo-motivo {
+  font-size: 12px;
+  color: var(--j-destacado, #991b1b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-jugar="raiz"] .btn-confirmar-ataque {
+  min-height: 48px;
+  height: 48px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: #dc2626;
+  color: #ffffff;
+  border: 1px solid #b91c1c;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+  width: 100%;
+}
+
+[data-jugar="raiz"] .btn-confirmar-ataque:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background-color: var(--j-fondo-suave, #94a3b8);
+  border-color: #cbd5e1;
+}
+
+[data-jugar="raiz"] .btn-cancelar-ataque {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-fondo, #f9f8f5);
+  color: var(--j-texto, #1f2937);
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-jugar="raiz"] [data-zona="atacar-hoja"] {
+    background-color: var(--j-tarjeta, #1e293b);
+    border-color: var(--j-borde, #475569);
+  }
+
+  [data-jugar="raiz"] [data-zona="selector-arma"] .arma-tarjeta,
+  [data-jugar="raiz"] .objetivo-tarjeta {
+    background-color: var(--j-tarjeta, #1e293b);
+    border-color: var(--j-borde, #475569);
+    color: var(--j-texto, #f3f4f6);
+  }
+
+  [data-jugar="raiz"] .arma-nombre,
+  [data-jugar="raiz"] .objetivo-nombre {
+    color: #f3f4f6;
+  }
+
+  [data-jugar="raiz"] .arma-miniatura-respaldo,
+  [data-jugar="raiz"] .objetivo-miniatura-contenedor {
+    background-color: #334155;
+    border-color: #475569;
+    color: #f3f4f6;
+  }
+
+  [data-jugar="raiz"] .btn-modalidad {
+    background-color: #334155;
+    border-color: #475569;
+    color: #f3f4f6;
+  }
+
+  [data-jugar="raiz"] .btn-cancelar-ataque {
+    background-color: #334155;
+    border-color: #475569;
+    color: #f3f4f6;
+  }
+}
+
+/* ==========================================================================
+   A8m · E4: Vista genérica de hoja de elección (hoja-elegir)
+   Lista vertical sin scroll lateral, ancho completo, adaptable a magia y armas.
+   ========================================================================== */
+
+[data-jugar="raiz"] [data-zona="hoja-elegir"],
+[data-jugar="raiz"] .hoja-elegir {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] .hoja-elegir-titulo {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--j-texto, #1f2937);
+}
+
+[data-jugar="raiz"] .hoja-elegir-seccion-usos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+[data-jugar="raiz"] .hoja-elegir-lista-usos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+/* Con 1 solo uso: cabecera preseleccionada sin selector */
+[data-jugar="raiz"] .hoja-elegir-uso-cabecera {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: var(--j-fondo-suave, #f8fafc);
+  color: rgb(31, 41, 55);
+  border: 1px solid var(--j-borde, #e2e8f0);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] .hoja-elegir-uso-cabecera-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+[data-jugar="raiz"] .hoja-elegir-uso-cabecera-nombre {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--j-texto, #1f2937);
+}
+
+[data-jugar="raiz"] .hoja-elegir-uso-cabecera-detalle {
+  font-size: 12px;
+  color: var(--j-subtexto, #64748b);
+}
+
+/* Fila de uso en vertical (ancho completo, sin scroll horizontal) */
+[data-jugar="raiz"] .hoja-elegir-uso-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-tarjeta, #ffffff);
+  color: rgb(31, 41, 55);
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+[data-jugar="raiz"] .hoja-elegir-uso-item:hover:not(:disabled) {
+  background-color: var(--j-fondo-suave, #f8fafc);
+}
+
+[data-jugar="raiz"] .hoja-elegir-uso-item[data-activa="true"],
+[data-jugar="raiz"] .hoja-elegir-uso-item.uso-seleccionado {
+  border-color: #3b82f6 !important;
+  background-color: #eff6ff !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+[data-jugar="raiz"] .hoja-elegir-uso-item:disabled,
+[data-jugar="raiz"] .hoja-elegir-uso-item[data-estado="bloqueada"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: var(--j-fondo, #f9f8f5);
+}
+
+[data-jugar="raiz"] .hoja-elegir-uso-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 2px;
+}
+
+[data-jugar="raiz"] .hoja-elegir-uso-nombre {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--j-texto, #1f2937);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-jugar="raiz"] .hoja-elegir-uso-detalle {
+  font-size: 12px;
+  color: var(--j-subtexto, #64748b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-jugar="raiz"] .hoja-elegir-seccion-objetivos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+[data-jugar="raiz"] .hoja-elegir-sin-objetivos {
+  font-size: 13px;
+  color: var(--j-subtexto, #64748b);
+  padding: 8px 12px;
+  background-color: var(--j-fondo-suave, #f8fafc);
+  border-radius: 6px;
+  border: 1px dashed var(--j-borde, #cbd5e1);
+  text-align: center;
+  margin: 4px 0;
+}
+
+[data-jugar="raiz"] .hoja-elegir-ayuda-plegada {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--j-subtexto, #64748b);
+}
+
+[data-jugar="raiz"] .hoja-elegir-ayuda-plegada summary {
+  cursor: pointer;
+  color: #3b82f6;
+  font-weight: 500;
+  user-select: none;
+}
+
+[data-jugar="raiz"] .hoja-elegir-ayuda-plegada p {
+  margin: 4px 0 0 0;
+  padding: 4px 8px;
+  background-color: var(--j-fondo-suave, #f8fafc);
+  border-radius: 4px;
+  line-height: 1.3;
+}
+
+[data-jugar="raiz"] .btn-confirmar-elegir {
+  min-height: 48px;
+  height: 48px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: #dc2626;
+  color: #ffffff;
+  border: 1px solid #b91c1c;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+  width: 100%;
+}
+
+[data-jugar="raiz"] .btn-confirmar-elegir:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background-color: var(--j-fondo-suave, #94a3b8);
+  border-color: #cbd5e1;
+}
+
+[data-jugar="raiz"] .btn-cancelar-elegir {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-fondo, #f9f8f5);
+  color: var(--j-texto, #1f2937);
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* A3g: Ampliación de hoja de elección para hechizos, habilidades y usos sin objetivo */
+[data-jugar="raiz"] .uso-descripcion {
+  font-size: 12px;
+  color: var(--j-texto-suave, #4b5563);
+  margin: 2px 0 0 0;
+  line-height: 1.35;
+}
+
+[data-jugar="raiz"] .objetivo-inutil {
+  opacity: 0.82;
+  border-style: dashed !important;
+  border-color: var(--j-borde, #cbd5e1);
+}
+
+[data-jugar="raiz"] [data-zona="aviso-inutil"],
+[data-jugar="raiz"] .hoja-elegir-aviso-inutil {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: #fef3c7;
+  border: 1px solid #d97706;
+  color: #78350f;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] .hoja-elegir-sin-objetivo,
+[data-jugar="raiz"] .hoja-elegir-aviso-general {
+  font-size: 13px;
+  color: var(--j-texto, #1f2937);
+  margin: 4px 0;
+  line-height: 1.35;
+}
+
+[data-jugar="raiz"] .btn-confirmar-elegir[data-inutil="true"] {
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 0 1px #f59e0b;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-jugar="raiz"] [data-zona="hoja-elegir"],
+  [data-jugar="raiz"] .hoja-elegir {
+    color: var(--j-texto, #f3f4f6);
+  }
+
+  [data-jugar="raiz"] .hoja-elegir-uso-cabecera,
+  [data-jugar="raiz"] .hoja-elegir-uso-item {
+    background-color: var(--j-tarjeta, #1e293b);
+    border-color: var(--j-borde, #475569);
+    color: var(--j-texto, #f3f4f6);
+  }
+
+  [data-jugar="raiz"] .hoja-elegir-uso-nombre,
+  [data-jugar="raiz"] .hoja-elegir-titulo {
+    color: #f3f4f6;
+  }
+
+  [data-jugar="raiz"] .hoja-elegir-sin-objetivos,
+  [data-jugar="raiz"] .hoja-elegir-ayuda-plegada p {
+    background-color: #334155;
+    border-color: #475569;
+    color: #cbd5e1;
+  }
+
+  [data-jugar="raiz"] .btn-cancelar-elegir {
+    background-color: #334155;
+    border-color: #475569;
+    color: #f3f4f6;
+  }
+
+  [data-jugar="raiz"] .uso-descripcion {
+    color: #cbd5e1;
+  }
+
+  [data-jugar="raiz"] .objetivo-inutil {
+    border-color: #64748b;
+  }
+
+  [data-jugar="raiz"] [data-zona="aviso-inutil"],
+  [data-jugar="raiz"] .hoja-elegir-aviso-inutil {
+    background-color: #451a03;
+    border-color: #b45309;
+    color: #fef3c7;
+  }
+
+  [data-jugar="raiz"] .hoja-elegir-sin-objetivo,
+  [data-jugar="raiz"] .hoja-elegir-aviso-general {
+    color: #f3f4f6;
+  }
+
+  [data-jugar="raiz"] .btn-confirmar-elegir[data-inutil="true"] {
+    border-color: #f59e0b !important;
+    box-shadow: 0 0 0 1px #f59e0b;
+  }
+}
+
+/* ==========================================================================
+   A3g · desplegable de usos (armas, hechizos y habilidades: un solo componente)
+   ========================================================================== */
+
+[data-jugar="raiz"] details.hoja-elegir-desplegable {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[data-jugar="raiz"] details.hoja-elegir-desplegable > summary {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-tarjeta, #ffffff);
+  color: var(--j-texto, #1f2937);
+  cursor: pointer;
+  list-style: none;
+  touch-action: manipulation;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+[data-jugar="raiz"] details.hoja-elegir-desplegable > summary::-webkit-details-marker {
+  display: none;
+}
+
+[data-jugar="raiz"] details.hoja-elegir-desplegable > summary::marker {
+  display: none;
+}
+
+[data-jugar="raiz"] details.hoja-elegir-desplegable > summary:hover {
+  background-color: var(--j-fondo-suave, #f8fafc);
+}
+
+[data-jugar="raiz"] details.hoja-elegir-desplegable[open] > summary {
+  margin-bottom: 6px;
+  border-color: var(--j-primario, #1d4ed8);
+}
+
+[data-jugar="raiz"] .hoja-elegir-desplegable-cabecera .uso-cuerpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 2px;
+  text-align: left;
+  color: rgb(31, 41, 55);
+}
+
+[data-jugar="raiz"] .hoja-elegir-desplegable-cabecera .uso-nombre {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--j-texto, #1f2937);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-jugar="raiz"] .hoja-elegir-desplegable-cabecera .uso-detalle {
+  font-size: 12px;
+  color: var(--j-subtexto, #64748b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-jugar="raiz"] .desplegable-flecha {
+  margin-left: auto;
+  font-size: 16px;
+  color: var(--j-subtexto, #64748b);
+  transition: transform 0.2s ease;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+[data-jugar="raiz"] details.hoja-elegir-desplegable[open] > summary .desplegable-flecha {
+  transform: rotate(180deg);
+}
+
+/* Lista dentro del desplegable: columna, ancho completo, gap 6px, sin scroll lateral */
+[data-jugar="raiz"] .hoja-elegir-desplegable .hoja-elegir-lista-usos,
+[data-jugar="raiz"] [data-zona="selector-arma"] .hoja-elegir-desplegable .hoja-elegir-lista-usos,
+[data-jugar="raiz"] [data-zona="selector-arma"] .hoja-elegir-lista-usos {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: visible;
+  scroll-snap-type: none;
+  padding: 0;
+  margin: 0;
+  gap: 6px;
+}
+
+/* Cada fila de la lista: altura táctil ≥ 48 px */
+[data-jugar="raiz"] .hoja-elegir-desplegable .hoja-elegir-uso-item,
+[data-jugar="raiz"] [data-zona="selector-arma"] .hoja-elegir-desplegable .hoja-elegir-uso-item,
+[data-jugar="raiz"] [data-zona="selector-arma"] .hoja-elegir-lista-usos .hoja-elegir-uso-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-tarjeta, #ffffff);
+  color: rgb(31, 41, 55);
+  cursor: pointer;
+  text-align: left;
+  scroll-snap-align: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  position: relative;
+  gap: 10px;
+}
+
+[data-jugar="raiz"] .hoja-elegir-desplegable .hoja-elegir-uso-item:hover:not(:disabled) {
+  background-color: var(--j-fondo-suave, #f8fafc);
+}
+
+/* Fila elegida resaltada (borde dorado) */
+[data-jugar="raiz"] .hoja-elegir-desplegable .hoja-elegir-uso-item[data-elegido="true"],
+[data-jugar="raiz"] .hoja-elegir-desplegable .hoja-elegir-uso-item.seleccionado {
+  border: 2px solid #b8862b !important;
+  background-color: #fefce8 !important;
+  box-shadow: 0 0 6px rgba(184, 134, 43, 0.35);
+}
+
+/* Fila bloqueada atenuada con motivo legible (contraste >= 4,5:1) */
+[data-jugar="raiz"] .hoja-elegir-desplegable .hoja-elegir-uso-item:disabled,
+[data-jugar="raiz"] .hoja-elegir-desplegable .hoja-elegir-uso-item[data-estado="bloqueada"] {
+  opacity: 0.65;
+  cursor: not-allowed;
+  background-color: var(--j-fondo-suave, #f1f5f9);
+  border-color: var(--j-borde, #cbd5e1);
+}
+
+[data-jugar="raiz"] .hoja-elegir-desplegable .hoja-elegir-uso-item .motivo-bloqueo {
+  color: #991b1b;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+[data-jugar="raiz"] .hoja-elegir-uso-item .uso-cuerpo {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: left;
+  color: rgb(31, 41, 55);
+}
+
+[data-jugar="raiz"] .pista-segundo-toque {
+  color: var(--j-subtexto, #475569);
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+:root[data-theme="light"] [data-jugar="raiz"] .arma-tarjeta,
+:root[data-theme="light"] [data-jugar="raiz"] .uso-tarjeta,
+:root[data-theme="light"] [data-jugar="raiz"] .hoja-elegir-uso-cabecera,
+:root[data-theme="light"] [data-jugar="raiz"] .hoja-elegir-uso-item,
+:root[data-theme="light"] [data-jugar="raiz"] .uso-cuerpo,
+:root[data-theme="light"] [data-jugar="raiz"] .uso-detalle {
+  color: rgb(31, 41, 55);
+}
+
+/* Descripción del uso elegido y modalidades quedan debajo del desplegable */
+[data-jugar="raiz"] .hoja-elegir-seccion-usos > .uso-descripcion {
+  margin: 6px 2px 2px 2px;
+  font-size: 13px;
+  color: var(--j-texto-suave, #4b5563);
+  line-height: 1.35;
+}
+
+[data-jugar="raiz"] .hoja-elegir-seccion-usos > .opcion-arma-modalidades,
+[data-jugar="raiz"] .hoja-elegir-seccion-usos > .arma-modalidades {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* usos sin miniatura (hechizos, habilidades): no se repite el nombre dentro de un cuadrito */
+[data-jugar="raiz"] .hoja-elegir .arma-miniatura-contenedor[data-miniatura="respaldo"] {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-jugar="raiz"] details.hoja-elegir-desplegable > summary {
+    background-color: var(--j-tarjeta, #1e293b);
+    border-color: var(--j-borde, #475569);
+    color: var(--j-texto, #f3f4f6);
+  }
+
+  [data-jugar="raiz"] .hoja-elegir-desplegable-cabecera .uso-nombre {
+    color: #f3f4f6;
+  }
+
+  [data-jugar="raiz"] .hoja-elegir-desplegable-cabecera .uso-detalle {
+    color: #94a3b8;
+  }
+
+  [data-jugar="raiz"] .hoja-elegir-desplegable .hoja-elegir-uso-item {
+    background-color: var(--j-tarjeta, #1e293b);
+    border-color: var(--j-borde, #475569);
+    color: var(--j-texto, #f3f4f6);
+  }
+
+  [data-jugar="raiz"] .arma-tarjeta,
+  [data-jugar="raiz"] .uso-tarjeta,
+  [data-jugar="raiz"] .uso-cuerpo {
+    color: rgb(243, 244, 246);
+  }
+
+  [data-jugar="raiz"] .hoja-elegir-desplegable .hoja-elegir-uso-item[data-elegido="true"],
+  [data-jugar="raiz"] .hoja-elegir-desplegable .hoja-elegir-uso-item.seleccionado {
+    border: 2px solid #b8862b !important;
+    background-color: #1e2638 !important;
+    box-shadow: 0 0 8px rgba(184, 134, 43, 0.45);
+  }
+
+  [data-jugar="raiz"] .hoja-elegir-desplegable .hoja-elegir-uso-item:disabled,
+  [data-jugar="raiz"] .hoja-elegir-desplegable .hoja-elegir-uso-item[data-estado="bloqueada"] {
+    background-color: #0f172a;
+    border-color: #334155;
+    opacity: 0.65;
+  }
+
+  [data-jugar="raiz"] .hoja-elegir-desplegable .hoja-elegir-uso-item .motivo-bloqueo {
+    color: #f87171;
+  }
+
+  [data-jugar="raiz"] .hoja-elegir-seccion-usos > .uso-descripcion {
+    color: #cbd5e1;
+  }
+}
+
+:root[data-theme="dark"] [data-jugar="raiz"] .arma-tarjeta,
+:root[data-theme="dark"] [data-jugar="raiz"] .uso-tarjeta,
+:root[data-theme="dark"] [data-jugar="raiz"] .hoja-elegir-uso-cabecera,
+:root[data-theme="dark"] [data-jugar="raiz"] .hoja-elegir-uso-item,
+:root[data-theme="dark"] [data-jugar="raiz"] .uso-cuerpo {
+  color: rgb(243, 244, 246);
+}
+
+:root[data-theme="dark"] [data-jugar="raiz"] .uso-detalle {
+  color: rgb(203, 213, 225);
+}
+
+/* ==========================================================================
+   A3g · visión
+   ========================================================================== */
+
+[data-jugar="raiz"] [data-zona="objetivos-bloqueados"] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin-top: 8px;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] [data-zona="objetivos-bloqueados"] .objetivos-bloqueados-titulo {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--j-texto-suave, #64748b);
+  margin-bottom: 2px;
+}
+
+[data-jugar="raiz"] [data-zona="objetivos-bloqueados"] .lista-bloqueados {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] [data-bloqueado="true"] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--j-borde, #cbd5e1);
+  background-color: var(--j-fondo-suave, #f1f5f9);
+  color: var(--j-texto-suave, #64748b);
+  opacity: 0.7;
+  cursor: not-allowed;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+[data-jugar="raiz"] [data-bloqueado="true"] .bloqueado-nombre {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--j-texto, #334155);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+[data-jugar="raiz"] [data-bloqueado="true"] [data-valor="motivo"] {
+  font-size: 12px;
+  font-weight: 500;
+  color: #991b1b;
+  line-height: 1.3;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-jugar="raiz"] [data-zona="objetivos-bloqueados"] .objetivos-bloqueados-titulo {
+    color: var(--j-subtexto, #94a3b8);
+  }
+
+  [data-jugar="raiz"] [data-bloqueado="true"] {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: var(--j-subtexto, #94a3b8);
+    opacity: 0.7;
+  }
+
+  [data-jugar="raiz"] [data-bloqueado="true"] .bloqueado-nombre {
+    color: var(--j-texto, #f3f4f6);
+  }
+
+  [data-jugar="raiz"] [data-bloqueado="true"] [data-valor="motivo"] {
+    color: #f87171;
+  }
+}
+
+/* A8l · arma «en mano» que no es la elegida: no hereda el azul claro antiguo de [data-activa] (texto claro sobre fondo claro = ilegible); lleva el estilo normal de fila */
+[data-jugar="raiz"] .hoja-elegir-desplegable .hoja-elegir-uso-item[data-activa="true"]:not([data-elegido="true"]) {
+  border: 1px solid var(--j-borde, #d1d5db) !important;
+  background-color: var(--j-tarjeta, #ffffff) !important;
+  box-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-jugar="raiz"] .hoja-elegir-desplegable .hoja-elegir-uso-item[data-activa="true"]:not([data-elegido="true"]) {
+    border: 1px solid var(--j-borde, #475569) !important;
+    background-color: var(--j-tarjeta, #1e293b) !important;
+  }
+}
+
+/* A3h: Control segmentado modo dados en menú ⋯ */
+[data-jugar="raiz"] [data-campo="modo-dados-partida"] {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  margin-top: 8px;
+  background-color: var(--j-fondo, #f9f8f5);
+  border: 1px solid var(--j-borde, #d1d5db);
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+[data-jugar="raiz"] .modo-dados-segmento {
+  display: flex;
+  gap: 8px;
+}
+
+[data-jugar="raiz"] .btn-modo-dados {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--j-borde, #d1d5db);
+  background-color: var(--j-tarjeta, #ffffff);
+  color: var(--j-texto, #1f2937);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+[data-jugar="raiz"] .btn-modo-dados[aria-checked="true"] {
+  background-color: var(--j-primario, #1d4ed8);
+  color: #ffffff;
+  border-color: var(--j-primario, #1d4ed8);
+}
+
+[data-jugar="raiz"] .modo-dados-explicacion {
+  margin: 0;
+  font-size: 12px;
+  color: var(--j-texto-suave, #4b5563);
+  line-height: 1.3;
+}
+

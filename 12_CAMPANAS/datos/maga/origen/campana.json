@@ -1,0 +1,151 @@
+{
+ "formato": "deshero_campana",
+ "version": 1,
+ "id": "maga",
+ "titulo": "La Maga del Espejo",
+ "peticion": {
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil"
+ },
+ "arco": [
+  {
+   "orden": 1,
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Fortaleza Fronteriza del Sur",
+   "arrastra_de": []
+  },
+  {
+   "orden": 2,
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Cavernas Subterráneas Sagradas",
+   "arrastra_de": []
+  },
+  {
+   "orden": 3,
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Laberinto de Terrellia",
+   "arrastra_de": []
+  },
+  {
+   "orden": 4,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Antigua Mina",
+   "arrastra_de": []
+  },
+  {
+   "orden": 5,
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Laboratorio del Gran Alquimista",
+   "arrastra_de": []
+  },
+  {
+   "orden": 6,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Castillo de Tormuk",
+   "arrastra_de": []
+  },
+  {
+   "orden": 7,
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Pantano de Gliness (Nivel 1)",
+   "arrastra_de": []
+  },
+  {
+   "orden": 8,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Nivel Subterráneo Medio del Castillo",
+   "arrastra_de": []
+  },
+  {
+   "orden": 9,
+   "rol": "introduccion",
+   "tipo": "hallazgo",
+   "lugar": "Guarida de Sinestra",
+   "arrastra_de": []
+  },
+  {
+   "orden": 10,
+   "rol": "introduccion",
+   "tipo": "matar_jefe",
+   "lugar": "Reino del Reflejo",
+   "arrastra_de": []
+  }
+ ],
+ "misiones": [
+  "mision_01.json",
+  "mision_02.json",
+  "mision_03.json",
+  "mision_04.json",
+  "mision_05.json",
+  "mision_06.json",
+  "mision_07.json",
+  "mision_08.json",
+  "mision_09.json",
+  "mision_10.json"
+ ],
+ "localizaciones": [
+  {
+   "orden": 1,
+   "nombre": "El Regreso de la Espada Soberana"
+  },
+  {
+   "orden": 2,
+   "nombre": "En Tierra Sagrada"
+  },
+  {
+   "orden": 3,
+   "nombre": "El Laberinto de Terrellia"
+  },
+  {
+   "orden": 4,
+   "nombre": "El Prospector Élfico"
+  },
+  {
+   "orden": 5,
+   "nombre": "El Laboratorio del Alquimista"
+  },
+  {
+   "orden": 6,
+   "nombre": "Los Huéspedes de Tormuk"
+  },
+  {
+   "orden": 7,
+   "nombre": "El Pantano de Gliness"
+  },
+  {
+   "orden": 8,
+   "nombre": "Se avecina la Tormenta"
+  },
+  {
+   "orden": 9,
+   "nombre": "La Guarida de Sinestra"
+  },
+  {
+   "orden": 10,
+   "nombre": "El Reino del Reflejo"
+  }
+ ],
+ "villano": "sinestra",
+ "texto": {
+  "relato": "El Reino de los Elfos atraviesa sus horas más sombrías. La malvada Archimaga Sinestra, hermana traidora de la Reina Terrellia, ha secuestrado a la pequeña Princesa Millandriel, de apenas cinco años, y exige la abdicación de la soberana para devolverla con vida. Detrás de este chantaje se percibe la oscura influencia de Zargon, ansioso por someter a todo el pueblo élfico. Antes de autorizar una incursión completa hacia la fortaleza enemiga, Terrellia exige que Galaden supere en solitario tres pruebas de coraje y destreza. Una vez demostrada su valía, Brynn, Kehli y Syrus se reunirán con él para rescatar al Prospector Real, destilar Lunarium y cruzar al Reino del Reflejo.",
+  "epilogo": "Con la derrota de Sinestra y la caída de su círculo oscuro, la superficie del gran espejo se apaga para siempre y el Reino del Reflejo queda sellado. En el salón real bañado por una cálida luz dorada, la pequeña Princesa Millandriel corre a abrazar a su madre, la Reina Terrellia, mientras los cuatro héroes alzan sus armas en señal de triunfo. El Arco Élfico de la Venganza regresa al tesoro de la corona y Mentor agradece el coraje del grupo con un espléndido botín de gratitud. La paz vuelve, al fin, a las tierras élficas."
+ },
+ "imagenes": {
+  "portada": "escena.maga.portada",
+  "prologo": "escena.maga.consejo",
+  "epilogo": "escena.maga.epilogo"
+ }
+}

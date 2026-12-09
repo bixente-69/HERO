@@ -1,0 +1,122 @@
+{
+  "hoja": "sueltas_03.jpg",
+  "cartas": [
+    {
+      "recorte": "carta_clerigo_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Clérigo",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres el Clérigo, un guerrero creyente.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_druida",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Druida",
+      "cifras": {"movimiento": null, "ataque": 1, "defensa": 2, "cuerpo": 6, "mente": 4},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Daga",
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_elfo",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Elfo",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 6, "mente": 4},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Espada Corta",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_enana",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Enana",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 7, "mente": 3},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Hacha Ligera",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_enana_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Enana",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres la Enana. Tienes la habilidad de desarmar trampas sin herramientas.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_enano_mobiliario",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Enano",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 7, "mente": 3},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Hacha Ligera",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_enano_mobiliario_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Enano",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Eres el Enano. Tienes la habilidad de desarmar trampas sin herramientas.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_galaden_anverso",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Galaden",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 6, "mente": 4},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Arco de Largo alcance",
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Cualquier enemigo que se pueda ver. Enemigos adyacentes 1 solo dado (daga)",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_galaden_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Galaden",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Galaden tiene una larga historia familiar de servicio y sufrimiento.",
+      "dudas": null
+    }
+  ]
+}

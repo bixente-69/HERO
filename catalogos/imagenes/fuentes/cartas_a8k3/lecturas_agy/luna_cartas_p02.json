@@ -1,0 +1,96 @@
+{
+  "hoja": "luna_cartas_p02.jpg",
+  "cartas": [
+    {
+      "recorte": "luna_cartas_p02_f1c1",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Sectario del Terror",
+      "cifras": {"movimiento": 7, "ataque": 2, "defensa": 2, "cuerpo": 1, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Cada Sectario del Terror puede lanzar cada uno de los siguientes Hechizos del Terror una vez por Misión: Luces del Terror y Canalizar Terror.",
+      "dudas": null
+    },
+    {
+      "recorte": "luna_cartas_p02_f1c2",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Arquero Élfico",
+      "cifras": {"movimiento": 6, "ataque": 4, "defensa": 2, "cuerpo": 3, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "* Cada Arquero Élfico tira 4 Dados de Combate si ataca a objetivos no adyacentes que estén en su Línea de Visión y 1 Dado de Ataque si ataca a un objetivo adyacente.",
+      "dudas": null
+    },
+    {
+      "recorte": "luna_cartas_p02_f1c3",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Guerrero Élfico",
+      "cifras": {"movimiento": 6, "ataque": 4, "defensa": 3, "cuerpo": 3, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "luna_cartas_p02_f2c1",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Guardia Mágico",
+      "cifras": {"movimiento": 8, "ataque": 4, "defensa": 4, "cuerpo": 3, "mente": 3},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Cada Guardia Mágico puede lanzar cada uno de los siguientes Hechizos del Terror una vez por Misión: Bola de Fuego y Tempestad",
+      "dudas": null
+    },
+    {
+      "recorte": "luna_cartas_p02_f2c2",
+      "cara": "anverso",
+      "tipo_carta": "jefe",
+      "nombre": "Sir Ragnar",
+      "cifras": {"movimiento": 5, "ataque": 5, "defensa": 5, "cuerpo": 4, "mente": 4},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "* La primera vez que sus Puntos Corporales se reduzcan a 0, en realidad se reducirán a 1.",
+      "dudas": null
+    },
+    {
+      "recorte": "luna_cartas_p02_f2c3",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Espectro",
+      "cifras": {"movimiento": 8, "ataque": 3, "defensa": 3, "cuerpo": 1, "mente": 0},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Cada Espectro es un muerto viviente etéreo que puede lanzar el siguiente Hechizo del Terror siempre que quiera: Canalizar el Terror.",
+      "dudas": null
+    },
+    {
+      "recorte": "luna_cartas_p02_f3c1",
+      "cara": "anverso",
+      "tipo_carta": "monstruo",
+      "nombre": "Aparición del Terror",
+      "cifras": {"movimiento": 9, "ataque": 6, "defensa": 4, "cuerpo": 5, "mente": 5},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Cada Aparición del Terror es un ser etéreo que puede lanzar cada uno de los siguientes Hechizos del Terror una vez por Misión: Luces del Terror, Canalizar el Terror, Miedo e Invocar Espectros.",
+      "dudas": null
+    }
+  ]
+}

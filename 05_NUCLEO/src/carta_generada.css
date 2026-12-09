@@ -1,0 +1,206 @@
+.carta-generada {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--carta-proporcion, 5 / 7);
+  overflow: hidden;
+  border-radius: 4cqw;
+  color: #070201;
+  background: radial-gradient(circle at 50% 28%, #f5cf90 0 36%, #e4bc7e 70%);
+  box-shadow: inset 0 0 7cqw #bf754a;
+}
+
+.carta-generada img { background: none; }
+
+.cg-salpicaduras,.cg-marco {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cg-salpicaduras i {
+  position: absolute;
+  border-radius: 50%;
+  background: #a84a35;
+  opacity: .5;
+}
+
+.cg-marco { object-fit: fill; }
+
+.cg-cinta {
+  position: absolute;
+  z-index: 4;
+  top: 6%;
+  left: 14%;
+  width: 74%;
+  height: 12.5%;
+  padding: 0 5%;
+  display: grid;
+  place-items: center;
+  background: #e7d5b6;
+  clip-path: polygon(0 18%, 8% 0, 13% 18%, 88% 8%, 100% 22%, 94% 55%, 100% 90%, 86% 82%, 12% 92%, 0 70%, 6% 48%);
+  filter: drop-shadow(1cqw 1cqw 0 #000);
+}
+
+/* Los nombres largos pasan a dos líneas: en una sola se salían de la cinta. */
+.cg-nombre {
+  max-width: 100%;
+  line-height: 1.08;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.cg-retrato {
+  position: absolute;
+  z-index: 2;
+  top: 19%;
+  left: 10%;
+  width: 80%;
+  height: 59%;
+  display: grid;
+  /* La fila y la columna fijas impiden que un dibujo grande se salga de su hueco. */
+  grid-template: 100% / 100%;
+  place-items: center;
+}
+
+.cg-retrato-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2cqw 1.5cqw #704526);
+}
+
+.cg-respaldo {
+  width: 45%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1.2cqw solid #000;
+  border-radius: 50%;
+  background: #bf754a;
+  color: #fff;
+  font-size: 15cqw;
+  font-weight: 900;
+}
+
+.cg-emblema {
+  position: absolute;
+  z-index: 5;
+  top: 66.1%;
+  left: 11.2%;
+  width: 15.8%;
+  aspect-ratio: 1;
+  padding: 2%;
+  border: .55cqw solid #fff;
+  border-radius: 50%;
+  background: #000;
+}
+
+.cg-emblema svg { width: 100%; height: 100%; }
+
+.cg-tabla {
+  position: absolute;
+  z-index: 6;
+  top: 81%;
+  left: 8.2%;
+  width: 86.5%;
+  height: 15%;
+  display: grid;
+  border: .7cqw solid #070201;
+  background: #e9d7b8;
+}
+
+.cg-tabla-cinco { grid-template-columns: 1.3fr repeat(4, 1fr); }
+
+/* Cinco columnas: «Corporales» tiene que caber entero en su casilla. */
+.cg-tabla-cinco .cg-etiqueta { padding-inline: 0; font-size: 2.9cqw; }
+
+.cg-tabla-heroe {
+  top: 70.8%;
+  left: 9%;
+  width: 82%;
+  height: 14.6%;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cg-celda {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 1.05fr .95fr;
+  text-align: center;
+  border-left: .45cqw solid #070201;
+}
+
+.cg-celda:first-child { border-left: 0; }
+
+.cg-etiqueta {
+  padding: .6cqw .2cqw;
+  display: grid;
+  place-items: center;
+  border-bottom: .45cqw solid #070201;
+  font-size: 3.3cqw;
+  font-weight: 700;
+  line-height: 1.02;
+}
+
+.cg-numero {
+  display: grid;
+  place-items: center;
+  background: #efdebd;
+  font-family: Cinzel, Georgia, serif;
+  font-size: 7.3cqw;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.cg-lineas-heroe span {
+  position: absolute;
+  z-index: 6;
+  left: 13%;
+  width: 78%;
+  font-size: 2.65cqw;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cg-linea-movimiento { top: 88%; }
+.cg-linea-arma { top: 91.4%; }
+.cg-linea-armadura { top: 94.8%; }
+
+.cg-habilidad,.cg-precio {
+  position: absolute;
+  z-index: 7;
+  left: 9%;
+  width: 82%;
+  text-align: center;
+  font-size: 2.35cqw;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.cg-precio { bottom: .5%; }
+
+/* Con reglas escritas: recuadro propio entre el dibujo y la tabla (antes se montaba sobre las cifras).
+   Las medidas las calcula repartoTexto() según lo largo del texto. */
+.cg-con-texto .cg-habilidad {
+  top: var(--cg-texto-arriba);
+  height: calc(var(--cg-texto-abajo) - var(--cg-texto-arriba));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  font-size: var(--cg-texto-letra);
+  line-height: 1.12;
+}
+
+.cg-con-texto .cg-retrato { height: calc(var(--cg-texto-arriba) - 19.5%); }
+/* Con menos alto para el dibujo, la calavera se hace pequeña y el dibujo se estrecha para no taparse. */
+.cg-con-texto .cg-retrato { left: 18%; width: 64%; }
+.cg-con-texto .cg-emblema { top: auto; bottom: calc(100% - var(--cg-texto-arriba)); left: 3.5%; width: 10%; padding: 1.5%; }
+.cg-con-texto .cg-respaldo { box-sizing: border-box; width: auto; height: min(36cqw, 100%); font-size: var(--cg-iniciales); }
+
+img.carta-propia { object-fit: contain; background: #0f0d13; }

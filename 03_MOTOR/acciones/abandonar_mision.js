@@ -1,0 +1,50 @@
+import { enDestinoDeSalida, heroeEnJuego } from '../nucleo/escalera.js';
+import { terminarMision, comprobarFin } from '../nucleo/fin.js';
+import { resolverRescate } from '../nucleo/muerte.js';
+import { finalizarAtaque } from '../nucleo/combate.js';
+
+export const tipo = 'abandonar_mision';
+export const tanda = 'A3c';
+
+function resolverSalvarHeroe(ctx, { pendiente, accion, dados }) {
+  resolverRescate(ctx, { pendiente, accion, dados });
+  comprobarFin(ctx);
+  if (pendiente?.contexto?.continuar && ctx.estado.fin == null) {
+    finalizarAtaque(ctx, { continuar: pendiente.contexto.continuar });
+  }
+}
+
+export const resolutores = { salvar_heroe: resolverSalvarHeroe };
+
+export function aplicar(ctx, accion) {
+  if (accion.actor !== 'jugador') {
+    ctx.rechazar('no_permitido_a_figura');
+  }
+
+  if (ctx.estado.mision?.estado !== 'en_curso') {
+    ctx.rechazar('fuera_de_fase');
+  }
+
+  const haySalida = ctx.estado.tablero?.escalera || ctx.estado.tablero?.salida;
+  if (haySalida) {
+    const enJuego = (ctx.estado.figuras ?? []).filter(heroeEnJuego);
+    const todosEnEscalera = enJuego.every((h) => h.fuera === 'espera' || enDestinoDeSalida(ctx.estado, h));
+    if (!todosEnEscalera) {
+      ctx.rechazar('fuera_de_alcance');
+    }
+  }
+
+  terminarMision(ctx, 'abandono', 'retirada_voluntaria');
+}
+
+// A7-11: la plantilla se ofrece siempre que la misión esté en curso; si hay héroes fuera de la
+// escalera `accionesPosibles` la devuelve deshabilitada con el motivo de `aplicar` (`fuera_de_alcance`).
+export function plantillas(estado, actor) {
+  if (actor !== 'jugador') return [];
+  if (estado?.mision?.estado !== 'en_curso') return [];
+  return [{ tipo: 'abandonar_mision', actor: 'jugador' }];
+}
+
+export function objetivos() {
+  return [];
+}

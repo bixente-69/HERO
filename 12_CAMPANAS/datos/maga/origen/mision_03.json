@@ -1,0 +1,821 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_03",
+ "titulo": "El Laberinto de Terrellia",
+ "orden": 3,
+ "de": 10,
+ "campana_id": "maga",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8003,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 03",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "goblin",
+    "lobo_gigante",
+    "momia",
+    "orco",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "libro_de_oro",
+    "mesa_hechicero",
+    "trono"
+   ],
+   "trampas": [
+    "foso",
+    "lanza",
+    "trampa_trampillas"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 7,
+    "max": 7
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 3
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 3
+    },
+    {
+     "id": "goblin",
+     "cantidad": 6
+    },
+    {
+     "id": "lobo_gigante",
+     "cantidad": 2
+    },
+    {
+     "id": "momia",
+     "cantidad": 1
+    },
+    {
+     "id": "orco",
+     "cantidad": 2
+    },
+    {
+     "id": "zombi",
+     "cantidad": 3
+    }
+   ],
+   "muebles": [
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "libro_de_oro",
+    "mesa_hechicero",
+    "trono"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": null
+  },
+  "expansion": "maga_del_espejo"
+ },
+ "quest": {
+  "id": "mision_03",
+  "title": "El Laberinto de Terrellia",
+  "rock": [
+   "A1:K1",
+   "P1:Z1",
+   "A2:L4",
+   "V2:Z10",
+   "A5:E9",
+   "J5:L6",
+   "A11:A18",
+   "R11:Z13",
+   "S14:Z18",
+   "M18:N18",
+   "A19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "R3",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "H12",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "O14",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "O16",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "O3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "T6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "T10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H11",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "C15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M1",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "C11",
+    "edge": "N",
+    "type": "secret"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "cofre",
+    "at": "G5"
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "O5",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "biblioteca",
+    "at": "G11",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "I11",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "F14",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "trono",
+    "at": "Q14"
+   },
+   {
+    "kind": "cofre",
+    "at": "M15"
+   },
+   {
+    "kind": "cofre",
+    "at": "J16"
+   },
+   {
+    "kind": "chimenea",
+    "at": "P18",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "libro_de_oro",
+    "at": "F13"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "I7"
+   },
+   {
+    "kind": "trampa_trampillas",
+    "at": "K7"
+   },
+   {
+    "kind": "trampa_trampillas",
+    "at": "S8"
+   },
+   {
+    "kind": "lanza",
+    "at": "Q10"
+   },
+   {
+    "kind": "lanza",
+    "at": "R10"
+   },
+   {
+    "kind": "lanza",
+    "at": "S10"
+   },
+   {
+    "kind": "foso",
+    "at": "L16"
+   }
+  ],
+  "blocked": [
+   "L1",
+   "O1",
+   "L7",
+   "J9",
+   "A10",
+   "U10",
+   "J11",
+   "N15",
+   "M17",
+   "N17"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "zombi",
+    "at": "P3"
+   },
+   {
+    "kind": "abominacion",
+    "at": "T3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "H6"
+   },
+   {
+    "kind": "goblin",
+    "at": "T6"
+   },
+   {
+    "kind": "zombi",
+    "at": "R7"
+   },
+   {
+    "kind": "zombi",
+    "at": "G8"
+   },
+   {
+    "kind": "goblin",
+    "at": "N8"
+   },
+   {
+    "kind": "goblin",
+    "at": "H10"
+   },
+   {
+    "kind": "goblin",
+    "at": "I10"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "L10",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "kind": "orco",
+    "at": "F11"
+   },
+   {
+    "kind": "orco",
+    "at": "H11"
+   },
+   {
+    "kind": "abominacion",
+    "at": "C12"
+   },
+   {
+    "kind": "momia",
+    "at": "J12"
+   },
+   {
+    "kind": "goblin",
+    "at": "K15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "D16"
+   },
+   {
+    "kind": "lobo_gigante",
+    "at": "H16",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "abominacion",
+    "at": "Q16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C17"
+   },
+   {
+    "kind": "goblin",
+    "at": "K17"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "P4"
+   },
+   {
+    "letter": "C",
+    "at": "G6"
+   },
+   {
+    "letter": "B",
+    "at": "J7"
+   },
+   {
+    "letter": "B",
+    "at": "T7"
+   },
+   {
+    "letter": "E",
+    "at": "F12"
+   },
+   {
+    "letter": "D",
+    "at": "G15"
+   },
+   {
+    "letter": "F",
+    "at": "K16"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Encuentra el libro de oro en las bibliotecas del laberinto y llévalo de regreso a la Puerta de Hierro.",
+   "donde": "F13",
+   "transporte": {
+    "pieza": "libro_de_oro",
+    "cantidad": 1,
+    "destino": "escalera",
+    "dados_movimiento": 2,
+    "nombre": "el libro de oro",
+    "gasta_accion": true
+   }
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "M1",
+   "borde": "N"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "P4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Sobre la mesa reposa una nota enigmática que advierte que no todo es lo que parece."
+    },
+    "sala": "S4"
+   },
+   {
+    "letra": "C",
+    "at": "G6",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Cofre con trampa de aguja envenenada (1 Punto Corporal si no se desactiva). "
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "B",
+    "at": "J7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las dos trampillas enlazan por un túnel peligroso: quien cae en una aparece en la otra, tira 1 dado de combate (1 Punto Corporal si sale calavera) y acaba su turno."
+    }
+   },
+   {
+    "letra": "B",
+    "at": "T7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las dos trampillas enlazan por un túnel peligroso: quien cae en una aparece en la otra, tira 1 dado de combate (1 Punto Corporal si sale calavera) y acaba su turno."
+    },
+    "sala": "S9"
+   },
+   {
+    "letra": "E",
+    "at": "F12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En la biblioteca está el libro de oro; al inclinarlo se abre la puerta secreta hacia un estante de armas con un cartel que permite elegir gratis un arma de la Armería."
+    },
+    "sala": "S13"
+   },
+   {
+    "letra": "D",
+    "at": "G15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Un hueco secreto en la biblioteca guarda una Poción Curativa de 4 Puntos Corporales."
+    },
+    "sala": "S17"
+   },
+   {
+    "letra": "F",
+    "at": "K16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Cofre con trampa explosiva (2 Puntos Corporales si no se desactiva). "
+    },
+    "sala": "S18"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 3
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 3
+   },
+   {
+    "id": "goblin",
+    "cantidad": 6
+   },
+   {
+    "id": "lobo_gigante",
+    "cantidad": 2
+   },
+   {
+    "id": "momia",
+    "cantidad": 1
+   },
+   {
+    "id": "orco",
+    "cantidad": 2
+   },
+   {
+    "id": "zombi",
+    "cantidad": 3
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "mision_en_solitario",
+   "heroe_obligatorio",
+   "laberinto",
+   "mecanismo_oculto",
+   "trampillas_teletransporte"
+  ],
+  "salida": {
+   "at": "M1",
+   "borde": "N"
+  },
+  "momentos": [
+   {
+    "id": "m03_sellar_paso_secreto",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": null,
+    "texto": null,
+    "mesa": null,
+    "imagen": null,
+    "efectos": [
+     {
+      "tipo": "sellar",
+      "puertas": [
+       {
+        "at": "H11",
+        "borde": "W"
+       }
+      ],
+      "hasta": null,
+      "motivo": "Una sólida biblioteca cubre por completo esta pared hasta accionar su mecanismo."
+     }
+    ]
+   },
+   {
+    "id": "m03_nota_a",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "P4",
+      "O5"
+     ]
+    },
+    "repite": false,
+    "titulo": "Nota sobre la mesa",
+    "texto": "Sobre la mesa de hechicero descansa un pergamino breve escrito con tinta firme: «Nada es lo que parece».",
+    "mesa": "No se roban cartas de tesoro en esta misión.",
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m03_trampilla_oeste",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "K7"
+     ]
+    },
+    "repite": true,
+    "titulo": "Trampilla al túnel",
+    "texto": "El suelo cede y te deslizas a ciegas por un estrecho pasadizo subterráneo que desemboca en el otro extremo del laberinto.",
+    "mesa": "Los monstruos que pisen la trampilla también cruzan al otro lado y terminan su turno.",
+    "imagen": "escena.maga.trampillas",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "S8"
+     },
+     {
+      "tipo": "dano",
+      "dados": 1,
+      "cifra": "cuerpo",
+      "a": "heroe"
+     }
+    ]
+   },
+   {
+    "id": "m03_trampilla_este",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "S8"
+     ]
+    },
+    "repite": true,
+    "titulo": "Trampilla al túnel",
+    "texto": "Caes por la abertura oculta y recorres un túnel angosto hasta surgir por la trampilla occidental entre polvo y guijarros.",
+    "mesa": "Los monstruos que pisen la trampilla también cruzan al otro lado y terminan su turno.",
+    "imagen": "escena.maga.trampillas",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "K7"
+     },
+     {
+      "tipo": "dano",
+      "dados": 1,
+      "cifra": "cuerpo",
+      "a": "heroe"
+     }
+    ]
+   },
+   {
+    "id": "m03_cofre_c",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "G6",
+      "G5"
+     ]
+    },
+    "repite": false,
+    "titulo": "Aguja envenenada",
+    "texto": "Al forzar la tapa del cofre salta una diminuta aguja untada de veneno. Dentro encuentras 200 monedas de oro.",
+    "mesa": "Si habías desactivado antes la trampa del cofre en el tablero, recupera ese Punto Corporal.",
+    "imagen": "escena.maga.cofre_trampa",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 1,
+      "cifra": "cuerpo",
+      "a": "heroe"
+     },
+     {
+      "tipo": "tesoro",
+      "oro": 200,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m03_biblioteca_d",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "G15",
+      "F14"
+     ]
+    },
+    "repite": false,
+    "titulo": "Compartimento secreto",
+    "texto": "Detrás de una hilera de códices élficos descubres un hueco oculto con una Poción Curativa lista para beber.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pocion_curativa"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m03_libro_e",
+    "cuando": {
+     "tipo": "coger_pieza",
+     "pieza": "libro_de_oro"
+    },
+    "repite": false,
+    "titulo": "¡El libro de oro!",
+    "texto": "Al tirar del libro dorado, toda la librería se alza con un chirrido mecánico y descubre un paso secreto hacia un armero iluminado. Un cartel sobre el estante reza: «Elige una».",
+    "mesa": "Si te acercas al estante de armas de la cámara secreta, elige gratis cualquier arma de la Armería y anótala en tu hoja.",
+    "imagen": "escena.maga.m03",
+    "efectos": [
+     {
+      "tipo": "quitar_mueble",
+      "at": "G11"
+     },
+     {
+      "tipo": "abrir_puertas",
+      "puertas": [
+       {
+        "at": "H12",
+        "borde": "W"
+       },
+       {
+        "at": "H11",
+        "borde": "W"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m03_armeria_secreta",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "H11",
+      "H12",
+      "H13"
+     ]
+    },
+    "repite": false,
+    "titulo": "Armería secreta",
+    "texto": "Frente a ti reluce un estante colmado de filos bien templados bajo el rótulo «Elige una». Tienes permiso para tomar el arma que prefieras.",
+    "mesa": "Anota gratuitamente en tu hoja de héroe cualquier arma de la Armería del juego básico.",
+    "imagen": "escena.general.tesoro",
+    "efectos": []
+   },
+   {
+    "id": "m03_cofre_f",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "K16",
+      "J16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Cofre explosivo",
+    "texto": "Un chasquido seco precede a una llamarada que te abrasa al alzar la tapa. Entre las brasas quedan intactas 300 monedas de oro.",
+    "mesa": "Si habías desactivado antes la trampa del cofre en el tablero, recupera esos 2 Puntos Corporales.",
+    "imagen": "escena.maga.cofre_trampa",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 2,
+      "cifra": "cuerpo",
+      "a": "heroe"
+     },
+     {
+      "tipo": "tesoro",
+      "oro": 300,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.maga.m03",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  }
+ },
+ "texto": {
+  "historia": "Como última prueba antes de concederle el mando de la expedición, la Reina Terrellia conduce a Galaden hasta un laberinto subterráneo diseñado por ella misma. Sus pasillos albergan monstruos a los que se prometió la libertad si logran acabar con el intruso.",
+  "pergamino": "Para superar el examen definitivo deberás internarte en un intrincado laberinto concebido por la propia Reina Terrellia. Las criaturas encerradas aquí recibirán el indulto si acaban contigo. Tu meta consiste en localizar un libro de oro y salir con vida por la misma Puerta de Hierro por la que los guardias reales te escoltan hasta el umbral.",
+  "notas": {
+   "A": "Sobre la mesa reposa una nota enigmática que advierte que no todo es lo que parece.",
+   "B": "Las dos trampillas enlazan por un túnel peligroso: quien cae en una aparece en la otra, tira 1 dado de combate (1 Punto Corporal si sale calavera) y acaba su turno.",
+   "C": "Cofre con trampa de aguja envenenada (1 Punto Corporal si no se desactiva). Contiene 200 monedas de oro.",
+   "D": "Un hueco secreto en la biblioteca guarda una Poción Curativa de 4 Puntos Corporales.",
+   "E": "En la biblioteca está el libro de oro; al inclinarlo se abre la puerta secreta hacia un estante de armas con un cartel que permite elegir gratis un arma de la Armería.",
+   "F": "Cofre con trampa explosiva (2 Puntos Corporales si no se desactiva). Contiene 300 monedas de oro."
+  },
+  "reglas_especiales": "Misión en solitario para Galaden (sin mercenarios). No se emplea el mazo de Cartas de Tesoro ni existen monstruos errantes en esta prueba.",
+  "cierre": "Cuando Galaden cruza la Puerta de Hierro portando el libro de oro, los guardias realzan sus lanzas en señal de respeto. La Reina Terrellia levanta toda reserva: el elfo está listo para reunir a sus compañeros y marchar contra Sinestra."
+ },
+ "avisos": [
+  "En solitario en el libro: se juega con un solo héroe (Galaden).",
+  "En esta misión no se utilizan Cartas de Tesoro; las búsquedas fuera de las salas con nota no otorgan carta en el tablero físico.",
+  "El arma gratuita elegida en el estante de la cámara secreta (sala E) se anota manualmente en la hoja del héroe.",
+  "entradas sin miniatura (clave miniatura omitida): libro_de_oro"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "maga_m03_el_laberinto_de_terrellia",
+  "resumen": "Prueba final en solitario de Galaden en un laberinto sin cartas de tesoro ni errantes. Obtiene el libro de oro y regresa a la Puerta de Hierro.",
+  "fuente": {
+   "pdf": "LA MAGA DEL ESPEJO.pdf",
+   "paginas": "11"
+  }
+ }
+}

@@ -1,0 +1,122 @@
+{
+  "hoja": "sueltas_04.jpg",
+  "cartas": [
+    {
+      "recorte": "carta_gnomo",
+      "cara": "anverso",
+      "tipo_carta": "pnj",
+      "nombre": "Gnomo",
+      "cifras": {"movimiento": 7, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "El Gnomo siempre va a la salida. Por cada impacto que reciba, te da 10 M.O.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_kehli_anverso",
+      "cara": "anverso",
+      "tipo_carta": "heroe",
+      "nombre": "Kehli",
+      "cifras": {"movimiento": null, "ataque": 2, "defensa": 2, "cuerpo": 7, "mente": 3},
+      "movimiento_texto": "Movimiento.................... 2 Dados Rojos",
+      "arma_inicial": "Espada Corta",
+      "armadura_inicial": "Ninguna",
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_kehli_reverso",
+      "cara": "reverso",
+      "tipo_carta": "heroe",
+      "nombre": "Kehli",
+      "cifras": {"movimiento": null, "ataque": null, "defensa": null, "cuerpo": null, "mente": null},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Kehli Deepfire siempre ha tenido una simple ambición: convertirse en una gran heroína.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_mercenario_arquero_elfo",
+      "cara": "anverso",
+      "tipo_carta": "mercenario",
+      "nombre": "Arquero Elfo",
+      "cifras": {"movimiento": 6, "ataque": 4, "defensa": 2, "cuerpo": 3, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": "Los Arqueros Elfos tiran 4 Dados de Combate al atacar objetivos no adyacentes...",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_mercenario_ballestera",
+      "cara": "anverso",
+      "tipo_carta": "mercenario",
+      "nombre": "Ballestera",
+      "cifras": {"movimiento": 6, "ataque": 3, "defensa": 3, "cuerpo": 2, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": "75 Monedas de Oro",
+      "habilidad": "Esta Mercenaria usa una Ballesta. Al atacar a Monstruos adyacentes, la Ballestera usa una Espada Ancha.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_mercenario_exploradora",
+      "cara": "anverso",
+      "tipo_carta": "mercenario",
+      "nombre": "Exploradora",
+      "cifras": {"movimiento": 9, "ataque": 2, "defensa": 3, "cuerpo": 2, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": "50 Monedas de Oro",
+      "habilidad": "Esta Mercenaria tiene la habilidad del Enano para detectar y desactivar trampas.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_mercenario_guerrero_elfo",
+      "cara": "anverso",
+      "tipo_carta": "mercenario",
+      "nombre": "Guerrero Elfo",
+      "cifras": {"movimiento": 6, "ataque": 4, "defensa": 3, "cuerpo": 3, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": null,
+      "habilidad": null,
+      "dudas": null
+    },
+    {
+      "recorte": "carta_mercenario_guja",
+      "cara": "anverso",
+      "tipo_carta": "mercenario",
+      "nombre": "Guja",
+      "cifras": {"movimiento": 6, "ataque": 3, "defensa": 3, "cuerpo": 2, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": "75 Monedas de Oro",
+      "habilidad": "Esta Mercenaria puede atacar en diagonal.",
+      "dudas": null
+    },
+    {
+      "recorte": "carta_mercenario_taladora",
+      "cara": "anverso",
+      "tipo_carta": "mercenario",
+      "nombre": "Taladora",
+      "cifras": {"movimiento": 5, "ataque": 4, "defensa": 5, "cuerpo": 2, "mente": 2},
+      "movimiento_texto": null,
+      "arma_inicial": null,
+      "armadura_inicial": null,
+      "precio": "100 Monedas de Oro",
+      "habilidad": null,
+      "dudas": null
+    }
+  ]
+}

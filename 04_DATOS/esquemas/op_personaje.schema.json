@@ -1,0 +1,777 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://deshero.local/esquemas/op_personaje.schema.json",
+ "title": "op_personaje",
+ "description": "Operaciones sobre la hoja de personaje del jugador: aplicarOp(personaje, op, catalogo) -> {personaje, eventos}. GENERADO por generar_esquemas.py desde vocabulario.json: no editar a mano.",
+ "type": "object",
+ "required": [
+  "tipo"
+ ],
+ "properties": {
+  "tipo": {
+   "enum": [
+    "crear",
+    "ajustar",
+    "anotar_tesoro",
+    "equipar",
+    "comprar",
+    "vender",
+    "ajustar_oro",
+    "anotar_mision",
+    "aplicar_recompensa",
+    "fijar_equipo",
+    "restaurar",
+    "marcar_muerto",
+    "renombrar",
+    "borrar",
+    "borrar_historial",
+    "sugerir_recompensa",
+    "exportar",
+    "importar"
+   ]
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "crear"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/crear"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "ajustar"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/ajustar"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "anotar_tesoro"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/anotar_tesoro"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "equipar"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/equipar"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "comprar"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/comprar"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "vender"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/vender"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "ajustar_oro"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/ajustar_oro"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "anotar_mision"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/anotar_mision"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "aplicar_recompensa"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/aplicar_recompensa"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "fijar_equipo"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/fijar_equipo"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "restaurar"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/restaurar"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "marcar_muerto"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/marcar_muerto"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "renombrar"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/renombrar"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "borrar"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/borrar"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "borrar_historial"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/borrar_historial"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "sugerir_recompensa"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/sugerir_recompensa"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "exportar"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/exportar"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "importar"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/importar"
+   }
+  }
+ ],
+ "$defs": {
+  "crear": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "heroe_base"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "crear"
+    },
+    "heroe_base": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "nombre": {
+     "type": "string",
+     "minLength": 1
+    },
+    "jugador": {
+     "type": "string",
+     "minLength": 1
+    },
+    "equipo_inicial": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "hechizos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "ajustar": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "campo",
+    "delta"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "ajustar"
+    },
+    "campo": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "delta": {
+     "type": "integer"
+    },
+    "motivo": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "anotar_tesoro": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "anotar_tesoro"
+    },
+    "objeto": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "oro": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "comentario": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "equipar": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "objeto"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "equipar"
+    },
+    "objeto": {
+     "$ref": "comun.schema.json#/$defs/id_catalogo"
+    },
+    "equipado": {
+     "type": "boolean"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "comprar": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "articulos"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "comprar"
+    },
+    "articulos": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "ref"
+      ],
+      "properties": {
+       "ref": {
+        "$ref": "comun.schema.json#/$defs/id_catalogo"
+       },
+       "cantidad": {
+        "type": "integer",
+        "minimum": 1
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "vender": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "articulos"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "vender"
+    },
+    "articulos": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "ref"
+      ],
+      "properties": {
+       "ref": {
+        "$ref": "comun.schema.json#/$defs/id_catalogo"
+       },
+       "cantidad": {
+        "type": "integer",
+        "minimum": 1
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "ajustar_oro": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "delta"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "ajustar_oro"
+    },
+    "delta": {
+     "type": "integer"
+    },
+    "motivo": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "anotar_mision": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "mision"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "anotar_mision"
+    },
+    "mision": {
+     "type": "string",
+     "minLength": 1
+    },
+    "resultado": {
+     "enum": [
+      "victoria",
+      "derrota",
+      "abandono"
+     ]
+    },
+    "oro_ganado": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "aplicar_recompensa": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "aplicar_recompensa"
+    },
+    "oro": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "objetos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "hechizos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "fijar_equipo": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "equipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "fijar_equipo"
+    },
+    "equipo": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "ref"
+      ],
+      "properties": {
+       "ref": {
+        "$ref": "comun.schema.json#/$defs/id_catalogo"
+       },
+       "equipado": {
+        "type": "boolean"
+       },
+       "cantidad": {
+        "type": "integer",
+        "minimum": 1
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "restaurar": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "que"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "restaurar"
+    },
+    "que": {
+     "enum": [
+      "pc",
+      "pm",
+      "hechizos",
+      "todo"
+     ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "marcar_muerto": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "marcar_muerto"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "renombrar": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "nombre"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "renombrar"
+    },
+    "nombre": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "borrar": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "borrar"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "borrar_historial": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "borrar_historial"
+    },
+    "indice": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "sugerir_recompensa": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "resultado"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "sugerir_recompensa"
+    },
+    "resultado": {
+     "enum": [
+      "victoria",
+      "derrota",
+      "abandono"
+     ]
+    },
+    "oro": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "objetos": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "exportar": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "exportar"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "importar": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "archivo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "importar"
+    },
+    "archivo": {
+     "type": "object"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+}

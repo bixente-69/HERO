@@ -1,0 +1,605 @@
+{
+  "peligros": [
+    {
+      "nombre_en_libro": "Cieno fosforescente",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "cieno fosforescente"
+      ],
+      "misiones": [
+        "M07"
+      ],
+      "paginas": "p10",
+      "tipo_propuesto": "trampa",
+      "ambito": "sala",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Al buscar tesoro en la habitación el primer héroe.",
+      "dano": {
+        "pc_fijo": 3,
+        "dados_combate": null,
+        "defensa_permitida": true,
+        "termina_turno": false,
+        "regla_dano": "El héroe deberá tirar sus dados de Defensa contra 3 puntos de daño."
+      },
+      "desactivable": "desconocido",
+      "saltable": "No",
+      "queda_en_tablero": "nada",
+      "reglas": [
+        "El primer héroe que busque tesoro en la habitación sentirá que algo frío y viscoso envuelve su mano.",
+        "Se trata de un cieno fosforescente.",
+        "El héroe deberá tirar sus dados de Defensa contra 3 puntos de daño."
+      ],
+      "cita": "fosforescente. El héroe deberá tirar sus dados de Defensa ",
+      "notas": "Peligro al buscar tesoro en la habitación B de la Misión 7. No se especifica tirada para desarmarla previamente ni colocación de ficha física."
+    },
+    {
+      "nombre_en_libro": "Trampa resbaladiza",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "trampa indetectable"
+      ],
+      "misiones": [
+        "M10"
+      ],
+      "paginas": "p13",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": true,
+      "activacion": "Cualquier héroe que se mueva sobre la casilla marcada con la letra A.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": 2,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Si el camino hacia el espacio X no está despejado, se detiene en el espacio disponible más cercano y tira 2 dados de combate para ver si el héroe o el monstruo sobre el que aterriza recibe algún daño; si el camino está despejado no causa daño."
+      },
+      "desactivable": "No",
+      "saltable": "desconocido",
+      "queda_en_tablero": "La casilla trampa permanece activa en el mapa",
+      "reglas": [
+        "Esta casilla es una trampa indetectable.",
+        "Cualquier héroe que se mueva sobre ella resbalará y se deslizará hasta el espacio marcado con una X.",
+        "Su movimiento termina (pero todavía puede realizar una acción).",
+        "Si un héroe se desliza hacia abajo y el camino hacia el espacio X no está despejado, se detiene en el espacio disponible más cercano y tira 2 dados de combate para ver si el héroe o el monstruo sobre el que aterriza recibe algún daño."
+      ],
+      "cita": "A. Esta casilla es una trampa indetectable. Cualquier héroe que se ",
+      "notas": "El libro indica explícitamente que es indetectable. Termina el movimiento del héroe pero no su turno completo, permitiéndole realizar aún una acción."
+    },
+    {
+      "nombre_en_libro": "Trampas de Enredaderas",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "Trampa de Enredaderas",
+        "trampas de enredadera"
+      ],
+      "misiones": [
+        "M03"
+      ],
+      "paginas": "p03, p06",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Cuando un héroe pisa una casilla de Trampa de Enredaderas (se mueve a ella).",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": 1,
+        "defensa_permitida": false,
+        "termina_turno": true,
+        "regla_dano": "El héroe tira 1 dado de combate: si saca una calavera, pierde 1 Punto de Cuerpo, queda atrapado por las enredaderas y su turno finaliza. Si saca escudo blanco o negro, esquiva las enredaderas y continúa su movimiento."
+      },
+      "desactivable": "Sí, una vez descubierta los héroes pueden intentar desarmarla. Además, una vez atrapado, el héroe u otro héroe adyacente pueden gastar una acción para destruir las enredaderas, lo que le libera y elimina la trampa del tablero.",
+      "saltable": "Sí, una vez descubierta los héroes pueden intentar saltar la trampa.",
+      "queda_en_tablero": "Ficha de Trampa de Enredaderas bajo la figura del héroe; se elimina al destruir las enredaderas.",
+      "reglas": [
+        "Si los héroes las encuentran durante una búsqueda, Zargon indicará que la zona parece sospechosa y señala la casilla donde se encuentra la trampa.",
+        "Una vez descubierta una Trampa de Enredaderas, los héroes pueden intentar saltar la trampa o desarmarla.",
+        "Cuando un héroe pisa una casilla de Trampa de Enredaderas, automáticamente activa la trampa.",
+        "Si un héroe se mueve a una casilla de trampa, Zargon coloca una Trampa de Enredaderas bajo la figura del héroe y este debe tirar 1 dado de combate.",
+        "Si saca un escudo blanco o negro, habrá esquivado las enredaderas y podrá continuar con su movimiento.",
+        "Si saca una calavera, pierde 1 Punto de Cuerpo, queda atrapado por las enredaderas, y el turno del héroe finaliza.",
+        "El héroe atrapado u otro héroe adyacente pueden gastar una acción para destruir las enredaderas, lo que le libera y elimina la trampa del tablero.",
+        "En la Misión 3, están tan bien escondidas que cualquier héroe que las busque sólo encontrará la trampa más cercana a él."
+      ],
+      "cita": "Si un héroe se mueve a una casilla de trampa, Zargon coloca ",
+      "notas": "Trampa oficial con ficha propia introducida en esta expansión (p. 3). En la Misión 3 tiene la regla especial de que al buscar trampas solo se revela la más cercana al buscador."
+    },
+    {
+      "nombre_en_libro": "Trampas de Pozo de ácido",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "Trampa de Pozo de ácido",
+        "pozos de ácido"
+      ],
+      "misiones": [
+        "M10"
+      ],
+      "paginas": "p03, p13",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Si el héroe pasa por encima de esta casilla de trampa, o cuando cualquier héroe se mueve sobre ella una vez colocada.",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": 1,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Debe tirar 1 dado de combate; si saca una calavera el héroe pierde un Punto de Cuerpo."
+      },
+      "desactivable": "No",
+      "saltable": "Sí",
+      "queda_en_tablero": "El ácido permanece en el suelo (ficha de trampa) y afecta a cualquier héroe que se mueva sobre él.",
+      "reglas": [
+        "Los pozos de ácido queman la piel de cualquier héroe que entre en contacto con ellos.",
+        "Si el héroe pasa por encima de esta casilla de trampa, Zargon pone una Trampa de Pozo de ácido bajo la figura del héroe.",
+        "El héroe debe tirar 1 dado de combate; si saca una calavera el héroe pierde un Punto de Cuerpo.",
+        "El ácido permanece en el suelo y afecta a cualquier héroe que se mueva sobre él.",
+        "Los pozos de ácido no se pueden desarmar, pero se pueden saltar.",
+        "En la Misión 10 existe un aceite de inmunidad al ácido que permite evitar los efectos del daño del ácido durante toda la misión."
+      ],
+      "cita": "ácido no se pueden desarmar, pero se pueden saltar.",
+      "notas": "Ficha especial de trampa/terreno persistente. Afecta a cualquier héroe que camine sobre ella una vez descubierta, no se puede desactivar pero sí saltar."
+    },
+    {
+      "nombre_en_libro": "Calavera del Terror",
+      "de_la_lista": true,
+      "variantes_de_nombre": [
+        "calavera del Terror"
+      ],
+      "misiones": [
+        "M09"
+      ],
+      "paginas": "p03, p12",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": null,
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Si un héroe ve una Calavera del Terror, se coloca en el tablero inmediatamente. Ataca durante el siguiente turno de Zargon.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": 2,
+        "defensa_permitida": true,
+        "termina_turno": false,
+        "regla_dano": "Lanza unos rayos verdes por sus ojos: ataque a distancia a un héroe al que pueda ver con 2 dados de combate."
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Permanece en el tablero hasta que recibe daño, momento en el que desaparece.",
+      "reglas": [
+        "Si un héroe ve una Calavera del Terror, se coloca en el tablero inmediatamente.",
+        "Durante el siguiente turno de Zargon, la Calavera del Terror lanza unos rayos verdes por sus ojos.",
+        "Esto es un ataque a distancia a un héroe al que pueda ver con 2 dados de combate.",
+        "La calavera tiene 1 Punto de Cuerpo y 0 dados de defensa.",
+        "Desaparece una vez que recibe daño."
+      ],
+      "cita": "Calavera del Terror lanza unos rayos verdes ",
+      "notas": "Peligro fijo con ficha que se activa al entrar en línea de visión. Se destruye con cualquier ataque exitoso (1 PC, 0 dados de defensa)."
+    },
+    {
+      "nombre_en_libro": "Pantano",
+      "de_la_lista": true,
+      "variantes_de_nombre": [],
+      "misiones": [],
+      "paginas": "",
+      "tipo_propuesto": "no_aparece",
+      "ambito": "mision",
+      "parecido_a_id": null,
+      "ficha_fisica": "no",
+      "oculta": false,
+      "activacion": "desconocido",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "desconocido",
+      "saltable": "desconocido",
+      "queda_en_tablero": "desconocido",
+      "reglas": [],
+      "cita": "",
+      "notas": "No aparece como peligro de entorno, trampa ni terreno con reglas en el libro. Solo se menciona en el trasfondo narrativo (p. ej. en la introducción como 'pantano embrujado', en el título de la Misión 3 'El Pantano de las Penas' y en la ambientación de la 'bruja del pantano'), sin ninguna regla de juego, casilla especial ni ficha asociada."
+    },
+    {
+      "nombre_en_libro": "Oscuridad mágica",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "oscuridad mágica"
+      ],
+      "misiones": [
+        "M10"
+      ],
+      "paginas": "p13",
+      "tipo_propuesto": "terreno",
+      "ambito": "zona",
+      "parecido_a_id": "peligro_oscuridad_asfixiante",
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Cuando se abre la puerta secreta marcada con una C y se coloca la loseta de guarida del dragón Venim.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "La oscuridad mágica impregna de forma permanente toda la loseta de guarida",
+      "reglas": [
+        "Cualquier héroe que no pueda ver en la oscuridad mágica tiene -2 dados de combate la primera vez que ataca.",
+        "Tiene -1 dado de combate la segunda vez que ataca.",
+        "Después de sus dos primeros ataques, puede atacar normalmente.",
+        "Los monstruos aquí presentes no sufren este efecto.",
+        "El artefacto Corona de las Sombras permite ver en la oscuridad mágica de forma normal, anulando esta penalización."
+      ],
+      "cita": "una oscuridad mágica. Cualquier héroe que no pueda ver en la ",
+      "notas": "Condición ambiental que cubre la loseta de la guarida del dragón Venim en la Misión 10. Penaliza los ataques de los héroes que carezcan de visión en la oscuridad mágica."
+    },
+    {
+      "nombre_en_libro": "Pasaje secreto de zombis",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "pasaje secreto revelado por la luz de la luna nueva"
+      ],
+      "misiones": [
+        "M03"
+      ],
+      "paginas": "p06",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": "peligro_oleada_invocacion",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "En el inicio de cada turno de Zargon, de forma continua.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "Sí, se detiene cuando al menos un héroe llega hasta la puerta y la abra.",
+      "saltable": "No",
+      "queda_en_tablero": "La puerta secreta queda abierta en el tablero",
+      "reglas": [
+        "Esta puerta secreta ya está descubierta.",
+        "En el inicio del turno de Zargon, coloca un zombi en B hasta que al menos un Héroe haya llegado hasta la puerta y la abra."
+      ],
+      "cita": "Zargon, coloca un zombi en B hasta que al menos un Héroe ",
+      "notas": "Mecanismo generador continuo de zombis en la puerta B de la Misión 3. Funciona como refuerzo o invocación recurrente hasta que un héroe alcance la puerta y la abra."
+    },
+    {
+      "nombre_en_libro": "Trampa de foso comunicada",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "trampa de foso",
+        "marcadores de trampilla"
+      ],
+      "misiones": [
+        "M04"
+      ],
+      "paginas": "p07",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "casilla",
+      "parecido_a_id": "trampa_trampillas",
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Al entrar o caer una figura en la casilla de trampa de foso del centro de la sala.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "desconocido",
+      "saltable": "desconocido",
+      "queda_en_tablero": "Marcador de foso o trampilla comunicado con la habitación B",
+      "reglas": [
+        "Si un héroe busca puertas secretas en esta sala, Zargon le dice que siente una ligera corriente de aire procedente del centro de la sala.",
+        "Zargon no revela que hay una trampa de foso aquí.",
+        "Esta trampa lleva hasta la otra trampa de foso marcada con una B en la habitación superior izquierda.",
+        "Se pueden utilizar los marcadores de trampilla de la expansión La Torre de Kellar."
+      ],
+      "cita": "trampa lleva hasta la otra trampa de foso marcada con una \"B\" ",
+      "notas": "Par de casillas de trampa de foso que funcionan como un túnel/trampilla de transporte entre dos habitaciones en la Misión 4."
+    },
+    {
+      "nombre_en_libro": "Emboscada sincronizada de puertas",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "puertas marcadas como A"
+      ],
+      "misiones": [
+        "M08"
+      ],
+      "paginas": "p11",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": "trampa_emboscada_sincronizada",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Una vez abierta cualquier puerta marcada como A.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Todas las puertas marcadas con A quedan abiertas",
+      "reglas": [
+        "Una vez abierta cualquier puerta marcada como A, uno de los orcos dará un grito de guerra.",
+        "Todas las puertas A se abrirán simultáneamente."
+      ],
+      "cita": "orcos dará un grito de guerra y todas las puertas \"A\" se abrirán.",
+      "notas": "Mecanismo de emboscada coordinada que abre a la vez todas las puertas A de la forja en la Misión 8."
+    },
+    {
+      "nombre_en_libro": "Puerta sellada",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "puerta cerrada que no se puede abrir",
+        "puerta bloqueada"
+      ],
+      "misiones": [
+        "M05",
+        "M10"
+      ],
+      "paginas": "p08, p13",
+      "tipo_propuesto": "mecanismo",
+      "ambito": "puerta",
+      "parecido_a_id": "mecanismo_puerta_falsa",
+      "ficha_fisica": "si",
+      "oculta": false,
+      "activacion": "Cuando un héroe intenta abrir la puerta.",
+      "dano": {
+        "pc_fijo": null,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "sin dano"
+      },
+      "desactivable": "No",
+      "saltable": "No",
+      "queda_en_tablero": "Puerta cerrada permanentemente en el tablero",
+      "reglas": [
+        "En la Misión 5, la puerta de la pared este filtra agua por debajo y contiene un diluvio; está bien cerrada y no se puede abrir.",
+        "En la Misión 10, la puerta marcada como B está bloqueada y no se puede abrir."
+      ],
+      "cita": "conteniendo un diluvio. Está bien cerrada y no se puede abrir.",
+      "notas": "Puertas que bloquean el paso de forma irreversible y permanente, impidiendo la apertura."
+    },
+    {
+      "nombre_en_libro": "Trampa de cofre de aguja o dardo venenoso",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "trampa con un dardo venenoso",
+        "trampa de aguja venenosa",
+        "trampa de aguja de veneno"
+      ],
+      "misiones": [
+        "M01",
+        "M04",
+        "M07"
+      ],
+      "paginas": "p04, p07, p10",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": "trampa_cofre_proyectil",
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Si un héroe busca tesoro antes de que la trampa haya sido desarmada.",
+      "dano": {
+        "pc_fijo": 2,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Pierde 2 Puntos de Cuerpo."
+      },
+      "desactivable": "Sí, buscando y desarmando la trampa antes de buscar tesoro.",
+      "saltable": "No",
+      "queda_en_tablero": "El cofre de mobiliario permanece en el tablero",
+      "reglas": [
+        "Si un héroe busca tesoro antes de que la trampa haya sido desarmada, pierde 2 Puntos de Cuerpo.",
+        "Aparece con dardo venenoso en M01 y con aguja venenosa/de veneno en M04 y M07 (dos cofres en M07)."
+      ],
+      "cita": "desarmada, pierde 2 Puntos de Cuerpo. El cofre contiene dos ",
+      "notas": "Variante de daño fijo (2 Puntos de Cuerpo) sin tirada de defensa para trampas de aguja/dardo en cofres a lo largo de varias misiones del libro."
+    },
+    {
+      "nombre_en_libro": "Trampa de cofre de dardo",
+      "de_la_lista": false,
+      "variantes_de_nombre": [
+        "trampa de dardo",
+        "dardo que saldrá disparado desde la pared"
+      ],
+      "misiones": [
+        "M08"
+      ],
+      "paginas": "p11",
+      "tipo_propuesto": "trampa",
+      "ambito": "casilla",
+      "parecido_a_id": "trampa_cofre_proyectil",
+      "ficha_fisica": "si",
+      "oculta": true,
+      "activacion": "Si un héroe busca tesoro antes de que la trampa haya sido desarmada.",
+      "dano": {
+        "pc_fijo": 1,
+        "dados_combate": null,
+        "defensa_permitida": false,
+        "termina_turno": false,
+        "regla_dano": "Perderá 1 Punto de Cuerpo debido a un dardo que saldrá disparado desde la pared."
+      },
+      "desactivable": "Sí, desarmando la trampa antes de buscar tesoro.",
+      "saltable": "No",
+      "queda_en_tablero": "Los cofres quedan vacíos en el tablero",
+      "reglas": [
+        "Estos cofres están armados con una trampa de dardo.",
+        "Si un héroe busca tesoro antes de que la trampa haya sido desarmada, perderá 1 Punto de Cuerpo debido a un dardo que saldrá disparado desde la pared.",
+        "Todos estos cofres están vacíos."
+      ],
+      "cita": "busca tesoro antes de que la trampa haya sido desarmada, perderá 1",
+      "notas": "Variante en la Misión 8 donde el dardo sale disparado desde la pared al registrar cualquiera de los cofres de la sala B."
+    }
+  ],
+  "hechizos": [
+    {
+      "nombre": "Tempestad",
+      "misiones": [
+        "M03",
+        "M06"
+      ],
+      "paginas": "p06, p09, p14",
+      "texto_literal": "Tempestad - Este Hechizo crea una pequeña Tempestad que rodea a un Monstruo de tu elección. Ese Monstruo pierde su siguiente turno. El pergamino se convierte en polvo después de usarlo.",
+      "quien_lo_lanza": "Héroe (pergamino de hechizo) o monstruo (Bruja del pantano)",
+      "efecto_resumido": "Crea una pequeña tempestad sobre un monstruo a elección, que pierde su siguiente turno.",
+      "cita": "Tempestad - Este Hechizo crea ",
+      "notas": "Impreso como Pergamino de Hechizo en la p. 14. Lo tiene la Bruja del pantano en la Misión 3 y se encuentra como pergamino en la Misión 6."
+    },
+    {
+      "nombre": "Rayo Mortífero",
+      "misiones": [
+        "M03",
+        "M06"
+      ],
+      "paginas": "p06, p09, p14",
+      "texto_literal": "Rayo Mortífero - Este Hechizo puede lanzarse en dirección horizontal, vertical o diagonal. El Rayo se desplaza en línea Recta hasta que golpea una Pared o una Puerta Cerrada. Provoca un daño de 2 Puntos Corporales a todos los Héroes o Monstruos que se encuentren en su camino. El pergamino se convierte en polvo después de usarlo.",
+      "quien_lo_lanza": "Héroe (pergamino de hechizo) o monstruo (Bruja del pantano)",
+      "efecto_resumido": "Se desplaza en línea recta (horizontal, vertical o diagonal) hasta chocar con pared o puerta cerrada, causando 2 Puntos Corporales de daño a todos en su camino.",
+      "cita": "Rayo Mortífero - Este Hechizo ",
+      "notas": "Impreso como Pergamino de Hechizo en la p. 14. Lo posee la Bruja del pantano en la Misión 3 y se encuentra como pergamino en la Misión 6."
+    },
+    {
+      "nombre": "Fuego de la Ira",
+      "misiones": [
+        "M02"
+      ],
+      "paginas": "p05, p14",
+      "texto_literal": "Fuego de la Ira - Este Hechizo puede lanzarse sobre cualquier Monstruo, envolviéndolo en llamas. Causará 1 Punto de Daño Corporal, a menos que el Monstruo inmediatamente saque un 5 o un 6 con un Dado Rojo. El pergamino se convierte en polvo después de usarlo.",
+      "quien_lo_lanza": "Héroe (pergamino de hechizo o anillo mágico)",
+      "efecto_resumido": "Envuelve en llamas a un monstruo causando 1 Punto de Daño Corporal, salvo que el monstruo saque inmediatamente un 5 o un 6 con un dado rojo.",
+      "cita": "Fuego de la Ira - Este Hechizo ",
+      "notas": "Impreso como Pergamino de Hechizo en la p. 14. En la Misión 2 se encuentra almacenado un solo uso de este hechizo en un anillo en la chimenea (nombrado como 'Fuego de Ira')."
+    },
+    {
+      "nombre": "Dominación",
+      "misiones": [
+        "M03",
+        "M05",
+        "M06",
+        "M09",
+        "M10"
+      ],
+      "paginas": "p06, p08, p09, p12, p13",
+      "texto_literal": "",
+      "quien_lo_lanza": "Monstruo (Bruja del pantano, Reina goblin Buubhealxea, Rey Archaloneus, Kedrick Gilbane, Dragón Venim)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "tiene los siguientes hechizos: Rayo Mortífero, Dominación, ",
+      "notas": "Solo se nombra en las notas de misión como parte del repertorio de varios lanzadores del Terror; no se imprime su texto en este libro."
+    },
+    {
+      "nombre": "Dormir",
+      "misiones": [
+        "M03",
+        "M06",
+        "M10"
+      ],
+      "paginas": "p06, p09, p13",
+      "texto_literal": "",
+      "quien_lo_lanza": "Monstruo (Bruja del pantano, Rey Archaloneus, Dragón Venim)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "momias con los siguientes hechizos: Dormir, Oxidación y ",
+      "notas": "Solo se nombra en las listas de hechizos de la Bruja del pantano (M03), Rey Archaloneus (M06) y Dragón Venim (M10); no se imprime su texto en este libro."
+    },
+    {
+      "nombre": "Oxidación",
+      "misiones": [
+        "M03",
+        "M06"
+      ],
+      "paginas": "p06, p09",
+      "texto_literal": "",
+      "quien_lo_lanza": "Monstruo (Bruja del pantano, Rey Archaloneus)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "momias con los siguientes hechizos: Dormir, Oxidación y ",
+      "notas": "Solo se nombra en las listas de hechizos de la Bruja del pantano (M03) y del Rey Archaloneus (M06); no se imprime su texto en este libro."
+    },
+    {
+      "nombre": "Huida Fugaz",
+      "misiones": [
+        "M03",
+        "M05"
+      ],
+      "paginas": "p06, p08",
+      "texto_literal": "",
+      "quien_lo_lanza": "Monstruo (Bruja del pantano, Reina goblin Buubhealxea)",
+      "efecto_resumido": "Permite al lanzador escapar inmediatamente a la sala marcada con la letra X.",
+      "cita": "escapa la bruja con este hechizo es la sala marcada con la letra ",
+      "notas": "Solo se nombra el hechizo, pero las notas de M03 y M05 especifican la regla concreta de juego: la sala a donde escapa el monstruo con este hechizo es la sala marcada con la letra 'X'."
+    },
+    {
+      "nombre": "Miedo",
+      "misiones": [
+        "M05",
+        "M09",
+        "M10"
+      ],
+      "paginas": "p08, p12, p13",
+      "texto_literal": "",
+      "quien_lo_lanza": "Monstruo (Reina goblin Buubhealxea, Kedrick Gilbane, Dragón Venim)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Dominación, Miedo y Huida Fugaz (la sala a donde escapa la Reina ",
+      "notas": "Solo se nombra en las notas de misión para la Reina goblin (M05), Kedrick Gilbane (M09) y Dragón Venim (M10); no se imprime su texto en este libro."
+    },
+    {
+      "nombre": "Nube de Terror",
+      "misiones": [
+        "M09",
+        "M10"
+      ],
+      "paginas": "p12, p13",
+      "texto_literal": "",
+      "quien_lo_lanza": "Monstruo (Kedrick Gilbane, Dragón Venim)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "muerte Kedrick Gilbane. Tiene los siguientes hechizos: Nube de ",
+      "notas": "Solo se nombra en las notas de misión para Kedrick Gilbane (M09) y Dragón Venim (M10); no se imprime su texto en este libro."
+    },
+    {
+      "nombre": "Tormenta de Fuego",
+      "misiones": [
+        "M09"
+      ],
+      "paginas": "p12",
+      "texto_literal": "",
+      "quien_lo_lanza": "Monstruo (Kedrick Gilbane)",
+      "efecto_resumido": "solo se nombra",
+      "cita": "Terror, Miedo, Tormenta de Fuego y Dominación. El primer héroe que ",
+      "notas": "Solo se nombra en la Misión 9 para Kedrick Gilbane; también se toma como base para la mecánica de Respirar Ácido en la Misión 10."
+    },
+    {
+      "nombre": "Respirar Ácido",
+      "misiones": [
+        "M10"
+      ],
+      "paginas": "p13",
+      "texto_literal": "",
+      "quien_lo_lanza": "Monstruo (Dragón Venim)",
+      "efecto_resumido": "Funciona como Tormenta de Fuego pero causando daño de ácido.",
+      "cita": "Respirar Ácido (Tormenta de Fuego pero con Daño de ácido).",
+      "notas": "Poder o hechizo exclusivo del Dragón Venim en la Misión 10, definido sucintamente por el libro entre paréntesis como 'Tormenta de Fuego pero con Daño de ácido'."
+    }
+  ]
+}

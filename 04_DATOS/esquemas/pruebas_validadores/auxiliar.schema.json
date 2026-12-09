@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "coordenada": {
+      "type": "object",
+      "properties": {
+        "x": { "$ref": "#/$defs/numeroEntero" },
+        "y": { "$ref": "#/$defs/numeroEntero" }
+      },
+      "required": ["x", "y"]
+    },
+    "numeroEntero": {
+      "type": "integer"
+    }
+  }
+}

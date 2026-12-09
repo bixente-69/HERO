@@ -1,0 +1,179 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 2,
+  "ficha": "kellar_02",
+  "historia_id": "kellar_m02_los_salones_de_los_guerreros",
+  "titulo": "Los Salones de los Guerreros",
+  "lugar": "Salones de Belorn — Salones de los Guerreros",
+  "rol": "desarrollo",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Superar las pruebas marciales y trampas de los antiguos salones enanos hasta cruzar la puerta de salida de madera.",
+    "donde": "N19"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "N1",
+    "borde": "N"
+  },
+  "salida": {
+    "at": "N19",
+    "borde": "S"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "K8",
+        "kind": "armaduras_encantadas"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "P8",
+        "kind": "armaduras_encantadas"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "K12",
+        "kind": "armaduras_encantadas"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "P12",
+        "kind": "armaduras_encantadas"
+      }
+    }
+  ],
+  "imagenes": {
+    "entrada": "escena.kellar.m02",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "abominacion",
+  "dificultad": "media",
+  "texto": {
+    "historia": "Tras atravesar la Gran Puerta, los cuatro campeones penetran en las galerías ceremoniales consagradas a la memoria de los héroes enanos. Estos salones de adiestramiento fueron concebidos para poner a prueba la pericia y el arrojo de cada recluta, y sus mecanismos aún siguen activos.",
+    "pergamino": "Una nueva puerta de hierro marca vuestro avance hacia los Salones de los Guerreros, antiguas estancias donde quedaron grabadas en la roca las hazañas de los defensores enanos. Avanzad con cautela: estas cámaras fueron trazadas para medir el valor y la destreza de los más bravos. Cuidaos de las trampas y los enemigos mientras buscáis la puerta de salida de madera.",
+    "notas": {
+      "A": "Las cuatro figuras acorazadas del complejo central son en realidad armaduras encantadas forjadas siglos atrás para instruir en el combate a los guerreros enanos; combaten con idéntico vigor que un Guerrero del Terror.",
+      "B": "Detrás de una puerta secreta se oculta la armería confidencial de los enanos. Quien registre primero esta estancia hallará dos dagas mágicas arrojadizas que pueden repartirse entre dos compañeros."
+    },
+    "reglas_especiales": "Las cuatro armaduras animadas del complejo central defienden su recinto con atributos equivalentes a Guerreros del Terror, y la armería secreta alberga dos dagas mágicas arrojadizas.",
+    "cierre": "Derrotadas las pruebas marciales de los ancestros y saqueada su armería oculta, la compañía traspasa la salida de madera hacia las galerías descendentes."
+  },
+  "resumen": "Travesía por los Salones de los Guerreros, plagados de trampas y no muertos. Los campeones enfrentan cuatro armaduras encantadas y hallan una armería secreta con dagas mágicas.",
+  "pendientes": [],
+  "fuente": {
+    "pdf": "03.1 - La Torre De Kellar - Libro de Misiones.pdf",
+    "paginas": "11"
+  },
+  "momentos": [
+    {
+      "id": "m02_corredor_pruebas",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "J4",
+          "O4",
+          "P4"
+        ]
+      },
+      "repite": false,
+      "titulo": "El umbral de las pruebas",
+      "texto": "Los muros exhiben relieves de antiguas batallas enanas, pero el suelo agrietado delata trampas y fosos pensados para castigar al descuidado.",
+      "mesa": null,
+      "imagen": "escena.general.trampa",
+      "efectos": []
+    },
+    {
+      "id": "m02_armaduras_encantadas",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "K8",
+          "P8",
+          "K12",
+          "P12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Las armaduras cobran vida",
+      "texto": "Con un chirrido metálico, cuatro armaduras encantadas se alzan de sus pedestales y empuñan hachas pesadas. Durante siglos sirvieron para forjar el acero de los guerreros enanos.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m02_armeria_secreta",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "F12",
+          "G11"
+        ]
+      },
+      "repite": false,
+      "titulo": "Armería secreta de los enanos",
+      "texto": "Tras el muro oculto descubrís un armero intacto. Entre viejos estandartes descansan dos dagas mágicas arrojadizas de filo plateado.",
+      "mesa": "Las dos dagas pueden repartirse entre dos héroes.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "daga_magica_arrojadiza",
+            "daga_magica_arrojadiza"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02_criptas_laterales",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "C10",
+          "W10",
+          "B15",
+          "V15"
+        ]
+      },
+      "repite": false,
+      "titulo": "Vigilantes de ultratumba",
+      "texto": "Al abrir los flancos del salón surgen esqueletos, zombis y momias que custodian los corredores laterales desde tiempos remotos.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    },
+    {
+      "id": "m02_abominaciones_sur",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "J13",
+          "P13"
+        ]
+      },
+      "repite": false,
+      "titulo": "Guardia del pasaje sur",
+      "texto": "Cuatro abominaciones corpulentas bloquean el acceso hacia el extremo meridional, rugiendo bajo las bóvedas mientras alzan sus armas.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    }
+  ]
+}

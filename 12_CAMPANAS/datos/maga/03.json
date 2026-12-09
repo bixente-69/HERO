@@ -1,0 +1,303 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 3,
+  "ficha": "maga_03",
+  "historia_id": "maga_m03_el_laberinto_de_terrellia",
+  "titulo": "El Laberinto de Terrellia",
+  "lugar": "Laberinto de Terrellia",
+  "rol": "introduccion",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Encuentra el libro de oro en las bibliotecas del laberinto y llévalo de regreso a la Puerta de Hierro.",
+    "donde": "F13"
+  },
+  "transporte": {
+    "pieza": "libro_de_oro",
+    "at": "F13",
+    "cantidad": 1,
+    "dados_movimiento": 2,
+    "nombre": "el libro de oro"
+  },
+  "cambios_mapa": [],
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "M1",
+    "borde": "N"
+  },
+  "salida": {
+    "at": "M1",
+    "borde": "N"
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": null,
+  "dificultad": "dificil",
+  "imagenes": {
+    "entrada": "escena.maga.m03",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Como última prueba antes de concederle el mando de la expedición, la Reina Terrellia conduce a Galaden hasta un laberinto subterráneo diseñado por ella misma. Sus pasillos albergan monstruos a los que se prometió la libertad si logran acabar con el intruso.",
+    "pergamino": "Para superar el examen definitivo deberás internarte en un intrincado laberinto concebido por la propia Reina Terrellia. Las criaturas encerradas aquí recibirán el indulto si acaban contigo. Tu meta consiste en localizar un libro de oro y salir con vida por la misma Puerta de Hierro por la que los guardias reales te escoltan hasta el umbral.",
+    "notas": {
+      "A": "Sobre la mesa reposa una nota enigmática que advierte que no todo es lo que parece.",
+      "B": "Las dos trampillas enlazan por un túnel peligroso: quien cae en una aparece en la otra, tira 1 dado de combate (1 Punto Corporal si sale calavera) y acaba su turno.",
+      "C": "Cofre con trampa de aguja envenenada (1 Punto Corporal si no se desactiva). Contiene 200 monedas de oro.",
+      "D": "Un hueco secreto en la biblioteca guarda una Poción Curativa de 4 Puntos Corporales.",
+      "E": "En la biblioteca está el libro de oro; al inclinarlo se abre la puerta secreta hacia un estante de armas con un cartel que permite elegir gratis un arma de la Armería.",
+      "F": "Cofre con trampa explosiva (2 Puntos Corporales si no se desactiva). Contiene 300 monedas de oro."
+    },
+    "reglas_especiales": "Misión en solitario para Galaden (sin mercenarios). No se emplea el mazo de Cartas de Tesoro ni existen monstruos errantes en esta prueba.",
+    "cierre": "Cuando Galaden cruza la Puerta de Hierro portando el libro de oro, los guardias realzan sus lanzas en señal de respeto. La Reina Terrellia levanta toda reserva: el elfo está listo para reunir a sus compañeros y marchar contra Sinestra."
+  },
+  "resumen": "Prueba final en solitario de Galaden en un laberinto sin cartas de tesoro ni errantes. Obtiene el libro de oro y regresa a la Puerta de Hierro.",
+  "momentos": [
+    {
+      "id": "m03_sellar_paso_secreto",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": null,
+      "texto": null,
+      "mesa": null,
+      "imagen": null,
+      "efectos": [
+        {
+          "tipo": "sellar",
+          "puertas": [
+            {
+              "at": "H11",
+              "borde": "W"
+            }
+          ],
+          "hasta": null,
+          "motivo": "Una sólida biblioteca cubre por completo esta pared hasta accionar su mecanismo."
+        }
+      ]
+    },
+    {
+      "id": "m03_nota_a",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "P4",
+          "O5"
+        ]
+      },
+      "repite": false,
+      "titulo": "Nota sobre la mesa",
+      "texto": "Sobre la mesa de hechicero descansa un pergamino breve escrito con tinta firme: «Nada es lo que parece».",
+      "mesa": "No se roban cartas de tesoro en esta misión.",
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m03_trampilla_oeste",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "K7"
+        ]
+      },
+      "repite": true,
+      "titulo": "Trampilla al túnel",
+      "texto": "El suelo cede y te deslizas a ciegas por un estrecho pasadizo subterráneo que desemboca en el otro extremo del laberinto.",
+      "mesa": "Los monstruos que pisen la trampilla también cruzan al otro lado y terminan su turno.",
+      "imagen": "escena.maga.trampillas",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "S8"
+        },
+        {
+          "tipo": "dano",
+          "dados": 1,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        }
+      ]
+    },
+    {
+      "id": "m03_trampilla_este",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "S8"
+        ]
+      },
+      "repite": true,
+      "titulo": "Trampilla al túnel",
+      "texto": "Caes por la abertura oculta y recorres un túnel angosto hasta surgir por la trampilla occidental entre polvo y guijarros.",
+      "mesa": "Los monstruos que pisen la trampilla también cruzan al otro lado y terminan su turno.",
+      "imagen": "escena.maga.trampillas",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "K7"
+        },
+        {
+          "tipo": "dano",
+          "dados": 1,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        }
+      ]
+    },
+    {
+      "id": "m03_cofre_c",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G6",
+          "G5"
+        ]
+      },
+      "repite": false,
+      "titulo": "Aguja envenenada",
+      "texto": "Al forzar la tapa del cofre salta una diminuta aguja untada de veneno. Dentro encuentras 200 monedas de oro.",
+      "mesa": "Si habías desactivado antes la trampa del cofre en el tablero, recupera ese Punto Corporal.",
+      "imagen": "escena.maga.cofre_trampa",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 1,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 200,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m03_biblioteca_d",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G15",
+          "F14"
+        ]
+      },
+      "repite": false,
+      "titulo": "Compartimento secreto",
+      "texto": "Detrás de una hilera de códices élficos descubres un hueco oculto con una Poción Curativa lista para beber.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pocion_curativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m03_libro_e",
+      "cuando": {
+        "tipo": "coger_pieza",
+        "pieza": "libro_de_oro"
+      },
+      "repite": false,
+      "titulo": "¡El libro de oro!",
+      "texto": "Al tirar del libro dorado, toda la librería se alza con un chirrido mecánico y descubre un paso secreto hacia un armero iluminado. Un cartel sobre el estante reza: «Elige una».",
+      "mesa": "Si te acercas al estante de armas de la cámara secreta, elige gratis cualquier arma de la Armería y anótala en tu hoja.",
+      "imagen": "escena.maga.m03",
+      "efectos": [
+        {
+          "tipo": "quitar_mueble",
+          "at": "G11"
+        },
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "H12",
+              "borde": "W"
+            },
+            {
+              "at": "H11",
+              "borde": "W"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m03_armeria_secreta",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "H11",
+          "H12",
+          "H13"
+        ]
+      },
+      "repite": false,
+      "titulo": "Armería secreta",
+      "texto": "Frente a ti reluce un estante colmado de filos bien templados bajo el rótulo «Elige una». Tienes permiso para tomar el arma que prefieras.",
+      "mesa": "Anota gratuitamente en tu hoja de héroe cualquier arma de la Armería del juego básico.",
+      "imagen": "escena.general.tesoro",
+      "efectos": []
+    },
+    {
+      "id": "m03_cofre_f",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "K16",
+          "J16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Cofre explosivo",
+      "texto": "Un chasquido seco precede a una llamarada que te abrasa al alzar la tapa. Entre las brasas quedan intactas 300 monedas de oro.",
+      "mesa": "Si habías desactivado antes la trampa del cofre en el tablero, recupera esos 2 Puntos Corporales.",
+      "imagen": "escena.maga.cofre_trampa",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 2,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 300,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    }
+  ],
+  "pendientes": [
+    "En solitario en el libro: se juega con un solo héroe (Galaden).",
+    "En esta misión no se utilizan Cartas de Tesoro; las búsquedas fuera de las salas con nota no otorgan carta en el tablero físico.",
+    "El arma gratuita elegida en el estante de la cámara secreta (sala E) se anota manualmente en la hoja del héroe."
+  ],
+  "fuente": {
+    "pdf": "LA MAGA DEL ESPEJO.pdf",
+    "paginas": "11"
+  }
+}
