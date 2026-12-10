@@ -65,7 +65,7 @@
       "C": "Kelvinos, antiguo campeón caído (movimiento 5, ataque 4, defensa 4, 4 puntos corporales y 0 mentales), custodia esta cámara. El primer héroe que busque tesoros aquí halla el Amuleto del Norte en el cofre.",
       "D": "En la Habitación de la Niebla Viviente, las sombras y vapores confunden a los combatientes: cada vez que un héroe ataque, tira primero 1 dado de combate y solo acierta a un monstruo real si sale un escudo blanco."
     },
-    "reglas_especiales": "Monstruo errante del libro: 2 yetis. En la Bóveda de Hielo (nota A), cada turno terminado en la sala tira 1 dado rojo (1-3 = 1 daño). En la Niebla Viviente (nota D), antes de cada ataque de héroe tira 1 dado de combate en mesa y solo ataca si sale escudo blanco. Aplica también el abrazo del yeti en mesa.",
+    "reglas_especiales": "Si pisáis donde se esconden, salen 2 yetis. Bóveda de hielo: si terminas el turno dentro, puedes perder 1 punto de cuerpo. Niebla viviente: antes de cada ataque tira 1 dado de combate; solo golpeas al monstruo de verdad si sale escudo blanco. Si un yeti te abraza, pierdes 2 puntos de cuerpo cada turno hasta que lo derrotéis.",
     "cierre": "Al desplomarse Kelvinos en silencio, su alma encuentra al fin reposo y el Amuleto del Norte vuelve a manos dignas. El grupo abandona los salones brumosos por la puerta de madera, cada vez más cerca del Cetro Glacial."
   },
   "resumen": "Incursión en las cámaras sepulcrales de Kelvinos para atravesar una bóveda helada, combatir entre la niebla ilusoria, derrotar al campeón caído y recuperar el Amuleto del Norte.",
@@ -102,7 +102,7 @@
       "titulo": "Bóveda de hielo",
       "texto": "Una helada implacable se condensa en la estancia, entumeciendo los dedos y la respiración de quien permanece en ella.",
       "mesa": "Al terminar el turno en la Bóveda de Hielo, con 1 a 3 en el dado rojo el héroe pierde 1 punto corporal (salvo inmunidad por artefacto).",
-      "imagen": "escena.horror.monstruos_hielo",
+      "imagen": "escena.horror.suelo_boveda",
       "efectos": [
         {
           "tipo": "azar",
@@ -237,7 +237,7 @@
       "titulo": "Niebla Viviente",
       "texto": "Una bruma densa y cambiante inunda la cámara, multiplicando las siluetas enemigas en espejismos imposibles de distinguir a simple vista.",
       "mesa": "En la Niebla Viviente, antes de cada ataque tira 1 dado de combate: solo golpeas a un enemigo real si sale escudo blanco.",
-      "imagen": "escena.general.batalla",
+      "imagen": "escena.horror.suelo_niebla",
       "efectos": []
     },
     {
@@ -327,7 +327,7 @@
       "titulo": "Hielo resbaladizo",
       "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
       "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
-      "imagen": "escena.horror.cornisa",
+      "imagen": "escena.horror.suelo_resbaladizo",
       "efectos": []
     },
     {
@@ -344,7 +344,7 @@
       "titulo": "Río helado",
       "texto": "Metes las piernas en un arroyo de agua casi congelada. El frío te muerde hasta los huesos.",
       "mesa": "En el río cada casilla cuenta como 2: avanza la mitad mientras estés dentro. A los monstruos no les afecta.",
-      "imagen": "escena.horror.cornisa",
+      "imagen": "escena.horror.suelo_rio",
       "efectos": [
         {
           "tipo": "azar",
@@ -372,5 +372,105 @@
         }
       ]
     }
-  ]
+  ],
+  "suelos": [
+    {
+      "tipo": "boveda",
+      "casillas": [
+        "F2",
+        "F3",
+        "F4",
+        "G2",
+        "G3",
+        "G4",
+        "H2",
+        "H3",
+        "H4",
+        "I2",
+        "I3",
+        "I4"
+      ],
+      "fondo": "escena.horror.suelo_boveda",
+      "loseta": {
+        "clave": "loseta.horror_boveda_ancha",
+        "ancho": 4,
+        "alto": 3,
+        "at": "F2"
+      }
+    },
+    {
+      "tipo": "niebla",
+      "casillas": [
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "W11",
+        "W12",
+        "W13",
+        "W14",
+        "X11",
+        "X12",
+        "X13",
+        "X14",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y14"
+      ],
+      "fondo": "escena.horror.suelo_niebla",
+      "loseta": {
+        "clave": "loseta.horror_niebla",
+        "ancho": 4,
+        "alto": 4,
+        "at": "V11"
+      }
+    },
+    {
+      "tipo": "rio",
+      "casillas": [
+        "J16",
+        "K16",
+        "L16"
+      ],
+      "fondo": "escena.horror.suelo_rio",
+      "loseta": {
+        "clave": "loseta.horror_rio",
+        "ancho": 8,
+        "alto": 1,
+        "at": "J16"
+      }
+    },
+    {
+      "tipo": "resbaladizo",
+      "casillas": [
+        "P3",
+        "Q3",
+        "O4",
+        "P4",
+        "K9",
+        "L9",
+        "K10",
+        "L10",
+        "K11",
+        "L11"
+      ],
+      "tras": "r_hielo",
+      "fondo": "escena.horror.suelo_resbaladizo",
+      "loseta": {
+        "clave": "loseta.horror_resbaladizo",
+        "ancho": 1,
+        "alto": 1
+      }
+    }
+  ],
+  "fondos": {
+    "sala": [
+      "escena.horror.suelo_sala_a",
+      "escena.horror.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.horror.suelo_pasillo"
+    ]
+  }
 }

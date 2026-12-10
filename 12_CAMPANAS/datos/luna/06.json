@@ -243,5 +243,14 @@
         }
       ]
     }
-  ]
+  ],
+  "fondos": {
+    "sala": [
+      "escena.luna.suelo_sala_a",
+      "escena.luna.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.luna.suelo_pasillo"
+    ]
+  }
 }

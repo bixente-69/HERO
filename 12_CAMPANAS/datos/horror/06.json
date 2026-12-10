@@ -54,7 +54,7 @@
       "F": "El cofre de esta bóveda de hielo esconde una trampa de gas tóxico sin tesoro alguno: si se busca sin desarmarla, todos los héroes de la sala pierden 2 puntos corporales. Además, la sala actúa como bóveda de hielo.",
       "G": "Esta cámara contiene una cornisa de hielo resbaladiza sobre una grieta profunda."
     },
-    "reglas_especiales": "Monstruo errante del libro: 2 Guerreros del Terror. En la Bóveda de Hielo (nota F), al terminar cada turno en la sala se tira 1 dado rojo (con 1-3 se sufre 1 punto de daño). En la Cornisa de Hielo (nota G), al terminar turno se tira 1 dado rojo (con 1 se sufre 1 punto de daño; en mesa física doble escudo negro precipita al abismo). El río helado cuesta doble movimiento.",
+    "reglas_especiales": "Si pisáis donde se esconden, salen 2 Guerreros del Terror. Bóveda de hielo y cornisa: si terminas el turno allí, puedes perder 1 punto de cuerpo. Cuidado con el hielo: el tobogán te arrastra de golpe hasta el final.",
     "cierre": "Abriéndose paso entre gas venenoso, armerías saqueadas y cornisas traicioneras, la compañía alcanza al fin la salida de madera hacia los salones más antiguos de la montaña."
   },
   "resumen": "Travesía grupal por antiguos pasillos olvidados bajo la Montaña de Hielo, sorteando una bóveda gélida, un cofre de gas tóxico y una cornisa resbaladiza hasta la salida.",
@@ -218,7 +218,7 @@
       "titulo": "Bóveda de hielo",
       "texto": "Un frío punzante cala hasta los huesos dentro de esta cámara sellada por la escarcha.",
       "mesa": "Al acabar el turno en la Bóveda de Hielo, con 1 a 3 en el dado rojo el héroe pierde 1 punto corporal (salvo inmunidad por artefacto).",
-      "imagen": "escena.horror.monstruos_hielo",
+      "imagen": "escena.horror.suelo_boveda",
       "efectos": [
         {
           "tipo": "azar",
@@ -301,7 +301,7 @@
       "titulo": "Cornisa de hielo",
       "texto": "El saliente estrecho que rodea la grieta abismal amenaza con hacer perder el equilibrio a cualquiera que vacile.",
       "mesa": "Al terminar el turno en la cornisa, con 1 en el dado rojo sufres 1 daño (en mesa física, un doble escudo negro hace caer al abismo).",
-      "imagen": "escena.horror.cornisa",
+      "imagen": "escena.horror.suelo_cornisa",
       "efectos": [
         {
           "tipo": "azar",
@@ -407,7 +407,7 @@
       "titulo": "¡Tobogán de hielo!",
       "texto": "Los pies se te van y bajas disparado por una rampa de hielo pulido, sin nada a lo que agarrarte, hasta el final.",
       "mesa": "Mueve la figura al final del tobogán. Su turno termina.",
-      "imagen": "escena.horror.cornisa",
+      "imagen": "escena.horror.suelo_tobogan",
       "efectos": [
         {
           "tipo": "azar",
@@ -456,8 +456,127 @@
       "titulo": "Hielo resbaladizo",
       "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
       "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
-      "imagen": "escena.horror.cornisa",
+      "imagen": "escena.horror.suelo_resbaladizo",
       "efectos": []
     }
-  ]
+  ],
+  "suelos": [
+    {
+      "tipo": "boveda",
+      "casillas": [
+        "H11",
+        "H12",
+        "H13",
+        "I11",
+        "I12",
+        "I13"
+      ],
+      "fondo": "escena.horror.suelo_boveda",
+      "loseta": {
+        "clave": "loseta.horror_boveda_chica",
+        "ancho": 2,
+        "alto": 3,
+        "at": "H11"
+      }
+    },
+    {
+      "tipo": "cornisa",
+      "casillas": [
+        "J14",
+        "J15",
+        "J16",
+        "J17",
+        "J18",
+        "K14",
+        "K15",
+        "K16",
+        "K17",
+        "K18",
+        "L14",
+        "L15",
+        "L16",
+        "L17",
+        "L18"
+      ],
+      "fondo": "escena.horror.suelo_cornisa",
+      "loseta": {
+        "clave": "loseta.horror_cornisa",
+        "ancho": 3,
+        "alto": 5,
+        "at": "J14"
+      }
+    },
+    {
+      "tipo": "tesoro",
+      "casillas": [
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "U15",
+        "U16",
+        "U17",
+        "U18"
+      ],
+      "fondo": "escena.horror.suelo_tesoro",
+      "loseta": {
+        "clave": "loseta.horror_tesoro_alto",
+        "ancho": 3,
+        "alto": 4,
+        "at": "S15"
+      }
+    },
+    {
+      "tipo": "resbaladizo",
+      "casillas": [
+        "M6",
+        "N6",
+        "M13",
+        "N13",
+        "G19",
+        "H19"
+      ],
+      "tras": "r_hielo",
+      "fondo": "escena.horror.suelo_resbaladizo",
+      "loseta": {
+        "clave": "loseta.horror_resbaladizo",
+        "ancho": 1,
+        "alto": 1
+      }
+    },
+    {
+      "tipo": "tobogan",
+      "casillas": [
+        "R10",
+        "S10",
+        "T10",
+        "U10",
+        "V10",
+        "W10",
+        "X10",
+        "Y10"
+      ],
+      "tras": "r_tobogan",
+      "fondo": "escena.horror.suelo_tobogan",
+      "loseta": {
+        "clave": "loseta.horror_tobogan_oeste",
+        "ancho": 8,
+        "alto": 1,
+        "at": "R10"
+      }
+    }
+  ],
+  "fondos": {
+    "sala": [
+      "escena.horror.suelo_sala_a",
+      "escena.horror.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.horror.suelo_pasillo"
+    ]
+  }
 }

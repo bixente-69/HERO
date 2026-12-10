@@ -2153,6 +2153,15 @@
    "derrota": null
   },
   "fin_al_cumplir": true,
+  "fondos": {
+   "sala": [
+    "escena.tormento.suelo_sala_a",
+    "escena.tormento.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.tormento.suelo_pasillo"
+   ]
+  },
   "jefe": {
    "id": "reina_de_los_espiritus",
    "figura": "reina_de_los_espiritus",

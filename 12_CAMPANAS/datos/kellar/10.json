@@ -284,5 +284,60 @@
         }
       ]
     }
+  ],
+  "fondos": {
+    "sala": [
+      "escena.kellar.suelo_sala_a",
+      "escena.kellar.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.kellar.suelo_pasillo"
+    ]
+  },
+  "suelos": [
+    {
+      "tipo": "acantilado",
+      "casillas": [
+        "Q1",
+        "R1",
+        "S1",
+        "T1",
+        "U1",
+        "V1",
+        "W1",
+        "X1"
+      ],
+      "fondo": "escena.kellar.suelo_grietas",
+      "loseta": {
+        "clave": "loseta.kellar_acantilado",
+        "ancho": 8,
+        "alto": 1,
+        "at": "Q1"
+      }
+    },
+    {
+      "tipo": "terror",
+      "casillas": [
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "U15",
+        "U16",
+        "U17",
+        "U18"
+      ],
+      "fondo": "escena.kellar.suelo_terror",
+      "loseta": {
+        "clave": "loseta.kellar_nube",
+        "ancho": 3,
+        "alto": 4,
+        "at": "S15"
+      }
+    }
   ]
 }

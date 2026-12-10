@@ -14,10 +14,11 @@ import { enemigosEnDiagonal } from './diagonal.js';
 import { construirGuion } from './guion.js';
 import { armarFigurasSinArma, armarPersonajeSinArma } from './arma_inicial.js';
 import { completarTransporte, transporteDePaquete } from './transporte.js';
-import { completarCatalogo, propuestaInicial, validarJugadores } from './quien_juega.js';
+import { completarCatalogo, propuestaInicial, sumarLosQueSeUnen, validarJugadores } from './quien_juega.js';
 import { ponerImagenesVivas } from './catalogo_vivo.js';
 import { esDibujoPropio } from '../../05_NUCLEO/src/imagenes_propias.js';
 import { resultadoParaCampana } from './campana.js';
+import { suelosVisibles, losetasVisibles, fondoDeEscena, FONDOS_GENERALES } from './suelos.js';
 import {
   crearSobre,
   leerSobre,
@@ -383,7 +384,7 @@ export function crearControlador(deps = {}) {
         guardados: structuredClone(deLaCampana),
         nuevos: structuredClone(nuevos),
         propuesta: deLaCampana.length
-          ? deLaCampana.map((item) => ({ tipo: 'guardado', id: item.id, heroe_base: item.heroe_base }))
+          ? sumarLosQueSeUnen(deLaCampana.map((item) => ({ tipo: 'guardado', id: item.id, heroe_base: item.heroe_base })), paqueteEntrada)
           : propuestaInicial(paqueteEntrada?.peticion?.heroes, []),
         catalogoListo: Boolean(catalogo),
       };
@@ -1665,6 +1666,23 @@ export function crearControlador(deps = {}) {
     return modeloMapa(motor, partidaActual.estado);
   }
 
+  // C1: suelos especiales que se ven ahora (casilla → tipo) y fondo que le toca a una animación.
+  function suelos() {
+    return suelosVisibles(paqueteActual, partidaActual?.estado);
+  }
+
+  function losetas() {
+    return losetasVisibles(paqueteActual, partidaActual?.estado);
+  }
+
+  function fondoEscena(paso) {
+    if (!paqueteActual) return null;
+    const plan = paqueteActual.plan ?? {};
+    const paquete = plan.fondos ? paqueteActual : { ...paqueteActual, plan: { ...plan, fondos: FONDOS_GENERALES } };
+    const casillas = mapa()?.casillas ?? [];
+    return fondoDeEscena(paso, paquete, partidaActual?.estado, (pos) => casillas.find((c) => c?.pos === pos)?.tipo ?? 'sala');
+  }
+
   function figura(id) {
     if (!partidaActual?.estado) return null;
     const f = motor.figuraPorId(partidaActual.estado, id);
@@ -2168,6 +2186,9 @@ export function crearControlador(deps = {}) {
     abandonar,
     salirDeLaPartida,
     mapa,
+    suelos,
+    losetas,
+    fondoEscena,
     figura,
     heroes,
     hoja,

@@ -1,0 +1,1347 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_10",
+ "titulo": "El Corazón de Hielo: la Sede del Poder",
+ "orden": 10,
+ "de": 10,
+ "campana_id": "horror",
+ "peticion": {
+  "tipo": "jefe",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "muy_dificil",
+  "tema": "mixto",
+  "semilla": 8010,
+  "jefe": "horror_congelado",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 10",
+   "enemigos": [
+    "abominacion",
+    "ballestero_tenebroso",
+    "esqueleto",
+    "gargola",
+    "goblin",
+    "gremlin_de_hielo",
+    "guerrero_terror",
+    "horror_congelado",
+    "momia",
+    "orco",
+    "oso_polar_de_guerra",
+    "yeti",
+    "zombi"
+   ],
+   "jefes": [
+    "horror_congelado"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa_hechicero",
+    "tumba"
+   ],
+   "trampas": [
+    "foso",
+    "lanza",
+    "trampa_hacha_oscilante"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 7,
+    "max": 7
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 8
+    },
+    {
+     "id": "ballestero_tenebroso",
+     "cantidad": 2
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 6
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "goblin",
+     "cantidad": 3
+    },
+    {
+     "id": "gremlin_de_hielo",
+     "cantidad": 2
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 9
+    },
+    {
+     "id": "horror_congelado",
+     "cantidad": 1
+    },
+    {
+     "id": "momia",
+     "cantidad": 1
+    },
+    {
+     "id": "orco",
+     "cantidad": 15
+    },
+    {
+     "id": "oso_polar_de_guerra",
+     "cantidad": 4
+    },
+    {
+     "id": "yeti",
+     "cantidad": 6
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa_hechicero",
+    "tumba"
+   ],
+   "recompensa_oro": 4000,
+   "monstruo_errante": "oso_polar_de_guerra"
+  }
+ },
+ "quest": {
+  "id": "mision_10",
+  "title": "El Corazón de Hielo: la Sede del Poder",
+  "rock": [
+   "R6:U9",
+   "R11:Y13",
+   "S14:Y14",
+   "V15:Y18"
+  ],
+  "doors": [
+   {
+    "at": "V6",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "J18",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "S18",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "B2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R2",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z9",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F11",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "H11",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "I14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "B15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "B19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "I19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "A10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z3",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "H8",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "biblioteca",
+    "at": "L3",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "O5",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "D7",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "alacena",
+    "at": "N8",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "V9"
+   },
+   {
+    "kind": "cofre",
+    "at": "U15"
+   },
+   {
+    "kind": "chimenea",
+    "at": "E16",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "L16",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "tumba",
+    "at": "O17",
+    "w": 3,
+    "h": 2
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "V4"
+   },
+   {
+    "kind": "foso",
+    "at": "W4"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "T5"
+   },
+   {
+    "kind": "foso",
+    "at": "V5"
+   },
+   {
+    "kind": "lanza",
+    "at": "W5"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "H12"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "I12"
+   }
+  ],
+  "blocked": [
+   "Z2",
+   "O7",
+   "O13",
+   "M18",
+   "N18",
+   "Z18"
+  ],
+  "double_blocked": [
+   {
+    "at": "M2",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "G2"
+   },
+   {
+    "kind": "orco",
+    "at": "P2"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "C3"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "D3"
+   },
+   {
+    "kind": "yeti",
+    "at": "G3"
+   },
+   {
+    "kind": "abominacion",
+    "at": "K3"
+   },
+   {
+    "kind": "orco",
+    "at": "O3"
+   },
+   {
+    "kind": "orco",
+    "at": "P3"
+   },
+   {
+    "kind": "orco",
+    "at": "Q3"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "W3"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "X3"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "G4"
+   },
+   {
+    "kind": "abominacion",
+    "at": "K4"
+   },
+   {
+    "kind": "ballestero_tenebroso",
+    "at": "O4"
+   },
+   {
+    "kind": "ballestero_tenebroso",
+    "at": "Q4"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "X4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C5"
+   },
+   {
+    "kind": "abominacion",
+    "at": "K5"
+   },
+   {
+    "kind": "orco",
+    "at": "C6"
+   },
+   {
+    "kind": "orco",
+    "at": "X6"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "C7"
+   },
+   {
+    "kind": "orco",
+    "at": "W7"
+   },
+   {
+    "kind": "abominacion",
+    "at": "X7"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "B8"
+   },
+   {
+    "kind": "orco",
+    "at": "C8"
+   },
+   {
+    "kind": "orco",
+    "at": "V8"
+   },
+   {
+    "kind": "abominacion",
+    "at": "W8"
+   },
+   {
+    "kind": "gargola",
+    "at": "X8"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "N9"
+   },
+   {
+    "kind": "yeti",
+    "at": "O9"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "P9"
+   },
+   {
+    "kind": "yeti",
+    "at": "O11"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "P11"
+   },
+   {
+    "kind": "abominacion",
+    "at": "C12"
+   },
+   {
+    "kind": "yeti",
+    "at": "D12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "F12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "G12"
+   },
+   {
+    "kind": "abominacion",
+    "at": "D13"
+   },
+   {
+    "kind": "orco",
+    "at": "G14"
+   },
+   {
+    "kind": "abominacion",
+    "at": "H14"
+   },
+   {
+    "kind": "goblin",
+    "at": "F15"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "G15"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "H15"
+   },
+   {
+    "kind": "orco",
+    "at": "I15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "O15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "P15"
+   },
+   {
+    "kind": "zombi",
+    "at": "Q15"
+   },
+   {
+    "kind": "orco",
+    "at": "C16"
+   },
+   {
+    "kind": "orco",
+    "at": "D16"
+   },
+   {
+    "kind": "momia",
+    "at": "O16"
+   },
+   {
+    "kind": "zombi",
+    "at": "P16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q16"
+   },
+   {
+    "kind": "yeti",
+    "at": "S16"
+   },
+   {
+    "kind": "goblin",
+    "at": "C17"
+   },
+   {
+    "kind": "orco",
+    "at": "D17"
+   },
+   {
+    "kind": "yeti",
+    "at": "T17"
+   },
+   {
+    "kind": "goblin",
+    "at": "C18"
+   },
+   {
+    "kind": "orco",
+    "at": "D18"
+   },
+   {
+    "kind": "horror_congelado",
+    "at": "K11",
+    "w": 2,
+    "h": 2
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "N11"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "E",
+    "at": "P4"
+   },
+   {
+    "letter": "A",
+    "at": "H7"
+   },
+   {
+    "letter": "F",
+    "at": "M10"
+   },
+   {
+    "letter": "B",
+    "at": "E12"
+   },
+   {
+    "letter": "C",
+    "at": "K14"
+   },
+   {
+    "letter": "C",
+    "at": "P14"
+   },
+   {
+    "letter": "D",
+    "at": "U17"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "matar_jefe",
+   "descripcion": "Abre la puerta de la Sede del Poder con la Llave de Cristal y destruye definitivamente al Horror Congelado.",
+   "donde": "K11"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A10",
+   "borde": "W"
+  },
+  "zonas": [
+   {
+    "letra": "E",
+    "at": "P4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al registrar por primera vez esta estancia aparecen sobre la mesa de alquimia un pergamino de hechizo y una poción curativa (4 puntos corporales)."
+    },
+    "sala": "S4"
+   },
+   {
+    "letra": "A",
+    "at": "H7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La escalera de caracol comunica este nivel con las Catacumbas Heladas de las que acabáis de regresar con la Llave de Cristal."
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "F",
+    "at": "M10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La puerta de la Sede del Poder solo cede ante la Llave de Cristal. "
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "B",
+    "at": "E12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Esta estancia está cubierta por la Niebla Viviente: antes de cada ataque, tira 1 dado de combate y solo golpeas a un enemigo real si obtienes un escudo blanco."
+    },
+    "sala": "S12"
+   },
+   {
+    "letra": "C",
+    "at": "K14",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estos dos túneles de hielo comunican entre sí las cámaras del sector sur."
+    },
+    "sala": "S18"
+   },
+   {
+    "letra": "C",
+    "at": "P14",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estos dos túneles de hielo comunican entre sí las cámaras del sector sur."
+    },
+    "sala": "S19"
+   },
+   {
+    "letra": "D",
+    "at": "U17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En esta Bóveda de Hielo, el cofre oculta un cerrojo explosivo que inflige 1 punto corporal si se busca antes de desarmarlo. "
+    },
+    "sala": "S21"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 8
+   },
+   {
+    "id": "ballestero_tenebroso",
+    "cantidad": 2
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 6
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "goblin",
+    "cantidad": 3
+   },
+   {
+    "id": "gremlin_de_hielo",
+    "cantidad": 2
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 9
+   },
+   {
+    "id": "horror_congelado",
+    "cantidad": 1
+   },
+   {
+    "id": "momia",
+    "cantidad": 1
+   },
+   {
+    "id": "orco",
+    "cantidad": 15
+   },
+   {
+    "id": "oso_polar_de_guerra",
+    "cantidad": 4
+   },
+   {
+    "id": "yeti",
+    "cantidad": 6
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 4000,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "mision_doble",
+   "mision_continua_sin_descanso",
+   "llave_y_rastrillo",
+   "monstruo_ladron",
+   "jefe_final"
+  ],
+  "momentos": [
+   {
+    "id": "m10_escalera_a",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "H7",
+      "H8",
+      "I8"
+     ]
+    },
+    "repite": false,
+    "titulo": "Acceso a las catacumbas",
+    "texto": "La escalera de caracol desciende hacia las profundidades heladas de donde el grupo acaba de arrancar la Llave de Cristal.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   },
+   {
+    "id": "m10_niebla_b",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "E12",
+      "D12",
+      "C12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Niebla Viviente",
+    "texto": "Vapores densos y retorcidos envuelven la estancia occidental, ocultando a las criaturas reales tras espejismos cambiantes.",
+    "mesa": "En la Niebla Viviente, antes de cada ataque tira 1 dado de combate: solo aciertas a un monstruo real si sale un escudo blanco.",
+    "imagen": "escena.horror.suelo_niebla",
+    "efectos": []
+   },
+   {
+    "id": "m10_boveda_d",
+    "cuando": {
+     "tipo": "fin_turno_en",
+     "casillas": [
+      "S15",
+      "T15",
+      "U15",
+      "S16",
+      "T16",
+      "U16",
+      "S17",
+      "T17",
+      "U17",
+      "S18",
+      "T18",
+      "U18"
+     ]
+    },
+    "repite": true,
+    "titulo": "Bóveda de hielo",
+    "texto": "El frío implacable de la cámara sudeste drena el calor de cualquiera que permanezca entre sus muros.",
+    "mesa": "Al acabar el turno aquí, con 1 a 3 en 1 dado rojo el héroe pierde 1 punto corporal (salvo inmunidad por artefacto).",
+    "imagen": "escena.horror.suelo_boveda",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 3,
+        "texto": "La escarcha penetra en la armadura y hiere al aventurero.",
+        "efectos": [
+         {
+          "tipo": "dano",
+          "puntos": 1,
+          "a": "heroe"
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 6,
+        "texto": "El héroe resiste la gélida cámara sin daños.",
+        "efectos": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m10_cofre_d",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "U17",
+      "U15",
+      "T16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Cerrojo explosivo y botín",
+    "texto": "Un chispazo del cerrojo hiere al abrir el cofre, pero en su interior brillan cuatrocientas monedas de oro y dos pociones curativas.",
+    "mesa": "Repartid las 400 monedas de oro entre los héroes supervivientes.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 1,
+      "a": "heroe"
+     },
+     {
+      "tipo": "tesoro",
+      "oro": 400,
+      "repartir": true,
+      "objetos": [
+       "pocion_curativa",
+       "pocion_curativa"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m10_alquimista_e",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "P4",
+      "O5",
+      "P5"
+     ]
+    },
+    "repite": false,
+    "titulo": "Mesa del alquimista",
+    "texto": "Entre alambiques congelados aparecen una poción curativa y un pergamino arcano, listos para la batalla final.",
+    "mesa": "Robad un pergamino de hechizo al azar del mazo de la expansión.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pergamino_hechizo_artefactos",
+       "pocion_curativa"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m10_puerta_sede_f",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "Q10",
+      "borde": "W"
+     }
+    },
+    "repite": false,
+    "titulo": "La Sede del Poder se abre",
+    "texto": "La Llave de Cristal encaja con un destello azulado y libera la pesada hoja hacia el trono. En el centro aguarda el colosal Horror Congelado dispuesto a aplastaros.",
+    "mesa": "El Horror Congelado ataca incluso en diagonal y lanza hechizos de Terror (Muro de Hielo, Calma, Escalofrío, Patinar, Tormenta de Hielo y Congelación Mental).",
+    "imagen": "escena.horror.suelo_sede",
+    "efectos": []
+   },
+   {
+    "id": "r_errante_k1",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "K1"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "oso_polar_de_guerra",
+      "cantidad": 1,
+      "en": "K1"
+     }
+    ]
+   },
+   {
+    "id": "r_errante_j10",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "J10"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "oso_polar_de_guerra",
+      "cantidad": 1,
+      "en": "J10"
+     }
+    ]
+   },
+   {
+    "id": "r_errante_e19",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "E19"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "oso_polar_de_guerra",
+      "cantidad": 1,
+      "en": "E19"
+     }
+    ]
+   },
+   {
+    "id": "r_tunel_1",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "L14"
+     ]
+    },
+    "repite": true,
+    "titulo": "Túnel de hielo",
+    "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+    "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "imagen": "escena.horror.tunel_hielo",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "P14"
+     }
+    ]
+   },
+   {
+    "id": "r_tunel_2",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "O14"
+     ]
+    },
+    "repite": true,
+    "titulo": "Túnel de hielo",
+    "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+    "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "imagen": "escena.horror.tunel_hielo",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "K14"
+     }
+    ]
+   },
+   {
+    "id": "r_hielo",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "R4",
+      "S4",
+      "T4",
+      "U4",
+      "N10",
+      "O10",
+      "P10"
+     ]
+    },
+    "repite": false,
+    "titulo": "Hielo resbaladizo",
+    "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
+    "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
+    "imagen": "escena.horror.suelo_resbaladizo",
+    "efectos": []
+   },
+   {
+    "id": "r_rio",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "H2",
+      "H3",
+      "H4",
+      "R10",
+      "S10",
+      "T10",
+      "U10",
+      "V10",
+      "W10",
+      "X10",
+      "Y10"
+     ]
+    },
+    "repite": true,
+    "titulo": "Río helado",
+    "texto": "Metes las piernas en un arroyo de agua casi congelada. El frío te muerde hasta los huesos.",
+    "mesa": "En el río cada casilla cuenta como 2: avanza la mitad mientras estés dentro. A los monstruos no les afecta.",
+    "imagen": "escena.horror.suelo_rio",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 2,
+        "texto": "El frío te hace daño: pierdes 1 punto de cuerpo.",
+        "efectos": [
+         {
+          "tipo": "dano",
+          "puntos": 1,
+          "a": "heroe"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 6,
+        "texto": "Aguantas la helada sin hacerte nada.",
+        "efectos": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.horror.m10",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "fin_al_cumplir": true,
+  "suelos": [
+   {
+    "tipo": "rio",
+    "casillas": [
+     "H2",
+     "H3",
+     "H4"
+    ],
+    "fondo": "escena.horror.suelo_rio",
+    "loseta": {
+     "clave": "loseta.horror_rio_alto",
+     "ancho": 1,
+     "alto": 8,
+     "at": "H2"
+    }
+   },
+   {
+    "tipo": "rio",
+    "casillas": [
+     "R10",
+     "S10",
+     "T10",
+     "U10",
+     "V10",
+     "W10",
+     "X10",
+     "Y10"
+    ],
+    "fondo": "escena.horror.suelo_rio",
+    "loseta": {
+     "clave": "loseta.horror_rio",
+     "ancho": 8,
+     "alto": 1,
+     "at": "R10"
+    }
+   },
+   {
+    "tipo": "niebla",
+    "casillas": [
+     "B11",
+     "B12",
+     "B13",
+     "B14",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "D11",
+     "D12",
+     "D13",
+     "D14",
+     "E11",
+     "E12",
+     "E13",
+     "E14"
+    ],
+    "fondo": "escena.horror.suelo_niebla",
+    "loseta": {
+     "clave": "loseta.horror_niebla",
+     "ancho": 4,
+     "alto": 4,
+     "at": "B11"
+    }
+   },
+   {
+    "tipo": "sede",
+    "casillas": [
+     "K8",
+     "K9",
+     "K10",
+     "K11",
+     "K12",
+     "L8",
+     "L9",
+     "L10",
+     "L11",
+     "L12",
+     "M8",
+     "M9",
+     "M10",
+     "M11",
+     "M12",
+     "N8",
+     "N9",
+     "N10",
+     "N11",
+     "N12",
+     "O8",
+     "O9",
+     "O10",
+     "O11",
+     "O12",
+     "P8",
+     "P9",
+     "P10",
+     "P11",
+     "P12"
+    ],
+    "fondo": "escena.horror.suelo_sede",
+    "loseta": {
+     "clave": "loseta.horror_sede",
+     "ancho": 6,
+     "alto": 5,
+     "at": "K8"
+    }
+   },
+   {
+    "tipo": "boveda",
+    "casillas": [
+     "S15",
+     "S16",
+     "S17",
+     "S18",
+     "T15",
+     "T16",
+     "T17",
+     "T18",
+     "U15",
+     "U16",
+     "U17",
+     "U18"
+    ],
+    "fondo": "escena.horror.suelo_boveda",
+    "loseta": {
+     "clave": "loseta.horror_boveda",
+     "ancho": 3,
+     "alto": 4,
+     "at": "S15"
+    }
+   },
+   {
+    "tipo": "resbaladizo",
+    "casillas": [
+     "R4",
+     "S4",
+     "T4",
+     "U4",
+     "N10",
+     "O10",
+     "P10"
+    ],
+    "tras": "r_hielo",
+    "fondo": "escena.horror.suelo_resbaladizo",
+    "loseta": {
+     "clave": "loseta.horror_resbaladizo",
+     "ancho": 1,
+     "alto": 1
+    }
+   },
+   {
+    "tipo": "tunel",
+    "casillas": [
+     "L14",
+     "O14"
+    ],
+    "fondo": "escena.horror.tunel_hielo",
+    "loseta": {
+     "clave": "loseta.horror_tunel",
+     "ancho": 1,
+     "alto": 1
+    }
+   }
+  ],
+  "fondos": {
+   "sala": [
+    "escena.horror.suelo_sala_a",
+    "escena.horror.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.horror.suelo_pasillo"
+   ]
+  },
+  "jefe": {
+   "id": "horror_congelado",
+   "figura": "horror_congelado",
+   "at": "K11",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 8,
+    "ataque": 5,
+    "defensa": 4,
+    "cuerpo": 6,
+    "mente": 4,
+    "verificado": true,
+    "fuente": "Carta de monstruo «Horror Congelado» (08.2 - El Horror Congelado - Cartas.pdf (hoja 7), PDF solo imagen), transcrita por agy y contrastada a ojo con la carta (24/10/2026); El Horror Congelado, p. 19 del PDF; coincide con las tablas de la p. 19 del libro de misiones (08.1)"
+   }
+  },
+  "monstruo_errante": {
+   "id": "oso_polar_de_guerra"
+  }
+ },
+ "texto": {
+  "historia": "Con la Llave de Cristal en su poder y el Cetro destruido, los cuatro héroes regresan al nivel superior para afrontar la batalla más dura de las Tierras del Norte. En la inmensa Sede del Poder aguarda el gigantesco Horror Congelado rodeado de su guardia más temible.",
+  "pergamino": "Ya tenéis la Llave de Cristal y el Horror Congelado ha quedado privado de la protección de su Cetro. Franquead la puerta de hierro de la fortaleza superior, abrid la cámara de la Sede del Poder y destruid al tirano antes de que desate su invierno eterno sobre el Reino. La gloria y la gratitud de vuestro pueblo os aguardan.",
+  "notas": {
+   "A": "La escalera de caracol comunica este nivel con las Catacumbas Heladas de las que acabáis de regresar con la Llave de Cristal.",
+   "B": "Esta estancia está cubierta por la Niebla Viviente: antes de cada ataque, tira 1 dado de combate y solo golpeas a un enemigo real si obtienes un escudo blanco.",
+   "C": "Estos dos túneles de hielo comunican entre sí las cámaras del sector sur.",
+   "D": "En esta Bóveda de Hielo, el cofre oculta un cerrojo explosivo que inflige 1 punto corporal si se busca antes de desarmarlo. Guarda 400 monedas de oro junto con dos pociones curativas de 4 puntos corporales.",
+   "E": "Al registrar por primera vez esta estancia aparecen sobre la mesa de alquimia un pergamino de hechizo y una poción curativa (4 puntos corporales).",
+   "F": "La puerta de la Sede del Poder solo cede ante la Llave de Cristal. Tras ella aguarda el Horror Congelado (movimiento 8, ataque 5, defensa 4, 6 puntos corporales y 4 mentales, más doce hechizos de Terror)."
+  },
+  "reglas_especiales": "Segunda parte de la gran misión final: ya tenéis la Llave de Cristal. Si pisáis donde se esconden, salen osos polares de guerra. Bóveda de hielo: si terminas el turno dentro, puedes perder 1 punto de cuerpo. Río helado: cada casilla cuenta como 2. El Horror Congelado ocupa cuatro casillas y también ataca en diagonal. Si lo derrotáis, os repartís 4000 monedas de oro.",
+  "cierre": "Cuando el coloso de hielo se derrumba hecho añicos en su estrado, la ventisca cesa y la oscuridad retrocede de las galerías. Los cuatro campeones abandonan la montaña victoriosos hacia el gran festín de los ancianos."
+ },
+ "avisos": [
+  "Cerrojo explosivo del cofre D: aplica 1 punto de daño al buscar tesoro al no figurar como trampa previa en la ficha.",
+  "Niebla Viviente (nota B): dado de combate previo a cada ataque para distinguir ilusiones.",
+  "Hechizos de Terror del Horror Congelado (Muro de Hielo, Calma, Escalofrío, Patinar, Tormenta de Hielo y Congelación Mental más 6 hechizos básicos) y estado de shock a 0 puntos mentales en mesa.",
+  "Doble ataque del oso polar de guerra, abrazo del yeti, hurto del gremlin de hielo y coste doble del río helado."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "horror_m09_el_corazon_de_hielo",
+  "resumen": "Asalto final de los cuatro héroes contra la Sede del Poder usando la Llave de Cristal para derrotar al Horror Congelado y liberar las Tierras del Norte.",
+  "fuente": {
+   "pdf": "08.1 - El Horror Congelado - Libro de Misiones.pdf",
+   "paginas": "16-17"
+  }
+ }
+}

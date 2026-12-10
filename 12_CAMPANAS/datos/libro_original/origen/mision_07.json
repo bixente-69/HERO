@@ -425,7 +425,14 @@
    },
    {
     "id": "wardoz",
-    "cantidad": 1
+    "cantidad": 1,
+    "stats": {
+     "movimiento": 5,
+     "ataque": 2,
+     "defensa": 3,
+     "cuerpo": 1,
+     "mente": 0
+    }
    }
   ],
   "recompensa": {
@@ -566,6 +573,15 @@
    "jefe": "escena.original.wardoz",
    "victoria": null,
    "derrota": null
+  },
+  "fondos": {
+   "sala": [
+    "escena.libro_original.suelo_sala_a",
+    "escena.libro_original.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.libro_original.suelo_pasillo"
+   ]
   },
   "jefe": {
    "id": "wardoz",

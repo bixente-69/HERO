@@ -13,7 +13,9 @@ import { resolverEntrada } from './efectos.js';
 import { puedeLanzar, objetivosValidos } from './hechizos.js';
 
 function esObjetivoPosible(figura) {
+  // C1: a un prisionero que quieren coger vivo (Gothar) los monstruos no le atacan.
   return (figura?.bando === 'heroe' || figura?.bando === 'aliado')
+    && figura.no_objetivo !== true
     && figura.vivo !== false
     && figura.pos != null
     && figura.oculto !== true;
@@ -355,6 +357,7 @@ export function elegirHechizoTerror(estado, monstruo) {
       const objetivo = figuraPorId(estado, id);
       return objetivo
         && (objetivo.bando === 'heroe' || objetivo.bando === 'aliado')
+        && objetivo.no_objetivo !== true
         && objetivo.vivo !== false
         && objetivo.pos != null
         && objetivo.oculto !== true;

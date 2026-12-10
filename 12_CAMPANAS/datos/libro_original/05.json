@@ -1,245 +1,254 @@
 {
- "formato": "deshero_libro_original_mision",
- "version": 1,
- "orden": 5,
- "ficha": "original_05",
- "historia_id": "hq_m05_el_laberinto_de_melar",
- "titulo": "El Laberinto de Melar",
- "lugar": "Laboratorio de Melar",
- "rol": "desarrollo",
- "tipo_objetivo": "hallazgo",
- "objetivo": {
-  "descripcion": "Encontrar el taller secreto del hechicero Melar y adueñarse del Talismán de la Sabiduría.",
-  "donde": "K10"
- },
- "jefe": null,
- "pnj": [],
- "inicio": {
-  "modo": "escalera",
-  "at": "D2"
- },
- "salida": null,
- "transporte": null,
- "cambios_mapa": [
-  {
-   "quitar_monstruo": "E13"
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 5,
+  "ficha": "original_05",
+  "historia_id": "hq_m05_el_laberinto_de_melar",
+  "titulo": "El Laberinto de Melar",
+  "lugar": "Laboratorio de Melar",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Encontrar el taller secreto del hechicero Melar y adueñarse del Talismán de la Sabiduría.",
+    "donde": "K10"
   },
-  {
-   "poner_mueble": {
-    "kind": "estatua_gargola",
-    "at": "E13"
-   }
-  }
- ],
- "imagenes": {
-  "entrada": "escena.original.m05",
   "jefe": null,
-  "victoria": null,
-  "derrota": null
- },
- "recompensa": {
-  "oro": 0,
-  "objetos": [
-   "talisman_sabiduria"
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "D2"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "quitar_monstruo": "E13"
+    },
+    {
+      "poner_mueble": {
+        "kind": "estatua_gargola",
+        "at": "E13"
+      }
+    }
   ],
-  "arrastra": []
- },
- "monstruo_errante": "zombi",
- "dificultad": "media",
- "texto": {
-  "historia": "En eras pretéritas, el egregio hechicero Melar forjó un relicario arcano para ensanchar las facultades místicas de su portador. Temiendo que los emisarios de Zargon profanaran su creación, selló el artefacto en las profundidades de un intrincado entramado subterráneo repleto de engaños y guardianes sobrenaturales. Los aventureros se adentran en este dédalo para recuperar la joya antes de que caiga en manos de la oscuridad.",
-  "pergamino": "En un pasado remoto, el gran archimago Melar confeccionó el Talismán de la Sabiduría, una joya capaz de potenciar el intelecto y la comprensión mágica. Para resguardarlo de la codicia de las huestes de Zargon, ocultó el ingenio en el taller central de su complejo laberíntico. Vuestra misión consiste en desafiar sus pasadizos, eludir sus astutas trampas y asegurar el artefacto. Mantened los ojos bien abiertos, pues los pasillos bullen de peligros letales y artificios arcanos.",
-  "notas": {
-   "A": "Encima del banco de alquimia yace un frasco parcialmente lleno. El aventurero que registre la sala se hace con esta poción curativa, capaz de restablecer hasta 2 puntos de cuerpo al usarse.",
-   "B": "Esta estancia alberga una gárgola semejante a una figura pétrea. Dicha criatura permanece estática y exenta de sufrir daño mientras ningún personaje traspase el umbral hacia la estancia contigua; únicamente tras despertar podrá desplazarse, combatir y recibir heridas.",
-   "C": "Este baúl encierra una trampa de gas ponzoñoso. Quien registre en busca de tesoros sin desarmar el mecanismo pierde 2 puntos corporales. Además del riesgo, el arca contiene 144 monedas de oro, no habiendo ningún otro botín en la estancia.",
-   "D": "Quien inspeccione este aposento oculto consigue el Talismán de la Sabiduría, reliquia mágica cuyas facultades se hallan descritas en su respectiva carta de artefacto.",
-   "E": "Cualquier intento por rastrear entradas secretas en los muros resulta infructuoso. No obstante, al escudriñar la sala en pos de riquezas se descubre la Llave de Melar; al posar la mano sobre ella, el objeto se esfuma instantáneamente y la sede señorial se corre hacia un flanco, destapando un acceso secreto."
+  "imagenes": {
+    "entrada": "escena.original.m05",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
   },
-  "reglas_especiales": "La misión exige sortear múltiples trampas ocultas y desentrañar el mecanismo que desbloquea la estancia del tesoro. El Talismán de la Sabiduría es un artefacto que concede 1 punto mental adicional según su carta correspondiente. La victoria se alcanza al asegurar el talismán y regresar con él.",
-  "cierre": "Con el Talismán de la Sabiduría en su poder, los aventureros consiguen sortear los últimos vestigios del laberinto y alcanzar la superficie. Mentor recibe el valioso medallón con satisfacción, encomiando la pericia demostrada al desentrañar los secretos del extinto mago."
- },
- "resumen": "Los héroes exploran el laberinto del mago Melar en busca del Talismán de la Sabiduría. Deberán sortear trampas de gas tóxico, una gárgola pétrea y hallar la llave secreta tras el trono para alcanzar la reliquia.",
- "momentos": [
-  {
-   "id": "m05_sello_trono",
-   "cuando": {
-    "tipo": "inicio"
-   },
-   "repite": false,
-   "titulo": null,
-   "texto": "",
-   "mesa": null,
-   "imagen": null,
-   "efectos": [
-    {
-     "tipo": "sellar",
-     "puertas": [
-      {
-       "at": "F8",
-       "borde": "W"
-      }
-     ],
-     "hasta": null,
-     "motivo": "La pared junto al trono parece maciza; ninguna cerradura visible responde."
-    }
-   ]
-  },
-  {
-   "id": "m05_pocion_a",
-   "cuando": {
-    "tipo": "buscar_tesoro_en",
-    "casillas": [
-     "I6"
-    ]
-   },
-   "repite": false,
-   "titulo": "Frasco en el laboratorio",
-   "texto": "Sobre el banco de alquimista encontráis una redoma medio llena con un elixir verdoso. Es una poción curativa que devuelve hasta 2 puntos de cuerpo.",
-   "mesa": "Esta poción curativa restaura hasta 2 puntos de cuerpo al beberla.",
-   "imagen": "escena.general.tesoro",
-   "efectos": [
-    {
-     "tipo": "tesoro",
-     "oro": 0,
-     "objetos": [
-      "pocion_curativa"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "m05_estatua_b",
-   "cuando": {
-    "tipo": "descubrir",
-    "casillas": [
-     "E12",
-     "E13"
-    ]
-   },
-   "repite": false,
-   "titulo": "La efigie silenciosa",
-   "texto": "En el rincón de esta cámara se yergue una gárgola tallada en piedra sólida. Permanece completamente inmóvil, como un adorno olvidado.",
-   "mesa": null,
-   "imagen": "escena.general.mazmorra",
-   "efectos": []
-  },
-  {
-   "id": "m05_gargola_despierta",
-   "cuando": {
-    "tipo": "puerta",
-    "puerta": {
-     "at": "D15",
-     "borde": "N"
-    }
-   },
-   "repite": false,
-   "titulo": "¡La estatua cobra vida!",
-   "texto": "Apenas abrís la puerta hacia la estancia siguiente, la piedra de la gárgola se resquebraja a vuestra espalda y la bestia alza sus garras.",
-   "mesa": null,
-   "imagen": "escena.original.gargola",
-   "efectos": [
-    {
-     "tipo": "quitar_mueble",
-     "at": "E13"
-    },
-    {
-     "tipo": "refuerzos",
-     "kind": "gargola",
-     "cantidad": 1,
-     "en": "E13"
-    }
-   ]
-  },
-  {
-   "id": "m05_cofre_c",
-   "cuando": {
-    "tipo": "buscar_tesoro_en",
-    "casillas": [
-     "C17"
-    ]
-   },
-   "repite": false,
-   "titulo": "¡Gas tóxico en el cofre!",
-   "texto": "Una nube acre estalla al levantar la tapa y quema el pecho de quien busca. Cuando se disipa el humo, recogéis 144 monedas de oro; no queda nada más.",
-   "mesa": "Si ya habíais desactivado la trampa de gas en mesa, ignorad la pérdida de 2 puntos de cuerpo.",
-   "imagen": "escena.general.trampa",
-   "efectos": [
-    {
-     "tipo": "dano",
-     "puntos": 2,
-     "cifra": "cuerpo",
-     "a": "heroe"
-    },
-    {
-     "tipo": "tesoro",
-     "oro": 144,
-     "objetos": []
-    }
-   ]
-  },
-  {
-   "id": "m05_llave_melar_e",
-   "cuando": {
-    "tipo": "buscar_tesoro_en",
-    "casillas": [
-     "D8",
-     "E8"
-    ]
-   },
-   "repite": false,
-   "titulo": "La Llave de Melar",
-   "texto": "Entre las sombras del trono halláis una llave resplandeciente. Al tocarla, se desvanece en chispas y el asiento de piedra se corre dejando ver un paso secreto.",
-   "mesa": null,
-   "imagen": "escena.original.laboratorio",
-   "efectos": [
-    {
-     "tipo": "abrir_puertas",
-     "puertas": [
-      {
-       "at": "F8",
-       "borde": "W"
-      }
-     ]
-    },
-    {
-     "tipo": "tesoro",
-     "oro": 0,
-     "objetos": []
-    }
-   ]
-  },
-  {
-   "id": "m05_talisman_d",
-   "cuando": {
-    "tipo": "buscar_tesoro_en",
-    "casillas": [
-     "K10"
-    ]
-   },
-   "repite": false,
-   "titulo": "El Talismán de la Sabiduría",
-   "texto": "En el taller secreto de Melar recuperáis el Talismán de la Sabiduría, una reliquia dorada que potencia la mente de quien la porte.",
-   "mesa": null,
-   "imagen": "escena.original.talisman",
-   "efectos": [
-    {
-     "tipo": "tesoro",
-     "oro": 0,
-     "objetos": [
+  "recompensa": {
+    "oro": 0,
+    "objetos": [
       "talisman_sabiduria"
-     ]
+    ],
+    "arrastra": []
+  },
+  "monstruo_errante": "zombi",
+  "dificultad": "media",
+  "texto": {
+    "historia": "En eras pretéritas, el egregio hechicero Melar forjó un relicario arcano para ensanchar las facultades místicas de su portador. Temiendo que los emisarios de Zargon profanaran su creación, selló el artefacto en las profundidades de un intrincado entramado subterráneo repleto de engaños y guardianes sobrenaturales. Los aventureros se adentran en este dédalo para recuperar la joya antes de que caiga en manos de la oscuridad.",
+    "pergamino": "En un pasado remoto, el gran archimago Melar confeccionó el Talismán de la Sabiduría, una joya capaz de potenciar el intelecto y la comprensión mágica. Para resguardarlo de la codicia de las huestes de Zargon, ocultó el ingenio en el taller central de su complejo laberíntico. Vuestra misión consiste en desafiar sus pasadizos, eludir sus astutas trampas y asegurar el artefacto. Mantened los ojos bien abiertos, pues los pasillos bullen de peligros letales y artificios arcanos.",
+    "notas": {
+      "A": "Encima del banco de alquimia yace un frasco parcialmente lleno. El aventurero que registre la sala se hace con esta poción curativa, capaz de restablecer hasta 2 puntos de cuerpo al usarse.",
+      "B": "Esta estancia alberga una gárgola semejante a una figura pétrea. Dicha criatura permanece estática y exenta de sufrir daño mientras ningún personaje traspase el umbral hacia la estancia contigua; únicamente tras despertar podrá desplazarse, combatir y recibir heridas.",
+      "C": "Este baúl encierra una trampa de gas ponzoñoso. Quien registre en busca de tesoros sin desarmar el mecanismo pierde 2 puntos corporales. Además del riesgo, el arca contiene 144 monedas de oro, no habiendo ningún otro botín en la estancia.",
+      "D": "Quien inspeccione este aposento oculto consigue el Talismán de la Sabiduría, reliquia mágica cuyas facultades se hallan descritas en su respectiva carta de artefacto.",
+      "E": "Cualquier intento por rastrear entradas secretas en los muros resulta infructuoso. No obstante, al escudriñar la sala en pos de riquezas se descubre la Llave de Melar; al posar la mano sobre ella, el objeto se esfuma instantáneamente y la sede señorial se corre hacia un flanco, destapando un acceso secreto."
+    },
+    "reglas_especiales": "La misión exige sortear múltiples trampas ocultas y desentrañar el mecanismo que desbloquea la estancia del tesoro. El Talismán de la Sabiduría es un artefacto que concede 1 punto mental adicional según su carta correspondiente. La victoria se alcanza al asegurar el talismán y regresar con él.",
+    "cierre": "Con el Talismán de la Sabiduría en su poder, los aventureros consiguen sortear los últimos vestigios del laberinto y alcanzar la superficie. Mentor recibe el valioso medallón con satisfacción, encomiando la pericia demostrada al desentrañar los secretos del extinto mago."
+  },
+  "resumen": "Los héroes exploran el laberinto del mago Melar en busca del Talismán de la Sabiduría. Deberán sortear trampas de gas tóxico, una gárgola pétrea y hallar la llave secreta tras el trono para alcanzar la reliquia.",
+  "momentos": [
+    {
+      "id": "m05_sello_trono",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": null,
+      "texto": "",
+      "mesa": null,
+      "imagen": null,
+      "efectos": [
+        {
+          "tipo": "sellar",
+          "puertas": [
+            {
+              "at": "F8",
+              "borde": "W"
+            }
+          ],
+          "hasta": null,
+          "motivo": "La pared junto al trono parece maciza; ninguna cerradura visible responde."
+        }
+      ]
+    },
+    {
+      "id": "m05_pocion_a",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "I6"
+        ]
+      },
+      "repite": false,
+      "titulo": "Frasco en el laboratorio",
+      "texto": "Sobre el banco de alquimista encontráis una redoma medio llena con un elixir verdoso. Es una poción curativa que devuelve hasta 2 puntos de cuerpo.",
+      "mesa": "Esta poción curativa restaura hasta 2 puntos de cuerpo al beberla.",
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "objetos": [
+            "pocion_curativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m05_estatua_b",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "E12",
+          "E13"
+        ]
+      },
+      "repite": false,
+      "titulo": "La efigie silenciosa",
+      "texto": "En el rincón de esta cámara se yergue una gárgola tallada en piedra sólida. Permanece completamente inmóvil, como un adorno olvidado.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    },
+    {
+      "id": "m05_gargola_despierta",
+      "cuando": {
+        "tipo": "puerta",
+        "puerta": {
+          "at": "D15",
+          "borde": "N"
+        }
+      },
+      "repite": false,
+      "titulo": "¡La estatua cobra vida!",
+      "texto": "Apenas abrís la puerta hacia la estancia siguiente, la piedra de la gárgola se resquebraja a vuestra espalda y la bestia alza sus garras.",
+      "mesa": null,
+      "imagen": "escena.original.gargola",
+      "efectos": [
+        {
+          "tipo": "quitar_mueble",
+          "at": "E13"
+        },
+        {
+          "tipo": "refuerzos",
+          "kind": "gargola",
+          "cantidad": 1,
+          "en": "E13"
+        }
+      ]
+    },
+    {
+      "id": "m05_cofre_c",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "C17"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Gas tóxico en el cofre!",
+      "texto": "Una nube acre estalla al levantar la tapa y quema el pecho de quien busca. Cuando se disipa el humo, recogéis 144 monedas de oro; no queda nada más.",
+      "mesa": "Si ya habíais desactivado la trampa de gas en mesa, ignorad la pérdida de 2 puntos de cuerpo.",
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 2,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 144,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m05_llave_melar_e",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "D8",
+          "E8"
+        ]
+      },
+      "repite": false,
+      "titulo": "La Llave de Melar",
+      "texto": "Entre las sombras del trono halláis una llave resplandeciente. Al tocarla, se desvanece en chispas y el asiento de piedra se corre dejando ver un paso secreto.",
+      "mesa": null,
+      "imagen": "escena.original.laboratorio",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "F8",
+              "borde": "W"
+            }
+          ]
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m05_talisman_d",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "K10"
+        ]
+      },
+      "repite": false,
+      "titulo": "El Talismán de la Sabiduría",
+      "texto": "En el taller secreto de Melar recuperáis el Talismán de la Sabiduría, una reliquia dorada que potencia la mente de quien la porte.",
+      "mesa": null,
+      "imagen": "escena.original.talisman",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "objetos": [
+            "talisman_sabiduria"
+          ]
+        }
+      ]
     }
-   ]
+  ],
+  "pendientes": [
+    "La trampa de gas tóxico del cofre C no puede detectarse ni desactivarse previamente en la aplicación; salta al buscar tesoro en la sala.",
+    "La poción curativa de la sala A restaura hasta 2 puntos de cuerpo en lugar de 4.",
+    "Si un héroe busca puertas secretas en la sala del trono antes de buscar tesoro, la puerta tras el trono permanece sellada hasta hallar la Llave de Melar."
+  ],
+  "fuente": {
+    "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+    "paginas": "12-13"
+  },
+  "fondos": {
+    "sala": [
+      "escena.libro_original.suelo_sala_a",
+      "escena.libro_original.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.libro_original.suelo_pasillo"
+    ]
   }
- ],
- "pendientes": [
-  "La trampa de gas tóxico del cofre C no puede detectarse ni desactivarse previamente en la aplicación; salta al buscar tesoro en la sala.",
-  "La poción curativa de la sala A restaura hasta 2 puntos de cuerpo en lugar de 4.",
-  "Si un héroe busca puertas secretas en la sala del trono antes de buscar tesoro, la puerta tras el trono permanece sellada hasta hallar la Llave de Melar."
- ],
- "fuente": {
-  "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
-  "paginas": "12-13"
- }
 }

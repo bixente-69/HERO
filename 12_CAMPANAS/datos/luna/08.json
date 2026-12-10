@@ -178,5 +178,58 @@
       "imagen": "escena.general.victoria",
       "efectos": []
     }
+  ],
+  "fondos": {
+    "sala": [
+      "escena.luna.suelo_sala_a",
+      "escena.luna.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.luna.suelo_pasillo"
+    ]
+  },
+  "suelos": [
+    {
+      "tipo": "escondite",
+      "casillas": [
+        "O14",
+        "O15",
+        "O16",
+        "O17",
+        "O18",
+        "O19",
+        "P14",
+        "P15",
+        "P16",
+        "P17",
+        "P18",
+        "P19",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19"
+      ],
+      "fondo": "escena.luna.suelo_escondite",
+      "loseta": {
+        "clave": "loseta.luna_escondite_vuelto",
+        "ancho": 5,
+        "alto": 6,
+        "at": "O14"
+      }
+    }
   ]
 }

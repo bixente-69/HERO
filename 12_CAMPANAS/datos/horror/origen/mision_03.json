@@ -1,0 +1,768 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_03",
+ "titulo": "El Rescate",
+ "orden": 3,
+ "de": 10,
+ "campana_id": "horror",
+ "peticion": {
+  "tipo": "rescate",
+  "heroes": [
+   "brynn"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8003,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 03",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "goblin",
+    "gremlin_de_hielo",
+    "guerrero_terror",
+    "momia",
+    "orco",
+    "yeti",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [
+    "gothar"
+   ],
+   "muebles": [
+    "alacena",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "mesa_hechicero",
+    "potro_tortura",
+    "tumba"
+   ],
+   "trampas": [
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 6,
+    "max": 6
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 2
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 2
+    },
+    {
+     "id": "goblin",
+     "cantidad": 5
+    },
+    {
+     "id": "gremlin_de_hielo",
+     "cantidad": 2
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 3
+    },
+    {
+     "id": "momia",
+     "cantidad": 1
+    },
+    {
+     "id": "orco",
+     "cantidad": 7
+    },
+    {
+     "id": "yeti",
+     "cantidad": 1
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "mesa_hechicero",
+    "potro_tortura",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "orco"
+  }
+ },
+ "quest": {
+  "id": "mision_03",
+  "title": "El Rescate",
+  "rock": [
+   "P1:Z1",
+   "R2:Z9",
+   "S10:Z10",
+   "R11:Z13",
+   "O14:Z14",
+   "M15:Z18",
+   "C19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "D5",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "H11",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "F2",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "P7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "G14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "C15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "B16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F18",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J18",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "B8",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "alacena",
+    "at": "B2",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "H2"
+   },
+   {
+    "kind": "tumba",
+    "at": "O2",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "biblioteca",
+    "at": "L4",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "G9",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "potro_tortura",
+    "at": "K9",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "B12"
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "G15",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "L18"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "Q7"
+   },
+   {
+    "kind": "foso",
+    "at": "O9"
+   },
+   {
+    "kind": "lanza",
+    "at": "J10"
+   },
+   {
+    "kind": "foso",
+    "at": "O10"
+   },
+   {
+    "kind": "foso",
+    "at": "O11"
+   },
+   {
+    "kind": "foso",
+    "at": "Q13"
+   }
+  ],
+  "blocked": [
+   "O1",
+   "R10",
+   "B19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "yeti",
+    "at": "D3"
+   },
+   {
+    "kind": "orco",
+    "at": "K3"
+   },
+   {
+    "kind": "goblin",
+    "at": "K4"
+   },
+   {
+    "kind": "momia",
+    "at": "P4"
+   },
+   {
+    "kind": "goblin",
+    "at": "K5"
+   },
+   {
+    "kind": "abominacion",
+    "at": "H6"
+   },
+   {
+    "kind": "orco",
+    "at": "K6"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "O6"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q6"
+   },
+   {
+    "kind": "goblin",
+    "at": "F8"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "L8"
+   },
+   {
+    "kind": "orco",
+    "at": "N9"
+   },
+   {
+    "kind": "orco",
+    "at": "N10"
+   },
+   {
+    "kind": "orco",
+    "at": "N11"
+   },
+   {
+    "kind": "goblin",
+    "at": "G12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "L12"
+   },
+   {
+    "kind": "abominacion",
+    "at": "D13"
+   },
+   {
+    "kind": "goblin",
+    "at": "F13"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "I13"
+   },
+   {
+    "kind": "zombi",
+    "at": "F15"
+   },
+   {
+    "kind": "orco",
+    "at": "K15"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "D16"
+   },
+   {
+    "kind": "orco",
+    "at": "K16"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "C17"
+   },
+   {
+    "kind": "zombi",
+    "at": "I17"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "B",
+    "at": "G2"
+   },
+   {
+    "letter": "A",
+    "at": "H7"
+   },
+   {
+    "letter": "E",
+    "at": "M9"
+   },
+   {
+    "letter": "D",
+    "at": "C11"
+   },
+   {
+    "letter": "C",
+    "at": "L17"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "rescatar",
+   "descripcion": "Encuentra al anciano Gothar atado en la cámara de tortura, acaba con sus guardianes y condúcelo con vida hasta la escalera de caracol.",
+   "donde": "M9"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "B8"
+  },
+  "zonas": [
+   {
+    "letra": "B",
+    "at": "G2",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Quien registre este aposento descubre 70 monedas de oro dentro del cofre."
+    },
+    "sala": "S2"
+   },
+   {
+    "letra": "A",
+    "at": "H7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Si la guerrera busca tesoros en esta sala, encuentra un hacha de batalla en el estante de armas."
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "E",
+    "at": "M9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al entrar en la cámara, dos Guerreros del Terror acaban de sujetar a Gothar al potro. "
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "D",
+    "at": "C11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este cofre oculta una aguja envenenada que resta 1 punto corporal si se abre antes de desactivar la trampa; contiene 150 monedas de oro."
+    },
+    "sala": "S12"
+   },
+   {
+    "letra": "C",
+    "at": "L17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Si Brynn busca tesoros aquí, halla un yelmo en el interior del cofre."
+    },
+    "sala": "S18"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 2
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 2
+   },
+   {
+    "id": "goblin",
+    "cantidad": 5
+   },
+   {
+    "id": "gremlin_de_hielo",
+    "cantidad": 2
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 3
+   },
+   {
+    "id": "momia",
+    "cantidad": 1
+   },
+   {
+    "id": "orco",
+    "cantidad": 7
+   },
+   {
+    "id": "yeti",
+    "cantidad": 1
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "mision_en_solitario",
+   "heroe_obligatorio",
+   "rescate_de_pnj",
+   "escolta_de_pnj",
+   "defender_a_pnj"
+  ],
+  "momentos": [
+   {
+    "id": "m03_armero_a",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "H7",
+      "G9",
+      "H8"
+     ]
+    },
+    "repite": false,
+    "titulo": "Hacha en el armero",
+    "texto": "Entre las piezas de hierro dispuestas en el estante de armas, Brynn escoge un hacha de batalla de doble filo perfectamente equilibrada.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "hacha_batalla"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m03_cofre_b",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "G2",
+      "H2",
+      "F3"
+     ]
+    },
+    "repite": false,
+    "titulo": "Oro de la guardia",
+    "texto": "En el fondo del arcón, envueltas en un paño de lana gruesa, tintinean setenta monedas de oro.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 70,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m03_cofre_c",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "L17",
+      "L18",
+      "K17"
+     ]
+    },
+    "repite": false,
+    "titulo": "Yelmo forjado",
+    "texto": "Al abrir el cofre de la cámara sur, Brynn halla un robusto yelmo metálico sin abolladuras que refuerza su protección.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "yelmo"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m03_cofre_trampa_d",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "C11",
+      "B12",
+      "D12"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Aguja envenenada!",
+    "texto": "Un resorte oculto en el cierre dispara una fina aguja impregnada de veneno contra la mano de Brynn, pero dentro del arcón aguardan ciento cincuenta monedas de oro.",
+    "mesa": null,
+    "imagen": "escena.general.trampa",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 1,
+      "a": "heroe"
+     },
+     {
+      "tipo": "tesoro",
+      "oro": 150,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m03_hallazgo_gothar",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "M9",
+      "L8",
+      "L12"
+     ]
+    },
+    "repite": false,
+    "titulo": "El cautiverio de Gothar",
+    "texto": "A la luz parpadeante de las antorchas, dos Guerreros del Terror acaban de sujetar al anciano Gothar sobre el potro de madera. Al advertir la llegada de Brynn, giran sus armas para impedir el rescate.",
+    "mesa": "Los enemigos atacan solo a Brynn para intentar capturar vivo a Gothar. Derrota a los guardianes y guía al anciano hasta la escalera.",
+    "imagen": "escena.horror.gothar",
+    "efectos": []
+   },
+   {
+    "id": "r_errante_o7",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "O7"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "orco",
+      "cantidad": 2,
+      "en": "O7"
+     }
+    ]
+   },
+   {
+    "id": "r_errante_a13",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "A13"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "orco",
+      "cantidad": 2,
+      "en": "A13"
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.horror.m03",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "pnj": {
+   "id": "gothar",
+   "at": "M9",
+   "modo": "encerrado",
+   "stats": {
+    "movimiento": 6,
+    "ataque": 1,
+    "defensa": 2,
+    "cuerpo": 2,
+    "mente": 4
+   },
+   "no_objetivo": true
+  },
+  "fondos": {
+   "sala": [
+    "escena.horror.suelo_sala_a",
+    "escena.horror.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.horror.suelo_pasillo"
+   ]
+  },
+  "adaptacion": {
+   "pensada_para": 1,
+   "factor": 0.34,
+   "oro_fijo": true
+  },
+  "monstruo_errante": {
+   "id": "orco"
+  }
+ },
+ "texto": {
+  "historia": "Para completar su tercera y última prueba en solitario, Brynn debe infiltrarse en un bastión enemigo próximo a la Montaña de Hielo. El Gran Anciano Gothar ha caído prisionero y su avanzada edad no resistirá mucho tiempo en manos de los verdugos del Terror.",
+  "pergamino": "Las huestes del enemigo han capturado a Gothar, el venerado Gran Anciano de nuestra tribu, y lo retienen en una fortaleza oscura cercana a la Montaña de Hielo. Pese a su sabiduría, sus fuerzas son frágiles y no soportará mucho tiempo los suplicios de sus captores. Desciende por la escalera de caracol, halla a Gothar y escolta su regreso hasta ese mismo umbral.",
+  "notas": {
+   "A": "Si la guerrera busca tesoros en esta sala, encuentra un hacha de batalla en el estante de armas.",
+   "B": "Quien registre este aposento descubre 70 monedas de oro dentro del cofre.",
+   "C": "Si Brynn busca tesoros aquí, halla un yelmo en el interior del cofre.",
+   "D": "Este cofre oculta una aguja envenenada que resta 1 punto corporal si se abre antes de desactivar la trampa; contiene 150 monedas de oro.",
+   "E": "Al entrar en la cámara, dos Guerreros del Terror acaban de sujetar a Gothar al potro. Al derrotar a ambos centinelas, el anciano queda libre bajo el cuidado de Brynn (movimiento 6, ataque 1, defensa 2, 2 puntos corporales y 4 mentales). Los enemigos concentran sus golpes en la guerrera para recapturar vivo a Gothar."
+  },
+  "reglas_especiales": "Misión en solitario para Brynn (sin mercenarios; si juegan más héroes, la app ajustará la oposición). Los monstruos errantes salen en pareja de 2 orcos. En el cofre de la nota D salta una aguja envenenada (1 punto corporal) al buscar tesoro si no se desactivó antes. Mientras escolte a Gothar, los enemigos atacan prioritariamente a Brynn; si la guerrera cae, Gothar es capturado de inmediato.",
+  "cierre": "Con el anciano Gothar a salvo tras cruzar la escalera de caracol, las últimas dudas de la tribu se disipan. Brynn ha superado las tres pruebas y se ha ganado el honor de guiar a sus tres compañeros hacia las entrañas de la Montaña de Hielo."
+ },
+ "avisos": [
+  "Monstruo errante del libro: 2 orcos por encuentro (el motor usa orco como tipo base).",
+  "La aguja envenenada del cofre D aplica 1 daño automático al buscar tesoro en la app porque el cofre no figura como trampa desarmable previa en el mapa.",
+  "Prioridad de objetivos enemigos durante la escolta: los monstruos ignoran a Gothar para atacar a Brynn en la mesa física.",
+  "peticion.tema_inline.pnj[]: 'gothar' no existe en el catálogo",
+  "miniaturas pendientes (sin fichero): gothar"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "horror_m03_el_rescate",
+  "resumen": "Última prueba individual de Brynn para infiltrarse en una fortaleza del Terror, liberar al anciano Gothar del potro de tortura y escoltarlo de regreso a la escalera.",
+  "fuente": {
+   "pdf": "08.1 - El Horror Congelado - Libro de Misiones.pdf",
+   "paginas": "10"
+  }
+ }
+}

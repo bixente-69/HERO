@@ -216,7 +216,7 @@ function esDeAtravesar(estado, ref) {
 
 /**
  * Refs de los estados guardados «siguiente_movimiento» que dejan atravesar (A través de la Roca, Niebla...).
- * 09/12/2026 (Bixente, «La Torre de Kellar»): estos duran TODO el movimiento, no solo el primer tramo.
+ * 09/12/2026 («La Torre de Kellar»): estos duran TODO el movimiento, no solo el primer tramo.
  */
 export function refsGuardadosDeAtravesar(estado, figura) {
   const refs = new Set();

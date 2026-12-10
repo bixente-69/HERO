@@ -2349,6 +2349,59 @@
    "victoria": null,
    "derrota": null
   },
+  "suelos": [
+   {
+    "tipo": "escondite",
+    "casillas": [
+     "U9",
+     "U10",
+     "U11",
+     "U12",
+     "U13",
+     "U14",
+     "V9",
+     "V10",
+     "V11",
+     "V12",
+     "V13",
+     "V14",
+     "W9",
+     "W10",
+     "W11",
+     "W12",
+     "W13",
+     "W14",
+     "X9",
+     "X10",
+     "X11",
+     "X12",
+     "X13",
+     "X14",
+     "Y9",
+     "Y10",
+     "Y11",
+     "Y12",
+     "Y13",
+     "Y14"
+    ],
+    "fondo": "escena.luna.suelo_escondite",
+    "loseta": {
+     "clave": "loseta.luna_escondite",
+     "ancho": 5,
+     "alto": 6,
+     "at": "U9"
+    }
+   }
+  ],
+  "fondos": {
+   "sala": [
+    "escena.luna.suelo_sala_a",
+    "escena.luna.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.luna.suelo_pasillo"
+   ]
+  },
   "monstruo_errante": {
    "id": "goblin"
   },

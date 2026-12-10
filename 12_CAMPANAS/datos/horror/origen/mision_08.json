@@ -1,0 +1,1499 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_08",
+ "titulo": "La Búsqueda del Cetro",
+ "orden": 8,
+ "de": 10,
+ "campana_id": "horror",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8008,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 08",
+   "enemigos": [
+    "abominacion",
+    "ballestero_tenebroso",
+    "espadachin_tenebroso",
+    "esqueleto",
+    "exploradora_tenebrosa",
+    "gargola",
+    "goblin",
+    "gremlin_de_hielo",
+    "guerrero_terror",
+    "momia",
+    "orco",
+    "oso_polar_de_guerra",
+    "yeti",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "mesa"
+   ],
+   "trampas": [
+    "foso",
+    "lanza",
+    "trampa_estalactita"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 14,
+    "max": 14
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 6
+    },
+    {
+     "id": "ballestero_tenebroso",
+     "cantidad": 2
+    },
+    {
+     "id": "espadachin_tenebroso",
+     "cantidad": 1
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 5
+    },
+    {
+     "id": "exploradora_tenebrosa",
+     "cantidad": 1
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "goblin",
+     "cantidad": 5
+    },
+    {
+     "id": "gremlin_de_hielo",
+     "cantidad": 5
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 7
+    },
+    {
+     "id": "momia",
+     "cantidad": 3
+    },
+    {
+     "id": "orco",
+     "cantidad": 13
+    },
+    {
+     "id": "oso_polar_de_guerra",
+     "cantidad": 5
+    },
+    {
+     "id": "yeti",
+     "cantidad": 5
+    },
+    {
+     "id": "zombi",
+     "cantidad": 4
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "mesa"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "gremlin_de_hielo"
+  }
+ },
+ "quest": {
+  "id": "mision_08",
+  "title": "La Búsqueda del Cetro",
+  "rock": [
+   "R11:Y13",
+   "S14:Y14"
+  ],
+  "doors": [
+   {
+    "at": "R5",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "V10",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "S18",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "P2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "B3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "E5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "W6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "H10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "I14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "E15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V18",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z10",
+    "edge": "E",
+    "type": "open"
+   },
+   {
+    "at": "B19",
+    "edge": "S",
+    "type": "open"
+   },
+   {
+    "at": "Z15",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": [],
+  "furniture": [
+   {
+    "kind": "estante_armas",
+    "at": "B2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "alacena",
+    "at": "L4",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "F13"
+   },
+   {
+    "kind": "mesa",
+    "at": "Q14",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "V15",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "B17",
+    "w": 3,
+    "h": 2
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_estalactita",
+    "at": "X2"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "X3"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "Y3"
+   },
+   {
+    "kind": "lanza",
+    "at": "R4"
+   },
+   {
+    "kind": "lanza",
+    "at": "S4"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "V4"
+   },
+   {
+    "kind": "lanza",
+    "at": "S5"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "V5"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "W5"
+   },
+   {
+    "kind": "foso",
+    "at": "J6"
+   },
+   {
+    "kind": "foso",
+    "at": "I14"
+   },
+   {
+    "kind": "foso",
+    "at": "I15"
+   },
+   {
+    "kind": "foso",
+    "at": "J16"
+   },
+   {
+    "kind": "lanza",
+    "at": "Z19"
+   }
+  ],
+  "blocked": [
+   "L1",
+   "Z9",
+   "B10",
+   "Q10",
+   "Y10",
+   "J11",
+   "L19"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "W2"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "H3"
+   },
+   {
+    "kind": "momia",
+    "at": "O3"
+   },
+   {
+    "kind": "orco",
+    "at": "R3"
+   },
+   {
+    "kind": "orco",
+    "at": "S3"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "W3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q4"
+   },
+   {
+    "kind": "orco",
+    "at": "T4"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "W4"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "X4"
+   },
+   {
+    "kind": "yeti",
+    "at": "Y4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "F5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G5"
+   },
+   {
+    "kind": "orco",
+    "at": "H5"
+   },
+   {
+    "kind": "orco",
+    "at": "I5"
+   },
+   {
+    "kind": "orco",
+    "at": "T5"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "B6"
+   },
+   {
+    "kind": "yeti",
+    "at": "C6"
+   },
+   {
+    "kind": "yeti",
+    "at": "D6"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "E6"
+   },
+   {
+    "kind": "abominacion",
+    "at": "G6"
+   },
+   {
+    "kind": "abominacion",
+    "at": "H6"
+   },
+   {
+    "kind": "zombi",
+    "at": "O6"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "S6"
+   },
+   {
+    "kind": "ballestero_tenebroso",
+    "at": "X6"
+   },
+   {
+    "kind": "ballestero_tenebroso",
+    "at": "Y6"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "C7"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "D7"
+   },
+   {
+    "kind": "zombi",
+    "at": "G7"
+   },
+   {
+    "kind": "zombi",
+    "at": "H7"
+   },
+   {
+    "kind": "abominacion",
+    "at": "R7"
+   },
+   {
+    "kind": "espadachin_tenebroso",
+    "at": "V7"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "M8"
+   },
+   {
+    "kind": "yeti",
+    "at": "T8"
+   },
+   {
+    "kind": "exploradora_tenebrosa",
+    "at": "V8"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "W8"
+   },
+   {
+    "kind": "gargola",
+    "at": "L9"
+   },
+   {
+    "kind": "abominacion",
+    "at": "S9"
+   },
+   {
+    "kind": "momia",
+    "at": "U9"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "M10"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "H11"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "I11"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "C12"
+   },
+   {
+    "kind": "yeti",
+    "at": "D12"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "I12"
+   },
+   {
+    "kind": "orco",
+    "at": "G14"
+   },
+   {
+    "kind": "orco",
+    "at": "H14"
+   },
+   {
+    "kind": "orco",
+    "at": "G15"
+   },
+   {
+    "kind": "orco",
+    "at": "H15"
+   },
+   {
+    "kind": "goblin",
+    "at": "G16"
+   },
+   {
+    "kind": "goblin",
+    "at": "H16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "O16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "P16"
+   },
+   {
+    "kind": "goblin",
+    "at": "V16"
+   },
+   {
+    "kind": "abominacion",
+    "at": "W16"
+   },
+   {
+    "kind": "goblin",
+    "at": "X16"
+   },
+   {
+    "kind": "momia",
+    "at": "O17"
+   },
+   {
+    "kind": "zombi",
+    "at": "P17"
+   },
+   {
+    "kind": "orco",
+    "at": "V17"
+   },
+   {
+    "kind": "orco",
+    "at": "W17"
+   },
+   {
+    "kind": "abominacion",
+    "at": "X17"
+   },
+   {
+    "kind": "orco",
+    "at": "W18"
+   },
+   {
+    "kind": "goblin",
+    "at": "X18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "F",
+    "at": "O2"
+   },
+   {
+    "letter": "G",
+    "at": "V2"
+   },
+   {
+    "letter": "D",
+    "at": "I8"
+   },
+   {
+    "letter": "E",
+    "at": "C9"
+   },
+   {
+    "letter": "D",
+    "at": "K9"
+   },
+   {
+    "letter": "C",
+    "at": "G13"
+   },
+   {
+    "letter": "E",
+    "at": "C14"
+   },
+   {
+    "letter": "A",
+    "at": "L15"
+   },
+   {
+    "letter": "A",
+    "at": "O15"
+   },
+   {
+    "letter": "B",
+    "at": "Y15"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Localiza la Sala del Cetro, haz añicos el Cetro de la Majestad Glacial golpeándolo en la esquina superior derecha y huye por la salida de madera.",
+   "donde": "Y2"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "Z15",
+   "borde": "E"
+  },
+  "zonas": [
+   {
+    "letra": "F",
+    "at": "O2",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La cornisa que bordea la grieta en esta sala es muy resbaladiza y puede hacer caer al abismo."
+    },
+    "sala": "S4"
+   },
+   {
+    "letra": "G",
+    "at": "V2",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El Cetro de la Majestad Glacial sobresale congelado en la esquina superior derecha de la sala y nadie puede cargarlo. "
+    },
+    "sala": "S6"
+   },
+   {
+    "letra": "D",
+    "at": "I8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este par de túneles de hielo conecta la cámara central con los aposentos del oeste."
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "E",
+    "at": "C9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estos dos túneles de hielo comunican las salas occidentales entre sí."
+    },
+    "sala": "S7"
+   },
+   {
+    "letra": "D",
+    "at": "K9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este par de túneles de hielo conecta la cámara central con los aposentos del oeste."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "C",
+    "at": "G13",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este cofre oculta una aguja envenenada que resta 2 puntos corporales a quien busque tesoros antes de desarmarla; guarda 200 monedas de oro y dos pociones curativas de 4 puntos corporales."
+    },
+    "sala": "S13"
+   },
+   {
+    "letra": "E",
+    "at": "C14",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estos dos túneles de hielo comunican las salas occidentales entre sí."
+    },
+    "sala": "S12"
+   },
+   {
+    "letra": "A",
+    "at": "L15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estos túneles de hielo están conectados entre sí y trasladan al instante entre las dos estancias dando por concluido el turno."
+    },
+    "sala": "S18"
+   },
+   {
+    "letra": "A",
+    "at": "O15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estos túneles de hielo están conectados entre sí y trasladan al instante entre las dos estancias dando por concluido el turno."
+    },
+    "sala": "S19"
+   },
+   {
+    "letra": "B",
+    "at": "Y15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Quien examine primero los estantes de esta cámara halla escondido un pergamino de hechizo al azar."
+    },
+    "sala": "S22"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 6
+   },
+   {
+    "id": "ballestero_tenebroso",
+    "cantidad": 2
+   },
+   {
+    "id": "espadachin_tenebroso",
+    "cantidad": 1
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 5
+   },
+   {
+    "id": "exploradora_tenebrosa",
+    "cantidad": 1
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "goblin",
+    "cantidad": 5
+   },
+   {
+    "id": "gremlin_de_hielo",
+    "cantidad": 5
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 7
+   },
+   {
+    "id": "momia",
+    "cantidad": 3
+   },
+   {
+    "id": "orco",
+    "cantidad": 13
+   },
+   {
+    "id": "oso_polar_de_guerra",
+    "cantidad": 5
+   },
+   {
+    "id": "yeti",
+    "cantidad": 5
+   },
+   {
+    "id": "zombi",
+    "cantidad": 4
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "busqueda_de_reliquia",
+   "objeto_clave",
+   "jefe_vulnerable_solo_a_objeto",
+   "monstruo_ladron"
+  ],
+  "salida": {
+   "at": "B19",
+   "borde": "S"
+  },
+  "momentos": [
+   {
+    "id": "m08_bajada",
+    "cuando": {
+     "tipo": "inicio"
+    },
+    "repite": false,
+    "titulo": "¡Por el tobogán!",
+    "texto": "Nada más cruzar la puerta, el suelo desaparece bajo vuestros pies. Un tobogán de hielo os lanza a las profundidades.",
+    "mesa": "Poned vuestras figuras al final del tobogán, donde las marca el mapa.",
+    "imagen": "escena.horror.suelo_tobogan",
+    "efectos": []
+   },
+   {
+    "id": "m08_biblioteca_b",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "Y15",
+      "V15",
+      "W15"
+     ]
+    },
+    "repite": false,
+    "titulo": "Pergamino entre los libros",
+    "texto": "Escondido en el lomo de un antiguo tratado de invierno dentro de la estantería aparece un pergamino mágico intacto.",
+    "mesa": "Robad un pergamino de hechizo al azar del mazo de la expansión.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pergamino_hechizo_artefactos"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m08_cofre_trampa_c",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "G13",
+      "F13",
+      "F12"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Aguja tóxica en el cofre!",
+    "texto": "Una púa envenenada hiere con dureza al abrir el arcón, pero dentro aguardan doscientas monedas de oro y dos pociones curativas.",
+    "mesa": "Repartid las 200 monedas de oro entre los héroes supervivientes.",
+    "imagen": "escena.general.trampa",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 2,
+      "a": "heroe"
+     },
+     {
+      "tipo": "tesoro",
+      "oro": 200,
+      "repartir": true,
+      "objetos": [
+       "pocion_curativa",
+       "pocion_curativa"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m08_cornisa_f",
+    "cuando": {
+     "tipo": "fin_turno_en",
+     "casillas": [
+      "O2",
+      "P2",
+      "Q2",
+      "O3",
+      "P3",
+      "Q3",
+      "O4",
+      "P4",
+      "Q4",
+      "O5",
+      "P5",
+      "Q5",
+      "O6",
+      "P6",
+      "Q6"
+     ]
+    },
+    "repite": true,
+    "titulo": "Cornisa de hielo",
+    "texto": "El estrecho borde helado junto al abismo cruje peligrosamente bajo cada paso.",
+    "mesa": "Al terminar turno aquí, con 1 en 1 dado rojo sufres 1 daño (en mesa física, doble escudo negro precipita al abismo).",
+    "imagen": "escena.horror.suelo_cornisa",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 1,
+        "texto": "El aventurero resbala sobre la escarcha y se golpea contra el saliente.",
+        "efectos": [
+         {
+          "tipo": "dano",
+          "puntos": 1,
+          "a": "heroe"
+         }
+        ]
+       },
+       {
+        "de": 2,
+        "a": 6,
+        "texto": "El héroe conserva el equilibrio sin perder pie.",
+        "efectos": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m08_cetro_avistado",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "V2",
+      "Y2",
+      "X2"
+     ]
+    },
+    "repite": false,
+    "titulo": "El Cetro de la Majestad Glacial",
+    "texto": "En la esquina nordeste de la cámara, el Cetro de la Majestad Glacial brilla con destellos azul pálido incrustado en una pared de hielo vivo.",
+    "mesa": "Para destruirlo, un héroe tiene que llegar a una de las casillas pegadas a esa esquina.",
+    "imagen": "escena.horror.cetro",
+    "efectos": []
+   },
+   {
+    "id": "m08_golpe_cetro",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "X2",
+      "Y3"
+     ]
+    },
+    "repite": false,
+    "titulo": "Golpe al Cetro Glacial",
+    "texto": "Descargas un golpe tras otro contra el Cetro hasta que una grieta de luz lo recorre entero. ¡Estalla en mil esquirlas de hielo que barren toda la sala!",
+    "mesa": "El Cetro queda destruido. Todos los héroes que estén en la sala pierden 2 puntos de cuerpo. Ahora buscad la puerta de salida.",
+    "imagen": "escena.horror.cetro",
+    "efectos": [
+     {
+      "tipo": "cumplir_objetivo"
+     },
+     {
+      "tipo": "dano",
+      "puntos": 2,
+      "a": "sala"
+     }
+    ]
+   },
+   {
+    "id": "r_errante_l7",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "L7"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "gremlin_de_hielo",
+      "cantidad": 3,
+      "en": "L7"
+     }
+    ]
+   },
+   {
+    "id": "r_errante_u10",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "U10"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "gremlin_de_hielo",
+      "cantidad": 3,
+      "en": "U10"
+     }
+    ]
+   },
+   {
+    "id": "r_errante_a16",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "A16"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "gremlin_de_hielo",
+      "cantidad": 3,
+      "en": "A16"
+     }
+    ]
+   },
+   {
+    "id": "r_tunel_1",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "L14"
+     ]
+    },
+    "repite": true,
+    "titulo": "Túnel de hielo",
+    "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+    "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "imagen": "escena.horror.tunel_hielo",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "P14"
+     }
+    ]
+   },
+   {
+    "id": "r_tunel_2",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "O14"
+     ]
+    },
+    "repite": true,
+    "titulo": "Túnel de hielo",
+    "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+    "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "imagen": "escena.horror.tunel_hielo",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "K14"
+     }
+    ]
+   },
+   {
+    "id": "r_tunel_3",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "I9"
+     ]
+    },
+    "repite": true,
+    "titulo": "Túnel de hielo",
+    "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+    "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "imagen": "escena.horror.tunel_hielo",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "K9"
+     }
+    ]
+   },
+   {
+    "id": "r_tunel_4",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "K8"
+     ]
+    },
+    "repite": true,
+    "titulo": "Túnel de hielo",
+    "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+    "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "imagen": "escena.horror.tunel_hielo",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "H9"
+     }
+    ]
+   },
+   {
+    "id": "r_tunel_5",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "C8"
+     ]
+    },
+    "repite": true,
+    "titulo": "Túnel de hielo",
+    "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+    "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "imagen": "escena.horror.tunel_hielo",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "D13"
+     }
+    ]
+   },
+   {
+    "id": "r_tunel_6",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "C13"
+     ]
+    },
+    "repite": true,
+    "titulo": "Túnel de hielo",
+    "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+    "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "imagen": "escena.horror.tunel_hielo",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "D8"
+     }
+    ]
+   },
+   {
+    "id": "r_tobogan",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "Z11"
+     ]
+    },
+    "repite": true,
+    "titulo": "¡Tobogán de hielo!",
+    "texto": "Los pies se te van y bajas disparado por una rampa de hielo pulido, sin nada a lo que agarrarte, hasta el final.",
+    "mesa": "Mueve la figura al final del tobogán. Su turno termina.",
+    "imagen": "escena.horror.suelo_tobogan",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 2,
+        "texto": "Te das un buen golpe al frenar: pierdes 1 punto de cuerpo.",
+        "efectos": [
+         {
+          "tipo": "dano",
+          "puntos": 1,
+          "a": "heroe"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 6,
+        "texto": "Aterrizas de pie y sin un rasguño.",
+        "efectos": []
+       }
+      ]
+     },
+     {
+      "tipo": "teletransporte",
+      "a": "Z18"
+     }
+    ]
+   },
+   {
+    "id": "r_hielo",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "T17",
+      "T18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Hielo resbaladizo",
+    "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
+    "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
+    "imagen": "escena.horror.suelo_resbaladizo",
+    "efectos": []
+   },
+   {
+    "id": "r_boveda",
+    "cuando": {
+     "tipo": "fin_turno_en",
+     "casillas": [
+      "S15",
+      "S16",
+      "S17",
+      "S18",
+      "T15",
+      "T16",
+      "T17",
+      "T18",
+      "U15",
+      "U16",
+      "U17",
+      "U18"
+     ]
+    },
+    "repite": true,
+    "titulo": "Bóveda de hielo",
+    "texto": "Esta sala helada te roba el calor del cuerpo.",
+    "mesa": "Cada vez que un héroe termina su turno aquí dentro, el juego tira un dado y puede quitarle 1 punto de cuerpo. A los monstruos no les afecta.",
+    "imagen": "escena.horror.suelo_boveda",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 3,
+        "texto": "El frío puede contigo: pierdes 1 punto de cuerpo.",
+        "efectos": [
+         {
+          "tipo": "dano",
+          "puntos": 1,
+          "a": "heroe"
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 6,
+        "texto": "Esta vez resistes el frío.",
+        "efectos": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.horror.m08",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "suelos": [
+   {
+    "tipo": "cornisa",
+    "casillas": [
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "O6",
+     "P2",
+     "P3",
+     "P4",
+     "P5",
+     "P6",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6"
+    ],
+    "fondo": "escena.horror.suelo_cornisa",
+    "loseta": {
+     "clave": "loseta.horror_cornisa",
+     "ancho": 3,
+     "alto": 5,
+     "at": "O2"
+    }
+   },
+   {
+    "tipo": "cetro",
+    "casillas": [
+     "V2",
+     "V3",
+     "V4",
+     "V5",
+     "W2",
+     "W3",
+     "W4",
+     "W5",
+     "X2",
+     "X3",
+     "X4",
+     "X5",
+     "Y2",
+     "Y3",
+     "Y4",
+     "Y5"
+    ],
+    "fondo": "escena.horror.cetro",
+    "loseta": {
+     "clave": "loseta.horror_cetro",
+     "ancho": 4,
+     "alto": 4,
+     "at": "V2"
+    }
+   },
+   {
+    "tipo": "boveda",
+    "casillas": [
+     "S15",
+     "S16",
+     "S17",
+     "S18",
+     "T15",
+     "T16",
+     "T17",
+     "T18",
+     "U15",
+     "U16",
+     "U17",
+     "U18"
+    ],
+    "fondo": "escena.horror.suelo_boveda",
+    "loseta": {
+     "clave": "loseta.horror_boveda",
+     "ancho": 3,
+     "alto": 4,
+     "at": "S15"
+    }
+   },
+   {
+    "tipo": "resbaladizo",
+    "casillas": [
+     "T17",
+     "T18"
+    ],
+    "tras": "r_hielo",
+    "fondo": "escena.horror.suelo_resbaladizo",
+    "loseta": {
+     "clave": "loseta.horror_resbaladizo",
+     "ancho": 1,
+     "alto": 1
+    }
+   },
+   {
+    "tipo": "tobogan",
+    "casillas": [
+     "Z11",
+     "Z12",
+     "Z13",
+     "Z14",
+     "Z15",
+     "Z16",
+     "Z17",
+     "Z18"
+    ],
+    "tras": "m08_bajada",
+    "fondo": "escena.horror.suelo_tobogan",
+    "loseta": {
+     "clave": "loseta.horror_tobogan_sur",
+     "ancho": 1,
+     "alto": 8,
+     "at": "Z11"
+    }
+   },
+   {
+    "tipo": "tunel",
+    "casillas": [
+     "L14",
+     "O14",
+     "I9",
+     "K8",
+     "C8",
+     "C13"
+    ],
+    "fondo": "escena.horror.tunel_hielo",
+    "loseta": {
+     "clave": "loseta.horror_tunel",
+     "ancho": 1,
+     "alto": 1
+    }
+   }
+  ],
+  "fondos": {
+   "sala": [
+    "escena.horror.suelo_sala_a",
+    "escena.horror.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.horror.suelo_pasillo"
+   ]
+  },
+  "monstruo_errante": {
+   "id": "gremlin_de_hielo"
+  }
+ },
+ "texto": {
+  "historia": "Mientras el Cetro de la Majestad Glacial permanezca entero, el Horror Congelado resultará invulnerable a cualquier arma. Los cuatro héroes deben recorrer una red de túneles helados vigilada por escurridizos gremlins hasta alcanzar la reliquia incrustada en el hielo y quebrarla de un golpe certero.",
+  "pergamino": "Habéis llegado muy lejos, campeones, mas queda un paso decisivo antes del duelo final. En estas cámaras aguarda el Cetro de la Majestad Glacial, fuente del poder que protege a nuestro enemigo. Tras cruzar la puerta de hierro, destruid el Cetro; mientras exista, el tirano no podrá caer. Cuando lo hayáis quebrado, salid por el portón de madera.",
+  "notas": {
+   "A": "Estos túneles de hielo están conectados entre sí y trasladan al instante entre las dos estancias dando por concluido el turno.",
+   "B": "Quien examine primero los estantes de esta cámara halla escondido un pergamino de hechizo al azar.",
+   "C": "Este cofre oculta una aguja envenenada que resta 2 puntos corporales a quien busque tesoros antes de desarmarla; guarda 200 monedas de oro y dos pociones curativas de 4 puntos corporales.",
+   "D": "Este par de túneles de hielo conecta la cámara central con los aposentos del oeste.",
+   "E": "Estos dos túneles de hielo comunican las salas occidentales entre sí.",
+   "F": "La cornisa que bordea la grieta en esta sala es muy resbaladiza y puede hacer caer al abismo.",
+   "G": "El Cetro de la Majestad Glacial sobresale congelado en la esquina superior derecha de la sala y nadie puede cargarlo. Un héroe adyacente debe atacarlo sacando al menos una calavera; al partirse estalla causando 2 puntos corporales de daño a todos en la habitación."
+  },
+  "reglas_especiales": "Si pisáis donde se esconden, salen 3 gremlins de hielo. El Cetro está en la esquina de arriba a la derecha de su sala: llega a una casilla pegada a él para romperlo. Al estallar quita 2 puntos de cuerpo a todos los que estén en la sala. Los túneles te sacan por su otra boca y terminan tu turno. Cornisa y bóveda de hielo: si terminas el turno allí, puedes perder 1 punto de cuerpo.",
+  "cierre": "Entre los fragmentos humeantes del Cetro destrozado, los héroes sienten cómo se quiebra el sortilegio protector de la montaña. Con el camino despejado por la salida de madera, se preparan para el asalto definitivo al Corazón de Hielo."
+ },
+ "avisos": [
+  "Monstruo errante del libro: 3 gremlins de hielo por aparición.",
+  "La aguja envenenada del cofre C aplica 2 puntos de daño al buscar tesoro al no figurar como trampa previa en la ficha.",
+  "Reglas en mesa física: hurto de objetos no equipados por los gremlins de hielo, caída mortal por doble escudo negro en la cornisa F, coste doble de río helado y teletransporte de monstruos por túneles.",
+  "Si se pisa de nuevo junto a la esquina del Cetro tras su destrucción, ignorar la tirada repetida en la mesa."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "horror_m08_la_busqueda_del_cetro",
+  "resumen": "Misión de sabotaje en grupo a través de tres pares de túneles de hielo para alcanzar la Sala del Cetro, romper el artefacto con un ataque adyacente pese a su explosión y huir por la salida.",
+  "fuente": {
+   "pdf": "08.1 - El Horror Congelado - Libro de Misiones.pdf",
+   "paginas": "15"
+  }
+ }
+}

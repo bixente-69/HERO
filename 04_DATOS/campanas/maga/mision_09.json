@@ -2510,6 +2510,59 @@
    "derrota": null
   },
   "fin_al_cumplir": true,
+  "suelos": [
+   {
+    "tipo": "alfombra",
+    "casillas": [
+     "K8",
+     "K9",
+     "K10",
+     "K11",
+     "K12",
+     "L8",
+     "L9",
+     "L10",
+     "L11",
+     "L12",
+     "M8",
+     "M9",
+     "M10",
+     "M11",
+     "M12",
+     "N8",
+     "N9",
+     "N10",
+     "N11",
+     "N12",
+     "O8",
+     "O9",
+     "O10",
+     "O11",
+     "O12",
+     "P8",
+     "P9",
+     "P10",
+     "P11",
+     "P12"
+    ],
+    "fondo": "escena.maga.suelo_alfombra",
+    "loseta": {
+     "clave": "loseta.maga_sanctasanctorum",
+     "ancho": 6,
+     "alto": 5,
+     "at": "K8"
+    }
+   }
+  ],
+  "fondos": {
+   "sala": [
+    "escena.maga.suelo_sala_a",
+    "escena.maga.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.maga.suelo_pasillo"
+   ]
+  },
   "jefe": {
    "id": "sinestra",
    "figura": "guerrero_terror",

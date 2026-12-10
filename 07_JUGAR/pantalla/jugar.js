@@ -590,6 +590,8 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     });
   }
 
+  const cuantosHeroes = (n) => (Number(n) === 1 ? '1 héroe' : `${n} héroes`);
+
   function obtenerSugeridosMision() {
     const mision = paqueteImportado || paqueteCargado || paquetesLista.find((p) => p.id === paqueteElegidoId);
     if (!mision) return null;
@@ -1178,7 +1180,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
         ? pet.heroes.length
         : (typeof pet?.heroes === 'number' ? pet.heroes : null);
       if (numH !== null && numH !== undefined) {
-        partes.push(`${numH} héroes`);
+        partes.push(cuantosHeroes(numH));
       }
       if (pet?.dificultad) {
         partes.push(String(pet.dificultad));
@@ -1199,7 +1201,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
         adaptarElegido = true;
         misionRecienElegida = true;
         const numH = paqObj.peticion?.heroes?.length ?? 4;
-        avisoLocal = { tipo: 'info', texto: `Misión pensada para ${numH} héroes` };
+        avisoLocal = { tipo: 'info', texto: `Misión pensada para ${cuantosHeroes(numH)}` };
         render();
         if (typeof selectorFicheros?.actualizar === 'function') {
           selectorFicheros.actualizar();
@@ -1630,7 +1632,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     const meta = doc.createElement('span');
     meta.className = 'tarjeta-mision-meta';
     const difTexto = traducirDificultad(paq.dificultad, opciones?.frases);
-    meta.textContent = `${numH} héroes${difTexto ? ` · ${difTexto}` : ''}`;
+    meta.textContent = `${cuantosHeroes(numH)}${difTexto ? ` · ${difTexto}` : ''}`;
     const marca = doc.createElement('span');
     marca.className = 'tarjeta-mision-check';
     marca.setAttribute('aria-hidden', 'true');
@@ -2147,7 +2149,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
       const difTexto = traducirDificultad(campanaDatos.paquete?.dificultad ?? campanaDatos.paquete?.peticion?.dificultad, opciones?.frases);
       const meta = doc.createElement('span');
       meta.className = 'tarjeta-mision-fija-meta';
-      meta.textContent = `${numH} héroes${difTexto ? ` · ${difTexto}` : ''}`;
+      meta.textContent = `${cuantosHeroes(numH)}${difTexto ? ` · ${difTexto}` : ''}`;
 
       tarjetaFija.append(ordenSpan, tituloMision, meta);
       paso1.append(h2, tarjetaFija);
@@ -2207,7 +2209,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
             adaptarElegido = true;
             misionRecienElegida = true;
             const numH = mision.peticion?.heroes?.length ?? (Array.isArray(mision.heroes) ? mision.heroes.length : 4);
-            avisoLocal = { tipo: 'info', texto: `Misión pensada para ${numH} héroes` };
+            avisoLocal = { tipo: 'info', texto: `Misión pensada para ${cuantosHeroes(numH)}` };
             if (typeof controlador?.jugadoresDisponibles === 'function') {
               cargarDisponibles(mision);
             }
@@ -3775,6 +3777,8 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
       : (modoSeleccion ?? modoMapaUso);
     const zonaMapa = dibujarZonaMapa(doc, {
       mapa: mapaModelo,
+      suelos: controlador?.suelos?.() ?? null,
+      losetas: new Map([...(controlador?.losetas?.() ?? [])].map(([pos, l]) => [pos, { ...l, url: opciones.urlGrafico?.(l.clave) ?? null }])),
       sit,
       vista,
       posActiva,
@@ -4191,6 +4195,11 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
           entradaDe: (ref) => controlador.entrada(ref),
           hojaDe: (id) => controlador.hoja(id),
           urlGrafico: opciones.urlGrafico,
+          // C1: la animación se dibuja sobre el suelo donde está pasando (hielo, río, sala, pasillo…).
+          urlFondoEscena: (paso) => {
+            const clave = controlador?.fondoEscena?.(paso);
+            return clave ? (opciones.urlGrafico?.(clave) ?? null) : null;
+          },
         }, {
           // Campo misión 2: solo avanza si sigue siendo ESTE paso (un temporizador o tecla de un dibujo anterior se saltaba el paso siguiente: «no se ve la tirada»)
           onContinuar: () => ejecutarAccion(() => {

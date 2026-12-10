@@ -18,7 +18,15 @@
     {
       "id": "gothar",
       "at": "M9",
-      "modo": "encerrado"
+      "modo": "encerrado",
+      "stats": {
+        "movimiento": 6,
+        "ataque": 1,
+        "defensa": 2,
+        "cuerpo": 2,
+        "mente": 4
+      },
+      "no_objetivo": true
     }
   ],
   "inicio": {
@@ -231,5 +239,15 @@
         }
       ]
     }
-  ]
+  ],
+  "suelos": [],
+  "fondos": {
+    "sala": [
+      "escena.horror.suelo_sala_a",
+      "escena.horror.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.horror.suelo_pasillo"
+    ]
+  }
 }

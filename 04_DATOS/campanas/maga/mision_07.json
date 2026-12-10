@@ -2645,6 +2645,15 @@
    "derrota": null
   },
   "fin_al_cumplir": true,
+  "fondos": {
+   "sala": [
+    "escena.maga.suelo_sala_a",
+    "escena.maga.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.maga.suelo_pasillo"
+   ]
+  },
   "monstruo_errante": {
    "id": "hombre_lobo"
   },

@@ -1,133 +1,142 @@
 {
- "formato": "deshero_libro_original_mision",
- "version": 1,
- "orden": 8,
- "ficha": "original_08",
- "historia_id": "hq_m08_la_magia_de_fuego",
- "titulo": "La Magia de Fuego",
- "lugar": "Darkfire Crag",
- "rol": "desarrollo",
- "tipo_objetivo": "matar_jefe",
- "objetivo": {
-  "descripcion": "Eliminar al hechicero de fuego Balur y regresar a la escalera.",
-  "donde": "D4"
- },
- "jefe": {
-  "id": "balur",
-  "figura_kind": null,
-  "etiqueta": "BALUR"
- },
- "pnj": [],
- "inicio": {
-  "modo": "escalera",
-  "at": "V8"
- },
- "recompensa": {
-  "oro": 400,
-  "objetos": [
-   "varita_celeridad"
-  ],
-  "arrastra": []
- },
- "monstruo_errante": "abominacion",
- "dificultad": "media",
- "texto": {
-  "historia": "Balur, un hechicero renegado instruido en la piromancia oscura, se ha refugiado en las profundidades ígneas de Darkfire Crag. Desde su bastión subterráneo canaliza sortilegios flamígeros para fortalecer las incursiones de las partidas orcas. El monarca exige su cabeza antes de que su magia reduzca a cenizas los puestos fronterizos del Reino.",
-  "pergamino": "Nuestros espías confirman que los clanes orcos de las Montañas Negras emplean una temible brujería de fuego en sus sangrientos saqueos. Detrás de semejante poder se oculta Balur, un mago renegado inmune a sus propias llamas a quien nuestros hechiceros no logran vencer. Habéis sido designados para penetrar en los abismos de Darkfire Crag y destruir a este peligroso invocador. Su Majestad premiará vuestro triunfo con 100 monedas de oro a cada héroe que regrese con vida.",
-  "notas": {
-   "X": "Balur aguarda en la casilla señalada de esta estancia. Cuenta con Movimiento 8, Ataque 2, Defensa 5, Cuerpo 3 y Mente 7. Los conjuros basados en el fuego no le provocan daño alguno. Puede recurrir una sola vez a lo largo de la aventura a cada uno de sus seis conjuros del Terror: Miedo, Tempestad, Invocar Orcos, Huida Fugaz, Tormenta de Fuego y Bola en Llamas. Al lanzar Huida Fugaz, se traslada instantáneamente a la casilla XX.",
-   "XX": "Casilla reservada para la Huida Fugaz de Balur. Si el hechicero ejecuta este sortilegio para escapar, no debes situar su figura en esta sala central hasta que los aventureros franqueen la puerta correspondiente.",
-   "A": "El arcón de este recinto contiene el artefacto Varita de Celeridad junto con 150 piezas de oro, rigiéndose por su carta correspondiente."
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 8,
+  "ficha": "original_08",
+  "historia_id": "hq_m08_la_magia_de_fuego",
+  "titulo": "La Magia de Fuego",
+  "lugar": "Darkfire Crag",
+  "rol": "desarrollo",
+  "tipo_objetivo": "matar_jefe",
+  "objetivo": {
+    "descripcion": "Eliminar al hechicero de fuego Balur y regresar a la escalera.",
+    "donde": "D4"
   },
-  "reglas_especiales": "Balur cuenta con seis conjuros del Terror (empleables una sola vez cada uno): Tempestad, Invocar Orcos, Miedo, Huida Fugaz, Tormenta de Fuego y Bola en Llamas. Es invulnerable a los sortilegios de fuego. Cuando ejecuta Huida Fugaz, se traslada a la casilla XX; su figura no debe colocarse sobre el tablero hasta que los personajes abran la puerta de la sala central.",
-  "cierre": "Con la caída del mago Balur, las llamas sobrenaturales que amenazaban la frontera se extinguen para siempre. Los héroes recogen sus pertrechos y abandonan las ardientes galerías de Darkfire Crag. En la corte, el monarca os entrega la bolsa prometida con cien relucientes piezas de oro para cada uno."
- },
- "resumen": "Los héroes descienden a las ardientes cavernas de Darkfire Crag para abatir al hechicero Balur, inmune al fuego y capaz de teletransportarse, cobrando 100 monedas de oro cada uno al regresar.",
- "pendientes": [
-  "La paga real asciende a 100 piezas por aventurero (sumando 400 monedas en total para el grupo).",
-  "Balur carece de símbolo propio en el mapa; la aplicación sitúa su miniatura propia de catálogo en la casilla asignada.",
-  "Inmunidad al fuego y conjuros de Balur (incluyendo Huida Fugaz hacia XX): se gestionan en mesa mediante nota de Zargon."
- ],
- "salida": null,
- "transporte": null,
- "cambios_mapa": [],
- "imagenes": {
-  "entrada": "escena.original.m08",
-  "jefe": "escena.original.balur",
-  "victoria": null,
-  "derrota": null
- },
- "momentos": [
-  {
-   "id": "m08_sala_balur",
-   "cuando": {
-    "tipo": "descubrir",
-    "casillas": [
-     "C4",
-     "D4"
-    ]
-   },
-   "repite": false,
-   "titulo": "El señor del fuego",
-   "texto": "Un calor sofocante brota de la cámara. Escoltado por cuatro esqueletos, Balur envuelve sus manos en llamas vivas y os observa desde el fondo de la guarida.",
-   "mesa": "Los hechizos de fuego no dañan a Balur. Dispone de un solo uso de cada conjuro: Miedo, Huida Fugaz, Invocar Orcos, Tempestad, Bola en Llamas y Tormenta de Fuego.",
-   "imagen": "escena.original.fuego",
-   "efectos": []
+  "jefe": {
+    "id": "balur",
+    "figura_kind": null,
+    "etiqueta": "BALUR"
   },
-  {
-   "id": "m08_camara_central",
-   "cuando": {
-    "tipo": "descubrir",
-    "casillas": [
-     "M10"
-    ]
-   },
-   "repite": false,
-   "titulo": "La biblioteca arcana",
-   "texto": "La puerta cede ante una sala central repleta de viejos estantes y una mesa de hechicero cubierta de ceniza. Las sombras de sus guardianes no muertos se recortan entre los tomos.",
-   "mesa": "Si Balur lanzó Huida Fugaz durante la misión, coloca su figura ahora en la casilla marcada con XX dentro de esta cámara.",
-   "imagen": "escena.general.mazmorra",
-   "efectos": []
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "V8"
   },
-  {
-   "id": "m08_cofre_varita",
-   "cuando": {
-    "tipo": "buscar_tesoro_en",
-    "casillas": [
-     "V11",
-     "V12"
-    ]
-   },
-   "repite": false,
-   "titulo": "El tesoro del piromante",
-   "texto": "Al abrir el arcón de la estancia descubrís un puñado de monedas relucientes junto a una vara tallada con runas plateadas: la Varita de Celeridad.",
-   "mesa": null,
-   "imagen": "escena.general.tesoro",
-   "efectos": [
-    {
-     "tipo": "tesoro",
-     "oro": 150,
-     "objetos": [
+  "recompensa": {
+    "oro": 400,
+    "objetos": [
       "varita_celeridad"
-     ]
-    }
-   ]
+    ],
+    "arrastra": []
   },
-  {
-   "id": "m08_balur_caido",
-   "cuando": {
-    "tipo": "objetivo_cumplido"
-   },
-   "repite": false,
-   "titulo": "Llamas extintas",
-   "texto": "Balur se desploma y el fuego sobrenatural que caldeaba las galerías se apaga de golpe. Solo queda abrirse paso de vuelta hacia la escalera.",
-   "mesa": null,
-   "imagen": "escena.original.fuego",
-   "efectos": []
+  "monstruo_errante": "abominacion",
+  "dificultad": "media",
+  "texto": {
+    "historia": "Balur, un hechicero renegado instruido en la piromancia oscura, se ha refugiado en las profundidades ígneas de Darkfire Crag. Desde su bastión subterráneo canaliza sortilegios flamígeros para fortalecer las incursiones de las partidas orcas. El monarca exige su cabeza antes de que su magia reduzca a cenizas los puestos fronterizos del Reino.",
+    "pergamino": "Nuestros espías confirman que los clanes orcos de las Montañas Negras emplean una temible brujería de fuego en sus sangrientos saqueos. Detrás de semejante poder se oculta Balur, un mago renegado inmune a sus propias llamas a quien nuestros hechiceros no logran vencer. Habéis sido designados para penetrar en los abismos de Darkfire Crag y destruir a este peligroso invocador. Su Majestad premiará vuestro triunfo con 100 monedas de oro a cada héroe que regrese con vida.",
+    "notas": {
+      "X": "Balur aguarda en la casilla señalada de esta estancia. Cuenta con Movimiento 8, Ataque 2, Defensa 5, Cuerpo 3 y Mente 7. Los conjuros basados en el fuego no le provocan daño alguno. Puede recurrir una sola vez a lo largo de la aventura a cada uno de sus seis conjuros del Terror: Miedo, Tempestad, Invocar Orcos, Huida Fugaz, Tormenta de Fuego y Bola en Llamas. Al lanzar Huida Fugaz, se traslada instantáneamente a la casilla XX.",
+      "XX": "Casilla reservada para la Huida Fugaz de Balur. Si el hechicero ejecuta este sortilegio para escapar, no debes situar su figura en esta sala central hasta que los aventureros franqueen la puerta correspondiente.",
+      "A": "El arcón de este recinto contiene el artefacto Varita de Celeridad junto con 150 piezas de oro, rigiéndose por su carta correspondiente."
+    },
+    "reglas_especiales": "Balur cuenta con seis conjuros del Terror (empleables una sola vez cada uno): Tempestad, Invocar Orcos, Miedo, Huida Fugaz, Tormenta de Fuego y Bola en Llamas. Es invulnerable a los sortilegios de fuego. Cuando ejecuta Huida Fugaz, se traslada a la casilla XX; su figura no debe colocarse sobre el tablero hasta que los personajes abran la puerta de la sala central.",
+    "cierre": "Con la caída del mago Balur, las llamas sobrenaturales que amenazaban la frontera se extinguen para siempre. Los héroes recogen sus pertrechos y abandonan las ardientes galerías de Darkfire Crag. En la corte, el monarca os entrega la bolsa prometida con cien relucientes piezas de oro para cada uno."
+  },
+  "resumen": "Los héroes descienden a las ardientes cavernas de Darkfire Crag para abatir al hechicero Balur, inmune al fuego y capaz de teletransportarse, cobrando 100 monedas de oro cada uno al regresar.",
+  "pendientes": [
+    "La paga real asciende a 100 piezas por aventurero (sumando 400 monedas en total para el grupo).",
+    "Balur carece de símbolo propio en el mapa; la aplicación sitúa su miniatura propia de catálogo en la casilla asignada.",
+    "Inmunidad al fuego y conjuros de Balur (incluyendo Huida Fugaz hacia XX): se gestionan en mesa mediante nota de Zargon."
+  ],
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [],
+  "imagenes": {
+    "entrada": "escena.original.m08",
+    "jefe": "escena.original.balur",
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m08_sala_balur",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "C4",
+          "D4"
+        ]
+      },
+      "repite": false,
+      "titulo": "El señor del fuego",
+      "texto": "Un calor sofocante brota de la cámara. Escoltado por cuatro esqueletos, Balur envuelve sus manos en llamas vivas y os observa desde el fondo de la guarida.",
+      "mesa": "Los hechizos de fuego no dañan a Balur. Dispone de un solo uso de cada conjuro: Miedo, Huida Fugaz, Invocar Orcos, Tempestad, Bola en Llamas y Tormenta de Fuego.",
+      "imagen": "escena.original.fuego",
+      "efectos": []
+    },
+    {
+      "id": "m08_camara_central",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "M10"
+        ]
+      },
+      "repite": false,
+      "titulo": "La biblioteca arcana",
+      "texto": "La puerta cede ante una sala central repleta de viejos estantes y una mesa de hechicero cubierta de ceniza. Las sombras de sus guardianes no muertos se recortan entre los tomos.",
+      "mesa": "Si Balur lanzó Huida Fugaz durante la misión, coloca su figura ahora en la casilla marcada con XX dentro de esta cámara.",
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    },
+    {
+      "id": "m08_cofre_varita",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "V11",
+          "V12"
+        ]
+      },
+      "repite": false,
+      "titulo": "El tesoro del piromante",
+      "texto": "Al abrir el arcón de la estancia descubrís un puñado de monedas relucientes junto a una vara tallada con runas plateadas: la Varita de Celeridad.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 150,
+          "objetos": [
+            "varita_celeridad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m08_balur_caido",
+      "cuando": {
+        "tipo": "objetivo_cumplido"
+      },
+      "repite": false,
+      "titulo": "Llamas extintas",
+      "texto": "Balur se desploma y el fuego sobrenatural que caldeaba las galerías se apaga de golpe. Solo queda abrirse paso de vuelta hacia la escalera.",
+      "mesa": null,
+      "imagen": "escena.original.fuego",
+      "efectos": []
+    }
+  ],
+  "fuente": {
+    "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+    "paginas": "18-19"
+  },
+  "fondos": {
+    "sala": [
+      "escena.libro_original.suelo_sala_a",
+      "escena.libro_original.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.libro_original.suelo_pasillo"
+    ]
   }
- ],
- "fuente": {
-  "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
-  "paginas": "18-19"
- }
 }

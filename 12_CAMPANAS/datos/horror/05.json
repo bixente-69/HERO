@@ -108,7 +108,7 @@
       "titulo": "La cripta se resquebraja",
       "texto": "Al ceder la puerta, un crujido seco sacude los pilares de hielo translúcido. Las figuras encerradas en su interior rompen su prisión gélida y se lanzan al combate.",
       "mesa": null,
-      "imagen": "escena.horror.monstruos_hielo",
+      "imagen": "escena.horror.suelo_cripta",
       "efectos": []
     },
     {
@@ -324,7 +324,7 @@
       "titulo": "Hielo resbaladizo",
       "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
       "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
-      "imagen": "escena.horror.cornisa",
+      "imagen": "escena.horror.suelo_resbaladizo",
       "efectos": []
     },
     {
@@ -346,7 +346,7 @@
       "titulo": "Río helado",
       "texto": "Metes las piernas en un arroyo de agua casi congelada. El frío te muerde hasta los huesos.",
       "mesa": "En el río cada casilla cuenta como 2: avanza la mitad mientras estés dentro. A los monstruos no les afecta.",
-      "imagen": "escena.horror.cornisa",
+      "imagen": "escena.horror.suelo_rio",
       "efectos": [
         {
           "tipo": "azar",
@@ -374,5 +374,118 @@
         }
       ]
     }
-  ]
+  ],
+  "suelos": [
+    {
+      "tipo": "rio",
+      "casillas": [
+        "B10",
+        "C10",
+        "D10",
+        "E10",
+        "F10",
+        "G10",
+        "H10",
+        "I10"
+      ],
+      "fondo": "escena.horror.suelo_rio",
+      "loseta": {
+        "clave": "loseta.horror_rio",
+        "ancho": 8,
+        "alto": 1,
+        "at": "B10"
+      }
+    },
+    {
+      "tipo": "cripta",
+      "casillas": [
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O6",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "fondo": "escena.horror.suelo_cripta",
+      "loseta": {
+        "clave": "loseta.horror_cripta",
+        "ancho": 3,
+        "alto": 5,
+        "at": "O2"
+      }
+    },
+    {
+      "tipo": "cornisa",
+      "casillas": [
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "W11",
+        "W12",
+        "W13",
+        "W14",
+        "X11",
+        "X12",
+        "X13",
+        "X14",
+        "Y11",
+        "Y12",
+        "Y13",
+        "Y14"
+      ],
+      "fondo": "escena.horror.suelo_cornisa",
+      "loseta": {
+        "clave": "loseta.horror_abismo_alto",
+        "ancho": 4,
+        "alto": 4,
+        "at": "V11"
+      }
+    },
+    {
+      "tipo": "resbaladizo",
+      "casillas": [
+        "F12",
+        "G12"
+      ],
+      "tras": "r_hielo",
+      "fondo": "escena.horror.suelo_resbaladizo",
+      "loseta": {
+        "clave": "loseta.horror_resbaladizo",
+        "ancho": 1,
+        "alto": 1
+      }
+    },
+    {
+      "tipo": "tunel",
+      "casillas": [
+        "V14",
+        "V15"
+      ],
+      "fondo": "escena.horror.tunel_hielo",
+      "loseta": {
+        "clave": "loseta.horror_tunel",
+        "ancho": 1,
+        "alto": 1
+      }
+    }
+  ],
+  "fondos": {
+    "sala": [
+      "escena.horror.suelo_sala_a",
+      "escena.horror.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.horror.suelo_pasillo"
+    ]
+  }
 }

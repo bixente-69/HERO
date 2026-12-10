@@ -1,194 +1,203 @@
 {
- "formato": "deshero_libro_original_mision",
- "version": 1,
- "orden": 1,
- "ficha": "original_01",
- "historia_id": "hq_m01_la_prueba",
- "titulo": "La Prueba",
- "lugar": "Catacumbas de Fellmarg",
- "rol": "introduccion",
- "tipo_objetivo": "matar_jefe",
- "objetivo": {
-  "descripcion": "Localizar y destruir a la monstruosa gárgola Verag en las catacumbas de Fellmarg.",
-  "donde": "M9"
- },
- "jefe": {
-  "id": "verag",
-  "figura_kind": "gargola",
-  "etiqueta": "VERAG"
- },
- "pnj": [],
- "inicio": {
-  "modo": "escalera",
-  "at": "B15"
- },
- "salida": null,
- "transporte": null,
- "cambios_mapa": [
-  {
-   "cambiar_monstruo": {
-    "at": "G3",
-    "kind": "momia_fellmarg"
-   }
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 1,
+  "ficha": "original_01",
+  "historia_id": "hq_m01_la_prueba",
+  "titulo": "La Prueba",
+  "lugar": "Catacumbas de Fellmarg",
+  "rol": "introduccion",
+  "tipo_objetivo": "matar_jefe",
+  "objetivo": {
+    "descripcion": "Localizar y destruir a la monstruosa gárgola Verag en las catacumbas de Fellmarg.",
+    "donde": "M9"
+  },
+  "jefe": {
+    "id": "verag",
+    "figura_kind": "gargola",
+    "etiqueta": "VERAG"
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "B15"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "G3",
+        "kind": "momia_fellmarg"
+      }
+    }
+  ],
+  "imagenes": {
+    "entrada": "escena.original.m01",
+    "jefe": "escena.original.gargola",
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "orco",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "Mentor ha culminado la instrucción básica de los recién llegados al estudio. Para evaluar si su temple es digno de acometer empresas mayores, los envía a los oscuros corredores subterráneos de Fellmarg. Bajo esas bóvedas derruidas aguardan fieras criaturas del Terror y un guardián alado de piedra que deberán aniquilar.",
+    "pergamino": "Vuestro periodo de aprendizaje ha concluido favorablemente, valientes discípulos. Ha llegado la hora de afrontar vuestro bautismo de fuego en los sepulcros olvidados de Fellmarg. Vuestra meta consiste en rastrear y abatir a Verag, una sanguinaria gárgola agazapada en las profundidades. Avanzad coordinando cada movimiento, pues en este primer desafío vuestra unión marcará la diferencia entre la victoria y la caída. Que la fortuna acompañe vuestro acero.",
+    "notas": {
+      "A": "Al examinar este armero, los aventureros solo aprecian filos mellados, maderas carcomidas y hierros inservibles consumidos por el óxido. Ninguna pieza puede ser aprovechada.",
+      "B": "El arca se encuentra completamente desprovista de objetos o riquezas en su interior.",
+      "C": "Este sepulcro cobija al antiguo paladín que custodia el reposo de Fellmarg, ahora alzado como momia protectora. En el combate ofensivo ataca empleando cuatro dados, superando la dotación ordinaria de su especie.",
+      "D": "El aventurero que registre primero este baúl en busca de riquezas recolecta 84 monedas de oro.",
+      "E": "Quien inspeccione en primer lugar este cofre del tesoro se apodera de 120 monedas de oro."
+    },
+    "reglas_especiales": "Zargon debe advertir al grupo de que en este recorrido inicial no encontrarán trampas ocultas ni puertas secretas, aunque la ferocidad y abundancia de monstruos convierten la incursión en un desafío muy exigente.",
+    "cierre": "Con la caída de Verag y la cripta asegurada, los héroes regresan junto a Mentor con la satisfacción del deber cumplido. El sabio hechicero asiente complacido: han superado la prueba inicial y demostrado su valía para defender el Reino."
+  },
+  "resumen": "Primera prueba de los héroes en las catacumbas de Fellmarg. Deberán coordinarse para recorrer estancias plagadas de muertos vivientes y orcos, hasta hallar y exterminar a la salvaje gárgola Verag.",
+  "momentos": [
+    {
+      "id": "m01_sin_trampas",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Sin trampas ni secretos",
+      "texto": "Mentor os advierte antes de bajar: en estas catacumbas no hallaréis trampas ni puertas secretas. Aun así, las estancias están plagadas de enemigos; manteneos unidos y cubríos las espaldas.",
+      "mesa": null,
+      "imagen": "escena.original.m01",
+      "efectos": []
+    },
+    {
+      "id": "m01_armero_a",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "L15"
+        ]
+      },
+      "repite": false,
+      "titulo": "Armero herrumbroso",
+      "texto": "Revisáis el estante de armas esperando hallar buen acero, pero solo encontráis hojas melladas, astas partidas y hierro devorado por la herrumbre. No hay nada aprovechable.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m01_cofre_b",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "R16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Arcón saqueado",
+      "texto": "Alzáis la pesada tapa del arcón esperando monedas antiguas, pero dentro solo queda polvo seco y telarañas. Alguien vació este cofre mucho antes de vuestra llegada.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m01_momia_c",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "G3",
+          "H3"
+        ]
+      },
+      "repite": false,
+      "titulo": "El guardián de Fellmarg",
+      "texto": "Entre el polvo sepulcral se incorpora una momia de porte marcial. En vida fue un paladín formidable, y ni siquiera la muerte ha apagado su furia protectora.",
+      "mesa": "Esta momia guardiana ataca con 4 dados de combate en lugar de 3.",
+      "imagen": "escena.original.momia",
+      "efectos": []
+    },
+    {
+      "id": "m01_cofre_d",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "L6"
+        ]
+      },
+      "repite": false,
+      "titulo": "Cofre del trono",
+      "texto": "Forzáis el primero de los cofres de la cámara central y el brillo dorado ilumina las losas: recogéis 84 monedas de oro intactas.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 84,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m01_cofre_e",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "K8"
+        ]
+      },
+      "repite": false,
+      "titulo": "Segundo arcón real",
+      "texto": "Inspeccionáis el otro cofre de la estancia y bajo su tapa asegurada halláis un botín de 120 monedas de oro.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 120,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m01_verag_cae",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "M9"
+      },
+      "repite": false,
+      "titulo": "¡Verag se desmorona!",
+      "texto": "Vuestro último golpe resquebraja el pecho pétreo de la gárgola, que se desploma hecha añicos sobre el suelo de la cripta. La amenaza de Fellmarg ha terminado.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    }
+  ],
+  "pendientes": [],
+  "fuente": {
+    "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+    "paginas": "4-5"
+  },
+  "fondos": {
+    "sala": [
+      "escena.libro_original.suelo_sala_a",
+      "escena.libro_original.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.libro_original.suelo_pasillo"
+    ]
   }
- ],
- "imagenes": {
-  "entrada": "escena.original.m01",
-  "jefe": "escena.original.gargola",
-  "victoria": null,
-  "derrota": null
- },
- "recompensa": {
-  "oro": 0,
-  "objetos": [],
-  "arrastra": []
- },
- "monstruo_errante": "orco",
- "dificultad": "dificil",
- "texto": {
-  "historia": "Mentor ha culminado la instrucción básica de los recién llegados al estudio. Para evaluar si su temple es digno de acometer empresas mayores, los envía a los oscuros corredores subterráneos de Fellmarg. Bajo esas bóvedas derruidas aguardan fieras criaturas del Terror y un guardián alado de piedra que deberán aniquilar.",
-  "pergamino": "Vuestro periodo de aprendizaje ha concluido favorablemente, valientes discípulos. Ha llegado la hora de afrontar vuestro bautismo de fuego en los sepulcros olvidados de Fellmarg. Vuestra meta consiste en rastrear y abatir a Verag, una sanguinaria gárgola agazapada en las profundidades. Avanzad coordinando cada movimiento, pues en este primer desafío vuestra unión marcará la diferencia entre la victoria y la caída. Que la fortuna acompañe vuestro acero.",
-  "notas": {
-   "A": "Al examinar este armero, los aventureros solo aprecian filos mellados, maderas carcomidas y hierros inservibles consumidos por el óxido. Ninguna pieza puede ser aprovechada.",
-   "B": "El arca se encuentra completamente desprovista de objetos o riquezas en su interior.",
-   "C": "Este sepulcro cobija al antiguo paladín que custodia el reposo de Fellmarg, ahora alzado como momia protectora. En el combate ofensivo ataca empleando cuatro dados, superando la dotación ordinaria de su especie.",
-   "D": "El aventurero que registre primero este baúl en busca de riquezas recolecta 84 monedas de oro.",
-   "E": "Quien inspeccione en primer lugar este cofre del tesoro se apodera de 120 monedas de oro."
-  },
-  "reglas_especiales": "Zargon debe advertir al grupo de que en este recorrido inicial no encontrarán trampas ocultas ni puertas secretas, aunque la ferocidad y abundancia de monstruos convierten la incursión en un desafío muy exigente.",
-  "cierre": "Con la caída de Verag y la cripta asegurada, los héroes regresan junto a Mentor con la satisfacción del deber cumplido. El sabio hechicero asiente complacido: han superado la prueba inicial y demostrado su valía para defender el Reino."
- },
- "resumen": "Primera prueba de los héroes en las catacumbas de Fellmarg. Deberán coordinarse para recorrer estancias plagadas de muertos vivientes y orcos, hasta hallar y exterminar a la salvaje gárgola Verag.",
- "momentos": [
-  {
-   "id": "m01_sin_trampas",
-   "cuando": {
-    "tipo": "inicio"
-   },
-   "repite": false,
-   "titulo": "Sin trampas ni secretos",
-   "texto": "Mentor os advierte antes de bajar: en estas catacumbas no hallaréis trampas ni puertas secretas. Aun así, las estancias están plagadas de enemigos; manteneos unidos y cubríos las espaldas.",
-   "mesa": null,
-   "imagen": "escena.original.m01",
-   "efectos": []
-  },
-  {
-   "id": "m01_armero_a",
-   "cuando": {
-    "tipo": "buscar_tesoro_en",
-    "casillas": [
-     "L15"
-    ]
-   },
-   "repite": false,
-   "titulo": "Armero herrumbroso",
-   "texto": "Revisáis el estante de armas esperando hallar buen acero, pero solo encontráis hojas melladas, astas partidas y hierro devorado por la herrumbre. No hay nada aprovechable.",
-   "mesa": null,
-   "imagen": "escena.general.mazmorra",
-   "efectos": [
-    {
-     "tipo": "tesoro",
-     "oro": 0,
-     "objetos": []
-    }
-   ]
-  },
-  {
-   "id": "m01_cofre_b",
-   "cuando": {
-    "tipo": "buscar_tesoro_en",
-    "casillas": [
-     "R16"
-    ]
-   },
-   "repite": false,
-   "titulo": "Arcón saqueado",
-   "texto": "Alzáis la pesada tapa del arcón esperando monedas antiguas, pero dentro solo queda polvo seco y telarañas. Alguien vació este cofre mucho antes de vuestra llegada.",
-   "mesa": null,
-   "imagen": "escena.general.mazmorra",
-   "efectos": [
-    {
-     "tipo": "tesoro",
-     "oro": 0,
-     "objetos": []
-    }
-   ]
-  },
-  {
-   "id": "m01_momia_c",
-   "cuando": {
-    "tipo": "descubrir",
-    "casillas": [
-     "G3",
-     "H3"
-    ]
-   },
-   "repite": false,
-   "titulo": "El guardián de Fellmarg",
-   "texto": "Entre el polvo sepulcral se incorpora una momia de porte marcial. En vida fue un paladín formidable, y ni siquiera la muerte ha apagado su furia protectora.",
-   "mesa": "Esta momia guardiana ataca con 4 dados de combate en lugar de 3.",
-   "imagen": "escena.original.momia",
-   "efectos": []
-  },
-  {
-   "id": "m01_cofre_d",
-   "cuando": {
-    "tipo": "buscar_tesoro_en",
-    "casillas": [
-     "L6"
-    ]
-   },
-   "repite": false,
-   "titulo": "Cofre del trono",
-   "texto": "Forzáis el primero de los cofres de la cámara central y el brillo dorado ilumina las losas: recogéis 84 monedas de oro intactas.",
-   "mesa": null,
-   "imagen": "escena.general.tesoro",
-   "efectos": [
-    {
-     "tipo": "tesoro",
-     "oro": 84,
-     "objetos": []
-    }
-   ]
-  },
-  {
-   "id": "m01_cofre_e",
-   "cuando": {
-    "tipo": "buscar_tesoro_en",
-    "casillas": [
-     "K8"
-    ]
-   },
-   "repite": false,
-   "titulo": "Segundo arcón real",
-   "texto": "Inspeccionáis el otro cofre de la estancia y bajo su tapa asegurada halláis un botín de 120 monedas de oro.",
-   "mesa": null,
-   "imagen": "escena.general.tesoro",
-   "efectos": [
-    {
-     "tipo": "tesoro",
-     "oro": 120,
-     "objetos": []
-    }
-   ]
-  },
-  {
-   "id": "m01_verag_cae",
-   "cuando": {
-    "tipo": "derrotar",
-    "en": "M9"
-   },
-   "repite": false,
-   "titulo": "¡Verag se desmorona!",
-   "texto": "Vuestro último golpe resquebraja el pecho pétreo de la gárgola, que se desploma hecha añicos sobre el suelo de la cripta. La amenaza de Fellmarg ha terminado.",
-   "mesa": null,
-   "imagen": "escena.general.batalla",
-   "efectos": []
-  }
- ],
- "pendientes": [],
- "fuente": {
-  "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
-  "paginas": "4-5"
- }
 }

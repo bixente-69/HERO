@@ -2445,6 +2445,59 @@
    "victoria": null,
    "derrota": null
   },
+  "suelos": [
+   {
+    "tipo": "escondite",
+    "casillas": [
+     "E2",
+     "E3",
+     "E4",
+     "E5",
+     "E6",
+     "E7",
+     "F2",
+     "F3",
+     "F4",
+     "F5",
+     "F6",
+     "F7",
+     "G2",
+     "G3",
+     "G4",
+     "G5",
+     "G6",
+     "G7",
+     "H2",
+     "H3",
+     "H4",
+     "H5",
+     "H6",
+     "H7",
+     "I2",
+     "I3",
+     "I4",
+     "I5",
+     "I6",
+     "I7"
+    ],
+    "fondo": "escena.luna.suelo_escondite",
+    "loseta": {
+     "clave": "loseta.luna_escondite_vuelto",
+     "ancho": 5,
+     "alto": 6,
+     "at": "E2"
+    }
+   }
+  ],
+  "fondos": {
+   "sala": [
+    "escena.luna.suelo_sala_a",
+    "escena.luna.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.luna.suelo_pasillo"
+   ]
+  },
   "jefe": {
    "id": "sir_ragnar",
    "figura": "sir_ragnar",

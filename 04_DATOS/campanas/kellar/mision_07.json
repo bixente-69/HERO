@@ -2330,6 +2330,15 @@
    "victoria": null,
    "derrota": null
   },
+  "fondos": {
+   "sala": [
+    "escena.kellar.suelo_sala_a",
+    "escena.kellar.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.kellar.suelo_pasillo"
+   ]
+  },
   "jefe": {
    "id": "ograk",
    "figura": "ograk",

@@ -49,7 +49,7 @@
       "L": "Estos dos túneles de hielo conectan las dos cámaras del extremo oriental.",
       "M": "El cofre esconde una aguja envenenada que inflige 2 puntos corporales si no se desactiva antes; en su interior yacen una poción curativa (4 puntos corporales) y la Llave de Cristal."
     },
-    "reglas_especiales": "Primera parte de la misión doble final (en el libro no se recuperan puntos corporales ni mentales entre las catacumbas y la Sede del Poder). Monstruo errante del libro: osos de guerra polar (atacan dos veces por turno con una sola tirada de defensa). Los túneles H, I y L trasladan entre sus bocas y terminan el turno. El río helado del norte cuesta doble movimiento.",
+    "reglas_especiales": "Primera parte de la gran misión final: lo que perdáis aquí no se recupera antes de la segunda. Si pisáis donde se esconden, salen osos polares de guerra, que atacan dos veces seguidas. Los túneles te sacan por su otra boca y terminan tu turno.",
     "cierre": "Con la Llave de Cristal destellando en sus manos, los cuatro héroes suben de nuevo por la escalera de caracol. Nada los separa ya de la puerta sellada tras la cual aguarda el Horror Congelado."
   },
   "resumen": "Descenso a las Catacumbas Heladas en busca de la Llave de Cristal entre osos de guerra polar, tres pares de túneles de hielo y la guarida del botín de los gremlins.",
@@ -105,7 +105,7 @@
       "titulo": "El depósito de los gremlins",
       "texto": "Dos salas unidas forman un caótico almacén donde los gremlins de hielo amontonan cofres saqueados y objetos robados a los intrusos.",
       "mesa": "Si algún gremlin de hielo robó equipo durante la expedición, podréis recuperarlo en esta cámara tras abatir a sus guardianes.",
-      "imagen": "escena.horror.gremlin",
+      "imagen": "escena.horror.suelo_tesoro",
       "efectos": []
     },
     {
@@ -341,7 +341,7 @@
       "titulo": "¡Tobogán de hielo!",
       "texto": "Los pies se te van y bajas disparado por una rampa de hielo pulido, sin nada a lo que agarrarte, hasta el final.",
       "mesa": "Mueve la figura al final del tobogán. Su turno termina.",
-      "imagen": "escena.horror.cornisa",
+      "imagen": "escena.horror.suelo_tobogan",
       "efectos": [
         {
           "tipo": "azar",
@@ -392,8 +392,129 @@
       "titulo": "Hielo resbaladizo",
       "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
       "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
-      "imagen": "escena.horror.cornisa",
+      "imagen": "escena.horror.suelo_resbaladizo",
       "efectos": []
     }
-  ]
+  ],
+  "suelos": [
+    {
+      "tipo": "tesoro",
+      "casillas": [
+        "F11",
+        "F12",
+        "F13",
+        "G11",
+        "G12",
+        "G13",
+        "H11",
+        "H12",
+        "H13",
+        "I11",
+        "I12",
+        "I13"
+      ],
+      "fondo": "escena.horror.suelo_tesoro",
+      "loseta": {
+        "clave": "loseta.horror_tesoro",
+        "ancho": 4,
+        "alto": 3,
+        "at": "F11"
+      }
+    },
+    {
+      "tipo": "abismo",
+      "casillas": [
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "E15",
+        "E16",
+        "E17",
+        "E18"
+      ],
+      "fondo": "escena.horror.suelo_abismo",
+      "loseta": {
+        "clave": "loseta.horror_abismo",
+        "ancho": 4,
+        "alto": 4,
+        "at": "B15"
+      }
+    },
+    {
+      "tipo": "resbaladizo",
+      "casillas": [
+        "O5",
+        "P5",
+        "Q5",
+        "O6",
+        "P6",
+        "Q6",
+        "Q14",
+        "R14"
+      ],
+      "tras": "r_hielo",
+      "fondo": "escena.horror.suelo_resbaladizo",
+      "loseta": {
+        "clave": "loseta.horror_resbaladizo",
+        "ancho": 1,
+        "alto": 1
+      }
+    },
+    {
+      "tipo": "tobogan",
+      "casillas": [
+        "B1",
+        "C1",
+        "D1",
+        "E1",
+        "F1",
+        "G1",
+        "H1",
+        "I1"
+      ],
+      "tras": "r_tobogan",
+      "fondo": "escena.horror.suelo_tobogan",
+      "loseta": {
+        "clave": "loseta.horror_tobogan_este",
+        "ancho": 8,
+        "alto": 1,
+        "at": "B1"
+      }
+    },
+    {
+      "tipo": "tunel",
+      "casillas": [
+        "L2",
+        "O2",
+        "V9",
+        "P12",
+        "Y12",
+        "Y15"
+      ],
+      "fondo": "escena.horror.tunel_hielo",
+      "loseta": {
+        "clave": "loseta.horror_tunel",
+        "ancho": 1,
+        "alto": 1
+      }
+    }
+  ],
+  "fondos": {
+    "sala": [
+      "escena.horror.suelo_sala_a",
+      "escena.horror.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.horror.suelo_pasillo"
+    ]
+  }
 }

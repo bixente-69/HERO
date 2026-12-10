@@ -63,6 +63,31 @@ function esCasillaRoca(cb) {
 }
 
 /**
+ * Casillas que se ven con «A través de la Roca» (o cualquier efecto que deje atravesar paredes): todas las que
+ * quedan a la distancia de lo que le queda de movimiento al héroe del turno, en todas direcciones.
+ * Se detecta por el alcance del motor (alguna casilla `atraviesa_pared`), sin leer el catálogo.
+ */
+function casillasVistasPorAtravesar(motor, estado, columnas, filas) {
+  const vistas = new Set();
+  const turno = estado?.turno;
+  if (turno?.fase !== 'heroes' || !turno?.actor) return vistas;
+  const restante = turno?.movimiento?.restante;
+  if (!(restante > 0) || typeof motor?.casillasAlcanzables !== 'function') return vistas;
+  const figura = (estado?.figuras ?? []).find((f) => f && f.id === turno.actor);
+  const origen = parseCasilla(figura?.pos);
+  if (!origen) return vistas;
+  let alcance;
+  try { alcance = motor.casillasAlcanzables(estado, turno.actor)?.casillas ?? []; } catch (_) { return vistas; }
+  if (!alcance.some((c) => c?.atraviesa_pared === true)) return vistas;
+  for (let r = Math.max(1, origen.r - restante); r <= Math.min(filas, origen.r + restante); r++) {
+    for (let c = Math.max(1, origen.c - restante); c <= Math.min(columnas, origen.c + restante); c++) {
+      if (Math.abs(c - origen.c) + Math.abs(r - origen.r) <= restante) vistas.add(nombreCasilla(c, r));
+    }
+  }
+  return vistas;
+}
+
+/**
  * Genera el modelo completo del mapa a partir del motor y del estado de la partida.
  * Función pura: solo lee, no modifica nada.
  * @param {object} motor - Módulo del motor (03_MOTOR/index.js).
@@ -79,6 +104,12 @@ export function modeloMapa(motor, estado, opciones = {}) {
 
   // 1. Casillas reveladas: las calcula el motor (A7-1: `casillasReveladas` ya está en motor@1)
   const reveladasSet = new Set(typeof motor?.casillasReveladas === 'function' ? motor.casillasReveladas(estado) : []);
+
+  // 09/12/2026: con «A través de la Roca» activo se ve lo que hay bajo la niebla en todo el alcance
+  // de la tirada, en 360 grados (roca, muebles, figuras), para elegir adónde ir. Solo para dibujar: el motor no cambia.
+  const vistasAtravesar = casillasVistasPorAtravesar(motor, estado, columnas, filas);
+  for (const pos of vistasAtravesar) reveladasSet.add(pos);
+  const enVistas = (pieza) => vistasAtravesar.size > 0 && casillasDePieza(pieza).some((pos) => vistasAtravesar.has(pos));
 
   // 2. Casillas roca
   const rocaSet = new Set();
@@ -286,7 +317,7 @@ export function modeloMapa(motor, estado, opciones = {}) {
 
   // 6. Figuras (solo vivo !== false, pos no nula y no oculto)
   const figuras = (estado?.figuras ?? [])
-    .filter((f) => f && f.vivo !== false && f.pos != null && f.oculto !== true)
+    .filter((f) => f && f.vivo !== false && f.pos != null && (f.oculto !== true || enVistas(f)))
     .map((f) => {
       const entrada = f.ref ? buscarEntradaCatalogo(catalogo, f.ref) : null;
       const nombre = entrada?.nombre ?? f.nombre ?? f.ref ?? f.id;
@@ -313,7 +344,7 @@ export function modeloMapa(motor, estado, opciones = {}) {
 
   // 7. Muebles (solo revelado)
   const muebles = (estado?.tablero?.muebles ?? [])
-    .filter((m) => Boolean(m?.revelado))
+    .filter((m) => Boolean(m?.revelado) || enVistas(m))
     .map((m) => {
       const entrada = m.ref ? buscarEntradaCatalogo(catalogo, m.ref) : null;
       const nombre = entrada?.nombre ?? m.nombre ?? m.ref ?? m.id;
@@ -349,7 +380,7 @@ export function modeloMapa(motor, estado, opciones = {}) {
     .map((cb) => {
       const entrada = cb.ref ? buscarEntradaCatalogo(catalogo, cb.ref) : null;
       // sin id internos visibles: el bloque que cae de una trampa se llama `cb_<id de la trampa>`
-      const nombre = entrada?.nombre ?? cb.nombre ?? cb.ref ?? (String(cb.id ?? '').startsWith('cb_') ? 'Bloque caído' : (cb.id ?? 'Bloque'));
+      const nombre = entrada?.nombre ?? cb.nombre ?? (String(cb.id ?? '').startsWith('cb_') ? 'Bloque caído' : 'Paso bloqueado'); // nunca el id interno
       const miniatura = cb.miniatura ?? entrada?.miniatura ?? null;
       const miniatura_estado = cb.miniatura_estado ?? entrada?.miniatura_estado ?? null;
       return {

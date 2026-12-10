@@ -1,174 +1,169 @@
 {
-    "formato":  "deshero_libro_original_mision",
-    "version":  1,
-    "orden":  11,
-    "ficha":  "tormento_11",
-    "historia_id":  "tormento_m11_la_torre_del_agua",
-    "titulo":  "La Torre del Agua",
-    "lugar":  "Torres de los Elementos",
-    "rol":  "desarrollo",
-    "tipo_objetivo":  "hallazgo",
-    "objetivo":  {
-                     "descripcion":  "Hallad aire, recuperad el Elixir de Vida y alcanzad la salida hacia la Torre del Aire.",
-                     "donde":  "M9"
-                 },
-    "jefe":  null,
-    "pnj":  [
-
-            ],
-    "inicio":  {
-                   "modo":  "entrada",
-                   "at":  "B1",
-                   "borde":  "N"
-               },
-    "salida":  null,
-    "transporte":  {
-                       "pieza":  "banco_alquimista",
-                       "at":  "R4",
-                       "cantidad":  1,
-                       "dados_movimiento":  2,
-                       "nombre":  "el Elixir de Vida"
-                   },
-    "cambios_mapa":  [
-
-                     ],
-    "recompensa":  {
-                       "oro":  0,
-                       "objetos":  [
-
-                                   ],
-                       "arrastra":  [
-
-                                    ]
-                   },
-    "monstruo_errante":  "abominacion",
-    "dificultad":  "dificil",
-    "texto":  {
-                  "historia":  "Tras el umbral azul, toda la torre yace bajo el agua.",
-                  "pergamino":  "Encontrad una fuente de aire antes del séptimo turno y recuperad el artefacto acuático.",
-                  "notas":  {
-                                "E":  "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
-                                "B":  "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
-                                "C":  "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
-                                "A":  "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
-                            },
-                  "reglas_especiales":  "Las corrientes alteran el movimiento; los orbes sostienen la respiración.",
-                  "cierre":  "El Elixir de Vida permite seguir hacia la torre blanca."
-              },
-    "resumen":  "Contrarreloj submarina con corrientes.",
-    "pendientes":  [
-                       "La cuenta individual de siete turnos, el reparto de orbes y los costes de corriente no están modelados por efectos; se llevan en la mesa."
-                   ],
-    "fuente":  {
-                   "pdf":  "El Tormento de la Reina de los Espíritus",
-                   "paginas":  "Página 14"
-               },
-    "imagenes":  {
-                     "entrada":  "escena.tormento.m11",
-                     "jefe":  null,
-                     "victoria":  null,
-                     "derrota":  null
-                 },
-    "momentos":  [
-                     {
-                         "id":  "m11_aliento",
-                         "cuando":  {
-                                        "tipo":  "inicio"
-                                    },
-                         "repite":  false,
-                         "titulo":  "Siete turnos de aire",
-                         "texto":  "La torre está inundada. Vuestros pulmones ya cuentan el tiempo.",
-                         "mesa":  "Cada héroe anota sus turnos. Quien complete siete sin obtener un orbe muere.",
-                         "imagen":  "escena.tormento.m11",
-                         "efectos":  [
-
-                                     ]
-                     },
-                     {
-                         "id":  "m11_orbes",
-                         "cuando":  {
-                                        "tipo":  "buscar_tesoro_en",
-                                        "casillas":  [
-                                                         "G8"
-                                                     ]
-                                    },
-                         "repite":  false,
-                         "titulo":  "Cuatro orbes azules",
-                         "texto":  "La luz de los orbes devuelve el aliento al grupo.",
-                         "mesa":  "Hay cuatro orbes. Un héroe adyacente al cofre puede tomar varios y entregarlos a otro héroe adyacente. Pierden su magia al final.",
-                         "imagen":  "escena.tormento.orbes_agua",
-                         "efectos":  [
-                                         {
-                                             "tipo":  "tesoro",
-                                             "oro":  0,
-                                             "repartir":  false,
-                                             "objetos":  [
-                                                             "orbes_azules_brillantes"
-                                                         ]
-                                         }
-                                     ]
-                     },
-                     {
-                         "id":  "m11_corriente_lenta",
-                         "cuando":  {
-                                        "tipo":  "llegar",
-                                        "casillas":  [
-                                                         "H7",
-                                                         "T12"
-                                                     ]
-                                    },
-                         "repite":  false,
-                         "titulo":  "Corriente contraria",
-                         "texto":  "El agua tira de vosotros como una mano gigantesca.",
-                         "mesa":  "Cada casilla de estas áreas cuesta 2 puntos de movimiento; los monstruos no se ven afectados.",
-                         "imagen":  "escena.tormento.m11",
-                         "efectos":  [
-
-                                     ]
-                     },
-                     {
-                         "id":  "m11_corriente_favor",
-                         "cuando":  {
-                                        "tipo":  "llegar",
-                                        "casillas":  [
-                                                         "W7",
-                                                         "J11",
-                                                         "T16"
-                                                     ]
-                                    },
-                         "repite":  false,
-                         "titulo":  "Corriente favorable",
-                         "texto":  "El agua os impulsa por la estancia.",
-                         "mesa":  "La primera vez que cada héroe entra en cada área C, puede mover 2 casillas adicionales.",
-                         "imagen":  "escena.tormento.m11",
-                         "efectos":  [
-
-                                     ]
-                     },
-                     {
-                         "id":  "m11_elixir",
-                         "cuando":  {
-                                        "tipo":  "buscar_tesoro_en",
-                                        "casillas":  [
-                                                         "T3",
-                                                         "N13"
-                                                     ]
-                                    },
-                         "repite":  false,
-                         "titulo":  "Elixir de Vida",
-                         "texto":  "El artefacto acuático ilumina una placa: las cuatro reliquias abrirán la aguja final.",
-                         "mesa":  null,
-                         "imagen":  "escena.general.tesoro",
-                         "efectos":  [
-                                         {
-                                             "tipo":  "tesoro",
-                                             "oro":  200,
-                                             "repartir":  false,
-                                             "objetos":  [
-                                                             "elixir_vida"
-                                                         ]
-                                         }
-                                     ]
-                     }
-                 ]
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 11,
+  "ficha": "tormento_11",
+  "historia_id": "tormento_m11_la_torre_del_agua",
+  "titulo": "La Torre del Agua",
+  "lugar": "Torres de los Elementos",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Hallad aire, recuperad el Elixir de Vida y alcanzad la salida hacia la Torre del Aire.",
+    "donde": "M9"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "B1",
+    "borde": "N"
+  },
+  "salida": null,
+  "transporte": {
+    "pieza": "banco_alquimista",
+    "at": "R4",
+    "cantidad": 1,
+    "dados_movimiento": 2,
+    "nombre": "el Elixir de Vida"
+  },
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "abominacion",
+  "dificultad": "dificil",
+  "texto": {
+    "historia": "Tras el umbral azul, toda la torre yace bajo el agua.",
+    "pergamino": "Encontrad una fuente de aire antes del séptimo turno y recuperad el artefacto acuático.",
+    "notas": {
+      "E": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "B": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "C": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala.",
+      "A": "Al alcanzar esta zona, aplicad la regla especial descrita para la sala."
+    },
+    "reglas_especiales": "Las corrientes alteran el movimiento; los orbes sostienen la respiración.",
+    "cierre": "El Elixir de Vida permite seguir hacia la torre blanca."
+  },
+  "resumen": "Contrarreloj submarina con corrientes.",
+  "pendientes": [
+    "La cuenta individual de siete turnos, el reparto de orbes y los costes de corriente no están modelados por efectos; se llevan en la mesa."
+  ],
+  "fuente": {
+    "pdf": "El Tormento de la Reina de los Espíritus",
+    "paginas": "Página 14"
+  },
+  "imagenes": {
+    "entrada": "escena.tormento.m11",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "momentos": [
+    {
+      "id": "m11_aliento",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Siete turnos de aire",
+      "texto": "La torre está inundada. Vuestros pulmones ya cuentan el tiempo.",
+      "mesa": "Cada héroe anota sus turnos. Quien complete siete sin obtener un orbe muere.",
+      "imagen": "escena.tormento.m11",
+      "efectos": []
+    },
+    {
+      "id": "m11_orbes",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "G8"
+        ]
+      },
+      "repite": false,
+      "titulo": "Cuatro orbes azules",
+      "texto": "La luz de los orbes devuelve el aliento al grupo.",
+      "mesa": "Hay cuatro orbes. Un héroe adyacente al cofre puede tomar varios y entregarlos a otro héroe adyacente. Pierden su magia al final.",
+      "imagen": "escena.tormento.orbes_agua",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "orbes_azules_brillantes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11_corriente_lenta",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "H7",
+          "T12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Corriente contraria",
+      "texto": "El agua tira de vosotros como una mano gigantesca.",
+      "mesa": "Cada casilla de estas áreas cuesta 2 puntos de movimiento; los monstruos no se ven afectados.",
+      "imagen": "escena.tormento.m11",
+      "efectos": []
+    },
+    {
+      "id": "m11_corriente_favor",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "W7",
+          "J11",
+          "T16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Corriente favorable",
+      "texto": "El agua os impulsa por la estancia.",
+      "mesa": "La primera vez que cada héroe entra en cada área C, puede mover 2 casillas adicionales.",
+      "imagen": "escena.tormento.m11",
+      "efectos": []
+    },
+    {
+      "id": "m11_elixir",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T3",
+          "N13"
+        ]
+      },
+      "repite": false,
+      "titulo": "Elixir de Vida",
+      "texto": "El artefacto acuático ilumina una placa: las cuatro reliquias abrirán la aguja final.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 200,
+          "repartir": false,
+          "objetos": [
+            "elixir_vida"
+          ]
+        }
+      ]
+    }
+  ],
+  "fondos": {
+    "sala": [
+      "escena.tormento.suelo_sala_a",
+      "escena.tormento.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.tormento.suelo_pasillo"
+    ]
+  }
 }

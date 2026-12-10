@@ -26,7 +26,8 @@ export function perfilTrampa(entrada) {
     ficha: entrada?.ficha_fisica === true,
     bloquea: /bloquead/i.test(String(entrada?.queda_en_tablero ?? '')),
     // «Nada: la trampa desaparece para siempre»: se elimina del estado al activarse (lanza); las demás sin ficha (cofre, terrenos…) se quedan marcadas como activadas
-    desaparece: /desaparece/i.test(String(entrada?.queda_en_tablero ?? '')),
+    // C1: también las de un solo uso («se agota», la estalactita): cae sobre el primero y la casilla queda libre.
+    desaparece: /desaparece|se agota/i.test(String(entrada?.queda_en_tablero ?? '')),
     desactivable: /^s[ií]/i.test(String(entrada?.desactivable ?? '')),
     saltable,
     efectoEnTexto: pcFijo === 0 && dados === 0,

@@ -147,6 +147,7 @@
     "fichas_calavera": {"type": "integer", "minimum": 0},
     "posesiones": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_catalogo"}},
     "comportamiento": {"type": "string", "minLength": 1, "description": "Modo de comportamiento del aliado (acompana, protege, encerrado...)"},
+    "no_objetivo": {"type": "boolean", "description": "Los monstruos no lo eligen como blanco (lo quieren vivo)"},
     "hallazgos": {"type": "object", "required": ["oro", "objetos"], "properties": {"oro": {"type": "integer", "minimum": 0}, "objetos": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_catalogo"}}}, "additionalProperties": false}
    },
    "additionalProperties": false

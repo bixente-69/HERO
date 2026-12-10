@@ -159,6 +159,7 @@ function figurasDeAliados(paquete) {
       oculto: true,
       comportamiento: modo,
     };
+    if (pnj.no_objetivo === true) figura.no_objetivo = true;
 
     const poner = (clave, valor) => {
       if (valor !== undefined && valor !== null) figura[clave] = clonar(valor);
@@ -316,7 +317,8 @@ export function nuevaPartida({ paquete, personajes, ajustes, semilla, aFiguraIni
     objetos_suelo: [],
     reveladas: { habitaciones: [], casillas: [] },
   };
-  if (quest.stairs) {
+  // C1: una ficha sin escalera puede traer `stairs: []`, que no es una escalera.
+  if (typeof quest.stairs?.at === 'string') {
     tablero.escalera = {
       pos: quest.stairs.at,
       w: quest.stairs.w ?? 2,

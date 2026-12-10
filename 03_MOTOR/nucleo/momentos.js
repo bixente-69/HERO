@@ -246,7 +246,10 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
   }
   if (efecto.tipo === 'teletransporte') {
     const f = ctx.estado.figuras?.find((x) => x.id === disparador);
-    const destino = f ? casillasLibresCercanas(ctx.estado, efecto.a)[0] : null;
+    // C1: quien llega y encuentra el sitio ocupado no debe aparecer encima de una trampa sin activarla.
+    const libres = f ? casillasLibresCercanas(ctx.estado, efecto.a) : [];
+    const armadas = new Set((ctx.estado.tablero?.trampas ?? []).filter((t) => t?.desactivada !== true && t?.activada !== true).map((t) => t.pos));
+    const destino = libres.find((c) => !armadas.has(c)) ?? libres[0] ?? null;
     if (!f || !destino) return [];
     const desde = f.pos; f.pos = destino;
     // C1: solo se corta el movimiento si el turno sigue siendo de quien viaja. Si una trampa de la casilla (trampillas) ya le ha

@@ -1,0 +1,753 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_01",
+ "titulo": "El Paso de Xanon",
+ "orden": 1,
+ "de": 10,
+ "campana_id": "horror",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8001,
+  "jefe": "ballestero_malvado",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 01",
+   "enemigos": [
+    "abominacion",
+    "ballestero_malvado",
+    "esqueleto",
+    "goblin",
+    "gremlin_de_hielo",
+    "momia",
+    "orco",
+    "oso_polar_de_guerra",
+    "yeti",
+    "zombi"
+   ],
+   "jefes": [
+    "ballestero_malvado"
+   ],
+   "pnj": [],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "tumba"
+   ],
+   "trampas": [
+    "foso",
+    "lanza",
+    "trampa_estalactita",
+    "trampa_hacha_oscilante"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 8,
+    "max": 8
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 2
+    },
+    {
+     "id": "ballestero_malvado",
+     "cantidad": 1
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 1
+    },
+    {
+     "id": "goblin",
+     "cantidad": 3
+    },
+    {
+     "id": "gremlin_de_hielo",
+     "cantidad": 2
+    },
+    {
+     "id": "momia",
+     "cantidad": 1
+    },
+    {
+     "id": "orco",
+     "cantidad": 3
+    },
+    {
+     "id": "oso_polar_de_guerra",
+     "cantidad": 1
+    },
+    {
+     "id": "yeti",
+     "cantidad": 1
+    },
+    {
+     "id": "zombi",
+     "cantidad": 1
+    }
+   ],
+   "muebles": [
+    "banco_alquimista",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "esqueleto"
+  }
+ },
+ "quest": {
+  "id": "mision_01",
+  "title": "El Paso de Xanon",
+  "rock": [
+   "R2:Y5",
+   "P7:Q7",
+   "K8:Q10",
+   "K11:Y12",
+   "P13:Y13",
+   "O14:Y18",
+   "C19:K19"
+  ],
+  "doors": [
+   {
+    "at": "R6",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "F3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "C5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "D10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H11",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "I14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "B16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F18",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "A10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R1",
+    "edge": "N",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "biblioteca",
+    "at": "F2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "estante_armas",
+    "at": "O2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "mesa",
+    "at": "G6",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "tumba",
+    "at": "X6",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "B12"
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "B17",
+    "w": 3,
+    "h": 2
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_estalactita",
+    "at": "U1"
+   },
+   {
+    "kind": "foso",
+    "at": "D3"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "H3"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "H4"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "T7"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "S8"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "U8"
+   },
+   {
+    "kind": "lanza",
+    "at": "I14"
+   }
+  ],
+  "blocked": [
+   "O1",
+   "O7",
+   "B10",
+   "R10",
+   "L13",
+   "O13",
+   "B19",
+   "L19"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "V1"
+   },
+   {
+    "kind": "momia",
+    "at": "C3"
+   },
+   {
+    "kind": "yeti",
+    "at": "K3"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "P4"
+   },
+   {
+    "kind": "orco",
+    "at": "C6"
+   },
+   {
+    "kind": "orco",
+    "at": "D6"
+   },
+   {
+    "kind": "abominacion",
+    "at": "W7"
+   },
+   {
+    "kind": "goblin",
+    "at": "E12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "H12"
+   },
+   {
+    "kind": "zombi",
+    "at": "I12"
+   },
+   {
+    "kind": "goblin",
+    "at": "E14"
+   },
+   {
+    "kind": "goblin",
+    "at": "C15"
+   },
+   {
+    "kind": "orco",
+    "at": "C16"
+   },
+   {
+    "kind": "abominacion",
+    "at": "H16"
+   },
+   {
+    "kind": "ballestero_malvado",
+    "at": "L18"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "Z18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "D",
+    "at": "P3"
+   },
+   {
+    "letter": "C",
+    "at": "W9"
+   },
+   {
+    "letter": "A",
+    "at": "K16"
+   },
+   {
+    "letter": "B",
+    "at": "K17"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Cruza la fortaleza del Paso de Xanon desde la puerta de hierro hasta la salida de madera que abre el camino hacia la Montaña de Hielo.",
+   "donde": "R1"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A10",
+   "borde": "W"
+  },
+  "zonas": [
+   {
+    "letra": "D",
+    "at": "P3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Quien registre este aposento halla colgada del armero una espada larga."
+    },
+    "sala": "S4"
+   },
+   {
+    "letra": "C",
+    "at": "W9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Si la guerrera busca tesoros en esta sala, recoge un escudo depositado sobre la tumba."
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "A",
+    "at": "K16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Si la guerrera registra esta estancia en busca de tesoros, halla 75 monedas de oro guardadas en el cofre."
+    },
+    "sala": "S18"
+   },
+   {
+    "letra": "B",
+    "at": "K17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El ballestero malvado no abandona su posición y dispara una vez por turno de Zargon hasta que Brynn se acerca cuerpo a cuerpo. "
+    },
+    "sala": "S18"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 2
+   },
+   {
+    "id": "ballestero_malvado",
+    "cantidad": 1
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 1
+   },
+   {
+    "id": "goblin",
+    "cantidad": 3
+   },
+   {
+    "id": "gremlin_de_hielo",
+    "cantidad": 2
+   },
+   {
+    "id": "momia",
+    "cantidad": 1
+   },
+   {
+    "id": "orco",
+    "cantidad": 3
+   },
+   {
+    "id": "oso_polar_de_guerra",
+    "cantidad": 1
+   },
+   {
+    "id": "yeti",
+    "cantidad": 1
+   },
+   {
+    "id": "zombi",
+    "cantidad": 1
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [
+    "ballesta"
+   ],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "mision_en_solitario",
+   "heroe_obligatorio",
+   "torreta_a_distancia",
+   "no_atacar_al_objetivo"
+  ],
+  "salida": {
+   "at": "R1",
+   "borde": "N"
+  },
+  "momentos": [
+   {
+    "id": "m01_cofre_a",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "B12",
+      "C13"
+     ]
+    },
+    "repite": false,
+    "titulo": "Botín en el cofre",
+    "texto": "Al levantar la tapa herrumbrosa del arcón, Brynn descubre un puñado de monedas acuñadas que relucen bajo la luz helada.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 75,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m01_tumba_c",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "W9",
+      "X6"
+     ]
+    },
+    "repite": false,
+    "titulo": "Escudo sobre la tumba",
+    "texto": "Junto a las losas escarchadas del sepulcro reposa un sólido escudo en perfecto estado, listo para parar los golpes del enemigo.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "escudo"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m01_armero_d",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "P3",
+      "O2"
+     ]
+    },
+    "repite": false,
+    "titulo": "Acero en el armero",
+    "texto": "Entre lanzas oxidadas y restos quebrados del estante de armas, Brynn rescata una hoja larga y equilibrada que corta el aire con un silbido limpio.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "espada_larga"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m01_ballestero_avistado",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "L18",
+      "K17"
+     ]
+    },
+    "repite": false,
+    "titulo": "El vigía mercenario",
+    "texto": "Al fondo de la cámara, un ballestero acorralado tensa su arma y apunta hacia el umbral sin atreverse a abandonar su rincón.",
+    "mesa": "El ballestero permanece quieto y dispara una vez por turno de Zargon. Si Brynn lo ataca cuerpo a cuerpo, se rinde al instante.",
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m01_rendicion_ballestero",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "L18"
+    },
+    "repite": false,
+    "titulo": "¡Me rindo, guerrera!",
+    "texto": "Al sentir el acero de Brynn a un palmo de su garganta, el mercenario suelta la ballesta, suplica clemencia y desaparece corriendo por las sombras del pasillo.",
+    "mesa": "Anota una ballesta en la hoja de personaje de Brynn.",
+    "imagen": "escena.general.victoria",
+    "efectos": []
+   },
+   {
+    "id": "r_errante_j8",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "J8"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "esqueleto",
+      "cantidad": 2,
+      "en": "J8"
+     }
+    ]
+   },
+   {
+    "id": "r_errante_z10",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "Z10"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "esqueleto",
+      "cantidad": 2,
+      "en": "Z10"
+     }
+    ]
+   },
+   {
+    "id": "r_hielo",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "K14",
+      "L14",
+      "K15",
+      "L15",
+      "K16",
+      "L16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Hielo resbaladizo",
+    "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
+    "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
+    "imagen": "escena.horror.suelo_resbaladizo",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.horror.m01",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "suelos": [
+   {
+    "tipo": "resbaladizo",
+    "casillas": [
+     "K14",
+     "L14",
+     "K15",
+     "L15",
+     "K16",
+     "L16"
+    ],
+    "tras": "r_hielo",
+    "fondo": "escena.horror.suelo_resbaladizo",
+    "loseta": {
+     "clave": "loseta.horror_resbaladizo",
+     "ancho": 1,
+     "alto": 1
+    }
+   }
+  ],
+  "fondos": {
+   "sala": [
+    "escena.horror.suelo_sala_a",
+    "escena.horror.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.horror.suelo_pasillo"
+   ]
+  },
+  "adaptacion": {
+   "pensada_para": 1,
+   "factor": 0.34,
+   "oro_fijo": true
+  },
+  "jefe": {
+   "id": "ballestero_malvado",
+   "figura": "ballestero_malvado",
+   "at": "L18",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 6,
+    "ataque": 3,
+    "defensa": 3,
+    "cuerpo": 2,
+    "mente": 2,
+    "verificado": true,
+    "fuente": "Carta de monstruo «El Ballestero» (08.2 - El Horror Congelado - Cartas.pdf (hoja 7), PDF solo imagen), transcrita por agy y contrastada a ojo con la carta (24/10/2026); El Horror Congelado, p. 8 del PDF; coincide con las tablas de la p. 19 del libro de misiones (08.1)"
+   }
+  },
+  "monstruo_errante": {
+   "id": "esqueleto"
+  }
+ },
+ "texto": {
+  "historia": "Los ancianos han puesto a prueba el valor de Brynn con una incursión en solitario. Los siervos del Horror Congelado han tomado el bastión que guarda el Paso de Xanon, cerrando la única ruta hacia las cumbres heladas. La guerrera debe abrirse camino entre muertos vivientes, bestias del frío y un mercenario apostado para franquear el desfiladero.",
+  "pergamino": "Afronta con firmeza este primer desafío en solitario, valiente guerrera. Las huestes del enemigo han sellado la fortaleza que domina el Paso de Xanon, la única vía practicable a través de la Cordillera Ciberiana rumbo a la Montaña de Hielo. Tu único acceso es la pesada puerta de hierro. Ábrete paso por sus corredores helados hasta localizar la salida de madera que conduce al otro lado del desfiladero.",
+  "notas": {
+   "A": "Si la guerrera registra esta estancia en busca de tesoros, halla 75 monedas de oro guardadas en el cofre.",
+   "B": "El ballestero malvado no abandona su posición y dispara una vez por turno de Zargon hasta que Brynn se acerca cuerpo a cuerpo. Al recibir un ataque cuerpo a cuerpo, se rinde de inmediato, entrega su ballesta para salvar la vida y escapa.",
+   "C": "Si la guerrera busca tesoros en esta sala, recoge un escudo depositado sobre la tumba.",
+   "D": "Quien registre este aposento halla colgada del armero una espada larga."
+  },
+  "reglas_especiales": "Misión en solitario para Brynn (si juegan más héroes, la app ajustará los enemigos; no pueden contratarse mercenarios). En esta aventura el monstruo errante aparece en pareja de dos esqueletos. Si un yeti hiere a Brynn, la atrapa en un abrazo que causa 2 puntos corporales al inicio de cada turno de Zargon hasta derrotarlo. El oso polar realiza dos ataques por turno con una sola defensa.",
+  "cierre": "Tras dejar atrás los muros oscuros del Paso de Xanon por la puerta de madera, Brynn contempla las laderas nevadas que descienden hacia la Montaña de Hielo. La primera prueba ha quedado superada."
+ },
+ "avisos": [
+  "Monstruo errante del libro: 2 esqueletos por aparición (el motor usa el tipo base esqueleto; ajustar en mesa si se desea el par al robar carta de tesoro).",
+  "Rendición del ballestero de la nota B: en la mesa física capitula al primer ataque cuerpo a cuerpo sin necesidad de agotar sus puntos corporales.",
+  "Abrazo del yeti, doble ataque del oso polar de guerra y hurto del gremlin de hielo si aparecen en el mapa: se aplican en mesa.",
+  "miniaturas pendientes (sin fichero): ballestero_malvado"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "horror_m01_el_paso_de_xanon",
+  "resumen": "Primera incursión en solitario de Brynn para cruzar la fortaleza del Paso de Xanon, hacerse con equipo valioso, aceptar la rendición de un ballestero y alcanzar la puerta de salida.",
+  "fuente": {
+   "pdf": "08.1 - El Horror Congelado - Libro de Misiones.pdf",
+   "paginas": "8"
+  }
+ }
+}

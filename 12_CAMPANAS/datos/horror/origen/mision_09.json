@@ -1,0 +1,1347 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_09",
+ "titulo": "El Corazón de Hielo: las catacumbas",
+ "orden": 9,
+ "de": 10,
+ "campana_id": "horror",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "muy_dificil",
+  "tema": "mixto",
+  "semilla": 8009,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 09",
+   "enemigos": [
+    "abominacion",
+    "alabardera_tenebrosa",
+    "ballestero_tenebroso",
+    "espadachin_tenebroso",
+    "esqueleto",
+    "gargola",
+    "goblin",
+    "gremlin_de_hielo",
+    "guerrero_terror",
+    "momia",
+    "orco",
+    "oso_polar_de_guerra",
+    "yeti",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura"
+   ],
+   "trampas": [
+    "foso",
+    "lanza",
+    "trampa_estalactita",
+    "trampa_hacha_oscilante"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 12,
+    "max": 12
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 6
+    },
+    {
+     "id": "alabardera_tenebrosa",
+     "cantidad": 2
+    },
+    {
+     "id": "ballestero_tenebroso",
+     "cantidad": 2
+    },
+    {
+     "id": "espadachin_tenebroso",
+     "cantidad": 3
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 7
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "goblin",
+     "cantidad": 8
+    },
+    {
+     "id": "gremlin_de_hielo",
+     "cantidad": 3
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 8
+    },
+    {
+     "id": "momia",
+     "cantidad": 4
+    },
+    {
+     "id": "orco",
+     "cantidad": 16
+    },
+    {
+     "id": "oso_polar_de_guerra",
+     "cantidad": 3
+    },
+    {
+     "id": "yeti",
+     "cantidad": 4
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "biblioteca",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "oso_polar_de_guerra"
+  }
+ },
+ "quest": {
+  "id": "mision_09",
+  "title": "El Corazón de Hielo: las catacumbas",
+  "rock": [
+   "R6:U9",
+   "F14:L18"
+  ],
+  "doors": [
+   {
+    "at": "J5",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "F13",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "T15",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "T2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Y6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "B7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "P7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Q14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V17",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "E19",
+    "edge": "N",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "H8",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "estante_armas",
+    "at": "B2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "mesa",
+    "at": "H2",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "W2",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "biblioteca",
+    "at": "K9",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "potro_tortura",
+    "at": "B11",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "alacena",
+    "at": "R11",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "mesa",
+    "at": "O17",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "cofre",
+    "at": "S18"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "W4"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "W5"
+   },
+   {
+    "kind": "foso",
+    "at": "C6"
+   },
+   {
+    "kind": "lanza",
+    "at": "G6"
+   },
+   {
+    "kind": "foso",
+    "at": "C7"
+   },
+   {
+    "kind": "foso",
+    "at": "C8"
+   },
+   {
+    "kind": "lanza",
+    "at": "W8"
+   },
+   {
+    "kind": "lanza",
+    "at": "W9"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "U12"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "T13"
+   },
+   {
+    "kind": "foso",
+    "at": "S14"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "U14"
+   }
+  ],
+  "blocked": [
+   "A9"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "momia",
+    "at": "F2"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G2"
+   },
+   {
+    "kind": "orco",
+    "at": "J2"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "R2"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "U2"
+   },
+   {
+    "kind": "yeti",
+    "at": "C3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G3"
+   },
+   {
+    "kind": "orco",
+    "at": "J3"
+   },
+   {
+    "kind": "espadachin_tenebroso",
+    "at": "P3"
+   },
+   {
+    "kind": "goblin",
+    "at": "R3"
+   },
+   {
+    "kind": "zombi",
+    "at": "S3"
+   },
+   {
+    "kind": "zombi",
+    "at": "T3"
+   },
+   {
+    "kind": "goblin",
+    "at": "U3"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "C4"
+   },
+   {
+    "kind": "momia",
+    "at": "F4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G4"
+   },
+   {
+    "kind": "orco",
+    "at": "J4"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "K4"
+   },
+   {
+    "kind": "yeti",
+    "at": "O4"
+   },
+   {
+    "kind": "alabardera_tenebrosa",
+    "at": "Q4"
+   },
+   {
+    "kind": "momia",
+    "at": "S4"
+   },
+   {
+    "kind": "momia",
+    "at": "T4"
+   },
+   {
+    "kind": "orco",
+    "at": "D6"
+   },
+   {
+    "kind": "abominacion",
+    "at": "E6"
+   },
+   {
+    "kind": "abominacion",
+    "at": "W6"
+   },
+   {
+    "kind": "orco",
+    "at": "D7"
+   },
+   {
+    "kind": "abominacion",
+    "at": "X7"
+   },
+   {
+    "kind": "abominacion",
+    "at": "Y7"
+   },
+   {
+    "kind": "orco",
+    "at": "D8"
+   },
+   {
+    "kind": "abominacion",
+    "at": "E8"
+   },
+   {
+    "kind": "orco",
+    "at": "M8"
+   },
+   {
+    "kind": "orco",
+    "at": "N8"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "L9"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Y9"
+   },
+   {
+    "kind": "gargola",
+    "at": "L10"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "L11"
+   },
+   {
+    "kind": "orco",
+    "at": "M12"
+   },
+   {
+    "kind": "orco",
+    "at": "N12"
+   },
+   {
+    "kind": "espadachin_tenebroso",
+    "at": "R12"
+   },
+   {
+    "kind": "alabardera_tenebrosa",
+    "at": "S12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "V12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "W12"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "B13"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "C13"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "D13"
+   },
+   {
+    "kind": "espadachin_tenebroso",
+    "at": "R13"
+   },
+   {
+    "kind": "abominacion",
+    "at": "W13"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "V14"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "W14"
+   },
+   {
+    "kind": "ballestero_tenebroso",
+    "at": "D15"
+   },
+   {
+    "kind": "ballestero_tenebroso",
+    "at": "E15"
+   },
+   {
+    "kind": "yeti",
+    "at": "S15"
+   },
+   {
+    "kind": "yeti",
+    "at": "U15"
+   },
+   {
+    "kind": "goblin",
+    "at": "V15"
+   },
+   {
+    "kind": "goblin",
+    "at": "W15"
+   },
+   {
+    "kind": "goblin",
+    "at": "X15"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "S16"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "U16"
+   },
+   {
+    "kind": "goblin",
+    "at": "V16"
+   },
+   {
+    "kind": "goblin",
+    "at": "W16"
+   },
+   {
+    "kind": "goblin",
+    "at": "X16"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "T17"
+   },
+   {
+    "kind": "orco",
+    "at": "W17"
+   },
+   {
+    "kind": "orco",
+    "at": "X17"
+   },
+   {
+    "kind": "orco",
+    "at": "Y17"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "U18"
+   },
+   {
+    "kind": "orco",
+    "at": "W18"
+   },
+   {
+    "kind": "orco",
+    "at": "X18"
+   },
+   {
+    "kind": "orco",
+    "at": "Y18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "H",
+    "at": "P2"
+   },
+   {
+    "letter": "H",
+    "at": "L3"
+   },
+   {
+    "letter": "G",
+    "at": "I7"
+   },
+   {
+    "letter": "J",
+    "at": "K8"
+   },
+   {
+    "letter": "I",
+    "at": "V8"
+   },
+   {
+    "letter": "I",
+    "at": "P11"
+   },
+   {
+    "letter": "K",
+    "at": "G13"
+   },
+   {
+    "letter": "L",
+    "at": "Y13"
+   },
+   {
+    "letter": "K",
+    "at": "Q14"
+   },
+   {
+    "letter": "L",
+    "at": "Y16"
+   },
+   {
+    "letter": "M",
+    "at": "T18"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Explora las Catacumbas Heladas, recupera la Llave de Cristal del cofre oculto en el sudeste y regresa a la escalera de caracol.",
+   "donde": "S18"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "H8"
+  },
+  "zonas": [
+   {
+    "letra": "H",
+    "at": "P2",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estos dos túneles de hielo comunican entre sí las salas del sector norte."
+    },
+    "sala": "S4"
+   },
+   {
+    "letra": "H",
+    "at": "L3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estos dos túneles de hielo comunican entre sí las salas del sector norte."
+    },
+    "sala": "S3"
+   },
+   {
+    "letra": "G",
+    "at": "I7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Esta escalera de caracol comunica las catacumbas inferiores con el nivel superior. "
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "J",
+    "at": "K8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al inspeccionar por primera vez la librería de esta cámara se hallan un pergamino de hechizo y dos pociones curativas (4 puntos corporales cada una)."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "I",
+    "at": "V8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este par de túneles de hielo enlaza la cámara central con los salones orientales."
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "I",
+    "at": "P11",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este par de túneles de hielo enlaza la cámara central con los salones orientales."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "K",
+    "at": "G13",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estas dos estancias unidas conforman la cámara secreta donde los gremlins de hielo acumulan el botín sustraído a los aventureros."
+    },
+    "sala": "S13"
+   },
+   {
+    "letra": "L",
+    "at": "Y13",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estos dos túneles de hielo conectan las dos cámaras del extremo oriental."
+    },
+    "sala": "S16"
+   },
+   {
+    "letra": "K",
+    "at": "Q14",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estas dos estancias unidas conforman la cámara secreta donde los gremlins de hielo acumulan el botín sustraído a los aventureros."
+    },
+    "sala": "S19"
+   },
+   {
+    "letra": "L",
+    "at": "Y16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estos dos túneles de hielo conectan las dos cámaras del extremo oriental."
+    },
+    "sala": "S22"
+   },
+   {
+    "letra": "M",
+    "at": "T18",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El cofre esconde una aguja envenenada que inflige 2 puntos corporales si no se desactiva antes; en su interior yacen una poción curativa (4 puntos corporales) y la Llave de Cristal."
+    },
+    "sala": "S21"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 6
+   },
+   {
+    "id": "alabardera_tenebrosa",
+    "cantidad": 2
+   },
+   {
+    "id": "ballestero_tenebroso",
+    "cantidad": 2
+   },
+   {
+    "id": "espadachin_tenebroso",
+    "cantidad": 3
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 7
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "goblin",
+    "cantidad": 8
+   },
+   {
+    "id": "gremlin_de_hielo",
+    "cantidad": 3
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 8
+   },
+   {
+    "id": "momia",
+    "cantidad": 4
+   },
+   {
+    "id": "orco",
+    "cantidad": 16
+   },
+   {
+    "id": "oso_polar_de_guerra",
+    "cantidad": 3
+   },
+   {
+    "id": "yeti",
+    "cantidad": 4
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "mision_doble",
+   "mision_continua_sin_descanso",
+   "llave_y_rastrillo",
+   "monstruo_ladron",
+   "jefe_final"
+  ],
+  "momentos": [
+   {
+    "id": "m09_biblioteca_j",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "K8",
+      "K9",
+      "L10"
+     ]
+    },
+    "repite": false,
+    "titulo": "Provisiones en la librería",
+    "texto": "Tras los tomos congelados de la estantería aguardan dos frascos de poción curativa y un pergamino arcano sellado.",
+    "mesa": "Robad un pergamino de hechizo al azar del mazo de la expansión.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pergamino_hechizo_artefactos",
+       "pocion_curativa",
+       "pocion_curativa"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m09_tesoro_gremlin_k",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "G13",
+      "F12",
+      "H12"
+     ]
+    },
+    "repite": false,
+    "titulo": "El depósito de los gremlins",
+    "texto": "Dos salas unidas forman un caótico almacén donde los gremlins de hielo amontonan cofres saqueados y objetos robados a los intrusos.",
+    "mesa": "Si algún gremlin de hielo robó equipo durante la expedición, podréis recuperarlo en esta cámara tras abatir a sus guardianes.",
+    "imagen": "escena.horror.suelo_tesoro",
+    "efectos": []
+   },
+   {
+    "id": "m09_cofre_llave_m",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "T18",
+      "S18",
+      "U17"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡La Llave de Cristal!",
+    "texto": "Pese a la aguja envenenada que salta al forzar la cerradura, en el cofre relucen una poción curativa y la Llave de Cristal tallada en hielo puro.",
+    "mesa": "Anotad la Llave de Cristal y regresad todos a la escalera de caracol.",
+    "imagen": "escena.horror.llave_cristal",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 2,
+      "a": "heroe"
+     },
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "llave_cristal",
+       "pocion_curativa"
+      ]
+     },
+     {
+      "tipo": "cumplir_objetivo"
+     }
+    ]
+   },
+   {
+    "id": "r_errante_t1",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "T1"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "oso_polar_de_guerra",
+      "cantidad": 1,
+      "en": "T1"
+     }
+    ]
+   },
+   {
+    "id": "r_errante_p7",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "P7"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "oso_polar_de_guerra",
+      "cantidad": 1,
+      "en": "P7"
+     }
+    ]
+   },
+   {
+    "id": "r_errante_z19",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "Z19"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "oso_polar_de_guerra",
+      "cantidad": 1,
+      "en": "Z19"
+     }
+    ]
+   },
+   {
+    "id": "r_tunel_1",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "L2"
+     ]
+    },
+    "repite": true,
+    "titulo": "Túnel de hielo",
+    "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+    "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "imagen": "escena.horror.tunel_hielo",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "P2"
+     }
+    ]
+   },
+   {
+    "id": "r_tunel_2",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "O2"
+     ]
+    },
+    "repite": true,
+    "titulo": "Túnel de hielo",
+    "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+    "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "imagen": "escena.horror.tunel_hielo",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "K2"
+     }
+    ]
+   },
+   {
+    "id": "r_tunel_3",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "V9"
+     ]
+    },
+    "repite": true,
+    "titulo": "Túnel de hielo",
+    "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+    "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "imagen": "escena.horror.tunel_hielo",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "O12"
+     }
+    ]
+   },
+   {
+    "id": "r_tunel_4",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "P12"
+     ]
+    },
+    "repite": true,
+    "titulo": "Túnel de hielo",
+    "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+    "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "imagen": "escena.horror.tunel_hielo",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "V8"
+     }
+    ]
+   },
+   {
+    "id": "r_tunel_5",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "Y12"
+     ]
+    },
+    "repite": true,
+    "titulo": "Túnel de hielo",
+    "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+    "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "imagen": "escena.horror.tunel_hielo",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "Y16"
+     }
+    ]
+   },
+   {
+    "id": "r_tunel_6",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "Y15"
+     ]
+    },
+    "repite": true,
+    "titulo": "Túnel de hielo",
+    "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+    "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "imagen": "escena.horror.tunel_hielo",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "Y13"
+     }
+    ]
+   },
+   {
+    "id": "r_tobogan",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "B1"
+     ]
+    },
+    "repite": true,
+    "titulo": "¡Tobogán de hielo!",
+    "texto": "Los pies se te van y bajas disparado por una rampa de hielo pulido, sin nada a lo que agarrarte, hasta el final.",
+    "mesa": "Mueve la figura al final del tobogán. Su turno termina.",
+    "imagen": "escena.horror.suelo_tobogan",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 2,
+        "texto": "Te das un buen golpe al frenar: pierdes 1 punto de cuerpo.",
+        "efectos": [
+         {
+          "tipo": "dano",
+          "puntos": 1,
+          "a": "heroe"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 6,
+        "texto": "Aterrizas de pie y sin un rasguño.",
+        "efectos": []
+       }
+      ]
+     },
+     {
+      "tipo": "teletransporte",
+      "a": "I1"
+     }
+    ]
+   },
+   {
+    "id": "r_hielo",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "O5",
+      "P5",
+      "Q5",
+      "O6",
+      "P6",
+      "Q6",
+      "Q14",
+      "R14"
+     ]
+    },
+    "repite": false,
+    "titulo": "Hielo resbaladizo",
+    "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
+    "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
+    "imagen": "escena.horror.suelo_resbaladizo",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.horror.m09",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "sin_muros": [
+   "F11:I13"
+  ],
+  "suelos": [
+   {
+    "tipo": "tesoro",
+    "casillas": [
+     "F11",
+     "F12",
+     "F13",
+     "G11",
+     "G12",
+     "G13",
+     "H11",
+     "H12",
+     "H13",
+     "I11",
+     "I12",
+     "I13"
+    ],
+    "fondo": "escena.horror.suelo_tesoro",
+    "loseta": {
+     "clave": "loseta.horror_tesoro",
+     "ancho": 4,
+     "alto": 3,
+     "at": "F11"
+    }
+   },
+   {
+    "tipo": "abismo",
+    "casillas": [
+     "B15",
+     "B16",
+     "B17",
+     "B18",
+     "C15",
+     "C16",
+     "C17",
+     "C18",
+     "D15",
+     "D16",
+     "D17",
+     "D18",
+     "E15",
+     "E16",
+     "E17",
+     "E18"
+    ],
+    "fondo": "escena.horror.suelo_abismo",
+    "loseta": {
+     "clave": "loseta.horror_abismo",
+     "ancho": 4,
+     "alto": 4,
+     "at": "B15"
+    }
+   },
+   {
+    "tipo": "resbaladizo",
+    "casillas": [
+     "O5",
+     "P5",
+     "Q5",
+     "O6",
+     "P6",
+     "Q6",
+     "Q14",
+     "R14"
+    ],
+    "tras": "r_hielo",
+    "fondo": "escena.horror.suelo_resbaladizo",
+    "loseta": {
+     "clave": "loseta.horror_resbaladizo",
+     "ancho": 1,
+     "alto": 1
+    }
+   },
+   {
+    "tipo": "tobogan",
+    "casillas": [
+     "B1",
+     "C1",
+     "D1",
+     "E1",
+     "F1",
+     "G1",
+     "H1",
+     "I1"
+    ],
+    "tras": "r_tobogan",
+    "fondo": "escena.horror.suelo_tobogan",
+    "loseta": {
+     "clave": "loseta.horror_tobogan_este",
+     "ancho": 8,
+     "alto": 1,
+     "at": "B1"
+    }
+   },
+   {
+    "tipo": "tunel",
+    "casillas": [
+     "L2",
+     "O2",
+     "V9",
+     "P12",
+     "Y12",
+     "Y15"
+    ],
+    "fondo": "escena.horror.tunel_hielo",
+    "loseta": {
+     "clave": "loseta.horror_tunel",
+     "ancho": 1,
+     "alto": 1
+    }
+   }
+  ],
+  "fondos": {
+   "sala": [
+    "escena.horror.suelo_sala_a",
+    "escena.horror.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.horror.suelo_pasillo"
+   ]
+  },
+  "monstruo_errante": {
+   "id": "oso_polar_de_guerra"
+  }
+ },
+ "texto": {
+  "historia": "Con el Cetro reducido a polvo, el Horror Congelado es al fin vulnerable, pero la puerta de su Sede del Poder permanece sellada con una cerradura de hielo puro. Los héroes descienden por la escalera de caracol hacia las Catacumbas Heladas en busca de la Llave de Cristal que abre el trono.",
+  "pergamino": "Habéis quebrado el Cetro de la Majestad Glacial y el Horror Congelado ha perdido su escudo invencible. Para franquear la puerta de la Sede del Poder necesitáis primero descender a las Catacumbas Heladas y apoderaros de la Llave de Cristal. Conseguid la llave, sobrevivid a los osos de guerra y regresad a la escalera de caracol para el asalto final.",
+  "notas": {
+   "G": "Esta escalera de caracol comunica las catacumbas inferiores con el nivel superior. Tras hallar la Llave de Cristal, todo el grupo debe regresar hasta aquí.",
+   "H": "Estos dos túneles de hielo comunican entre sí las salas del sector norte.",
+   "I": "Este par de túneles de hielo enlaza la cámara central con los salones orientales.",
+   "J": "Al inspeccionar por primera vez la librería de esta cámara se hallan un pergamino de hechizo y dos pociones curativas (4 puntos corporales cada una).",
+   "K": "Estas dos estancias unidas conforman la cámara secreta donde los gremlins de hielo acumulan el botín sustraído a los aventureros.",
+   "L": "Estos dos túneles de hielo conectan las dos cámaras del extremo oriental.",
+   "M": "El cofre esconde una aguja envenenada que inflige 2 puntos corporales si no se desactiva antes; en su interior yacen una poción curativa (4 puntos corporales) y la Llave de Cristal."
+  },
+  "reglas_especiales": "Primera parte de la gran misión final: lo que perdáis aquí no se recupera antes de la segunda. Si pisáis donde se esconden, salen osos polares de guerra, que atacan dos veces seguidas. Los túneles te sacan por su otra boca y terminan tu turno.",
+  "cierre": "Con la Llave de Cristal destellando en sus manos, los cuatro héroes suben de nuevo por la escalera de caracol. Nada los separa ya de la puerta sellada tras la cual aguarda el Horror Congelado."
+ },
+ "avisos": [
+  "Misión doble continua en el libro: los puntos corporales y mentales perdidos no se restauran al pasar a la misión 10 si se sigue la regla estricta en mesa.",
+  "La aguja envenenada del cofre M aplica 2 puntos de daño al buscar tesoro al no figurar como trampa previa en la ficha.",
+  "Reglas en mesa física: doble ataque del oso polar de guerra, robo de objetos por los gremlins de hielo (recuperables en la sala K), coste doble del río helado y teletransporte de monstruos por túneles."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "horror_m09_el_corazon_de_hielo",
+  "resumen": "Descenso a las Catacumbas Heladas en busca de la Llave de Cristal entre osos de guerra polar, tres pares de túneles de hielo y la guarida del botín de los gremlins.",
+  "fuente": {
+   "pdf": "08.1 - El Horror Congelado - Libro de Misiones.pdf",
+   "paginas": "16-17"
+  }
+ }
+}

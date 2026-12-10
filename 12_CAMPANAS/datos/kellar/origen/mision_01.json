@@ -660,6 +660,33 @@
    "victoria": null,
    "derrota": null
   },
+  "suelos": [
+   {
+    "tipo": "escalones",
+    "casillas": [
+     "T19",
+     "U19",
+     "V19",
+     "W19",
+     "X19"
+    ],
+    "loseta": {
+     "clave": "loseta.kellar_escalon_largo",
+     "ancho": 5,
+     "alto": 1,
+     "at": "T19"
+    }
+   }
+  ],
+  "fondos": {
+   "sala": [
+    "escena.kellar.suelo_sala_a",
+    "escena.kellar.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.kellar.suelo_pasillo"
+   ]
+  },
   "monstruo_errante": {
    "id": "orco"
   }

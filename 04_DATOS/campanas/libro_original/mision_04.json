@@ -2003,7 +2003,14 @@
    },
    {
     "id": "gulthor",
-    "cantidad": 1
+    "cantidad": 1,
+    "stats": {
+     "movimiento": 7,
+     "ataque": 4,
+     "defensa": 4,
+     "cuerpo": 3,
+     "mente": 3
+    }
    },
    {
     "id": "orco",
@@ -2099,6 +2106,15 @@
    "jefe": "escena.original.gulthor",
    "victoria": null,
    "derrota": null
+  },
+  "fondos": {
+   "sala": [
+    "escena.libro_original.suelo_sala_a",
+    "escena.libro_original.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.libro_original.suelo_pasillo"
+   ]
   },
   "jefe": {
    "id": "gulthor",

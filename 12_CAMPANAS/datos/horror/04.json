@@ -52,7 +52,7 @@
       "D": "Este cofre oculta una trampa explosiva: si se registra sin desactivarla antes, todos los héroes presentes en la sala pierden 2 puntos corporales. Guarda 600 monedas de oro.",
       "E": "La cornisa que rodea el abismo es extremadamente resbaladiza. Quien cruce o permanezca en esta estancia corre el riesgo de resbalar y caer al vacío."
     },
-    "reglas_especiales": "Desde esta misión pueden contratarse mercenarios antes de entrar. Monstruo errante del libro: 2 abominaciones. En la cornisa de hielo (nota E), cada héroe que acabe su turno allí tira 1 dado rojo (con 1 sufre 1 daño; en mesa física, un doble escudo negro supone caída mortal). El río helado cuesta doble movimiento y tira 1 dado de combate al entrar (escudo blanco = 1 daño).",
+    "reglas_especiales": "Desde esta misión podéis contratar mercenarios antes de entrar. Si pisáis donde se esconden, salen 2 abominaciones. Cornisa de hielo: si terminas el turno en ella, puedes resbalar y perder 1 punto de cuerpo. Río helado: cada casilla cuenta como 2 y el frío puede quitarte 1 punto de cuerpo.",
     "cierre": "Superadas las cornisas y las emboscadas de las cámaras exteriores, el grupo empuja la puerta de madera. Más allá desciende el aire glacial de las galerías profundas."
   },
   "resumen": "Primera incursión grupal de los cuatro héroes en las cámaras exteriores de la Montaña de Hielo, enfrentando abominaciones, un gremlin traicionero, un cofre explosivo y una cornisa mortal.",
@@ -106,7 +106,7 @@
       "titulo": "El cautivo tras los barrotes",
       "texto": "En el centro de la celda, un gremlin de hielo agita los barrotes de una jaula y jura ayudar a los héroes contra su cruel señor si le devuelven la libertad.",
       "mesa": "El gremlin no pelea. Si un héroe se pone junto a la jaula y decide abrirla, el gremlin sale, le quita un objeto que no lleve puesto y se escapa: táchalo de su hoja.",
-      "imagen": "escena.horror.gremlin",
+      "imagen": "escena.horror.suelo_jaula",
       "efectos": []
     },
     {
@@ -190,7 +190,7 @@
       "titulo": "Cornisa de hielo",
       "texto": "El suelo estrecho que bordea la grieta sin fondo está pulido como un cristal y cruje bajo el peso de las botas.",
       "mesa": "Al terminar el turno en la cornisa, la app tira 1 dado rojo: con 1 sufres 1 daño por resbalón (en mesa física, un doble escudo negro precipita al abismo).",
-      "imagen": "escena.horror.cornisa",
+      "imagen": "escena.horror.suelo_cornisa",
       "efectos": [
         {
           "tipo": "azar",
@@ -296,7 +296,7 @@
       "titulo": "¡Tobogán de hielo!",
       "texto": "Los pies se te van y bajas disparado por una rampa de hielo pulido, sin nada a lo que agarrarte, hasta el final.",
       "mesa": "Mueve la figura al final del tobogán. Su turno termina.",
-      "imagen": "escena.horror.cornisa",
+      "imagen": "escena.horror.suelo_tobogan",
       "efectos": [
         {
           "tipo": "azar",
@@ -342,7 +342,7 @@
       "titulo": "Río helado",
       "texto": "Metes las piernas en un arroyo de agua casi congelada. El frío te muerde hasta los huesos.",
       "mesa": "En el río cada casilla cuenta como 2: avanza la mitad mientras estés dentro. A los monstruos no les afecta.",
-      "imagen": "escena.horror.cornisa",
+      "imagen": "escena.horror.suelo_rio",
       "efectos": [
         {
           "tipo": "azar",
@@ -370,5 +370,108 @@
         }
       ]
     }
-  ]
+  ],
+  "suelos": [
+    {
+      "tipo": "rio",
+      "casillas": [
+        "J4",
+        "K4",
+        "L4"
+      ],
+      "fondo": "escena.horror.suelo_rio",
+      "loseta": {
+        "clave": "loseta.horror_rio",
+        "ancho": 8,
+        "alto": 1,
+        "at": "J4"
+      }
+    },
+    {
+      "tipo": "cornisa",
+      "casillas": [
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O6",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6"
+      ],
+      "fondo": "escena.horror.suelo_cornisa",
+      "loseta": {
+        "clave": "loseta.horror_cornisa",
+        "ancho": 3,
+        "alto": 5,
+        "at": "O2"
+      }
+    },
+    {
+      "tipo": "jaula",
+      "casillas": [
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "E15",
+        "E16",
+        "E17",
+        "E18"
+      ],
+      "fondo": "escena.horror.suelo_jaula",
+      "loseta": {
+        "clave": "loseta.horror_jaula",
+        "ancho": 4,
+        "alto": 4,
+        "at": "B15"
+      }
+    },
+    {
+      "tipo": "tobogan",
+      "casillas": [
+        "R10",
+        "S10",
+        "T10",
+        "U10",
+        "V10",
+        "W10",
+        "X10",
+        "Y10"
+      ],
+      "tras": "r_tobogan",
+      "fondo": "escena.horror.suelo_tobogan",
+      "loseta": {
+        "clave": "loseta.horror_tobogan_este",
+        "ancho": 8,
+        "alto": 1,
+        "at": "R10"
+      }
+    }
+  ],
+  "fondos": {
+    "sala": [
+      "escena.horror.suelo_sala_a",
+      "escena.horror.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.horror.suelo_pasillo"
+    ]
+  },
+  "se_unen_heroes": true
 }

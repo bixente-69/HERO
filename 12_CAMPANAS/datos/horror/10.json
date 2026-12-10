@@ -52,7 +52,7 @@
       "E": "Al registrar por primera vez esta estancia aparecen sobre la mesa de alquimia un pergamino de hechizo y una poción curativa (4 puntos corporales).",
       "F": "La puerta de la Sede del Poder solo cede ante la Llave de Cristal. Tras ella aguarda el Horror Congelado (movimiento 8, ataque 5, defensa 4, 6 puntos corporales y 4 mentales, más doce hechizos de Terror)."
     },
-    "reglas_especiales": "Segunda parte de la misión doble final (en mesa estricta no se restauran puntos entre catacumbas y este nivel). Ya traéis la Llave de Cristal para abrir la Sede del Poder. Monstruo errante: osos de guerra polar. En la Bóveda de Hielo (nota D) al acabar turno tira 1 dado rojo (1-3 = 1 daño). El Horror Congelado ocupa 2x2 casillas y ataca en diagonal. Al derrotarlo concluye la campaña con 1000 monedas de oro por héroe.",
+    "reglas_especiales": "Segunda parte de la gran misión final: ya tenéis la Llave de Cristal. Si pisáis donde se esconden, salen osos polares de guerra. Bóveda de hielo: si terminas el turno dentro, puedes perder 1 punto de cuerpo. Río helado: cada casilla cuenta como 2. El Horror Congelado ocupa cuatro casillas y también ataca en diagonal. Si lo derrotáis, os repartís 4000 monedas de oro.",
     "cierre": "Cuando el coloso de hielo se derrumba hecho añicos en su estrado, la ventisca cesa y la oscuridad retrocede de las galerías. Los cuatro campeones abandonan la montaña victoriosos hacia el gran festín de los ancianos."
   },
   "resumen": "Asalto final de los cuatro héroes contra la Sede del Poder usando la Llave de Cristal para derrotar al Horror Congelado y liberar las Tierras del Norte.",
@@ -98,7 +98,7 @@
       "titulo": "Niebla Viviente",
       "texto": "Vapores densos y retorcidos envuelven la estancia occidental, ocultando a las criaturas reales tras espejismos cambiantes.",
       "mesa": "En la Niebla Viviente, antes de cada ataque tira 1 dado de combate: solo aciertas a un monstruo real si sale un escudo blanco.",
-      "imagen": "escena.general.batalla",
+      "imagen": "escena.horror.suelo_niebla",
       "efectos": []
     },
     {
@@ -124,7 +124,7 @@
       "titulo": "Bóveda de hielo",
       "texto": "El frío implacable de la cámara sudeste drena el calor de cualquiera que permanezca entre sus muros.",
       "mesa": "Al acabar el turno aquí, con 1 a 3 en 1 dado rojo el héroe pierde 1 punto corporal (salvo inmunidad por artefacto).",
-      "imagen": "escena.horror.monstruos_hielo",
+      "imagen": "escena.horror.suelo_boveda",
       "efectos": [
         {
           "tipo": "azar",
@@ -196,7 +196,7 @@
       },
       "repite": false,
       "titulo": "Mesa del alquimista",
-      "texto": "Entre alambiques congelados aparece una poción curativa y un pergamino arcano listo para la batalla final.",
+      "texto": "Entre alambiques congelados aparecen una poción curativa y un pergamino arcano, listos para la batalla final.",
       "mesa": "Robad un pergamino de hechizo al azar del mazo de la expansión.",
       "imagen": "escena.general.tesoro",
       "efectos": [
@@ -224,7 +224,7 @@
       "titulo": "La Sede del Poder se abre",
       "texto": "La Llave de Cristal encaja con un destello azulado y libera la pesada hoja hacia el trono. En el centro aguarda el colosal Horror Congelado dispuesto a aplastaros.",
       "mesa": "El Horror Congelado ataca incluso en diagonal y lanza hechizos de Terror (Muro de Hielo, Calma, Escalofrío, Patinar, Tormenta de Hielo y Congelación Mental).",
-      "imagen": "escena.horror.llave_cristal",
+      "imagen": "escena.horror.suelo_sede",
       "efectos": []
     },
     {
@@ -351,7 +351,7 @@
       "titulo": "Hielo resbaladizo",
       "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
       "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
-      "imagen": "escena.horror.cornisa",
+      "imagen": "escena.horror.suelo_resbaladizo",
       "efectos": []
     },
     {
@@ -376,7 +376,7 @@
       "titulo": "Río helado",
       "texto": "Metes las piernas en un arroyo de agua casi congelada. El frío te muerde hasta los huesos.",
       "mesa": "En el río cada casilla cuenta como 2: avanza la mitad mientras estés dentro. A los monstruos no les afecta.",
-      "imagen": "escena.horror.cornisa",
+      "imagen": "escena.horror.suelo_rio",
       "efectos": [
         {
           "tipo": "azar",
@@ -404,5 +404,177 @@
         }
       ]
     }
-  ]
+  ],
+  "suelos": [
+    {
+      "tipo": "rio",
+      "casillas": [
+        "H2",
+        "H3",
+        "H4"
+      ],
+      "fondo": "escena.horror.suelo_rio",
+      "loseta": {
+        "clave": "loseta.horror_rio_alto",
+        "ancho": 1,
+        "alto": 8,
+        "at": "H2"
+      }
+    },
+    {
+      "tipo": "rio",
+      "casillas": [
+        "R10",
+        "S10",
+        "T10",
+        "U10",
+        "V10",
+        "W10",
+        "X10",
+        "Y10"
+      ],
+      "fondo": "escena.horror.suelo_rio",
+      "loseta": {
+        "clave": "loseta.horror_rio",
+        "ancho": 8,
+        "alto": 1,
+        "at": "R10"
+      }
+    },
+    {
+      "tipo": "niebla",
+      "casillas": [
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "E11",
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "fondo": "escena.horror.suelo_niebla",
+      "loseta": {
+        "clave": "loseta.horror_niebla",
+        "ancho": 4,
+        "alto": 4,
+        "at": "B11"
+      }
+    },
+    {
+      "tipo": "sede",
+      "casillas": [
+        "K8",
+        "K9",
+        "K10",
+        "K11",
+        "K12",
+        "L8",
+        "L9",
+        "L10",
+        "L11",
+        "L12",
+        "M8",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "N8",
+        "N9",
+        "N10",
+        "N11",
+        "N12",
+        "O8",
+        "O9",
+        "O10",
+        "O11",
+        "O12",
+        "P8",
+        "P9",
+        "P10",
+        "P11",
+        "P12"
+      ],
+      "fondo": "escena.horror.suelo_sede",
+      "loseta": {
+        "clave": "loseta.horror_sede",
+        "ancho": 6,
+        "alto": 5,
+        "at": "K8"
+      }
+    },
+    {
+      "tipo": "boveda",
+      "casillas": [
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "U15",
+        "U16",
+        "U17",
+        "U18"
+      ],
+      "fondo": "escena.horror.suelo_boveda",
+      "loseta": {
+        "clave": "loseta.horror_boveda",
+        "ancho": 3,
+        "alto": 4,
+        "at": "S15"
+      }
+    },
+    {
+      "tipo": "resbaladizo",
+      "casillas": [
+        "R4",
+        "S4",
+        "T4",
+        "U4",
+        "N10",
+        "O10",
+        "P10"
+      ],
+      "tras": "r_hielo",
+      "fondo": "escena.horror.suelo_resbaladizo",
+      "loseta": {
+        "clave": "loseta.horror_resbaladizo",
+        "ancho": 1,
+        "alto": 1
+      }
+    },
+    {
+      "tipo": "tunel",
+      "casillas": [
+        "L14",
+        "O14"
+      ],
+      "fondo": "escena.horror.tunel_hielo",
+      "loseta": {
+        "clave": "loseta.horror_tunel",
+        "ancho": 1,
+        "alto": 1
+      }
+    }
+  ],
+  "fondos": {
+    "sala": [
+      "escena.horror.suelo_sala_a",
+      "escena.horror.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.horror.suelo_pasillo"
+    ]
+  }
 }

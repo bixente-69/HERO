@@ -172,5 +172,14 @@
       "imagen": "escena.general.mazmorra",
       "efectos": []
     }
-  ]
+  ],
+  "fondos": {
+    "sala": [
+      "escena.telor.suelo_sala_a",
+      "escena.telor.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.telor.suelo_pasillo"
+    ]
+  }
 }

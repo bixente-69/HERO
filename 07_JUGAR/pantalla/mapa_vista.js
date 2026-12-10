@@ -6,6 +6,7 @@
  */
 
 import { t, textoMotivo } from './textos.js';
+import { NOMBRES_SUELO } from '../controlador/suelos.js';
 import { esCartaPropia, esDibujoPropio } from '../../05_NUCLEO/src/imagenes_propias.js';
 
 const RE_CASILLA = /^([A-Z])([1-9][0-9]?)$/;
@@ -262,6 +263,8 @@ export function dibujarZonaMapa(doc, {
   onCerrarDetalle,
   alternarPantallaNavegador = null, // A8o: en modo mesa, el ⛶ pone toda la pantalla (no solo el mapa) a pantalla completa
   enPantallaNavegador = false,
+  suelos = null, // C1: Map casilla → tipo de suelo especial (ver suelos.js)
+  losetas = null, // C1: Map casilla → trozo de loseta del libro { clave, url, x, y, ancho, alto }
 } = {}) {
   const contMapa = doc.createElement('div');
   contMapa.setAttribute('data-zona', 'mapa');
@@ -902,6 +905,19 @@ export function dibujarZonaMapa(doc, {
     }
     celda.className = 'mapa-celda';
     celda.setAttribute('style', `grid-column: ${c.col}; grid-row: ${c.fila};`);
+
+    // C1: el suelo especial se ve cuando la casilla ya está descubierta (como al poner su ficha en la mesa).
+    const tipoSuelo = suelos?.get(c.pos);
+    if (tipoSuelo && c.estado !== 'roca' && c.estado !== 'oculta' && c.vision !== 'por_descubrir') {
+      celda.setAttribute('data-suelo', tipoSuelo);
+      // C1: si el libro trae la loseta, se pinta su trozo; si no (o falta la imagen), queda la textura del CSS.
+      const loseta = losetas?.get(c.pos);
+      if (loseta?.url) {
+        const trozo = (n, total) => (total > 1 ? Math.round((n / (total - 1)) * 10000) / 100 : 0);
+        celda.setAttribute('data-loseta', loseta.clave);
+        celda.setAttribute('style', `${celda.getAttribute('style')} background-image: url("${String(loseta.url).replaceAll('"', '%22')}"); background-size: ${loseta.ancho * 100}% ${loseta.alto * 100}%; background-position: ${trozo(loseta.x, loseta.ancho)}% ${trozo(loseta.y, loseta.alto)}%; background-repeat: no-repeat;`);
+      }
+    }
 
     if (c.estado === 'roca') {
       const mapaTexturas = obtenerMapaTexturasRoca();
@@ -1938,6 +1954,18 @@ export function dibujarZonaMapa(doc, {
   const hayPasillo = (mapa.casillas ?? []).some((c) => c.estado === 'revelada' && c.tipo === 'pasillo');
   if (hayPasillo) {
     agregarItemLeyenda('suelo_pasillo', t('suelo_pasillo', {}, 'Suelo de pasillo'), 'muestra', 'muestra-pasillo');
+  }
+
+  // C1: solo los suelos especiales que ya se ven en el mapa.
+  const suelosPintados = new Set((mapa.casillas ?? [])
+    .filter((c) => c.estado !== 'roca' && c.estado !== 'oculta' && c.vision !== 'por_descubrir')
+    .map((c) => suelos?.get(c.pos))
+    .filter(Boolean));
+  for (const tipo of Object.keys(NOMBRES_SUELO)) {
+    if (!suelosPintados.has(tipo)) continue;
+    const url = [...(losetas ?? [])].find(([pos, l]) => l?.url && suelos?.get(pos) === tipo)?.[1].url;
+    agregarItemLeyenda(`suelo_${tipo}`, NOMBRES_SUELO[tipo], 'muestra', `muestra-suelo-${tipo}`,
+      url ? `background-image: url("${String(url).replaceAll('"', '%22')}"); background-size: cover; background-position: center;` : undefined);
   }
 
   const hayRoca = (mapa.casillas ?? []).some((c) => c.estado === 'roca');

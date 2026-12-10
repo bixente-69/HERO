@@ -1,0 +1,1359 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_05",
+ "titulo": "Las Letales Profundidades",
+ "orden": 5,
+ "de": 10,
+ "campana_id": "horror",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8005,
+  "jefe": "vilor",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 05",
+   "enemigos": [
+    "abominacion",
+    "esqueleto",
+    "gargola",
+    "goblin",
+    "gremlin_de_hielo",
+    "guerrero_terror",
+    "momia",
+    "orco",
+    "oso_polar_de_guerra",
+    "vilor",
+    "yeti",
+    "zombi"
+   ],
+   "jefes": [
+    "vilor"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "mesa_hechicero",
+    "tumba"
+   ],
+   "trampas": [
+    "foso",
+    "lanza",
+    "trampa_estalactita",
+    "trampa_hacha_oscilante"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 26,
+    "max": 26
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 3
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 7
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "goblin",
+     "cantidad": 8
+    },
+    {
+     "id": "gremlin_de_hielo",
+     "cantidad": 7
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 4
+    },
+    {
+     "id": "momia",
+     "cantidad": 2
+    },
+    {
+     "id": "orco",
+     "cantidad": 10
+    },
+    {
+     "id": "oso_polar_de_guerra",
+     "cantidad": 5
+    },
+    {
+     "id": "vilor",
+     "cantidad": 1
+    },
+    {
+     "id": "yeti",
+     "cantidad": 5
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "mesa_hechicero",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "momia"
+  }
+ },
+ "quest": {
+  "id": "mision_05",
+  "title": "Las Letales Profundidades",
+  "rock": [],
+  "doors": [
+   {
+    "at": "J6",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "H11",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "F18",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "V2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z2",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "U6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "X6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "B7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V9",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V11",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "I14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "O14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Y15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "J18",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S18",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V18",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "A19",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "A10",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "biblioteca",
+    "at": "J2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "S2",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "cofre",
+    "at": "B3"
+   },
+   {
+    "kind": "mesa",
+    "at": "W7",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "L9",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "I11"
+   },
+   {
+    "kind": "tumba",
+    "at": "B15",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "F15",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "alacena",
+    "at": "O15",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "chimenea",
+    "at": "R15",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "S15",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "H7",
+    "w": 2,
+    "h": 3
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_estalactita",
+    "at": "G2"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "G3"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "I3"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "G4"
+   },
+   {
+    "kind": "foso",
+    "at": "D6"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "B7"
+   },
+   {
+    "kind": "foso",
+    "at": "D7"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "F7"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "T7"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "U7"
+   },
+   {
+    "kind": "foso",
+    "at": "D8"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "T8"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "U8"
+   },
+   {
+    "kind": "foso",
+    "at": "A12"
+   },
+   {
+    "kind": "lanza",
+    "at": "B12"
+   },
+   {
+    "kind": "lanza",
+    "at": "A14"
+   },
+   {
+    "kind": "lanza",
+    "at": "P15"
+   },
+   {
+    "kind": "foso",
+    "at": "Q15"
+   },
+   {
+    "kind": "lanza",
+    "at": "A16"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "H16"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "I16"
+   },
+   {
+    "kind": "foso",
+    "at": "P16"
+   },
+   {
+    "kind": "lanza",
+    "at": "Q16"
+   },
+   {
+    "kind": "lanza",
+    "at": "P17"
+   },
+   {
+    "kind": "foso",
+    "at": "Q17"
+   },
+   {
+    "kind": "foso",
+    "at": "A18"
+   }
+  ],
+  "blocked": [
+   "U1",
+   "L7",
+   "A9",
+   "Y10",
+   "A11"
+  ],
+  "double_blocked": [
+   {
+    "at": "M18",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "yeti",
+    "at": "D2"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "O2"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "Q2"
+   },
+   {
+    "kind": "yeti",
+    "at": "P3"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "D4"
+   },
+   {
+    "kind": "orco",
+    "at": "J4"
+   },
+   {
+    "kind": "abominacion",
+    "at": "K4"
+   },
+   {
+    "kind": "orco",
+    "at": "L4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T4"
+   },
+   {
+    "kind": "orco",
+    "at": "U4"
+   },
+   {
+    "kind": "orco",
+    "at": "K5"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "P5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S5"
+   },
+   {
+    "kind": "goblin",
+    "at": "T5"
+   },
+   {
+    "kind": "yeti",
+    "at": "O6"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "Q6"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "T6"
+   },
+   {
+    "kind": "yeti",
+    "at": "W6"
+   },
+   {
+    "kind": "yeti",
+    "at": "Y6"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "N9"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "T9"
+   },
+   {
+    "kind": "orco",
+    "at": "B11"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "N11"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "T11"
+   },
+   {
+    "kind": "goblin",
+    "at": "W11"
+   },
+   {
+    "kind": "goblin",
+    "at": "Y11"
+   },
+   {
+    "kind": "orco",
+    "at": "C12"
+   },
+   {
+    "kind": "gargola",
+    "at": "S12"
+   },
+   {
+    "kind": "goblin",
+    "at": "W12"
+   },
+   {
+    "kind": "goblin",
+    "at": "Y12"
+   },
+   {
+    "kind": "orco",
+    "at": "B13"
+   },
+   {
+    "kind": "abominacion",
+    "at": "F13"
+   },
+   {
+    "kind": "abominacion",
+    "at": "G13"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "T13"
+   },
+   {
+    "kind": "momia",
+    "at": "D15"
+   },
+   {
+    "kind": "zombi",
+    "at": "E15"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "K15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "D16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "E16"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "K16"
+   },
+   {
+    "kind": "orco",
+    "at": "X16"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "Z16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "D17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "E17"
+   },
+   {
+    "kind": "goblin",
+    "at": "J17"
+   },
+   {
+    "kind": "goblin",
+    "at": "L17"
+   },
+   {
+    "kind": "orco",
+    "at": "W17"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "Z17"
+   },
+   {
+    "kind": "zombi",
+    "at": "C18"
+   },
+   {
+    "kind": "momia",
+    "at": "D18"
+   },
+   {
+    "kind": "goblin",
+    "at": "K18"
+   },
+   {
+    "kind": "orco",
+    "at": "Y18"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "Z18"
+   },
+   {
+    "kind": "vilor",
+    "at": "N10"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "B",
+    "at": "V2"
+   },
+   {
+    "letter": "B",
+    "at": "Y2"
+   },
+   {
+    "letter": "D",
+    "at": "B4"
+   },
+   {
+    "letter": "C",
+    "at": "N4"
+   },
+   {
+    "letter": "G",
+    "at": "O10"
+   },
+   {
+    "letter": "F",
+    "at": "I12"
+   },
+   {
+    "letter": "A",
+    "at": "V13"
+   },
+   {
+    "letter": "A",
+    "at": "V16"
+   },
+   {
+    "letter": "E",
+    "at": "B18"
+   }
+  ],
+  "texts": [
+   {
+    "text": "VIL",
+    "at": "N10"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Atraviesa las Letales Profundidades enfrentándote a sus criptas congeladas y al brujo Vilor hasta alcanzar la puerta de salida de madera.",
+   "donde": "A10"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A19",
+   "borde": "W"
+  },
+  "zonas": [
+   {
+    "letra": "B",
+    "at": "V2",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Cuando todos los héroes entren en esta estancia, las dos puertas marcadas se cierran de golpe y se esfuman del tablero."
+    },
+    "sala": "S6"
+   },
+   {
+    "letra": "B",
+    "at": "Y2",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Cuando todos los héroes entren en esta estancia, las dos puertas marcadas se cierran de golpe y se esfuman del tablero."
+    },
+    "sala": "S6"
+   },
+   {
+    "letra": "D",
+    "at": "B4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al inspeccionar por primera vez esta sala se consigue un pergamino de hechizo al azar junto con 400 monedas de oro."
+    },
+    "sala": "S1"
+   },
+   {
+    "letra": "C",
+    "at": "N4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Esta puerta permanece oculta hasta que hayan desaparecido las puertas de la sala anterior; al abrirla, el hielo de las criptas se resquebraja liberando a los monstruos."
+    }
+   },
+   {
+    "letra": "G",
+    "at": "O10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Vilor, Brujo del Terror (movimiento 8, ataque 4, defensa 3, 4 puntos corporales y 5 mentales), domina los conjuros Rayo Mortífero, Tormenta de Hielo, Escalofrío, Tempestad y Dormir."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "F",
+    "at": "I12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El primer aventurero en buscar tesoros aquí encuentra dos pociones curativas de 4 puntos corporales cada una."
+    },
+    "sala": "S14"
+   },
+   {
+    "letra": "A",
+    "at": "V13",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estos dos túneles de hielo comunican entre sí: quien pise una entrada aparece junto a la otra boca y da por acabado su turno."
+    },
+    "sala": "S16"
+   },
+   {
+    "letra": "A",
+    "at": "V16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Estos dos túneles de hielo comunican entre sí: quien pise una entrada aparece junto a la otra boca y da por acabado su turno."
+    },
+    "sala": "S22"
+   },
+   {
+    "letra": "E",
+    "at": "B18",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Quien busque tesoros primero en esta estancia halla el Anillo de Calidez."
+    },
+    "sala": "S20"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 3
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 7
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "goblin",
+    "cantidad": 8
+   },
+   {
+    "id": "gremlin_de_hielo",
+    "cantidad": 7
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 4
+   },
+   {
+    "id": "momia",
+    "cantidad": 2
+   },
+   {
+    "id": "orco",
+    "cantidad": 10
+   },
+   {
+    "id": "oso_polar_de_guerra",
+    "cantidad": 5
+   },
+   {
+    "id": "vilor",
+    "cantidad": 1
+   },
+   {
+    "id": "yeti",
+    "cantidad": 5
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "emboscada",
+   "puertas_falsas"
+  ],
+  "salida": {
+   "at": "A10",
+   "borde": "W"
+  },
+  "momentos": [
+   {
+    "id": "m05_sala_sellada_b",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "V2",
+      "W2",
+      "Y2",
+      "W3"
+     ]
+    },
+    "repite": false,
+    "titulo": "Cámara de los sellos",
+    "texto": "Las hojas de madera de los accesos tiemblan con un zumbido arcano, como si una trampa aguardase a que todo el grupo cruce el umbral.",
+    "mesa": null,
+    "imagen": "escena.general.trampa",
+    "efectos": []
+   },
+   {
+    "id": "m05_cripta_c",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "O4",
+      "borde": "W"
+     }
+    },
+    "repite": false,
+    "titulo": "La cripta se resquebraja",
+    "texto": "Al ceder la puerta, un crujido seco sacude los pilares de hielo translúcido. Las figuras encerradas en su interior rompen su prisión gélida y se lanzan al combate.",
+    "mesa": null,
+    "imagen": "escena.horror.suelo_cripta",
+    "efectos": []
+   },
+   {
+    "id": "m05_cofre_d",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "B4",
+      "B3",
+      "C3"
+     ]
+    },
+    "repite": false,
+    "titulo": "Oro y magia antigua",
+    "texto": "En el cofre de la cámara noroeste reposan cuatrocientas monedas de oro junto a un pergamino rúnico enrollado.",
+    "mesa": "Repartid las 400 monedas de oro entre los héroes vivos y robad un pergamino de hechizo al azar.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 400,
+      "repartir": true,
+      "objetos": [
+       "pergamino_hechizo_artefactos"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m05_tumba_e",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "B18",
+      "B15",
+      "C16"
+     ]
+    },
+    "repite": false,
+    "titulo": "El Anillo de Calidez",
+    "texto": "Entre las ofrendas funerarias de la tumba brilla un anillo de oro tibio al tacto que ahuyenta al instante el frío del ambiente.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "anillo_calidez"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m05_cofre_f",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "I12",
+      "I11",
+      "H12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Frascos curativos",
+    "texto": "Dentro del pequeño arcón central aparecen dos frascos de cristal intactos con un elixir rojo de curación.",
+    "mesa": null,
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pocion_curativa",
+       "pocion_curativa"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m05_vilor_g",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "N10"
+     ]
+    },
+    "repite": false,
+    "titulo": "Vilor el Brujo del Terror",
+    "texto": "Flotando entre chispas de escarcha, el brujo Vilor alza su báculo ribeteado de hielo dispuesto a barrer a los intrusos con su magia oscura.",
+    "mesa": "Vilor domina los conjuros Rayo Mortífero, Tormenta de Hielo, Escalofrío, Tempestad y Dormir durante los turnos de Zargon.",
+    "imagen": "escena.horror.vilor",
+    "efectos": []
+   },
+   {
+    "id": "r_errante_e1",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "E1"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "momia",
+      "cantidad": 2,
+      "en": "E1"
+     }
+    ]
+   },
+   {
+    "id": "r_errante_q13",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "Q13"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "momia",
+      "cantidad": 2,
+      "en": "Q13"
+     }
+    ]
+   },
+   {
+    "id": "r_errante_t19",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "T19"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "momia",
+      "cantidad": 2,
+      "en": "T19"
+     }
+    ]
+   },
+   {
+    "id": "r_tunel_1",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "V14"
+     ]
+    },
+    "repite": true,
+    "titulo": "Túnel de hielo",
+    "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+    "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "imagen": "escena.horror.tunel_hielo",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "V16"
+     }
+    ]
+   },
+   {
+    "id": "r_tunel_2",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "V15"
+     ]
+    },
+    "repite": true,
+    "titulo": "Túnel de hielo",
+    "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
+    "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "imagen": "escena.horror.tunel_hielo",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "V13"
+     }
+    ]
+   },
+   {
+    "id": "r_hielo",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "F12",
+      "G12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Hielo resbaladizo",
+    "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
+    "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
+    "imagen": "escena.horror.suelo_resbaladizo",
+    "efectos": []
+   },
+   {
+    "id": "r_rio",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "B10",
+      "C10",
+      "D10",
+      "E10",
+      "F10",
+      "G10",
+      "H10",
+      "I10"
+     ]
+    },
+    "repite": true,
+    "titulo": "Río helado",
+    "texto": "Metes las piernas en un arroyo de agua casi congelada. El frío te muerde hasta los huesos.",
+    "mesa": "En el río cada casilla cuenta como 2: avanza la mitad mientras estés dentro. A los monstruos no les afecta.",
+    "imagen": "escena.horror.suelo_rio",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 2,
+        "texto": "El frío te hace daño: pierdes 1 punto de cuerpo.",
+        "efectos": [
+         {
+          "tipo": "dano",
+          "puntos": 1,
+          "a": "heroe"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 6,
+        "texto": "Aguantas la helada sin hacerte nada.",
+        "efectos": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.horror.m05",
+   "jefe": "escena.horror.vilor",
+   "victoria": null,
+   "derrota": null
+  },
+  "suelos": [
+   {
+    "tipo": "rio",
+    "casillas": [
+     "B10",
+     "C10",
+     "D10",
+     "E10",
+     "F10",
+     "G10",
+     "H10",
+     "I10"
+    ],
+    "fondo": "escena.horror.suelo_rio",
+    "loseta": {
+     "clave": "loseta.horror_rio",
+     "ancho": 8,
+     "alto": 1,
+     "at": "B10"
+    }
+   },
+   {
+    "tipo": "cripta",
+    "casillas": [
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "O6",
+     "P2",
+     "P3",
+     "P4",
+     "P5",
+     "P6",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6"
+    ],
+    "fondo": "escena.horror.suelo_cripta",
+    "loseta": {
+     "clave": "loseta.horror_cripta",
+     "ancho": 3,
+     "alto": 5,
+     "at": "O2"
+    }
+   },
+   {
+    "tipo": "cornisa",
+    "casillas": [
+     "V11",
+     "V12",
+     "V13",
+     "V14",
+     "W11",
+     "W12",
+     "W13",
+     "W14",
+     "X11",
+     "X12",
+     "X13",
+     "X14",
+     "Y11",
+     "Y12",
+     "Y13",
+     "Y14"
+    ],
+    "fondo": "escena.horror.suelo_cornisa",
+    "loseta": {
+     "clave": "loseta.horror_abismo_alto",
+     "ancho": 4,
+     "alto": 4,
+     "at": "V11"
+    }
+   },
+   {
+    "tipo": "resbaladizo",
+    "casillas": [
+     "F12",
+     "G12"
+    ],
+    "tras": "r_hielo",
+    "fondo": "escena.horror.suelo_resbaladizo",
+    "loseta": {
+     "clave": "loseta.horror_resbaladizo",
+     "ancho": 1,
+     "alto": 1
+    }
+   },
+   {
+    "tipo": "tunel",
+    "casillas": [
+     "V14",
+     "V15"
+    ],
+    "fondo": "escena.horror.tunel_hielo",
+    "loseta": {
+     "clave": "loseta.horror_tunel",
+     "ancho": 1,
+     "alto": 1
+    }
+   }
+  ],
+  "fondos": {
+   "sala": [
+    "escena.horror.suelo_sala_a",
+    "escena.horror.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.horror.suelo_pasillo"
+   ]
+  },
+  "jefe": {
+   "id": "vilor",
+   "figura": "vilor",
+   "at": "N10",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 8,
+    "ataque": 4,
+    "defensa": 3,
+    "cuerpo": 4,
+    "mente": 5,
+    "verificado": true,
+    "fuente": "El Horror Congelado, libro de misiones (08.1 - El Horror Congelado - Libro de Misiones.pdf, PDF con texto), p. 12 del PDF; cifras de la tabla MOVIMIENTO/ATAQUE/DEFENSA/CUERPO/MENTE leídas por posición de columna y comprobadas con el texto"
+   }
+  },
+  "monstruo_errante": {
+   "id": "momia"
+  }
+ },
+ "texto": {
+  "historia": "La alarma resuena por las entrañas de la Montaña de Hielo mientras los sirvientes del Horror Congelado despiertan en sus criptas de escarcha. Al frente de la defensa se halla Vilor, un astuto brujo del Terror armado con letales sortilegios glaciales.",
+  "pergamino": "Los cuernos de alarma recorren toda la montaña y las legiones de nuestro enemigo despiertan de su letargo. El sendero hacia su santuario se vuelve mucho más peligroso, pues el brujo Vilor os aguarda en estas galerías. Entrad por la puerta de hierro y localizad la salida de madera; no dudéis en reclutar mercenarios si queréis sobrevivir a lo que os espera.",
+  "notas": {
+   "A": "Estos dos túneles de hielo comunican entre sí: quien pise una entrada aparece junto a la otra boca y da por acabado su turno.",
+   "B": "Cuando todos los héroes entren en esta estancia, las dos puertas marcadas se cierran de golpe y se esfuman del tablero.",
+   "C": "Esta puerta permanece oculta hasta que hayan desaparecido las puertas de la sala anterior; al abrirla, el hielo de las criptas se resquebraja liberando a los monstruos.",
+   "D": "Al inspeccionar por primera vez esta sala se consigue un pergamino de hechizo al azar junto con 400 monedas de oro.",
+   "E": "Quien busque tesoros primero en esta estancia halla el Anillo de Calidez.",
+   "F": "El primer aventurero en buscar tesoros aquí encuentra dos pociones curativas de 4 puntos corporales cada una.",
+   "G": "Vilor, Brujo del Terror (movimiento 8, ataque 4, defensa 3, 4 puntos corporales y 5 mentales), domina los conjuros Rayo Mortífero, Tormenta de Hielo, Escalofrío, Tempestad y Dormir."
+  },
+  "reglas_especiales": "Monstruo errante del libro: 2 momias. Los túneles de hielo (nota A) trasladan instantáneamente entre las dos cámaras y concluyen el turno. Si un héroe queda a 0 puntos mentales por los hechizos de Vilor entra en estado de shock (1 dado de movimiento, 1 de ataque y 2 de defensa).",
+  "cierre": "Tras esquivar las trampas de las criptas y abrirse paso frente a las artes arcanas de Vilor, el grupo cruza la puerta de salida de madera rumbo al corazón helado de la montaña."
+ },
+ "avisos": [
+  "Monstruo errante del libro: 2 momias por aparición.",
+  "Trampa de sala sellada (notas B y C): la desaparición simultánea de las puertas al entrar todo el grupo y la aparición diferida de la puerta C se resuelven en mesa para evitar bloqueos si el equipo entra separado.",
+  "Hechizos de Vilor (Escalofrío, Tormenta de Hielo, Rayo mortífero, Dormir, Tempestad) y estado de shock al caer a 0 puntos mentales: aplicar en mesa.",
+  "Teletransporte de monstruos por túneles de hielo, abrazo del yeti, doble ataque del oso polar y robo del gremlin.",
+  "miniaturas pendientes (sin fichero): vilor_pnj"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "horror_m05_las_letales_profundidades",
+  "resumen": "Incursión grupal por galerías subterráneas conectadas por túneles de hielo, salas selladas, criptas congeladas y el duelo contra el brujo Vilor.",
+  "fuente": {
+   "pdf": "08.1 - El Horror Congelado - Libro de Misiones.pdf",
+   "paginas": "12"
+  }
+ }
+}

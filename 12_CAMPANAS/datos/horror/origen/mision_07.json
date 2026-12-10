@@ -1,0 +1,1198 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_07",
+ "titulo": "Los Salones de Kelvinos",
+ "orden": 7,
+ "de": 10,
+ "campana_id": "horror",
+ "peticion": {
+  "tipo": "jefe",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8007,
+  "jefe": "kelvinos",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 07",
+   "enemigos": [
+    "abominacion",
+    "ballestero_tenebroso",
+    "esqueleto",
+    "gargola",
+    "goblin",
+    "gremlin_de_hielo",
+    "guerrero_terror",
+    "kelvinos",
+    "momia",
+    "orco",
+    "oso_polar_de_guerra",
+    "yeti",
+    "zombi"
+   ],
+   "jefes": [
+    "kelvinos"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "biblioteca",
+    "cofre",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura"
+   ],
+   "trampas": [
+    "foso",
+    "lanza",
+    "trampa_estalactita",
+    "trampa_hacha_oscilante"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 9,
+    "max": 9
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 4
+    },
+    {
+     "id": "ballestero_tenebroso",
+     "cantidad": 2
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 6
+    },
+    {
+     "id": "gargola",
+     "cantidad": 2
+    },
+    {
+     "id": "goblin",
+     "cantidad": 10
+    },
+    {
+     "id": "gremlin_de_hielo",
+     "cantidad": 6
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 6
+    },
+    {
+     "id": "kelvinos",
+     "cantidad": 1
+    },
+    {
+     "id": "momia",
+     "cantidad": 3
+    },
+    {
+     "id": "orco",
+     "cantidad": 7
+    },
+    {
+     "id": "oso_polar_de_guerra",
+     "cantidad": 4
+    },
+    {
+     "id": "yeti",
+     "cantidad": 5
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "biblioteca",
+    "cofre",
+    "mesa",
+    "mesa_hechicero",
+    "potro_tortura"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "yeti"
+  }
+ },
+ "quest": {
+  "id": "mision_07",
+  "title": "Los Salones de Kelvinos",
+  "rock": [
+   "J2:L4",
+   "F5:L6",
+   "R6:Y9",
+   "F7:I9"
+  ],
+  "doors": [
+   {
+    "at": "I2",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "F3",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "P2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V2",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "E5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B7",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "P7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "U11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Y15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F18",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M18",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S18",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "P19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "A10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z19",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "alacena",
+    "at": "B2",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "W2",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "D6",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "biblioteca",
+    "at": "R11",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "potro_tortura",
+    "at": "D12",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "F14",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "R14"
+   },
+   {
+    "kind": "cofre",
+    "at": "J18"
+   },
+   {
+    "kind": "cofre",
+    "at": "I4"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "U11"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "B15"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "X15"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "B16"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "W16"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "E17"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "S17"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "X17"
+   },
+   {
+    "kind": "lanza",
+    "at": "E18"
+   }
+  ],
+  "blocked": [
+   "M2",
+   "N2",
+   "I10",
+   "Z10",
+   "O19"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "guerrero_terror",
+    "at": "D3"
+   },
+   {
+    "kind": "yeti",
+    "at": "G3"
+   },
+   {
+    "kind": "yeti",
+    "at": "H3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S3"
+   },
+   {
+    "kind": "zombi",
+    "at": "T3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S4"
+   },
+   {
+    "kind": "zombi",
+    "at": "T4"
+   },
+   {
+    "kind": "orco",
+    "at": "B5"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "C5"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "P5"
+   },
+   {
+    "kind": "momia",
+    "at": "S5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T5"
+   },
+   {
+    "kind": "orco",
+    "at": "B6"
+   },
+   {
+    "kind": "goblin",
+    "at": "C6"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "C7"
+   },
+   {
+    "kind": "orco",
+    "at": "B8"
+   },
+   {
+    "kind": "goblin",
+    "at": "C8"
+   },
+   {
+    "kind": "ballestero_tenebroso",
+    "at": "P8"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "N9"
+   },
+   {
+    "kind": "gargola",
+    "at": "O10"
+   },
+   {
+    "kind": "goblin",
+    "at": "G11"
+   },
+   {
+    "kind": "orco",
+    "at": "H11"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "N11"
+   },
+   {
+    "kind": "orco",
+    "at": "F12"
+   },
+   {
+    "kind": "abominacion",
+    "at": "G12"
+   },
+   {
+    "kind": "goblin",
+    "at": "H12"
+   },
+   {
+    "kind": "abominacion",
+    "at": "I12"
+   },
+   {
+    "kind": "ballestero_tenebroso",
+    "at": "P12"
+   },
+   {
+    "kind": "goblin",
+    "at": "T12"
+   },
+   {
+    "kind": "goblin",
+    "at": "U12"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "V12"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "X12"
+   },
+   {
+    "kind": "momia",
+    "at": "B13"
+   },
+   {
+    "kind": "momia",
+    "at": "C13"
+   },
+   {
+    "kind": "goblin",
+    "at": "T13"
+   },
+   {
+    "kind": "goblin",
+    "at": "U13"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "K14"
+   },
+   {
+    "kind": "gremlin_de_hielo",
+    "at": "L14"
+   },
+   {
+    "kind": "goblin",
+    "at": "T14"
+   },
+   {
+    "kind": "goblin",
+    "at": "U14"
+   },
+   {
+    "kind": "yeti",
+    "at": "V14"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "Y14"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "L15"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "Q15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T15"
+   },
+   {
+    "kind": "abominacion",
+    "at": "W15"
+   },
+   {
+    "kind": "gargola",
+    "at": "O16"
+   },
+   {
+    "kind": "yeti",
+    "at": "R16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "U16"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "X16"
+   },
+   {
+    "kind": "yeti",
+    "at": "L17"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "O17"
+   },
+   {
+    "kind": "orco",
+    "at": "Q17"
+   },
+   {
+    "kind": "abominacion",
+    "at": "Y17"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "O18"
+   },
+   {
+    "kind": "orco",
+    "at": "Q18"
+   },
+   {
+    "kind": "kelvinos",
+    "at": "O15"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "I3"
+   },
+   {
+    "letter": "D",
+    "at": "W13"
+   },
+   {
+    "letter": "C",
+    "at": "P14"
+   },
+   {
+    "letter": "B",
+    "at": "J17"
+   }
+  ],
+  "texts": [
+   {
+    "text": "KEL",
+    "at": "O15"
+   }
+  ]
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "matar_jefe",
+   "descripcion": "Localiza los Salones de Kelvinos, derrota al antiguo héroe alzado de entre los muertos y sal por la puerta de madera.",
+   "donde": "O15"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A10",
+   "borde": "W"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "I3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Quien registre por primera vez esta Bóveda de Hielo recoge 500 monedas de oro en el cofre."
+    },
+    "sala": "S2"
+   },
+   {
+    "letra": "D",
+    "at": "W13",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En la Habitación de la Niebla Viviente, las sombras y vapores confunden a los combatientes: cada vez que un héroe ataque, tira primero 1 dado de combate y solo acierta a un monstruo real si sale un escudo blanco."
+    },
+    "sala": "S16"
+   },
+   {
+    "letra": "C",
+    "at": "P14",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Kelvinos, antiguo campeón caído (movimiento 5, ataque 4, defensa 4, 4 puntos corporales y 0 mentales), custodia esta cámara. "
+    },
+    "sala": "S19"
+   },
+   {
+    "letra": "B",
+    "at": "J17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Quien registre este aposento encuentra dos pociones curativas de 4 puntos corporales cada una dentro del cofre."
+    },
+    "sala": "S18"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 4
+   },
+   {
+    "id": "ballestero_tenebroso",
+    "cantidad": 2
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 6
+   },
+   {
+    "id": "gargola",
+    "cantidad": 2
+   },
+   {
+    "id": "goblin",
+    "cantidad": 10
+   },
+   {
+    "id": "gremlin_de_hielo",
+    "cantidad": 6
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 6
+   },
+   {
+    "id": "kelvinos",
+    "cantidad": 1
+   },
+   {
+    "id": "momia",
+    "cantidad": 3
+   },
+   {
+    "id": "orco",
+    "cantidad": 7
+   },
+   {
+    "id": "oso_polar_de_guerra",
+    "cantidad": 4
+   },
+   {
+    "id": "yeti",
+    "cantidad": 5
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "visibilidad_limitada",
+   "terreno_peligroso",
+   "objeto_clave"
+  ],
+  "salida": {
+   "at": "Z19",
+   "borde": "E"
+  },
+  "momentos": [
+   {
+    "id": "m07_boveda_a",
+    "cuando": {
+     "tipo": "fin_turno_en",
+     "casillas": [
+      "F2",
+      "G2",
+      "H2",
+      "I2",
+      "F3",
+      "G3",
+      "H3",
+      "I3",
+      "F4",
+      "G4",
+      "H4",
+      "I4"
+     ]
+    },
+    "repite": true,
+    "titulo": "Bóveda de hielo",
+    "texto": "Una helada implacable se condensa en la estancia, entumeciendo los dedos y la respiración de quien permanece en ella.",
+    "mesa": "Al terminar el turno en la Bóveda de Hielo, con 1 a 3 en el dado rojo el héroe pierde 1 punto corporal (salvo inmunidad por artefacto).",
+    "imagen": "escena.horror.suelo_boveda",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 3,
+        "texto": "El frío extremo muerde al héroe causándole una herida por congelación.",
+        "efectos": [
+         {
+          "tipo": "dano",
+          "puntos": 1,
+          "a": "heroe"
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 6,
+        "texto": "El aventurero soporta el viento helado sin sufrir daños.",
+        "efectos": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m07_cofre_a",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "I3",
+      "F2",
+      "G2"
+     ]
+    },
+    "repite": false,
+    "titulo": "Tesoro de la bóveda",
+    "texto": "Bajo una costra de escarcha dentro del cofre relucen quinientas monedas de oro antiguo.",
+    "mesa": "Repartid las 500 monedas de oro entre los héroes supervivientes.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 500,
+      "repartir": true,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m07_cofre_b",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "J17",
+      "J18",
+      "K17"
+     ]
+    },
+    "repite": false,
+    "titulo": "Pociones en el cofre",
+    "texto": "Envueltas en pieles secas dentro del arcón reposan dos pociones curativas listas para usar.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pocion_curativa",
+       "pocion_curativa"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m07_kelvinos_avistado",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "O15",
+      "P14"
+     ]
+    },
+    "repite": false,
+    "titulo": "El campeón caído",
+    "texto": "Entre jirones de escarcha se yergue Kelvinos, el legendario guerrero del norte, ahora con la piel lívida y ojos vacíos sometidos al Horror Congelado.",
+    "mesa": null,
+    "imagen": "escena.horror.kelvinos",
+    "efectos": []
+   },
+   {
+    "id": "m07_cofre_c",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "P14",
+      "R14",
+      "O15"
+     ]
+    },
+    "repite": false,
+    "titulo": "El Amuleto del Norte",
+    "texto": "En el cofre de los salones de Kelvinos brilla una reliquia sagrada de la tribu: el Amuleto del Norte, forjado para el guerrero del clan.",
+    "mesa": "Solo Brynn puede portar el Amuleto del Norte (+2 puntos corporales y +1 mental permanentes).",
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "amuleto_norte"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m07_niebla_d",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "W13",
+      "V12",
+      "X12"
+     ]
+    },
+    "repite": false,
+    "titulo": "Niebla Viviente",
+    "texto": "Una bruma densa y cambiante inunda la cámara, multiplicando las siluetas enemigas en espejismos imposibles de distinguir a simple vista.",
+    "mesa": "En la Niebla Viviente, antes de cada ataque tira 1 dado de combate: solo golpeas a un enemigo real si sale escudo blanco.",
+    "imagen": "escena.horror.suelo_niebla",
+    "efectos": []
+   },
+   {
+    "id": "r_errante_d1",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "D1"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "yeti",
+      "cantidad": 2,
+      "en": "D1"
+     }
+    ]
+   },
+   {
+    "id": "r_errante_z1",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "Z1"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "yeti",
+      "cantidad": 2,
+      "en": "Z1"
+     }
+    ]
+   },
+   {
+    "id": "r_errante_j19",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "J19"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "yeti",
+      "cantidad": 2,
+      "en": "J19"
+     }
+    ]
+   },
+   {
+    "id": "r_hielo",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "P3",
+      "Q3",
+      "O4",
+      "P4",
+      "K9",
+      "L9",
+      "K10",
+      "L10",
+      "K11",
+      "L11"
+     ]
+    },
+    "repite": false,
+    "titulo": "Hielo resbaladizo",
+    "texto": "El suelo aquí es un espejo. Un mal paso y acabarás en el suelo, a merced de quien esté cerca.",
+    "mesa": "Desde ahora, cada vez que un héroe pise estas placas de hielo tira 1 dado de combate: con escudo blanco se cae y su turno termina. Hasta su turno siguiente no puede defenderse.",
+    "imagen": "escena.horror.suelo_resbaladizo",
+    "efectos": []
+   },
+   {
+    "id": "r_rio",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "J16",
+      "K16",
+      "L16"
+     ]
+    },
+    "repite": true,
+    "titulo": "Río helado",
+    "texto": "Metes las piernas en un arroyo de agua casi congelada. El frío te muerde hasta los huesos.",
+    "mesa": "En el río cada casilla cuenta como 2: avanza la mitad mientras estés dentro. A los monstruos no les afecta.",
+    "imagen": "escena.horror.suelo_rio",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 2,
+        "texto": "El frío te hace daño: pierdes 1 punto de cuerpo.",
+        "efectos": [
+         {
+          "tipo": "dano",
+          "puntos": 1,
+          "a": "heroe"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 6,
+        "texto": "Aguantas la helada sin hacerte nada.",
+        "efectos": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.horror.m07",
+   "jefe": "escena.horror.kelvinos",
+   "victoria": null,
+   "derrota": null
+  },
+  "suelos": [
+   {
+    "tipo": "boveda",
+    "casillas": [
+     "F2",
+     "F3",
+     "F4",
+     "G2",
+     "G3",
+     "G4",
+     "H2",
+     "H3",
+     "H4",
+     "I2",
+     "I3",
+     "I4"
+    ],
+    "fondo": "escena.horror.suelo_boveda",
+    "loseta": {
+     "clave": "loseta.horror_boveda_ancha",
+     "ancho": 4,
+     "alto": 3,
+     "at": "F2"
+    }
+   },
+   {
+    "tipo": "niebla",
+    "casillas": [
+     "V11",
+     "V12",
+     "V13",
+     "V14",
+     "W11",
+     "W12",
+     "W13",
+     "W14",
+     "X11",
+     "X12",
+     "X13",
+     "X14",
+     "Y11",
+     "Y12",
+     "Y13",
+     "Y14"
+    ],
+    "fondo": "escena.horror.suelo_niebla",
+    "loseta": {
+     "clave": "loseta.horror_niebla",
+     "ancho": 4,
+     "alto": 4,
+     "at": "V11"
+    }
+   },
+   {
+    "tipo": "rio",
+    "casillas": [
+     "J16",
+     "K16",
+     "L16"
+    ],
+    "fondo": "escena.horror.suelo_rio",
+    "loseta": {
+     "clave": "loseta.horror_rio",
+     "ancho": 8,
+     "alto": 1,
+     "at": "J16"
+    }
+   },
+   {
+    "tipo": "resbaladizo",
+    "casillas": [
+     "P3",
+     "Q3",
+     "O4",
+     "P4",
+     "K9",
+     "L9",
+     "K10",
+     "L10",
+     "K11",
+     "L11"
+    ],
+    "tras": "r_hielo",
+    "fondo": "escena.horror.suelo_resbaladizo",
+    "loseta": {
+     "clave": "loseta.horror_resbaladizo",
+     "ancho": 1,
+     "alto": 1
+    }
+   }
+  ],
+  "fondos": {
+   "sala": [
+    "escena.horror.suelo_sala_a",
+    "escena.horror.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.horror.suelo_pasillo"
+   ]
+  },
+  "jefe": {
+   "id": "kelvinos",
+   "figura": "kelvinos",
+   "at": "O15",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 5,
+    "ataque": 4,
+    "defensa": 4,
+    "cuerpo": 4,
+    "mente": 0,
+    "verificado": true,
+    "fuente": "El Horror Congelado, libro de misiones (08.1 - El Horror Congelado - Libro de Misiones.pdf, PDF con texto), p. 14 del PDF; cifras de la tabla MOVIMIENTO/ATAQUE/DEFENSA/CUERPO/MENTE leídas por posición de columna y comprobadas con el texto"
+   }
+  },
+  "monstruo_errante": {
+   "id": "yeti"
+  }
+ },
+ "texto": {
+  "historia": "Siglos atrás, el legendario bárbaro Kelvinos expulsó al Horror Congelado de esta misma montaña, pero jamás regresó con vida de la contienda. Ahora los rumores afirman que camina de nuevo entre nieblas ilusorias, reducido a un esclavo no muerto de su antiguo enemigo.",
+  "pergamino": "Escuchad la historia de Kelvinos, el poderoso guerrero que hace siglos derrotó al Horror Congelado y puso fin a su reinado en la Montaña de Hielo. Jamás volvió de aquella batalla y su cuerpo nunca fue hallado. Dicen que hoy vaga por estas cámaras como un muerto viviente sometido al Terror. Entrad por la puerta de hierro, otorgadle descanso y hallad la salida de madera.",
+  "notas": {
+   "A": "Quien registre por primera vez esta Bóveda de Hielo recoge 500 monedas de oro en el cofre.",
+   "B": "Quien registre este aposento encuentra dos pociones curativas de 4 puntos corporales cada una dentro del cofre.",
+   "C": "Kelvinos, antiguo campeón caído (movimiento 5, ataque 4, defensa 4, 4 puntos corporales y 0 mentales), custodia esta cámara. El primer héroe que busque tesoros aquí halla el Amuleto del Norte en el cofre.",
+   "D": "En la Habitación de la Niebla Viviente, las sombras y vapores confunden a los combatientes: cada vez que un héroe ataque, tira primero 1 dado de combate y solo acierta a un monstruo real si sale un escudo blanco."
+  },
+  "reglas_especiales": "Si pisáis donde se esconden, salen 2 yetis. Bóveda de hielo: si terminas el turno dentro, puedes perder 1 punto de cuerpo. Niebla viviente: antes de cada ataque tira 1 dado de combate; solo golpeas al monstruo de verdad si sale escudo blanco. Si un yeti te abraza, pierdes 2 puntos de cuerpo cada turno hasta que lo derrotéis.",
+  "cierre": "Al desplomarse Kelvinos en silencio, su alma encuentra al fin reposo y el Amuleto del Norte vuelve a manos dignas. El grupo abandona los salones brumosos por la puerta de madera, cada vez más cerca del Cetro Glacial."
+ },
+ "avisos": [
+  "Monstruo errante del libro: 2 yetis por aparición.",
+  "Habitación de la Niebla Viviente (nota D): el dado de combate previo a cada ataque para distinguir ilusión de monstruo real se resuelve en mesa.",
+  "Abrazo del yeti (2 daños por turno hasta abatirlo), ataque doble del oso polar de guerra y hurto del gremlin de hielo.",
+  "miniaturas pendientes (sin fichero): kelvinos"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "horror_m07_los_salones_de_kelvinos",
+  "resumen": "Incursión en las cámaras sepulcrales de Kelvinos para atravesar una bóveda helada, combatir entre la niebla ilusoria, derrotar al campeón caído y recuperar el Amuleto del Norte.",
+  "fuente": {
+   "pdf": "08.1 - El Horror Congelado - Libro de Misiones.pdf",
+   "paginas": "14"
+  }
+ }
+}

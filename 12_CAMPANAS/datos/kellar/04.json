@@ -257,5 +257,31 @@
         }
       ]
     }
+  ],
+  "fondos": {
+    "sala": [
+      "escena.kellar.suelo_sala_a",
+      "escena.kellar.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.kellar.suelo_pasillo"
+    ]
+  },
+  "suelos": [
+    {
+      "tipo": "forja",
+      "casillas": [
+        "B6",
+        "B7",
+        "B8"
+      ],
+      "fondo": "escena.kellar.suelo_forja",
+      "loseta": {
+        "clave": "loseta.kellar_forja",
+        "ancho": 1,
+        "alto": 3,
+        "at": "B6"
+      }
+    }
   ]
 }

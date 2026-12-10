@@ -177,5 +177,14 @@
         }
       ]
     }
-  ]
+  ],
+  "fondos": {
+    "sala": [
+      "escena.tormento.suelo_sala_a",
+      "escena.tormento.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.tormento.suelo_pasillo"
+    ]
+  }
 }

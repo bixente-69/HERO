@@ -55,6 +55,18 @@ export function propuestaInicial(heroesPeticion, guardados) {
   });
 }
 
+/**
+ * En una campaña se proponen los héroes que ya la juegan. Si la misión marca `plan.se_unen_heroes` (tras las pruebas en
+ * solitario de «El Horror Congelado» llega el resto del grupo) se añaden, como nuevos, los que le faltan.
+ */
+export function sumarLosQueSeUnen(propuesta, paquete) {
+  const pedidos = paquete?.peticion?.heroes;
+  if (!paquete?.plan?.se_unen_heroes || !Array.isArray(pedidos)) return propuesta;
+  const ya = new Set(propuesta.map((item) => item.heroe_base));
+  const faltan = pedidos.filter((base) => !ya.has(base)).slice(0, Math.max(0, pedidos.length - propuesta.length));
+  return [...propuesta, ...propuestaInicial(faltan, [])];
+}
+
 export function validarJugadores(jugadores, contexto = {}) {
   if (!Array.isArray(jugadores) || jugadores.length === 0) {
     return { ok: false, errores: [{ puesto: -1, motivo: MOTIVOS.sin_jugadores, texto: textoMotivo(MOTIVOS.sin_jugadores) }] };

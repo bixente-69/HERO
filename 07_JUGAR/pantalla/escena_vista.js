@@ -988,8 +988,12 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
   if (paso.area) raiz.setAttribute('data-escena-area', 'true');
 
   const marco = el(doc, 'div', mov ? 'escena-franja' : 'escena-marco'), contenido = el(doc, 'div', 'escena-contenido');
-  let fondo = null; try { fondo = opciones.urlGrafico?.('fondo.escena'); } catch (_) {}
-  if (fondo && !mov) marco.setAttribute('style', `background-image:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.62)),url("${String(fondo).replace(/"/g, '%22')}")`);
+  // C1: si la misión trae fondos propios, la animación ocurre sobre el suelo donde está pasando; si no, el fondo de siempre.
+  let fondoSuelo = null; try { fondoSuelo = opciones.urlFondoEscena?.(paso) ?? null; } catch (_) {}
+  let fondo = fondoSuelo; if (!fondo) { try { fondo = opciones.urlGrafico?.('fondo.escena'); } catch (_) {} }
+  const velado = fondoSuelo ? 'rgba(0,0,0,.45),rgba(0,0,0,.6)' : 'rgba(0,0,0,.62),rgba(0,0,0,.62)';
+  if (fondo && !mov) marco.setAttribute('style', `background-image:linear-gradient(${velado}),url("${String(fondo).replace(/"/g, '%22')}");background-size:cover;background-position:center`);
+  if (fondoSuelo && !mov) marco.setAttribute('data-fondo-suelo', 'true');
   const prog = el(doc, 'div', 'escena-progreso', { 'data-escena': 'progreso' });
   prog.textContent = f(frases, 'paso', 'Paso {i} de {n}', { i: numero(paso.indice, 1), n: numero(paso.total, 1) });
   const titulo = el(doc, 'h2', 'escena-titulo', { id: 'escena-titulo', 'data-escena': 'titulo' });

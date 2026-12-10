@@ -157,6 +157,24 @@
    "imagenes": {
     "portada": "escena.tormento.portada"
    }
+  },
+  {
+   "id": "horror",
+   "titulo": "El Horror Congelado",
+   "grupo": "oficial",
+   "descripcion": "Regresas al norte tras forjar tu nombre en las Tierras del Sur, pero los ancianos del clan te aguardan con el rostro sombrío junto al fuego.",
+   "misiones": 10,
+   "heroes_sugeridos": [
+    "brynn",
+    "galaden",
+    "kehli",
+    "syrus"
+   ],
+   "dificultad": "dificil",
+   "ruta": "horror",
+   "imagenes": {
+    "portada": "escena.horror.portada"
+   }
   }
  ]
 }

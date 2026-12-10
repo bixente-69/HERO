@@ -784,6 +784,15 @@
    "jefe": null,
    "victoria": null,
    "derrota": null
+  },
+  "fondos": {
+   "sala": [
+    "escena.maga.suelo_sala_a",
+    "escena.maga.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.maga.suelo_pasillo"
+   ]
   }
  },
  "texto": {

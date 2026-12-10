@@ -545,6 +545,15 @@
    "at": "F12",
    "modo": "encerrado"
   },
+  "fondos": {
+   "sala": [
+    "escena.libro_original.suelo_sala_a",
+    "escena.libro_original.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.libro_original.suelo_pasillo"
+   ]
+  },
   "monstruo_errante": {
    "id": "orco"
   }

@@ -816,15 +816,35 @@
       "K5"
      ]
     },
-    "repite": false,
+    "repite": true,
     "titulo": "El espejo se vuelve líquido",
     "texto": "El reflejo se abre hacia una versión oscura e invertida del templo.",
-    "mesa": "Solo puede cruzar quien porte un Amuleto Lunar. Desde el primer cruce, los espectros también usan ambos portales.",
+    "mesa": "Solo puede cruzar quien lleve un Amuleto Lunar. Para volver, pisad el otro espejo: está justo encima de donde aparecéis.",
     "imagen": "escena.luna.portal",
     "efectos": [
      {
       "tipo": "teletransporte",
       "a": "K15"
+     }
+    ]
+   },
+   {
+    "id": "m07_portal_vuelta",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "K14"
+     ]
+    },
+    "repite": true,
+    "titulo": "El otro espejo",
+    "texto": "En el templo oscuro brilla un segundo espejo. Al cruzarlo volvéis al mundo de siempre.",
+    "mesa": "Los espectros también pueden usarlo.",
+    "imagen": "escena.luna.portal",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "K6"
      }
     ]
    },
@@ -858,6 +878,15 @@
    "jefe": null,
    "victoria": null,
    "derrota": null
+  },
+  "fondos": {
+   "sala": [
+    "escena.luna.suelo_sala_a",
+    "escena.luna.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.luna.suelo_pasillo"
+   ]
   },
   "monstruo_errante": {
    "id": "asesina"

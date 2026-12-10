@@ -666,6 +666,105 @@
    "victoria": null,
    "derrota": null
   },
+  "suelos": [
+   {
+    "tipo": "escalones",
+    "casillas": [
+     "K1",
+     "L1",
+     "M1"
+    ],
+    "loseta": {
+     "clave": "loseta.kellar_escalon_corto",
+     "ancho": 3,
+     "alto": 1,
+     "at": "K1"
+    }
+   },
+   {
+    "tipo": "escalones",
+    "casillas": [
+     "L7",
+     "M7",
+     "N7",
+     "O7",
+     "P7"
+    ],
+    "loseta": {
+     "clave": "loseta.kellar_escalon_largo",
+     "ancho": 5,
+     "alto": 1,
+     "at": "L7"
+    }
+   },
+   {
+    "tipo": "escalones",
+    "casillas": [
+     "K13",
+     "L13",
+     "M13",
+     "N13",
+     "O13"
+    ],
+    "loseta": {
+     "clave": "loseta.kellar_escalon_largo",
+     "ancho": 5,
+     "alto": 1,
+     "at": "K13"
+    }
+   },
+   {
+    "tipo": "escalones",
+    "casillas": [
+     "M19",
+     "N19",
+     "O19"
+    ],
+    "loseta": {
+     "clave": "loseta.kellar_escalon_corto",
+     "ancho": 3,
+     "alto": 1,
+     "at": "M19"
+    }
+   },
+   {
+    "tipo": "escalones",
+    "casillas": [
+     "A13",
+     "A14",
+     "A15"
+    ],
+    "loseta": {
+     "clave": "loseta.kellar_escalon_corto_alto",
+     "ancho": 1,
+     "alto": 3,
+     "at": "A13"
+    }
+   },
+   {
+    "tipo": "escalones",
+    "casillas": [
+     "Z8",
+     "Z9",
+     "Z10"
+    ],
+    "loseta": {
+     "clave": "loseta.kellar_escalon_corto_alto",
+     "ancho": 1,
+     "alto": 3,
+     "at": "Z8"
+    }
+   }
+  ],
+  "fondos": {
+   "sala": [
+    "escena.kellar.suelo_sala_a",
+    "escena.kellar.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.kellar.suelo_pasillo"
+   ]
+  },
   "monstruo_errante": {
    "id": "orco"
   }

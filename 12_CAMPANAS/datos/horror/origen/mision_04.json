@@ -1,0 +1,1143 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_04",
+ "titulo": "La Puerta Glacial",
+ "orden": 4,
+ "de": 10,
+ "campana_id": "horror",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8004,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 04",
+   "enemigos": [
+    "abominacion",
+    "ballestero_tenebroso",
+    "espadachin_tenebroso",
+    "esqueleto",
+    "gargola",
+    "goblin",
+    "guerrero_terror",
+    "momia",
+    "orco",
+    "oso_polar_de_guerra",
+    "yeti",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "potro_tortura",
+    "tumba"
+   ],
+   "trampas": [
+    "foso",
+    "lanza",
+    "trampa_estalactita",
+    "trampa_hacha_oscilante"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 13,
+    "max": 13
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "abominacion",
+     "cantidad": 2
+    },
+    {
+     "id": "ballestero_tenebroso",
+     "cantidad": 2
+    },
+    {
+     "id": "espadachin_tenebroso",
+     "cantidad": 2
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 4
+    },
+    {
+     "id": "gargola",
+     "cantidad": 1
+    },
+    {
+     "id": "goblin",
+     "cantidad": 2
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 2
+    },
+    {
+     "id": "momia",
+     "cantidad": 3
+    },
+    {
+     "id": "orco",
+     "cantidad": 7
+    },
+    {
+     "id": "oso_polar_de_guerra",
+     "cantidad": 3
+    },
+    {
+     "id": "yeti",
+     "cantidad": 2
+    },
+    {
+     "id": "zombi",
+     "cantidad": 2
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "banco_alquimista",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "potro_tortura",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "abominacion"
+  }
+ },
+ "quest": {
+  "id": "mision_04",
+  "title": "La Puerta Glacial",
+  "rock": [
+   "R11:Y11",
+   "R12:Z13",
+   "O14:Z18",
+   "P19:Z19"
+  ],
+  "doors": [
+   {
+    "at": "B5",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "D2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "X2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "I5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "P7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V9",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z9",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "G10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "C11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H11",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "G14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "E15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "A1",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "Z1",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "P5",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "biblioteca",
+    "at": "R2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "mesa",
+    "at": "F5",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "tumba",
+    "at": "D7",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "R7",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "potro_tortura",
+    "at": "W7",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "alacena",
+    "at": "L8",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "cofre",
+    "at": "I12"
+   },
+   {
+    "kind": "chimenea",
+    "at": "L12",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "mesa",
+    "at": "B13",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "banco_alquimista",
+    "at": "J14",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "biblioteca",
+    "at": "F18",
+    "w": 3,
+    "h": 1
+   }
+  ],
+  "traps": [
+   {
+    "kind": "foso",
+    "at": "B1"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "H2"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "G3"
+   },
+   {
+    "kind": "trampa_estalactita",
+    "at": "H4"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "I5"
+   },
+   {
+    "kind": "foso",
+    "at": "Z10"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "F12"
+   },
+   {
+    "kind": "trampa_hacha_oscilante",
+    "at": "G12"
+   },
+   {
+    "kind": "lanza",
+    "at": "F13"
+   },
+   {
+    "kind": "foso",
+    "at": "G13"
+   },
+   {
+    "kind": "lanza",
+    "at": "J17"
+   },
+   {
+    "kind": "foso",
+    "at": "K17"
+   },
+   {
+    "kind": "lanza",
+    "at": "L17"
+   }
+  ],
+  "blocked": [
+   "V1",
+   "M2",
+   "N2",
+   "Z2",
+   "B10",
+   "I10",
+   "Z11",
+   "O19"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "abominacion",
+    "at": "C3"
+   },
+   {
+    "kind": "abominacion",
+    "at": "D3"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "W3"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "X3"
+   },
+   {
+    "kind": "momia",
+    "at": "O4"
+   },
+   {
+    "kind": "momia",
+    "at": "Q4"
+   },
+   {
+    "kind": "yeti",
+    "at": "D5"
+   },
+   {
+    "kind": "oso_polar_de_guerra",
+    "at": "C6"
+   },
+   {
+    "kind": "ballestero_tenebroso",
+    "at": "W6"
+   },
+   {
+    "kind": "ballestero_tenebroso",
+    "at": "X6"
+   },
+   {
+    "kind": "yeti",
+    "at": "B7"
+   },
+   {
+    "kind": "zombi",
+    "at": "S7"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "T7"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S8"
+   },
+   {
+    "kind": "zombi",
+    "at": "T8"
+   },
+   {
+    "kind": "espadachin_tenebroso",
+    "at": "V8"
+   },
+   {
+    "kind": "espadachin_tenebroso",
+    "at": "Y8"
+   },
+   {
+    "kind": "orco",
+    "at": "M9"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "O9"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "D10"
+   },
+   {
+    "kind": "momia",
+    "at": "E10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "F10"
+   },
+   {
+    "kind": "orco",
+    "at": "M10"
+   },
+   {
+    "kind": "gargola",
+    "at": "P10"
+   },
+   {
+    "kind": "orco",
+    "at": "M11"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "O11"
+   },
+   {
+    "kind": "orco",
+    "at": "G15"
+   },
+   {
+    "kind": "goblin",
+    "at": "H15"
+   },
+   {
+    "kind": "orco",
+    "at": "G16"
+   },
+   {
+    "kind": "orco",
+    "at": "H16"
+   },
+   {
+    "kind": "goblin",
+    "at": "G17"
+   },
+   {
+    "kind": "orco",
+    "at": "H17"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "E",
+    "at": "O2"
+   },
+   {
+    "letter": "B",
+    "at": "P4"
+   },
+   {
+    "letter": "A",
+    "at": "C9"
+   },
+   {
+    "letter": "D",
+    "at": "I13"
+   },
+   {
+    "letter": "B",
+    "at": "D15"
+   },
+   {
+    "letter": "C",
+    "at": "I18"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Atraviesa las cámaras exteriores de la Montaña de Hielo desde la puerta de hierro hasta localizar la salida de madera.",
+   "donde": "Z1"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A1",
+   "borde": "N"
+  },
+  "zonas": [
+   {
+    "letra": "E",
+    "at": "O2",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La cornisa que rodea el abismo es extremadamente resbaladiza. "
+    },
+    "sala": "S4"
+   },
+   {
+    "letra": "B",
+    "at": "P4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Una jaula cerrada en el centro encierra a un gremlin de hielo que suplica ser liberado para vengarse de su amo. "
+    },
+    "sala": "S4"
+   },
+   {
+    "letra": "A",
+    "at": "C9",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Quien inspeccione primero esta cámara recoge las Raquetas de Nieve de Velocidad depositadas encima de la tumba."
+    },
+    "sala": "S7"
+   },
+   {
+    "letra": "D",
+    "at": "I13",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este cofre oculta una trampa explosiva: si se registra sin desactivarla antes, todos los héroes presentes en la sala pierden 2 puntos corporales. "
+    },
+    "sala": "S14"
+   },
+   {
+    "letra": "B",
+    "at": "D15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Una jaula cerrada en el centro encierra a un gremlin de hielo que suplica ser liberado para vengarse de su amo. "
+    },
+    "sala": "S20"
+   },
+   {
+    "letra": "C",
+    "at": "I18",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El primer aventurero que registre esta cámara descubre un pergamino de hechizo escondido en la estantería y roba uno al azar."
+    },
+    "sala": "S17"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "abominacion",
+    "cantidad": 2
+   },
+   {
+    "id": "ballestero_tenebroso",
+    "cantidad": 2
+   },
+   {
+    "id": "espadachin_tenebroso",
+    "cantidad": 2
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 4
+   },
+   {
+    "id": "gargola",
+    "cantidad": 1
+   },
+   {
+    "id": "goblin",
+    "cantidad": 2
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 2
+   },
+   {
+    "id": "momia",
+    "cantidad": 3
+   },
+   {
+    "id": "orco",
+    "cantidad": 7
+   },
+   {
+    "id": "oso_polar_de_guerra",
+    "cantidad": 3
+   },
+   {
+    "id": "yeti",
+    "cantidad": 2
+   },
+   {
+    "id": "zombi",
+    "cantidad": 2
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "terreno_peligroso",
+   "monstruo_ladron",
+   "emboscada"
+  ],
+  "salida": {
+   "at": "Z1",
+   "borde": "E"
+  },
+  "momentos": [
+   {
+    "id": "m04_tumba_a",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "C9",
+      "D7",
+      "B8"
+     ]
+    },
+    "repite": false,
+    "titulo": "Raquetas de Nieve de Velocidad",
+    "texto": "Sobre la fría piedra del sepulcro descansan unas raquetas tejidas con runas ancestrales. Al calzarlas, los pasos sobre el hielo parecen ingrávidos.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "raquetas_nieve_velocidad"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m04_jaula_gremlin_b",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "C16",
+      "D15"
+     ]
+    },
+    "repite": false,
+    "titulo": "El cautivo tras los barrotes",
+    "texto": "En el centro de la celda, un gremlin de hielo agita los barrotes de una jaula y jura ayudar a los héroes contra su cruel señor si le devuelven la libertad.",
+    "mesa": "El gremlin no pelea. Si un héroe se pone junto a la jaula y decide abrirla, el gremlin sale, le quita un objeto que no lleve puesto y se escapa: táchalo de su hoja.",
+    "imagen": "escena.horror.suelo_jaula",
+    "efectos": []
+   },
+   {
+    "id": "m04_biblioteca_c",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "I18",
+      "F18",
+      "G16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Pergamino oculto",
+    "texto": "Detrás de varios volúmenes roídos por la humedad en la estantería aparece un rollo de pergamino sellado con cera azul.",
+    "mesa": "Robad un pergamino de hechizo al azar del mazo de la expansión y anotadlo en la hoja del héroe.",
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pergamino_hechizo_artefactos"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m04_cofre_trampa_d",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "I13",
+      "I12",
+      "H12"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Estallido en el cofre!",
+    "texto": "Al forzar la cerradura, una carga oculta estalla sacudiendo toda la sala con esquirlas heladas. Entre los restos humeantes brillan seiscientas monedas de oro.",
+    "mesa": "Repartid las 600 monedas de oro en partes iguales entre los héroes supervivientes.",
+    "imagen": "escena.general.trampa",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 2,
+      "a": "sala"
+     },
+     {
+      "tipo": "tesoro",
+      "oro": 600,
+      "repartir": true,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m04_cornisa_e",
+    "cuando": {
+     "tipo": "fin_turno_en",
+     "casillas": [
+      "O2",
+      "P2",
+      "Q2",
+      "O3",
+      "P3",
+      "Q3",
+      "O4",
+      "P4",
+      "Q4",
+      "O5",
+      "P5",
+      "Q5",
+      "O6",
+      "P6",
+      "Q6"
+     ]
+    },
+    "repite": true,
+    "titulo": "Cornisa de hielo",
+    "texto": "El suelo estrecho que bordea la grieta sin fondo está pulido como un cristal y cruje bajo el peso de las botas.",
+    "mesa": "Al terminar el turno en la cornisa, la app tira 1 dado rojo: con 1 sufres 1 daño por resbalón (en mesa física, un doble escudo negro precipita al abismo).",
+    "imagen": "escena.horror.suelo_cornisa",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 1,
+        "texto": "El hielo cede bajo el pie del héroe y se golpea contra el saliente helado.",
+        "efectos": [
+         {
+          "tipo": "dano",
+          "puntos": 1,
+          "a": "heroe"
+         }
+        ]
+       },
+       {
+        "de": 2,
+        "a": 6,
+        "texto": "El aventurero afianza el paso pegado a la pared sin perder el equilibrio.",
+        "efectos": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "r_errante_p1",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "P1"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "abominacion",
+      "cantidad": 2,
+      "en": "P1"
+     }
+    ]
+   },
+   {
+    "id": "r_errante_a10",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "A10"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "abominacion",
+      "cantidad": 2,
+      "en": "A10"
+     }
+    ]
+   },
+   {
+    "id": "r_errante_o13",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "O13"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Algo sale del hielo!",
+    "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
+    "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "imagen": "escena.horror.monstruos_hielo",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "abominacion",
+      "cantidad": 2,
+      "en": "O13"
+     }
+    ]
+   },
+   {
+    "id": "r_tobogan",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "R10"
+     ]
+    },
+    "repite": true,
+    "titulo": "¡Tobogán de hielo!",
+    "texto": "Los pies se te van y bajas disparado por una rampa de hielo pulido, sin nada a lo que agarrarte, hasta el final.",
+    "mesa": "Mueve la figura al final del tobogán. Su turno termina.",
+    "imagen": "escena.horror.suelo_tobogan",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 2,
+        "texto": "Te das un buen golpe al frenar: pierdes 1 punto de cuerpo.",
+        "efectos": [
+         {
+          "tipo": "dano",
+          "puntos": 1,
+          "a": "heroe"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 6,
+        "texto": "Aterrizas de pie y sin un rasguño.",
+        "efectos": []
+       }
+      ]
+     },
+     {
+      "tipo": "teletransporte",
+      "a": "Y10"
+     }
+    ]
+   },
+   {
+    "id": "r_rio",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "J4",
+      "K4",
+      "L4"
+     ]
+    },
+    "repite": true,
+    "titulo": "Río helado",
+    "texto": "Metes las piernas en un arroyo de agua casi congelada. El frío te muerde hasta los huesos.",
+    "mesa": "En el río cada casilla cuenta como 2: avanza la mitad mientras estés dentro. A los monstruos no les afecta.",
+    "imagen": "escena.horror.suelo_rio",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 2,
+        "texto": "El frío te hace daño: pierdes 1 punto de cuerpo.",
+        "efectos": [
+         {
+          "tipo": "dano",
+          "puntos": 1,
+          "a": "heroe"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 6,
+        "texto": "Aguantas la helada sin hacerte nada.",
+        "efectos": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.horror.m04",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "se_unen_heroes": true,
+  "suelos": [
+   {
+    "tipo": "rio",
+    "casillas": [
+     "J4",
+     "K4",
+     "L4"
+    ],
+    "fondo": "escena.horror.suelo_rio",
+    "loseta": {
+     "clave": "loseta.horror_rio",
+     "ancho": 8,
+     "alto": 1,
+     "at": "J4"
+    }
+   },
+   {
+    "tipo": "cornisa",
+    "casillas": [
+     "O2",
+     "O3",
+     "O4",
+     "O5",
+     "O6",
+     "P2",
+     "P3",
+     "P4",
+     "P5",
+     "P6",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6"
+    ],
+    "fondo": "escena.horror.suelo_cornisa",
+    "loseta": {
+     "clave": "loseta.horror_cornisa",
+     "ancho": 3,
+     "alto": 5,
+     "at": "O2"
+    }
+   },
+   {
+    "tipo": "jaula",
+    "casillas": [
+     "B15",
+     "B16",
+     "B17",
+     "B18",
+     "C15",
+     "C16",
+     "C17",
+     "C18",
+     "D15",
+     "D16",
+     "D17",
+     "D18",
+     "E15",
+     "E16",
+     "E17",
+     "E18"
+    ],
+    "fondo": "escena.horror.suelo_jaula",
+    "loseta": {
+     "clave": "loseta.horror_jaula",
+     "ancho": 4,
+     "alto": 4,
+     "at": "B15"
+    }
+   },
+   {
+    "tipo": "tobogan",
+    "casillas": [
+     "R10",
+     "S10",
+     "T10",
+     "U10",
+     "V10",
+     "W10",
+     "X10",
+     "Y10"
+    ],
+    "tras": "r_tobogan",
+    "fondo": "escena.horror.suelo_tobogan",
+    "loseta": {
+     "clave": "loseta.horror_tobogan_este",
+     "ancho": 8,
+     "alto": 1,
+     "at": "R10"
+    }
+   }
+  ],
+  "fondos": {
+   "sala": [
+    "escena.horror.suelo_sala_a",
+    "escena.horror.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.horror.suelo_pasillo"
+   ]
+  },
+  "monstruo_errante": {
+   "id": "abominacion"
+  }
+ },
+ "texto": {
+  "historia": "Con el anciano Gothar a salvo y la valía de Brynn probada ante el clan, la guerrera reúne a Galaden, Kehli y Syrus frente a la entrada helada de la Montaña de Hielo. Tras una pesada puerta de hierro aguardan salas infestadas de monstruos, una grieta abismal bordeada por cornisas traicioneras y un astuto gremlin tras los barrotes.",
+  "pergamino": "¡Habéis triunfado en vuestro empeño previo! Los ancianos os confían ahora la expedición completa contra el Horror Congelado. Brynn, Galaden, Kehli y Syrus deben cruzar esa imponente puerta de hierro para penetrar en los salones exteriores de su fortaleza subterránea. Buscad la salida de madera que abre camino hacia las profundidades de la montaña.",
+  "notas": {
+   "A": "Quien inspeccione primero esta cámara recoge las Raquetas de Nieve de Velocidad depositadas encima de la tumba.",
+   "B": "Una jaula cerrada en el centro encierra a un gremlin de hielo que suplica ser liberado para vengarse de su amo. Si un héroe se acerca y lo suelta, la criatura le roba un objeto que no lleve equipado ni empuñado y huye de inmediato por un agujero.",
+   "C": "El primer aventurero que registre esta cámara descubre un pergamino de hechizo escondido en la estantería y roba uno al azar.",
+   "D": "Este cofre oculta una trampa explosiva: si se registra sin desactivarla antes, todos los héroes presentes en la sala pierden 2 puntos corporales. Guarda 600 monedas de oro.",
+   "E": "La cornisa que rodea el abismo es extremadamente resbaladiza. Quien cruce o permanezca en esta estancia corre el riesgo de resbalar y caer al vacío."
+  },
+  "reglas_especiales": "Desde esta misión podéis contratar mercenarios antes de entrar. Si pisáis donde se esconden, salen 2 abominaciones. Cornisa de hielo: si terminas el turno en ella, puedes resbalar y perder 1 punto de cuerpo. Río helado: cada casilla cuenta como 2 y el frío puede quitarte 1 punto de cuerpo.",
+  "cierre": "Superadas las cornisas y las emboscadas de las cámaras exteriores, el grupo empuja la puerta de madera. Más allá desciende el aire glacial de las galerías profundas."
+ },
+ "avisos": [
+  "Monstruo errante del libro: 2 abominaciones por aparición.",
+  "Jaula del gremlin de la nota B: en mesa física los jugadores deciden si abrirla junto a ella; si lo hacen, roba un objeto no equipado y se retira del tablero.",
+  "Regla completa de la cornisa de hielo (nota E) y del río helado: en la app la cornisa aplica daño leve automático; la caída mortal por doble escudo negro y el coste doble de río helado se gestionan en mesa.",
+  "Contratación de mercenarios entre misiones y reglas de abrazo del yeti, ataque doble del oso polar y robo del gremlin."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "horror_m04_la_puerta_glacial",
+  "resumen": "Primera incursión grupal de los cuatro héroes en las cámaras exteriores de la Montaña de Hielo, enfrentando abominaciones, un gremlin traicionero, un cofre explosivo y una cornisa mortal.",
+  "fuente": {
+   "pdf": "08.1 - El Horror Congelado - Libro de Misiones.pdf",
+   "paginas": "11"
+  }
+ }
+}

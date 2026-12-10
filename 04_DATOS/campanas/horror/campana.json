@@ -1,0 +1,187 @@
+{
+ "formato": "deshero_campana_app",
+ "version": 1,
+ "id": "horror",
+ "titulo": "El Horror Congelado",
+ "grupo": "oficial",
+ "descripcion": "Regresas al norte tras forjar tu nombre en las Tierras del Sur, pero los ancianos del clan te aguardan con el rostro sombrío junto al fuego.",
+ "relato": "Regresas al norte tras forjar tu nombre en las Tierras del Sur, pero los ancianos del clan te aguardan con el rostro sombrío junto al fuego. Un enemigo ancestral al que todos creían vencido para siempre ha despertado bajo la nieve: el Horror Congelado ha respondido al llamamiento de Zargon y ha vuelto a ocupar su trono helado en lo más hondo de la Montaña de Hielo. Desde allí empuña el Cetro de la Majestad Glacial, un artefacto oscuro con el que pretende sepultar las Tierras del Norte y el Reino entero bajo un invierno eterno. Antes de guiar a tus compañeros Galaden, Kehli y Syrus contra la fortaleza, deberás demostrar tu temple en tres duras pruebas en solitario. Solo cuando hayas superado esos desafíos marcharéis juntos a destruir el Cetro y acabar para siempre con el tirano de escarcha.",
+ "epilogo": "Con la caída del Horror Congelado en su cámara del trono, la ventisca maligna se disipa sobre la Montaña de Hielo y el Reino queda a salvo de una helada devastadora. Los ancianos de la tribu cumplen su palabra y recompensan al grupo con mil monedas de oro para cada aventurero, celebrando un gran festín nocturno repleto de música, cánticos y relatos de vuestra gesta. Sin embargo, la calma no será eterna: el influjo de Zargon sigue extendiéndose por otras fronteras lejanas y la sombra del mal podría regresar algún día. Por esta noche, los cuatro héroes alzan sus copas como salvadores del norte antes de que el deber vuelva a reclamar su acero.",
+ "villano": "horror_congelado",
+ "heroes_sugeridos": [
+  "brynn",
+  "galaden",
+  "kehli",
+  "syrus"
+ ],
+ "dificultad": "dificil",
+ "imagenes": {
+  "portada": "escena.horror.portada",
+  "prologo": "escena.horror.consejo",
+  "epilogo": "escena.horror.epilogo"
+ },
+ "misiones": [
+  {
+   "orden": 1,
+   "paquete": "mision_01.json",
+   "paquete_id": "horror_mision_01",
+   "titulo": "El Paso de Xanon",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Paso de Xanon, Cordillera Ciberiana",
+   "resumen": "Los ancianos han puesto a prueba el valor de Brynn con una incursión en solitario. Los siervos del Horror Congelado han tomado el bastión que guarda el Paso de Xanon, cerrando la única ruta hacia las cumbres heladas.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [
+     "ballesta"
+    ],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 2,
+   "paquete": "mision_02.json",
+   "paquete_id": "horror_mision_02",
+   "titulo": "La Prueba de Hielo",
+   "rol": "introduccion",
+   "tipo": "matar_jefe",
+   "lugar": "Puesto avanzado en la Cordillera Ciberiana",
+   "resumen": "Al otro lado del Paso de Xanon se oculta una guarida excavada bajo la ladera helada. Desde esa base de operaciones, los esbirros del Horror Congelado hostigan las aldeas de la frontera.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 3,
+   "paquete": "mision_03.json",
+   "paquete_id": "horror_mision_03",
+   "titulo": "El Rescate",
+   "rol": "introduccion",
+   "tipo": "rescatar",
+   "lugar": "Fortaleza del Terror, Montaña de Hielo",
+   "resumen": "Para completar su tercera y última prueba en solitario, Brynn debe infiltrarse en un bastión enemigo próximo a la Montaña de Hielo.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 4,
+   "paquete": "mision_04.json",
+   "paquete_id": "horror_mision_04",
+   "titulo": "La Puerta Glacial",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Cámaras exteriores, Montaña de Hielo",
+   "resumen": "Con el anciano Gothar a salvo y la valía de Brynn probada ante el clan, la guerrera reúne a Galaden, Kehli y Syrus frente a la entrada helada de la Montaña de Hielo.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 5,
+   "paquete": "mision_05.json",
+   "paquete_id": "horror_mision_05",
+   "titulo": "Las Letales Profundidades",
+   "rol": "climax",
+   "tipo": "huir",
+   "lugar": "Galerías profundas, Montaña de Hielo",
+   "resumen": "La alarma resuena por las entrañas de la Montaña de Hielo mientras los sirvientes del Horror Congelado despiertan en sus criptas de escarcha.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 6,
+   "paquete": "mision_06.json",
+   "paquete_id": "horror_mision_06",
+   "titulo": "El Camino Congelado",
+   "rol": "climax",
+   "tipo": "huir",
+   "lugar": "Pasillos olvidados, Montaña de Hielo",
+   "resumen": "Tras dejar atrás el dominio de Vilor, los héroes penetran en una red de corredores olvidados durante centurias.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 7,
+   "paquete": "mision_07.json",
+   "paquete_id": "horror_mision_07",
+   "titulo": "Los Salones de Kelvinos",
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "Salones de Kelvinos, Montaña de Hielo",
+   "resumen": "Siglos atrás, el legendario bárbaro Kelvinos expulsó al Horror Congelado de esta misma montaña, pero jamás regresó con vida de la contienda.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 8,
+   "paquete": "mision_08.json",
+   "paquete_id": "horror_mision_08",
+   "titulo": "La Búsqueda del Cetro",
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "Sala del Cetro, Montaña de Hielo",
+   "resumen": "Mientras el Cetro de la Majestad Glacial permanezca entero, el Horror Congelado resultará invulnerable a cualquier arma.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 9,
+   "paquete": "mision_09.json",
+   "paquete_id": "horror_mision_09",
+   "titulo": "El Corazón de Hielo: las catacumbas",
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "Catacumbas Heladas, Montaña de Hielo",
+   "resumen": "Con el Cetro reducido a polvo, el Horror Congelado es al fin vulnerable, pero la puerta de su Sede del Poder permanece sellada con una cerradura de hielo puro.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 10,
+   "paquete": "mision_10.json",
+   "paquete_id": "horror_mision_10",
+   "titulo": "El Corazón de Hielo: la Sede del Poder",
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "Sede del Poder, Montaña de Hielo",
+   "resumen": "Con la Llave de Cristal en su poder y el Cetro destruido, los cuatro héroes regresan al nivel superior para afrontar la batalla más dura de las Tierras del Norte.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 4000,
+    "objetos": [],
+    "arrastra": []
+   }
+  }
+ ]
+}

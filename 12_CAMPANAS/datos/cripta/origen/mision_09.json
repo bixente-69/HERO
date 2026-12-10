@@ -640,6 +640,15 @@
    "victoria": null,
    "derrota": null
   },
+  "fondos": {
+   "sala": [
+    "escena.cripta.suelo_sala_a",
+    "escena.cripta.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.cripta.suelo_pasillo"
+   ]
+  },
   "jefe": {
    "id": "kedrick_gilbane",
    "figura": "kedrick_gilbane",

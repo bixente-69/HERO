@@ -1,229 +1,238 @@
 {
- "formato": "deshero_libro_original_mision",
- "version": 1,
- "orden": 2,
- "ficha": "original_02",
- "historia_id": "hq_m02_el_rescate_de_sir_ragnar",
- "titulo": "El Rescate de Sir Ragnar",
- "lugar": "Prisión de Ulag",
- "rol": "desarrollo",
- "tipo_objetivo": "rescatar",
- "objetivo": {
-  "descripcion": "Dar con la celda de Sir Ragnar y escoltarlo ileso hasta la escalera de salida.",
-  "donde": "F12"
- },
- "jefe": null,
- "pnj": [
-  {
-   "id": "sir_ragnar",
-   "at": "F12",
-   "modo": "encerrado"
-  }
- ],
- "inicio": {
-  "modo": "escalera",
-  "at": "K8"
- },
- "salida": null,
- "transporte": null,
- "cambios_mapa": [],
- "imagenes": {
-  "entrada": "escena.original.m02",
-  "jefe": null,
-  "victoria": null,
-  "derrota": null
- },
- "recompensa": {
-  "oro": 240,
-  "objetos": [],
-  "arrastra": []
- },
- "monstruo_errante": "orco",
- "dificultad": "media",
- "texto": {
-  "historia": "Una aciaga noticia conmociona a la corte real: Sir Ragnar, valeroso campeón de la corona, ha caído en manos enemigas durante una incursión fronteriza. Las pesquisas apuntan a que los clanes orcos liderados por el cabecilla Ulag lo retienen prisionero en un complejo subterráneo fortificado. El monarca y el príncipe reclaman un comando audaz que se interne en el presidio y extraiga al noble con vida.",
-  "pergamino": "Llegan graves noticias desde los confines orientales, nobles camaradas. Uno de los más ilustres adalides de la corte, Sir Ragnar, ha sido apresado por las mesnadas del caudillo orco Ulag. Vuestro cometido consiste en infiltraros en el bastión, dar con el caballero y escoltarlo sano y salvo hasta la escalera de acceso. Si lográis devolverlo con vida al amparo de nuestras fuerzas, el príncipe Magnus os gratificará con 240 monedas de oro; mas si el prisionero sucumbe a las heridas o al acero enemigo, no percibiréis paga alguna.",
-  "notas": {
-   "A": "Este baúl oculta un resorte con aguja envenenada. Cualquier aventurero que busque tesoro sin neutralizar la trampa previamente sufre 1 punto de daño corporal. El interior del arcón carece de contenido.",
-   "B": "El héroe que registre esta estancia en pos de riquezas halla 60 monedas de oro en el interior del arcón, junto a un frasco de poción curativa capaz de restaurar hasta 4 puntos de cuerpo al consumirse.",
-   "X": "Aquí está cautivo Sir Ragnar, representado en el tablero mediante la miniatura del Hechicero del Terror. Nada más franquear la celda, se desata la alarma del bastión: Zargon sitúa todos los elementos restantes con sus accesos abiertos de par en par. Para desplazar al noble malherido, quien abrió la puerta arroja un dado carmesí tras finalizar su turno; Sir Ragnar dispone de 2 puntos de cuerpo, defiende con 2 dados y no puede realizar ataques."
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 2,
+  "ficha": "original_02",
+  "historia_id": "hq_m02_el_rescate_de_sir_ragnar",
+  "titulo": "El Rescate de Sir Ragnar",
+  "lugar": "Prisión de Ulag",
+  "rol": "desarrollo",
+  "tipo_objetivo": "rescatar",
+  "objetivo": {
+    "descripcion": "Dar con la celda de Sir Ragnar y escoltarlo ileso hasta la escalera de salida.",
+    "donde": "F12"
   },
-  "reglas_especiales": "En cuanto los héroes acceden a la celda de Sir Ragnar, suena una alarma general: Zargon descubre de inmediato todas las salas restantes colocando sus monstruos y muebles, con las puertas totalmente abiertas. El héroe que liberó al caballero asume su traslado al final de su propio turno empleando un único dado de avance. Sir Ragnar tiene 2 puntos de cuerpo, no efectúa ataques y se defiende con 2 dados. Está prohibido buscar tesoro en la celda.",
-  "cierre": "Sir Ragnar logra pisar los peldaños de la escalera arropado por la escolta de los aventureros. Pese a sus graves heridas, el noble caballero dedica palabras de gratitud a sus salvadores antes de ser conducido a palacio, donde el príncipe Magnus hace entrega de la generosa paga prometida."
- },
- "resumen": "El príncipe Magnus encomienda a los aventureros el rescate de Sir Ragnar de una sombría prisión orca. Tras liberarlo, deberán escoltarlo malherido hasta la escalera sorteando una peligrosa alarma general.",
- "momentos": [
-  {
-   "id": "m02_cofre_a",
-   "cuando": {
-    "tipo": "buscar_tesoro_en",
-    "casillas": [
-     "D14"
-    ]
-   },
-   "repite": false,
-   "titulo": "¡Aguja envenenada!",
-   "texto": "Al forzar el cierre del cofre salta una fina aguja impregnada de ponzoña que hiere al explorador. Para colmo, dentro no hay ni una sola moneda.",
-   "mesa": "Si ya habíais desarmado la trampa de aguja en mesa, ignorad la pérdida de 1 punto de cuerpo.",
-   "imagen": "escena.general.trampa",
-   "efectos": [
+  "jefe": null,
+  "pnj": [
     {
-     "tipo": "dano",
-     "puntos": 1,
-     "cifra": "cuerpo",
-     "a": "heroe"
+      "id": "sir_ragnar",
+      "at": "F12",
+      "modo": "encerrado"
+    }
+  ],
+  "inicio": {
+    "modo": "escalera",
+    "at": "K8"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [],
+  "imagenes": {
+    "entrada": "escena.original.m02",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "recompensa": {
+    "oro": 240,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "orco",
+  "dificultad": "media",
+  "texto": {
+    "historia": "Una aciaga noticia conmociona a la corte real: Sir Ragnar, valeroso campeón de la corona, ha caído en manos enemigas durante una incursión fronteriza. Las pesquisas apuntan a que los clanes orcos liderados por el cabecilla Ulag lo retienen prisionero en un complejo subterráneo fortificado. El monarca y el príncipe reclaman un comando audaz que se interne en el presidio y extraiga al noble con vida.",
+    "pergamino": "Llegan graves noticias desde los confines orientales, nobles camaradas. Uno de los más ilustres adalides de la corte, Sir Ragnar, ha sido apresado por las mesnadas del caudillo orco Ulag. Vuestro cometido consiste en infiltraros en el bastión, dar con el caballero y escoltarlo sano y salvo hasta la escalera de acceso. Si lográis devolverlo con vida al amparo de nuestras fuerzas, el príncipe Magnus os gratificará con 240 monedas de oro; mas si el prisionero sucumbe a las heridas o al acero enemigo, no percibiréis paga alguna.",
+    "notas": {
+      "A": "Este baúl oculta un resorte con aguja envenenada. Cualquier aventurero que busque tesoro sin neutralizar la trampa previamente sufre 1 punto de daño corporal. El interior del arcón carece de contenido.",
+      "B": "El héroe que registre esta estancia en pos de riquezas halla 60 monedas de oro en el interior del arcón, junto a un frasco de poción curativa capaz de restaurar hasta 4 puntos de cuerpo al consumirse.",
+      "X": "Aquí está cautivo Sir Ragnar, representado en el tablero mediante la miniatura del Hechicero del Terror. Nada más franquear la celda, se desata la alarma del bastión: Zargon sitúa todos los elementos restantes con sus accesos abiertos de par en par. Para desplazar al noble malherido, quien abrió la puerta arroja un dado carmesí tras finalizar su turno; Sir Ragnar dispone de 2 puntos de cuerpo, defiende con 2 dados y no puede realizar ataques."
+    },
+    "reglas_especiales": "En cuanto los héroes acceden a la celda de Sir Ragnar, suena una alarma general: Zargon descubre de inmediato todas las salas restantes colocando sus monstruos y muebles, con las puertas totalmente abiertas. El héroe que liberó al caballero asume su traslado al final de su propio turno empleando un único dado de avance. Sir Ragnar tiene 2 puntos de cuerpo, no efectúa ataques y se defiende con 2 dados. Está prohibido buscar tesoro en la celda.",
+    "cierre": "Sir Ragnar logra pisar los peldaños de la escalera arropado por la escolta de los aventureros. Pese a sus graves heridas, el noble caballero dedica palabras de gratitud a sus salvadores antes de ser conducido a palacio, donde el príncipe Magnus hace entrega de la generosa paga prometida."
+  },
+  "resumen": "El príncipe Magnus encomienda a los aventureros el rescate de Sir Ragnar de una sombría prisión orca. Tras liberarlo, deberán escoltarlo malherido hasta la escalera sorteando una peligrosa alarma general.",
+  "momentos": [
+    {
+      "id": "m02_cofre_a",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "D14"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Aguja envenenada!",
+      "texto": "Al forzar el cierre del cofre salta una fina aguja impregnada de ponzoña que hiere al explorador. Para colmo, dentro no hay ni una sola moneda.",
+      "mesa": "Si ya habíais desarmado la trampa de aguja en mesa, ignorad la pérdida de 1 punto de cuerpo.",
+      "imagen": "escena.general.trampa",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 1,
+          "cifra": "cuerpo",
+          "a": "heroe"
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "objetos": []
+        }
+      ]
     },
     {
-     "tipo": "tesoro",
-     "oro": 0,
-     "objetos": []
-    }
-   ]
-  },
-  {
-   "id": "m02_cofre_b",
-   "cuando": {
-    "tipo": "buscar_tesoro_en",
-    "casillas": [
-     "U9"
-    ]
-   },
-   "repite": false,
-   "titulo": "Botín en el cofre",
-   "texto": "Bajo la tapa del arcón descubrís una bolsa con 60 monedas de oro y un frasco de poción curativa que devuelve hasta 4 puntos de cuerpo al beberla.",
-   "mesa": null,
-   "imagen": "escena.general.tesoro",
-   "efectos": [
+      "id": "m02_cofre_b",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "U9"
+        ]
+      },
+      "repite": false,
+      "titulo": "Botín en el cofre",
+      "texto": "Bajo la tapa del arcón descubrís una bolsa con 60 monedas de oro y un frasco de poción curativa que devuelve hasta 4 puntos de cuerpo al beberla.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 60,
+          "objetos": [
+            "pocion_curativa"
+          ]
+        }
+      ]
+    },
     {
-     "tipo": "tesoro",
-     "oro": 60,
-     "objetos": [
-      "pocion_curativa"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "m02_sala_tortura",
-   "cuando": {
-    "tipo": "descubrir",
-    "casillas": [
-     "O10"
-    ]
-   },
-   "repite": false,
-   "titulo": "Cámara de tormento",
-   "texto": "El olor a hierro y sudor rancio delata el potro de tortura en el centro de la sala. Los carceleros orcos vigilan este sector con las armas a punto.",
-   "mesa": null,
-   "imagen": "escena.general.mazmorra",
-   "efectos": []
-  },
-  {
-   "id": "m02_liberar_ragnar",
-   "cuando": {
-    "tipo": "puerta",
-    "puerta": {
-     "at": "H12",
-     "borde": "W"
-    }
-   },
-   "repite": false,
-   "titulo": "¡Sir Ragnar hallado!",
-   "texto": "Tras la puerta de la celda encontráis al caballero del rey, magullado pero firme. Desatáis sus cadenas y le ayudáis a ponerse en pie para emprender la huida.",
-   "mesa": "Quien abrió la celda mueve a Sir Ragnar tras su turno tirando 1 dado rojo (2 puntos de cuerpo, 2 dados de defensa, no ataca). No se puede buscar tesoro en la celda.",
-   "imagen": "escena.original.ragnar",
-   "efectos": []
-  },
-  {
-   "id": "m02_alarma",
-   "cuando": {
-    "tipo": "descubrir",
-    "casillas": [
-     "F12"
-    ]
-   },
-   "repite": false,
-   "titulo": "¡Alarma general!",
-   "texto": "Un cuerno de guerra retumba por toda la prisión y despierta a la guarnición entera. De golpe, todas las puertas de las mazmorras se abren de par en par.",
-   "mesa": "Todas las puertas de la prisión quedan abiertas y sus estancias activas.",
-   "imagen": "escena.original.alarma",
-   "efectos": [
+      "id": "m02_sala_tortura",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "O10"
+        ]
+      },
+      "repite": false,
+      "titulo": "Cámara de tormento",
+      "texto": "El olor a hierro y sudor rancio delata el potro de tortura en el centro de la sala. Los carceleros orcos vigilan este sector con las armas a punto.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": []
+    },
     {
-     "tipo": "abrir_puertas",
-     "puertas": [
-      {
-       "at": "R4",
-       "borde": "W"
+      "id": "m02_liberar_ragnar",
+      "cuando": {
+        "tipo": "puerta",
+        "puerta": {
+          "at": "H12",
+          "borde": "W"
+        }
       },
-      {
-       "at": "T6",
-       "borde": "N"
-      },
-      {
-       "at": "P7",
-       "borde": "N"
-      },
-      {
-       "at": "V7",
-       "borde": "W"
-      },
-      {
-       "at": "X10",
-       "borde": "N"
-      },
-      {
-       "at": "C11",
-       "borde": "N"
-      },
-      {
-       "at": "K13",
-       "borde": "N"
-      },
-      {
-       "at": "I14",
-       "borde": "N"
-      },
-      {
-       "at": "J16",
-       "borde": "W"
-      },
-      {
-       "at": "L19",
-       "borde": "N"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "m02_celda_vacia",
-   "cuando": {
-    "tipo": "buscar_tesoro_en",
-    "casillas": [
-     "F12"
-    ]
-   },
-   "repite": false,
-   "titulo": "Sin tiempo en la celda",
-   "texto": "En el calabozo húmedo de Sir Ragnar no hay tesoro alguno; cada instante que perdéis aquí acerca a los guardias hacia vosotros.",
-   "mesa": "Está prohibido buscar tesoros en la celda del prisionero.",
-   "imagen": "escena.general.mazmorra",
-   "efectos": [
+      "repite": false,
+      "titulo": "¡Sir Ragnar hallado!",
+      "texto": "Tras la puerta de la celda encontráis al caballero del rey, magullado pero firme. Desatáis sus cadenas y le ayudáis a ponerse en pie para emprender la huida.",
+      "mesa": "Quien abrió la celda mueve a Sir Ragnar tras su turno tirando 1 dado rojo (2 puntos de cuerpo, 2 dados de defensa, no ataca). No se puede buscar tesoro en la celda.",
+      "imagen": "escena.original.ragnar",
+      "efectos": []
+    },
     {
-     "tipo": "tesoro",
-     "oro": 0,
-     "objetos": []
+      "id": "m02_alarma",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "F12"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Alarma general!",
+      "texto": "Un cuerno de guerra retumba por toda la prisión y despierta a la guarnición entera. De golpe, todas las puertas de las mazmorras se abren de par en par.",
+      "mesa": "Todas las puertas de la prisión quedan abiertas y sus estancias activas.",
+      "imagen": "escena.original.alarma",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "R4",
+              "borde": "W"
+            },
+            {
+              "at": "T6",
+              "borde": "N"
+            },
+            {
+              "at": "P7",
+              "borde": "N"
+            },
+            {
+              "at": "V7",
+              "borde": "W"
+            },
+            {
+              "at": "X10",
+              "borde": "N"
+            },
+            {
+              "at": "C11",
+              "borde": "N"
+            },
+            {
+              "at": "K13",
+              "borde": "N"
+            },
+            {
+              "at": "I14",
+              "borde": "N"
+            },
+            {
+              "at": "J16",
+              "borde": "W"
+            },
+            {
+              "at": "L19",
+              "borde": "N"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02_celda_vacia",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "F12"
+        ]
+      },
+      "repite": false,
+      "titulo": "Sin tiempo en la celda",
+      "texto": "En el calabozo húmedo de Sir Ragnar no hay tesoro alguno; cada instante que perdéis aquí acerca a los guardias hacia vosotros.",
+      "mesa": "Está prohibido buscar tesoros en la celda del prisionero.",
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "objetos": []
+        }
+      ]
     }
-   ]
+  ],
+  "pendientes": [
+    "La trampa de aguja envenenada del cofre A no puede detectarse ni desactivarse previamente en la aplicación; salta automáticamente al buscar tesoro.",
+    "Control y perfil de Sir Ragnar en mesa: 2 puntos de cuerpo, defiende con 2 dados, no ataca y lo mueve quien abrió su celda tirando 1 dado rojo tras su turno.",
+    "La prohibición de buscar tesoros en la celda de Sir Ragnar tras el primer intento se mantiene en mesa."
+  ],
+  "fuente": {
+    "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+    "paginas": "6-7"
+  },
+  "fondos": {
+    "sala": [
+      "escena.libro_original.suelo_sala_a",
+      "escena.libro_original.suelo_sala_b"
+    ],
+    "pasillo": [
+      "escena.libro_original.suelo_pasillo"
+    ]
   }
- ],
- "pendientes": [
-  "La trampa de aguja envenenada del cofre A no puede detectarse ni desactivarse previamente en la aplicación; salta automáticamente al buscar tesoro.",
-  "Control y perfil de Sir Ragnar en mesa: 2 puntos de cuerpo, defiende con 2 dados, no ataca y lo mueve quien abrió su celda tirando 1 dado rojo tras su turno.",
-  "La prohibición de buscar tesoros en la celda de Sir Ragnar tras el primer intento se mantiene en mesa."
- ],
- "fuente": {
-  "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
-  "paginas": "6-7"
- }
 }

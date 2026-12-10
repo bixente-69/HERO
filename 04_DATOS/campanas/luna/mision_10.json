@@ -2290,6 +2290,15 @@
    "derrota": null
   },
   "fin_al_cumplir": true,
+  "fondos": {
+   "sala": [
+    "escena.luna.suelo_sala_a",
+    "escena.luna.suelo_sala_b"
+   ],
+   "pasillo": [
+    "escena.luna.suelo_pasillo"
+   ]
+  },
   "jefe": {
    "id": "magrian",
    "figura": "aparicion_terror",

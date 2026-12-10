@@ -1,0 +1,151 @@
+{
+ "formato": "deshero_campana",
+ "version": 1,
+ "id": "horror",
+ "titulo": "El Horror Congelado",
+ "peticion": {
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil"
+ },
+ "arco": [
+  {
+   "orden": 1,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Paso de Xanon, Cordillera Ciberiana",
+   "arrastra_de": []
+  },
+  {
+   "orden": 2,
+   "rol": "introduccion",
+   "tipo": "matar_jefe",
+   "lugar": "Puesto avanzado en la Cordillera Ciberiana",
+   "arrastra_de": []
+  },
+  {
+   "orden": 3,
+   "rol": "introduccion",
+   "tipo": "rescatar",
+   "lugar": "Fortaleza del Terror, Montaña de Hielo",
+   "arrastra_de": []
+  },
+  {
+   "orden": 4,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Cámaras exteriores, Montaña de Hielo",
+   "arrastra_de": []
+  },
+  {
+   "orden": 5,
+   "rol": "climax",
+   "tipo": "huir",
+   "lugar": "Galerías profundas, Montaña de Hielo",
+   "arrastra_de": []
+  },
+  {
+   "orden": 6,
+   "rol": "climax",
+   "tipo": "huir",
+   "lugar": "Pasillos olvidados, Montaña de Hielo",
+   "arrastra_de": []
+  },
+  {
+   "orden": 7,
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "Salones de Kelvinos, Montaña de Hielo",
+   "arrastra_de": []
+  },
+  {
+   "orden": 8,
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "Sala del Cetro, Montaña de Hielo",
+   "arrastra_de": []
+  },
+  {
+   "orden": 9,
+   "rol": "climax",
+   "tipo": "hallazgo",
+   "lugar": "Catacumbas Heladas, Montaña de Hielo",
+   "arrastra_de": []
+  },
+  {
+   "orden": 10,
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "Sede del Poder, Montaña de Hielo",
+   "arrastra_de": []
+  }
+ ],
+ "misiones": [
+  "mision_01.json",
+  "mision_02.json",
+  "mision_03.json",
+  "mision_04.json",
+  "mision_05.json",
+  "mision_06.json",
+  "mision_07.json",
+  "mision_08.json",
+  "mision_09.json",
+  "mision_10.json"
+ ],
+ "localizaciones": [
+  {
+   "orden": 1,
+   "nombre": "El Paso de Xanon"
+  },
+  {
+   "orden": 2,
+   "nombre": "La Prueba de Hielo"
+  },
+  {
+   "orden": 3,
+   "nombre": "El Rescate"
+  },
+  {
+   "orden": 4,
+   "nombre": "La Puerta Glacial"
+  },
+  {
+   "orden": 5,
+   "nombre": "Las Letales Profundidades"
+  },
+  {
+   "orden": 6,
+   "nombre": "El Camino Congelado"
+  },
+  {
+   "orden": 7,
+   "nombre": "Los Salones de Kelvinos"
+  },
+  {
+   "orden": 8,
+   "nombre": "La Búsqueda del Cetro"
+  },
+  {
+   "orden": 9,
+   "nombre": "El Corazón de Hielo: las catacumbas"
+  },
+  {
+   "orden": 10,
+   "nombre": "El Corazón de Hielo: la Sede del Poder"
+  }
+ ],
+ "villano": "horror_congelado",
+ "texto": {
+  "relato": "Regresas al norte tras forjar tu nombre en las Tierras del Sur, pero los ancianos del clan te aguardan con el rostro sombrío junto al fuego. Un enemigo ancestral al que todos creían vencido para siempre ha despertado bajo la nieve: el Horror Congelado ha respondido al llamamiento de Zargon y ha vuelto a ocupar su trono helado en lo más hondo de la Montaña de Hielo. Desde allí empuña el Cetro de la Majestad Glacial, un artefacto oscuro con el que pretende sepultar las Tierras del Norte y el Reino entero bajo un invierno eterno. Antes de guiar a tus compañeros Galaden, Kehli y Syrus contra la fortaleza, deberás demostrar tu temple en tres duras pruebas en solitario. Solo cuando hayas superado esos desafíos marcharéis juntos a destruir el Cetro y acabar para siempre con el tirano de escarcha.",
+  "epilogo": "Con la caída del Horror Congelado en su cámara del trono, la ventisca maligna se disipa sobre la Montaña de Hielo y el Reino queda a salvo de una helada devastadora. Los ancianos de la tribu cumplen su palabra y recompensan al grupo con mil monedas de oro para cada aventurero, celebrando un gran festín nocturno repleto de música, cánticos y relatos de vuestra gesta. Sin embargo, la calma no será eterna: el influjo de Zargon sigue extendiéndose por otras fronteras lejanas y la sombra del mal podría regresar algún día. Por esta noche, los cuatro héroes alzan sus copas como salvadores del norte antes de que el deber vuelva a reclamar su acero."
+ },
+ "imagenes": {
+  "portada": "escena.horror.portada",
+  "prologo": "escena.horror.consejo",
+  "epilogo": "escena.horror.epilogo"
+ }
+}
