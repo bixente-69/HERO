@@ -15,6 +15,97 @@ import {
   puedePasar,
 } from './geometria.js';
 import { puedeAtravesar } from '../nucleo/estados.js';
+import { entradaCatalogo } from '../nucleo/estado.js';
+
+// ── Trampas a la vista (11/12/2026, reglas de Bixente) ───────────────────────────────────────────────────────────────
+// · El alcance de un héroe SIGUE más allá de las trampas a la vista que se pueden saltar o esquivar (foso, lanza, dardo…):
+//   cada casilla de trampa cuesta 1 como una normal. Al cruzarlas hay que tirar: 1 trampa = 1 dado, 2 seguidas = 1+2 = 3,
+//   3 seguidas = 1+2+4 = 7… (`dadosPorTrampas`). Una sola calavera hace fallar. El salto va en línea recta.
+// · Los monstruos ignoran las trampas, salvo los fosos (y los bloques caídos, que ya son casillas bloqueadas): los rodean.
+
+/** Dados para saltar/esquivar o desactivar `n` trampas seguidas: 2^n − 1 (1, 3, 7, 15…). */
+export function dadosPorTrampas(n) {
+  return n > 0 ? (2 ** n) - 1 : 0;
+}
+
+function entradaTrampa(estado, trampa) {
+  return trampa?.ref == null ? null : entradaCatalogo(estado, trampa.ref);
+}
+
+/** Trampa que se ve en el tablero (descubierta, con ficha o ya disparada) y sigue activa. */
+export function trampaALaVista(trampa) {
+  return Boolean(trampa && trampa.pos && trampa.desactivada !== true
+    && (trampa.descubierta === true || trampa.ficha === true || trampa.activada === true));
+}
+
+/** ¿Se puede saltar/esquivar esta trampa? (mismo criterio que perfilTrampa().saltable de nucleo/trampas.js) */
+export function trampaSaltable(estado, trampa) {
+  const entrada = entradaTrampa(estado, trampa);
+  const texto = String(entrada?.saltable ?? '');
+  if (/^no\b/i.test(texto)) return false;
+  if (/despu[eé]s de activ/i.test(texto)) return true;
+  return trampa?.activada !== true;
+}
+
+/** Foso (ficha física que no es bloque): los monstruos no pueden pisarlo. */
+function esFoso(estado, trampa) {
+  const entrada = entradaTrampa(estado, trampa);
+  return entrada?.ficha_fisica === true
+    && !/bloquead/i.test(String(entrada?.queda_en_tablero ?? ''));
+}
+
+/** Casillas de foso a la vista que un monstruo debe rodear. */
+export function casillasFosoParaMonstruos(estado) {
+  const fosos = new Set();
+  for (const t of estado?.tablero?.trampas ?? []) {
+    if (trampaALaVista(t) && esFoso(estado, t)) fosos.add(t.pos);
+  }
+  return fosos;
+}
+
+function direccionPaso(desde, hacia) {
+  const a = parseCasilla(desde);
+  const b = parseCasilla(hacia);
+  if (!a || !b) return null;
+  if (b.c > a.c) return 'E';
+  if (b.c < a.c) return 'W';
+  if (b.r > a.r) return 'S';
+  if (b.r < a.r) return 'N';
+  return null;
+}
+
+/**
+ * Tramos de trampas a la vista que una ruta de héroe cruza (sin terminar en ellas).
+ * Devuelve [{ inicio, fin, trampas:[ids], dados }] (índices en la ruta: inicio = primera trampa, fin = primera casilla tras el tramo)
+ * o { error } si un tramo no se puede saltar o no va en línea recta.
+ */
+export function tramosDeSalto(estado, figura, ruta) {
+  const porCasilla = new Map();
+  for (const t of estado?.tablero?.trampas ?? []) {
+    if (trampaALaVista(t) && !porCasilla.has(t.pos)) porCasilla.set(t.pos, t);
+  }
+  const tramos = [];
+  let i = 0;
+  while (i < ruta.length - 1) {
+    if (!porCasilla.has(ruta[i])) { i += 1; continue; }
+    const inicio = i;
+    const trampas = [];
+    while (i < ruta.length - 1 && porCasilla.has(ruta[i])) {
+      const t = porCasilla.get(ruta[i]);
+      if (!trampaSaltable(estado, t)) return { error: 'trampa_no_saltable' };
+      trampas.push(t.id);
+      i += 1;
+    }
+    const antes = inicio === 0 ? figura.pos : ruta[inicio - 1];
+    const dir = direccionPaso(antes, ruta[inicio]);
+    for (let k = inicio; k <= i; k++) {
+      const previa = k === 0 ? figura.pos : ruta[k - 1];
+      if (direccionPaso(previa, ruta[k]) !== dir) return { error: 'requisitos_salto' };
+    }
+    tramos.push({ inicio, fin: i, trampas, dados: dadosPorTrampas(trampas.length) });
+  }
+  return { tramos };
+}
 
 function pasoPermitidoPorEstado(paso, atravesar) {
   if (paso.permitido) return true;
@@ -118,6 +209,12 @@ export function evaluarRuta(estado, idFigura, ruta, opciones = {}) {
 
   // 09/12/2026: con «A través de la Roca» no se deja terminar dentro de la roca (quedaría atrapado para siempre).
   if (atravesar.paredes && casillasDeRoca(estado).has(ruta[ruta.length - 1])) {
+    return { ok: false, motivo: 'camino_bloqueado' };
+  }
+
+  // 11/12/2026: los monstruos rodean los fosos a la vista.
+  const fosos = figura.bando === 'monstruo' ? casillasFosoParaMonstruos(estado) : new Set();
+  if (ruta.some((cas) => fosos.has(cas))) {
     return { ok: false, motivo: 'camino_bloqueado' };
   }
 
@@ -232,20 +329,17 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
   const esHeroeAliado = figura.bando === 'heroe' || figura.bando === 'aliado';
   const atravesar = puedeAtravesar(estado, figura);
 
-  // Trampas activas y A LA VISTA (descubiertas, con ficha o ya disparadas), solo para héroes/aliados.
-  // Campo misión 4 (30/11/2026): una trampa OCULTA no corta el alcance ni se anuncia; el héroe puede planear una ruta
-  // que la cruce y `mover` la dispara al pisarla (primeraTrampaActiva), deteniéndolo ahí.
+  // Trampas A LA VISTA (descubiertas, con ficha o ya disparadas), solo para héroes/aliados.
+  // Campo misión 4 (30/11/2026): una trampa OCULTA no corta el alcance ni se anuncia; `mover` la dispara al pisarla.
+  // 11/12/2026: las trampas a la vista que se pueden saltar/esquivar ya NO cortan el alcance: se cruzan en línea recta
+  // (cuestan 1 casilla cada una) y la casilla de destino lleva `salto` con los dados que habrá que tirar.
   const trampaPorCasilla = new Map();
   if (esHeroeAliado) {
     for (const t of estado?.tablero?.trampas ?? []) {
-      const aLaVista = t?.descubierta === true || t?.ficha === true || t?.activada === true;
-      if (t && t.pos && t.desactivada !== true && aLaVista) {
-        if (!trampaPorCasilla.has(t.pos)) {
-          trampaPorCasilla.set(t.pos, t.id);
-        }
-      }
+      if (trampaALaVista(t) && !trampaPorCasilla.has(t.pos)) trampaPorCasilla.set(t.pos, t);
     }
   }
+  const fosos = figura.bando === 'monstruo' ? casillasFosoParaMonstruos(estado) : new Set();
 
   // Precomputar casillas ocupadas por otras figuras vivas
   const ocupacionFiguras = new Map();
@@ -270,64 +364,94 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
 
   const roca = atravesar.paredes ? casillasDeRoca(estado) : new Set();
 
-  const visitados = new Map();
-  visitados.set(orig, { coste: 0, ruta: [] });
-
-  const cola = [{ pos: orig, coste: 0, ruta: [], cruza: false }];
-  const resultado = [];
+  // Búsqueda por (coste, dados): a igual coste se prefiere la ruta con menos dados de salto.
+  // Estado: casilla + (si está sobre un tramo de trampas) dirección y largo del tramo.
+  const clave = (pos, tramo) => (tramo ? `${pos}|${tramo.dir}|${tramo.trampas.length}` : pos);
+  const mejor = new Map();
+  const cola = [{ pos: orig, coste: 0, dados: 0, prio: 0, ruta: [], cruza: false, tramo: null, saltos: [] }];
+  mejor.set(clave(orig, null), 0);
+  const porPos = new Map();
 
   while (cola.length > 0) {
-    const cur = cola.shift();
-    if (cur.coste >= limite) continue;
+    let iMin = 0;
+    for (let k = 1; k < cola.length; k++) {
+      const a = cola[k];
+      const b = cola[iMin];
+      if (a.coste < b.coste || (a.coste === b.coste && a.prio < b.prio)) iMin = k;
+    }
+    const cur = cola.splice(iMin, 1)[0];
+    if (cur.item && !porPos.has(cur.pos)) porPos.set(cur.pos, cur.item);
+    if (cur.coste >= limite || cur.terminal) continue;
 
     for (const dir of ORDEN_DIRECCIONES) {
+      if (cur.tramo && dir !== cur.tramo.dir) continue;
       const sig = vecina(cur.pos, dir);
       if (!sig) continue;
       if (sig === orig) continue;
+      if (fosos.has(sig)) continue;
 
       const paso = puedePasar(estado, cur.pos, sig, { figuras: false });
       if (!pasoPermitidoPorEstado(paso, atravesar)) continue;
 
       const ocup = ocupacionFiguras.get(sig);
-      if (ocup && !ocup.atravesable) {
-        continue;
-      }
-
-      if (visitados.has(sig)) continue;
+      if (ocup && !ocup.atravesable) continue;
 
       const nuevoCoste = cur.coste + 1;
       const nuevaRuta = [...cur.ruta, sig];
       const cruza = cur.cruza || !paso.permitido;
-      visitados.set(sig, { coste: nuevoCoste, ruta: nuevaRuta });
+      const trampa = trampaPorCasilla.get(sig);
 
-      const trampaId = trampaPorCasilla.get(sig);
+      // Al salir de un tramo de trampas, se cierra (se suman sus dados).
+      let saltos = cur.saltos;
+      let dados = cur.dados;
+      if (cur.tramo && !trampa) {
+        const n = dadosPorTrampas(cur.tramo.trampas.length);
+        saltos = [...saltos, { trampas: [...cur.tramo.trampas], dados: n }];
+        dados += n;
+      }
 
-      // Si no está ocupada por figura compañera (ni es roca), se puede terminar en ella
-      if (!ocup && !roca.has(sig)) {
-        const item = {
-          pos: sig,
-          coste: nuevoCoste,
-          ruta: nuevaRuta,
-        };
-        if (trampaId !== undefined) {
-          item.trampa = trampaId;
+      let tramo = null;
+      let seExpande = true;
+      if (trampa) {
+        if (trampaSaltable(estado, trampa)) {
+          tramo = { dir, trampas: [...(cur.tramo?.trampas ?? []), trampa.id] };
+        } else {
+          seExpande = false; // trampa que no se salta: terminal, como siempre
         }
-        // 09/12/2026: casilla a la que se llega atravesando pared/roca (la pantalla la muestra aunque esté por descubrir)
+      }
+
+      const k = clave(sig, tramo);
+      const previo = mejor.get(k);
+      if (previo !== undefined && previo <= nuevoCoste * 10000 + dados) continue;
+      mejor.set(k, nuevoCoste * 10000 + dados);
+
+      // Destino posible (no ocupado por compañero ni roca); se guarda el mejor por casilla al sacarlo de la cola.
+      let item = null;
+      if (!ocup && !roca.has(sig)) {
+        item = { pos: sig, coste: nuevoCoste, ruta: nuevaRuta };
+        if (trampa) item.trampa = trampa.id;
+        // Si termina SOBRE una trampa de un tramo, los dados son los de las anteriores del tramo.
+        const saltosItem = [...saltos];
+        if (tramo && tramo.trampas.length > 1) {
+          const previas = tramo.trampas.slice(0, -1);
+          saltosItem.push({ trampas: previas, dados: dadosPorTrampas(previas.length) });
+        }
+        if (saltosItem.length > 0) {
+          item.salto = {
+            dados: saltosItem.reduce((s, x) => s + x.dados, 0),
+            tramos: saltosItem,
+          };
+        }
         if (cruza) item.atraviesa_pared = true;
-        resultado.push(item);
       }
 
-      // Si tiene trampa activa, es terminal (no se sigue expandiendo desde ella)
-      if (trampaId !== undefined) {
-        continue;
-      }
-
-      if (nuevoCoste < limite) {
-        cola.push({ pos: sig, coste: nuevoCoste, ruta: nuevaRuta, cruza });
-      }
+      cola.push({
+        pos: sig, coste: nuevoCoste, dados, prio: dados + (tramo ? dadosPorTrampas(tramo.trampas.length - 1) : 0), ruta: nuevaRuta, cruza, tramo, saltos, item, terminal: !seExpande,
+      });
     }
   }
 
+  const resultado = [...porPos.values()];
   resultado.sort((a, b) => a.coste - b.coste || compararCasillas(a.pos, b.pos));
   return { casillas: resultado };
 }

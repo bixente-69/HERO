@@ -147,11 +147,11 @@ export function textoDelPaso(paso = {}, frases = {}) {
     if (paso.prueba === 'salto') {
       return paso.exito
         ? f(frases, 'veredicto_salto_exito', '¡Saltas la trampa y aterrizas en {destino}!', { destino: seguro(paso.destino, 'el destino') })
-        : f(frases, 'veredicto_salto_fallo', '¡Fallas el salto y caes en la trampa!');
+        : f(frases, 'veredicto_salto_fallo', '¡Fallas! Pierdes 1 punto de vida y te quedas delante de la trampa.');
     }
     return paso.exito
       ? f(frases, 'veredicto_desactivar_exito', '¡Trampa desactivada!')
-      : f(frases, 'veredicto_desactivar_fallo', '¡Fallas y la trampa se dispara!');
+      : f(frases, 'veredicto_desactivar_fallo', 'No lo consigues, pero la trampa no se dispara. Puedes volver a intentarlo con otra acción.');
   }
   if (paso.tipo === 'trampa') {
     if (paso.esquivada) {
@@ -1236,11 +1236,11 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
   if (paso.tipo === 'prueba_trampa') {
     const regla = el(doc, 'div', 'escena-regla', { 'data-escena': 'regla' });
     if (paso.prueba === 'salto') {
-      regla.textContent = f(frases, 'regla_salto', 'Salto: 1 dado de combate; una calavera lo hace fallar (cuesta 2 casillas de movimiento).');
+      regla.textContent = f(frases, 'regla_salto', 'Salto o esquive: 1 dado por trampa, 3 por dos seguidas, 7 por tres…; una sola calavera lo hace fallar.');
     } else if (paso.con === 'intuicion') {
-      regla.textContent = f(frases, 'regla_desactivar_intuicion', 'Por intuición (sin herramientas): 1 dado de combate; falla con un escudo negro.');
+      regla.textContent = f(frases, 'regla_desactivar_intuicion', 'Por intuición (sin herramientas): 1 dado por trampa (3 por dos seguidas…); un escudo negro lo hace fallar.');
     } else {
-      regla.textContent = f(frases, 'regla_desactivar_herramientas', 'Con herramientas: 1 dado de combate; solo una calavera lo hace fallar.');
+      regla.textContent = f(frases, 'regla_desactivar_herramientas', 'Con herramientas: 1 dado por trampa (3 por dos seguidas…); una calavera lo hace fallar.');
     }
     mesa.append(regla);
 
@@ -1248,7 +1248,10 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     if (paso.origen_dados === 'mesa') {
       tira.textContent = f(frases, 'tirada_mesa', 'Tirada hecha en la mesa');
     } else {
-      tira.textContent = f(frases, 'tira_prueba_trampa_uno', 'Tira 1 dado de combate');
+      const nDados = numero(paso.dados_n, dados.length);
+      tira.textContent = nDados > 1
+        ? f(frases, 'tira_trampa', 'Tira {n} dados de combate', { n: nDados })
+        : f(frases, 'tira_prueba_trampa_uno', 'Tira 1 dado de combate');
     }
     mesa.append(tira);
 
@@ -1270,11 +1273,11 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     if (paso.prueba === 'salto') {
       textoVeredicto = paso.exito
         ? f(frases, 'veredicto_salto_exito', '¡Saltas la trampa y aterrizas en {destino}!', { destino: seguro(paso.destino, 'el destino') })
-        : f(frases, 'veredicto_salto_fallo', '¡Fallas el salto y caes en la trampa!');
+        : f(frases, 'veredicto_salto_fallo', '¡Fallas! Pierdes 1 punto de vida y te quedas delante de la trampa.');
     } else {
       textoVeredicto = paso.exito
         ? f(frases, 'veredicto_desactivar_exito', '¡Trampa desactivada!')
-        : f(frases, 'veredicto_desactivar_fallo', '¡Fallas y la trampa se dispara!');
+        : f(frases, 'veredicto_desactivar_fallo', 'No lo consigues, pero la trampa no se dispara. Puedes volver a intentarlo con otra acción.');
     }
     veredicto.textContent = textoVeredicto;
     mesa.append(veredicto);

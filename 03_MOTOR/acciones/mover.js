@@ -5,6 +5,7 @@ import {
 } from '../nucleo/comprobaciones.js';
 import { figuraPorId } from '../nucleo/estado.js';
 import {
+  aplicarDano,
   reconstruirTrampaPendiente,
   resolverDadosTrampa,
   resolverDestinoTrasTrampa,
@@ -14,8 +15,10 @@ import {
   comprobarMovimientoNoTerminado,
   comprobarTurnoDeFigura,
   gastarMovimiento,
+  tirarOPedir,
 } from '../nucleo/turno.js';
-import { casillasAlcanzables, evaluarRuta } from '../geometria/movimiento.js';
+import { casillasAlcanzables, evaluarRuta, tramosDeSalto } from '../geometria/movimiento.js';
+import { elementoPorRef } from '../nucleo/estado.js';
 import {
   caducar,
   estaInactiva,
@@ -145,8 +148,110 @@ function evaluarRutaConCarga(estado, idFigura, ruta, tieneCarga) {
   return res;
 }
 
-export function ejecutarRuta(ctx, figura, ruta) {
+/**
+ * 11/12/2026 (reglas de Bixente): una ruta de héroe que CRUZA trampas a la vista (sin terminar en ellas) se recorre hasta la
+ * casilla de antes del tramo y ahí se tira para saltar/esquivar: 2^n − 1 dados de combate por n trampas seguidas; una calavera falla.
+ * Si sale bien, cruza (cada trampa cuesta 1 casilla) y sigue la ruta. Si falla, pierde 1 PC, se queda delante de la trampa y
+ * se acaba su movimiento (para seguir en esa dirección tendrá que volver a intentarlo).
+ */
+function primerTramoDeSalto(ctx, figura, ruta) {
+  if (!esHeroeOAliado(figura)) return null;
+  const analisis = tramosDeSalto(ctx.estado, figura, ruta);
+  if (analisis.error) ctx.rechazar(analisis.error);
+  const tramo = analisis.tramos[0];
+  if (!tramo) return null;
+  // Solo si no hay antes una trampa oculta (esa se dispara al pisarla, como siempre)
+  const oculta = primeraTrampaActiva(ctx.estado, figura, ruta);
+  if (oculta >= 0 && oculta < tramo.inicio) return null;
+  return tramo;
+}
+
+function ejecutarConSalto(ctx, figura, ruta, tramo) {
+  if (tramo.inicio > 0) {
+    ejecutarRuta(ctx, figura, ruta.slice(0, tramo.inicio), { sinFinal: true });
+    const mov = ctx.estado.turno.movimiento;
+    if (ctx.estado.pendiente != null || figura.vivo === false || !(figura.pc > 0)
+      || mov.estado === 'terminado' || figura.pos !== ruta[tramo.inicio - 1]) return;
+  }
+  const contexto = {
+    trampa: tramo.trampas[0],
+    trampas: [...tramo.trampas],
+    en_ruta: true,
+    ruta: ruta.slice(tramo.inicio),
+  };
+  const resultado = tirarOPedir(ctx, {
+    actor: figura.id,
+    para: 'salto',
+    dados: { combate: tramo.dados },
+    contexto,
+  });
+  if (resultado) resolverSaltoEnRuta(ctx, figura, contexto, resultado.dados);
+}
+
+export function resolverSaltoEnRuta(ctx, figura, contexto, dados) {
+  const trampas = (contexto.trampas ?? [contexto.trampa]).filter((id) => id != null);
+  const n = trampas.length;
+  const ruta = Array.isArray(contexto.ruta) ? contexto.ruta : [];
+  const primera = elementoPorRef(ctx.estado.tablero.trampas, trampas[0]);
+  if (!primera || ruta.length <= n) ctx.rechazar('no_encontrado');
+  const fallo = (dados ?? []).some(
+    (dado) => dado?.dado === 'combate' && dado.resultado === 'calavera'
+  );
+  ctx.emitir({
+    tipo: 'salto_resuelto',
+    actor: figura.id,
+    trampa: primera.id,
+    exito: !fallo,
+    destino: ruta[n],
+    casillas_gastadas: fallo ? 0 : n,
+  });
+
+  if (fallo) {
+    aplicarDano(ctx, figura, 1, primera);
+    const mov = ctx.estado.turno.movimiento;
+    mov.restante = 0;
+    mov.estado = 'terminado';
+    if (figura.pc > 0) {
+      ctx.emitir({ tipo: 'movimiento_detenido', actor: figura.id, en: figura.pos, motivo: 'trampa', nota: 'salto_fallido' });
+    }
+    if (ctx.estado.pendiente == null) finalizarMovimientoConEstado(ctx, figura);
+    return;
+  }
+
+  // Cruza el tramo de trampas sin dispararlas (1 casilla cada una)
+  const tramo = ruta.slice(0, n);
+  const desde = figura.pos;
+  figura.pos = tramo[n - 1];
+  if (figura.en_foso === true) figura.en_foso = false;
+  gastarMovimiento(ctx, n);
+  ctx.emitir({
+    tipo: 'movimiento_realizado',
+    actor: figura.id,
+    desde,
+    hasta: figura.pos,
+    ruta: tramo,
+    gastadas: n,
+    restante: ctx.estado.turno.movimiento.restante,
+  });
+  for (const casilla of tramo) {
+    entrarEnCasilla(ctx, figura, casilla, { causa: 'entrada', activarTrampas: false });
+    const posFinal = figura.pos;
+    figura.pos = casilla;
+    try { mirarDesde(ctx, figura.id, casilla); } finally { figura.pos = posFinal; }
+  }
+  ejecutarRuta(ctx, figura, ruta.slice(n));
+  if (ctx.estado.pendiente == null) finalizarMovimientoConEstado(ctx, figura);
+}
+
+export function ejecutarRuta(ctx, figura, ruta, opciones = {}) {
   if (!Array.isArray(ruta) || ruta.length === 0) return;
+  if (opciones.sinFinal !== true) {
+    const tramoSalto = primerTramoDeSalto(ctx, figura, ruta);
+    if (tramoSalto) {
+      ejecutarConSalto(ctx, figura, ruta, tramoSalto);
+      return;
+    }
+  }
   const tieneCarga = tieneAtravesarEnemigo(ctx.estado.datos?.catalogo, figura);
   const indiceTrampa = primeraTrampaActiva(ctx.estado, figura, ruta);
   const recorrida = indiceTrampa >= 0 ? ruta.slice(0, indiceTrampa + 1) : [...ruta];
@@ -266,6 +371,11 @@ export function aplicar(ctx, accion) {
       Boolean(tieneCarga)
     );
     if (!prefijo.ok) ctx.rechazar(prefijo.motivo, prefijo.detalle);
+  }
+
+  if (esHeroeOAliado(figura)) {
+    const analisis = tramosDeSalto(ctx.estado, figura, accion.ruta);
+    if (analisis.error) ctx.rechazar(analisis.error);
   }
 
   ejecutarRuta(ctx, figura, accion.ruta);

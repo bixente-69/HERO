@@ -1,6 +1,6 @@
-import { bordePuerta, casillasOcupadas, puedePasar, salaDe } from '../geometria/geometria.js';
+import { bordePuerta, casillasOcupadas, hayParedEntre, puedePasar, salaDe } from '../geometria/geometria.js';
 import { estaRevelada } from '../geometria/niebla.js';
-import { ORDEN_DIRECCIONES, parseCasilla, vecina } from './coordenadas.js';
+import { ORDEN_DIRECCIONES, casillasDePieza, parseCasilla, vecina } from './coordenadas.js';
 import { abrirPuertaADistancia } from '../acciones/abrir_puerta.js';
 import { tirarDadoCombate, tirarDadoMovimiento } from './rng.js';
 import { tratarDanoRecibido } from './muerte.js';
@@ -311,11 +311,54 @@ function avanzarPeligros(ctx) {
   }
 }
 
+// 11/12/2026 (regla de Bixente): una puerta abierta (por la historia, como el trono de Melar, o porque la abren los héroes)
+// nunca queda tapada por un mueble de una casilla: el mueble se corre a una casilla libre contigua de la misma sala y, si no
+// cabe en ninguna, se retira. Los muebles grandes (mesas, librerías...) no se tocan: si tapan una puerta es un error del mapa.
+function huecoParaMueble(estado, lado) {
+  const geom = estado.datos?.geometria;
+  const ocupadas = casillasOcupadas(estado);
+  const junto = new Set();
+  for (const p of estado.tablero?.puertas ?? []) { const { a, b } = bordePuerta(p); if (a) junto.add(a); if (b) junto.add(b); }
+  const prohibidas = new Set([
+    ...(estado.tablero?.trampas ?? []).filter((t) => t.desactivada !== true).map((t) => t.pos),
+    ...(estado.tablero?.escalera ? casillasDePieza(estado.tablero.escalera) : []),
+  ]);
+  const sala = geom ? salaDe(geom, lado) : null;
+  for (const dir of ORDEN_DIRECCIONES) {
+    const c = vecina(lado, dir);
+    if (!c || ocupadas.has(c) || junto.has(c) || prohibidas.has(c)) continue;
+    if (geom && (salaDe(geom, c) !== sala || hayParedEntre(geom, lado, c))) continue;
+    return c;
+  }
+  return null;
+}
+
+function despejarPuertas(ctx) {
+  const muebles = ctx.estado.tablero?.muebles ?? [];
+  if (!muebles.length) return;
+  for (const p of ctx.estado.tablero?.puertas ?? []) {
+    if (p.estado !== 'abierta') continue;
+    const { a, b } = bordePuerta(p);
+    for (const lado of [a, b]) {
+      const mueble = lado && muebles.find((m) => m.pos === lado && (m.w ?? 1) === 1 && (m.h ?? 1) === 1);
+      if (!mueble) continue;
+      const destino = huecoParaMueble(ctx.estado, lado);
+      if (destino) {
+        mueble.pos = destino;
+        ctx.emitir({ tipo: 'mueble_apartado', mueble: mueble.ref ?? mueble.id, desde: lado, hasta: destino, puerta: p.id });
+      } else {
+        muebles.splice(muebles.indexOf(mueble), 1);
+        ctx.emitir({ tipo: 'mueble_retirado', mueble: mueble.ref ?? mueble.id, at: lado, puerta: p.id });
+      }
+    }
+  }
+}
+
 export function evaluarMomentos(ctx) {
   liberarSellos(ctx);
   avanzarPeligros(ctx);
   const lista = ctx.estado.mision?.momentos ?? [];
-  if (!lista.length) return;
+  if (!lista.length) { despejarPuertas(ctx); return; }
   if (!Array.isArray(ctx.estado.mision.momentos_hechos)) ctx.estado.mision.momentos_hechos = [];
   if (!ctx._momentosEnEstaAccion) ctx._momentosEnEstaAccion = new Set();
   for (let pasada = 0; pasada < 20; pasada++) {
@@ -344,4 +387,5 @@ export function evaluarMomentos(ctx) {
   }
   // Quien sale de una casilla vuelve a poder «llegar» a ella.
   for (const momento of lista) if (momento.cuando?.tipo === 'llegar') recordarDentro(ctx.estado, momento);
+  despejarPuertas(ctx);
 }

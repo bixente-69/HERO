@@ -2109,6 +2109,15 @@ export function dibujarZonaMapa(doc, {
         spanAvisoTrampa.textContent = t('mover_trampa_aviso', {}, '¡Atención! Casilla con trampa');
         chipMov.append(spanAvisoTrampa);
       }
+      // 11/12/2026: destino al otro lado de trampas a la vista: avisa de la tirada de salto/esquive
+      if (opcionDestino?.salto?.dados > 0) {
+        const spanAvisoSalto = doc.createElement('span');
+        spanAvisoSalto.className = 'chip-aviso-trampa';
+        spanAvisoSalto.setAttribute('data-valor', 'aviso-salto');
+        const nSalto = opcionDestino.salto.dados;
+        spanAvisoSalto.textContent = t('mover_salto_aviso', { n: nSalto }, `Hay que saltar la trampa: ${nSalto} dado(s)`);
+        chipMov.append(spanAvisoSalto);
+      }
 
       if (modoSeleccion.destinoPrevio && opcionDestino) {
         const btnConfirmar = doc.createElement('button');

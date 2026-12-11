@@ -8,7 +8,7 @@ import {
 } from './coordenadas.js';
 import { entradaCatalogo, figuraPorId } from './estado.js';
 import { infoGeometria, puedePasar } from '../geometria/geometria.js';
-import { casillasAlcanzables } from '../geometria/movimiento.js';
+import { casillasAlcanzables, casillasFosoParaMonstruos } from '../geometria/movimiento.js';
 import { resolverEntrada } from './efectos.js';
 import { puedeLanzar, objetivosValidos } from './hechizos.js';
 
@@ -72,6 +72,8 @@ export function mapaDistancias(estado, idObjetivo) {
 
   const info = infoGeometria(geometria);
   const bloqueadas = casillasBloqueadasPorObjetivos(estado);
+  // 11/12/2026: los monstruos rodean los fosos a la vista.
+  for (const foso of casillasFosoParaMonstruos(estado)) bloqueadas[foso] = true;
   const distancias = {};
   const cola = [];
 

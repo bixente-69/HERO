@@ -15,6 +15,11 @@ import {
 } from '../nucleo/turno.js';
 import { destinosSalto } from '../geometria/movimiento.js';
 import { gastarGuardados } from '../nucleo/estados.js';
+import { resolverSaltoEnRuta } from './mover.js';
+
+// 11/12/2026 (reglas de Bixente): el salto ya NO es una acción aparte. Se salta/esquiva MOVIENDO a una casilla al otro lado de
+// la trampa (ver mover.js, resolverSaltoEnRuta): cuesta 1 casilla por trampa y se tiran 2^n − 1 dados. Esta acción se conserva
+// solo para partidas guardadas y casos antiguos; ya no se ofrece (plantillas y objetivos vacíos).
 
 export const tipo = 'saltar_trampa';
 export const tanda = 'A3b';
@@ -102,6 +107,10 @@ export function aplicar(ctx, accion) {
 function resolverPendiente(ctx, { pendiente, dados }) {
   const figura = figuraPorId(ctx.estado, pendiente.actor);
   if (!figura) ctx.rechazar('no_encontrado');
+  if (pendiente.contexto?.en_ruta === true) {
+    resolverSaltoEnRuta(ctx, figura, pendiente.contexto, dados);
+    return;
+  }
   resolverSalto(ctx, figura, pendiente.contexto ?? {}, dados);
 }
 
@@ -118,6 +127,10 @@ function actorElegible(estado, actor) {
 }
 
 export function plantillas(estado, actor) {
+  return [];
+}
+
+export function plantillasAntiguas(estado, actor) {
   if (!actorElegible(estado, actor)) return [];
   const resultado = [];
   for (const trampa of estado?.tablero?.trampas ?? []) {
@@ -130,6 +143,10 @@ export function plantillas(estado, actor) {
 }
 
 export function objetivos(estado, accion) {
+  return [];
+}
+
+export function objetivosAntiguos(estado, accion) {
   const actor = typeof accion === 'string' ? accion : accion?.actor;
   if (!actorElegible(estado, actor)) return [];
   return (estado?.tablero?.trampas ?? [])

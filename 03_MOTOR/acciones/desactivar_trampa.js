@@ -9,15 +9,14 @@ import {
   entradaCatalogo,
   figuraPorId,
 } from '../nucleo/estado.js';
-import { activarTrampa, bloqueCaidoDe, entrarEnCasilla, perfilTrampa } from '../nucleo/trampas.js';
+import { bloqueCaidoDe, perfilTrampa } from '../nucleo/trampas.js';
 import {
-  comprobarMovimientoNoTerminado,
   comprobarTurnoDeFigura,
-  gastarMovimiento,
   tirarOPedir,
 } from '../nucleo/turno.js';
 import { puedePasar } from '../geometria/geometria.js';
-import { costeCasilla } from '../geometria/movimiento.js';
+import { dadosPorTrampas, trampaALaVista } from '../geometria/movimiento.js';
+import { vecina } from '../nucleo/coordenadas.js';
 
 export const tipo = 'desactivar_trampa';
 export const tanda = 'A3b';
@@ -91,13 +90,17 @@ function quitarTrampa(ctx, trampa) {
   }
 }
 
+/**
+ * 11/12/2026 (reglas de Bixente): desactivar se hace PARADO DELANTE de la trampa (casilla contigua, o encima si ya estaba) y gasta
+ * la acción. Si hay varias trampas a la vista seguidas en esa dirección, se desactivan todas a la vez con 2^n − 1 dados
+ * (2 seguidas = 3 dados). Falla con UN dado malo (calavera con herramientas, escudo negro por intuición del Enano).
+ * Si falla NO hace daño ni dispara nada: se puede volver a intentar con otra acción.
+ */
 export function resolverDesactivacion(ctx, figura, contexto, dados) {
   const trampa = elementoPorRef(ctx.estado.tablero.trampas, contexto.trampa);
   if (!trampa) ctx.rechazar('no_encontrado');
-  const resultado = (dados ?? []).find((dado) => dado?.dado === 'combate')?.resultado;
-  const exito = contexto.con === 'herramientas'
-    ? resultado !== 'calavera'
-    : resultado !== 'escudo_negro';
+  const malo = contexto.con === 'herramientas' ? 'calavera' : 'escudo_negro';
+  const exito = !(dados ?? []).some((dado) => dado?.dado === 'combate' && dado.resultado === malo);
   ctx.emitir({
     tipo: 'desactivacion_resuelta',
     actor: figura.id,
@@ -105,19 +108,45 @@ export function resolverDesactivacion(ctx, figura, contexto, dados) {
     exito,
     con: contexto.con,
   });
-  if (exito) {
-    trampa.desactivada = true;
-    ctx.emitir({
-      tipo: 'trampa_desactivada',
-      trampa: trampa.id,
-      actor: figura.id,
-      con: contexto.con,
-    });
-    ctx.emitir({ tipo: 'trampa_eliminada', trampa: trampa.id, pos: trampa.pos });
-    quitarTrampa(ctx, trampa);
-  } else {
-    activarTrampa(ctx, figura, trampa, { causa: 'desactivacion_fallida' });
+  if (!exito) return;
+  const ids = Array.isArray(contexto.trampas) && contexto.trampas.length > 0 ? contexto.trampas : [trampa.id];
+  for (const id of ids) {
+    const t = elementoPorRef(ctx.estado.tablero.trampas, id);
+    if (!t) continue;
+    t.desactivada = true;
+    ctx.emitir({ tipo: 'trampa_desactivada', trampa: t.id, actor: figura.id, con: contexto.con });
+    ctx.emitir({ tipo: 'trampa_eliminada', trampa: t.id, pos: t.pos });
+    quitarTrampa(ctx, t);
   }
+}
+
+function direccionEntre(desde, hacia) {
+  const a = parseCasilla(desde);
+  const b = parseCasilla(hacia);
+  if (!a || !b) return null;
+  if (b.c > a.c) return 'E';
+  if (b.c < a.c) return 'W';
+  if (b.r > a.r) return 'S';
+  if (b.r < a.r) return 'N';
+  return null;
+}
+
+/** Trampas desactivables a la vista seguidas, empezando por `trampa`, en la dirección figura → trampa. */
+export function tramoADesactivar(estado, figura, trampa) {
+  const ids = [trampa.id];
+  if (figura?.pos === trampa.pos) return ids;
+  const dir = direccionEntre(figura.pos, trampa.pos);
+  let casilla = trampa.pos;
+  for (;;) {
+    const sig = vecina(casilla, dir);
+    if (!sig || !puedePasar(estado, casilla, sig, { figuras: false }).permitido) break;
+    const otra = (estado?.tablero?.trampas ?? []).find((t) => t?.pos === sig && trampaALaVista(t));
+    if (!otra || otra.mueble != null || otra.activada === true) break;
+    if (!perfilTrampa(entradaCatalogo(estado, otra.ref)).desactivable) break;
+    ids.push(otra.id);
+    casilla = sig;
+  }
+  return ids;
 }
 
 /**
@@ -172,53 +201,25 @@ export function aplicar(ctx, accion) {
   if (ctx.estado.turno.accion_usada) ctx.rechazar('accion_ya_usada');
 
   const mueble = muebleDeTrampa(ctx.estado, trampa);
-  let debeMover = false;
-  let coste = 0;
+  let tramo = [trampa.id];
   if (mueble) {
     if (!figuraContiguaAMueble(figura, mueble)) ctx.rechazar('no_adyacente');
   } else if (figura.pos !== trampa.pos) {
     if (!sonContiguas(figura.pos, trampa.pos)) ctx.rechazar('no_adyacente');
-    comprobarMovimientoNoTerminado(ctx);
-    coste = costeCasilla(ctx.estado, figura, trampa.pos);
-    if (ctx.estado.turno.movimiento.restante < coste) ctx.rechazar('sin_movimiento');
-    const paso = puedePasar(ctx.estado, figura.pos, trampa.pos, {
-      figuras: true,
-      figura: figura.id,
-    });
-    if (!paso.permitido) {
-      if (paso.motivo === 'figura') ctx.rechazar('casilla_ocupada');
-      ctx.rechazar('camino_bloqueado');
-    }
-    debeMover = true;
+    const paso = puedePasar(ctx.estado, figura.pos, trampa.pos, { figuras: false });
+    if (!paso.permitido) ctx.rechazar('camino_bloqueado');
+    tramo = tramoADesactivar(ctx.estado, figura, trampa);
   }
 
-  if (debeMover) {
-    const desde = figura.pos;
-    figura.pos = trampa.pos;
-    if (figura.en_foso === true) figura.en_foso = false;
-    gastarMovimiento(ctx, coste);
-    ctx.emitir({
-      tipo: 'figura_reubicada',
-      figura: figura.id,
-      desde,
-      hasta: figura.pos,
-      motivo: 'trampa',
-    });
-    entrarEnCasilla(ctx, figura, figura.pos, {
-      causa: 'entrada',
-      activarTrampas: false,
-    });
-  }
-
-  // Desactivar es la acción del turno, pero se hace DENTRO del movimiento (se va a la casilla de la trampa y, si se logra, se sigue: MOV-03):
-  // no da el movimiento por terminado como hacen las demás acciones (consumirAccion).
+  // Desactivar es la acción del turno, pero no da el movimiento por terminado (MOV-03): si sale bien, se puede seguir moviendo.
   ctx.estado.turno.accion_usada = true;
   ctx.estado.turno.accion = tipo;
   const contexto = { trampa: trampa.id, con: conMedio };
+  if (tramo.length > 1) contexto.trampas = tramo;
   const resultado = tirarOPedir(ctx, {
     actor: figura.id,
     para: 'desactivacion',
-    dados: { combate: 1 },
+    dados: { combate: dadosPorTrampas(tramo.length) },
     aportadas: accion.tiradas,
     contexto,
   });
