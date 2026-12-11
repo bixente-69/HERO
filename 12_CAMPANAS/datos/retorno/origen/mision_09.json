@@ -40,8 +40,7 @@
     "cofre",
     "estante_armas",
     "mesa",
-    "mesa_hechicero",
-    "monton_de_huesos"
+    "mesa_hechicero"
    ],
    "trampas": [
     "foso",
@@ -86,8 +85,7 @@
     "cofre",
     "estante_armas",
     "mesa",
-    "mesa_hechicero",
-    "monton_de_huesos"
+    "mesa_hechicero"
    ],
    "recompensa_oro": 0,
    "monstruo_errante": "guerrero_terror"
@@ -182,6 +180,16 @@
     "at": "Z10",
     "edge": "E",
     "type": "open"
+   },
+   {
+    "at": "Q19",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "W1",
+    "edge": "S",
+    "type": "secret"
    }
   ],
   "stairs": {
@@ -235,14 +243,6 @@
     "at": "V17",
     "w": 3,
     "h": 2
-   },
-   {
-    "kind": "monton_de_huesos",
-    "at": "Q19"
-   },
-   {
-    "kind": "monton_de_huesos",
-    "at": "W1"
    }
   ],
   "traps": [

@@ -34,7 +34,7 @@
     },
     {
       "poner_puerta": {
-        "at": "T14",
+        "at": "U14",
         "borde": "S",
         "tipo": "secret"
       }

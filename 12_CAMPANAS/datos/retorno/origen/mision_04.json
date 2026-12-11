@@ -32,9 +32,7 @@
    "muebles": [
     "banco_alquimista",
     "cofre",
-    "flecha_direccion",
-    "llaves_agrain",
-    "monton_de_huesos"
+    "llaves_agrain"
    ],
    "trampas": [
     "lanza"
@@ -66,9 +64,7 @@
    "muebles": [
     "banco_alquimista",
     "cofre",
-    "flecha_direccion",
-    "llaves_agrain",
-    "monton_de_huesos"
+    "llaves_agrain"
    ],
    "recompensa_oro": 800,
    "monstruo_errante": "momia"
@@ -163,18 +159,30 @@
     "at": "J7",
     "edge": "W",
     "type": "open"
+   },
+   {
+    "at": "I13",
+    "edge": "E",
+    "type": "secret"
+   },
+   {
+    "at": "Q7",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "R3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "U7",
+    "edge": "E",
+    "type": "open"
    }
   ],
   "stairs": null,
   "furniture": [
-   {
-    "kind": "flecha_direccion",
-    "at": "R3"
-   },
-   {
-    "kind": "flecha_direccion",
-    "at": "P6"
-   },
    {
     "kind": "cofre",
     "at": "V6"
@@ -184,22 +192,6 @@
     "at": "X7",
     "w": 2,
     "h": 3
-   },
-   {
-    "kind": "flecha_direccion",
-    "at": "I9"
-   },
-   {
-    "kind": "monton_de_huesos",
-    "at": "I13"
-   },
-   {
-    "kind": "flecha_direccion",
-    "at": "U7"
-   },
-   {
-    "kind": "monton_de_huesos",
-    "at": "Q7"
    },
    {
     "kind": "llaves_agrain",
@@ -515,17 +507,72 @@
     ]
    },
    {
-    "id": "m04_sello_momia_t2_s7",
+    "id": "m04_sello_momia_t2",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "T2"
+    },
+    "repite": false,
+    "titulo": "Eco de piedra en el muro",
+    "texto": "Al caer la momia de la cámara del norte, la puerta oeste señalada por la flecha se funde con el muro.",
+    "mesa": null,
+    "imagen": "escena.retorno.mazmorra",
+    "efectos": [
+     {
+      "tipo": "cerrar_puerta",
+      "puertas": [
+       {
+        "at": "R3",
+        "borde": "W"
+       }
+      ]
+     },
+     {
+      "tipo": "sellar",
+      "puertas": [
+       {
+        "at": "R3",
+        "borde": "W"
+       }
+      ],
+      "hasta": null,
+      "motivo": "La puerta desapareció al caer la momia guardiana; solo las Llaves de Agrain pueden devolverla."
+     }
+    ]
+   },
+   {
+    "id": "m04_sello_momia_s7",
     "cuando": {
      "tipo": "derrotar",
      "en": "S7"
     },
     "repite": false,
-    "titulo": "Eco de piedra en el muro",
-    "texto": "Al caer la momia de la cámara oriental, una vibración recorre el umbral marcado por la flecha hacia el laboratorio secreto.",
-    "mesa": "Si habíais colocado puerta bajo la flecha de esta sala, retiradla hasta que alguien encuentre las Llaves de Agrain.",
+    "titulo": "El umbral del laboratorio se cierra",
+    "texto": "Al caer la momia de la cámara oriental, la puerta señalada por la flecha hacia el laboratorio secreto desaparece en la piedra.",
+    "mesa": null,
     "imagen": "escena.retorno.mazmorra",
-    "efectos": []
+    "efectos": [
+     {
+      "tipo": "cerrar_puerta",
+      "puertas": [
+       {
+        "at": "U7",
+        "borde": "E"
+       }
+      ]
+     },
+     {
+      "tipo": "sellar",
+      "puertas": [
+       {
+        "at": "U7",
+        "borde": "E"
+       }
+      ],
+      "hasta": null,
+      "motivo": "La puerta desapareció al caer la momia guardiana; solo las Llaves de Agrain pueden devolverla."
+     }
+    ]
    },
    {
     "id": "m04_llaves_agrain",
@@ -549,6 +596,14 @@
        {
         "at": "P7",
         "borde": "N"
+       },
+       {
+        "at": "R3",
+        "borde": "W"
+       },
+       {
+        "at": "U7",
+        "borde": "E"
        }
       ]
      }
@@ -593,7 +648,7 @@
  },
  "avisos": [
   "Los dos conjuros escritos del laboratorio secreto (Bola de Fuego junto con Fuego de la Ira) y la inmunidad frente a ataques de momias para quienes porten una Llave de Agrain se aplican en mesa.",
-  "La ficha del mapa no incluye puertas independientes bajo las flechas de T2 (R3) ni S7 (U7), por lo que el cierre automático se aplica sobre I10/N y P7/N; el valor total de las llaves (800 monedas) se entrega como recompensa al sacarlas por la salida.",
+  "El valor total de las llaves (800 monedas) se entrega como recompensa al sacarlas por la salida.",
   "La ficha presenta zonas sin conectividad automática desde la entrada G1; si es necesario abrir el paso desde G1 en mesa, seguid el plano del libro.",
   "entradas sin miniatura (clave miniatura omitida): llaves_agrain"
  ],

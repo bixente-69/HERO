@@ -81,7 +81,8 @@
             }
           ],
           "hasta": null,
-          "motivo": "La pared junto al trono parece maciza; ninguna cerradura visible responde."
+          "motivo": "La pared junto al trono parece maciza; ninguna cerradura visible responde.",
+          "oculta": true
         }
       ]
     },
@@ -235,8 +236,7 @@
   ],
   "pendientes": [
     "La trampa de gas tóxico del cofre C no puede detectarse ni desactivarse previamente en la aplicación; salta al buscar tesoro en la sala.",
-    "La poción curativa de la sala A restaura hasta 2 puntos de cuerpo en lugar de 4.",
-    "Si un héroe busca puertas secretas en la sala del trono antes de buscar tesoro, la puerta tras el trono permanece sellada hasta hallar la Llave de Melar."
+    "La poción curativa de la sala A restaura hasta 2 puntos de cuerpo en lugar de 4."
   ],
   "fuente": {
     "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",

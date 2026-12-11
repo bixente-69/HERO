@@ -63,7 +63,7 @@ export function aplicar(ctx, accion) {
   const zona = zonaDeBusqueda(ctx.estado, figura);
   const puertas = ctx.estado.tablero?.puertas ?? [];
   const hallazgos = puertas.filter(
-    (p) => p.estado === 'secreta' && !p.descubierta && enZona(zonaParaPuertas(ctx.estado, zona), ctx.estado, p)
+    (p) => p.estado === 'secreta' && !p.descubierta && p.sello?.oculta !== true && enZona(zonaParaPuertas(ctx.estado, zona), ctx.estado, p)
   );
 
   consumirAccion(ctx, tipo);

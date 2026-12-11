@@ -36,8 +36,7 @@
    "muebles": [
     "biblioteca",
     "cofre",
-    "mesa",
-    "monton_de_huesos"
+    "mesa"
    ],
    "trampas": [
     "foso",
@@ -78,8 +77,7 @@
    "muebles": [
     "biblioteca",
     "cofre",
-    "mesa",
-    "monton_de_huesos"
+    "mesa"
    ],
    "recompensa_oro": 0,
    "monstruo_errante": "esqueleto"
@@ -163,6 +161,11 @@
     "at": "O16",
     "edge": "W",
     "type": "open"
+   },
+   {
+    "at": "J3",
+    "edge": "W",
+    "type": "secret"
    }
   ],
   "stairs": null,
@@ -186,10 +189,6 @@
     "at": "G15",
     "w": 2,
     "h": 3
-   },
-   {
-    "kind": "monton_de_huesos",
-    "at": "J3"
    }
   ],
   "traps": [

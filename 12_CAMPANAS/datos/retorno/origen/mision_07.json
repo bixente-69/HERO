@@ -33,9 +33,7 @@
     "skulmar"
    ],
    "pnj": [],
-   "muebles": [
-    "monton_de_huesos"
-   ],
+   "muebles": [],
    "trampas": [
     "foso",
     "lanza"
@@ -72,9 +70,7 @@
      "cantidad": 6
     }
    ],
-   "muebles": [
-    "monton_de_huesos"
-   ],
+   "muebles": [],
    "recompensa_oro": 0,
    "monstruo_errante": "guerrero_terror"
   }
@@ -173,6 +169,16 @@
     "at": "Z13",
     "edge": "W",
     "type": "open"
+   },
+   {
+    "at": "B7",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "C9",
+    "edge": "S",
+    "type": "secret"
    }
   ],
   "stairs": {
@@ -180,16 +186,7 @@
    "w": 2,
    "h": 2
   },
-  "furniture": [
-   {
-    "kind": "monton_de_huesos",
-    "at": "B7"
-   },
-   {
-    "kind": "monton_de_huesos",
-    "at": "C9"
-   }
-  ],
+  "furniture": [],
   "traps": [
    {
     "kind": "lanza",

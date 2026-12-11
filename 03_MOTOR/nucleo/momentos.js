@@ -193,7 +193,8 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
     const selladas = [];
     for (const d of efecto.puertas ?? []) {
       const p = puertaPorDescriptor(ctx.estado, d); if (!p) continue;
-      p.sello = { hasta: efecto.hasta ?? null, motivo: efecto.motivo }; selladas.push(p.id);
+      // «oculta»: la puerta secreta no se puede hallar buscando mientras siga sellada (el trono de Melar solo se abre con la llave).
+      p.sello = { hasta: efecto.hasta ?? null, motivo: efecto.motivo, ...(efecto.oculta === true ? { oculta: true } : {}) }; selladas.push(p.id);
     }
     return selladas.length ? [{ tipo: 'sellar', puertas: selladas, hasta: efecto.hasta ?? null, motivo: efecto.motivo }] : [];
   }

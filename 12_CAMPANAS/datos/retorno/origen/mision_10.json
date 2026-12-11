@@ -35,8 +35,7 @@
    ],
    "pnj": [],
    "muebles": [
-    "cofre",
-    "monton_de_huesos"
+    "cofre"
    ],
    "trampas": [
     "foso",
@@ -79,8 +78,7 @@
     }
    ],
    "muebles": [
-    "cofre",
-    "monton_de_huesos"
+    "cofre"
    ],
    "recompensa_oro": 0,
    "monstruo_errante": "momia"
@@ -115,11 +113,6 @@
     "type": "open"
    },
    {
-    "at": "F11",
-    "edge": "W",
-    "type": "open"
-   },
-   {
     "at": "H13",
     "edge": "W",
     "type": "open"
@@ -148,6 +141,21 @@
     "at": "S15",
     "edge": "W",
     "type": "open"
+   },
+   {
+    "at": "F11",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "S14",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "F14",
+    "edge": "W",
+    "type": "secret"
    }
   ],
   "stairs": {
@@ -157,20 +165,8 @@
   },
   "furniture": [
    {
-    "kind": "monton_de_huesos",
-    "at": "F11"
-   },
-   {
     "kind": "cofre",
     "at": "T14"
-   },
-   {
-    "kind": "monton_de_huesos",
-    "at": "S14"
-   },
-   {
-    "kind": "monton_de_huesos",
-    "at": "F14"
    }
   ],
   "traps": [

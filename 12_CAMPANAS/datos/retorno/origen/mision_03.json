@@ -34,7 +34,6 @@
     "chimenea",
     "cofre",
     "mesa",
-    "monton_de_huesos",
     "tumba"
    ],
    "trampas": [
@@ -70,7 +69,6 @@
     "chimenea",
     "cofre",
     "mesa",
-    "monton_de_huesos",
     "tumba"
    ],
    "recompensa_oro": 0,
@@ -143,11 +141,6 @@
     "type": "open"
    },
    {
-    "at": "R6",
-    "edge": "W",
-    "type": "secret"
-   },
-   {
     "at": "Z15",
     "edge": "W",
     "type": "open"
@@ -161,6 +154,16 @@
     "at": "Z1",
     "edge": "E",
     "type": "open"
+   },
+   {
+    "at": "U7",
+    "edge": "E",
+    "type": "secret"
+   },
+   {
+    "at": "T18",
+    "edge": "S",
+    "type": "secret"
    }
   ],
   "stairs": null,
@@ -204,12 +207,8 @@
     "at": "D19"
    },
    {
-    "kind": "monton_de_huesos",
-    "at": "U7"
-   },
-   {
-    "kind": "monton_de_huesos",
-    "at": "T18"
+    "kind": "cofre",
+    "at": "R6"
    }
   ],
   "traps": [

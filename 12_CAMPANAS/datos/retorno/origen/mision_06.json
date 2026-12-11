@@ -31,8 +31,7 @@
    "jefes": [],
    "pnj": [],
    "muebles": [
-    "cofre",
-    "monton_de_huesos"
+    "cofre"
    ],
    "trampas": [
     "foso",
@@ -67,8 +66,7 @@
     }
    ],
    "muebles": [
-    "cofre",
-    "monton_de_huesos"
+    "cofre"
    ],
    "recompensa_oro": 0,
    "monstruo_errante": "esqueleto"
@@ -151,6 +149,21 @@
     "at": "Z5",
     "edge": "W",
     "type": "open"
+   },
+   {
+    "at": "D14",
+    "edge": "S",
+    "type": "secret"
+   },
+   {
+    "at": "E13",
+    "edge": "E",
+    "type": "secret"
+   },
+   {
+    "at": "H13",
+    "edge": "W",
+    "type": "secret"
    }
   ],
   "stairs": {
@@ -164,20 +177,8 @@
     "at": "K8"
    },
    {
-    "kind": "monton_de_huesos",
-    "at": "D14"
-   },
-   {
     "kind": "cofre",
     "at": "E18"
-   },
-   {
-    "kind": "monton_de_huesos",
-    "at": "E13"
-   },
-   {
-    "kind": "monton_de_huesos",
-    "at": "H13"
    }
   ],
   "traps": [

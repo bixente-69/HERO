@@ -35,8 +35,7 @@
     "biblioteca",
     "chimenea",
     "cofre",
-    "mesa",
-    "monton_de_huesos"
+    "mesa"
    ],
    "trampas": [
     "foso",
@@ -75,8 +74,7 @@
     "biblioteca",
     "chimenea",
     "cofre",
-    "mesa",
-    "monton_de_huesos"
+    "mesa"
    ],
    "recompensa_oro": 0,
    "monstruo_errante": "guerrero_terror"
@@ -184,7 +182,7 @@
     "type": "secret"
    },
    {
-    "at": "T14",
+    "at": "U14",
     "edge": "S",
     "type": "secret"
    }
@@ -208,10 +206,6 @@
     "at": "S11"
    },
    {
-    "kind": "monton_de_huesos",
-    "at": "U14"
-   },
-   {
     "kind": "chimenea",
     "at": "Y16",
     "w": 1,
@@ -222,10 +216,6 @@
     "at": "F17",
     "w": 3,
     "h": 2
-   },
-   {
-    "kind": "monton_de_huesos",
-    "at": "R12"
    }
   ],
   "traps": [
