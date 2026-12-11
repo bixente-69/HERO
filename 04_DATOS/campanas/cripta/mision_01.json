@@ -1740,11 +1740,6 @@
     "type": "open"
    },
    {
-    "at": "J14",
-    "edge": "W",
-    "type": "open"
-   },
-   {
     "at": "O15",
     "edge": "W",
     "type": "open"
@@ -1759,6 +1754,11 @@
     "edge": "N",
     "type": "open",
     "origen": "conectividad (plantilla 0.59)"
+   },
+   {
+    "at": "J15",
+    "edge": "W",
+    "type": "open"
    }
   ],
   "stairs": {

@@ -1750,11 +1750,6 @@
     "type": "open"
    },
    {
-    "at": "D10",
-    "edge": "N",
-    "type": "open"
-   },
-   {
     "at": "E10",
     "edge": "N",
     "type": "open"

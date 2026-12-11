@@ -148,16 +148,6 @@
     "type": "secret"
    },
    {
-    "at": "R11",
-    "edge": "W",
-    "type": "open"
-   },
-   {
-    "at": "R13",
-    "edge": "W",
-    "type": "open"
-   },
-   {
     "at": "Z15",
     "edge": "W",
     "type": "open"

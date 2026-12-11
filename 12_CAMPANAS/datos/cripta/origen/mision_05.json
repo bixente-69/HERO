@@ -745,6 +745,28 @@
       ]
      }
     ]
+   },
+   {
+    "id": "m05_banco_se_aparta",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "J6",
+      "borde": "W"
+     }
+    },
+    "repite": false,
+    "titulo": "El banco se aparta",
+    "texto": "Al empujar el panel oculto, el banco de alquimista se desliza un espacio hacia el norte, siguiendo la flecha marcada, y deja libre el acceso.",
+    "mesa": null,
+    "imagen": null,
+    "efectos": [
+     {
+      "tipo": "mover_mueble",
+      "at": "J4",
+      "a": "J3"
+     }
+    ]
    }
   ],
   "imagenes": {

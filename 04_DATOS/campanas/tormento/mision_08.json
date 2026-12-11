@@ -1692,11 +1692,6 @@
     "type": "secret"
    },
    {
-    "at": "R3",
-    "edge": "W",
-    "type": "open"
-   },
-   {
     "at": "V3",
     "edge": "W",
     "type": "open"

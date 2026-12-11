@@ -1792,11 +1792,6 @@
     "at": "X2",
     "edge": "N",
     "type": "open"
-   },
-   {
-    "at": "Z4",
-    "edge": "W",
-    "type": "open"
    }
   ],
   "stairs": {

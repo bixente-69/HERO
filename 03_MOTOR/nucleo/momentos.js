@@ -229,6 +229,22 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
     const [mueble] = muebles.splice(i, 1);
     return [{ tipo: 'quitar_mueble', mueble: mueble.ref, at: efecto.at }];
   }
+  if (efecto.tipo === 'mover_mueble') {
+    // 11/12/2026: la pieza se corre a otra casilla (el banco de «La Ciudad Hundida» que destapa un acceso). Si el hueco no está
+    // libre (otra pieza o una figura encima), se retira para no dejar el paso tapado.
+    const muebles = ctx.estado.tablero?.muebles ?? [];
+    const mueble = muebles.find((m) => m.pos === efecto.at);
+    if (!mueble || !efecto.a) return [];
+    const destino = casillasDePieza({ ...mueble, pos: efecto.a });
+    const otro = { ...ctx.estado, tablero: { ...ctx.estado.tablero, muebles: muebles.filter((m) => m !== mueble) } };
+    const ocupadas = casillasOcupadas(otro);
+    if (destino.length && destino.every((c) => !ocupadas.has(c))) {
+      mueble.pos = efecto.a;
+      return [{ tipo: 'mover_mueble', mueble: mueble.ref ?? mueble.id, at: efecto.at, a: efecto.a }];
+    }
+    muebles.splice(muebles.indexOf(mueble), 1);
+    return [{ tipo: 'quitar_mueble', mueble: mueble.ref ?? mueble.id, at: efecto.at }];
+  }
   if (efecto.tipo === 'dano') return aplicarDano(ctx, efecto, disparador, dados);
   if (efecto.tipo === 'tesoro') return aplicarTesoro(ctx, efecto, disparador);
   if (efecto.tipo === 'azar') {

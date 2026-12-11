@@ -1793,6 +1793,21 @@
     "at": "A4",
     "edge": "W",
     "type": "open"
+   },
+   {
+    "at": "F2",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F7",
+    "edge": "W",
+    "type": "open"
    }
   ],
   "stairs": {

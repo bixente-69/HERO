@@ -1739,11 +1739,6 @@
     "type": "open"
    },
    {
-    "at": "V11",
-    "edge": "W",
-    "type": "open"
-   },
-   {
     "at": "W11",
     "edge": "N",
     "type": "open"
