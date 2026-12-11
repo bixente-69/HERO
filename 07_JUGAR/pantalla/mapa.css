@@ -1598,3 +1598,9 @@
 [data-jugar="raiz"] .leyenda-muestra.muestra-suelo-arena {
   background-image: radial-gradient(circle at 24% 30%, rgba(112,70,28,.9) 0 5%, transparent 7%), radial-gradient(circle at 68% 48%, rgba(112,70,28,.9) 0 4%, transparent 6%), radial-gradient(circle at 40% 76%, rgba(112,70,28,.9) 0 5%, transparent 7%), linear-gradient(rgba(214,150,74,.9), rgba(214,150,74,.9));
 }
+
+/* 11/12/2026 (Bixente): trampa ya disparada que no vuelve a saltar (lanza, dardo…): se queda a la vista, apagada */
+[data-jugar="raiz"] .elemento-mapa.trampa.desactivada {
+  opacity: 0.5;
+  filter: grayscale(1);
+}

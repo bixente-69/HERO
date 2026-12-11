@@ -243,8 +243,10 @@ export function activarTrampa(ctx, figura, trampa, opciones = {}) {
       });
     }
   } else if (perfil.desaparece) {
-    quitarTrampa(ctx, trampa);
-    ctx.emitir({ tipo: 'trampa_eliminada', trampa: trampa.id, pos: trampa.pos });
+    // 11/12/2026 (Bixente): lanza, dardo, daga… una vez disparadas se QUEDAN a la vista pero ya no vuelven a saltar
+    // (antes se borraban del tablero y no se veía dónde había estado). Se marca como gastada: descubierta + desactivada.
+    trampa.descubierta = true;
+    trampa.desactivada = true;
   }
   if (perfil.bloquea) {
     const id = `cb_${trampa.id}`;
