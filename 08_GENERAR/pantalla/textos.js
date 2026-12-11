@@ -9,7 +9,7 @@ export const TX = Object.freeze({
   comun: Object.freeze({
     tituloArea: 'Crear una misión',
     cargando: 'Cargando…',
-    volver: '‹ Volver',
+    volver: 'Volver',
     reintentar: 'Reintentar',
     enConstruccion: 'En construcción',
     errorInesperado: 'Ha ocurrido un problema inesperado.',
@@ -56,7 +56,7 @@ export const TX = Object.freeze({
     placeholderSemilla: 'Ej. 123456789 (opcional)',
     ayudaSemilla: 'Un número que permite repetir exactamente la misma distribución del mapa.',
     botonGenerar: 'Montar la misión',
-    botonVolver: '‹ Volver',
+    botonVolver: 'Volver',
   }),
 
   generando: Object.freeze({
@@ -106,7 +106,7 @@ export const TX = Object.freeze({
     botonCopiarPeticion: 'Copiar petición de redacción',
     peticionCopiada: '¡Petición copiada al portapapeles!',
     botonCopiar: (copiado) => (copiado ? '¡Petición copiada al portapapeles!' : 'Copiar petición de redacción'),
-    botonVolver: '‹ Volver',
+    botonVolver: 'Volver',
     guardadoExito: (fichero) => `Guardada como ${fichero}. La encontrarás en Jugar → Partida nueva.`,
     nombreSugeridoEtiqueta: 'Nombre para guardar',
   }),
@@ -136,7 +136,7 @@ export const TX = Object.freeze({
     placeholderNombre: 'Ej. La sombra del nigromante',
     avisoAleatoria: 'Lo demás sale al azar y lo verás antes de guardar.',
     botonGenerar: 'Montar la campaña',
-    botonVolver: '‹ Volver',
+    botonVolver: 'Volver',
   }),
 
   campanaTrabajando: Object.freeze({
@@ -169,7 +169,7 @@ export const TX = Object.freeze({
     botonGuardarYJugar: 'Guardar e ir a mis campañas',
     botonGuardar: 'Guardar campaña',
     botonOtra: 'Otra distinta',
-    botonVolver: '‹ Volver',
+    botonVolver: 'Volver',
     roles: Object.freeze({
       presentacion: 'Presentación',
       complicacion: 'Complicación',
@@ -245,7 +245,7 @@ export const TX = Object.freeze({
     hechoDeshecho: 'Se han deshecho los cambios anteriores de la campaña.',
     botonAplicar: 'Aplicar',
     botonDeshacer: 'Deshacer',
-    botonVolver: '‹ Volver',
+    botonVolver: 'Volver',
   }),
 
   libro: Object.freeze({
@@ -256,7 +256,7 @@ export const TX = Object.freeze({
     botonGuardarHtml: 'Guardar copia (HTML)',
     botonHacerPdf: 'Hacer PDF',
     botonCancelarPdf: 'Cancelar',
-    botonVolver: '‹ Volver',
+    botonVolver: 'Volver',
     haciendoPdf: 'Preparando el documento PDF…',
     guardadoExito: (formato, fichero) =>
       `Libro guardado en formato ${formato ? String(formato).toUpperCase() : 'HTML'} como ${fichero}.`,
@@ -268,7 +268,7 @@ export const TX = Object.freeze({
     titulo: 'No se pudo crear la misión',
     generico: 'Ha ocurrido un error al generar la misión. Puedes volver a intentarlo o cambiar los parámetros.',
     ocupado: 'Ya se está montando otra cosa; espera a que termine.',
-    botonVolver: '‹ Volver',
+    botonVolver: 'Volver',
     botonReintentar: 'Reintentar',
   }),
 

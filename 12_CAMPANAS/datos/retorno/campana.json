@@ -1,0 +1,22 @@
+{
+  "formato": "deshero_libro_original_campana",
+  "version": 1,
+  "id": "retorno",
+  "titulo": "El Retorno del Señor de los Brujos",
+  "relato": "Tras su aparente caída en Barak Tor, el Señor de los Brujos logró escapar gracias a conjuros prohibidos y se oculta ahora bajo las ruinas de Kalos. Mentor os convoca ante un viejo mapa de las Llanuras de la Muerte: el nigromante levanta el Estandarte Negro para reunir una hueste interminable de muertos vivientes con la que arrasar el Reino. Brynn, Galaden, Kehli y Syrus debéis internaros en su bastión subterráneo, sortear trampas antiguas, burlar a sus lugartenientes y acabar con él para siempre.",
+  "epilogo": "Con el Señor de los Brujos reducido a cenizas en su Salón del Trono, la amenaza del Estandarte Negro se desvanece al fin. Al amanecer, el Rey recibe a Brynn, Galaden, Kehli y Syrus en el Gran Palacio de Kalos entre estandartes dorados y vítores de la corte. Habéis salvado el Reino, aunque algunos lugartenientes lograron escapar llevándose grimorios oscuros que podrían despertar nuevos peligros en el futuro.",
+  "villano": "senor_de_los_brujos_retorno",
+  "dificultad": "dificil",
+  "heroes_sugeridos": [
+    "brynn",
+    "galaden",
+    "kehli",
+    "syrus"
+  ],
+  "corpus_prefijo": "retorno",
+  "imagenes": {
+    "portada": "escena.retorno.portada",
+    "prologo": "escena.retorno.consejo",
+    "epilogo": "escena.retorno.epilogo"
+  }
+}

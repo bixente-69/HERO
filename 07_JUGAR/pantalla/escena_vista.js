@@ -946,7 +946,8 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
       doc.removeEventListener?.('keydown', alTeclado);
       callbacks.onContinuar?.();
     };
-    const alTeclado = (ev) => { if (ev?.key === 'Enter' || ev?.key === 'Escape') { ev.preventDefault?.(); continuar(); } };
+    const alTeclado = (ev) => { if (ev?.key === 'Enter' || ev?.key === 'Escape' || ev?.key === ' ') { // 11/12/2026: Espacio también continúa
+      ev.preventDefault?.(); continuar(); } };
     // Campo misión 2 (29/11/2026): «a veces no se ve la tirada de movimiento». El mismo toque que pulsa «Mover» (o un doble toque) la
     // cerraba al instante y 1,7 s era poco para mirar los dados: el primer medio segundo no se cierra con un toque y dura 3 s (2,5 s sin animación).
     const ahora = typeof opciones.ahora === 'function' ? opciones.ahora : () => Date.now();

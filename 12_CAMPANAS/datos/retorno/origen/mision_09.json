@@ -1,0 +1,707 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_09",
+ "titulo": "La Última Puerta",
+ "orden": 9,
+ "de": 10,
+ "campana_id": "retorno",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8009,
+  "jefe": "kessandria",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 09",
+   "enemigos": [
+    "esqueleto",
+    "guardia_del_mal",
+    "kessandria",
+    "momia",
+    "zombi"
+   ],
+   "jefes": [
+    "kessandria"
+   ],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero",
+    "monton_de_huesos"
+   ],
+   "trampas": [
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 11,
+    "max": 11
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 14
+    },
+    {
+     "id": "guardia_del_mal",
+     "cantidad": 4
+    },
+    {
+     "id": "kessandria",
+     "cantidad": 1
+    },
+    {
+     "id": "momia",
+     "cantidad": 4
+    },
+    {
+     "id": "zombi",
+     "cantidad": 5
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "biblioteca",
+    "chimenea",
+    "cofre",
+    "estante_armas",
+    "mesa",
+    "mesa_hechicero",
+    "monton_de_huesos"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "guerrero_terror"
+  }
+ },
+ "quest": {
+  "id": "mision_09",
+  "title": "La Última Puerta",
+  "rock": [
+   "A1:K1",
+   "A2:L6",
+   "O2:Q6",
+   "A7:I9",
+   "A10:A14",
+   "F11:I13",
+   "F14:L14",
+   "A15:L18",
+   "A19:K19"
+  ],
+  "doors": [
+   {
+    "at": "D11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "N8",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "N13",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "U19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "W15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V4",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "V16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z8",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z10",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "B13",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "alacena",
+    "at": "R2",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "biblioteca",
+    "at": "Y2",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "V5"
+   },
+   {
+    "kind": "mesa",
+    "at": "R6",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "V6",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "R11",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "chimenea",
+    "at": "O15",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "V17",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "monton_de_huesos",
+    "at": "Q19"
+   },
+   {
+    "kind": "monton_de_huesos",
+    "at": "W1"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "O8"
+   },
+   {
+    "kind": "lanza",
+    "at": "K9"
+   },
+   {
+    "kind": "lanza",
+    "at": "M9"
+   },
+   {
+    "kind": "lanza",
+    "at": "N9"
+   },
+   {
+    "kind": "lanza",
+    "at": "M10"
+   },
+   {
+    "kind": "foso",
+    "at": "N10"
+   },
+   {
+    "kind": "lanza",
+    "at": "O10"
+   },
+   {
+    "kind": "lanza",
+    "at": "P11"
+   },
+   {
+    "kind": "lanza",
+    "at": "L12"
+   },
+   {
+    "kind": "foso",
+    "at": "M12"
+   },
+   {
+    "kind": "lanza",
+    "at": "O12"
+   }
+  ],
+  "blocked": [
+   "B10",
+   "L1",
+   "L13",
+   "L19",
+   "L7",
+   "O13",
+   "O7",
+   "Y1",
+   "Y10",
+   "Y19"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "guardia_del_mal",
+    "at": "V2"
+   },
+   {
+    "kind": "guardia_del_mal",
+    "at": "V3"
+   },
+   {
+    "kind": "guardia_del_mal",
+    "at": "X3"
+   },
+   {
+    "kind": "zombi",
+    "at": "T6"
+   },
+   {
+    "kind": "zombi",
+    "at": "Y6"
+   },
+   {
+    "kind": "zombi",
+    "at": "T7"
+   },
+   {
+    "kind": "guardia_del_mal",
+    "at": "V7"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "K8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "P8"
+   },
+   {
+    "kind": "zombi",
+    "at": "T8"
+   },
+   {
+    "kind": "zombi",
+    "at": "Y9"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "W11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "V12"
+   },
+   {
+    "kind": "momia",
+    "at": "R13"
+   },
+   {
+    "kind": "momia",
+    "at": "T13"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "V13"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "X13"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "X14"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "P17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "R17"
+   },
+   {
+    "kind": "momia",
+    "at": "P18"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "R18"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "S18"
+   },
+   {
+    "kind": "momia",
+    "at": "T18"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "U18"
+   },
+   {
+    "kind": "kessandria",
+    "at": "Q18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "W3"
+   },
+   {
+    "letter": "B",
+    "at": "W7"
+   },
+   {
+    "letter": "C",
+    "at": "Q18"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Superar a la Guardia del Mal y a Kessandria, la Reina Bruja, hasta alcanzar la escalera de caracol que lleva al Señor de los Brujos.",
+   "donde": "B13"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "Z10",
+   "borde": "E"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "W3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La Guardia del Mal destaca aquí a tres campeones del Terror (movimiento 8, ataque 4, defensa 6, cuerpo 3, mente 4). "
+    },
+    "sala": "S6"
+   },
+   {
+    "letra": "B",
+    "at": "W7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Otro miembro de la Guardia del Mal vigila esta sala. "
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "C",
+    "at": "Q18",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Kessandria, la Reina Bruja (movimiento 6, ataque 4, defensa 6, cuerpo 3, mente 4), es inmune a cualquier hechizo que no sea de Fuego. "
+    },
+    "sala": "S19"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 14
+   },
+   {
+    "id": "guardia_del_mal",
+    "cantidad": 4
+   },
+   {
+    "id": "kessandria",
+    "cantidad": 1
+   },
+   {
+    "id": "momia",
+    "cantidad": 4
+   },
+   {
+    "id": "zombi",
+    "cantidad": 5
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "jefe_inmune_a_elemento",
+   "mecanismo_oculto"
+  ],
+  "momentos": [
+   {
+    "id": "m09_guardia_del_mal",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "V2",
+      "V3",
+      "X3",
+      "V7"
+     ]
+    },
+    "repite": false,
+    "titulo": "La Guardia del Mal",
+    "texto": "Imponentes guerreros de armadura negra y yelmo cornudo bloquean el paso con acero afilado. Su destreza supera con creces a la de los centinelas comunes.",
+    "mesa": null,
+    "imagen": "escena.retorno.m09",
+    "efectos": []
+   },
+   {
+    "id": "m09_tesoro_guardia",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "V2",
+      "W2",
+      "X2",
+      "Y2",
+      "V3",
+      "W3",
+      "X3",
+      "Y3",
+      "V4",
+      "W4",
+      "X4",
+      "Y4",
+      "V5",
+      "W5",
+      "X5",
+      "Y5"
+     ]
+    },
+    "repite": false,
+    "titulo": "Botín de la Guardia",
+    "texto": "En el cofre de los campeones oscuros recogéis 240 monedas de oro junto a un Brazalete de Curación finamente grabado.",
+    "mesa": null,
+    "imagen": "escena.retorno.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 240,
+      "repartir": false,
+      "objetos": [
+       "brazalete_curacion"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m09_armero_dagas",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "V6",
+      "W6",
+      "X6",
+      "Y6",
+      "V7",
+      "W7",
+      "X7",
+      "Y7",
+      "V8",
+      "W8",
+      "X8",
+      "Y8",
+      "V9",
+      "W9",
+      "X9",
+      "Y9"
+     ]
+    },
+    "repite": false,
+    "titulo": "Acero encantado en el armero",
+    "texto": "Colgadas del estante de armas brillan dos Dagas Mágicas Arrojadizas equilibradas a la perfección, listas para repartirse entre dos héroes.",
+    "mesa": null,
+    "imagen": "escena.retorno.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "daga_magica_arrojadiza",
+       "daga_magica_arrojadiza"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m09_kessandria_vista",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "Q18",
+      "R18",
+      "P18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Kessandria, la Reina Bruja",
+    "texto": "Envuelta en un aura violeta crepitante, Kessandria alza la vista entre las runas del suelo. Un escudo arcano desvía cualquier sortilegio que no arda con fuego.",
+    "mesa": "Kessandria es inmune a todo conjuro ajeno al Fuego; domina Dormir, Miedo, Tempestad, Rayo Mortífero y Nube del Caos, y guarda una Poción de Velocidad.",
+    "imagen": "escena.retorno.kessandria",
+    "efectos": []
+   },
+   {
+    "id": "m09_kessandria_derrotada",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "Q18"
+    },
+    "repite": false,
+    "titulo": "La caída de la Reina Bruja",
+    "texto": "Con un último alarido, el halo sombrío de Kessandria se quiebra y la hechicera se derrumba sobre los mosaicos arcanos.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m09_escalera_final",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "B13",
+      "C13",
+      "B14",
+      "C14"
+     ]
+    },
+    "repite": false,
+    "titulo": "El descenso hacia el trono",
+    "texto": "En el extremo occidental os aguarda la escalera de caracol. Al pie de esos peldaños espera por fin el Señor de los Brujos.",
+    "mesa": null,
+    "imagen": "escena.retorno.mazmorra",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.retorno.m09",
+   "jefe": "escena.retorno.kessandria",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "kessandria",
+   "figura": "kessandria",
+   "at": "Q18",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 6,
+    "ataque": 4,
+    "defensa": 6,
+    "cuerpo": 3,
+    "mente": 4,
+    "verificado": true,
+    "fuente": "El Retorno del Señor de los Brujos, libro 06.1 (PDF con texto del proyecto), Misión 9 «La Última Puerta», p. 13, nota C; cifras leídas de la tabla del PDF por posición de columna y comprobadas con el texto"
+   }
+  },
+  "monstruo_errante": {
+   "id": "guerrero_terror"
+  }
+ },
+ "texto": {
+  "historia": "Solo queda un umbral antes del Salón del Trono. Aquí monta guardia la flor y nata de las legiones oscuras: la Guardia del Mal, comandada por la despiadada Reina Bruja Kessandria.",
+  "pergamino": "Esta es la última puerta antes de alcanzar el salón donde aguarda nuestro gran enemigo. Las estancias al otro lado están defendidas por la Guardia del Mal, guerreros aún más temibles que los que ya habéis vencido. Custodian los aposentos de Kessandria, la Reina Bruja. Buscad la escalera de caracol que desciende directo hacia la batalla final.",
+  "notas": {
+   "A": "La Guardia del Mal destaca aquí a tres campeones del Terror (movimiento 8, ataque 4, defensa 6, cuerpo 3, mente 4). En el cofre aguardan 240 monedas de oro y un Brazalete de Curación.",
+   "B": "Otro miembro de la Guardia del Mal vigila esta sala. Quien registre primero el estante de armas obtiene dos Dagas Mágicas Arrojadizas repartibles entre dos héroes.",
+   "C": "Kessandria, la Reina Bruja (movimiento 6, ataque 4, defensa 6, cuerpo 3, mente 4), es inmune a cualquier hechizo que no sea de Fuego. Domina Dormir, Miedo, Tempestad, Rayo Mortífero y Nube del Caos, y porta una Poción de Velocidad (12 casillas). Si queda gravemente herida intenta escapar hacia la escalera de caracol."
+  },
+  "reglas_especiales": "Los guerreros de la Guardia del Mal combaten con atributos reforzados. Kessandria resiste toda magia ajena al Fuego, domina cinco conjuros de Terror y puede beber una Poción de Velocidad para replegarse.",
+  "cierre": "Desbaratada la Guardia del Mal y superados los sortilegios de la Reina Bruja, los cuatro héroes descienden por la escalera de caracol hacia el enfrentamiento decisivo."
+ },
+ "avisos": [
+  "La inmunidad de Kessandria a todos los hechizos salvo los de Fuego, sus cinco conjuros de Terror, su Poción de Velocidad y su retirada hacia la escalera de caracol si queda muy herida se aplican en mesa.",
+  "miniaturas pendientes (sin fichero): kessandria"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "retorno_m09_la_ultima_puerta",
+  "resumen": "Asalto a la antesala de la corte imperial, custodiada por la Guardia del Mal y Kessandria la Reina Bruja, inmune a todo conjuro que no sea de Fuego.",
+  "fuente": {
+   "pdf": "06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "13"
+  }
+ }
+}

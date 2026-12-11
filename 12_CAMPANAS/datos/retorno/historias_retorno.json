@@ -1,0 +1,1645 @@
+[
+ {
+  "id": "camp_hq_retorno_senor_de_los_brujos",
+  "nombre": "El Retorno del Senor de los Brujos (campana de fans)",
+  "tipo": "campana",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "Tras sobrevivir a su anterior derrota, el Señor de los Brujos huye a las ruinas subterráneas de la ciudad de Kalos para reconstruir su temible poderío. Desde allí proyecta congregar un ejército colosal de muertos vivientes bajo el Estandarte Negro con el fin de arrasar el Reino. Alertados por Mentor, los cuatro aventureros marchan a través de las áridas Llanuras de la Muerte y se infiltran en los túneles de la fortaleza enemiga. La expedición progresa enfrentándose a trampas ancestrales, espectros gélidos y brumas mortíferas, hasta caer prisionera tras vencer al monstruoso guardián Bellthor. Tras una intrépida fuga de los calabozos, los campeones desbaratan a los lugartenientes Skulmar y Kessandria mientras superan cuevas saturadas de engendros cadavéricos. Finalmente, el grupo irrumpe en el Salón del Trono y aniquila al archienemigo empleando reliquias y hechizos consagrados, ganándose el reconocimiento del Rey aunque los secuaces supervivientes huyen con saberes prohibidos.",
+  "objetivo": "Impedir que el Señor de los Brujos congregue un ejército colosal de muertos vivientes bajo el Estandarte Negro.",
+  "jefe": "Señor de los Brujos",
+  "jefe_ids": [
+   "senor_de_los_brujos"
+  ],
+  "heroes_roles": [],
+  "heroes_ids": [
+   "mago",
+   "enano",
+   "barbaro",
+   "elfa"
+  ],
+  "tono": "épico y tenebroso",
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [
+    "senor_de_los_brujos",
+    "esqueleto",
+    "zombi",
+    "momia",
+    "guerrero_terror",
+    "gargola",
+    "hechicero",
+    "jinete_espectral",
+    "bellthor",
+    "skulmar",
+    "kessandria"
+   ],
+   "personajes": [
+    "barbaro",
+    "enano",
+    "elfa",
+    "mago",
+    "kessandria_pnj"
+   ],
+   "trampas": [
+    "trampa_sala_giratoria",
+    "trampa_cofre_proyectil",
+    "trampa_tumba_polvo",
+    "peligro_niebla_mortal"
+   ],
+   "hechizos": [
+    "hechizo_tempestad",
+    "hechizo_pergamino_fuego_de_la_ira",
+    "hechizo_pergamino_bola_de_fuego",
+    "hechizo_pergamino_a_traves_de_la_roca",
+    "hechizo_pergamino_cura_corporal",
+    "hechizo_pergamino_valentia",
+    "hechizo_bola_de_fuego",
+    "hechizo_fuego_de_la_ira"
+   ],
+   "mobiliario": [
+    "puerta",
+    "chimenea",
+    "cofre",
+    "polvo_desaparicion",
+    "oro",
+    "escalera",
+    "alacena",
+    "tumba",
+    "armadura_borin",
+    "azote_orcos",
+    "daga_magica_arrojadiza",
+    "pocion_curativa",
+    "filo_espiritu",
+    "banco_alquimista",
+    "mesa",
+    "llaves_agrain",
+    "botas_conejo",
+    "mesa_hechicero",
+    "aguja_contra_veneno",
+    "puerta_secreta",
+    "estante_armas",
+    "brazalete_curacion",
+    "trono",
+    "estatuas_orcos_magicas"
+   ],
+   "equipo": [
+    "agua_bendita",
+    "espada_corta",
+    "espada_larga",
+    "pocion_velocidad"
+   ],
+   "sin_catalogar": [
+    "localizacion: Kalos",
+    "localizacion: Llanuras de la Muerte"
+   ]
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [
+   "alarma_general",
+   "emboscada",
+   "puertas_falsas",
+   "teletransporte_por_puertas",
+   "cofre_trampa",
+   "efecto_de_zona_continuo",
+   "jefe_vulnerable_solo_a_objeto",
+   "laberinto",
+   "objeto_clave",
+   "mecanismo_oculto",
+   "no_atacar_al_objetivo",
+   "bloque_que_cierra_salida",
+   "efecto_aturdidor_de_zona",
+   "inicio_sin_equipo",
+   "rescate_de_pnj",
+   "restriccion_de_heroes",
+   "escape_contra_reloj",
+   "invocacion_continua",
+   "jefe_inmune_a_elemento",
+   "jefe_final"
+  ],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "notas": "Mecanicas recurrentes del libro: Ingreso al tablero por una Puerta de Entrada de Hierro en los bordes del mapa en vez de la escalera habitual. Evacuación de las misiones mediante una Puerta de Salida de Madera o escaleras de caracol determinadas. Reparto obligatorio y equitativo de los grandes tesoros monetarios en cofres entre los héroes supervivientes. Empleo de pergaminos de hechizo desechables que pueden ser lanzados por cualquier personaje. Artefactos de un solo uso que deben tacharse de la ficha de personaje tras consumirse. Tropas de no muertos con características potenciadas respecto a sus contrapartidas estándar. Comandantes y jefes enemigos con pautas de retirada hacia salidas seguras cuando son superados. Arcones protegidos por trampas de aguja envenenada que causan copioso daño a quien no las desactiva. Opción de recuperar el Filo del Espíritu en sepulcros si el grupo lo perdió en retos previos. Destrucción permanente de armas y reliquias míticas ante trampas mágicas o estatuas encantadas."
+ },
+ {
+  "id": "retorno_m01_la_puerta_fatidica",
+  "nombre": "La Puerta Fatídica",
+  "tipo": "mision",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "La cuadrilla localiza sin complicaciones el portal exterior que desciende hacia la fortaleza enemiga de Kalos. A medida que avanzan por las galerías, topan con accesos engañosos y desatan una trampa coordinada que libera a múltiples enemigos de cuatro recintos simultáneamente. Tras repeler el asalto y recolectar valiosas sustancias mágicas en una chimenea, los aventureros alcanzan la salida para internarse en las profundidades.",
+  "objetivo": "Encontrar la Puerta Fatídica atravesando los túneles subterráneos para adentrarse en la fortaleza del Señor de los Brujos.",
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": "incursión y emboscada mortal",
+  "dificultad": "media",
+  "requisitos": {
+   "enemigos": [
+    "esqueleto",
+    "zombi",
+    "momia",
+    "guerrero_terror"
+   ],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [
+    "puerta",
+    "chimenea",
+    "cofre",
+    "polvo_desaparicion",
+    "oro"
+   ],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [
+   {
+    "nombre": "Emboscada de cuatro salas",
+    "descripcion": "Emboscada sincronizada donde al acceder a una habitación se abren instantáneamente las puertas de cuatro salas activando a sus ocupantes, junto con la presencia de puertas falsas que no se pueden abrir."
+   }
+  ],
+  "mecanicas_tags": [
+   "alarma_general",
+   "emboscada",
+   "puertas_falsas"
+  ],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "5"
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "orden": 1,
+  "monstruo_errante": "Guerrero del Terror",
+  "recompensa": "200 monedas de oro, dos bolsas de Polvo de Desaparición",
+  "detalle_resumen": {
+   "monstruos": "Esqueletos, Zombis, Momias, Guerreros del Terror",
+   "trampas_y_peligros": "puertas falsas, emboscada coordinada de cuatro estancias",
+   "mobiliario_y_objetos": "chimenea, cofre, Polvo de Desaparición, oro",
+   "mecanica_especial": "Emboscada sincronizada donde al acceder a una habitación se abren instantáneamente las puertas de cuatro salas activando a sus ocupantes, junto con la presencia de puertas falsas que no se pueden abrir."
+  }
+ },
+ {
+  "id": "retorno_m02_los_salones_gelidos",
+  "nombre": "Los Salones Gélidos",
+  "tipo": "mision",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "Los aventureros descienden a galerías congeladas habitadas por la temible caballería cadavérica del Señor de los Brujos. En su avance, se ven atrapados en una habitación giratoria que altera aleatoriamente el rumbo de sus pasos cada vez que buscan salir. Tras combatir a los letales Jinetes Espectrales y sortear la maldición de un sepulcro capaz de volatilizar reliquias míticas, alcanzan la escalera que conduce al siguiente nivel.",
+  "objetivo": "Cruzar los pasajes helados eludiendo a los jinetes no muertos para alcanzar la escalera de caracol.",
+  "jefe": "Jinetes Espectrales (esqueletos potenciados de la antigua caballería con 8 de movimiento, 4 de ataque, 4 de defensa y 3 puntos de cuerpo)",
+  "jefe_ids": [
+   "jinete_espectral"
+  ],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": "laberinto gélido y desorientación",
+  "dificultad": "dificil",
+  "requisitos": {
+   "enemigos": [
+    "esqueleto",
+    "zombi",
+    "momia",
+    "jinete_espectral"
+   ],
+   "personajes": [],
+   "trampas": [
+    "trampa_sala_giratoria",
+    "trampa_cofre_proyectil",
+    "trampa_tumba_polvo"
+   ],
+   "hechizos": [],
+   "mobiliario": [
+    "puerta",
+    "escalera",
+    "alacena",
+    "cofre",
+    "tumba",
+    "armadura_borin",
+    "azote_orcos",
+    "oro"
+   ],
+   "equipo": [
+    "agua_bendita"
+   ],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [
+   {
+    "nombre": "Sala giratoria y tumba",
+    "descripcion": "Sala giratoria que cubre varias habitaciones y obliga a tirar un dado rojo para definir aleatoriamente por cuál de las cuatro puertas se sale, junto a una tumba maldita que desintegra la Armadura de Borin y el Azote de Orcos."
+   }
+  ],
+  "mecanicas_tags": [
+   "teletransporte_por_puertas",
+   "cofre_trampa"
+  ],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "6"
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "orden": 2,
+  "monstruo_errante": "Zombi",
+  "recompensa": "300 monedas de oro, frasco de Agua Bendita",
+  "detalle_resumen": {
+   "monstruos": "Esqueletos, Zombis, Momias",
+   "trampas_y_peligros": "sala giratoria desorientadora, trampa de aguja envenenada en cofre, niebla mágica destructora de artefactos en tumba",
+   "mobiliario_y_objetos": "armario, cofre con trampa, tumba de un gran guerrero, frasco de Agua Bendita, oro",
+   "mecanica_especial": "Sala giratoria que cubre varias habitaciones y obliga a tirar un dado rojo para definir aleatoriamente por cuál de las cuatro puertas se sale, junto a una tumba maldita que desintegra la Armadura de Borin y el Azote de Orcos."
+  }
+ },
+ {
+  "id": "retorno_m03_los_pasajes_del_silencio",
+  "nombre": "Los Pasajes del Silencio",
+  "tipo": "mision",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "El destacamento recorre pasillos sepulcrales consagrados al antiguo Rey Agrain que han permanecido en calma durante siglos. Nada más ingresar, una masa de niebla hostil comienza a desplazarse por los corredores drenando la vitalidad de los aventureros a su paso. Obligados a huir o a emplear encantamientos concretos para disiparla, los miembros de la expedición desvalijan arcones con armas arrojadizas y elixires antes de cruzar la puerta de madera.",
+  "objetivo": "Hallar la puerta de salida de madera atravesando los pasajes consagrados mientras se esquiva la niebla mortal.",
+  "jefe": "Niebla Mortal (entidad gaseosa errante que avanza 6 casillas por turno en pasillos sombreados dañando a los héroes al contacto y solo vulnerable al Filo del Espíritu o al hechizo Tempestad)",
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": "persecución y tensión sobrenatural",
+  "dificultad": "media",
+  "requisitos": {
+   "enemigos": [
+    "esqueleto",
+    "zombi",
+    "momia"
+   ],
+   "personajes": [],
+   "trampas": [
+    "peligro_niebla_mortal",
+    "trampa_cofre_proyectil"
+   ],
+   "hechizos": [
+    "hechizo_tempestad"
+   ],
+   "mobiliario": [
+    "puerta",
+    "cofre",
+    "tumba",
+    "daga_magica_arrojadiza",
+    "pocion_curativa",
+    "filo_espiritu",
+    "oro"
+   ],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [
+   {
+    "nombre": "Niebla mortal errante",
+    "descripcion": "Desplazamiento autónomo de la Niebla Mortal durante el turno del malvado que inflige daño automático a los héroes al sobrepasarlos, inmune a armas corrientes."
+   }
+  ],
+  "mecanicas_tags": [
+   "efecto_de_zona_continuo",
+   "jefe_vulnerable_solo_a_objeto"
+  ],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "7"
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "orden": 3,
+  "monstruo_errante": "Esqueleto",
+  "recompensa": "100 monedas de oro, dos Dagas Mágicas Arrojadizas, una Poción Curativa y la espada Filo del Espíritu en caso de haberla perdido",
+  "detalle_resumen": {
+   "monstruos": "Esqueletos, Zombis, Momias",
+   "trampas_y_peligros": "Niebla Mortal patrullera, trampa de dardo de pared en cofre",
+   "mobiliario_y_objetos": "cofres del tesoro, tumba antigua, dos Dagas Mágicas Arrojadizas, Poción Curativa, espada Filo del Espíritu (si se había extraviado), oro",
+   "mecanica_especial": "Desplazamiento autónomo de la Niebla Mortal durante el turno del malvado que inflige daño automático a los héroes al sobrepasarlos, inmune a armas corrientes."
+  }
+ },
+ {
+  "id": "retorno_m04_los_salones_de_la_vision",
+  "nombre": "Los Salones de la Visión",
+  "tipo": "mision",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "Los héroes exploran un laberinto de recintos ideado en la antigüedad por el virtuoso monarca Agrain. Cada vez que abaten a una de las momias protectoras, la puerta de salida correspondiente se desvanece de la pared complicando la navegación. No obstante, al penetrar en el taller secreto descubren las llaves áureas que restauran los accesos clausurados y neutralizan la hostilidad de los guardianes embalsamados.",
+  "objetivo": "Recuperar las cuatro Llaves de Agrain en el laboratorio secreto para poder escapar por la puerta de salida de madera.",
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": "rompecabezas mágico y laberinto",
+  "dificultad": "media",
+  "requisitos": {
+   "enemigos": [
+    "momia",
+    "esqueleto",
+    "zombi"
+   ],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [
+    "hechizo_pergamino_fuego_de_la_ira",
+    "hechizo_pergamino_bola_de_fuego"
+   ],
+   "mobiliario": [
+    "puerta",
+    "banco_alquimista",
+    "mesa",
+    "llaves_agrain"
+   ],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [
+   {
+    "nombre": "Puertas y llaves de Agrain",
+    "descripcion": "Cada momia derrotada en las salas protectoras provoca la desaparición inmediata de una puerta del mapa; al hallar las cuatro llaves doradas de Agrain las puertas vuelven a colocarse y las momias restantes dejan de atacar a sus portadores."
+   }
+  ],
+  "mecanicas_tags": [
+   "laberinto",
+   "objeto_clave",
+   "mecanismo_oculto",
+   "no_atacar_al_objetivo"
+  ],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "8"
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "orden": 4,
+  "monstruo_errante": "Momia",
+  "recompensa": "cuatro Llaves de Agrain (canjeables por 200 monedas de oro cada una, sumando 800 en total), un pergamino de Fuego de la Ira y otro de Bola de Fuego",
+  "detalle_resumen": {
+   "monstruos": "Momias, Esqueletos, Zombis",
+   "trampas_y_peligros": "puertas que desaparecen al abatir momias centinelas",
+   "mobiliario_y_objetos": "banco de laboratorio, mesa, cuatro Llaves de Agrain doradas, Pergamino de Hechizo Fuego de la Ira, Pergamino de Hechizo Bola de Fuego",
+   "mecanica_especial": "Cada momia derrotada en las salas protectoras provoca la desaparición inmediata de una puerta del mapa; al hallar las cuatro llaves doradas de Agrain las puertas vuelven a colocarse y las momias restantes dejan de atacar a sus portadores."
+  }
+ },
+ {
+  "id": "retorno_m05_la_puerta_de_bellthor",
+  "nombre": "La Puerta de Bellthor",
+  "tipo": "mision",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "La compañía se adentra en el bastión subterráneo del Señor de los Brujos tras encontrar abundante botín acumulado en arcones. Al penetrar en la guarida de Bellthor, la entrada desaparece súbitamente forzando a todo el grupo a batirse contra el monstruoso guardián alado. Aunque los combatientes logran abatir a la bestia, su cuerpo estalla esparciendo un gas soporífero que sume a todos los presentes en un sueño profundo conduciéndolos al cautiverio.",
+  "objetivo": "Derrotar a la gárgola Bellthor para franquear el acceso a la fortaleza subterránea del enemigo.",
+  "jefe": "Bellthor (monstruosa gárgola con 6 de movimiento, 4 de ataque, 6 de defensa y 3 de cuerpo, invulnerable hasta atacar, dotada de aliento venenoso que reduce puntos mentales y que estalla al morir noqueando a los héroes)",
+  "jefe_ids": [
+   "gargola",
+   "bellthor"
+  ],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": "trampa mortal y confrontación",
+  "dificultad": "dificil",
+  "requisitos": {
+   "enemigos": [
+    "gargola",
+    "esqueleto",
+    "zombi",
+    "momia",
+    "bellthor"
+   ],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [
+    "puerta",
+    "cofre",
+    "oro"
+   ],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [
+   {
+    "nombre": "Encierro y gas narcótico",
+    "descripcion": "La puerta de entrada se desvanece atrapando al grupo en la estancia y la muerte del jefe desencadena forzosamente una derrota argumental al explotar en gas narcótico que deja inconscientes a todos los aventureros."
+   }
+  ],
+  "mecanicas_tags": [
+   "bloque_que_cierra_salida",
+   "efecto_aturdidor_de_zona"
+  ],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "9"
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "orden": 5,
+  "monstruo_errante": "Esqueleto",
+  "recompensa": "1000 monedas de oro (500 en cada cofre de la cámara del tesoro, incautadas a posteriori al ser capturados)",
+  "detalle_resumen": {
+   "monstruos": "Bellthor (Gárgola), Esqueletos, Zombis, Momias",
+   "trampas_y_peligros": "puerta que se desvanece sellando la cámara, aliento que drena mente, deflagración de gas anestésico letal",
+   "mobiliario_y_objetos": "cofres del tesoro, oro",
+   "mecanica_especial": "La puerta de entrada se desvanece atrapando al grupo en la estancia y la muerte del jefe desencadena forzosamente una derrota argumental al explotar en gas narcótico que deja inconscientes a todos los aventureros."
+  }
+ },
+ {
+  "id": "retorno_m06_los_panteones",
+  "nombre": "Los Panteones",
+  "tipo": "mision",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "Tras caer prisioneros, el Mago y el Enano despiertan despojados de sus riquezas en una mazmorra cuyos barrotes ceden gracias a la mediación mágica de Mentor. Ambos aventureros se abren paso en solitario por las catacumbas hasta dar con la cámara donde el Bárbaro y la Elfa yacen encadenados ante el mismísimo Señor de los Brujos. Al irrumpir en la estancia, el archienemigo huye profiriendo gritos de cólera, lo que permite rearmar a los aliados y escapar por la escalera.",
+  "objetivo": "Rescatar al Bárbaro y a la Elfa de su encierro y escapar los cuatro héroes por la escalera de caracol.",
+  "jefe": "Señor de los Brujos (presencia temporal que custodia a los rehenes y se desvanece entre aullidos maldiciendo al grupo cuando entran los rescatadores)",
+  "jefe_ids": [
+   "senor_de_los_brujos"
+  ],
+  "heroes_roles": [
+   "Mago y Enano: rescatadores",
+   "Bárbaro y Elfa: prisioneros"
+  ],
+  "heroes_ids": [
+   "mago",
+   "enano",
+   "barbaro",
+   "elfa"
+  ],
+  "tono": "fuga carcelaria y rescate",
+  "dificultad": "media",
+  "requisitos": {
+   "enemigos": [
+    "senor_de_los_brujos",
+    "esqueleto",
+    "zombi",
+    "momia"
+   ],
+   "personajes": [
+    "mago",
+    "enano",
+    "barbaro",
+    "elfa"
+   ],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [
+    "escalera",
+    "cofre",
+    "oro"
+   ],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [
+   {
+    "nombre": "Grupo dividido y rescate",
+    "descripcion": "Comienzo asimétrico con el grupo dividido donde solo actúan el Mago y el Enano tras perder todo su oro, debiendo rescatar a sus camaradas encadenados e indefensos y recuperar su equipo de un cofre."
+   }
+  ],
+  "mecanicas_tags": [
+   "inicio_sin_equipo",
+   "rescate_de_pnj",
+   "restriccion_de_heroes"
+  ],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "10"
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "orden": 6,
+  "monstruo_errante": "Esqueleto",
+  "recompensa": "Recuperación del armamento, reliquias y brebajes confiscados al Bárbaro y la Elfa (el oro y las gemas se pierden por completo)",
+  "detalle_resumen": {
+   "monstruos": "Señor de los Brujos, Esqueletos, Zombis, Momias",
+   "trampas_y_peligros": "pérdida definitiva de todo el oro y gemas acumulados, celda cerrada al comienzo",
+   "mobiliario_y_objetos": "cadenas de prisionero, cofre con el equipo confiscado del Bárbaro y la Elfa",
+   "mecanica_especial": "Comienzo asimétrico con el grupo dividido donde solo actúan el Mago y el Enano tras perder todo su oro, debiendo rescatar a sus camaradas encadenados e indefensos y recuperar su equipo de un cofre."
+  }
+ },
+ {
+  "id": "retorno_m07_la_legion_olvidada",
+  "nombre": "La Legión Olvidada",
+  "tipo": "mision",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "Recién fugados de las celdas, los aventureros ascienden a sectores resguardados por las fuerzas selectas del ejército enemigo bajo el mando de Skulmar. En una de las salas contemplan atónitos a guerreros petrificados en un témpano místico, los cuales se reactivan furiosamente al manipularse otro acceso cercano. Tras contener la emboscada resultante y dar caza al oficial esquelético antes de que consiga refugiarse en la escalera, el destacamento gana la salida.",
+  "objetivo": "Sobrevivir a la emboscada de la Legión Olvidada y encontrar la puerta de salida de madera.",
+  "jefe": "Skulmar (capitán no muerto representado por el Hechicero del Terror con movimiento 8, ataque 5, defensa 6 y 3 puntos de cuerpo, que huye hacia la escalera de caracol si sus tropas son diezmadas)",
+  "jefe_ids": [
+   "hechicero",
+   "skulmar"
+  ],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": "emboscada militar y persecución",
+  "dificultad": "dificil",
+  "requisitos": {
+   "enemigos": [
+    "hechicero",
+    "esqueleto",
+    "zombi",
+    "momia",
+    "guerrero_terror",
+    "skulmar"
+   ],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [
+    "hechizo_pergamino_a_traves_de_la_roca"
+   ],
+   "mobiliario": [
+    "puerta",
+    "escalera",
+    "botas_conejo"
+   ],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [
+   {
+    "nombre": "Legión congelada y huida",
+    "descripcion": "Tropas de la Legión Olvidada encerradas en un bloque de hielo mágico indestructible que se rompe de forma súbita cuando los héroes abren otra puerta de la mazmorra, junto a la conducta de huida del jefe."
+   }
+  ],
+  "mecanicas_tags": [
+   "emboscada",
+   "escape_contra_reloj"
+  ],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "11"
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "orden": 7,
+  "monstruo_errante": "Guerrero del Terror",
+  "recompensa": "Botas de Conejo y Pergamino de Hechizo A Través de la Roca si logran eliminar a Skulmar antes de que huya",
+  "detalle_resumen": {
+   "monstruos": "Skulmar, Esqueletos, Zombis, Momias, Guerreros del Terror",
+   "trampas_y_peligros": "bloque de hielo mágico con activación retardada de emboscada",
+   "mobiliario_y_objetos": "bloque de hielo, Botas de Conejo, Pergamino de Hechizo A Través de la Roca",
+   "mecanica_especial": "Tropas de la Legión Olvidada encerradas en un bloque de hielo mágico indestructible que se rompe de forma súbita cuando los héroes abren otra puerta de la mazmorra, junto a la conducta de huida del jefe."
+  }
+ },
+ {
+  "id": "retorno_m08_las_cuevas_prohibidas",
+  "nombre": "Las Cuevas Prohibidas",
+  "tipo": "mision",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "La partida se sumerge en un entramado de cavidades subterráneas primitivas cuyo techo amenaza con derrumbarse a cada paso. De manera implacable, nuevos seres cadavéricos brotan en las galerías turno tras turno forzando al grupo a desplazarse sin demora para no verse desbordado por el número. Pese a las constantes acometidas y a cofres ponzoñosos, los héroes rescatan armamento adicional y pergaminos curativos antes de alcanzar la salvación.",
+  "objetivo": "Descubrir la puerta de salida de madera resistiendo las oleadas incesantes de muertos vivientes en las cavernas.",
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": "asedio incesante y supervivencia",
+  "dificultad": "dificil",
+  "requisitos": {
+   "enemigos": [
+    "esqueleto",
+    "zombi",
+    "momia",
+    "guerrero_terror"
+   ],
+   "personajes": [],
+   "trampas": [
+    "trampa_cofre_proyectil"
+   ],
+   "hechizos": [
+    "hechizo_pergamino_cura_corporal",
+    "hechizo_pergamino_valentia"
+   ],
+   "mobiliario": [
+    "puerta",
+    "mesa_hechicero",
+    "cofre",
+    "aguja_contra_veneno",
+    "oro"
+   ],
+   "equipo": [
+    "espada_corta",
+    "espada_larga"
+   ],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [
+   {
+    "nombre": "Refuerzos muertos vivientes",
+    "descripcion": "Invocación incesante de refuerzos no muertos donde Zargon coloca dos figuras (esqueletos, zombis o momias) en casillas marcadas al inicio de cada uno de sus turnos."
+   }
+  ],
+  "mecanicas_tags": [
+   "invocacion_continua",
+   "cofre_trampa"
+  ],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "12"
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "orden": 8,
+  "monstruo_errante": "Guerrero del Terror",
+  "recompensa": "60 monedas de oro, dos Agujas contra el Veneno, dos Pergaminos de Hechizo (Cura Corporal y Valentía), dos Espadas Cortas y dos Espadas Largas",
+  "detalle_resumen": {
+   "monstruos": "Esqueletos, Zombis, Momias, Guerreros del Terror",
+   "trampas_y_peligros": "aparición continua e ilimitada de monstruos, trampa de aguja envenenada en cofre",
+   "mobiliario_y_objetos": "mesa del hechicero, cofres, dos Agujas contra el Veneno, Pergamino de Hechizo Cura Corporal, Pergamino de Hechizo Valentía, dos Espadas Cortas, dos Espadas Largas, oro",
+   "mecanica_especial": "Invocación incesante de refuerzos no muertos donde Zargon coloca dos figuras (esqueletos, zombis o momias) en casillas marcadas al inicio de cada uno de sus turnos."
+  }
+ },
+ {
+  "id": "retorno_m09_la_ultima_puerta",
+  "nombre": "La Última Puerta",
+  "tipo": "mision",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "Los héroes alcanzan la antesala de la corte principal, resguardada por los brutales soldados de la Guardia del Mal y su reina hechicera. Al asaltar las estancias de Kessandria, deben sobreponerse a un letal repertorio de maldiciones arcanas sabiendo que únicamente las llamas vulneran su coraza mágica. Tras cortar su veloz huida por un pasadizo oculto o derrotarla en combate directo, la compañía despeja la escalera que conduce al duelo decisivo.",
+  "objetivo": "Superar a la Guardia del Mal y a la reina Kessandria para localizar la escalera de caracol que conduce al Señor de los Brujos.",
+  "jefe": "Kessandria la Reina Bruja (hechicera tenebrosa con 6 de movimiento, 4 de ataque, 6 de defensa y 3 de cuerpo, armada con 5 hechizos de Terror, poción de velocidad, inmunidad a magia excepto de Fuego y pauta de escape por puerta secreta)",
+  "jefe_ids": [
+   "hechicero",
+   "kessandria"
+  ],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": "asalto palaciego y hechicería",
+  "dificultad": "dificil",
+  "requisitos": {
+   "enemigos": [
+    "hechicero",
+    "guerrero_terror",
+    "esqueleto",
+    "zombi",
+    "momia",
+    "kessandria"
+   ],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [
+    "escalera",
+    "puerta_secreta",
+    "cofre",
+    "estante_armas",
+    "brazalete_curacion",
+    "daga_magica_arrojadiza",
+    "oro"
+   ],
+   "equipo": [
+    "pocion_velocidad"
+   ],
+   "sin_catalogar": [
+    "hechizo: hechizos de Terror",
+    "hechizo: magia de Fuego"
+   ]
+  },
+  "mecanicas_especiales": [
+   {
+    "nombre": "Guardia reforzada y retirada",
+    "descripcion": "Guerreros del Terror de élite con características superiores (Guardia del Mal con movimiento 8, ataque 4 y defensa 6) y jefa mágica inmune a casi toda la hechicería que se bate en retirada abriendo puertas a su paso hacia la salida."
+   }
+  ],
+  "mecanicas_tags": [
+   "jefe_inmune_a_elemento",
+   "mecanismo_oculto"
+  ],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "13"
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "orden": 9,
+  "monstruo_errante": "Guerrero del Terror",
+  "recompensa": "240 monedas de oro, Brazalete de Curación, dos Dagas Mágicas Arrojadizas",
+  "detalle_resumen": {
+   "monstruos": "Kessandria, Guerreros del Terror de la Guardia del Mal, Esqueletos, Zombis, Momias",
+   "trampas_y_peligros": "puertas secretas de repliegue táctico, patrullas de élite reforzadas",
+   "mobiliario_y_objetos": "cofre, estante de armas, Brazalete de Curación, dos Dagas Mágicas Arrojadizas, Poción de Velocidad (en poder de la jefa), oro",
+   "mecanica_especial": "Guerreros del Terror de élite con características superiores (Guardia del Mal con movimiento 8, ataque 4 y defensa 6) y jefa mágica inmune a casi toda la hechicería que se bate en retirada abriendo puertas a su paso hacia la salida."
+  }
+ },
+ {
+  "id": "retorno_m10_la_corte_del_senor_de_los_brujos",
+  "nombre": "La Corte del Señor de los Brujos",
+  "tipo": "mision",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "Los adalides irrumpen en el nivel más profundo de la fortaleza subterránea encarando pasajes obstruidos por efigies mágicas que quiebran el metal de quienes las atacan. Tras asegurarse elixires restauradores en una estancia contigua, el cuarteto penetra en el imponente Salón del Trono donde aguarda el monarca de las sombras junto a sus mejores protectores. Canalizando la hoja bendita, proyectiles encantados y fuego destructor, los aventureros fulminan al nigromante poniendo fin a sus oscuras ambiciones.",
+  "objetivo": "Destruir definitivamente al Señor de los Brujos en su Salón del Trono para salvar el Reino.",
+  "jefe": "Señor de los Brujos (soberano no muerto escoltado por la Guardia del Mal, amo de 6 hechizos de Terror y vulnerable únicamente al Filo del Espíritu, Bola de Fuego, Fuego de la Ira o Dagas Mágicas Arrojadizas)",
+  "jefe_ids": [
+   "senor_de_los_brujos"
+  ],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": "duelo definitivo y clímax",
+  "dificultad": "muy_dificil",
+  "requisitos": {
+   "enemigos": [
+    "senor_de_los_brujos",
+    "guerrero_terror",
+    "esqueleto",
+    "zombi",
+    "momia"
+   ],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [
+    "hechizo_bola_de_fuego",
+    "hechizo_fuego_de_la_ira"
+   ],
+   "mobiliario": [
+    "trono",
+    "cofre",
+    "pocion_curativa",
+    "oro",
+    "filo_espiritu",
+    "daga_magica_arrojadiza",
+    "estatuas_orcos_magicas"
+   ],
+   "equipo": [],
+   "sin_catalogar": [
+    "hechizo: hechizos de Terror"
+   ]
+  },
+  "mecanicas_especiales": [
+   {
+    "nombre": "Estatuas y vulnerabilidad limitada",
+    "descripcion": "Estatuas de orcos mágicas que taponan pasillos y destruyen de inmediato cualquier arma convencional que intente dañarlas salvo el Filo del Espíritu, y vulnerabilidad del soberano limitada exclusivamente a cuatro elementos concretos."
+   }
+  ],
+  "mecanicas_tags": [
+   "jefe_final",
+   "jefe_vulnerable_solo_a_objeto"
+  ],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "14"
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "orden": 10,
+  "monstruo_errante": "Momia",
+  "recompensa": "500 monedas de oro en el fondo del Trono, dos Pociones Curativas (4 PC cada una), y la salvación definitiva del Reino",
+  "detalle_resumen": {
+   "monstruos": "Señor de los Brujos, Guerreros del Terror de la Guardia del Mal, Esqueletos, Zombis, Momias",
+   "trampas_y_peligros": "estatuas orcas destructoras de armas, pasillos infranqueables",
+   "mobiliario_y_objetos": "Ficha del Salón del Trono, trono con compartimento secreto, cofre, dos Pociones Curativas, oro",
+   "mecanica_especial": "Estatuas de orcos mágicas que taponan pasillos y destruyen de inmediato cualquier arma convencional que intente dañarlas salvo el Filo del Espíritu, y vulnerabilidad del soberano limitada exclusivamente a cuatro elementos concretos."
+  }
+ },
+ {
+  "id": "pnj_rey_agrain",
+  "nombre": "Rey Agrain",
+  "tipo": "PNJ",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "antiguo y justo gobernante de Kalos cuyos salones sagrados y llaves doradas asisten a los héroes",
+  "objetivo": null,
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": null,
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "apariciones": [
+   {
+    "historia_id": "camp_hq_retorno_senor_de_los_brujos",
+    "papel": "antiguo y justo gobernante de Kalos cuyos salones sagrados y llaves doradas asisten a los héroes"
+   }
+  ]
+ },
+ {
+  "id": "pnj_bellthor",
+  "nombre": "Bellthor",
+  "tipo": "PNJ",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "feroz gárgola guardiana dotada de hálito ponzoñoso que defiende el acceso al núcleo de la fortaleza",
+  "objetivo": null,
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": null,
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [
+    "gargola"
+   ],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "apariciones": [
+   {
+    "historia_id": "camp_hq_retorno_senor_de_los_brujos",
+    "papel": "feroz gárgola guardiana dotada de hálito ponzoñoso que defiende el acceso al núcleo de la fortaleza"
+   }
+  ]
+ },
+ {
+  "id": "pnj_skulmar",
+  "nombre": "Skulmar",
+  "tipo": "PNJ",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "capitán esquelético al frente de la Legión Olvidada que huye con grimorios prohibidos tras ser derrotado",
+  "objetivo": null,
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": null,
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "apariciones": [
+   {
+    "historia_id": "camp_hq_retorno_senor_de_los_brujos",
+    "papel": "capitán esquelético al frente de la Legión Olvidada que huye con grimorios prohibidos tras ser derrotado"
+   },
+   {
+    "historia_id": "camp_neef_misiones_online",
+    "papel": "prisionero peligroso que escapa"
+   },
+   {
+    "historia_id": "camp_hq_el_despertar",
+    "papel": "general tenebroso al frente de la Legion Olvidada reclutado en Kalos"
+   }
+  ]
+ },
+ {
+  "id": "pnj_kessandria",
+  "nombre": "Kessandria",
+  "tipo": "PNJ",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "soberana bruja casi invulnerable a la magia que comanda a la Guardia del Mal antes de la corte imperial",
+  "objetivo": null,
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": null,
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "apariciones": [
+   {
+    "historia_id": "camp_hq_retorno_senor_de_los_brujos",
+    "papel": "soberana bruja casi invulnerable a la magia que comanda a la Guardia del Mal antes de la corte imperial"
+   }
+  ]
+ },
+ {
+  "id": "loc_kalos",
+  "nombre": "Kalos",
+  "tipo": "localizacion",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "ciudad en ruinas bajo cuyos cimientos el Señor de los Brujos ha establecido su bastión",
+  "objetivo": null,
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": null,
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [
+    "senor_de_los_brujos"
+   ],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [],
+   "equipo": [],
+   "sin_catalogar": [
+    "localizacion: Kalos"
+   ]
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "apariciones": [
+   {
+    "historia_id": "camp_hq_retorno_senor_de_los_brujos",
+    "papel": "ciudad en ruinas bajo cuyos cimientos el Señor de los Brujos ha establecido su bastión"
+   },
+   {
+    "historia_id": "camp_hq_el_despertar",
+    "papel": "urbe en ruinas donde se concentran los generales del Senor de los Brujos tras haber expulsado a Qwindrak"
+   }
+  ]
+ },
+ {
+  "id": "loc_llanuras_de_la_muerte",
+  "nombre": "Llanuras de la Muerte",
+  "tipo": "localizacion",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "páramo seco y calcinado que los campeones recorren para alcanzar la guarida del villano",
+  "objetivo": null,
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": null,
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [],
+   "equipo": [],
+   "sin_catalogar": [
+    "localizacion: Llanuras de la Muerte"
+   ]
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "apariciones": [
+   {
+    "historia_id": "camp_hq_retorno_senor_de_los_brujos",
+    "papel": "páramo seco y calcinado que los campeones recorren para alcanzar la guarida del villano"
+   },
+   {
+    "historia_id": "camp_hq_el_despertar",
+    "papel": "vasta comarca peligrosa por donde marchan los ejercitos enemigos y donde se perdio el rastro de Sir Ragnar"
+   }
+  ]
+ },
+ {
+  "id": "loc_puerta_fatidica",
+  "nombre": "Puerta Fatídica",
+  "tipo": "localizacion",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "acceso exterior protegido que comunica los primeros túneles con el complejo subterráneo",
+  "objetivo": null,
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": null,
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [
+    "puerta"
+   ],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "apariciones": [
+   {
+    "historia_id": "camp_hq_retorno_senor_de_los_brujos",
+    "papel": "acceso exterior protegido que comunica los primeros túneles con el complejo subterráneo"
+   }
+  ]
+ },
+ {
+  "id": "loc_salones_gelidos",
+  "nombre": "Salones Gélidos",
+  "tipo": "localizacion",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "cámaras heladas donde reposan los antiguos Jinetes Espectrales de la caballería enemiga",
+  "objetivo": null,
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": null,
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [
+    "jinete_espectral"
+   ],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "apariciones": [
+   {
+    "historia_id": "camp_hq_retorno_senor_de_los_brujos",
+    "papel": "cámaras heladas donde reposan los antiguos Jinetes Espectrales de la caballería enemiga"
+   }
+  ]
+ },
+ {
+  "id": "loc_pasajes_del_silencio",
+  "nombre": "Pasajes del Silencio",
+  "tipo": "localizacion",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "corredores sagrados del Rey Agrain custodiados por una mortífera niebla errante",
+  "objetivo": null,
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": null,
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [],
+   "personajes": [],
+   "trampas": [
+    "peligro_niebla_mortal"
+   ],
+   "hechizos": [],
+   "mobiliario": [],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "apariciones": [
+   {
+    "historia_id": "camp_hq_retorno_senor_de_los_brujos",
+    "papel": "corredores sagrados del Rey Agrain custodiados por una mortífera niebla errante"
+   }
+  ]
+ },
+ {
+  "id": "loc_salones_de_la_vision",
+  "nombre": "Salones de la Visión",
+  "tipo": "localizacion",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "complejo laberíntico encantado que resguarda el laboratorio privado de Agrain",
+  "objetivo": null,
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": null,
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "apariciones": [
+   {
+    "historia_id": "camp_hq_retorno_senor_de_los_brujos",
+    "papel": "complejo laberíntico encantado que resguarda el laboratorio privado de Agrain"
+   }
+  ]
+ },
+ {
+  "id": "loc_laboratorio_secreto_de_agrain",
+  "nombre": "Laboratorio Secreto de Agrain",
+  "tipo": "localizacion",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "recinto arcano donde descansan las llaves áureas y pergaminos de fuego",
+  "objetivo": null,
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": null,
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [
+    "hechizo_fuego_de_la_ira",
+    "hechizo_bola_de_fuego"
+   ],
+   "mobiliario": [
+    "llaves_agrain"
+   ],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "apariciones": [
+   {
+    "historia_id": "camp_hq_retorno_senor_de_los_brujos",
+    "papel": "recinto arcano donde descansan las llaves áureas y pergaminos de fuego"
+   }
+  ]
+ },
+ {
+  "id": "loc_cavernas_de_bellthor",
+  "nombre": "Cavernas de Bellthor",
+  "tipo": "localizacion",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "galerías cavernosas vigiladas por la gárgola que dan paso a la fortaleza interior",
+  "objetivo": null,
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": null,
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [
+    "gargola"
+   ],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "apariciones": [
+   {
+    "historia_id": "camp_hq_retorno_senor_de_los_brujos",
+    "papel": "galerías cavernosas vigiladas por la gárgola que dan paso a la fortaleza interior"
+   }
+  ]
+ },
+ {
+  "id": "loc_panteones",
+  "nombre": "Panteones",
+  "tipo": "localizacion",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "calabozos y criptas donde retienen prisioneros a los aventureros tras despojarlos de su oro",
+  "objetivo": null,
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": null,
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [
+    "oro"
+   ],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "apariciones": [
+   {
+    "historia_id": "camp_hq_retorno_senor_de_los_brujos",
+    "papel": "calabozos y criptas donde retienen prisioneros a los aventureros tras despojarlos de su oro"
+   }
+  ]
+ },
+ {
+  "id": "loc_cuevas_prohibidas",
+  "nombre": "Cuevas Prohibidas",
+  "tipo": "localizacion",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "pasadizos inestables colmados de muertos vivientes que emergen sin interrupción",
+  "objetivo": null,
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": null,
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [
+    "esqueleto",
+    "zombi",
+    "momia"
+   ],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [],
+   "equipo": [],
+   "sin_catalogar": [
+    "enemigo: muertos vivientes"
+   ]
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "apariciones": [
+   {
+    "historia_id": "camp_hq_retorno_senor_de_los_brujos",
+    "papel": "pasadizos inestables colmados de muertos vivientes que emergen sin interrupción"
+   }
+  ]
+ },
+ {
+  "id": "loc_salon_del_trono",
+  "nombre": "Salón del Trono",
+  "tipo": "localizacion",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "corte majestuosa del Señor de los Brujos donde se dirime el enfrentamiento definitivo",
+  "objetivo": null,
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": null,
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [
+    "senor_de_los_brujos"
+   ],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [
+    "trono"
+   ],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "apariciones": [
+   {
+    "historia_id": "camp_hq_retorno_senor_de_los_brujos",
+    "papel": "corte majestuosa del Señor de los Brujos donde se dirime el enfrentamiento definitivo"
+   }
+  ]
+ },
+ {
+  "id": "loc_gran_palacio",
+  "nombre": "Gran Palacio",
+  "tipo": "localizacion",
+  "origen": "fan:retorno_senor_de_los_brujos",
+  "expansion": "retorno_senor_de_los_brujos",
+  "resumen": "residencia real donde el monarca rinde honores a los héroes tras salvar el Reino",
+  "objetivo": null,
+  "jefe": null,
+  "jefe_ids": [],
+  "heroes_roles": [],
+  "heroes_ids": [],
+  "tono": null,
+  "dificultad": "sin_valorar",
+  "requisitos": {
+   "enemigos": [],
+   "personajes": [],
+   "trampas": [],
+   "hechizos": [],
+   "mobiliario": [],
+   "equipo": [],
+   "sin_catalogar": []
+  },
+  "mecanicas_especiales": [],
+  "mecanicas_tags": [],
+  "fuente_id": "hq_retorno_senor_brujos",
+  "fuente": {
+   "fichero": "HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": null
+  },
+  "fuente_ficha": "../06_historias/fuentes/heroquest/hq_retorno_senor_brujos.fuente.json",
+  "resumen_fichero": "../06_historias/resumenes/hq_retorno_senor_brujos.resumen.md",
+  "sistemas": [
+   "heroquest"
+  ],
+  "adaptaciones": [],
+  "estado": "referencia",
+  "parte_de": "camp_hq_retorno_senor_de_los_brujos",
+  "apariciones": [
+   {
+    "historia_id": "camp_hq_retorno_senor_de_los_brujos",
+    "papel": "residencia real donde el monarca rinde honores a los héroes tras salvar el Reino"
+   }
+  ]
+ }
+]

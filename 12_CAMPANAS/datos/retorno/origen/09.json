@@ -1,0 +1,216 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 9,
+  "ficha": "retorno_09",
+  "historia_id": "retorno_m09_la_ultima_puerta",
+  "titulo": "La Última Puerta",
+  "lugar": "La Última Puerta — Aposentos de Kessandria",
+  "rol": "climax",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Superar a la Guardia del Mal y a Kessandria, la Reina Bruja, hasta alcanzar la escalera de caracol que lleva al Señor de los Brujos.",
+    "donde": "B13"
+  },
+  "jefe": {
+    "id": "kessandria",
+    "figura_kind": "kessandria",
+    "at": "Q18",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "Z10",
+    "borde": "E"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "V2",
+        "kind": "guardia_del_mal"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "V3",
+        "kind": "guardia_del_mal"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "X3",
+        "kind": "guardia_del_mal"
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "V7",
+        "kind": "guardia_del_mal"
+      }
+    },
+    {
+      "poner_monstruo": {
+        "at": "Q18",
+        "kind": "kessandria"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "guerrero_terror",
+  "dificultad": "dificil",
+  "imagenes": {
+    "entrada": "escena.retorno.m09",
+    "jefe": "escena.retorno.kessandria",
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Solo queda un umbral antes del Salón del Trono. Aquí monta guardia la flor y nata de las legiones oscuras: la Guardia del Mal, comandada por la despiadada Reina Bruja Kessandria.",
+    "pergamino": "Esta es la última puerta antes de alcanzar el salón donde aguarda nuestro gran enemigo. Las estancias al otro lado están defendidas por la Guardia del Mal, guerreros aún más temibles que los que ya habéis vencido. Custodian los aposentos de Kessandria, la Reina Bruja. Buscad la escalera de caracol que desciende directo hacia la batalla final.",
+    "notas": {
+      "A": "La Guardia del Mal destaca aquí a tres campeones del Terror (movimiento 8, ataque 4, defensa 6, cuerpo 3, mente 4). En el cofre aguardan 240 monedas de oro y un Brazalete de Curación.",
+      "B": "Otro miembro de la Guardia del Mal vigila esta sala. Quien registre primero el estante de armas obtiene dos Dagas Mágicas Arrojadizas repartibles entre dos héroes.",
+      "C": "Kessandria, la Reina Bruja (movimiento 6, ataque 4, defensa 6, cuerpo 3, mente 4), es inmune a cualquier hechizo que no sea de Fuego. Domina Dormir, Miedo, Tempestad, Rayo Mortífero y Nube del Caos, y porta una Poción de Velocidad (12 casillas). Si queda gravemente herida intenta escapar hacia la escalera de caracol."
+    },
+    "reglas_especiales": "Los guerreros de la Guardia del Mal combaten con atributos reforzados. Kessandria resiste toda magia ajena al Fuego, domina cinco conjuros de Terror y puede beber una Poción de Velocidad para replegarse.",
+    "cierre": "Desbaratada la Guardia del Mal y superados los sortilegios de la Reina Bruja, los cuatro héroes descienden por la escalera de caracol hacia el enfrentamiento decisivo."
+  },
+  "resumen": "Asalto a la antesala de la corte imperial, custodiada por la Guardia del Mal y Kessandria la Reina Bruja, inmune a todo conjuro que no sea de Fuego.",
+  "momentos": [
+    {
+      "id": "m09_guardia_del_mal",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "V2",
+          "V3",
+          "X3",
+          "V7"
+        ]
+      },
+      "repite": false,
+      "titulo": "La Guardia del Mal",
+      "texto": "Imponentes guerreros de armadura negra y yelmo cornudo bloquean el paso con acero afilado. Su destreza supera con creces a la de los centinelas comunes.",
+      "mesa": null,
+      "imagen": "escena.retorno.m09",
+      "efectos": []
+    },
+    {
+      "id": "m09_tesoro_guardia",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "V2", "W2", "X2", "Y2",
+          "V3", "W3", "X3", "Y3",
+          "V4", "W4", "X4", "Y4",
+          "V5", "W5", "X5", "Y5"
+        ]
+      },
+      "repite": false,
+      "titulo": "Botín de la Guardia",
+      "texto": "En el cofre de los campeones oscuros recogéis 240 monedas de oro junto a un Brazalete de Curación finamente grabado.",
+      "mesa": null,
+      "imagen": "escena.retorno.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 240,
+          "repartir": false,
+          "objetos": [
+            "brazalete_curacion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09_armero_dagas",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "V6", "W6", "X6", "Y6",
+          "V7", "W7", "X7", "Y7",
+          "V8", "W8", "X8", "Y8",
+          "V9", "W9", "X9", "Y9"
+        ]
+      },
+      "repite": false,
+      "titulo": "Acero encantado en el armero",
+      "texto": "Colgadas del estante de armas brillan dos Dagas Mágicas Arrojadizas equilibradas a la perfección, listas para repartirse entre dos héroes.",
+      "mesa": null,
+      "imagen": "escena.retorno.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "daga_magica_arrojadiza",
+            "daga_magica_arrojadiza"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09_kessandria_vista",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "Q18",
+          "R18",
+          "P18"
+        ]
+      },
+      "repite": false,
+      "titulo": "Kessandria, la Reina Bruja",
+      "texto": "Envuelta en un aura violeta crepitante, Kessandria alza la vista entre las runas del suelo. Un escudo arcano desvía cualquier sortilegio que no arda con fuego.",
+      "mesa": "Kessandria es inmune a todo conjuro ajeno al Fuego; domina Dormir, Miedo, Tempestad, Rayo Mortífero y Nube del Caos, y guarda una Poción de Velocidad.",
+      "imagen": "escena.retorno.kessandria",
+      "efectos": []
+    },
+    {
+      "id": "m09_kessandria_derrotada",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "Q18"
+      },
+      "repite": false,
+      "titulo": "La caída de la Reina Bruja",
+      "texto": "Con un último alarido, el halo sombrío de Kessandria se quiebra y la hechicera se derrumba sobre los mosaicos arcanos.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m09_escalera_final",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "B13",
+          "C13",
+          "B14",
+          "C14"
+        ]
+      },
+      "repite": false,
+      "titulo": "El descenso hacia el trono",
+      "texto": "En el extremo occidental os aguarda la escalera de caracol. Al pie de esos peldaños espera por fin el Señor de los Brujos.",
+      "mesa": null,
+      "imagen": "escena.retorno.mazmorra",
+      "efectos": []
+    }
+  ],
+  "pendientes": [
+    "La inmunidad de Kessandria a todos los hechizos salvo los de Fuego, sus cinco conjuros de Terror, su Poción de Velocidad y su retirada hacia la escalera de caracol si queda muy herida se aplican en mesa."
+  ],
+  "fuente": {
+    "pdf": "06.1 - El Retorno del Señor de los Brujos.pdf",
+    "paginas": "13"
+  }
+}

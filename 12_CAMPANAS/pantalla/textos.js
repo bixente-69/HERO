@@ -9,8 +9,8 @@ export const TX = Object.freeze({
     cargando: 'Cargando…',
     errorCarga: 'No se pudieron cargar los datos.',
     errorInesperado: 'Ha ocurrido un problema inesperado.',
-    volver: '‹ Volver',
-    atras: '‹ Atrás',
+    volver: 'Volver',
+    atras: 'Volver',
     continuar: 'Continuar',
     cancelar: 'Cancelar',
     aceptar: 'Aceptar',
@@ -52,7 +52,7 @@ export const TX = Object.freeze({
   }),
 
   portada: Object.freeze({
-    volverLista: '‹ Volver a campañas',
+    volverLista: 'Volver a campañas',
     misionesTitulo: 'Misiones de la campaña',
     heroesSugeridosTitulo: 'Héroes sugeridos',
     campoNombre: 'Nombre de tu partida',
@@ -83,7 +83,7 @@ export const TX = Object.freeze({
   }),
 
   libro: Object.freeze({
-    volverCampanas: '‹ Campañas',
+    volverCampanas: 'Volver a campañas',
     campanaTerminada: 'Campaña terminada',
     jugarMision: (n) => `Jugar misión ${n}`,
     continuarPartida: (n) => `Continuar la partida de la misión ${n}`,
@@ -152,7 +152,7 @@ export const TX = Object.freeze({
   }),
 
   heroe: Object.freeze({
-    volverLibro: '‹ Volver al libro',
+    volverLibro: 'Volver al libro',
     abrirHojaCompleta: 'Abrir la hoja completa',
     equipoTitulo: 'Equipo',
     sinEquipo: 'Sin equipo.',

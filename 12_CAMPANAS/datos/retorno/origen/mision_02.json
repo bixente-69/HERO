@@ -1,0 +1,824 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_02",
+ "titulo": "Los Salones Gélidos",
+ "orden": 2,
+ "de": 10,
+ "campana_id": "retorno",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8002,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 02",
+   "enemigos": [
+    "esqueleto",
+    "guerrero_terror",
+    "momia",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "alacena",
+    "ataud",
+    "mesa_hechicero",
+    "monton_de_huesos",
+    "tumba"
+   ],
+   "trampas": [
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 1,
+    "max": 1
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 4
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 3
+    },
+    {
+     "id": "momia",
+     "cantidad": 6
+    },
+    {
+     "id": "zombi",
+     "cantidad": 6
+    }
+   ],
+   "muebles": [
+    "alacena",
+    "ataud",
+    "mesa_hechicero",
+    "monton_de_huesos",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "zombi"
+  }
+ },
+ "quest": {
+  "id": "mision_02",
+  "title": "Los Salones Gélidos",
+  "rock": [
+   "A1:Y1",
+   "A2:E9",
+   "J2:U7",
+   "J8:J9",
+   "Q8:U8",
+   "R9:U9",
+   "A10:D10",
+   "J11",
+   "A14",
+   "J14:L14",
+   "O14:R14",
+   "A15:E18",
+   "J15:U18",
+   "A19:D19",
+   "K19:Y19"
+  ],
+  "doors": [
+   {
+    "at": "F10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F19",
+    "edge": "N",
+    "type": "secret"
+   },
+   {
+    "at": "H11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "U11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "A12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "B12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F12",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R13",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "L8",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "mesa_hechicero",
+    "at": "F2",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "ataud",
+    "at": "V2",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "monton_de_huesos",
+    "at": "F4"
+   },
+   {
+    "kind": "tumba",
+    "at": "G6",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "ataud",
+    "at": "V6",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "ataud",
+    "at": "V11",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "ataud",
+    "at": "V15",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "kind": "alacena",
+    "at": "F18",
+    "w": 3,
+    "h": 1
+   },
+   {
+    "kind": "monton_de_huesos",
+    "at": "Z3"
+   },
+   {
+    "kind": "monton_de_huesos",
+    "at": "Z7"
+   },
+   {
+    "kind": "monton_de_huesos",
+    "at": "Z16"
+   },
+   {
+    "kind": "monton_de_huesos",
+    "at": "Z12"
+   },
+   {
+    "kind": "monton_de_huesos",
+    "at": "O12"
+   },
+   {
+    "kind": "monton_de_huesos",
+    "at": "I19"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "Z9"
+   }
+  ],
+  "blocked": [
+   "A11",
+   "A13",
+   "E10",
+   "E19",
+   "J10",
+   "J12",
+   "J19",
+   "Q9",
+   "R10",
+   "Z1",
+   "Z19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M14",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "esqueleto",
+    "at": "V3"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "G4"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "F5"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "I5"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "V7"
+   },
+   {
+    "kind": "zombi",
+    "at": "B11"
+   },
+   {
+    "kind": "momia",
+    "at": "E11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "V12"
+   },
+   {
+    "kind": "zombi",
+    "at": "B13"
+   },
+   {
+    "kind": "momia",
+    "at": "E13"
+   },
+   {
+    "kind": "zombi",
+    "at": "K13"
+   },
+   {
+    "kind": "zombi",
+    "at": "L13"
+   },
+   {
+    "kind": "zombi",
+    "at": "Q13"
+   },
+   {
+    "kind": "zombi",
+    "at": "B14"
+   },
+   {
+    "kind": "momia",
+    "at": "F15"
+   },
+   {
+    "kind": "momia",
+    "at": "H15"
+   },
+   {
+    "kind": "momia",
+    "at": "F16"
+   },
+   {
+    "kind": "momia",
+    "at": "H16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "V16"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "E",
+    "at": "W3"
+   },
+   {
+    "letter": "D",
+    "at": "I7"
+   },
+   {
+    "letter": "E",
+    "at": "W7"
+   },
+   {
+    "letter": "2",
+    "at": "H10"
+   },
+   {
+    "letter": "1",
+    "at": "E12"
+   },
+   {
+    "letter": "E",
+    "at": "W12"
+   },
+   {
+    "letter": "4",
+    "at": "J13"
+   },
+   {
+    "letter": "3",
+    "at": "G15"
+   },
+   {
+    "letter": "E",
+    "at": "W16"
+   },
+   {
+    "letter": "B",
+    "at": "G17"
+   },
+   {
+    "letter": "C",
+    "at": "G19"
+   },
+   {
+    "letter": "A",
+    "at": "F13"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Sortear la sala giratoria y abrirse paso entre los Jinetes Espectrales hasta alcanzar la escalera de caracol.",
+   "donde": "L8"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A12",
+   "borde": "W"
+  },
+  "zonas": [
+   {
+    "letra": "E",
+    "at": "W3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Los cuatro esqueletos de las cámaras orientales son Jinetes Espectrales, dotados de movimiento 8, ataque 4, defensa 4, cuerpo 3 y mente 3."
+    },
+    "sala": "S6"
+   },
+   {
+    "letra": "D",
+    "at": "I7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Si el grupo decide abrir el sepulcro durante la búsqueda, brota una bruma espumosa inofensiva salvo para el Azote de Orcos o la Armadura de Borin, que quedan reducidos a polvo tanto para quienes estén dentro como para quienes entren después."
+    },
+    "sala": "S8"
+   },
+   {
+    "letra": "E",
+    "at": "W7",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Los cuatro esqueletos de las cámaras orientales son Jinetes Espectrales, dotados de movimiento 8, ataque 4, defensa 4, cuerpo 3 y mente 3."
+    },
+    "sala": "S10"
+   },
+   {
+    "letra": "2",
+    "at": "H10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Acceso septentrional de la Sala Giratoria: los héroes abandonan la cámara por aquí al sacar 3 en el dado rojo."
+    }
+   },
+   {
+    "letra": "1",
+    "at": "E12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Acceso occidental de la Sala Giratoria: los héroes abandonan la cámara por aquí al sacar 1 o 2 en el dado rojo."
+    },
+    "sala": "S12"
+   },
+   {
+    "letra": "E",
+    "at": "W12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Los cuatro esqueletos de las cámaras orientales son Jinetes Espectrales, dotados de movimiento 8, ataque 4, defensa 4, cuerpo 3 y mente 3."
+    },
+    "sala": "S16"
+   },
+   {
+    "letra": "4",
+    "at": "J13",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Acceso oriental de la Sala Giratoria: los héroes abandonan la cámara por aquí al sacar 6 en el dado rojo."
+    }
+   },
+   {
+    "letra": "3",
+    "at": "G15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Acceso meridional de la Sala Giratoria: los héroes abandonan la cámara por aquí al sacar 4 o 5 en el dado rojo."
+    },
+    "sala": "S17"
+   },
+   {
+    "letra": "E",
+    "at": "W16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Los cuatro esqueletos de las cámaras orientales son Jinetes Espectrales, dotados de movimiento 8, ataque 4, defensa 4, cuerpo 3 y mente 3."
+    },
+    "sala": "S22"
+   },
+   {
+    "letra": "B",
+    "at": "G17",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El primer héroe que registre esta cámara halla un frasco de Agua Bendita oculto tras un tomo voluminoso en el armario, capaz de destruir al instante a un esqueleto, zombi o momia común."
+    },
+    "sala": "S17"
+   },
+   {
+    "letra": "C",
+    "at": "G19",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El cofre encierra 300 monedas de oro y una trampa de aguja envenenada que inflige 3 puntos corporales si no se desactiva antes."
+    }
+   },
+   {
+    "letra": "A",
+    "at": "F13",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al abrir cualquiera de los cuatro accesos numerados se activa la Sala Giratoria. "
+    },
+    "sala": "S13"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 4
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 3
+   },
+   {
+    "id": "momia",
+    "cantidad": 6
+   },
+   {
+    "id": "zombi",
+    "cantidad": 6
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "teletransporte_por_puertas",
+   "cofre_trampa"
+  ],
+  "momentos": [
+   {
+    "id": "m02_sala_giratoria",
+    "cuando": {
+     "tipo": "puerta",
+     "cualquiera_de": [
+      {
+       "at": "F12",
+       "borde": "W"
+      },
+      {
+       "at": "H11",
+       "borde": "N"
+      },
+      {
+       "at": "J13",
+       "borde": "W"
+      }
+     ]
+    },
+    "repite": true,
+    "titulo": "La Sala Giratoria",
+    "texto": "Un engranaje helado cruje bajo vuestras botas y toda la cámara rota con un estruendo sordo, cambiando de sitio los umbrales de salida.",
+    "mesa": null,
+    "imagen": "escena.retorno.m02",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 2,
+        "texto": "El suelo se detiene frente al umbral 1, devolviéndoos al vestíbulo oeste.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "E12"
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 3,
+        "texto": "Un cuarto de vuelta os expulsa por la puerta 2 hacia el pasaje norte.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "H10"
+         }
+        ]
+       },
+       {
+        "de": 4,
+        "a": 5,
+        "texto": "La cámara da media vuelta y os arroja por la puerta 3 hacia la cripta sur.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "G15"
+         }
+        ]
+       },
+       {
+        "de": 6,
+        "a": 6,
+        "texto": "El mecanismo encaja hacia el este y os abre paso por la puerta 4.",
+        "efectos": [
+         {
+          "tipo": "teletransporte",
+          "a": "J13"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "cerrar_puerta",
+      "puertas": [
+       {
+        "at": "F12",
+        "borde": "W"
+       },
+       {
+        "at": "H11",
+        "borde": "N"
+       },
+       {
+        "at": "J13",
+        "borde": "W"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m02_tumba_niebla",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "F4",
+      "G4",
+      "H4",
+      "I4",
+      "F5",
+      "G5",
+      "H5",
+      "I5",
+      "F6",
+      "I6",
+      "F7",
+      "I7",
+      "F8",
+      "I8",
+      "F9",
+      "G9",
+      "H9",
+      "I9"
+     ]
+    },
+    "repite": false,
+    "titulo": "La tumba del guerrero",
+    "texto": "Ante vosotros yace un sarcófago sellado por escarcha antigua. Si alzáis la pesada losa, una niebla espumosa inunda la estancia sin dejar tesoro alguno.",
+    "mesa": "Si decidís abrir la tumba, la niebla espumosa convierte en polvo el Azote de Orcos y la Armadura de Borin de cualquier héroe presente o que entre después.",
+    "imagen": "escena.retorno.trampa",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m02_agua_bendita",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "F15",
+      "G15",
+      "H15",
+      "I15",
+      "F16",
+      "G16",
+      "H16",
+      "I16",
+      "F17",
+      "G17",
+      "H17",
+      "I17",
+      "I18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Tras los libros del armario",
+    "texto": "Detrás de un voluminoso grimorio polvoriento brilla un frasco sellado con Agua Bendita, capaz de fulminar de un solo golpe a un muerto viviente común.",
+    "mesa": null,
+    "imagen": "escena.retorno.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "agua_bendita"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m02_cofre_aguja",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "G19",
+      "H19"
+     ]
+    },
+    "repite": false,
+    "titulo": "¡Aguja envenenada en el cofre!",
+    "texto": "Al abrir el arcón del pasillo sur reunís 300 monedas de oro, pero un resorte oculto dispara una aguja ponzoñosa que solo la pericia de Kehli logra evitar.",
+    "mesa": null,
+    "imagen": "escena.retorno.trampa",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 3,
+      "cifra": "cuerpo",
+      "a": "heroe",
+      "excepto": [
+       "kehli"
+      ]
+     },
+     {
+      "tipo": "tesoro",
+      "oro": 300,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m02_jinetes_espectrales",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "V3",
+      "V7",
+      "V12",
+      "V16"
+     ]
+    },
+    "repite": false,
+    "titulo": "Los Jinetes Espectrales",
+    "texto": "De las criptas orientales emergen guerreros esqueléticos envueltos en escarcha azul. Su porte marcial y velocidad heladora delatan a la antigua caballería del Terror.",
+    "mesa": null,
+    "imagen": "escena.retorno.jinetes",
+    "efectos": []
+   },
+   {
+    "id": "m02_escalera",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "L8",
+      "M8",
+      "L9",
+      "M9"
+     ]
+    },
+    "repite": false,
+    "titulo": "La escalera hacia lo hondo",
+    "texto": "Entre columnas cubiertas de hielo distinguís por fin los peldaños descendentes de la escalera de caracol.",
+    "mesa": null,
+    "imagen": "escena.retorno.mazmorra",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.retorno.m02",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "sin_muros": [
+   "F11:I14"
+  ],
+  "monstruo_errante": {
+   "id": "zombi"
+  }
+ },
+ "texto": {
+  "historia": "La escarcha cubre los muros de este nivel helado donde reposan los restos de la caballería espectral que antaño sirvió al Señor de los Brujos. Un ingenio mecánico oculto bajo el suelo altera la orientación de quienes intentan cruzar sus cámaras.",
+  "pergamino": "Estas galerías congeladas acogen el reposo de los Jinetes Espectrales, antiguos campeones de caballería del Señor de los Brujos que sueñan con marchar de nuevo bajo el Estandarte Negro. Localizad los peldaños en espiral que os pondrán fuera de peligro y permitirán seguir descendiendo.",
+  "notas": {
+   "1": "Acceso occidental de la Sala Giratoria: los héroes abandonan la cámara por aquí al sacar 1 o 2 en el dado rojo.",
+   "2": "Acceso septentrional de la Sala Giratoria: los héroes abandonan la cámara por aquí al sacar 3 en el dado rojo.",
+   "3": "Acceso meridional de la Sala Giratoria: los héroes abandonan la cámara por aquí al sacar 4 o 5 en el dado rojo.",
+   "4": "Acceso oriental de la Sala Giratoria: los héroes abandonan la cámara por aquí al sacar 6 en el dado rojo.",
+   "A": "Al abrir cualquiera de los cuatro accesos numerados se activa la Sala Giratoria. Quien salga arroja un dado rojo: con 1 o 2 abandona por el acceso 1; con 3 por el 2; con 4 o 5 por el 3; y con 6 por el 4.",
+   "B": "El primer héroe que registre esta cámara halla un frasco de Agua Bendita oculto tras un tomo voluminoso en el armario, capaz de destruir al instante a un esqueleto, zombi o momia común.",
+   "C": "El cofre encierra 300 monedas de oro y una trampa de aguja envenenada que inflige 3 puntos corporales si no se desactiva antes.",
+   "D": "Si el grupo decide abrir el sepulcro durante la búsqueda, brota una bruma espumosa inofensiva salvo para el Azote de Orcos o la Armadura de Borin, que quedan reducidos a polvo tanto para quienes estén dentro como para quienes entren después.",
+   "E": "Los cuatro esqueletos de las cámaras orientales son Jinetes Espectrales, dotados de movimiento 8, ataque 4, defensa 4, cuerpo 3 y mente 3."
+  },
+  "reglas_especiales": "La Sala Giratoria traslada al héroe al azar entre sus cuatro accesos mediante un dado rojo. La tumba de la sala norte desintegra el Azote de Orcos y la Armadura de Borin si se abre.",
+  "cierre": "Tras escapar del giro desorientador de la cámara y sobrevivir a la caballería espectral, el grupo alcanza la escalera de caracol y desciende hacia los pasajes consagrados."
+ },
+ "avisos": [
+  "La puerta 3 de la Sala Giratoria (G15/N) no separa muro en el tablero base, por lo que el giro por dado actúa al abrir las puertas 1, 2 o 4 (F12, H11, J13) y se eliminan los muros interiores de F11:I14 para poder transitar por la ficha completa.",
+  "La decisión voluntaria de abrir la tumba de la nota D y la destrucción del Azote de Orcos o la Armadura de Borin se aplican en la mesa.",
+  "El cofre de la nota C se ubica en el pasadizo sur (G19:H19), donde no cabe acción de buscar tesoro, por lo que se resuelve al llegar (salvo Kehli, que desactiva la aguja).",
+  "Las cuatro cámaras orientales de los Jinetes Espectrales no presentan puertas detectadas en la ficha del mapa."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "retorno_m02_los_salones_gelidos",
+  "resumen": "Travesía por cámaras heladas custodiadas por Jinetes Espectrales, con una sala giratoria que desvía el rumbo al azar y una tumba maldita que destruye reliquias antiguas.",
+  "fuente": {
+   "pdf": "06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "6"
+  }
+ }
+}

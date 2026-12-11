@@ -4,6 +4,7 @@ import { montarEntrada } from './entrada.js';
 import { aplicarAyudas, vigilarAyudas } from './ayudas.js';
 import { leerHash, fijarHash } from './navegacion.js';
 import { urlsKit } from './urls_kit.js';
+import { instalarTeclas } from './teclas.js';
 
 const TEXTO_ERROR_DESCONOCIDO = 'Algo no ha salido bien. Vuelve a intentarlo; si se repite, guarda la partida y ábrela de nuevo.';
 
@@ -177,7 +178,11 @@ export function montarUI({ raiz, app }) {
             const actualizar = crear('button', 'Actualizar');
             actualizar.type = 'button';
             ponerDato(actualizar, 'accion', 'actualizar');
-            escuchar(actualizar, 'click', () => app.pwa.activarActualizacion());
+            escuchar(actualizar, 'click', () => {
+                actualizar.disabled = true;
+                actualizar.textContent = 'Actualizando…';
+                app.pwa.activarActualizacion();
+            });
             linea.append(actualizar);
             nodos.push(linea);
         }
@@ -262,7 +267,7 @@ export function montarUI({ raiz, app }) {
             nodos.push(ajustes);
         } else {
             // «Volver» sale en TODAS las pantallas menos en inicio y vuelve a la pantalla ANTERIOR (o un paso atrás dentro de la pieza).
-            const volver = crear('button', '‹ Volver');
+            const volver = crear('button', 'Volver');
             volver.type = 'button';
             ponerDato(volver, 'accion', 'volver');
             escuchar(volver, 'click', () => volverAtras(destinoActual));
@@ -873,6 +878,8 @@ export function montarUI({ raiz, app }) {
         ventana.addEventListener('hashchange', alCambiarHash);
         bajas.push(() => ventana.removeEventListener?.('hashchange', alCambiarHash));
     }
+    // 10/12/2026: Intro = continuar y Esc = volver en TODA la app (también en la partida), sin pisar las teclas que ya usa cada pantalla.
+    bajas.push(instalarTeclas({ ventana, documento }));
     if (app.estado === 'cargando') {
         redibujar();
     } else {

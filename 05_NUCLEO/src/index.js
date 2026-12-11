@@ -202,6 +202,8 @@ export async function iniciar(raiz, opciones = {}) {
                 // Decisión 142: una pieza con pantallas internas registra aquí su «un paso atrás» (devuelve true si lo hizo);
                 // el «‹ Volver» de la barra lo llama antes de volver a la pantalla anterior. Devuelve la función para darse de baja.
                 registrarVolver: (manejador) => app.navegacion?.registrarVolver?.(manejador) ?? (() => {}),
+                // A8n3: «sigo en una partida en curso»; mientras sea true el Atrás del navegador no la abandona.
+                retenerAtras: (fn) => app.navegacion?.retenerAtras?.(fn) ?? (() => {}),
                 fijarRuta: (destino, sub) => {
                     const actual = app.navegacion?.fijarRuta(destino, sub);
                     ui?.refrescarRuta?.();

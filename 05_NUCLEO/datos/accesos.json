@@ -6,7 +6,7 @@
   "deshero": {
    "titulo": "¿Qué quieres hacer?",
    "volver": {
-    "texto": "‹ Cambiar de juego",
+    "texto": "Cambiar de juego",
     "destino": "inicio"
    },
    "principales": [

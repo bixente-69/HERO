@@ -8,6 +8,27 @@ import {
   consumirAccion,
 } from '../nucleo/turno.js';
 import { enZona, monstruosALaVista, zonaDeBusqueda } from '../nucleo/zona.js';
+import { vecina, ORDEN_DIRECCIONES } from '../nucleo/coordenadas.js';
+import { puedePasar, salaDe } from '../geometria/geometria.js';
+
+/**
+ * 10/12/2026 (pedido del usuario, «La Gran Puerta»): en un pasillo se registran también las paredes del tramo que se ve,
+ * incluidas las de la casilla contigua al final del tramo (antes, desde M5 no se hallaba la secreta bajo O7 aunque
+ * se viera el fondo del pasillo). Se añade a la zona cada casilla de pasillo pegada a una vista sin pared en medio.
+ */
+function zonaParaPuertas(estado, zona) {
+  if (zona.sala != null) return zona;
+  const geom = estado?.datos?.geometria;
+  const casillas = new Set(zona.casillas);
+  for (const cas of zona.casillas) {
+    for (const dir of ORDEN_DIRECCIONES) {
+      const sig = vecina(cas, dir);
+      if (!sig || casillas.has(sig) || salaDe(geom, sig) !== null) continue;
+      if (puedePasar(estado, cas, sig, { figuras: false }).permitido) casillas.add(sig);
+    }
+  }
+  return { ...zona, casillas: [...casillas] };
+}
 
 export const tipo = 'buscar_puertas_secretas';
 export const tanda = 'A3b';
@@ -42,7 +63,7 @@ export function aplicar(ctx, accion) {
   const zona = zonaDeBusqueda(ctx.estado, figura);
   const puertas = ctx.estado.tablero?.puertas ?? [];
   const hallazgos = puertas.filter(
-    (p) => p.estado === 'secreta' && !p.descubierta && enZona(zona, ctx.estado, p)
+    (p) => p.estado === 'secreta' && !p.descubierta && enZona(zonaParaPuertas(ctx.estado, zona), ctx.estado, p)
   );
 
   consumirAccion(ctx, tipo);

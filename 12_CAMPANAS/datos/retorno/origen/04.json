@@ -1,0 +1,211 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 4,
+  "ficha": "retorno_04",
+  "historia_id": "retorno_m04_los_salones_de_la_vision",
+  "titulo": "Los Salones de la Visión",
+  "lugar": "Los Salones de la Visión",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Recuperar las Llaves de Agrain en el laboratorio secreto y sacarlas por la puerta de madera al suroeste.",
+    "donde": "A19"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "G1",
+    "borde": "N"
+  },
+  "salida": {
+    "at": "A19",
+    "borde": "S"
+  },
+  "transporte": {
+    "pieza": "llaves_agrain",
+    "at": "W7",
+    "cantidad": 1,
+    "dados_movimiento": 2,
+    "nombre": "las Llaves de Agrain"
+  },
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 800,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "momia",
+  "dificultad": "media",
+  "imagenes": {
+    "entrada": "escena.retorno.m04",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "El justo Rey Agrain estudió artes arcanas antes de la llegada del Terror y alzó un dédalo de cámaras encantadas para proteger su taller privado. Cada guardián embalsamado sella un umbral al caer, pero las llaves doradas escondidas en el centro del laberinto devuelven el paso.",
+    "pergamino": "El antiguo soberano Agrain fue un guerrero tan temible como amante de la justicia, y dedicó parte de su saber a la magia levantando los Salones de la Visión. El secreto de este dédalo reside en las Llaves de Agrain. Hallad esas piezas doradas y escapad hacia la puerta de salida.",
+    "notas": {
+      "A": "Estas cuatro cámaras mágicas protegen el laboratorio secreto, cada una defendida por una momia. Al abatir a la momia de una sala, desaparece al instante la puerta señalada por la flecha de esa habitación.",
+      "B": "En el taller secreto el primer buscador halla dos conjuros escritos en pergamino (Bola de Fuego junto con Fuego de la Ira) y cuatro Llaves de Agrain doradas sobre el banco, tasadas en 200 monedas cada una y repartibles. Al hallarlas se reponen todas las puertas eliminadas y ninguna momia ataca ya a quien porte una llave."
+    },
+    "reglas_especiales": "Las momias guardianas sellan su puerta de flecha al morir hasta que los héroes recuperan las Llaves de Agrain en el laboratorio secreto. Desde ese momento las puertas regresan y las momias respetan a los portadores de las llaves.",
+    "cierre": "Con las cuatro Llaves de Agrain brillando en sus manos y las puertas encantadas restituidas, los héroes abandonan el laberinto por el suroeste rumbo al corazón del bastión."
+  },
+  "resumen": "Laberinto mágico del Rey Agrain donde cada momia guardiana clausura un acceso al caer hasta que el grupo localiza las cuatro Llaves de Agrain en el taller secreto.",
+  "momentos": [
+    {
+      "id": "m04_guardianas_visibles",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "H8",
+          "O4",
+          "T2",
+          "S7"
+        ]
+      },
+      "repite": false,
+      "titulo": "Momias del laberinto",
+      "texto": "Una momia envuelta en antiguos vendajes monta guardia junto a una flecha grabada en el suelo. Algo vincula a estas criaturas con los umbrales del dédalo.",
+      "mesa": null,
+      "imagen": "escena.retorno.momias",
+      "efectos": []
+    },
+    {
+      "id": "m04_sello_momia_h8",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "H8"
+      },
+      "repite": false,
+      "titulo": "El umbral se desvanece",
+      "texto": "Al desplomarse la momia entre polvo secular, la puerta sur señalada por la flecha se funde con la piedra, cerrando el paso hasta que halléis las llaves del rey.",
+      "mesa": null,
+      "imagen": "escena.retorno.momias",
+      "efectos": [
+        {
+          "tipo": "cerrar_puerta",
+          "puertas": [
+            {
+              "at": "I10",
+              "borde": "N"
+            }
+          ]
+        },
+        {
+          "tipo": "sellar",
+          "puertas": [
+            {
+              "at": "I10",
+              "borde": "N"
+            }
+          ],
+          "hasta": null,
+          "motivo": "La puerta desapareció al caer la momia guardiana; solo las Llaves de Agrain pueden devolverla."
+        }
+      ]
+    },
+    {
+      "id": "m04_sello_momia_o4",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "O4"
+      },
+      "repite": false,
+      "titulo": "Acceso sellado por el guardián",
+      "texto": "Con el último aliento de la momia, la hoja indicada por la flecha desaparece en el muro, aguardando el poder de las Llaves de Agrain.",
+      "mesa": null,
+      "imagen": "escena.retorno.mazmorra",
+      "efectos": [
+        {
+          "tipo": "cerrar_puerta",
+          "puertas": [
+            {
+              "at": "P7",
+              "borde": "N"
+            }
+          ]
+        },
+        {
+          "tipo": "sellar",
+          "puertas": [
+            {
+              "at": "P7",
+              "borde": "N"
+            }
+          ],
+          "hasta": null,
+          "motivo": "La puerta desapareció al caer la momia guardiana; solo las Llaves de Agrain pueden devolverla."
+        }
+      ]
+    },
+    {
+      "id": "m04_sello_momia_t2_s7",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "S7"
+      },
+      "repite": false,
+      "titulo": "Eco de piedra en el muro",
+      "texto": "Al caer la momia de la cámara oriental, una vibración recorre el umbral marcado por la flecha hacia el laboratorio secreto.",
+      "mesa": "Si habíais colocado puerta bajo la flecha de esta sala, retiradla hasta que alguien encuentre las Llaves de Agrain.",
+      "imagen": "escena.retorno.mazmorra",
+      "efectos": []
+    },
+    {
+      "id": "m04_llaves_agrain",
+      "cuando": {
+        "tipo": "coger_pieza",
+        "pieza": "llaves_agrain"
+      },
+      "repite": false,
+      "titulo": "¡Las Llaves de Agrain!",
+      "texto": "Sobre el banco del laboratorio relucen cuatro llaves de oro junto a dos pergaminos antiguos. Un destello recorre los salones restituyendo las puertas perdidas.",
+      "mesa": "Repartid si queréis las 4 llaves (200 mo cada una al salir) y los conjuros escritos Bola de Fuego junto con Fuego de la Ira. Ninguna momia atacará ya a quien lleve una llave.",
+      "imagen": "escena.retorno.m04",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "I10",
+              "borde": "N"
+            },
+            {
+              "at": "P7",
+              "borde": "N"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m04_salida_suroeste",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "A18",
+          "A19"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hacia la salida",
+      "texto": "Al sur del corredor asoma la puerta de madera que os separará del laberinto encantado.",
+      "mesa": null,
+      "imagen": "escena.retorno.tesoro",
+      "efectos": []
+    }
+  ],
+  "pendientes": [
+    "Los dos conjuros escritos del laboratorio secreto (Bola de Fuego junto con Fuego de la Ira) y la inmunidad frente a ataques de momias para quienes porten una Llave de Agrain se aplican en mesa.",
+    "La ficha del mapa no incluye puertas independientes bajo las flechas de T2 (R3) ni S7 (U7), por lo que el cierre automático se aplica sobre I10/N y P7/N; el valor total de las llaves (800 monedas) se entrega como recompensa al sacarlas por la salida.",
+    "La ficha presenta zonas sin conectividad automática desde la entrada G1; si es necesario abrir el paso desde G1 en mesa, seguid el plano del libro."
+  ],
+  "fuente": {
+    "pdf": "06.1 - El Retorno del Señor de los Brujos.pdf",
+    "paginas": "8"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 6,
+  "ficha": "retorno_06",
+  "historia_id": "retorno_m06_los_panteones",
+  "titulo": "Los Panteones",
+  "lugar": "Los Panteones",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Rescatar a Brynn y Galaden de la sala del Señor de los Brujos, recuperar su equipo confiscado y escapar todos por la escalera de caracol.",
+    "donde": "N10"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "sala",
+    "at": "I12"
+  },
+  "salida": null,
+  "transporte": null,
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "esqueleto",
+  "dificultad": "media",
+  "imagenes": {
+    "entrada": "escena.retorno.m06",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Despojados de sus monedas y separados por los carceleros del nigromante, Kehli y Syrus recobran el sentido entre muros húmedos gracias a la telepatía de Mentor. Sus dos compañeros siguen encadenados en el gran salón de los panteones.",
+    "pergamino": "Syrus y Kehli despiertan en una celda fría sacudiéndose el sopor del veneno, y oyen la voz de Mentor resonando en sus mentes: habéis caído prisioneros del Señor de los Brujos, y Brynn y Galaden aguardan en un salón secreto para servir de pasto a sus bestias. Rescatadlos y huid hacia la escalera de caracol.",
+    "notas": {
+      "A": "Syrus y Kehli inician en esta celda con todos sus puntos corporales. Mentor revienta mágicamente la cerradura de la puerta; fuera hallan sus armas, artefactos, hechizos y pociones, pero han perdido todo su oro y gemas.",
+      "B": "Brynn y Galaden permanecen encadenados bajo la mirada del Señor de los Brujos, con sus puntos corporales al máximo y los hechizos de Galaden intactos, pero sin equipo ni riquezas. Solo Syrus y Kehli actúan hasta abrir esta sala; al entrar, el archienemigo profiere una maldición y desaparece entre aullidos, liberando a sus compañeros.",
+      "C": "El primer héroe que registre esta sala recupera en el cofre todas las armas, artefactos y pociones confiscados a Brynn y Galaden; el oro y las gemas desaparecen para siempre.",
+      "D": "La escalera de caracol no se coloca en el tablero hasta que algún héroe se asome a esta cámara.",
+      "X": "Posiciones donde Brynn y Galaden comienzan encadenados y desarmados dentro del salón central."
+    },
+    "reglas_especiales": "Los cuatro héroes pierden todo el oro y las gemas acumulados previamente. Al irrumpir en el salón central, el Señor de los Brujos huye y Brynn y Galaden recuperan su libertad antes de rescatar su equipo.",
+    "cierre": "Reunidos de nuevo y con sus armas de vuelta en la mano, los cuatro aventureros localizan la escalera de caracol y escapan de los panteones antes de que los carceleros puedan cercarlos."
+  },
+  "resumen": "Fuga carcelaria en la que Syrus y Kehli deben abrirse paso desde su celda para liberar a Brynn y Galaden, recuperar su armamento y alcanzar la escalera de caracol.",
+  "momentos": [
+    {
+      "id": "m06_celda_mentor",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "El auxilio de Mentor",
+      "texto": "Un estallido arcano revienta los barrotes de vuestra celda. Afuera yacen vuestras armas, hechizos y pociones, pero los carceleros se han quedado con todo vuestro oro y gemas.",
+      "mesa": "Solo Syrus y Kehli actúan al principio; Brynn y Galaden permanecen encadenados en la sala central hasta ser rescatados. Tachad todo el oro y gemas de las cuatro hojas.",
+      "imagen": "escena.retorno.panteones",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "H11",
+              "borde": "N"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_rescate_companeros",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "K8", "L8", "M8", "N8", "O8", "P8",
+          "K9", "L9", "M9", "N9", "O9", "P9",
+          "K10", "L10", "M10", "N10", "O10", "P10",
+          "K11", "L11", "M11", "N11", "O11", "P11",
+          "K12", "L12", "M12", "N12", "O12", "P12"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Compañeros liberados!",
+      "texto": "Al irrumpir en el salón, el Señor de los Brujos os lanza una maldición y se desvanece en una tormenta de aullidos. Rompéis las cadenas de Brynn y Galaden.",
+      "mesa": "Brynn y Galaden se unen ahora al turno con todos sus puntos corporales (y los hechizos de Galaden), aunque siguen desarmados hasta abrir el cofre de la cámara.",
+      "imagen": "escena.retorno.m06",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    },
+    {
+      "id": "m06_cofre_equipo",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "K8", "L8", "M8", "N8", "O8", "P8",
+          "K9", "L9", "M9", "N9", "O9", "P9",
+          "K10", "L10", "M10", "N10", "O10", "P10",
+          "K11", "L11", "M11", "N11", "O11", "P11",
+          "K12", "L12", "M12", "N12", "O12", "P12"
+        ]
+      },
+      "repite": false,
+      "titulo": "El arcón del equipo",
+      "texto": "Dentro del cofre halláis las armas, artefactos y pociones requisados a Brynn y Galaden, aunque no queda ni una sola moneda de vuestro tesoro.",
+      "mesa": "Devolved a Brynn y Galaden las armas, artefactos y pociones de su hoja; sus monedas y gemas siguen perdidas.",
+      "imagen": "escena.retorno.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m06_escalera_oculta",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "B17",
+          "C17",
+          "B18",
+          "C18",
+          "C16"
+        ]
+      },
+      "repite": false,
+      "titulo": "La escalera hacia la libertad",
+      "texto": "Entre los nichos sombríos del suroeste descubrís los peldaños de caracol que ascienden lejos de los calabozos.",
+      "mesa": null,
+      "imagen": "escena.retorno.mazmorra",
+      "efectos": []
+    }
+  ],
+  "pendientes": [
+    "La restricción inicial para jugar solo con Syrus y Kehli hasta rescatar a Brynn y Galaden, la pérdida definitiva de oro y gemas, y la devolución exacta del equipo previo de los dos prisioneros se gestionan en mesa.",
+    "La presencia fugaz del Señor de los Brujos en N10 (que desaparece al entrar un rescatador sin combatir) se narra directamente al cumplirse el rescate.",
+    "La cámara de la escalera (B17:C18) no tiene puerta detectada hacia el exterior en la ficha del mapa."
+  ],
+  "fuente": {
+    "pdf": "06.1 - El Retorno del Señor de los Brujos.pdf",
+    "paginas": "10"
+  }
+}

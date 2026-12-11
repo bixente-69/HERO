@@ -920,7 +920,7 @@ export function dibujarZonaTurno(doc, params = {}) {
       const btnVolver = doc.createElement('button');
       btnVolver.setAttribute('data-accion', 'volver-menu');
       btnVolver.className = 'menu-volver';
-      btnVolver.textContent = t('volver_menu', {}, '‹ Volver');
+      btnVolver.textContent = t('volver_menu', {}, 'Volver');
       btnVolver.addEventListener('click', () => {
         callbacks?.onVolver?.();
       });

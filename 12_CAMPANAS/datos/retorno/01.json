@@ -1,0 +1,303 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 1,
+  "ficha": "retorno_01",
+  "historia_id": "retorno_m01_la_puerta_fatidica",
+  "titulo": "La Puerta Fatídica",
+  "lugar": "Ruinas de Kalos — Túneles exteriores",
+  "rol": "introduccion",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Abrir paso por los túneles exteriores de la fortaleza y escapar por la Puerta Fatídica en el borde oriental.",
+    "donde": "Z10"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A10",
+    "borde": "W"
+  },
+  "salida": {
+    "at": "Z10",
+    "borde": "E"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "poner_puerta": {
+        "at": "R12",
+        "borde": "W",
+        "tipo": "secret"
+      }
+    },
+    {
+      "poner_puerta": {
+        "at": "T14",
+        "borde": "S",
+        "tipo": "secret"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "guerrero_terror",
+  "dificultad": "media",
+  "imagenes": {
+    "entrada": "escena.retorno.m01",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Los cuatro compañeros cruzan las áridas Llanuras de la Muerte hasta dar con las ruinas hundidas de Kalos. El umbral exterior no muestra vigilancia ni cerraduras, pero las huellas recientes en la piedra delatan el trasiego continuo de legiones no muertas.",
+    "pergamino": "Habéis llegado sin contratiempos ante la fortaleza oculta de nuestro enemigo. El acceso principal yace abierto y todo indica que hordas numerosas han cruzado estas galerías recientemente. Debéis abrir camino entre pasadizos traicioneros hasta alcanzar la Puerta Fatídica. Sed prudentes, pues el adversario lleva jornadas preparando vuestra bienvenida.",
+    "notas": {
+      "A": "Las dos puertas señaladas son accesos falsos tallados contra la roca maciza y no se pueden franquear.",
+      "B": "El primer aventurero que registre esta cámara especial obtiene 200 monedas de oro dentro del cofre.",
+      "C": "Los ocupantes de estos cuatro recintos están alerta: en cuanto un héroe pise cualquiera de ellas, todas sus puertas se abren de golpe y la guarnición entra en combate.",
+      "D": "Quien busque tesoro en primer lugar en esta estancia halla dos bolsas de Polvo de Desaparición sobre la repisa de la chimenea, repartibles entre dos héroes."
+    },
+    "reglas_especiales": "Las dos puertas falsas permanecen selladas de forma permanente. Al entrar en cualquiera de las cuatro salas de guardia, las puertas del cuartel se abren al instante activando la emboscada.",
+    "cierre": "Superada la emboscada y sorteados los accesos engañosos, Brynn, Galaden, Kehli y Syrus cruzan la Puerta Fatídica y descienden hacia los niveles más profundos de Kalos."
+  },
+  "resumen": "Primera incursión en la fortaleza subterránea de Kalos. El grupo deberá esquivar puertas falsas, resistir una emboscada coordinada en cuatro salas y alcanzar la Puerta Fatídica.",
+  "momentos": [
+    {
+      "id": "m01_puertas_falsas",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": null,
+      "texto": "",
+      "mesa": null,
+      "imagen": null,
+      "efectos": [
+        {
+          "tipo": "sellar",
+          "puertas": [
+            {
+              "at": "C2",
+              "borde": "N"
+            },
+            {
+              "at": "D19",
+              "borde": "N"
+            }
+          ],
+          "hasta": null,
+          "motivo": "Es una puerta falsa tallada sobre roca maciza: no se puede abrir."
+        }
+      ]
+    },
+    {
+      "id": "m01_vigias_pasillo",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "A8",
+          "B8"
+        ]
+      },
+      "repite": false,
+      "titulo": "Siluetas en el corredor",
+      "texto": "A la luz vacilante de las antorchas distinguís una fila de guerreros esqueléticos apostados en la galería norte. Os aguardaban en silencio.",
+      "mesa": null,
+      "imagen": "escena.retorno.mazmorra",
+      "efectos": []
+    },
+    {
+      "id": "m01_emboscada_cuartel",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "B5",
+          "C5",
+          "D5",
+          "E5",
+          "B6",
+          "C6",
+          "D6",
+          "E6",
+          "B7",
+          "C7",
+          "D7",
+          "E7",
+          "B8",
+          "C8",
+          "D8",
+          "E8",
+          "B9",
+          "C9",
+          "D9",
+          "E9",
+          "F5",
+          "G5",
+          "H5",
+          "I5",
+          "F6",
+          "G6",
+          "H6",
+          "I6",
+          "F7",
+          "G7",
+          "H7",
+          "I7",
+          "F8",
+          "G8",
+          "H8",
+          "I8",
+          "F9",
+          "G9",
+          "H9",
+          "I9",
+          "B11",
+          "C11",
+          "D11",
+          "E11",
+          "B12",
+          "C12",
+          "D12",
+          "E12",
+          "B13",
+          "C13",
+          "D13",
+          "E13",
+          "B14",
+          "C14",
+          "D14",
+          "E14",
+          "F14",
+          "G14",
+          "H14",
+          "I14",
+          "H15",
+          "I15",
+          "F16",
+          "G16",
+          "H16",
+          "I16",
+          "I17",
+          "I18"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Emboscada coordinada!",
+      "texto": "Un cuerno sordo retumba entre los muros. De golpe saltan los pestillos de las cuatro cámaras vecinas y toda la guarnición no muerta carga contra vosotros.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": [
+        {
+          "tipo": "abrir_puertas",
+          "puertas": [
+            {
+              "at": "D10",
+              "borde": "N"
+            },
+            {
+              "at": "F7",
+              "borde": "W"
+            },
+            {
+              "at": "J7",
+              "borde": "W"
+            },
+            {
+              "at": "D11",
+              "borde": "N"
+            },
+            {
+              "at": "F14",
+              "borde": "W"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m01_cofre_especial",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "S11",
+          "T11"
+        ]
+      },
+      "repite": false,
+      "titulo": "El cofre oculto",
+      "texto": "Al forzar la cerradura de este arcón olvidado, el tintineo de las monedas ilumina la sala: halláis 200 monedas de oro intactas.",
+      "mesa": null,
+      "imagen": "escena.retorno.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 200,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m01_chimenea_polvo",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "V15",
+          "W15",
+          "X15",
+          "Y15",
+          "V16",
+          "W16",
+          "V17",
+          "W17",
+          "V18",
+          "W18"
+        ]
+      },
+      "repite": false,
+      "titulo": "Polvo sobre la repisa",
+      "texto": "Entre las cenizas frías de la chimenea relucen dos saquitos de cuero repletos de Polvo de Desaparición. Dos héroes pueden repartirse su uso.",
+      "mesa": null,
+      "imagen": "escena.retorno.m01",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "polvo_desaparicion",
+            "polvo_desaparicion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m01_puerta_fatidica",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "Y10",
+          "Z10"
+        ]
+      },
+      "repite": false,
+      "titulo": "La Puerta Fatídica",
+      "texto": "Al fondo del pasillo oriental se alza una recia hoja de madera reforzada con hierro. Más allá esperan los niveles profundos de Kalos.",
+      "mesa": null,
+      "imagen": "escena.retorno.mazmorra",
+      "efectos": []
+    }
+  ],
+  "pendientes": [
+    "La cámara especial de la nota B (S11/T11) no presenta puerta detectada en la ficha del mapa; si los héroes acceden en mesa física por el acceso oculto original, la app concede las 200 monedas al buscar tesoro."
+  ],
+  "fuente": {
+    "pdf": "06.1 - El Retorno del Señor de los Brujos.pdf",
+    "paginas": "5"
+  }
+}

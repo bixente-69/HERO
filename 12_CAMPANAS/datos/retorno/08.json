@@ -1,0 +1,340 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 8,
+  "ficha": "retorno_08",
+  "historia_id": "retorno_m08_las_cuevas_prohibidas",
+  "titulo": "Las Cuevas Prohibidas",
+  "lugar": "Las Cuevas Prohibidas",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Resistir los continuos brotes de muertos vivientes y los derrumbes de las cavernas hasta alcanzar la puerta de salida al este y escapar todos por ella.",
+    "donde": "Z14"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "K11"
+  },
+  "salida": {
+    "at": "Z14",
+    "borde": "E"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "cambiar_trampa": {
+        "at": "M6",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "G8",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "T11",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "D12",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "S14",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "P16",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "T16",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "I17",
+        "kind": "trampa_bloque_movedizo"
+      }
+    },
+    {
+      "cambiar_trampa": {
+        "at": "M18",
+        "kind": "trampa_bloque_movedizo"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "guerrero_terror",
+  "dificultad": "dificil",
+  "imagenes": {
+    "entrada": "escena.retorno.m08",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Bajo los cuarteles helados se abre una red de cavidades naturales inestables, infestadas de siervos cadavéricos que brotan de las grietas sin tregua. El techo amenaza con desplomarse a cada paso.",
+    "pergamino": "Nadie ha regresado jamás de las Cuevas Prohibidas, y apenas los viejos pergaminos guardan noticia de ellas. Sus galerías rebosan de muertos vivientes sin voluntad propia y las bóvedas amenazan con venirse abajo en cualquier instante. Encontrad la salida de madera si queréis seguir adelante.",
+    "notas": {
+      "X": "Al comienzo de cada turno de Zargon surgen dos muertos vivientes (esqueletos, zombis o momias) en dos de las esquinas marcadas con X.",
+      "A": "El primer héroe que busque tesoro en esta sala halla 360 monedas de oro y dos Agujas contra el Veneno en el cofre, repartibles entre dos aventureros.",
+      "B": "Este arcón está completamente vacío.",
+      "C": "Sobre la mesa del hechicero descansan dos pergaminos de hechizo —Cura Corporal y Valentía— que pueden repartirse entre dos héroes.",
+      "D": "Una aguja envenenada protege el cofre (3 puntos corporales si no se desactiva). Dentro aguardan un par de Espadas Largas y dos Espadas Cortas de armería."
+    },
+    "reglas_especiales": "Al inicio de cada turno de Zargon aparecen dos nuevos muertos vivientes en las cuatro esquinas marcadas con X. Numerosos bloques movedizos amenazan con caer en los pasadizos.",
+    "cierre": "Abriéndose camino sin descanso entre hordas inagotables y rocas que caen del techo, Brynn, Galaden, Kehli y Syrus franquean la salida hacia la antesala del Señor de los Brujos."
+  },
+  "resumen": "Carrera de supervivencia por grutas inestables con derrumbes y oleadas continuas de esqueletos, zombis y momias que brotan de las esquinas cada turno.",
+  "momentos": [
+    {
+      "id": "m08_oleada_esquinas",
+      "cuando": {
+        "tipo": "turno_zargon",
+        "desde_ronda": 1
+      },
+      "repite": true,
+      "titulo": "Brotan de las grietas",
+      "texto": "Un crujido seco retumba en los corredores exteriores: de las grietas de la caverna emergen nuevos muertos vivientes dispuestos a cercaros.",
+      "mesa": null,
+      "imagen": "escena.retorno.m08",
+      "efectos": [
+        {
+          "tipo": "azar",
+          "dados_rojos": 1,
+          "tabla": [
+            {
+              "de": 1,
+              "a": 2,
+              "texto": "Dos esqueletos se alzan en los corredores noreste y noroeste.",
+              "efectos": [
+                {
+                  "tipo": "refuerzos",
+                  "kind": "esqueleto",
+                  "cantidad": 1,
+                  "en": "Z10",
+                  "tope": 4
+                },
+                {
+                  "tipo": "refuerzos",
+                  "kind": "esqueleto",
+                  "cantidad": 1,
+                  "en": "A1",
+                  "tope": 4
+                }
+              ]
+            },
+            {
+              "de": 3,
+              "a": 4,
+              "texto": "Dos zombis emergen entre los escombros del corredor sur.",
+              "efectos": [
+                {
+                  "tipo": "refuerzos",
+                  "kind": "zombi",
+                  "cantidad": 1,
+                  "en": "Z19",
+                  "tope": 4
+                },
+                {
+                  "tipo": "refuerzos",
+                  "kind": "zombi",
+                  "cantidad": 1,
+                  "en": "A19",
+                  "tope": 4
+                }
+              ]
+            },
+            {
+              "de": 5,
+              "a": 6,
+              "texto": "Dos momias avanzan con paso pesado desde los extremos de la cueva.",
+              "efectos": [
+                {
+                  "tipo": "refuerzos",
+                  "kind": "momia",
+                  "cantidad": 1,
+                  "en": "Z10",
+                  "tope": 2
+                },
+                {
+                  "tipo": "refuerzos",
+                  "kind": "momia",
+                  "cantidad": 1,
+                  "en": "A19",
+                  "tope": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m08_cofre_agujas",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "F2", "G2", "H2", "I2",
+          "F3", "G3", "H3", "I3",
+          "F4", "G4", "H4", "I4"
+        ]
+      },
+      "repite": false,
+      "titulo": "Oro y agujas curativas",
+      "texto": "En el cofre de la cámara norte halláis 360 monedas de oro junto a dos Agujas contra el Veneno listas para repartirse entre dos héroes.",
+      "mesa": null,
+      "imagen": "escena.retorno.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 360,
+          "repartir": false,
+          "objetos": [
+            "aguja_contra_veneno",
+            "aguja_contra_veneno"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m08_cofre_vacio",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "S11", "T11", "U11",
+          "S12", "T12", "U12",
+          "S13", "T13", "U13"
+        ]
+      },
+      "repite": false,
+      "titulo": "Un cofre vacío",
+      "texto": "Al levantar la pesada tapa de hierro solo encontráis polvo y telarañas: alguien saqueó este arcón hace mucho tiempo.",
+      "mesa": null,
+      "imagen": "escena.retorno.mazmorra",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m08_mesa_pergaminos",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "M14", "N14", "M15", "N15",
+          "J16", "K16", "L16", "M16", "N16",
+          "J17", "K17", "L17", "M17", "N17",
+          "J18", "K18", "L18", "N18"
+        ]
+      },
+      "repite": false,
+      "titulo": "Pergaminos en la mesa",
+      "texto": "Sobre la mesa del hechicero descansan dos pergaminos intactos: Cura Corporal y Valentía. Podéis repartirlos entre dos héroes.",
+      "mesa": "Anotad que los dos pergaminos obtenidos corresponden a Cura Corporal y Valentía.",
+      "imagen": "escena.retorno.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "pergamino_hechizo_artefactos",
+            "pergamino_hechizo_artefactos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m08_cofre_espadas",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "B14", "C14", "D14", "E14",
+          "B15", "C15", "D15", "E15",
+          "B16", "C16", "D16", "E16",
+          "B17", "C17", "E17",
+          "B18", "C18", "D18", "E18"
+        ]
+      },
+      "repite": false,
+      "titulo": "Trampa y armería oculta",
+      "texto": "Una aguja envenenada salta de la cerradura si quien abre no es Kehli con sus herramientas. Dentro descansan dos Espadas Cortas y dos Espadas Largas.",
+      "mesa": null,
+      "imagen": "escena.retorno.trampa",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 3,
+          "cifra": "cuerpo",
+          "a": "heroe",
+          "excepto": [
+            "kehli"
+          ]
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "espada_corta",
+            "espada_corta",
+            "espada_larga",
+            "espada_larga"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m08_salida_este",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Z14"
+        ]
+      },
+      "repite": false,
+      "titulo": "La salida de las cuevas",
+      "texto": "Al otro lado de la galería oriental alcanzáis por fin la puerta de madera: solo queda cruzarla todos para dejar atrás esta trampa.",
+      "mesa": null,
+      "imagen": "escena.retorno.mazmorra",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    }
+  ],
+  "pendientes": [
+    "Los dos pergaminos de la nota C (Cura Corporal y Valentía) se entregan como pergaminos de artefacto genéricos y su nombre concreto se anota en mesa.",
+    "La aguja envenenada de la nota D se dispara al buscar tesoro en la sala, salvo que Kehli la desactive automáticamente."
+  ],
+  "fuente": {
+    "pdf": "06.1 - El Retorno del Señor de los Brujos.pdf",
+    "paginas": "12"
+  }
+}

@@ -272,7 +272,7 @@ export function montarEntrada(contenedor, opciones = {}) {
         fijarClase(enlaceVolver, 'btn-enlace');
         enlaceVolver.setAttribute('role', 'button');
         enlaceVolver.setAttribute('data-accion', 'cambiar-juego');
-        enlaceVolver.textContent = datosJuego.volver?.texto || '‹ Cambiar de juego';
+        enlaceVolver.textContent = datosJuego.volver?.texto || 'Cambiar de juego';
         const destinoVolver = datosJuego.volver?.destino || 'inicio';
         enlaceVolver.addEventListener('click', (evento) => {
             evento.preventDefault?.();

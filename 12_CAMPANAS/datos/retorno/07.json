@@ -1,0 +1,155 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 7,
+  "ficha": "retorno_07",
+  "historia_id": "retorno_m07_la_legion_olvidada",
+  "titulo": "La Legión Olvidada",
+  "lugar": "Cuarteles de la Legión Olvidada",
+  "rol": "desarrollo",
+  "tipo_objetivo": "hallazgo",
+  "objetivo": {
+    "descripcion": "Enfrentarse a Skulmar y a la Legión Olvidada, alcanzar la puerta de salida al oeste y escapar todos por ella.",
+    "donde": "A10"
+  },
+  "jefe": {
+    "id": "skulmar",
+    "figura_kind": "skulmar",
+    "at": "M8",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "escalera",
+    "at": "F5"
+  },
+  "salida": {
+    "at": "A10",
+    "borde": "W"
+  },
+  "transporte": null,
+  "cambios_mapa": [
+    {
+      "poner_monstruo": {
+        "at": "M8",
+        "kind": "skulmar"
+      }
+    }
+  ],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "guerrero_terror",
+  "dificultad": "dificil",
+  "imagenes": {
+    "entrada": "escena.retorno.m07",
+    "jefe": "escena.retorno.skulmar",
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Recién fugados de las mazmorras, los cuatro héroes suben hacia el sector resguardado por la guardia más temida del nigromante. Tras muros de escarcha, su capitán Skulmar mantiene intacta una legión entera lista para marchar.",
+    "pergamino": "Habéis burlado al Señor de los Brujos, aunque pronto os perseguirá sin descanso. Los corredores que ahora pisáis los defiende la Legión Olvidada, tropas selectas curtidas en mil batallas bajo el mando de Skulmar. Solo estaréis fuera de peligro al cruzar la puerta de salida de madera.",
+    "notas": {
+      "A": "Al abrir la puerta oeste del salón central se descubre a la Legión Olvidada atrapada en un bloque de hielo mágico que ninguna arma logra quebrar.",
+      "B": "En cuanto se abre la puerta este del salón, el bloque de hielo mágico estalla en pedazos y toda la Legión Olvidada carga en el turno de Zargon.",
+      "C": "Skulmar aguarda en el salón con movimiento 8, ataque 5, defensa 6, cuerpo 3 y mente 4. Si sus tropas quedan diezmadas, intentará huir hacia la escalera de caracol para escapar; si muere antes, deja las Botas de Conejo y el pergamino A Través de la Roca."
+    },
+    "reglas_especiales": "La Legión Olvidada permanece sellada en hielo mágico hasta que se abre la puerta oriental del salón. Si Skulmar cae antes de alcanzar la escalera de caracol, suelta sus artefactos.",
+    "cierre": "Tras desbaratar la formación de la Legión Olvidada y dejar atrás los pasillos helados, el grupo cruza la puerta de madera y se adentra en cavernas más hondas."
+  },
+  "resumen": "Asalto a través de los cuarteles de la Legión Olvidada, congelada en un témpano mágico bajo el mando del capitán esquelético Skulmar.",
+  "momentos": [
+    {
+      "id": "m07_pasillos_helados",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "B7",
+          "C9",
+          "H13"
+        ]
+      },
+      "repite": false,
+      "titulo": "Ecos tras la fuga",
+      "texto": "Los muros de este sector están cubiertos de restos calcificados y escarcha antigua. Al otro lado de las puertas resuena un silencio inquietante.",
+      "mesa": null,
+      "imagen": "escena.retorno.mazmorra",
+      "efectos": []
+    },
+    {
+      "id": "m07_legion_hielo",
+      "cuando": {
+        "tipo": "puerta",
+        "puerta": {
+          "at": "K10",
+          "borde": "W"
+        }
+      },
+      "repite": false,
+      "titulo": "Prisioneros en el hielo mágico",
+      "texto": "Ante vosotros se extiende una sala colmada de guerreros no muertos encerrados en un bloque de hielo cristalino. Sus ojos brillan detrás del témpano indestructible.",
+      "mesa": "Según las reglas originales, la Legión Olvidada permanece invulnerable e inmóvil en el hielo hasta abrir la puerta este (Q10); en la app ya queda visible para combatir.",
+      "imagen": "escena.retorno.m07",
+      "efectos": []
+    },
+    {
+      "id": "m07_hielo_roto",
+      "cuando": {
+        "tipo": "puerta",
+        "puerta": {
+          "at": "Q10",
+          "borde": "W"
+        }
+      },
+      "repite": false,
+      "titulo": "¡El hielo mágico se quiebra!",
+      "texto": "Un chasquido ensordecedor recorre la estancia al girar los goznes orientales. El bloque encantado se hace añicos y la Legión Olvidada se lanza al ataque.",
+      "mesa": null,
+      "imagen": "escena.general.batalla",
+      "efectos": []
+    },
+    {
+      "id": "m07_caida_skulmar",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "M8"
+      },
+      "repite": false,
+      "titulo": "El tesoro de Skulmar",
+      "texto": "El capitán de la Legión Olvidada se desploma hecho huesos antes de poder alcanzar la escalera. Entre sus ropajes brillan reliquias robadas.",
+      "mesa": "Quien abatió a Skulmar toma el pergamino A Través de la Roca junto con las Botas de Conejo.",
+      "imagen": "escena.retorno.skulmar",
+      "efectos": []
+    },
+    {
+      "id": "m07_puerta_salida",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "A10"
+        ]
+      },
+      "repite": false,
+      "titulo": "La salida al oeste",
+      "texto": "Alcanzáis la recia puerta de madera al final del corredor occidental: ya solo resta cruzarla todos para poneros a salvo.",
+      "mesa": null,
+      "imagen": "escena.retorno.mazmorra",
+      "efectos": [
+        {
+          "tipo": "cumplir_objetivo"
+        }
+      ]
+    }
+  ],
+  "pendientes": [
+    "La invulnerabilidad temporal de la Legión Olvidada dentro del bloque de hielo mágico entre la apertura de K10/W y Q10/W no puede bloquearse automáticamente en el motor.",
+    "La retirada táctica de Skulmar hacia la escalera de caracol al sufrir muchas bajas y la entrega de las Botas de Conejo y el pergamino A Través de la Roca al abatirlo se resuelven en mesa."
+  ],
+  "fuente": {
+    "pdf": "06.1 - El Retorno del Señor de los Brujos.pdf",
+    "paginas": "11"
+  }
+}

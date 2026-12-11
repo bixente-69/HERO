@@ -30,7 +30,7 @@ export function vistaFicha(doc, controlador, deps = {}) {
   let botonCarta = null;
   let estadoActual = null;
   const cerrarVisor = () => { controlador.cerrarVisor(); botonCarta?.focus?.(); };
-  doc.addEventListener?.('keydown', (ev) => { if (ev.key === 'Escape' && estadoActual?.visorAbierto) cerrarVisor(); });
+  doc.addEventListener?.('keydown', (ev) => { if (ev.key === 'Escape' && estadoActual?.visorAbierto) { ev.preventDefault?.(); cerrarVisor(); } });
 
   function actualizar(estado) {
     estadoActual = estado;
@@ -41,7 +41,7 @@ export function vistaFicha(doc, controlador, deps = {}) {
     const editable = activo?.editable !== false;
     const aj = activo?.ayuda_jugador ?? {}; // nombres y explicaciones para jugadores (si el catálogo los trae)
     const confirmando = estado.borrandoId === e.id;
-    const acciones = [el(doc, 'button', { type: 'button', class: 'bd-boton', 'data-basedatos': 'volver', texto: `‹ ${TX.volverAListado}`, onclick: () => controlador.cerrarFicha() })];
+    const acciones = [el(doc, 'button', { type: 'button', class: 'bd-boton', 'data-basedatos': 'volver', texto: TX.volverAListado, onclick: () => controlador.cerrarFicha() })];
     // «Editar» sale SIEMPRE (también en lo del juego): en lo tuyo cambia la entrada; en lo del juego abre una copia tuya
     // (el controlador ya lo hace en `iniciarEdicion`) y una nota lo explica. Así datos y miniatura se pueden cambiar en cualquier ficha.
     if (editable && !confirmando) {

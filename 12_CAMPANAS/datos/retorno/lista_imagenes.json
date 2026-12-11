@@ -1,0 +1,102 @@
+{
+ "estilo": "Ilustración de fantasía épica pintada a mano, al estilo de la caja de un juego de mesa de aventuras (HeroQuest / Descent): pincelada visible y rica, luz cálida de antorchas contra sombras azul profundo, piedra antigua y oro viejo, magia azul turquesa como acento. Composición cinematográfica, mucha profundidad, personajes y amenaza bien legibles incluso en una pantalla de móvil. SIN texto, sin letras, sin marcos, sin logotipos, sin marcas de agua, sin interfaz. Formato horizontal 3:2 (1536x1024). El tercio inferior debe ser algo más oscuro y tranquilo (ahí la aplicación escribe encima).",
+ "heroes": "Cuando salgan los héroes, son SIEMPRE estos cuatro, fieles a las imágenes de la carpeta referencias/: Brynn (arte_brynn.jpg, guerrera humana), Galaden (arte_galaden.png, elfo arquero), Kehli (arte_kehli.png, enana herrera-alquimista) y Syrus (arte_syrus.png, mago con su fénix). Ábrelas y míralas antes de generar.",
+ "imagenes": [
+  {
+   "archivo": "retorno_portada.png",
+   "prompt": "El Retorno del Señor de los Brujos: las ruinas subterráneas de Kalos, una fortaleza de piedra negra excavada en la roca, con un enorme estandarte negro ondeando sobre una gran puerta de hierro; en primer plano, los cuatro héroes (Brynn, Galaden, Kehli y Syrus) avanzan hacia la entrada con antorchas; al fondo, la silueta del Señor de los Brujos sobre un trono de huesos con un resplandor verdoso en las manos."
+  },
+  {
+   "archivo": "retorno_consejo.png",
+   "prompt": "Mentor, el viejo mago de barba blanca, en un salón de piedra iluminado por velas, señala un mapa desplegado sobre una mesa donde aparece la ciudad de Kalos y una línea de rutas hacia las llanuras de la muerte; los cuatro héroes escuchan con gesto grave; sobre la mesa, un cuervo negro posado en un cráneo."
+  },
+  {
+   "archivo": "retorno_epilogo.png",
+   "prompt": "Epílogo: en el Gran Palacio de Kalos, al amanecer, el Rey recibe a los cuatro héroes entre estandartes dorados; los cortesanos aplauden y una luz cálida entra por los ventanales, mientras al fondo el Estandarte Negro cae al suelo hecho jirones."
+  },
+  {
+   "archivo": "retorno_m01.png",
+   "prompt": "La Puerta Fatídica: un pasillo de piedra gastada con antorchas rotas; en primer plano, los cuatro héroes se detienen ante una puerta falsa con runas apagadas; a la derecha, una chimenea de piedra con dos bolsas de polvo brillante; ambiente de peligro contenido."
+  },
+  {
+   "archivo": "retorno_m02.png",
+   "prompt": "Los Salones Gélidos: galerías congeladas con escarcha azul sobre muros de piedra; un sepulcro de hielo con un gran guerrero sellado; en el centro, una sala giratoria con puertas numeradas que gira lentamente; los héroes con el aliento blanco en el aire."
+  },
+  {
+   "archivo": "retorno_m03.png",
+   "prompt": "Los Pasajes del Silencio: pasillos sepulcrales consagrados al Rey Agrain, con tumbas de piedra y estatuas de reyes; una masa de niebla violeta y espesa se desliza por el suelo hacia los héroes; a lo lejos, una puerta de madera; atmósfera fúnebre y silenciosa."
+  },
+  {
+   "archivo": "retorno_m04.png",
+   "prompt": "Los Salones de la Visión: un laberinto de cámaras antiguas con momias vendadas que custodian puertas mágicas; en el centro, un taller secreto donde brillan cuatro llaves doradas sobre una mesa de alquimista; los héroes avanzan con cautela entre las sombras."
+  },
+  {
+   "archivo": "retorno_m05.png",
+   "prompt": "La Puerta de Bellthor: una guarida subterránea con la entrada desapareciendo tras los héroes; una gárgola alada de piedra con ojos ardientes se alza ante el grupo; sobre el suelo, cofres de oro abiertos y gas verdoso que sale de la bestia."
+  },
+  {
+   "archivo": "retorno_m06.png",
+   "prompt": "Los Panteones: catacumbas y celdas con barrotes oxidados; un mago y un enano encadenados en una celda húmeda; al fondo, una cámara con un bárbaro y una elfa encadenados ante la sombra de un Señor de los Brujos que huye entre llamas violetas."
+  },
+  {
+   "archivo": "retorno_m07.png",
+   "prompt": "La Legión Olvidada: una sala helada donde guerreros esqueléticos aparecen congelados en bloques de hielo mágico; un capitán esquelético con armadura oxidada huye hacia una escalera de caracol mientras los héroes lo persiguen; trozos de hielo brillan en el suelo."
+  },
+  {
+   "archivo": "retorno_m08.png",
+   "prompt": "Las Cuevas Prohibidas: cavernas primitivas con techos agrietados y estalactitas; de las grietas brotan muertos vivientes sin fin; los héroes corren por un pasillo estrecho junto a un cofre con trampa de aguja envenenada, iluminados por una antorcha."
+  },
+  {
+   "archivo": "retorno_m09.png",
+   "prompt": "La Última Puerta: la antesala de la corte de Kalos, con tres guerreros del terror de la Guardia del Mal en armadura negra formando una barrera; al fondo, una estancia con altares; la Reina Bruja Kessandria aparece envuelta en un halo de magia violeta."
+  },
+  {
+   "archivo": "retorno_m10.png",
+   "prompt": "La Corte del Señor de los Brujos: el Salón del Trono, una sala enorme de piedra negra con estatuas de orcos mágicos que bloquean el pasillo; en el fondo, el Señor de los Brujos en su trono con dos guerreros del terror a su lado; los héroes se preparan para el combate final."
+  },
+  {
+   "archivo": "retorno_jinetes.png",
+   "prompt": "Batalla contra los Jinetes Espectrales: esqueletos a caballo con armaduras de hielo cargan por una galería helada; los cuatro héroes se defienden con escudos y armas levantadas; chispas de escarcha y niebla azul."
+  },
+  {
+   "archivo": "retorno_niebla.png",
+   "prompt": "Niebla mortal: una nube espesa de color violeta recorre un pasillo sombrío hacia un grupo de héroes que retroceden tosiendo; detalles de polvo, antorchas y runas en las paredes."
+  },
+  {
+   "archivo": "retorno_momias.png",
+   "prompt": "Momias guardianas de un laberinto antiguo: vendajes sueltos y ojos amarillos en la penumbra; una puerta mágica se desvanece en la pared mientras una momia cae al suelo; los héroes observan la escena desde la entrada."
+  },
+  {
+   "archivo": "retorno_bellthor.png",
+   "prompt": "Bellthor, la gárgola guardiana: una criatura de piedra alada y gigantesca con fauces abiertas y un gas verdoso en el aire; los héroes atacan desde abajo entre columnas rotas de una cueva."
+  },
+  {
+   "archivo": "retorno_panteones.png",
+   "prompt": "Prisión en los panteones: los héroes encadenados o liberados entre barrotes oxidados; una llave de hierro en el suelo y una antorcha que proyecta sombras largas sobre los muros de nichos funerarios."
+  },
+  {
+   "archivo": "retorno_skulmar.png",
+   "prompt": "Skulmar, capitán esquelético de la Legión Olvidada: un esqueleto con capa y estandarte roto empuña una espada oxidada en un pasillo de hielo; detrás, la silueta de una escalera de caracol en la penumbra."
+  },
+  {
+   "archivo": "retorno_kessandria.png",
+   "prompt": "Kessandria, la Reina Bruja: una hechicera de túnica negra y corona de plata lanza un conjuro de fuego y sombras; alrededor, los guerreros del terror de la Guardia del Mal; el suelo de la estancia brilla con runas violetas."
+  },
+  {
+   "archivo": "retorno_senor_de_los_brujos.png",
+   "prompt": "El Señor de los Brujos en el Salón del Trono: un nigromante de túnica oscura y ojos de fuego se levanta de su trono de huesos lanzando un rayo verde; los cuatro héroes avanzan en formación con el arma bendita en alto."
+  },
+  {
+   "archivo": "retorno_tesoro.png",
+   "prompt": "Un cofre de madera reforzada abierto en una cripta: monedas de oro, un pergamino de hechizo y una poción roja brillan a la luz de una antorcha; un héroe alarga la mano para tomar el tesoro."
+  },
+  {
+   "archivo": "retorno_trampa.png",
+   "prompt": "Una trampa de dardos en un pasillo de piedra: un cofre con una aguja envenenada que asoma y gotas verdes en el suelo; los héroes se detienen a examinarla con cuidado."
+  },
+  {
+   "archivo": "retorno_mazmorra.png",
+   "prompt": "Mazmorra de la fortaleza de Kalos: pasillos de piedra negra, antorchas, estandartes rotos y puertas de hierro; sensación de profundidad y de amenaza en la penumbra."
+  }
+ ]
+}

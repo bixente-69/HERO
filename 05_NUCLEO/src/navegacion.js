@@ -63,6 +63,26 @@ export function crearNavegacion({ areas, pantallas = [], alCambiar, ventana = gl
     const manejadoresVolver = [];
     let sinRegistro = false;
 
+    // A8n3: mientras una pieza tenga una partida en curso, el «Atrás» del navegador NO la abandona.
+    // La guardia vive aquí, donde se decide la ruta, y no solo en la pantalla: el navegador cambia el hash
+    // al de la entrada anterior ANTES de avisar (hashchange) y la pantalla de la partida solo se repinta si
+    // le toca montarse, así que la guardia en la vista dependía del orden de los eventos.
+    const retenciones = new Set();
+
+    function retenerAtras(fn) {
+        if (typeof fn !== 'function') return () => {};
+        retenciones.add(fn);
+        return () => { retenciones.delete(fn); };
+    }
+
+    function hayQueRetener(destino, sub) {
+        const enPartida = estadoActual?.area === 'jugar' && estadoActual.parametros?.sub === 'partida';
+        if (!enPartida || (destino === 'jugar' && sub === 'partida')) return false;
+        return [...retenciones].some((fn) => {
+            try { return fn() === true; } catch { return false; }
+        });
+    }
+
     const claveDe = (estado) => `${estado.area}/${estado.parametros?.sub ?? ''}`;
     // La pantalla de la partida no se guarda: no se puede volver a ella sin una partida cargada.
     const registrable = (estado) => Boolean(estado) && !(estado.area === 'jugar' && String(estado.parametros?.sub ?? '').startsWith('partida'));
@@ -177,6 +197,11 @@ export function crearNavegacion({ areas, pantallas = [], alCambiar, ventana = gl
         }
         comprobar(destino);
         const normalizado = parametrosNormalizados(destino, {}, sub);
+        if (hayQueRetener(normalizado.destino, normalizado.parametros.sub)) {
+            // Atrás desde la partida en curso: se queda en ella (la partida sigue en memoria).
+            fijarHash(ventana, 'jugar', 'partida');
+            return clonar(estadoActual);
+        }
         const actualSub = estadoActual?.parametros?.sub ?? null;
         if (estadoActual?.area === normalizado.destino && actualSub === (normalizado.parametros.sub ?? null)) {
             fijarHash(ventana, normalizado.destino, normalizado.parametros.sub);
@@ -237,6 +262,7 @@ export function crearNavegacion({ areas, pantallas = [], alCambiar, ventana = gl
         volver,
         puedeVolver,
         registrarVolver,
+        retenerAtras,
         cerrar() { ventana?.removeEventListener?.('hashchange', alCambiarHash); }
     };
 }

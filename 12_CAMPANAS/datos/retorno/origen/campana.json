@@ -1,0 +1,151 @@
+{
+ "formato": "deshero_campana",
+ "version": 1,
+ "id": "retorno",
+ "titulo": "El Retorno del Señor de los Brujos",
+ "peticion": {
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil"
+ },
+ "arco": [
+  {
+   "orden": 1,
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Ruinas de Kalos — Túneles exteriores",
+   "arrastra_de": []
+  },
+  {
+   "orden": 2,
+   "rol": "desarrollo",
+   "tipo": "huir",
+   "lugar": "Los Salones Gélidos",
+   "arrastra_de": []
+  },
+  {
+   "orden": 3,
+   "rol": "desarrollo",
+   "tipo": "huir",
+   "lugar": "Los Pasajes del Silencio",
+   "arrastra_de": []
+  },
+  {
+   "orden": 4,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Los Salones de la Visión",
+   "arrastra_de": []
+  },
+  {
+   "orden": 5,
+   "rol": "desarrollo",
+   "tipo": "matar_jefe",
+   "lugar": "Cavernas de Bellthor",
+   "arrastra_de": []
+  },
+  {
+   "orden": 6,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Los Panteones",
+   "arrastra_de": []
+  },
+  {
+   "orden": 7,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Cuarteles de la Legión Olvidada",
+   "arrastra_de": []
+  },
+  {
+   "orden": 8,
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Las Cuevas Prohibidas",
+   "arrastra_de": []
+  },
+  {
+   "orden": 9,
+   "rol": "climax",
+   "tipo": "huir",
+   "lugar": "La Última Puerta — Aposentos de Kessandria",
+   "arrastra_de": []
+  },
+  {
+   "orden": 10,
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "Salón del Trono de Kalos",
+   "arrastra_de": []
+  }
+ ],
+ "misiones": [
+  "mision_01.json",
+  "mision_02.json",
+  "mision_03.json",
+  "mision_04.json",
+  "mision_05.json",
+  "mision_06.json",
+  "mision_07.json",
+  "mision_08.json",
+  "mision_09.json",
+  "mision_10.json"
+ ],
+ "localizaciones": [
+  {
+   "orden": 1,
+   "nombre": "La Puerta Fatídica"
+  },
+  {
+   "orden": 2,
+   "nombre": "Los Salones Gélidos"
+  },
+  {
+   "orden": 3,
+   "nombre": "Los Pasajes del Silencio"
+  },
+  {
+   "orden": 4,
+   "nombre": "Los Salones de la Visión"
+  },
+  {
+   "orden": 5,
+   "nombre": "La Puerta de Bellthor"
+  },
+  {
+   "orden": 6,
+   "nombre": "Los Panteones"
+  },
+  {
+   "orden": 7,
+   "nombre": "La Legión Olvidada"
+  },
+  {
+   "orden": 8,
+   "nombre": "Las Cuevas Prohibidas"
+  },
+  {
+   "orden": 9,
+   "nombre": "La Última Puerta"
+  },
+  {
+   "orden": 10,
+   "nombre": "La Corte del Señor de los Brujos"
+  }
+ ],
+ "villano": "senor_de_los_brujos_retorno",
+ "texto": {
+  "relato": "Tras su aparente caída en Barak Tor, el Señor de los Brujos logró escapar gracias a conjuros prohibidos y se oculta ahora bajo las ruinas de Kalos. Mentor os convoca ante un viejo mapa de las Llanuras de la Muerte: el nigromante levanta el Estandarte Negro para reunir una hueste interminable de muertos vivientes con la que arrasar el Reino. Brynn, Galaden, Kehli y Syrus debéis internaros en su bastión subterráneo, sortear trampas antiguas, burlar a sus lugartenientes y acabar con él para siempre.",
+  "epilogo": "Con el Señor de los Brujos reducido a cenizas en su Salón del Trono, la amenaza del Estandarte Negro se desvanece al fin. Al amanecer, el Rey recibe a Brynn, Galaden, Kehli y Syrus en el Gran Palacio de Kalos entre estandartes dorados y vítores de la corte. Habéis salvado el Reino, aunque algunos lugartenientes lograron escapar llevándose grimorios oscuros que podrían despertar nuevos peligros en el futuro."
+ },
+ "imagenes": {
+  "portada": "escena.retorno.portada",
+  "prologo": "escena.retorno.consejo",
+  "epilogo": "escena.retorno.epilogo"
+ }
+}

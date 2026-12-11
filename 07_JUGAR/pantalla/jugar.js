@@ -865,20 +865,26 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
   }
 
   function onEscapeKeyDown(e) {
+    if (e?.defaultPrevented) return; // 10/12/2026: ya la usó otra pieza (p. ej. el campo del nombre o el visor de una carta)
     if (e?.key === 'Escape' || e?.keyCode === 27) {
+      // 10/12/2026 (teclas globales): al usar Esc aquí se marca (preventDefault) para que el «Esc = volver» de toda la app no dé otro paso.
       if (dialogoGuardar) {
+        e.preventDefault?.();
         dialogoGuardar = null;
         render();
       } else if (menuTurno !== 'cerrado') {
+        e.preventDefault?.();
         menuTurno = 'cerrado';
         categoriaMenu = null;
         render();
       } else if (pestanaVentana !== 'turno' && raiz.getAttribute('data-mesa') === 'true') {
         // A8o: Esc cierra la pestaña abierta y deja el plano como estaba
+        e.preventDefault?.();
         pestanaVentana = 'turno';
         render();
       } else if (enPantallaCompleta()) {
         // A8o: sin nada que cerrar, Esc devuelve a la pantalla normal
+        e.preventDefault?.();
         alternarPantallaNavegador();
       }
     }
@@ -982,8 +988,8 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     };
     confirmar.addEventListener('click', guardar);
     campo.addEventListener('keydown', (e) => {
-      if (e?.key === 'Enter' || e?.keyCode === 13) guardar();
-      else if (e?.key === 'Escape' || e?.keyCode === 27) { dialogoGuardar = null; render(); }
+      if (e?.key === 'Enter' || e?.keyCode === 13) { e.preventDefault?.(); guardar(); }
+      else if (e?.key === 'Escape' || e?.keyCode === 27) { e.preventDefault?.(); dialogoGuardar = null; render(); }
     });
     const cancelar = doc.createElement('button');
     cancelar.setAttribute('data-accion', 'cancelar-guardar');
@@ -1540,7 +1546,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     const volver = doc.createElement('button');
     volver.className = 'btn-enlace';
     volver.setAttribute('data-accion', 'volver-juego');
-    volver.textContent = '‹ Atrás';
+    volver.textContent = 'Volver';
     volver.addEventListener('click', () => {
       const params = typeof opciones?.parametros === 'function'
         ? opciones.parametros()
@@ -2325,7 +2331,9 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
       const etiquetaCampana = doc.createElement('span');
       etiquetaCampana.className = 'etiqueta-campana';
       etiquetaCampana.setAttribute('data-campana-etiqueta', 'campana');
-      etiquetaCampana.textContent = 'Campaña';
+      const tituloCampana = typeof partida.campana_titulo === 'string' ? partida.campana_titulo.trim() : '';
+      etiquetaCampana.textContent = tituloCampana ? `Campaña: ${tituloCampana}` : 'Campaña';
+      if (tituloCampana) etiquetaCampana.classList.add('etiqueta-campana-con-titulo');
       nombre.append(etiquetaCampana);
     }
     const avatares = doc.createElement('div');
@@ -2350,7 +2358,9 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     const mision = doc.createElement('div');
     mision.className = 'tarjeta-guardada-linea';
     mision.setAttribute('data-partida-campo', 'detalle');
-    mision.textContent = datos.mision ? `Misión: ${datos.mision}` : '';
+    const numeroMision = Number(partida?.campana?.mision);
+    const prefijoMision = Number.isInteger(numeroMision) && numeroMision >= 1 ? `Misión ${numeroMision}` : 'Misión';
+    mision.textContent = datos.mision ? `${prefijoMision}: ${datos.mision}` : '';
     const ronda = doc.createElement('div');
     ronda.className = 'tarjeta-guardada-linea';
     ronda.textContent = `Ronda ${datos.ronda ?? 1} · ${datos.fase}`;
@@ -4272,6 +4282,8 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     return false;
   }
   const bajaVolver = ctx?.registrarVolver?.(volverUnPaso);
+  // A8n3: con una partida en curso, el Atrás del navegador no la abandona (la guardia está en la navegación).
+  const bajaRetener = ctx?.retenerAtras?.(() => controlador?.hayPartida?.() === true);
 
   // Render inicial
   render();
@@ -4280,6 +4292,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
   function desmontar() {
     montada = false;
     if (typeof bajaVolver === 'function') bajaVolver();
+    if (typeof bajaRetener === 'function') bajaRetener();
     if (temporizadorAvisoInfo !== null) {
       cancelarAviso(temporizadorAvisoInfo);
       temporizadorAvisoInfo = null;

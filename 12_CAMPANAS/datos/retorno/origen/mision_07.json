@@ -1,0 +1,582 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_07",
+ "titulo": "La Legión Olvidada",
+ "orden": 7,
+ "de": 10,
+ "campana_id": "retorno",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8007,
+  "jefe": "skulmar",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 07",
+   "enemigos": [
+    "esqueleto",
+    "guerrero_terror",
+    "momia",
+    "skulmar",
+    "zombi"
+   ],
+   "jefes": [
+    "skulmar"
+   ],
+   "pnj": [],
+   "muebles": [
+    "monton_de_huesos"
+   ],
+   "trampas": [
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 11,
+    "max": 11
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 12
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 3
+    },
+    {
+     "id": "momia",
+     "cantidad": 4
+    },
+    {
+     "id": "skulmar",
+     "cantidad": 1
+    },
+    {
+     "id": "zombi",
+     "cantidad": 6
+    }
+   ],
+   "muebles": [
+    "monton_de_huesos"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "guerrero_terror"
+  }
+ },
+ "quest": {
+  "id": "mision_07",
+  "title": "La Legión Olvidada",
+  "rock": [
+   "B2:L4",
+   "O2:Q6",
+   "V2:Y9",
+   "J5:L6",
+   "B11:E13",
+   "R11:U13",
+   "B14:I14",
+   "O14:U18",
+   "F15:I18"
+  ],
+  "doors": [
+   {
+    "at": "C19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "I10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T6",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "V19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "A10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "H13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z13",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "F5",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "monton_de_huesos",
+    "at": "B7"
+   },
+   {
+    "kind": "monton_de_huesos",
+    "at": "C9"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "Q1"
+   },
+   {
+    "kind": "lanza",
+    "at": "Z1"
+   },
+   {
+    "kind": "lanza",
+    "at": "T5"
+   },
+   {
+    "kind": "foso",
+    "at": "Q8"
+   },
+   {
+    "kind": "lanza",
+    "at": "W10"
+   },
+   {
+    "kind": "lanza",
+    "at": "A16"
+   },
+   {
+    "kind": "lanza",
+    "at": "M16"
+   },
+   {
+    "kind": "foso",
+    "at": "C18"
+   },
+   {
+    "kind": "foso",
+    "at": "N18"
+   },
+   {
+    "kind": "lanza",
+    "at": "W19"
+   },
+   {
+    "kind": "foso",
+    "at": "Z11"
+   }
+  ],
+  "blocked": [
+   "A8",
+   "B19",
+   "H10",
+   "J11",
+   "J9",
+   "O13",
+   "P1",
+   "Z3"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "momia",
+    "at": "K8"
+   },
+   {
+    "kind": "zombi",
+    "at": "L8"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "N8"
+   },
+   {
+    "kind": "zombi",
+    "at": "O8"
+   },
+   {
+    "kind": "momia",
+    "at": "P8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "K9"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "L9"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "M9"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "N9"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "O9"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "P9"
+   },
+   {
+    "kind": "zombi",
+    "at": "Z10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "K11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "L11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "M11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "N11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "O11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "P11"
+   },
+   {
+    "kind": "momia",
+    "at": "K12"
+   },
+   {
+    "kind": "zombi",
+    "at": "L12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "M12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "N12"
+   },
+   {
+    "kind": "zombi",
+    "at": "O12"
+   },
+   {
+    "kind": "momia",
+    "at": "P12"
+   },
+   {
+    "kind": "zombi",
+    "at": "H13"
+   },
+   {
+    "kind": "skulmar",
+    "at": "M8"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "C",
+    "at": "M8"
+   },
+   {
+    "letter": "B",
+    "at": "P10"
+   },
+   {
+    "letter": "A",
+    "at": "K10"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Enfrentarse a Skulmar y a la Legión Olvidada, alcanzar la puerta de salida al oeste y escapar todos por ella.",
+   "donde": "A10"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "F5"
+  },
+  "zonas": [
+   {
+    "letra": "C",
+    "at": "M8",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Skulmar aguarda en el salón con movimiento 8, ataque 5, defensa 6, cuerpo 3 y mente 4. "
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "B",
+    "at": "P10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En cuanto se abre la puerta este del salón, el bloque de hielo mágico estalla en pedazos y toda la Legión Olvidada carga en el turno de Zargon."
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "A",
+    "at": "K10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al abrir la puerta oeste del salón central se descubre a la Legión Olvidada atrapada en un bloque de hielo mágico que ninguna arma logra quebrar."
+    },
+    "sala": "S11"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 12
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 3
+   },
+   {
+    "id": "momia",
+    "cantidad": 4
+   },
+   {
+    "id": "skulmar",
+    "cantidad": 1
+   },
+   {
+    "id": "zombi",
+    "cantidad": 6
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "emboscada",
+   "escape_contra_reloj"
+  ],
+  "salida": {
+   "at": "A10",
+   "borde": "W"
+  },
+  "momentos": [
+   {
+    "id": "m07_pasillos_helados",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "B7",
+      "C9",
+      "H13"
+     ]
+    },
+    "repite": false,
+    "titulo": "Ecos tras la fuga",
+    "texto": "Los muros de este sector están cubiertos de restos calcificados y escarcha antigua. Al otro lado de las puertas resuena un silencio inquietante.",
+    "mesa": null,
+    "imagen": "escena.retorno.mazmorra",
+    "efectos": []
+   },
+   {
+    "id": "m07_legion_hielo",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "K10",
+      "borde": "W"
+     }
+    },
+    "repite": false,
+    "titulo": "Prisioneros en el hielo mágico",
+    "texto": "Ante vosotros se extiende una sala colmada de guerreros no muertos encerrados en un bloque de hielo cristalino. Sus ojos brillan detrás del témpano indestructible.",
+    "mesa": "Según las reglas originales, la Legión Olvidada permanece invulnerable e inmóvil en el hielo hasta abrir la puerta este (Q10); en la app ya queda visible para combatir.",
+    "imagen": "escena.retorno.m07",
+    "efectos": []
+   },
+   {
+    "id": "m07_hielo_roto",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "Q10",
+      "borde": "W"
+     }
+    },
+    "repite": false,
+    "titulo": "¡El hielo mágico se quiebra!",
+    "texto": "Un chasquido ensordecedor recorre la estancia al girar los goznes orientales. El bloque encantado se hace añicos y la Legión Olvidada se lanza al ataque.",
+    "mesa": null,
+    "imagen": "escena.general.batalla",
+    "efectos": []
+   },
+   {
+    "id": "m07_caida_skulmar",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "M8"
+    },
+    "repite": false,
+    "titulo": "El tesoro de Skulmar",
+    "texto": "El capitán de la Legión Olvidada se desploma hecho huesos antes de poder alcanzar la escalera. Entre sus ropajes brillan reliquias robadas.",
+    "mesa": "Quien abatió a Skulmar toma el pergamino A Través de la Roca junto con las Botas de Conejo.",
+    "imagen": "escena.retorno.skulmar",
+    "efectos": []
+   },
+   {
+    "id": "m07_puerta_salida",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "A10"
+     ]
+    },
+    "repite": false,
+    "titulo": "La salida al oeste",
+    "texto": "Alcanzáis la recia puerta de madera al final del corredor occidental: ya solo resta cruzarla todos para poneros a salvo.",
+    "mesa": null,
+    "imagen": "escena.retorno.mazmorra",
+    "efectos": [
+     {
+      "tipo": "cumplir_objetivo"
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.retorno.m07",
+   "jefe": "escena.retorno.skulmar",
+   "victoria": null,
+   "derrota": null
+  },
+  "jefe": {
+   "id": "skulmar",
+   "figura": "skulmar",
+   "at": "M8",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 8,
+    "ataque": 5,
+    "defensa": 6,
+    "cuerpo": 3,
+    "mente": 4,
+    "verificado": true,
+    "fuente": "El Retorno del Señor de los Brujos, libro 06.1 (PDF con texto del proyecto), Misión 7 «La Legión Olvidada», p. 11, nota C; cifras leídas de la tabla del PDF por posición de columna y comprobadas con el texto"
+   }
+  },
+  "monstruo_errante": {
+   "id": "guerrero_terror"
+  }
+ },
+ "texto": {
+  "historia": "Recién fugados de las mazmorras, los cuatro héroes suben hacia el sector resguardado por la guardia más temida del nigromante. Tras muros de escarcha, su capitán Skulmar mantiene intacta una legión entera lista para marchar.",
+  "pergamino": "Habéis burlado al Señor de los Brujos, aunque pronto os perseguirá sin descanso. Los corredores que ahora pisáis los defiende la Legión Olvidada, tropas selectas curtidas en mil batallas bajo el mando de Skulmar. Solo estaréis fuera de peligro al cruzar la puerta de salida de madera.",
+  "notas": {
+   "A": "Al abrir la puerta oeste del salón central se descubre a la Legión Olvidada atrapada en un bloque de hielo mágico que ninguna arma logra quebrar.",
+   "B": "En cuanto se abre la puerta este del salón, el bloque de hielo mágico estalla en pedazos y toda la Legión Olvidada carga en el turno de Zargon.",
+   "C": "Skulmar aguarda en el salón con movimiento 8, ataque 5, defensa 6, cuerpo 3 y mente 4. Si sus tropas quedan diezmadas, intentará huir hacia la escalera de caracol para escapar; si muere antes, deja las Botas de Conejo y el pergamino A Través de la Roca."
+  },
+  "reglas_especiales": "La Legión Olvidada permanece sellada en hielo mágico hasta que se abre la puerta oriental del salón. Si Skulmar cae antes de alcanzar la escalera de caracol, suelta sus artefactos.",
+  "cierre": "Tras desbaratar la formación de la Legión Olvidada y dejar atrás los pasillos helados, el grupo cruza la puerta de madera y se adentra en cavernas más hondas."
+ },
+ "avisos": [
+  "La invulnerabilidad temporal de la Legión Olvidada dentro del bloque de hielo mágico entre la apertura de K10/W y Q10/W no puede bloquearse automáticamente en el motor.",
+  "La retirada táctica de Skulmar hacia la escalera de caracol al sufrir muchas bajas y la entrega de las Botas de Conejo y el pergamino A Través de la Roca al abatirlo se resuelven en mesa.",
+  "miniaturas pendientes (sin fichero): skulmar"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "retorno_m07_la_legion_olvidada",
+  "resumen": "Asalto a través de los cuarteles de la Legión Olvidada, congelada en un témpano mágico bajo el mando del capitán esquelético Skulmar.",
+  "fuente": {
+   "pdf": "06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "11"
+  }
+ }
+}

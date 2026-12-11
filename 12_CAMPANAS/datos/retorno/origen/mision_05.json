@@ -1,0 +1,640 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_05",
+ "titulo": "La Puerta de Bellthor",
+ "orden": 5,
+ "de": 10,
+ "campana_id": "retorno",
+ "peticion": {
+  "tipo": "jefe",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8005,
+  "jefe": "bellthor",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 05",
+   "enemigos": [
+    "bellthor",
+    "esqueleto",
+    "guerrero_terror",
+    "momia",
+    "zombi"
+   ],
+   "jefes": [
+    "bellthor"
+   ],
+   "pnj": [],
+   "muebles": [
+    "biblioteca",
+    "cofre",
+    "mesa",
+    "monton_de_huesos"
+   ],
+   "trampas": [
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 14,
+    "max": 14
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "bellthor",
+     "cantidad": 1
+    },
+    {
+     "id": "esqueleto",
+     "cantidad": 12
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 3
+    },
+    {
+     "id": "momia",
+     "cantidad": 5
+    },
+    {
+     "id": "zombi",
+     "cantidad": 6
+    }
+   ],
+   "muebles": [
+    "biblioteca",
+    "cofre",
+    "mesa",
+    "monton_de_huesos"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "esqueleto"
+  }
+ },
+ "quest": {
+  "id": "mision_05",
+  "title": "La Puerta de Bellthor",
+  "rock": [
+   "B2:E9",
+   "O2:Y5",
+   "O6:Q6",
+   "V6:Y9",
+   "F11:I13",
+   "V11:Y14",
+   "B15:E18",
+   "S15:Y18"
+  ],
+  "doors": [
+   {
+    "at": "E11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "R14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "A10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J14",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "M16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O16",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "cofre",
+    "at": "F3"
+   },
+   {
+    "kind": "cofre",
+    "at": "G4"
+   },
+   {
+    "kind": "biblioteca",
+    "at": "B11",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "mesa",
+    "at": "G15",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "monton_de_huesos",
+    "at": "J3"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "N6"
+   },
+   {
+    "kind": "lanza",
+    "at": "P8"
+   },
+   {
+    "kind": "lanza",
+    "at": "N9"
+   },
+   {
+    "kind": "lanza",
+    "at": "O9"
+   },
+   {
+    "kind": "lanza",
+    "at": "P9"
+   },
+   {
+    "kind": "lanza",
+    "at": "S9"
+   },
+   {
+    "kind": "lanza",
+    "at": "N11"
+   },
+   {
+    "kind": "lanza",
+    "at": "O11"
+   },
+   {
+    "kind": "lanza",
+    "at": "P11"
+   },
+   {
+    "kind": "lanza",
+    "at": "S11"
+   },
+   {
+    "kind": "foso",
+    "at": "D12"
+   },
+   {
+    "kind": "lanza",
+    "at": "P12"
+   },
+   {
+    "kind": "lanza",
+    "at": "E14"
+   },
+   {
+    "kind": "lanza",
+    "at": "M16"
+   }
+  ],
+  "blocked": [
+   "B10",
+   "L13",
+   "L7",
+   "M19",
+   "O13"
+  ],
+  "double_blocked": [
+   {
+    "at": "M2",
+    "w": 2,
+    "h": 1
+   },
+   {
+    "at": "M18",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "esqueleto",
+    "at": "F1"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G1"
+   },
+   {
+    "kind": "momia",
+    "at": "J4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "M4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "N4"
+   },
+   {
+    "kind": "zombi",
+    "at": "F5"
+   },
+   {
+    "kind": "zombi",
+    "at": "F6"
+   },
+   {
+    "kind": "momia",
+    "at": "J6"
+   },
+   {
+    "kind": "zombi",
+    "at": "F7"
+   },
+   {
+    "kind": "zombi",
+    "at": "F8"
+   },
+   {
+    "kind": "zombi",
+    "at": "F9"
+   },
+   {
+    "kind": "zombi",
+    "at": "G9"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "J9"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q9"
+   },
+   {
+    "kind": "bellthor",
+    "at": "P10"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "J11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q11"
+   },
+   {
+    "kind": "momia",
+    "at": "K14"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "F15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "J15"
+   },
+   {
+    "kind": "momia",
+    "at": "O15"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "F16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "K16"
+   },
+   {
+    "kind": "momia",
+    "at": "O17"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "G18"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "F19"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G19"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "G3"
+   },
+   {
+    "letter": "B",
+    "at": "O10"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "matar_jefe",
+   "descripcion": "Internarse en las cavernas subterráneas y abatir a la monstruosa gárgola Bellthor en su cámara.",
+   "donde": "P10"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "A10",
+   "borde": "W"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "G3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El primer aventurero que registre esta estancia halla 500 monedas de oro dentro de cada uno de los dos cofres."
+    },
+    "sala": "S2"
+   },
+   {
+    "letra": "B",
+    "at": "O10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Cuando los cuatro héroes hayan entrado en la cámara central, la puerta se esfuma dejándolos encerrados con Bellthor (movimiento 6, ataque 4, defensa 6, cuerpo 3, mente 3). "
+    },
+    "sala": "S11"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "bellthor",
+    "cantidad": 1
+   },
+   {
+    "id": "esqueleto",
+    "cantidad": 12
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 3
+   },
+   {
+    "id": "momia",
+    "cantidad": 5
+   },
+   {
+    "id": "zombi",
+    "cantidad": 6
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "bloque_que_cierra_salida",
+   "efecto_aturdidor_de_zona"
+  ],
+  "momentos": [
+   {
+    "id": "m05_camara_cofres",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "F2",
+      "G2",
+      "H2",
+      "I2",
+      "H3",
+      "I3",
+      "F4",
+      "H4",
+      "I4",
+      "F5",
+      "G5",
+      "H5",
+      "I5",
+      "F6",
+      "G6",
+      "H6",
+      "I6",
+      "F7",
+      "G7",
+      "H7",
+      "I7",
+      "F8",
+      "G8",
+      "H8",
+      "I8",
+      "F9",
+      "G9",
+      "H9",
+      "I9"
+     ]
+    },
+    "repite": false,
+    "titulo": "Dos arcones rebosantes",
+    "texto": "Al abrir los dos cofres de la cámara septentrional, un fulgor dorado inunda la estancia: acumuláis 1000 monedas de oro en botín enemigo.",
+    "mesa": null,
+    "imagen": "escena.retorno.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 1000,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m05_camara_bellthor",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "K8",
+      "L8",
+      "M8",
+      "N8",
+      "O8",
+      "P8",
+      "K9",
+      "L9",
+      "M9",
+      "N9",
+      "O9",
+      "P9",
+      "K10",
+      "L10",
+      "M10",
+      "N10",
+      "O10",
+      "P10",
+      "K11",
+      "L11",
+      "M11",
+      "N11",
+      "O11",
+      "P11",
+      "K12",
+      "L12",
+      "M12",
+      "N12",
+      "O12",
+      "P12"
+     ]
+    },
+    "repite": false,
+    "titulo": "La guarida de Bellthor",
+    "texto": "Una gárgola descomunal despliega sus alas de piedra en el centro de la sala, observándoos con ojos encendidos mientras aguarda a que todo el grupo cruce el umbral.",
+    "mesa": "Cuando los cuatro héroes hayan entrado en la habitación, la puerta desaparece. Bellthor no recibe daño ni ataca hasta que todos estén dentro y él golpee primero.",
+    "imagen": "escena.retorno.bellthor",
+    "efectos": []
+   },
+   {
+    "id": "m05_aliento_venenoso",
+    "cuando": {
+     "tipo": "turno_zargon",
+     "desde_ronda": 1,
+     "tras": "m05_camara_bellthor",
+     "si_vivo": "P10"
+    },
+    "repite": true,
+    "titulo": "¡Aliento venenoso de Bellthor!",
+    "texto": "Tras descargar sus garras, la gárgola abre las fauces y exhala una bocanada de vapor tóxico que nubla la mente del héroe más próximo.",
+    "mesa": "Si un héroe queda a 0 de Mente por el aliento, cae inconsciente hasta la próxima misión en lugar de morir.",
+    "imagen": "escena.retorno.bellthor",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "dados": 6,
+      "cifra": "mente",
+      "a": "mas_cercano"
+     }
+    ]
+   },
+   {
+    "id": "m05_explosion_bellthor",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "P10"
+    },
+    "repite": false,
+    "titulo": "¡Nube soporífera! Capturados",
+    "texto": "Al recibir el golpe mortal, el cuerpo pétreo de Bellthor estalla en un gas verdoso y asfixiante. Uno a uno perdéis el conocimiento: no hay escapatoria, ni siquiera con el Anillo del Retorno.",
+    "mesa": null,
+    "imagen": "escena.retorno.m05",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.retorno.m05",
+   "jefe": "escena.retorno.bellthor",
+   "victoria": null,
+   "derrota": null
+  },
+  "fin_al_cumplir": true,
+  "jefe": {
+   "id": "bellthor",
+   "figura": "gargola",
+   "at": "P10",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 6,
+    "ataque": 4,
+    "defensa": 6,
+    "cuerpo": 3,
+    "mente": 3,
+    "verificado": true,
+    "fuente": "El Retorno del Señor de los Brujos, libro 06.1 (PDF con texto del proyecto), Misión 5 «La Puerta de Bellthor», p. 9, nota B; cifras leídas de la tabla del PDF por posición de columna y comprobadas con el texto"
+   }
+  },
+  "monstruo_errante": {
+   "id": "esqueleto"
+  }
+ },
+ "texto": {
+  "historia": "Más allá de los salones del antiguo rey se abren las cavernas profundas donde el Señor de los Brujos ha forjado su verdadero bastión. El acceso interior está vigilado por Bellthor, una gárgola colosal cuya sola presencia hiela la sangre.",
+  "pergamino": "Aquí da comienzo el auténtico dominio del Señor de los Brujos, excavado en cavidades hondas para planear la ruina del Reino. El libro del saber me advierte sobre un guardián terrible llamado Bellthor que custodia este paso. Si queréis vencerlo, deberéis presentar batalla unidos.",
+  "notas": {
+   "A": "El primer aventurero que registre esta estancia halla 500 monedas de oro dentro de cada uno de los dos cofres.",
+   "B": "Cuando los cuatro héroes hayan entrado en la cámara central, la puerta se esfuma dejándolos encerrados con Bellthor (movimiento 6, ataque 4, defensa 6, cuerpo 3, mente 3). La bestia permanece inmóvil e invulnerable hasta que todos estén dentro y ella haya atacado por primera vez. Tras atacar cada turno, exhala un aliento venenoso de 6 dados de combate contra un héroe de la sala (1 punto mental por calavera; al llegar a 0 cae inconsciente hasta la próxima misión). Al morir, Bellthor estalla en un gas soporífero que deja inconsciente a todo el grupo, consumando su captura."
+  },
+  "reglas_especiales": "Bellthor es invulnerable hasta que todos los héroes entren en su sala y realice su primer ataque. Su aliento venenoso ataca la Mente y su muerte desata una nube narcótica que captura a los cuatro héroes.",
+  "cierre": "La gárgola se derrumba hecha pedazos, pero una nube verdosa y densa brota de sus fauces llenando la sala. Brynn, Galaden, Kehli y Syrus caen sin sentido entre risas lejanas: el Señor de los Brujos os ha capturado."
+ },
+ "avisos": [
+  "La desaparición de la puerta de la sala central tras entrar los cuatro héroes y la invulnerabilidad inicial de Bellthor hasta que todos estén dentro y ataque primero se aplican en mesa (sellar al entrar un solo héroe impediría entrar al resto).",
+  "El aliento venenoso de 6 dados a la Mente se dispara cada turno de Zargon contra el héroe más cercano mientras Bellthor viva; si un héroe cae a 0 de Mente, en mesa queda inconsciente hasta la siguiente misión.",
+  "Al morir Bellthor se cumple la captura argumental que da paso a Los Panteones (Misión 6)."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "retorno_m05_la_puerta_de_bellthor",
+  "resumen": "Asalto a las cavernas de Bellthor, donde los héroes quedan encerrados en la guarida de una gárgola venenosa cuya muerte provoca la captura inevitable del grupo.",
+  "fuente": {
+   "pdf": "06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "9"
+  }
+ }
+}

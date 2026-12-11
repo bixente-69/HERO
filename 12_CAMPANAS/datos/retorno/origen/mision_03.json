@@ -1,0 +1,685 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_03",
+ "titulo": "Los Pasajes del Silencio",
+ "orden": 3,
+ "de": 10,
+ "campana_id": "retorno",
+ "peticion": {
+  "tipo": "huida",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "media",
+  "tema": "mixto",
+  "semilla": 8003,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 03",
+   "enemigos": [
+    "esqueleto",
+    "momia",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "ataud",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "monton_de_huesos",
+    "tumba"
+   ],
+   "trampas": [
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 7,
+    "max": 7
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 12
+    },
+    {
+     "id": "momia",
+     "cantidad": 6
+    },
+    {
+     "id": "zombi",
+     "cantidad": 6
+    }
+   ],
+   "muebles": [
+    "ataud",
+    "chimenea",
+    "cofre",
+    "mesa",
+    "monton_de_huesos",
+    "tumba"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "esqueleto"
+  }
+ },
+ "quest": {
+  "id": "mision_03",
+  "title": "Los Pasajes del Silencio",
+  "rock": [
+   "J2:L2",
+   "O2:U2",
+   "J3:U4",
+   "F5:U5",
+   "F6:Q9",
+   "C10:W10",
+   "B11:E14",
+   "J11:Q13",
+   "J14:R17",
+   "V15:Y15",
+   "V16:Z17",
+   "J18:L18",
+   "O18:R18",
+   "V18:Y18"
+  ],
+  "doors": [
+   {
+    "at": "D5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "I14",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "U1",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "B16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "F3",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R6",
+    "edge": "W",
+    "type": "secret"
+   },
+   {
+    "at": "R11",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "R13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z18",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z1",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": null,
+  "furniture": [
+   {
+    "kind": "cofre",
+    "at": "V5"
+   },
+   {
+    "kind": "mesa",
+    "at": "C7",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "ataud",
+    "at": "F11",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "kind": "ataud",
+    "at": "H11",
+    "w": 1,
+    "h": 2
+   },
+   {
+    "kind": "chimenea",
+    "at": "R11",
+    "w": 1,
+    "h": 3
+   },
+   {
+    "kind": "tumba",
+    "at": "G15",
+    "w": 2,
+    "h": 3
+   },
+   {
+    "kind": "cofre",
+    "at": "D19"
+   },
+   {
+    "kind": "monton_de_huesos",
+    "at": "U7"
+   },
+   {
+    "kind": "monton_de_huesos",
+    "at": "T18"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "V12"
+   },
+   {
+    "kind": "foso",
+    "at": "V13"
+   },
+   {
+    "kind": "lanza",
+    "at": "W13"
+   },
+   {
+    "kind": "lanza",
+    "at": "G14"
+   },
+   {
+    "kind": "foso",
+    "at": "A15"
+   },
+   {
+    "kind": "lanza",
+    "at": "B16"
+   },
+   {
+    "kind": "lanza",
+    "at": "B19"
+   }
+  ],
+  "blocked": [
+   "B10",
+   "M18",
+   "M2",
+   "N18",
+   "N2",
+   "V1",
+   "X10",
+   "Z15",
+   "Z18"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "zombi",
+    "at": "B2"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "H2"
+   },
+   {
+    "kind": "zombi",
+    "at": "B3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G3"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "H3"
+   },
+   {
+    "kind": "zombi",
+    "at": "B4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "F4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "I4"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "V6"
+   },
+   {
+    "kind": "zombi",
+    "at": "Y6"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "V7"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "V8"
+   },
+   {
+    "kind": "zombi",
+    "at": "Y8"
+   },
+   {
+    "kind": "momia",
+    "at": "B9"
+   },
+   {
+    "kind": "momia",
+    "at": "E9"
+   },
+   {
+    "kind": "zombi",
+    "at": "X9"
+   },
+   {
+    "kind": "momia",
+    "at": "G11"
+   },
+   {
+    "kind": "momia",
+    "at": "I11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "F13"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "H13"
+   },
+   {
+    "kind": "momia",
+    "at": "S15"
+   },
+   {
+    "kind": "momia",
+    "at": "U15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "F18"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "I18"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "A3"
+   },
+   {
+    "letter": "B",
+    "at": "S6"
+   },
+   {
+    "letter": "D",
+    "at": "I15"
+   },
+   {
+    "letter": "C",
+    "at": "V4"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "huir",
+   "descripcion": "Cruzar los pasajes sagrados del Rey Agrain eludiendo la Niebla Mortal y salir por la puerta de madera del noreste.",
+   "donde": "Z1"
+  },
+  "inicio": {
+   "modo": "entrada",
+   "at": "U1",
+   "borde": "N"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "A3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "La ficha de Niebla Mortal comienza junto al punto A y avanza hasta 6 casillas por los pasillos exteriores en cada turno de Zargon. "
+    }
+   },
+   {
+    "letra": "B",
+    "at": "S6",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Un dardo oculto en la pared hiere con 1 punto corporal a quien busque tesoro sin desarmar antes el cofre, que guarda dos Dagas Mágicas Arrojadizas repartibles entre dos héroes."
+    },
+    "sala": "S9"
+   },
+   {
+    "letra": "D",
+    "at": "I15",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Si el Filo del Espíritu se extravió en una aventura anterior, descansa en esta tumba; si alguien del grupo ya lo empuña, el sepulcro está vacío."
+    },
+    "sala": "S17"
+   },
+   {
+    "letra": "C",
+    "at": "V4",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El primer héroe que registre esta sala obtiene 100 monedas de oro y una Poción Curativa de hasta 4 puntos corporales."
+    },
+    "sala": "S6"
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 12
+   },
+   {
+    "id": "momia",
+    "cantidad": 6
+   },
+   {
+    "id": "zombi",
+    "cantidad": 6
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "efecto_de_zona_continuo",
+   "jefe_vulnerable_solo_a_objeto"
+  ],
+  "salida": {
+   "at": "Z1",
+   "borde": "E"
+  },
+  "momentos": [
+   {
+    "id": "m03_niebla_mortal",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "A3",
+      "A4"
+     ]
+    },
+    "repite": false,
+    "titulo": "La Niebla Mortal",
+    "texto": "Una nube violeta y espesa se desliza a ras de suelo por el corredor exterior, gélida como el aliento de una tumba abierta.",
+    "mesa": "En cada turno de Zargon, moved la Niebla Mortal hasta 6 casillas por los pasillos exteriores hacia el héroe más cercano (sin repetir casilla ni acabar sobre él); cada héroe atravesado pierde 1 punto corporal.",
+    "imagen": "escena.retorno.niebla",
+    "efectos": []
+   },
+   {
+    "id": "m03_tumba_agrain",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "G15",
+      "H15",
+      "I15"
+     ]
+    },
+    "repite": false,
+    "titulo": "Sepulcro ancestral",
+    "texto": "Entre los muros silenciosos de esta cámara se alza un mausoleo de piedra antigua cubierto de runas reales que el tiempo aún no ha borrado.",
+    "mesa": null,
+    "imagen": "escena.retorno.m03",
+    "efectos": []
+   },
+   {
+    "id": "m03_filo_espiritu",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "F14",
+      "G14",
+      "H14",
+      "I14",
+      "F15",
+      "I15",
+      "F16",
+      "I16",
+      "F17",
+      "I17",
+      "F18",
+      "I18"
+     ]
+    },
+    "repite": false,
+    "titulo": "El sepulcro del Filo",
+    "texto": "Deslizáis la cubierta de piedra y examináis el interior del túmulo en busca de la legendaria hoja capaz de herir a los espíritus.",
+    "mesa": "Si nadie del grupo empuña ya el Filo del Espíritu tras haberlo extraviado antes, quien registró la sala lo recobra; de lo contrario, el sepulcro yace vacío.",
+    "imagen": "escena.retorno.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m03_cofre_dardo",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "R6",
+      "S6",
+      "T6",
+      "U6",
+      "R7",
+      "S7",
+      "T7",
+      "U7",
+      "R8",
+      "S8",
+      "T8",
+      "U8",
+      "R9",
+      "S9",
+      "T9",
+      "U9"
+     ]
+    },
+    "repite": false,
+    "titulo": "Dardo oculto y dagas mágicas",
+    "texto": "Un dardo brota de la pared al abrir el arcón, aunque Kehli logra desarmar el mecanismo si es ella quien registra. Dentro brillan dos Dagas Mágicas Arrojadizas.",
+    "mesa": "Las dos Dagas Mágicas Arrojadizas pueden repartirse entre dos héroes.",
+    "imagen": "escena.retorno.trampa",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 1,
+      "cifra": "cuerpo",
+      "a": "heroe",
+      "excepto": [
+       "kehli"
+      ]
+     },
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "daga_magica_arrojadiza",
+       "daga_magica_arrojadiza"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m03_cofre_curacion",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "V2",
+      "W2",
+      "X2",
+      "Y2",
+      "V3",
+      "W3",
+      "X3",
+      "Y3",
+      "V4",
+      "W4",
+      "X4",
+      "Y4",
+      "W5",
+      "X5",
+      "Y5",
+      "V6",
+      "W6",
+      "X6",
+      "Y6",
+      "V7",
+      "W7",
+      "X7",
+      "Y7",
+      "V8",
+      "W8",
+      "X8",
+      "Y8",
+      "V9",
+      "W9",
+      "X9",
+      "Y9"
+     ]
+    },
+    "repite": false,
+    "titulo": "Oro y elixir en las ruinas",
+    "texto": "En el interior del cofre recogéis 100 monedas de oro junto a un vial de cristal rojo con una Poción Curativa.",
+    "mesa": null,
+    "imagen": "escena.retorno.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 100,
+      "repartir": false,
+      "objetos": [
+       "pocion_curativa"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m03_salida_noreste",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "Z1",
+      "Z2"
+     ]
+    },
+    "repite": false,
+    "titulo": "La puerta del silencio",
+    "texto": "Al extremo del pasadizo oriental distinguís la hoja de madera que os permitirá dejar atrás la bruma asesina.",
+    "mesa": null,
+    "imagen": "escena.retorno.mazmorra",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.retorno.m03",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "esqueleto"
+  }
+ },
+ "texto": {
+  "historia": "Bajo el bastión enemigo perduran los corredores consagrados al antiguo Rey Agrain. Ningún ser vivo ha hollado estas losas en un milenio, pero una bruma antinatural patrulla el anillo exterior.",
+  "pergamino": "Estas galerías guardan silencio desde hace más de mil años, desde que el Rey Agrain y los suyos marcharon a defender su ciudad. Aquí actúa un encantamiento antiguo y temible. Estad muy atentos mientras buscáis la puerta de madera que conduce a la salvación.",
+  "notas": {
+   "A": "La ficha de Niebla Mortal comienza junto al punto A y avanza hasta 6 casillas por los pasillos exteriores en cada turno de Zargon. Todo héroe al que atraviese pierde 1 punto corporal; no daña a monstruos ni puede acabar sobre un héroe. Solo el hechizo Tempestad o el Filo del Espíritu pueden destruirla.",
+   "B": "Un dardo oculto en la pared hiere con 1 punto corporal a quien busque tesoro sin desarmar antes el cofre, que guarda dos Dagas Mágicas Arrojadizas repartibles entre dos héroes.",
+   "C": "El primer héroe que registre esta sala obtiene 100 monedas de oro y una Poción Curativa de hasta 4 puntos corporales.",
+   "D": "Si el Filo del Espíritu se extravió en una aventura anterior, descansa en esta tumba; si alguien del grupo ya lo empuña, el sepulcro está vacío."
+  },
+  "reglas_especiales": "La Niebla Mortal patrulla los corredores exteriores hasta 6 casillas por turno de Zargon, dañando con 1 punto corporal a quien cruce, y es invulnerable a las armas corrientes.",
+  "cierre": "Esquivando la estela venenosa de la niebla en los corredores silenciosos, Brynn, Galaden, Kehli y Syrus alcanzan la puerta de salida al noreste."
+ },
+ "avisos": [
+  "La ficha de Niebla Mortal (movimiento libre de hasta 6 casillas por el pasillo exterior y su inmunidad a armas normales salvo Tempestad o Filo del Espíritu) se gestiona sobre el tablero físico siguiendo el cuadro de mesa.",
+  "La recuperación condicional del Filo del Espíritu en la tumba D depende de si el grupo lo perdió en misiones previas, por lo que se anota en mesa."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "retorno_m03_los_pasajes_del_silencio",
+  "resumen": "Incursión por las galerías silenciosas del Rey Agrain, acechados por una Niebla Mortal errante inmune a armas comunes y entre arcones con equipo encantado.",
+  "fuente": {
+   "pdf": "06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "7"
+  }
+ }
+}

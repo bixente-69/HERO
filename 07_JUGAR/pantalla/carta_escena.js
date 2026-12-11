@@ -180,7 +180,7 @@ export function dibujarCartaEscena(doc, figura = {}, rol, activo, opciones = {},
   });
   cerrar.addEventListener('click', cierra);
   visor.addEventListener('click', (evento) => { if (evento.target === visor) cierra(); });
-  const teclado = (evento) => { if ((evento.key === 'Escape' || evento.code === 'Escape') && !visor.hidden) cierra(); };
+  const teclado = (evento) => { if ((evento.key === 'Escape' || evento.code === 'Escape') && !visor.hidden) { evento.preventDefault?.(); cierra(); } };
   doc.addEventListener?.('keydown', teclado);
   visor.addEventListener('keydown', teclado);
   return { c: articulo, pc, barra, relleno, delta, antes, despues, max, visor };

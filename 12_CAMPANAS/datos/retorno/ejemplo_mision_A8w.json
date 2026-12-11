@@ -1,0 +1,55 @@
+{
+ "formato": "deshero_libro_original_mision",
+ "version": 1,
+ "orden": 1,
+ "ficha": "original_01",
+ "historia_id": "hq_m01_la_prueba",
+ "titulo": "La Prueba",
+ "lugar": "Catacumbas de Fellmarg",
+ "rol": "introduccion",
+ "tipo_objetivo": "matar_jefe",
+ "objetivo": {
+  "descripcion": "Localizar y destruir a la monstruosa gárgola Verag en las catacumbas de Fellmarg.",
+  "donde": "M9"
+ },
+ "jefe": {
+  "id": "verag",
+  "figura_kind": "gargola",
+  "etiqueta": "VERAG"
+ },
+ "pnj": [],
+ "inicio": {
+  "modo": "escalera",
+  "at": "B15"
+ },
+ "recompensa": {
+  "oro": 0,
+  "objetos": [],
+  "arrastra": []
+ },
+ "monstruo_errante": "orco",
+ "dificultad": "dificil",
+ "texto": {
+  "historia": "Mentor ha culminado la instrucción básica de los recién llegados al estudio. Para evaluar si su temple es digno de acometer empresas mayores, los envía a los oscuros corredores subterráneos de Fellmarg. Bajo esas bóvedas derruidas aguardan fieras criaturas del Terror y un guardián alado de piedra que deberán aniquilar.",
+  "pergamino": "Vuestro periodo de aprendizaje ha concluido favorablemente, valientes discípulos. Ha llegado la hora de afrontar vuestro bautismo de fuego en los sepulcros olvidados de Fellmarg. Vuestra meta consiste en rastrear y abatir a Verag, una sanguinaria gárgola agazapada en las profundidades. Avanzad coordinando cada movimiento, pues en este primer desafío vuestra unión marcará la diferencia entre la victoria y la caída. Que la fortuna acompañe vuestro acero.",
+  "notas": {
+   "A": "Al examinar este armero, los aventureros solo aprecian filos mellados, maderas carcomidas y hierros inservibles consumidos por el óxido. Ninguna pieza puede ser aprovechada.",
+   "B": "El arca se encuentra completamente desprovista de objetos o riquezas en su interior.",
+   "C": "Este sepulcro cobija al antiguo paladín que custodia el reposo de Fellmarg, ahora alzado como momia protectora. En el combate ofensivo ataca empleando cuatro dados, superando la dotación ordinaria de su especie.",
+   "D": "El aventurero que registre primero este baúl en busca de riquezas recolecta 84 monedas de oro.",
+   "E": "Quien inspeccione en primer lugar este cofre del tesoro se apodera de 120 monedas de oro."
+  },
+  "reglas_especiales": "Zargon debe advertir al grupo de que en este recorrido inicial no encontrarán trampas ocultas ni puertas secretas, aunque la ferocidad y abundancia de monstruos convierten la incursión en un desafío muy exigente.",
+  "cierre": "Con la caída de Verag y la cripta asegurada, los héroes regresan junto a Mentor con la satisfacción del deber cumplido. El sabio hechicero asiente complacido: han superado la prueba inicial y demostrado su valía para defender el Reino."
+ },
+ "resumen": "Primera prueba de los héroes en las catacumbas de Fellmarg. Deberán coordinarse para recorrer estancias plagadas de muertos vivientes y orcos, hasta hallar y exterminar a la salvaje gárgola Verag.",
+ "pendientes": [
+  "El guardián momificado de Fellmarg (casilla H3) combate con cuatro dados ofensivos frente al trío convencional; Zargon administra este incremento de dados en la mesa.",
+  "Ausencia de trampas y pasadizos secretos: se comunica a los participantes al inicio de la aventura.",
+  "El libro no contempla recompensa en oro al finalizar la misión; los personajes únicamente perciben las 204 monedas halladas en los cofres de las notas D y E."
+ ],
+ "fuente": {
+  "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
+  "paginas": "4-5"
+ }
+}

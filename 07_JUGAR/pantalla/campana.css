@@ -49,6 +49,13 @@
   letter-spacing: 0.05em;
 }
 
+/* Con el título de la campaña, en letra normal para que se lea bien. */
+.etiqueta-campana.etiqueta-campana-con-titulo {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.8rem;
+}
+
 /* Chip de copia en los puestos de jugadores */
 [data-etiqueta="copia"] {
   background: #fef3c7;

@@ -648,3 +648,83 @@ html[data-estilo-pantalla="entrada"] [data-zona="avisos"] button:hover,
 html[data-estilo-pantalla="entrada"] [data-zona="avisos"] [data-accion="cerrar"]:hover {
   background-color: color-mix(in srgb, var(--e-cinta-texto) 15%, transparent);
 }
+
+/* ==========================================================================
+   «Volver» como BOTÓN claro en toda la app (10/12/2026, pedido del usuario)
+   Antes era un enlace azul con una flecha suelta («‹ Volver»). Ahora: botón con borde, fondo y texto «← Volver».
+   La flecha la pone el CSS; el texto del botón es solo la palabra (las ayudas y las pruebas lo buscan así).
+   Esc hace lo mismo que pulsar este botón (05_NUCLEO/src/teclas.js).
+   ========================================================================== */
+[data-zona="navegacion"] [data-accion="volver"],
+[data-accion="cambiar-juego"],
+[data-accion="volver-juego"],
+[data-accion="volver-menu"],
+[data-accion="volver-lista"],
+[data-accion="volver-campanas"],
+[data-accion="volver-libro"],
+[data-basedatos="volver"],
+button[data-accion="volver"],
+[data-tecla~="esc"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center;
+  gap: 8px !important;
+  width: auto;
+  min-height: 44px !important;
+  padding: 8px 18px !important;
+  border: 2px solid var(--e-borde, #6b7280) !important;
+  border-radius: 12px !important;
+  background: var(--e-tarjeta, #ffffff) !important;
+  color: var(--e-texto, #1f2937) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.2;
+  text-decoration: none !important;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  touch-action: manipulation;
+}
+
+[data-zona="navegacion"] [data-accion="volver"]::before,
+[data-accion="cambiar-juego"]::before,
+[data-accion="volver-juego"]::before,
+[data-accion="volver-menu"]::before,
+[data-accion="volver-lista"]::before,
+[data-accion="volver-campanas"]::before,
+[data-accion="volver-libro"]::before,
+[data-basedatos="volver"]::before,
+button[data-accion="volver"]::before,
+[data-tecla~="esc"]::before {
+  content: "←";
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+[data-zona="navegacion"] [data-accion="volver"]:hover,
+[data-accion="cambiar-juego"]:hover,
+[data-accion="volver-juego"]:hover,
+[data-accion="volver-menu"]:hover,
+[data-accion="volver-lista"]:hover,
+[data-accion="volver-campanas"]:hover,
+[data-accion="volver-libro"]:hover,
+[data-basedatos="volver"]:hover,
+button[data-accion="volver"]:hover,
+[data-tecla~="esc"]:hover {
+  border-color: var(--e-boton, #991b1b) !important;
+  background: color-mix(in srgb, var(--e-boton, #991b1b) 8%, var(--e-tarjeta, #ffffff)) !important;
+  text-decoration: none !important;
+}
+
+[data-zona="navegacion"] [data-accion="volver"]:focus-visible,
+[data-accion="cambiar-juego"]:focus-visible,
+[data-accion="volver-juego"]:focus-visible,
+[data-accion="volver-menu"]:focus-visible,
+[data-accion="volver-lista"]:focus-visible,
+[data-accion="volver-campanas"]:focus-visible,
+[data-accion="volver-libro"]:focus-visible,
+[data-basedatos="volver"]:focus-visible,
+button[data-accion="volver"]:focus-visible,
+[data-tecla~="esc"]:focus-visible {
+  outline: 3px solid var(--e-boton, #991b1b);
+  outline-offset: 2px;
+}

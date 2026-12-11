@@ -15,10 +15,14 @@ export function crearPwa({ navegador, ventana, urlSW, alCambiar } = {}) {
     peticionInstalacion = undefined;
     avisar({ tipo: 'instalada' });
   });
-  sw?.addEventListener?.('controllerchange', () => {
-    if (!activacionSolicitada || recargada) return;
+  function recargar() {
+    if (recargada) return;
     recargada = true;
     ventana?.location?.reload?.();
+  }
+  sw?.addEventListener?.('controllerchange', () => {
+    if (activacionSolicitada) recargar();
+    else avisar({ tipo: 'actualizada' }); // otra pestaña activó la versión nueva: quita el aviso de esta
   });
 
   function observar(registration) {
@@ -62,10 +66,18 @@ export function crearPwa({ navegador, ventana, urlSW, alCambiar } = {}) {
     }
   }
 
+  // Pulsar «Actualizar» siempre termina recargando la página, aunque el aviso de «controllerchange» no llegue
+  // (otra pestaña ya activó la versión nueva, la página no estaba controlada, o el navegador no lo emite).
   function activarActualizacion() {
-    if (!registro?.waiting?.postMessage) return;
     activacionSolicitada = true;
-    registro.waiting.postMessage({ tipo: 'activar' });
+    const nueva = registro?.waiting;
+    if (!nueva?.postMessage) { recargar(); return; }
+    nueva.addEventListener?.('statechange', () => {
+      if (nueva.state === 'activated' || nueva.state === 'redundant') recargar();
+    });
+    nueva.postMessage({ tipo: 'activar' });
+    // Último recurso: si a los 4 s nada ha recargado, se recarga igual (la versión nueva ya estará activa o lo hará al abrir).
+    ventana?.setTimeout?.(recargar, 4000);
   }
 
   async function precachear(urls) {

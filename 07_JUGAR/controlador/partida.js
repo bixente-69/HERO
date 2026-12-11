@@ -866,7 +866,40 @@ export function crearControlador(deps = {}) {
         porId.set(item.id, { ...elegido, fichero, origen: 'ambos' });
       }
     }
+    await ponerTitulosDeCampana([...porId.values()]);
     return ordenarPartidas([...porId.values()]);
+  }
+
+  // 11/12/2026 (pedido del usuario): en la lista de partidas guardadas se ve «Campaña: <título>» en vez de solo «Campaña».
+  // El título sale del libro (campana_id) y de la campaña; si falla, se usa el nombre del libro o nada.
+  async function ponerTitulosDeCampana(items) {
+    const conCampana = items.filter((item) => item?.campana?.libro);
+    if (!conCampana.length || typeof deps.campanas !== 'function') return;
+    let proveedor = null;
+    try { proveedor = deps.campanas(); } catch (_) { return; }
+    if (!proveedor || typeof proveedor.libro !== 'function') return;
+    const porLibro = new Map();
+    const tituloDeLibro = async (libroId) => {
+      try {
+        const libroDoc = await proveedor.libro(libroId);
+        if (!libroDoc || libroDoc.ok === false) return null;
+        if (libroDoc.campana_id && typeof proveedor.campana === 'function') {
+          const campanaDoc = await proveedor.campana(libroDoc.campana_id);
+          if (campanaDoc && campanaDoc.ok !== false && typeof campanaDoc.titulo === 'string' && campanaDoc.titulo.trim()) {
+            return campanaDoc.titulo.trim();
+          }
+        }
+        return typeof libroDoc.nombre === 'string' && libroDoc.nombre.trim() ? libroDoc.nombre.trim() : null;
+      } catch (_) {
+        return null;
+      }
+    };
+    for (const item of conCampana) {
+      const libroId = item.campana.libro;
+      if (!porLibro.has(libroId)) porLibro.set(libroId, tituloDeLibro(libroId));
+      const titulo = await porLibro.get(libroId);
+      if (titulo) item.campana_titulo = titulo;
+    }
   }
 
   async function borrarPartida(id) {

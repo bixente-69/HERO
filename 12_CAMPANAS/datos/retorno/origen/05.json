@@ -1,0 +1,149 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 5,
+  "ficha": "retorno_05",
+  "historia_id": "retorno_m05_la_puerta_de_bellthor",
+  "titulo": "La Puerta de Bellthor",
+  "lugar": "Cavernas de Bellthor",
+  "rol": "desarrollo",
+  "tipo_objetivo": "matar_jefe",
+  "objetivo": {
+    "descripcion": "Internarse en las cavernas subterráneas y abatir a la monstruosa gárgola Bellthor en su cámara.",
+    "donde": "P10"
+  },
+  "jefe": {
+    "id": "bellthor",
+    "figura_kind": "gargola",
+    "at": "P10",
+    "etiqueta": null
+  },
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A10",
+    "borde": "W"
+  },
+  "salida": null,
+  "fin_al_cumplir": true,
+  "transporte": null,
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "esqueleto",
+  "dificultad": "dificil",
+  "imagenes": {
+    "entrada": "escena.retorno.m05",
+    "jefe": "escena.retorno.bellthor",
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "Más allá de los salones del antiguo rey se abren las cavernas profundas donde el Señor de los Brujos ha forjado su verdadero bastión. El acceso interior está vigilado por Bellthor, una gárgola colosal cuya sola presencia hiela la sangre.",
+    "pergamino": "Aquí da comienzo el auténtico dominio del Señor de los Brujos, excavado en cavidades hondas para planear la ruina del Reino. El libro del saber me advierte sobre un guardián terrible llamado Bellthor que custodia este paso. Si queréis vencerlo, deberéis presentar batalla unidos.",
+    "notas": {
+      "A": "El primer aventurero que registre esta estancia halla 500 monedas de oro dentro de cada uno de los dos cofres.",
+      "B": "Cuando los cuatro héroes hayan entrado en la cámara central, la puerta se esfuma dejándolos encerrados con Bellthor (movimiento 6, ataque 4, defensa 6, cuerpo 3, mente 3). La bestia permanece inmóvil e invulnerable hasta que todos estén dentro y ella haya atacado por primera vez. Tras atacar cada turno, exhala un aliento venenoso de 6 dados de combate contra un héroe de la sala (1 punto mental por calavera; al llegar a 0 cae inconsciente hasta la próxima misión). Al morir, Bellthor estalla en un gas soporífero que deja inconsciente a todo el grupo, consumando su captura."
+    },
+    "reglas_especiales": "Bellthor es invulnerable hasta que todos los héroes entren en su sala y realice su primer ataque. Su aliento venenoso ataca la Mente y su muerte desata una nube narcótica que captura a los cuatro héroes.",
+    "cierre": "La gárgola se derrumba hecha pedazos, pero una nube verdosa y densa brota de sus fauces llenando la sala. Brynn, Galaden, Kehli y Syrus caen sin sentido entre risas lejanas: el Señor de los Brujos os ha capturado."
+  },
+  "resumen": "Asalto a las cavernas de Bellthor, donde los héroes quedan encerrados en la guarida de una gárgola venenosa cuya muerte provoca la captura inevitable del grupo.",
+  "momentos": [
+    {
+      "id": "m05_camara_cofres",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "F2", "G2", "H2", "I2",
+          "H3", "I3",
+          "F4", "H4", "I4",
+          "F5", "G5", "H5", "I5",
+          "F6", "G6", "H6", "I6",
+          "F7", "G7", "H7", "I7",
+          "F8", "G8", "H8", "I8",
+          "F9", "G9", "H9", "I9"
+        ]
+      },
+      "repite": false,
+      "titulo": "Dos arcones rebosantes",
+      "texto": "Al abrir los dos cofres de la cámara septentrional, un fulgor dorado inunda la estancia: acumuláis 1000 monedas de oro en botín enemigo.",
+      "mesa": null,
+      "imagen": "escena.retorno.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 1000,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m05_camara_bellthor",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "K8", "L8", "M8", "N8", "O8", "P8",
+          "K9", "L9", "M9", "N9", "O9", "P9",
+          "K10", "L10", "M10", "N10", "O10", "P10",
+          "K11", "L11", "M11", "N11", "O11", "P11",
+          "K12", "L12", "M12", "N12", "O12", "P12"
+        ]
+      },
+      "repite": false,
+      "titulo": "La guarida de Bellthor",
+      "texto": "Una gárgola descomunal despliega sus alas de piedra en el centro de la sala, observándoos con ojos encendidos mientras aguarda a que todo el grupo cruce el umbral.",
+      "mesa": "Cuando los cuatro héroes hayan entrado en la habitación, la puerta desaparece. Bellthor no recibe daño ni ataca hasta que todos estén dentro y él golpee primero.",
+      "imagen": "escena.retorno.bellthor",
+      "efectos": []
+    },
+    {
+      "id": "m05_aliento_venenoso",
+      "cuando": {
+        "tipo": "turno_zargon",
+        "desde_ronda": 1,
+        "tras": "m05_camara_bellthor",
+        "si_vivo": "P10"
+      },
+      "repite": true,
+      "titulo": "¡Aliento venenoso de Bellthor!",
+      "texto": "Tras descargar sus garras, la gárgola abre las fauces y exhala una bocanada de vapor tóxico que nubla la mente del héroe más próximo.",
+      "mesa": "Si un héroe queda a 0 de Mente por el aliento, cae inconsciente hasta la próxima misión en lugar de morir.",
+      "imagen": "escena.retorno.bellthor",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "dados": 6,
+          "cifra": "mente",
+          "a": "mas_cercano"
+        }
+      ]
+    },
+    {
+      "id": "m05_explosion_bellthor",
+      "cuando": {
+        "tipo": "derrotar",
+        "en": "P10"
+      },
+      "repite": false,
+      "titulo": "¡Nube soporífera! Capturados",
+      "texto": "Al recibir el golpe mortal, el cuerpo pétreo de Bellthor estalla en un gas verdoso y asfixiante. Uno a uno perdéis el conocimiento: no hay escapatoria, ni siquiera con el Anillo del Retorno.",
+      "mesa": null,
+      "imagen": "escena.retorno.m05",
+      "efectos": []
+    }
+  ],
+  "pendientes": [
+    "La desaparición de la puerta de la sala central tras entrar los cuatro héroes y la invulnerabilidad inicial de Bellthor hasta que todos estén dentro y ataque primero se aplican en mesa (sellar al entrar un solo héroe impediría entrar al resto).",
+    "El aliento venenoso de 6 dados a la Mente se dispara cada turno de Zargon contra el héroe más cercano mientras Bellthor viva; si un héroe cae a 0 de Mente, en mesa queda inconsciente hasta la siguiente misión.",
+    "Al morir Bellthor se cumple la captura argumental que da paso a Los Panteones (Misión 6)."
+  ],
+  "fuente": {
+    "pdf": "06.1 - El Retorno del Señor de los Brujos.pdf",
+    "paginas": "9"
+  }
+}

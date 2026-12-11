@@ -1,0 +1,805 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_08",
+ "titulo": "Las Cuevas Prohibidas",
+ "orden": 8,
+ "de": 10,
+ "campana_id": "retorno",
+ "peticion": {
+  "tipo": "recuperar",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "dificil",
+  "tema": "mixto",
+  "semilla": 8008,
+  "jefe": null,
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 08",
+   "enemigos": [
+    "esqueleto",
+    "guerrero_terror",
+    "momia",
+    "zombi"
+   ],
+   "jefes": [],
+   "pnj": [],
+   "muebles": [
+    "cofre",
+    "mesa_hechicero"
+   ],
+   "trampas": [
+    "foso",
+    "lanza",
+    "trampa_bloque_movedizo"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 15,
+    "max": 15
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 9
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 2
+    },
+    {
+     "id": "momia",
+     "cantidad": 3
+    },
+    {
+     "id": "zombi",
+     "cantidad": 5
+    }
+   ],
+   "muebles": [
+    "cofre",
+    "mesa_hechicero"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "guerrero_terror"
+  }
+ },
+ "quest": {
+  "id": "mision_08",
+  "title": "Las Cuevas Prohibidas",
+  "rock": [
+   "P1:Z1",
+   "O2:Z6",
+   "R7:Z8",
+   "R9:Y9",
+   "F11:I13"
+  ],
+  "doors": [
+   {
+    "at": "D5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "D10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "D11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "E19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G10",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H5",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "H19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "K7",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "M8",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "T15",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "W11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "W19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "B6",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "K11",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S16",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Z14",
+    "edge": "E",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "K11",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "cofre",
+    "at": "G2"
+   },
+   {
+    "kind": "cofre",
+    "at": "S11"
+   },
+   {
+    "kind": "mesa_hechicero",
+    "at": "J14",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "kind": "cofre",
+    "at": "D17"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "M6"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "G8"
+   },
+   {
+    "kind": "lanza",
+    "at": "D9"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "T11"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "D12"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "S14"
+   },
+   {
+    "kind": "lanza",
+    "at": "J16"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "P16"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "T16"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "I17"
+   },
+   {
+    "kind": "foso",
+    "at": "E18"
+   },
+   {
+    "kind": "trampa_bloque_movedizo",
+    "at": "M18"
+   },
+   {
+    "kind": "foso",
+    "at": "W18"
+   },
+   {
+    "kind": "lanza",
+    "at": "N19"
+   },
+   {
+    "kind": "lanza",
+    "at": "C15"
+   }
+  ],
+  "blocked": [
+   "J11",
+   "J9",
+   "O1",
+   "O7",
+   "Z9"
+  ],
+  "double_blocked": [],
+  "monsters": [
+   {
+    "kind": "esqueleto",
+    "at": "M1"
+   },
+   {
+    "kind": "momia",
+    "at": "C6"
+   },
+   {
+    "kind": "zombi",
+    "at": "D6"
+   },
+   {
+    "kind": "zombi",
+    "at": "B7"
+   },
+   {
+    "kind": "zombi",
+    "at": "C7"
+   },
+   {
+    "kind": "zombi",
+    "at": "D7"
+   },
+   {
+    "kind": "zombi",
+    "at": "C8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "V12"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "W12"
+   },
+   {
+    "kind": "momia",
+    "at": "X12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "W13"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "X13"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Y13"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "G15"
+   },
+   {
+    "kind": "momia",
+    "at": "H15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "H16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "F17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "G17"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "G3"
+   },
+   {
+    "letter": "B",
+    "at": "S12"
+   },
+   {
+    "letter": "D",
+    "at": "C16"
+   },
+   {
+    "letter": "C",
+    "at": "K16"
+   },
+   {
+    "letter": "X",
+    "at": "A1"
+   },
+   {
+    "letter": "X",
+    "at": "A19"
+   },
+   {
+    "letter": "X",
+    "at": "Z19"
+   },
+   {
+    "letter": "X",
+    "at": "Z10"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "hallazgo",
+   "descripcion": "Resistir los continuos brotes de muertos vivientes y los derrumbes de las cavernas hasta alcanzar la puerta de salida al este y escapar todos por ella.",
+   "donde": "Z14"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "K11"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "G3",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El primer héroe que busque tesoro en esta sala halla 360 monedas de oro y dos Agujas contra el Veneno en el cofre, repartibles entre dos aventureros."
+    },
+    "sala": "S2"
+   },
+   {
+    "letra": "B",
+    "at": "S12",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Este arcón está completamente vacío."
+    },
+    "sala": "S15"
+   },
+   {
+    "letra": "D",
+    "at": "C16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Una aguja envenenada protege el cofre (3 puntos corporales si no se desactiva). "
+    },
+    "sala": "S20"
+   },
+   {
+    "letra": "C",
+    "at": "K16",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Sobre la mesa del hechicero descansan dos pergaminos de hechizo —Cura Corporal y Valentía— que pueden repartirse entre dos héroes."
+    },
+    "sala": "S18"
+   },
+   {
+    "letra": "X",
+    "at": "A1",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al comienzo de cada turno de Zargon surgen dos muertos vivientes (esqueletos, zombis o momias) en dos de las esquinas marcadas con X."
+    }
+   },
+   {
+    "letra": "X",
+    "at": "A19",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al comienzo de cada turno de Zargon surgen dos muertos vivientes (esqueletos, zombis o momias) en dos de las esquinas marcadas con X."
+    }
+   },
+   {
+    "letra": "X",
+    "at": "Z19",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al comienzo de cada turno de Zargon surgen dos muertos vivientes (esqueletos, zombis o momias) en dos de las esquinas marcadas con X."
+    }
+   },
+   {
+    "letra": "X",
+    "at": "Z10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Al comienzo de cada turno de Zargon surgen dos muertos vivientes (esqueletos, zombis o momias) en dos de las esquinas marcadas con X."
+    }
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 9
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 2
+   },
+   {
+    "id": "momia",
+    "cantidad": 3
+   },
+   {
+    "id": "zombi",
+    "cantidad": 5
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "invocacion_continua",
+   "cofre_trampa"
+  ],
+  "salida": {
+   "at": "Z14",
+   "borde": "E"
+  },
+  "momentos": [
+   {
+    "id": "m08_oleada_esquinas",
+    "cuando": {
+     "tipo": "turno_zargon",
+     "desde_ronda": 1
+    },
+    "repite": true,
+    "titulo": "Brotan de las grietas",
+    "texto": "Un crujido seco retumba en los corredores exteriores: de las grietas de la caverna emergen nuevos muertos vivientes dispuestos a cercaros.",
+    "mesa": null,
+    "imagen": "escena.retorno.m08",
+    "efectos": [
+     {
+      "tipo": "azar",
+      "dados_rojos": 1,
+      "tabla": [
+       {
+        "de": 1,
+        "a": 2,
+        "texto": "Dos esqueletos se alzan en los corredores noreste y noroeste.",
+        "efectos": [
+         {
+          "tipo": "refuerzos",
+          "kind": "esqueleto",
+          "cantidad": 1,
+          "en": "Z10",
+          "tope": 4
+         },
+         {
+          "tipo": "refuerzos",
+          "kind": "esqueleto",
+          "cantidad": 1,
+          "en": "A1",
+          "tope": 4
+         }
+        ]
+       },
+       {
+        "de": 3,
+        "a": 4,
+        "texto": "Dos zombis emergen entre los escombros del corredor sur.",
+        "efectos": [
+         {
+          "tipo": "refuerzos",
+          "kind": "zombi",
+          "cantidad": 1,
+          "en": "Z19",
+          "tope": 4
+         },
+         {
+          "tipo": "refuerzos",
+          "kind": "zombi",
+          "cantidad": 1,
+          "en": "A19",
+          "tope": 4
+         }
+        ]
+       },
+       {
+        "de": 5,
+        "a": 6,
+        "texto": "Dos momias avanzan con paso pesado desde los extremos de la cueva.",
+        "efectos": [
+         {
+          "tipo": "refuerzos",
+          "kind": "momia",
+          "cantidad": 1,
+          "en": "Z10",
+          "tope": 2
+         },
+         {
+          "tipo": "refuerzos",
+          "kind": "momia",
+          "cantidad": 1,
+          "en": "A19",
+          "tope": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m08_cofre_agujas",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "F2",
+      "G2",
+      "H2",
+      "I2",
+      "F3",
+      "G3",
+      "H3",
+      "I3",
+      "F4",
+      "G4",
+      "H4",
+      "I4"
+     ]
+    },
+    "repite": false,
+    "titulo": "Oro y agujas curativas",
+    "texto": "En el cofre de la cámara norte halláis 360 monedas de oro junto a dos Agujas contra el Veneno listas para repartirse entre dos héroes.",
+    "mesa": null,
+    "imagen": "escena.retorno.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 360,
+      "repartir": false,
+      "objetos": [
+       "aguja_contra_veneno",
+       "aguja_contra_veneno"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m08_cofre_vacio",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "S11",
+      "T11",
+      "U11",
+      "S12",
+      "T12",
+      "U12",
+      "S13",
+      "T13",
+      "U13"
+     ]
+    },
+    "repite": false,
+    "titulo": "Un cofre vacío",
+    "texto": "Al levantar la pesada tapa de hierro solo encontráis polvo y telarañas: alguien saqueó este arcón hace mucho tiempo.",
+    "mesa": null,
+    "imagen": "escena.retorno.mazmorra",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m08_mesa_pergaminos",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "M14",
+      "N14",
+      "M15",
+      "N15",
+      "J16",
+      "K16",
+      "L16",
+      "M16",
+      "N16",
+      "J17",
+      "K17",
+      "L17",
+      "M17",
+      "N17",
+      "J18",
+      "K18",
+      "L18",
+      "N18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Pergaminos en la mesa",
+    "texto": "Sobre la mesa del hechicero descansan dos pergaminos intactos: Cura Corporal y Valentía. Podéis repartirlos entre dos héroes.",
+    "mesa": "Anotad que los dos pergaminos obtenidos corresponden a Cura Corporal y Valentía.",
+    "imagen": "escena.retorno.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pergamino_hechizo_artefactos",
+       "pergamino_hechizo_artefactos"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m08_cofre_espadas",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "B14",
+      "C14",
+      "D14",
+      "E14",
+      "B15",
+      "C15",
+      "D15",
+      "E15",
+      "B16",
+      "C16",
+      "D16",
+      "E16",
+      "B17",
+      "C17",
+      "E17",
+      "B18",
+      "C18",
+      "D18",
+      "E18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Trampa y armería oculta",
+    "texto": "Una aguja envenenada salta de la cerradura si quien abre no es Kehli con sus herramientas. Dentro descansan dos Espadas Cortas y dos Espadas Largas.",
+    "mesa": null,
+    "imagen": "escena.retorno.trampa",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 3,
+      "cifra": "cuerpo",
+      "a": "heroe",
+      "excepto": [
+       "kehli"
+      ]
+     },
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "espada_corta",
+       "espada_corta",
+       "espada_larga",
+       "espada_larga"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m08_salida_este",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "Z14"
+     ]
+    },
+    "repite": false,
+    "titulo": "La salida de las cuevas",
+    "texto": "Al otro lado de la galería oriental alcanzáis por fin la puerta de madera: solo queda cruzarla todos para dejar atrás esta trampa.",
+    "mesa": null,
+    "imagen": "escena.retorno.mazmorra",
+    "efectos": [
+     {
+      "tipo": "cumplir_objetivo"
+     }
+    ]
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.retorno.m08",
+   "jefe": null,
+   "victoria": null,
+   "derrota": null
+  },
+  "monstruo_errante": {
+   "id": "guerrero_terror"
+  }
+ },
+ "texto": {
+  "historia": "Bajo los cuarteles helados se abre una red de cavidades naturales inestables, infestadas de siervos cadavéricos que brotan de las grietas sin tregua. El techo amenaza con desplomarse a cada paso.",
+  "pergamino": "Nadie ha regresado jamás de las Cuevas Prohibidas, y apenas los viejos pergaminos guardan noticia de ellas. Sus galerías rebosan de muertos vivientes sin voluntad propia y las bóvedas amenazan con venirse abajo en cualquier instante. Encontrad la salida de madera si queréis seguir adelante.",
+  "notas": {
+   "X": "Al comienzo de cada turno de Zargon surgen dos muertos vivientes (esqueletos, zombis o momias) en dos de las esquinas marcadas con X.",
+   "A": "El primer héroe que busque tesoro en esta sala halla 360 monedas de oro y dos Agujas contra el Veneno en el cofre, repartibles entre dos aventureros.",
+   "B": "Este arcón está completamente vacío.",
+   "C": "Sobre la mesa del hechicero descansan dos pergaminos de hechizo —Cura Corporal y Valentía— que pueden repartirse entre dos héroes.",
+   "D": "Una aguja envenenada protege el cofre (3 puntos corporales si no se desactiva). Dentro aguardan un par de Espadas Largas y dos Espadas Cortas de armería."
+  },
+  "reglas_especiales": "Al inicio de cada turno de Zargon aparecen dos nuevos muertos vivientes en las cuatro esquinas marcadas con X. Numerosos bloques movedizos amenazan con caer en los pasadizos.",
+  "cierre": "Abriéndose camino sin descanso entre hordas inagotables y rocas que caen del techo, Brynn, Galaden, Kehli y Syrus franquean la salida hacia la antesala del Señor de los Brujos."
+ },
+ "avisos": [
+  "Los dos pergaminos de la nota C (Cura Corporal y Valentía) se entregan como pergaminos de artefacto genéricos y su nombre concreto se anota en mesa.",
+  "La aguja envenenada de la nota D se dispara al buscar tesoro en la sala, salvo que Kehli la desactive automáticamente."
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "retorno_m08_las_cuevas_prohibidas",
+  "resumen": "Carrera de supervivencia por grutas inestables con derrumbes y oleadas continuas de esqueletos, zombis y momias que brotan de las esquinas cada turno.",
+  "fuente": {
+   "pdf": "06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "12"
+  }
+ }
+}

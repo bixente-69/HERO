@@ -1,0 +1,671 @@
+{
+ "formato": "deshero_mision",
+ "version": 1,
+ "sistema": "deshero",
+ "id": "mision_10",
+ "titulo": "La Corte del Señor de los Brujos",
+ "orden": 10,
+ "de": 10,
+ "campana_id": "retorno",
+ "peticion": {
+  "tipo": "jefe",
+  "heroes": [
+   "brynn",
+   "galaden",
+   "kehli",
+   "syrus"
+  ],
+  "dificultad": "muy_dificil",
+  "tema": "mixto",
+  "semilla": 8010,
+  "jefe": "senor_de_los_brujos_retorno",
+  "arrastra": [],
+  "tema_inline": {
+   "nombre": "Libro original 10",
+   "enemigos": [
+    "esqueleto",
+    "guardia_del_mal",
+    "guerrero_terror",
+    "momia",
+    "senor_de_los_brujos_retorno",
+    "zombi"
+   ],
+   "jefes": [
+    "senor_de_los_brujos_retorno"
+   ],
+   "pnj": [],
+   "muebles": [
+    "cofre",
+    "monton_de_huesos"
+   ],
+   "trampas": [
+    "foso",
+    "lanza"
+   ],
+   "alias_narrativo": {}
+  },
+  "composicion": {
+   "nota": "Composición fiel a la ficha medida del libro original.",
+   "trampas": {
+    "min": 13,
+    "max": 13
+   },
+   "presupuesto": "libre",
+   "jefe_ficha": "figura_base",
+   "enemigos": [
+    {
+     "id": "esqueleto",
+     "cantidad": 12
+    },
+    {
+     "id": "guardia_del_mal",
+     "cantidad": 2
+    },
+    {
+     "id": "guerrero_terror",
+     "cantidad": 2
+    },
+    {
+     "id": "momia",
+     "cantidad": 5
+    },
+    {
+     "id": "senor_de_los_brujos_retorno",
+     "cantidad": 1
+    },
+    {
+     "id": "zombi",
+     "cantidad": 4
+    }
+   ],
+   "muebles": [
+    "cofre",
+    "monton_de_huesos"
+   ],
+   "recompensa_oro": 0,
+   "monstruo_errante": "momia"
+  }
+ },
+ "quest": {
+  "id": "mision_10",
+  "title": "La Corte del Señor de los Brujos",
+  "rock": [
+   "F2:L4",
+   "R2:Y9",
+   "B5:L6",
+   "B7:I9",
+   "V11:Y18",
+   "J14:L18",
+   "B15:E18"
+  ],
+  "doors": [
+   {
+    "at": "D2",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "G19",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "S11",
+    "edge": "N",
+    "type": "open"
+   },
+   {
+    "at": "F11",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "H13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "J13",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O5",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "O15",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "Q10",
+    "edge": "W",
+    "type": "open"
+   },
+   {
+    "at": "S15",
+    "edge": "W",
+    "type": "open"
+   }
+  ],
+  "stairs": {
+   "at": "B2",
+   "w": 2,
+   "h": 2
+  },
+  "furniture": [
+   {
+    "kind": "monton_de_huesos",
+    "at": "F11"
+   },
+   {
+    "kind": "cofre",
+    "at": "T14"
+   },
+   {
+    "kind": "monton_de_huesos",
+    "at": "S14"
+   },
+   {
+    "kind": "monton_de_huesos",
+    "at": "F14"
+   }
+  ],
+  "traps": [
+   {
+    "kind": "lanza",
+    "at": "C1"
+   },
+   {
+    "kind": "lanza",
+    "at": "E1"
+   },
+   {
+    "kind": "foso",
+    "at": "P1"
+   },
+   {
+    "kind": "foso",
+    "at": "A8"
+   },
+   {
+    "kind": "foso",
+    "at": "E10"
+   },
+   {
+    "kind": "lanza",
+    "at": "F10"
+   },
+   {
+    "kind": "lanza",
+    "at": "J13"
+   },
+   {
+    "kind": "foso",
+    "at": "N14"
+   },
+   {
+    "kind": "foso",
+    "at": "S15"
+   },
+   {
+    "kind": "lanza",
+    "at": "T15"
+   },
+   {
+    "kind": "lanza",
+    "at": "S16"
+   },
+   {
+    "kind": "lanza",
+    "at": "L19"
+   },
+   {
+    "kind": "foso",
+    "at": "M10"
+   }
+  ],
+  "blocked": [
+   "M2",
+   "N2",
+   "Q11",
+   "Q9",
+   "A1",
+   "Z1",
+   "Z19",
+   "A19"
+  ],
+  "double_blocked": [
+   {
+    "at": "M18",
+    "w": 2,
+    "h": 1
+   }
+  ],
+  "monsters": [
+   {
+    "kind": "esqueleto",
+    "at": "K8"
+   },
+   {
+    "kind": "guardia_del_mal",
+    "at": "N8"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "K9"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "L9"
+   },
+   {
+    "kind": "momia",
+    "at": "P9"
+   },
+   {
+    "kind": "zombi",
+    "at": "G11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "K11"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "L11"
+   },
+   {
+    "kind": "momia",
+    "at": "P11"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "R11"
+   },
+   {
+    "kind": "guerrero_terror",
+    "at": "T11"
+   },
+   {
+    "kind": "momia",
+    "at": "B12"
+   },
+   {
+    "kind": "zombi",
+    "at": "G12"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "K12"
+   },
+   {
+    "kind": "guardia_del_mal",
+    "at": "N12"
+   },
+   {
+    "kind": "momia",
+    "at": "D13"
+   },
+   {
+    "kind": "zombi",
+    "at": "F13"
+   },
+   {
+    "kind": "zombi",
+    "at": "G13"
+   },
+   {
+    "kind": "momia",
+    "at": "R13"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "O14"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q14"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q15"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "Q16"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "O17"
+   },
+   {
+    "kind": "esqueleto",
+    "at": "P17"
+   },
+   {
+    "kind": "senor_de_los_brujos_retorno",
+    "at": "N10"
+   }
+  ],
+  "markers": [
+   {
+    "letter": "A",
+    "at": "B1"
+   },
+   {
+    "letter": "A",
+    "at": "Y1"
+   },
+   {
+    "letter": "C",
+    "at": "N10"
+   },
+   {
+    "letter": "B",
+    "at": "T13"
+   },
+   {
+    "letter": "A",
+    "at": "Z18"
+   },
+   {
+    "letter": "A",
+    "at": "B19"
+   }
+  ],
+  "texts": []
+ },
+ "plan": {
+  "objetivo": {
+   "tipo": "matar_jefe",
+   "descripcion": "Abrir paso hasta el Salón del Trono y destruir de una vez por todas al Señor de los Brujos.",
+   "donde": "N10"
+  },
+  "inicio": {
+   "modo": "escalera",
+   "at": "B2"
+  },
+  "zonas": [
+   {
+    "letra": "A",
+    "at": "B1",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las cuatro figuras de orco en las esquinas son estatuas mágicas inamovibles e indestructibles que bloquean del todo los pasillos. "
+    }
+   },
+   {
+    "letra": "A",
+    "at": "Y1",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las cuatro figuras de orco en las esquinas son estatuas mágicas inamovibles e indestructibles que bloquean del todo los pasillos. "
+    }
+   },
+   {
+    "letra": "C",
+    "at": "N10",
+    "clase": "nota",
+    "contenido": {
+     "nota": "En el Salón del Trono aguarda el Señor de los Brujos (movimiento 10, ataque 5, defensa 6, cuerpo 4, mente 5) escoltado por dos campeones de la Guardia del Mal. "
+    },
+    "sala": "S11"
+   },
+   {
+    "letra": "B",
+    "at": "T13",
+    "clase": "nota",
+    "contenido": {
+     "nota": "El primer héroe que registre esta sala halla dos Pociones Curativas en el cofre, cada una capaz de restablecer hasta 4 puntos corporales."
+    },
+    "sala": "S15"
+   },
+   {
+    "letra": "A",
+    "at": "Z18",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las cuatro figuras de orco en las esquinas son estatuas mágicas inamovibles e indestructibles que bloquean del todo los pasillos. "
+    }
+   },
+   {
+    "letra": "A",
+    "at": "B19",
+    "clase": "nota",
+    "contenido": {
+     "nota": "Las cuatro figuras de orco en las esquinas son estatuas mágicas inamovibles e indestructibles que bloquean del todo los pasillos. "
+    }
+   }
+  ],
+  "enemigos": [
+   {
+    "id": "esqueleto",
+    "cantidad": 12
+   },
+   {
+    "id": "guardia_del_mal",
+    "cantidad": 2
+   },
+   {
+    "id": "guerrero_terror",
+    "cantidad": 2
+   },
+   {
+    "id": "momia",
+    "cantidad": 5
+   },
+   {
+    "id": "senor_de_los_brujos_retorno",
+    "cantidad": 1
+   },
+   {
+    "id": "zombi",
+    "cantidad": 4
+   }
+  ],
+  "recompensa": {
+   "oro": 0,
+   "objetos": [],
+   "arrastra": []
+  },
+  "mecanicas_tags": [
+   "jefe_final",
+   "jefe_vulnerable_solo_a_objeto"
+  ],
+  "momentos": [
+   {
+    "id": "m10_estatuas_orco",
+    "cuando": {
+     "tipo": "descubrir",
+     "casillas": [
+      "B1",
+      "Y1",
+      "Z18",
+      "B19"
+     ]
+    },
+    "repite": false,
+    "titulo": "Estatuas mágicas en el paso",
+    "texto": "Una mole de piedra con forma de orco sella por completo la esquina del corredor. Un zumbido arcano vibra en su superficie: golpearla quebraría cualquier acero corriente.",
+    "mesa": "Las cuatro estatuas bloquean por completo el paso y son indestructibles; si alguien intenta atacarlas en mesa con otra arma que no sea el Filo del Espíritu, esa arma se rompe.",
+    "imagen": "escena.retorno.m10",
+    "efectos": []
+   },
+   {
+    "id": "m10_cofre_pociones",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "S14",
+      "T14",
+      "U14",
+      "S15",
+      "T15",
+      "U15",
+      "S16",
+      "T16",
+      "U16",
+      "S17",
+      "T17",
+      "U17",
+      "S18",
+      "T18",
+      "U18"
+     ]
+    },
+    "repite": false,
+    "titulo": "Elixires para el duelo final",
+    "texto": "Al abrir el arcón halláis dos frascos carmesí con Pociones Curativas capaces de restaurar hasta 4 puntos corporales cada una.",
+    "mesa": null,
+    "imagen": "escena.retorno.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "pocion_curativa",
+       "pocion_curativa"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "m10_salon_trono",
+    "cuando": {
+     "tipo": "puerta",
+     "puerta": {
+      "at": "Q10",
+      "borde": "W"
+     }
+    },
+    "repite": false,
+    "titulo": "El Salón del Trono",
+    "texto": "Las hojas del salón central se abren ante una sala colosal de piedra negra. Junto a dos campeones de la Guardia del Mal, el Señor de los Brujos se yergue con llamas oscuras en las manos.",
+    "mesa": "Solo pueden herirlo la Daga Mágica Arrojadiza, Bola de Fuego, Fuego de la Ira o el Filo del Espíritu. Domina Dominación, Miedo, Tempestad, Rayo Mortífero, Tormenta de Fuego e Invocar Muertos Vivientes.",
+    "imagen": "escena.retorno.senor_de_los_brujos",
+    "efectos": []
+   },
+   {
+    "id": "m10_oro_trono",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "K8",
+      "L8",
+      "M8",
+      "N8",
+      "O8",
+      "P8",
+      "K9",
+      "L9",
+      "M9",
+      "N9",
+      "O9",
+      "P9",
+      "K10",
+      "L10",
+      "M10",
+      "N10",
+      "O10",
+      "P10",
+      "K11",
+      "L11",
+      "M11",
+      "N11",
+      "O11",
+      "P11",
+      "K12",
+      "L12",
+      "M12",
+      "N12",
+      "O12",
+      "P12"
+     ]
+    },
+    "repite": false,
+    "titulo": "El escondite bajo el trono",
+    "texto": "Al tantear la base tallada del trono se desliza un resorte oculto que descubre 500 monedas de oro.",
+    "mesa": null,
+    "imagen": "escena.retorno.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 500,
+      "repartir": false,
+      "objetos": []
+     }
+    ]
+   },
+   {
+    "id": "m10_fin_senor_brujos",
+    "cuando": {
+     "tipo": "derrotar",
+     "en": "N10"
+    },
+    "repite": false,
+    "titulo": "¡El Señor de los Brujos cae!",
+    "texto": "Un destello cegador envuelve al nigromante mientras su corona oscura se parte en dos y su figura se deshace en polvo. ¡Habéis vencido!",
+    "mesa": null,
+    "imagen": "escena.general.victoria",
+    "efectos": []
+   }
+  ],
+  "imagenes": {
+   "entrada": "escena.retorno.m10",
+   "jefe": "escena.retorno.senor_de_los_brujos",
+   "victoria": null,
+   "derrota": null
+  },
+  "fin_al_cumplir": true,
+  "jefe": {
+   "id": "senor_de_los_brujos_retorno",
+   "figura": "senor_de_los_brujos_retorno",
+   "at": "N10",
+   "stats_origen": "figura_base",
+   "stats": {
+    "movimiento": 10,
+    "ataque": 5,
+    "defensa": 6,
+    "cuerpo": 4,
+    "mente": 5,
+    "verificado": true,
+    "fuente": "El Retorno del Señor de los Brujos, libro 06.1 (PDF con texto del proyecto), Misión 10 «La Corte del Señor de los Brujos», p. 14, nota C; cifras leídas de la tabla del PDF por posición de columna y comprobadas con el texto"
+   }
+  },
+  "monstruo_errante": {
+   "id": "momia"
+  }
+ },
+ "texto": {
+  "historia": "En la cámara más profunda de Kalos, el Señor de los Brujos se prepara para la batalla definitiva rodeado por sus escoltas de la Guardia del Mal y protegiendo los corredores con estatuas hechizadas.",
+  "pergamino": "Nuestro archienemigo ha seguido cada uno de vuestros pasos y, tras ver caer sus defensas una tras otra, se ha atrincherado en su Salón del Trono. Allí debéis darle caza sin darle tregua: esta vez no puede volver a escapar.",
+  "notas": {
+   "A": "Las cuatro figuras de orco en las esquinas son estatuas mágicas inamovibles e indestructibles que bloquean del todo los pasillos. Cualquier arma que las golpee —salvo el Filo del Espíritu— se hace pedazos y se pierde.",
+   "B": "El primer héroe que registre esta sala halla dos Pociones Curativas en el cofre, cada una capaz de restablecer hasta 4 puntos corporales.",
+   "C": "En el Salón del Trono aguarda el Señor de los Brujos (movimiento 10, ataque 5, defensa 6, cuerpo 4, mente 5) escoltado por dos campeones de la Guardia del Mal. Solo recibe daño mediante la Daga Mágica Arrojadiza, Bola de Fuego, Fuego de la Ira o el Filo del Espíritu. Domina Dominación, Miedo, Tempestad, Rayo Mortífero, Tormenta de Fuego e Invocar Muertos Vivientes. Un compartimento secreto bajo el trono oculta 500 monedas de oro."
+  },
+  "reglas_especiales": "Las cuatro estatuas mágicas de orco bloquean los extremos del corredor exterior. El Señor de los Brujos solo es vulnerable al Filo del Espíritu, las Dagas Mágicas Arrojadizas y los hechizos Bola de Fuego y Fuego de la Ira.",
+  "cierre": "Cuando el último golpe consagrado alcanza al Señor de los Brujos, su cuerpo se deshace en ceniza oscura y el Salón del Trono tiembla. El Estandarte Negro cae desgarrado: el Reino está a salvo."
+ },
+ "avisos": [
+  "Las cuatro estatuas de orco mágicas (A1, Z1, Z19, A19) se sustituyen por casillas bloqueadas para impedir su movimiento y paso; la rotura de armas al golpearlas (salvo el Filo del Espíritu) se aplica en mesa.",
+  "La vulnerabilidad exclusiva del Señor de los Brujos (Filo del Espíritu, Bola de Fuego, Fuego de la Ira o Daga Mágica Arrojadiza) y sus seis hechizos de Terror se controlan en mesa.",
+  "miniaturas pendientes (sin fichero): senor_de_los_brujos, senor_de_los_brujos_retorno"
+ ],
+ "procedencia": {
+  "generado": "2026-11-27",
+  "motor": 1
+ },
+ "adaptacion": {
+  "historia_id": "retorno_m10_la_corte_del_senor_de_los_brujos",
+  "resumen": "Duelo definitivo en el Salón del Trono de Kalos contra el Señor de los Brujos y su Guardia del Mal, entre pasillos sellados por estatuas encantadas.",
+  "fuente": {
+   "pdf": "06.1 - El Retorno del Señor de los Brujos.pdf",
+   "paginas": "14"
+  }
+ }
+}

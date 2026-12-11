@@ -211,6 +211,14 @@ export function frase(evento, resolverNombre) {
   if (tipo === 'prueba_de_puerta') return evento?.resultado ? `${nombre} fuerza la puerta atrancada y la abre` : `${nombre} no consigue mover la puerta atrancada`;
   if (tipo === 'heroe_sale') return `${nombre} sale de la partida ${evento?.cobra ? 'y cobra su parte' : 'sin recompensa'}`;
   if (tipo === 'mision_terminada' && evento?.motivo === 'todos_salieron') return 'Todos los héroes han salido de la partida';
+  // 10/12/2026: una búsqueda sin hallazgos lo dice claro y explica el alcance (sala entera o tramo de pasillo visto).
+  if (tipo === 'busqueda_realizada' && Array.isArray(evento?.hallazgos) && evento.hallazgos.length === 0
+    && (evento.que === 'puertas_secretas' || evento.que === 'trampas')) {
+    const que = evento.que === 'trampas' ? 'trampas' : 'puertas secretas';
+    return evento.zona
+      ? `${nombre} busca ${que} por toda la sala y no encuentra ninguna.`
+      : `${nombre} busca ${que} en el tramo de pasillo que ve desde su casilla y no encuentra ninguna.`;
+  }
   const plantillaRaw = FRASES.eventos?.[tipo];
   if (!plantillaRaw) {
     return tipo ? `Ha ocurrido: ${String(tipo).replace(/_/g, ' ')}.` : 'Ha ocurrido algo.';

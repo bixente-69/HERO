@@ -1,0 +1,308 @@
+{
+  "formato": "deshero_libro_original_mision",
+  "version": 1,
+  "orden": 2,
+  "ficha": "retorno_02",
+  "historia_id": "retorno_m02_los_salones_gelidos",
+  "titulo": "Los Salones Gélidos",
+  "lugar": "Los Salones Gélidos",
+  "rol": "desarrollo",
+  "tipo_objetivo": "huir",
+  "objetivo": {
+    "descripcion": "Sortear la sala giratoria y abrirse paso entre los Jinetes Espectrales hasta alcanzar la escalera de caracol.",
+    "donde": "L8"
+  },
+  "jefe": null,
+  "pnj": [],
+  "inicio": {
+    "modo": "entrada",
+    "at": "A12",
+    "borde": "W"
+  },
+  "salida": null,
+  "sin_muros": [
+    "F11:I14"
+  ],
+  "transporte": null,
+  "cambios_mapa": [],
+  "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+  },
+  "monstruo_errante": "zombi",
+  "dificultad": "dificil",
+  "imagenes": {
+    "entrada": "escena.retorno.m02",
+    "jefe": null,
+    "victoria": null,
+    "derrota": null
+  },
+  "texto": {
+    "historia": "La escarcha cubre los muros de este nivel helado donde reposan los restos de la caballería espectral que antaño sirvió al Señor de los Brujos. Un ingenio mecánico oculto bajo el suelo altera la orientación de quienes intentan cruzar sus cámaras.",
+    "pergamino": "Estas galerías congeladas acogen el reposo de los Jinetes Espectrales, antiguos campeones de caballería del Señor de los Brujos que sueñan con marchar de nuevo bajo el Estandarte Negro. Localizad los peldaños en espiral que os pondrán fuera de peligro y permitirán seguir descendiendo.",
+    "notas": {
+      "1": "Acceso occidental de la Sala Giratoria: los héroes abandonan la cámara por aquí al sacar 1 o 2 en el dado rojo.",
+      "2": "Acceso septentrional de la Sala Giratoria: los héroes abandonan la cámara por aquí al sacar 3 en el dado rojo.",
+      "3": "Acceso meridional de la Sala Giratoria: los héroes abandonan la cámara por aquí al sacar 4 o 5 en el dado rojo.",
+      "4": "Acceso oriental de la Sala Giratoria: los héroes abandonan la cámara por aquí al sacar 6 en el dado rojo.",
+      "A": "Al abrir cualquiera de los cuatro accesos numerados se activa la Sala Giratoria. Quien salga arroja un dado rojo: con 1 o 2 abandona por el acceso 1; con 3 por el 2; con 4 o 5 por el 3; y con 6 por el 4.",
+      "B": "El primer héroe que registre esta cámara halla un frasco de Agua Bendita oculto tras un tomo voluminoso en el armario, capaz de destruir al instante a un esqueleto, zombi o momia común.",
+      "C": "El cofre encierra 300 monedas de oro y una trampa de aguja envenenada que inflige 3 puntos corporales si no se desactiva antes.",
+      "D": "Si el grupo decide abrir el sepulcro durante la búsqueda, brota una bruma espumosa inofensiva salvo para el Azote de Orcos o la Armadura de Borin, que quedan reducidos a polvo tanto para quienes estén dentro como para quienes entren después.",
+      "E": "Los cuatro esqueletos de las cámaras orientales son Jinetes Espectrales, dotados de movimiento 8, ataque 4, defensa 4, cuerpo 3 y mente 3."
+    },
+    "reglas_especiales": "La Sala Giratoria traslada al héroe al azar entre sus cuatro accesos mediante un dado rojo. La tumba de la sala norte desintegra el Azote de Orcos y la Armadura de Borin si se abre.",
+    "cierre": "Tras escapar del giro desorientador de la cámara y sobrevivir a la caballería espectral, el grupo alcanza la escalera de caracol y desciende hacia los pasajes consagrados."
+  },
+  "resumen": "Travesía por cámaras heladas custodiadas por Jinetes Espectrales, con una sala giratoria que desvía el rumbo al azar y una tumba maldita que destruye reliquias antiguas.",
+  "momentos": [
+    {
+      "id": "m02_sala_giratoria",
+      "cuando": {
+        "tipo": "puerta",
+        "cualquiera_de": [
+          {
+            "at": "F12",
+            "borde": "W"
+          },
+          {
+            "at": "H11",
+            "borde": "N"
+          },
+          {
+            "at": "J13",
+            "borde": "W"
+          }
+        ]
+      },
+      "repite": true,
+      "titulo": "La Sala Giratoria",
+      "texto": "Un engranaje helado cruje bajo vuestras botas y toda la cámara rota con un estruendo sordo, cambiando de sitio los umbrales de salida.",
+      "mesa": null,
+      "imagen": "escena.retorno.m02",
+      "efectos": [
+        {
+          "tipo": "azar",
+          "dados_rojos": 1,
+          "tabla": [
+            {
+              "de": 1,
+              "a": 2,
+              "texto": "El suelo se detiene frente al umbral 1, devolviéndoos al vestíbulo oeste.",
+              "efectos": [
+                {
+                  "tipo": "teletransporte",
+                  "a": "E12"
+                }
+              ]
+            },
+            {
+              "de": 3,
+              "a": 3,
+              "texto": "Un cuarto de vuelta os expulsa por la puerta 2 hacia el pasaje norte.",
+              "efectos": [
+                {
+                  "tipo": "teletransporte",
+                  "a": "H10"
+                }
+              ]
+            },
+            {
+              "de": 4,
+              "a": 5,
+              "texto": "La cámara da media vuelta y os arroja por la puerta 3 hacia la cripta sur.",
+              "efectos": [
+                {
+                  "tipo": "teletransporte",
+                  "a": "G15"
+                }
+              ]
+            },
+            {
+              "de": 6,
+              "a": 6,
+              "texto": "El mecanismo encaja hacia el este y os abre paso por la puerta 4.",
+              "efectos": [
+                {
+                  "tipo": "teletransporte",
+                  "a": "J13"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tipo": "cerrar_puerta",
+          "puertas": [
+            {
+              "at": "F12",
+              "borde": "W"
+            },
+            {
+              "at": "H11",
+              "borde": "N"
+            },
+            {
+              "at": "J13",
+              "borde": "W"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02_tumba_niebla",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "F4",
+          "G4",
+          "H4",
+          "I4",
+          "F5",
+          "G5",
+          "H5",
+          "I5",
+          "F6",
+          "I6",
+          "F7",
+          "I7",
+          "F8",
+          "I8",
+          "F9",
+          "G9",
+          "H9",
+          "I9"
+        ]
+      },
+      "repite": false,
+      "titulo": "La tumba del guerrero",
+      "texto": "Ante vosotros yace un sarcófago sellado por escarcha antigua. Si alzáis la pesada losa, una niebla espumosa inunda la estancia sin dejar tesoro alguno.",
+      "mesa": "Si decidís abrir la tumba, la niebla espumosa convierte en polvo el Azote de Orcos y la Armadura de Borin de cualquier héroe presente o que entre después.",
+      "imagen": "escena.retorno.trampa",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m02_agua_bendita",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "F15",
+          "G15",
+          "H15",
+          "I15",
+          "F16",
+          "G16",
+          "H16",
+          "I16",
+          "F17",
+          "G17",
+          "H17",
+          "I17",
+          "I18"
+        ]
+      },
+      "repite": false,
+      "titulo": "Tras los libros del armario",
+      "texto": "Detrás de un voluminoso grimorio polvoriento brilla un frasco sellado con Agua Bendita, capaz de fulminar de un solo golpe a un muerto viviente común.",
+      "mesa": null,
+      "imagen": "escena.retorno.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "agua_bendita"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02_cofre_aguja",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "G19",
+          "H19"
+        ]
+      },
+      "repite": false,
+      "titulo": "¡Aguja envenenada en el cofre!",
+      "texto": "Al abrir el arcón del pasillo sur reunís 300 monedas de oro, pero un resorte oculto dispara una aguja ponzoñosa que solo la pericia de Kehli logra evitar.",
+      "mesa": null,
+      "imagen": "escena.retorno.trampa",
+      "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 3,
+          "cifra": "cuerpo",
+          "a": "heroe",
+          "excepto": [
+            "kehli"
+          ]
+        },
+        {
+          "tipo": "tesoro",
+          "oro": 300,
+          "repartir": false,
+          "objetos": []
+        }
+      ]
+    },
+    {
+      "id": "m02_jinetes_espectrales",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "V3",
+          "V7",
+          "V12",
+          "V16"
+        ]
+      },
+      "repite": false,
+      "titulo": "Los Jinetes Espectrales",
+      "texto": "De las criptas orientales emergen guerreros esqueléticos envueltos en escarcha azul. Su porte marcial y velocidad heladora delatan a la antigua caballería del Terror.",
+      "mesa": null,
+      "imagen": "escena.retorno.jinetes",
+      "efectos": []
+    },
+    {
+      "id": "m02_escalera",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "L8",
+          "M8",
+          "L9",
+          "M9"
+        ]
+      },
+      "repite": false,
+      "titulo": "La escalera hacia lo hondo",
+      "texto": "Entre columnas cubiertas de hielo distinguís por fin los peldaños descendentes de la escalera de caracol.",
+      "mesa": null,
+      "imagen": "escena.retorno.mazmorra",
+      "efectos": []
+    }
+  ],
+  "pendientes": [
+    "La puerta 3 de la Sala Giratoria (G15/N) no separa muro en el tablero base, por lo que el giro por dado actúa al abrir las puertas 1, 2 o 4 (F12, H11, J13) y se eliminan los muros interiores de F11:I14 para poder transitar por la ficha completa.",
+    "La decisión voluntaria de abrir la tumba de la nota D y la destrucción del Azote de Orcos o la Armadura de Borin se aplican en la mesa.",
+    "El cofre de la nota C se ubica en el pasadizo sur (G19:H19), donde no cabe acción de buscar tesoro, por lo que se resuelve al llegar (salvo Kehli, que desactiva la aguja).",
+    "Las cuatro cámaras orientales de los Jinetes Espectrales no presentan puertas detectadas en la ficha del mapa."
+  ],
+  "fuente": {
+    "pdf": "06.1 - El Retorno del Señor de los Brujos.pdf",
+    "paginas": "6"
+  }
+}
