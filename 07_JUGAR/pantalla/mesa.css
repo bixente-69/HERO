@@ -244,8 +244,8 @@
   flex: 0 0 auto;
   width: 26px;
   min-width: 26px;
-  height: 32px;
-  min-height: 32px;
+  height: 44px;
+  min-height: 44px;
   margin: 0;
   padding: 0;
   border: 1px solid var(--j-borde, #d1d5db);
@@ -274,7 +274,7 @@
 [data-jugar="raiz"] .vj-pestana {
   flex: 1 1 0;
   min-width: 0;
-  min-height: 32px;
+  min-height: 44px;
   padding: 2px 3px;
   border: 1px solid var(--j-borde, #d1d5db);
   border-radius: 9px;
@@ -303,9 +303,9 @@
 
 [data-jugar="raiz"] .vj-centrar {
   flex: 0 0 auto;
-  min-width: 30px;
-  height: 32px;
-  min-height: 32px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
   padding: 0;
   border: 1px solid var(--j-borde, #d1d5db);
   border-radius: 9px;
@@ -347,10 +347,10 @@
   right: 0;
   bottom: 0;
   z-index: 3;
-  width: 22px;
-  height: 22px;
-  min-width: 0;
-  min-height: 0;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   margin: 0;
   padding: 0;
   border: 0;

@@ -1,0 +1,185 @@
+{
+ "formato": "deshero_campana_app",
+ "version": 1,
+ "id": "retorno",
+ "titulo": "El Retorno del Señor de los Brujos",
+ "grupo": "oficial",
+ "descripcion": "Tras su aparente caída en Barak Tor, el Señor de los Brujos logró escapar gracias a conjuros prohibidos y se oculta ahora bajo las ruinas de Kalos.",
+ "relato": "Tras su aparente caída en Barak Tor, el Señor de los Brujos logró escapar gracias a conjuros prohibidos y se oculta ahora bajo las ruinas de Kalos. Mentor os convoca ante un viejo mapa de las Llanuras de la Muerte: el nigromante levanta el Estandarte Negro para reunir una hueste interminable de muertos vivientes con la que arrasar el Reino. Brynn, Galaden, Kehli y Syrus debéis internaros en su bastión subterráneo, sortear trampas antiguas, burlar a sus lugartenientes y acabar con él para siempre.",
+ "epilogo": "Con el Señor de los Brujos reducido a cenizas en su Salón del Trono, la amenaza del Estandarte Negro se desvanece al fin. Al amanecer, el Rey recibe a Brynn, Galaden, Kehli y Syrus en el Gran Palacio de Kalos entre estandartes dorados y vítores de la corte. Habéis salvado el Reino, aunque algunos lugartenientes lograron escapar llevándose grimorios oscuros que podrían despertar nuevos peligros en el futuro.",
+ "villano": "senor_de_los_brujos_retorno",
+ "heroes_sugeridos": [
+  "brynn",
+  "galaden",
+  "kehli",
+  "syrus"
+ ],
+ "dificultad": "dificil",
+ "imagenes": {
+  "portada": "escena.retorno.portada",
+  "prologo": "escena.retorno.consejo",
+  "epilogo": "escena.retorno.epilogo"
+ },
+ "misiones": [
+  {
+   "orden": 1,
+   "paquete": "mision_01.json",
+   "paquete_id": "retorno_mision_01",
+   "titulo": "La Puerta Fatídica",
+   "rol": "introduccion",
+   "tipo": "huir",
+   "lugar": "Ruinas de Kalos — Túneles exteriores",
+   "resumen": "Los cuatro compañeros cruzan las áridas Llanuras de la Muerte hasta dar con las ruinas hundidas de Kalos.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 2,
+   "paquete": "mision_02.json",
+   "paquete_id": "retorno_mision_02",
+   "titulo": "Los Salones Gélidos",
+   "rol": "desarrollo",
+   "tipo": "huir",
+   "lugar": "Los Salones Gélidos",
+   "resumen": "La escarcha cubre los muros de este nivel helado donde reposan los restos de la caballería espectral que antaño sirvió al Señor de los Brujos.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 3,
+   "paquete": "mision_03.json",
+   "paquete_id": "retorno_mision_03",
+   "titulo": "Los Pasajes del Silencio",
+   "rol": "desarrollo",
+   "tipo": "huir",
+   "lugar": "Los Pasajes del Silencio",
+   "resumen": "Bajo el bastión enemigo perduran los corredores consagrados al antiguo Rey Agrain. Ningún ser vivo ha hollado estas losas en un milenio, pero una bruma antinatural patrulla el anillo exterior.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 4,
+   "paquete": "mision_04.json",
+   "paquete_id": "retorno_mision_04",
+   "titulo": "Los Salones de la Visión",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Los Salones de la Visión",
+   "resumen": "El justo Rey Agrain estudió artes arcanas antes de la llegada del Terror y alzó un dédalo de cámaras encantadas para proteger su taller privado.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 800,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 5,
+   "paquete": "mision_05.json",
+   "paquete_id": "retorno_mision_05",
+   "titulo": "La Puerta de Bellthor",
+   "rol": "desarrollo",
+   "tipo": "matar_jefe",
+   "lugar": "Cavernas de Bellthor",
+   "resumen": "Más allá de los salones del antiguo rey se abren las cavernas profundas donde el Señor de los Brujos ha forjado su verdadero bastión.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 6,
+   "paquete": "mision_06.json",
+   "paquete_id": "retorno_mision_06",
+   "titulo": "Los Panteones",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Los Panteones",
+   "resumen": "Despojados de sus monedas y separados por los carceleros del nigromante, Kehli y Syrus recobran el sentido entre muros húmedos gracias a la telepatía de Mentor.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 7,
+   "paquete": "mision_07.json",
+   "paquete_id": "retorno_mision_07",
+   "titulo": "La Legión Olvidada",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Cuarteles de la Legión Olvidada",
+   "resumen": "Recién fugados de las mazmorras, los cuatro héroes suben hacia el sector resguardado por la guardia más temida del nigromante.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 8,
+   "paquete": "mision_08.json",
+   "paquete_id": "retorno_mision_08",
+   "titulo": "Las Cuevas Prohibidas",
+   "rol": "desarrollo",
+   "tipo": "hallazgo",
+   "lugar": "Las Cuevas Prohibidas",
+   "resumen": "Bajo los cuarteles helados se abre una red de cavidades naturales inestables, infestadas de siervos cadavéricos que brotan de las grietas sin tregua. El techo amenaza con desplomarse a cada paso.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 9,
+   "paquete": "mision_09.json",
+   "paquete_id": "retorno_mision_09",
+   "titulo": "La Última Puerta",
+   "rol": "climax",
+   "tipo": "huir",
+   "lugar": "La Última Puerta — Aposentos de Kessandria",
+   "resumen": "Solo queda un umbral antes del Salón del Trono. Aquí monta guardia la flor y nata de las legiones oscuras: la Guardia del Mal, comandada por la despiadada Reina Bruja Kessandria.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  },
+  {
+   "orden": 10,
+   "paquete": "mision_10.json",
+   "paquete_id": "retorno_mision_10",
+   "titulo": "La Corte del Señor de los Brujos",
+   "rol": "climax",
+   "tipo": "matar_jefe",
+   "lugar": "Salón del Trono de Kalos",
+   "resumen": "En la cámara más profunda de Kalos, el Señor de los Brujos se prepara para la batalla definitiva rodeado por sus escoltas de la Guardia del Mal y protegiendo los corredores con estatuas hechizadas.",
+   "arrastra_de": [],
+   "recompensa": {
+    "oro": 0,
+    "objetos": [],
+    "arrastra": []
+   }
+  }
+ ]
+}

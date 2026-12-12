@@ -179,6 +179,11 @@
     "at": "U7",
     "edge": "E",
     "type": "open"
+   },
+   {
+    "at": "R9",
+    "edge": "W",
+    "type": "secret"
    }
   ],
   "stairs": null,

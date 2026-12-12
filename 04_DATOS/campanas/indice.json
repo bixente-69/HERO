@@ -69,6 +69,24 @@
    }
   },
   {
+   "id": "retorno",
+   "titulo": "El Retorno del Señor de los Brujos",
+   "grupo": "oficial",
+   "descripcion": "Tras su aparente caída en Barak Tor, el Señor de los Brujos logró escapar gracias a conjuros prohibidos y se oculta ahora bajo las ruinas de Kalos.",
+   "misiones": 10,
+   "heroes_sugeridos": [
+    "brynn",
+    "galaden",
+    "kehli",
+    "syrus"
+   ],
+   "dificultad": "dificil",
+   "ruta": "retorno",
+   "imagenes": {
+    "portada": "escena.retorno.portada"
+   }
+  },
+  {
    "id": "luna",
    "titulo": "La Luna del Terror",
    "grupo": "oficial",
