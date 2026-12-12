@@ -17,7 +17,7 @@ import {
   gastarMovimiento,
   tirarOPedir,
 } from '../nucleo/turno.js';
-import { casillasAlcanzables, evaluarRuta, tramosDeSalto } from '../geometria/movimiento.js';
+import { casillasAlcanzables, evaluarRuta, tramosDeSalto, trampaALaVista, trampaSaltable } from '../geometria/movimiento.js';
 import { elementoPorRef } from '../nucleo/estado.js';
 import {
   caducar,
@@ -363,7 +363,12 @@ export function aplicar(ctx, accion) {
   if (!evaluacion.ok) ctx.rechazar(evaluacion.motivo, evaluacion.detalle);
 
   const indiceTrampa = primeraTrampaActiva(ctx.estado, figura, accion.ruta);
-  if (indiceTrampa >= 0 && indiceTrampa < accion.ruta.length - 1) {
+  // 12/12/2026 (Melar): una trampa a la vista que se salta NO es una parada; si un compañero está encima, se pasa por encima.
+  const trampaEnIndice = indiceTrampa >= 0
+    ? (ctx.estado.tablero.trampas ?? []).find((t) => t?.pos === accion.ruta[indiceTrampa] && t.desactivada !== true)
+    : null;
+  const seSalta = esHeroeOAliado(figura) && trampaALaVista(trampaEnIndice) && trampaSaltable(ctx.estado, trampaEnIndice);
+  if (indiceTrampa >= 0 && indiceTrampa < accion.ruta.length - 1 && !seSalta) {
     const prefijo = evaluarRutaConCarga(
       ctx.estado,
       figura.id,
