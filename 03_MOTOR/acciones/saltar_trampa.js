@@ -13,7 +13,7 @@ import {
   gastarMovimiento,
   tirarOPedir,
 } from '../nucleo/turno.js';
-import { destinosSalto } from '../geometria/movimiento.js';
+import { destinosSalto, PASA_SALTO, todosLosDadosPasan } from '../geometria/movimiento.js';
 import { gastarGuardados } from '../nucleo/estados.js';
 import { resolverSaltoEnRuta } from './mover.js';
 
@@ -47,9 +47,7 @@ function comprobarSaltable(ctx, trampa) {
 export function resolverSalto(ctx, figura, contexto, dados) {
   const trampa = elementoPorRef(ctx.estado.tablero.trampas, contexto.trampa);
   if (!trampa) ctx.rechazar('no_encontrado');
-  const fallo = (dados ?? []).some(
-    (dado) => dado?.dado === 'combate' && dado.resultado === 'calavera'
-  );
+  const fallo = !todosLosDadosPasan(dados, PASA_SALTO);
   gastarMovimiento(ctx, COSTE_SALTO);
   figura.en_foso = false;
   if (fallo) figura.pos = trampa.pos;
@@ -61,6 +59,7 @@ export function resolverSalto(ctx, figura, contexto, dados) {
     exito: !fallo,
     destino: contexto.destino,
     casillas_gastadas: COSTE_SALTO,
+    pasa_con: PASA_SALTO,
   });
 
   if (esHeroeOAliado(figura)) {
@@ -97,7 +96,7 @@ export function aplicar(ctx, accion) {
   const resultado = tirarOPedir(ctx, {
     actor: figura.id,
     para: 'salto',
-    dados: { combate: 1 },
+    dados: { movimiento: 1 },
     aportadas: accion.tiradas,
     contexto,
   });

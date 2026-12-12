@@ -105,7 +105,9 @@ export function dibujarZonaDados(doc, {
   }
 
   // Suma de dados de movimiento cuando están todos los dados de movimiento seleccionados
-  if (indicesDadosMovimiento.length > 0 && Array.isArray(tiradaRecordada)) {
+  // 12/12/2026: en saltos y desactivaciones los dados de 6 caras no se suman (cuenta cada dado: 3 o más).
+  const sinSuma = sit?.pendiente?.para === 'salto' || sit?.pendiente?.para === 'desactivacion';
+  if (!sinSuma && indicesDadosMovimiento.length > 0 && Array.isArray(tiradaRecordada)) {
     let todosMovPuestos = true;
     let sumaMov = 0;
     for (const idxMov of indicesDadosMovimiento) {

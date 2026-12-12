@@ -17,7 +17,7 @@ import {
   gastarMovimiento,
   tirarOPedir,
 } from '../nucleo/turno.js';
-import { casillasAlcanzables, evaluarRuta, tramosDeSalto, trampaALaVista, trampaSaltable } from '../geometria/movimiento.js';
+import { casillasAlcanzables, evaluarRuta, tramosDeSalto, trampaALaVista, trampaSaltable, PASA_SALTO, todosLosDadosPasan } from '../geometria/movimiento.js';
 import { elementoPorRef } from '../nucleo/estado.js';
 import {
   caducar,
@@ -182,7 +182,7 @@ function ejecutarConSalto(ctx, figura, ruta, tramo) {
   const resultado = tirarOPedir(ctx, {
     actor: figura.id,
     para: 'salto',
-    dados: { combate: tramo.dados },
+    dados: { movimiento: tramo.dados },
     contexto,
   });
   if (resultado) resolverSaltoEnRuta(ctx, figura, contexto, resultado.dados);
@@ -194,9 +194,7 @@ export function resolverSaltoEnRuta(ctx, figura, contexto, dados) {
   const ruta = Array.isArray(contexto.ruta) ? contexto.ruta : [];
   const primera = elementoPorRef(ctx.estado.tablero.trampas, trampas[0]);
   if (!primera || ruta.length <= n) ctx.rechazar('no_encontrado');
-  const fallo = (dados ?? []).some(
-    (dado) => dado?.dado === 'combate' && dado.resultado === 'calavera'
-  );
+  const fallo = !todosLosDadosPasan(dados, PASA_SALTO);
   ctx.emitir({
     tipo: 'salto_resuelto',
     actor: figura.id,
@@ -204,6 +202,7 @@ export function resolverSaltoEnRuta(ctx, figura, contexto, dados) {
     exito: !fallo,
     destino: ruta[n],
     casillas_gastadas: fallo ? 0 : n,
+    pasa_con: PASA_SALTO,
   });
 
   if (fallo) {

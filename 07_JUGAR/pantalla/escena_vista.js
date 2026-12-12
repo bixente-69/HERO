@@ -1236,11 +1236,11 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
   if (paso.tipo === 'prueba_trampa') {
     const regla = el(doc, 'div', 'escena-regla', { 'data-escena': 'regla' });
     if (paso.prueba === 'salto') {
-      regla.textContent = f(frases, 'regla_salto', 'Salto o esquive: 1 dado por trampa, 3 por dos seguidas, 7 por tres…; una sola calavera lo hace fallar.');
+      regla.textContent = f(frases, 'regla_salto', 'Salto o esquive: 1 dado de 6 caras por trampa, 3 por dos seguidas, 7 por tres…; hay que sacar 3 o más en todos.');
     } else if (paso.con === 'intuicion') {
-      regla.textContent = f(frases, 'regla_desactivar_intuicion', 'Por intuición (sin herramientas): 1 dado por trampa (3 por dos seguidas…); un escudo negro lo hace fallar.');
+      regla.textContent = f(frases, 'regla_desactivar_intuicion', 'Por intuición (sin herramientas): 1 dado de 6 caras por trampa (3 por dos seguidas…); solo falla si sale un 1.');
     } else {
-      regla.textContent = f(frases, 'regla_desactivar_herramientas', 'Con herramientas: 1 dado por trampa (3 por dos seguidas…); una calavera lo hace fallar.');
+      regla.textContent = f(frases, 'regla_desactivar_herramientas', 'Con herramientas: 1 dado de 6 caras por trampa (3 por dos seguidas…); hay que sacar 3 o más en todos.');
     }
     mesa.append(regla);
 
@@ -1250,15 +1250,20 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     } else {
       const nDados = numero(paso.dados_n, dados.length);
       tira.textContent = nDados > 1
-        ? f(frases, 'tira_trampa', 'Tira {n} dados de combate', { n: nDados })
-        : f(frases, 'tira_prueba_trampa_uno', 'Tira 1 dado de combate');
+        ? f(frases, 'tira_prueba_trampa', 'Tira {n} dados de 6 caras', { n: nDados })
+        : f(frases, 'tira_prueba_trampa_uno', 'Tira 1 dado de 6 caras');
     }
     mesa.append(tira);
 
     const zonaDados = el(doc, 'div', 'escena-dados', { 'data-escena': 'dados' });
+    const exitosValores = Array.isArray(paso.exitos_valores)
+      ? paso.exitos_valores
+      : [1, 2, 3, 4, 5, 6].filter((valor) => valor >= numero(paso.pasa_con, 3));
     for (const dInfo of dados) {
-      const dNodo = dado(doc, dInfo, opciones);
-      const esFalla = dInfo.resultado === paso.falla_con;
+      const valor = typeof dInfo === 'number' ? dInfo : numero(dInfo?.resultado ?? dInfo?.valor, 1);
+      const esExito = exitosValores.includes(valor);
+      const dNodo = dadoRojo(doc, valor, esExito, opciones);
+      const esFalla = !esExito;
       dNodo.setAttribute('data-falla', esFalla ? 'true' : 'false');
       if (anima && numero(tiempos.rodarMs) > 0) dNodo.classList.add('rodando');
       zonaDados.append(dNodo);
@@ -1624,8 +1629,9 @@ export const PASOS_EJEMPLO = Object.freeze({
     trampa: { id: 't1', ref: 'trampa_foso', nombre: 'Foso', pos: 'M11' },
     con: null,
     dados_n: 1,
-    dados: [{ dado: 'combate', resultado: 'escudo_blanco' }],
-    falla_con: 'calavera',
+    dados: [{ dado: 'movimiento', resultado: 3 }],
+    pasa_con: 3,
+    exitos_valores: [3, 4, 5, 6],
     exito: true,
     destino: 'M12',
     gastadas: 2,
@@ -1642,8 +1648,9 @@ export const PASOS_EJEMPLO = Object.freeze({
     trampa: { id: 't1', ref: 'trampa_foso', nombre: 'Foso', pos: 'M11' },
     con: null,
     dados_n: 1,
-    dados: [{ dado: 'combate', resultado: 'calavera' }],
-    falla_con: 'calavera',
+    dados: [{ dado: 'movimiento', resultado: 2 }],
+    pasa_con: 3,
+    exitos_valores: [3, 4, 5, 6],
     exito: false,
     destino: 'M12',
     gastadas: 2,
@@ -1660,8 +1667,9 @@ export const PASOS_EJEMPLO = Object.freeze({
     trampa: { id: 't1', ref: 'trampa_foso', nombre: 'Foso', pos: 'M11' },
     con: 'herramientas',
     dados_n: 1,
-    dados: [{ dado: 'combate', resultado: 'escudo_blanco' }],
-    falla_con: 'calavera',
+    dados: [{ dado: 'movimiento', resultado: 3 }],
+    pasa_con: 3,
+    exitos_valores: [3, 4, 5, 6],
     exito: true,
     destino: null,
     gastadas: null,
@@ -1678,8 +1686,9 @@ export const PASOS_EJEMPLO = Object.freeze({
     trampa: { id: 't1', ref: 'trampa_lanza', nombre: 'Trampa de lanza', pos: 'M11' },
     con: 'herramientas',
     dados_n: 1,
-    dados: [{ dado: 'combate', resultado: 'calavera' }],
-    falla_con: 'calavera',
+    dados: [{ dado: 'movimiento', resultado: 2 }],
+    pasa_con: 3,
+    exitos_valores: [3, 4, 5, 6],
     exito: false,
     destino: null,
     gastadas: null,

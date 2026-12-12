@@ -15,7 +15,13 @@ import {
   tirarOPedir,
 } from '../nucleo/turno.js';
 import { puedePasar } from '../geometria/geometria.js';
-import { dadosPorTrampas, trampaALaVista } from '../geometria/movimiento.js';
+import {
+  dadosPorTrampas,
+  trampaALaVista,
+  PASA_DESACTIVAR_HERRAMIENTAS,
+  PASA_DESACTIVAR_INTUICION,
+  todosLosDadosPasan,
+} from '../geometria/movimiento.js';
 import { vecina } from '../nucleo/coordenadas.js';
 
 export const tipo = 'desactivar_trampa';
@@ -93,20 +99,23 @@ function quitarTrampa(ctx, trampa) {
 /**
  * 11/12/2026 (reglas de Bixente): desactivar se hace PARADO DELANTE de la trampa (casilla contigua, o encima si ya estaba) y gasta
  * la acción. Si hay varias trampas a la vista seguidas en esa dirección, se desactivan todas a la vez con 2^n − 1 dados
- * (2 seguidas = 3 dados). Falla con UN dado malo (calavera con herramientas, escudo negro por intuición del Enano).
+ * (2 seguidas = 3 dados). Hay que pasar todos: 3 o más con herramientas, 2 o más por intuición del Enano.
  * Si falla NO hace daño ni dispara nada: se puede volver a intentar con otra acción.
  */
 export function resolverDesactivacion(ctx, figura, contexto, dados) {
   const trampa = elementoPorRef(ctx.estado.tablero.trampas, contexto.trampa);
   if (!trampa) ctx.rechazar('no_encontrado');
-  const malo = contexto.con === 'herramientas' ? 'calavera' : 'escudo_negro';
-  const exito = !(dados ?? []).some((dado) => dado?.dado === 'combate' && dado.resultado === malo);
+  const pasaCon = contexto.con === 'herramientas'
+    ? PASA_DESACTIVAR_HERRAMIENTAS
+    : PASA_DESACTIVAR_INTUICION;
+  const exito = todosLosDadosPasan(dados, pasaCon);
   ctx.emitir({
     tipo: 'desactivacion_resuelta',
     actor: figura.id,
     trampa: trampa.id,
     exito,
     con: contexto.con,
+    pasa_con: pasaCon,
   });
   if (!exito) return;
   const ids = Array.isArray(contexto.trampas) && contexto.trampas.length > 0 ? contexto.trampas : [trampa.id];
@@ -219,7 +228,7 @@ export function aplicar(ctx, accion) {
   const resultado = tirarOPedir(ctx, {
     actor: figura.id,
     para: 'desactivacion',
-    dados: { combate: dadosPorTrampas(tramo.length) },
+    dados: { movimiento: dadosPorTrampas(tramo.length) },
     aportadas: accion.tiradas,
     contexto,
   });

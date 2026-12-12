@@ -220,7 +220,8 @@ export function construirGuion(eventos, lector) {
         const nombreTrampa = (refTrampa && typeof lector.nombreTrampa === 'function' ? lector.nombreTrampa(refTrampa) : null) ?? refTrampa ?? 'Trampa';
 
         const dadosCopia = Array.isArray(ev.dados) ? ev.dados.map((d) => ({ ...d })) : [];
-        const fallaCon = (ev.para === 'desactivacion' && resuelto.con === 'intuicion') ? 'escudo_negro' : 'calavera';
+        const pasaCon = Number(resuelto.pasa_con)
+          || ((ev.para === 'desactivacion' && resuelto.con === 'intuicion') ? 2 : 3);
 
         poner(i, 0, {
           tipo: 'prueba_trampa',
@@ -236,7 +237,8 @@ export function construirGuion(eventos, lector) {
           con: ev.para === 'desactivacion' ? (resuelto.con ?? null) : null,
           dados_n: dadosCopia.length,
           dados: dadosCopia,
-          falla_con: fallaCon,
+          pasa_con: pasaCon,
+          exitos_valores: [1, 2, 3, 4, 5, 6].filter((valor) => valor >= pasaCon),
           exito: Boolean(resuelto.exito),
           destino: ev.para === 'salto' ? (resuelto.destino ?? null) : null,
           gastadas: ev.para === 'salto' ? (resuelto.casillas_gastadas ?? null) : null,

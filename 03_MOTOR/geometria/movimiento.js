@@ -20,12 +20,22 @@ import { entradaCatalogo } from '../nucleo/estado.js';
 // ── Trampas a la vista (11/12/2026, reglas de Bixente) ───────────────────────────────────────────────────────────────
 // · El alcance de un héroe SIGUE más allá de las trampas a la vista que se pueden saltar o esquivar (foso, lanza, dardo…):
 //   cada casilla de trampa cuesta 1 como una normal. Al cruzarlas hay que tirar: 1 trampa = 1 dado, 2 seguidas = 1+2 = 3,
-//   3 seguidas = 1+2+4 = 7… (`dadosPorTrampas`). Una sola calavera hace fallar. El salto va en línea recta.
+//   3 seguidas = 1+2+4 = 7… (`dadosPorTrampas`). Todos los dados deben sacar 3 o más. El salto va en línea recta.
 // · Los monstruos ignoran las trampas, salvo los fosos (y los bloques caídos, que ya son casillas bloqueadas): los rodean.
 
 /** Dados para saltar/esquivar o desactivar `n` trampas seguidas: 2^n − 1 (1, 3, 7, 15…). */
 export function dadosPorTrampas(n) {
   return n > 0 ? (2 ** n) - 1 : 0;
+}
+
+export const PASA_SALTO = 3;
+export const PASA_DESACTIVAR_HERRAMIENTAS = 3;
+export const PASA_DESACTIVAR_INTUICION = 2;
+
+export function todosLosDadosPasan(dados, pasaCon) {
+  return (dados ?? []).every(
+    (dado) => dado?.dado === 'movimiento' && Number(dado.resultado) >= pasaCon
+  );
 }
 
 function entradaTrampa(estado, trampa) {

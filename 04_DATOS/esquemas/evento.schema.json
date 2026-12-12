@@ -3192,6 +3192,10 @@
      "type": "integer",
      "minimum": 0
     },
+    "pasa_con": {
+     "type": "integer",
+     "enum": [2, 3]
+    },
     "nota": {
      "type": "string"
     }
@@ -3224,6 +3228,10 @@
       "herramientas",
       "intuicion"
      ]
+    },
+    "pasa_con": {
+     "type": "integer",
+     "enum": [2, 3]
     },
     "nota": {
      "type": "string"

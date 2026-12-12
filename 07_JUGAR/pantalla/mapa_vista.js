@@ -2115,7 +2115,7 @@ export function dibujarZonaMapa(doc, {
         spanAvisoSalto.className = 'chip-aviso-trampa';
         spanAvisoSalto.setAttribute('data-valor', 'aviso-salto');
         const nSalto = opcionDestino.salto.dados;
-        spanAvisoSalto.textContent = t('mover_salto_aviso', { n: nSalto }, `Hay que saltar la trampa: ${nSalto} dado(s)`);
+        spanAvisoSalto.textContent = t('mover_salto_aviso', { n: nSalto }, `Hay que saltar la trampa: ${nSalto} dado(s) de 6 caras (3 o más)`);
         chipMov.append(spanAvisoSalto);
       }
 
