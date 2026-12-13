@@ -149,7 +149,7 @@ function evaluarRutaConCarga(estado, idFigura, ruta, tieneCarga) {
 }
 
 /**
- * 11/12/2026 (reglas de Bixente): una ruta de héroe que CRUZA trampas a la vista (sin terminar en ellas) se recorre hasta la
+ * 11/12/2026 (reglas de la casa): una ruta de héroe que CRUZA trampas a la vista (sin terminar en ellas) se recorre hasta la
  * casilla de antes del tramo y ahí se tira para saltar/esquivar: 2^n − 1 dados de combate por n trampas seguidas; una calavera falla.
  * Si sale bien, cruza (cada trampa cuesta 1 casilla) y sigue la ruta. Si falla, pierde 1 PC, se queda delante de la trampa y
  * se acaba su movimiento (para seguir en esa dirección tendrá que volver a intentarlo).

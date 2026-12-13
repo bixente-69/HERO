@@ -243,7 +243,7 @@ export function activarTrampa(ctx, figura, trampa, opciones = {}) {
       });
     }
   } else if (perfil.desaparece) {
-    // 11/12/2026 (Bixente): lanza, dardo, daga… una vez disparadas se QUEDAN a la vista pero ya no vuelven a saltar
+    // 11/12/2026 (regla de la casa): lanza, dardo, daga… una vez disparadas se QUEDAN a la vista pero ya no vuelven a saltar
     // (antes se borraban del tablero y no se veía dónde había estado). Se marca como gastada: descubierta + desactivada.
     trampa.descubierta = true;
     trampa.desactivada = true;

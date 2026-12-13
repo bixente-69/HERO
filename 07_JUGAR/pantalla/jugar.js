@@ -5,7 +5,7 @@
  * Sin dependencias, sin node:, sin innerHTML, sin querySelector.
  */
 
-import { t, etiquetaAccion, textoMotivo, textoPendiente, segunTablero, usarPuertasDelBorde } from './textos.js';
+import { t, etiquetaAccion, textoMotivo, textoPendiente, segunTablero, usarPuertasDelBorde, textoAvisoFinSinPrincipal } from './textos.js';
 import { dibujarZonaDados, dibujarZonaEleccion } from './dados_vista.js';
 import { dibujarZonaMapa, parseCoord } from './mapa_vista.js';
 import { dibujarZonaHoja } from './hoja_vista.js';
@@ -312,6 +312,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
   let misionRecienElegida = false; // tras elegir misión la pantalla baja hasta «Misión elegida» + «Nueva partida» (A8j: el usuario no sabía cómo empezar)
   let rutaMisionAplicada = null;
   let cargaMisionesTerminada = false;
+  let carpetaSinLeer = false; // true si la carpeta de misiones de la app no responde (sin servidor o sin conexión)
   let paqueteImportado = null;
   let paqueteCargado = null;
 
@@ -1091,6 +1092,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     const ficheros = opciones?.ficheros;
     if (typeof ficheros?.listar !== 'function' || typeof ficheros?.leer !== 'function') { cargaMisionesTerminada = true; return; }
     return ficheros.listar('misiones').then(async (archivos) => {
+      carpetaSinLeer = false;
       if (!montada || !Array.isArray(archivos) || archivos.length === 0) return;
       const idsExistentes = new Set(paquetesLista.map((p) => p?.id).filter(Boolean));
       let anadidos = false;
@@ -1117,7 +1119,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
         }
       }
       if (anadidos && montada) render();
-    }).catch(() => {}).finally(() => { cargaMisionesTerminada = true; if (montada) render(); });
+    }).catch(() => { carpetaSinLeer = true; }).finally(() => { cargaMisionesTerminada = true; if (montada) render(); });
   }
 
   // Carga asíncrona inicial de misiones (ejemplos, almacén y carpeta de la app)
@@ -1691,6 +1693,8 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
         nuevos: jugadoresDisponiblesDatos?.nuevos ?? [],
         catalogoListo: jugadoresDisponiblesDatos?.catalogoListo ?? true,
         sugeridos: obtenerSugeridosMision(),
+        // Punto 10 (decisión del usuario 13/12/2026): cada héroe de la campaña lleva el nombre de la campaña en la que está.
+        campanaNombre: campanaDatos?.libro?.nombre ?? null,
         pestana: pestanaCandidatos || (campanaDatos ? 'de-la-campana' : ((jugadoresDisponiblesDatos?.guardados?.length ?? 0) > 0 ? 'guardados' : 'nuevos')),
         enfocado: guardadoEnfocadoId,
         aviso: avisoQuienJuega,
@@ -2180,6 +2184,13 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
         detalles.append(resumen, resto); lista.append(detalles);
       }
       paso1.append(h2, lista);
+      if (carpetaSinLeer) {
+        const aviso = doc.createElement('p');
+        aviso.className = 'aviso-sin-carpeta';
+        aviso.setAttribute('data-aviso', 'sin_carpeta_misiones');
+        aviso.textContent = 'No encuentro la carpeta de misiones de la app (DesHero no responde). Solo se ven las misiones de ejemplo.';
+        paso1.append(aviso);
+      }
       const botonBuscar = doc.createElement('button');
       botonBuscar.type = 'button';
       botonBuscar.setAttribute('type', 'button');
@@ -2886,6 +2897,16 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
           || ((fin.heroes_salidos?.length ?? 0) > 0 && (fin.heroes_vivos ?? []).filter((id) => !(fin.heroes_salidos ?? []).includes(id)).length === 0);
         pregunta.textContent = `${ultimo ? 'Ha salido el último héroe de la partida. ' : ''}¿Terminar la misión?`;
         zonaFin.append(pregunta);
+        // T8: si todos han salido sin cumplir el principal, avisar de que no hay recompensas de la partida.
+        const principalCumplido = (fin.objetivos ?? []).some((o) => o?.rol === 'principal' && o.cumplido === true);
+        const avisoSinPrincipal = ultimo ? textoAvisoFinSinPrincipal(principalCumplido) : '';
+        if (avisoSinPrincipal) {
+          const pAviso = doc.createElement('p');
+          pAviso.setAttribute('data-zona', 'aviso-fin-sin-principal');
+          pAviso.className = 'aviso-fin-sin-principal';
+          pAviso.textContent = avisoSinPrincipal;
+          zonaFin.append(pAviso);
+        }
         const h3Objetivos = doc.createElement('h3');
         h3Objetivos.textContent = 'Objetivos';
         zonaFin.append(h3Objetivos);
@@ -3511,6 +3532,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
                 delete plantilla.modalidad;
                 const actId = item.actor || sit.turno?.actor || sit.actor;
                 const datosAtaque = prepararDatosAtaque(controlador, actId, plantilla);
+                // 13/12/2026: «desarmado» es solo la ficha de la hoja; al motor no se le pasa arma (si no, lo rechaza).
                 if (!plantilla.arma && datosAtaque.usoElegido && datosAtaque.usoElegido !== 'desarmado') {
                   plantilla.arma = datosAtaque.usoElegido;
                 }

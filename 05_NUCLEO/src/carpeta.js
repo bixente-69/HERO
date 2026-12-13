@@ -309,7 +309,8 @@ export function crearGestor({ ventana, ajustesKv, internoKv, ahora = () => new D
   let cargado = false, carga;
   let eleccion = null, activa = null;
   let servidor = null, consultaServidor = null, consultadoEn = -Infinity;
-  let servidorVisto = false; // ya hubo servidor de datos en esta sesión: si desaparece, se avisa en vez de «elige carpeta»
+  let servidorVisto = false; // ya hubo servidor de datos (ahora o en una sesión anterior): si desaparece, se avisa en vez de «elige carpeta»
+  let ultimoServidor = null; // {nombre, ruta} del último servidor visto; se guarda en ajustes para verlo sin conexión
   const milisAhora = () => {
     const valor = ahora();
     return valor instanceof Date ? valor.getTime() : new Date(valor).getTime();
@@ -337,6 +338,11 @@ export function crearGestor({ ventana, ajustesKv, internoKv, ahora = () => new D
         const datos = await respuesta.json();
         if (!datos?.disponible) return null;
         servidorVisto = true;
+        const visto = { nombre: datos.nombre ?? 'DESHERO APP', ruta: datos.carpeta ?? '' };
+        if (JSON.stringify(visto) !== JSON.stringify(ultimoServidor)) {
+          ultimoServidor = visto;
+          Promise.resolve(ajustesKv.escribir('servidor_visto', visto)).catch(() => {});
+        }
         return crearCarpetaServidor(peticion, {
           base: baseApi, ahora, nombre: datos.nombre ?? 'DESHERO APP', ruta: datos.carpeta ?? '',
           // Un fallo de red NO se recuerda: en cuanto el servidor vuelve (el usuario reabrió DesHero) se detecta sin esperar.
@@ -351,7 +357,8 @@ export function crearGestor({ ventana, ajustesKv, internoKv, ahora = () => new D
   const cargar = () => {
     if (!cargado) {
       cargado = true;
-      carga = Promise.resolve(ajustesKv.leer('carpeta')).then(valor => {
+      carga = Promise.all([ajustesKv.leer('carpeta'), ajustesKv.leer('servidor_visto')]).then(([valor, visto]) => {
+        if (visto && typeof visto === 'object') { servidorVisto = true; ultimoServidor = visto; }
         if (valor?.modo === 'disco' && valor.handle) eleccion = valor;
         else if (valor?.modo === 'interno') eleccion = { modo: 'interno' };
         else if (valor === 'interno') eleccion = { modo: 'interno' };
@@ -388,6 +395,11 @@ export function crearGestor({ ventana, ajustesKv, internoKv, ahora = () => new D
     if (remota) return {
       modo: 'servidor', etiqueta: remota.etiqueta, ruta: remota.ruta,
       puedeElegirCarpeta: false, permiso: 'concedido'
+    };
+    // Había servidor de datos y no responde ahora: se dice eso, sin ofrecer «elegir carpeta» ni «guardar dentro de la app».
+    if (servidorVisto && !activa) return {
+      modo: 'servidor_caido', etiqueta: `carpeta «${ultimoServidor?.nombre ?? 'DESHERO APP'}»`, ruta: ultimoServidor?.ruta ?? '',
+      puedeElegirCarpeta: false, permiso: null, servidorCaido: true
     };
     return {
       modo: eleccion?.modo ?? 'sin_elegir',

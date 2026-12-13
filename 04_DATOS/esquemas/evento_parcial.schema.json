@@ -39,6 +39,8 @@
     "figura_empujada",
     "figura_reubicada",
     "puerta_abierta",
+    "mueble_apartado",
+    "mueble_retirado",
     "prueba_de_puerta",
     "momento",
     "avance",
@@ -553,6 +555,36 @@
    },
    "then": {
     "$ref": "#/$defs/puerta_abierta"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "mueble_apartado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/mueble_apartado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "mueble_retirado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/mueble_retirado"
    }
   },
   {
@@ -2593,6 +2625,57 @@
     },
     "secreta": {
      "type": "boolean"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "mueble_apartado": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "mueble_apartado"
+    },
+    "mueble": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "desde": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "hasta": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "puerta": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "mueble_retirado": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "mueble_retirado"
+    },
+    "mueble": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "at": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "puerta": {
+     "$ref": "comun.schema.json#/$defs/id_local"
     },
     "nota": {
      "type": "string"

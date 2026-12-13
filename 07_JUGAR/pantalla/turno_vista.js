@@ -8,7 +8,7 @@
  * Pura en DOM mínimo, sin innerHTML, sin dependencias externas.
  */
 
-import { t, etiquetaAccion, textoMotivo, segunTablero } from './textos.js';
+import { t, etiquetaAccion, textoMotivo, segunTablero, textoSalidaConfirmacion } from './textos.js';
 import { parseCoord, rectanguloDeEnfoque } from './mapa_vista.js';
 import { dibujarHojaElegir, prepararDatosAtaque, crearContenedorMiniaturaObjetivo } from './hoja_elegir_vista.js';
 import { datosHojaUso, explicarMotivoUso } from './uso_vista.js';
@@ -327,11 +327,13 @@ function crearZonaMas(doc, modelo, confirmandoAbandonar, confirmandoSalir, callb
     div.className = 'confirmacion-abandonar confirmacion-salir';
     const actor = modelo.actor;
     const nombre = resolverNombreActor(actor, controlador);
-    const cumplido = controlador?.situacion?.()?.mision?.objetivo?.cumplido === true;
+    const mision = controlador?.situacion?.()?.mision;
     const texto = doc.createElement('p');
-    texto.textContent = cumplido
-      ? `${nombre} sale de la partida y cobra su parte de la recompensa.`
-      : `${nombre} sale de la partida SIN recompensa: falta cumplir el objetivo principal.`;
+    texto.textContent = textoSalidaConfirmacion({
+      nombre,
+      principalCumplido: mision?.objetivo?.cumplido === true,
+      secundariosPendientes: (mision?.secundarios ?? []).filter((s) => s?.cumplido !== true).length,
+    });
     div.append(texto);
     const confirmar = doc.createElement('button');
     confirmar.setAttribute('data-accion', 'confirmar-salir');

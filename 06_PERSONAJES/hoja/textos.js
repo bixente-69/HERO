@@ -26,6 +26,8 @@ const MOTIVOS = {
   duplicado: 'El elemento ya existe.', no_hay_nada_que_deshacer: 'No hay nada que deshacer.',
   heroe_sin_posicion: 'Hay un héroe sin casilla de salida: hay que colocarlo antes de empezar.',
   escalera_sin_sitio: 'No hay sitio libre en la escalera para empezar la misión.',
+  busqueda_prohibida: 'Aquí no se puede buscar.',
+  equipo_requisado: 'Le han quitado el equipo: hasta recuperarlo no puede usar armas, objetos, pociones ni hechizos.',
 };
 
 export function textoMotivo(motivo) {

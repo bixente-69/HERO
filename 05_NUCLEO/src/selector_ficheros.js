@@ -133,13 +133,15 @@ export function crearSelector(gestor, { documento } = {}) {
         textoEstado = 'Guardando en: dentro de la app';
       } else if (est.modo === 'servidor') {
         textoEstado = `Guardando en: ${est.etiqueta}${est.ruta ? ` (${est.ruta})` : ''}`;
+      } else if (est.modo === 'servidor_caido') {
+        textoEstado = `Guardando en: ${est.etiqueta}. DesHero no responde ahora: ábrelo de nuevo para guardar.`;
       }
 
       const estadoTexto = crear('span', textoEstado + ' ');
       estadoTexto.className = 'ficheros-estado-texto';
       estadoLinea.append(estadoTexto);
 
-      if (est.modo !== 'servidor') {
+      if (est.modo !== 'servidor' && est.modo !== 'servidor_caido') {
         const btnCambiar = crear('button', 'Cambiar');
         btnCambiar.type = 'button';
         btnCambiar.setAttribute('data-ficheros-accion', 'cambiar');

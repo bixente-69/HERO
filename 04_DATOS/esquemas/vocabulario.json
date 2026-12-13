@@ -1561,6 +1561,23 @@
                 "secreta": "bool"
             }
         },
+        "mueble_apartado": {
+            "descripcion": "Un mueble que tapaba una puerta se aparta a la casilla libre más cercana.",
+            "campos": {
+                "mueble!": "id_local",
+                "desde!": "coordenada",
+                "hasta!": "coordenada",
+                "puerta": "id_local"
+            }
+        },
+        "mueble_retirado": {
+            "descripcion": "Un mueble que tapaba una puerta se retira del tablero porque no hay sitio donde apartarlo.",
+            "campos": {
+                "mueble!": "id_local",
+                "at!": "coordenada",
+                "puerta": "id_local"
+            }
+        },
         "prueba_de_puerta": {
             "descripcion": "Resultado de la prueba al intentar abrir una puerta.",
             "campos": {"actor!": "id_local", "puerta!": "id_local", "dados!": "[positivo]", "cifra!": "cuerpo|mente", "valor!": "natural", "resultado!": "bool"}

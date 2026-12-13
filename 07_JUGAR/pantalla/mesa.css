@@ -618,7 +618,7 @@
     display: none;
   }
   [data-jugar="raiz"] .ventana-juego {
-    bottom: 6px;
+    bottom: 0;
   }
   /* sin icono en la fila 2 para que quepan los nombres enteros */
   [data-jugar="raiz"][data-mesa="true"] .vj-panel .opcion-turno::before {

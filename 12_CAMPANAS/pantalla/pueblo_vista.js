@@ -6,6 +6,7 @@
  */
 
 import { hayTiendas } from '../logica/pueblo.js';
+import { resumenTaberna } from '../logica/taberna.js';
 import { siguienteMision } from '../logica/avance.js';
 import { dibujarTiendas } from './tiendas_vista.js';
 
@@ -15,6 +16,8 @@ export const TXB2 = {
   errorCargar: 'No se pudo cargar la vista del pueblo.',
   subtitulo: 'Descanso y recuperación para los héroes de la campaña.',
   seccionRecuperacion: 'Estado de los héroes tras el descanso',
+  seccionTaberna: 'Taberna: quién sigue',
+  elegirSustituto: 'Elegir sustituto para la siguiente misión',
   etiquetaPc: 'Puntos de Cuerpo (PC)',
   etiquetaPm: 'Puntos de Mente (PM)',
   hechizosDevueltos: (n) => `Hechizos devueltos: ${n ?? 0}`,
@@ -178,7 +181,7 @@ export function dibujarPueblo(raiz, contexto = {}) {
     }
   }
 
-  async function ejecutarSeguirOTerminar(esFinCampana) {
+  async function ejecutarSeguirOTerminar(esFinCampana, destinoJugar = null) {
     if (procesandoAvance || !controlador || !libroId) return;
     procesandoAvance = true;
     render();
@@ -192,7 +195,9 @@ export function dibujarPueblo(raiz, contexto = {}) {
             await controlador.seguir(libroId);
           } catch (_) {}
         }
-        ir('campanas', `libro/${libroId}`);
+        // Taberna: el botón «Elegir sustituto» avanza igual y abre «Quién juega» de la misión siguiente.
+        if (destinoJugar) ir('jugar', destinoJugar);
+        else ir('campanas', `libro/${libroId}`);
       }
     } catch (err) {
       procesandoAvance = false;
@@ -341,6 +346,43 @@ export function dibujarPueblo(raiz, contexto = {}) {
 
     secInforme.append(gridHeroes);
     cont.append(secInforme);
+
+    // 2b. Taberna: quién sigue y si hay un hueco que cubrir en la siguiente misión
+    const resumenTab = resumenTaberna(libroDoc, personajes);
+    const secTaberna = doc.createElement('section');
+    secTaberna.setAttribute('data-zona', 'taberna');
+    secTaberna.setAttribute('data-hueco', resumenTab.hayHueco ? 'si' : 'no');
+    secTaberna.className = 'camp-pueblo-seccion-taberna';
+    const h2Taberna = doc.createElement('h2');
+    h2Taberna.textContent = TXB2.seccionTaberna;
+    const pTaberna = doc.createElement('p');
+    pTaberna.className = 'camp-pueblo-taberna-texto';
+    pTaberna.textContent = resumenTab.texto;
+    const listaTaberna = doc.createElement('ul');
+    listaTaberna.className = 'camp-pueblo-taberna-lista';
+    for (const h of resumenTab.heroes) {
+      const li = doc.createElement('li');
+      li.setAttribute('data-heroe', h.id || '');
+      li.setAttribute('data-estado', h.estado);
+      li.textContent = h.texto;
+      listaTaberna.append(li);
+    }
+    secTaberna.append(h2Taberna, pTaberna, listaTaberna);
+    // Botón «Elegir sustituto»: solo si hay hueco y queda una misión; abre «Quién juega» de la siguiente.
+    const ordenSiguiente = siguienteMision(libroDoc);
+    if (resumenTab.hayHueco && ordenSiguiente != null && libroDoc?.estado !== 'terminada') {
+      const btnSustituto = doc.createElement('button');
+      btnSustituto.type = 'button';
+      btnSustituto.className = 'camp-pueblo-btn';
+      btnSustituto.setAttribute('data-accion', 'elegir-sustituto');
+      btnSustituto.textContent = TXB2.elegirSustituto;
+      btnSustituto.disabled = procesandoAvance;
+      btnSustituto.addEventListener('click', () => {
+        ejecutarSeguirOTerminar(false, `nueva/campana/${libroId}/${ordenSiguiente}`);
+      });
+      secTaberna.append(btnSustituto);
+    }
+    cont.append(secTaberna);
 
     // 3. Bloque «Tiendas: llegarán pronto»
     const secTiendas = doc.createElement('section');

@@ -18,11 +18,11 @@ import {
 import { puedeAtravesar } from '../nucleo/estados.js';
 import { entradaCatalogo } from '../nucleo/estado.js';
 
-// ── Trampas a la vista (11/12/2026, reglas de Bixente) ───────────────────────────────────────────────────────────────
+// ── Trampas a la vista (11/12/2026, reglas de la casa) ───────────────────────────────────────────────────────────────
 // · El alcance de un héroe SIGUE más allá de las trampas a la vista que se pueden saltar o esquivar (foso, lanza, dardo…):
 //   cada casilla de trampa cuesta 1 como una normal. Al cruzarlas hay que tirar: 1 trampa = 1 dado, 2 seguidas = 1+2 = 3,
 //   3 seguidas = 1+2+4 = 7… (`dadosPorTrampas`). Todos los dados deben sacar 3 o más. Las trampas de un tramo se cruzan en línea recta;
-//   13/12/2026 (Bixente, foso en la esquina de un pasillo): el paso de SALIDA puede girar (no volver atrás) y caer en
+//   13/12/2026 (regla de la casa, foso en la esquina de un pasillo): el paso de SALIDA puede girar (no volver atrás) y caer en
 //   cualquier casilla libre junto a la última trampa, como dice la regla del libro («hasta tres casillas posibles»).
 // · Los monstruos ignoran las trampas, salvo los fosos (y los bloques caídos, que ya son casillas bloqueadas): los rodean.
 

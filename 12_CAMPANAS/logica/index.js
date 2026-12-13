@@ -9,6 +9,7 @@ export * from './catalogo_campanas.js';
 export * from './libro.js';
 export * from './fin_mision.js';
 export * from './pueblo.js';
+export * from './taberna.js';
 export { listarTiendas, puedeUsar, vendibles, cestaVacia, cambiarCompra, cambiarVenta, cestaEstaVacia, vaciarCesta, calcularCesta, simularCesta, aplicarCesta } from './tiendas.js';
 export * from './avance.js';
 export * from './archivo.js';

@@ -269,6 +269,22 @@ export function t(clave, datos = {}, defecto) {
   return defecto !== undefined ? segunTablero(defecto) : String(clave ?? '').replace(/_/g, ' ');
 }
 
+/** T8: texto del aviso al confirmar la salida por la escalera (cobra o no, y secundarios sin cumplir). */
+export function textoSalidaConfirmacion({ nombre, principalCumplido, secundariosPendientes = 0 } = {}) {
+  const principal = principalCumplido
+    ? `${nombre} sale de la partida y cobra su parte de la recompensa.`
+    : `${nombre} sale de la partida SIN recompensa: falta cumplir el objetivo principal.`;
+  if (!(secundariosPendientes > 0)) return principal;
+  const n = secundariosPendientes;
+  const cuantos = n === 1 ? '1 objetivo secundario' : `${n} objetivos secundarios`;
+  return `${principal} Sale sin cumplir ${cuantos} y sin opción de mayores recompensas.`;
+}
+
+/** T8: aviso al terminar la misión cuando todos han salido sin cumplir el objetivo principal. */
+export function textoAvisoFinSinPrincipal(principalCumplido) {
+  return principalCumplido ? '' : 'Sin cumplir el objetivo principal, esta partida no da recompensas.';
+}
+
 export function textoAvisoMover(motivo) {
   if (!motivo) return '';
   if (typeof motivo === 'string') return motivo;

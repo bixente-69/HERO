@@ -577,6 +577,7 @@ export function montarUI({ raiz, app }) {
                     if (est.modo === 'disco') desc = `Guardando en: ${est.etiqueta}`;
                     else if (est.modo === 'interno') desc = 'Guardando en: dentro de la app';
                     else if (est.modo === 'servidor') desc = `Guardando en: ${est.etiqueta}${est.ruta ? ` (${est.ruta})` : ''}`;
+                    else if (est.modo === 'servidor_caido') desc = `Guardando en: ${est.etiqueta}. DesHero no responde ahora: ábrelo de nuevo para guardar.`;
                     textoSpan.textContent = desc + ' ';
 
                     const botones = [];
@@ -614,7 +615,7 @@ export function montarUI({ raiz, app }) {
                             }
                         });
                         botones.push(btnInterno);
-                    } else if (est.modo !== 'servidor') {
+                    } else if (est.modo !== 'servidor' && est.modo !== 'servidor_caido') {
                         const btnCambiar = crear('button', 'Cambiar');
                         btnCambiar.type = 'button';
                         ponerDato(btnCambiar, 'ficheros-accion', 'cambiar');

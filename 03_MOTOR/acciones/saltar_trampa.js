@@ -17,7 +17,7 @@ import { destinosSalto, PASA_SALTO, todosLosDadosPasan } from '../geometria/movi
 import { gastarGuardados } from '../nucleo/estados.js';
 import { resolverSaltoEnRuta } from './mover.js';
 
-// 11/12/2026 (reglas de Bixente): el salto ya NO es una acción aparte. Se salta/esquiva MOVIENDO a una casilla al otro lado de
+// 11/12/2026 (reglas de la casa): el salto ya NO es una acción aparte. Se salta/esquiva MOVIENDO a una casilla al otro lado de
 // la trampa (ver mover.js, resolverSaltoEnRuta): cuesta 1 casilla por trampa y se tiran 2^n − 1 dados. Esta acción se conserva
 // solo para partidas guardadas y casos antiguos; ya no se ofrece (plantillas y objetivos vacíos).
 

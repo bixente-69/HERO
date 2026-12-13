@@ -149,7 +149,11 @@ export function dibujarQuienJuega(doc, modelo = {}, manejadores = {}, opciones =
       if (jugador?.tipo === 'copia') {
         extra.append(chip(doc, 'copia', 'Copia'));
       } else if (jugador?.tipo === 'guardado') {
-        extra.append(chip(doc, 'guardado', esCampana ? 'De la campaña' : 'Guardado'));
+        const nombreCampana = typeof modelo.campanaNombre === 'string' ? modelo.campanaNombre.trim() : '';
+        const etiqueta = esCampana
+          ? (nombreCampana ? `En la campaña «${nombreCampana}»` : 'De la campaña')
+          : 'Guardado';
+        extra.append(chip(doc, 'guardado', etiqueta));
       } else {
         extra.append(chip(doc, 'nuevo', 'Nuevo'));
       }

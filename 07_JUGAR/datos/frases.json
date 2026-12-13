@@ -266,7 +266,9 @@
     "inmovil": "No se puede mover.",
     "hechizo_usado": "Ya ha usado su hechizo.",
     "equipo_requisado": "Te han quitado el equipo: hasta recuperarlo no puedes usar armas, objetos, pociones ni hechizos.",
-    "busqueda_prohibida": "Aquí no se puede buscar."
+    "busqueda_prohibida": "Aquí no se puede buscar.",
+    "objetivo_no_afectado": "Ese objetivo no queda afectado.",
+    "articulo_no_vendible": "Ese artículo no se puede vender."
   },
   "escena": {
     "resistencia": "RESISTENCIA",

@@ -157,6 +157,8 @@
     "figura_empujada",
     "figura_reubicada",
     "puerta_abierta",
+    "mueble_apartado",
+    "mueble_retirado",
     "prueba_de_puerta",
     "momento",
     "avance",

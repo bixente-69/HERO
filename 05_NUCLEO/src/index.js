@@ -6,6 +6,7 @@ import { planificar, resolverModulo } from './manifiesto.js';
 import { cargarPiezas } from './cargador.js';
 import { crearAlmacen } from './almacen.js';
 import { crearCopiaPersonajes } from './copia_personajes.js';
+import { crearCopiaFicheros } from './copia_ficheros.js';
 import { crearMigraciones } from './migraciones.js';
 import { crearArchivos } from './archivos.js';
 import { crearAjustes } from './ajustes.js';
@@ -632,6 +633,8 @@ export async function iniciar(raiz, opciones = {}) {
                 : (typeof globalThis.fetch === 'function' ? globalThis.fetch.bind(globalThis) : undefined),
             baseApi: opciones.baseApi ?? '/api/app'
         });
+        // 12-13/12/2026: misiones y partidas de la carpeta se guardan en el navegador y se ven sin servidor.
+        const copiaMisiones = crearCopiaFicheros({ kv: internoKv, listar: gestor.listar, leer: gestor.leer });
 
         function bajar(nombre, texto) {
             const doc = raiz?.ownerDocument ?? (typeof document !== 'undefined' ? document : null);
@@ -663,8 +666,8 @@ export async function iniciar(raiz, opciones = {}) {
             usarInterno: gestor.usarInterno,
             darPermiso: gestor.darPermiso,
             olvidar: gestor.olvidar,
-            listar: gestor.listar,
-            leer: gestor.leer,
+            listar: copiaMisiones.listar,
+            leer: copiaMisiones.leer,
             guardar: gestor.guardar,
             borrar: gestor.borrar,
             descargar: gestor.descargar,

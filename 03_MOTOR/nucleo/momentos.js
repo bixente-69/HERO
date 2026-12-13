@@ -367,7 +367,7 @@ function avanzarPeligros(ctx) {
   }
 }
 
-// 11/12/2026 (regla de Bixente): una puerta abierta (por la historia, como el trono de Melar, o porque la abren los héroes)
+// 11/12/2026 (regla de la casa): una puerta abierta (por la historia, como el trono de Melar, o porque la abren los héroes)
 // nunca queda tapada por un mueble de una casilla: el mueble se corre a una casilla libre contigua de la misma sala y, si no
 // cabe en ninguna, se retira. Los muebles grandes (mesas, librerías...) no se tocan: si tapan una puerta es un error del mapa.
 function huecoParaMueble(estado, lado) {
