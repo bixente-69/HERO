@@ -3,6 +3,7 @@ import { enDestinoDeSalida, heroeEnJuego } from './escalera.js';
 import { esObjetivoDeHallazgo, progresoDeObjetivo } from './objetivo.js';
 import { calcularHallazgos } from './hallazgos.js';
 import { entregarCargas } from './carga.js';
+import { devolverEquipo } from './equipo.js';
 
 function ordenarIds(estado, lista) {
   const orden = estado?.turno?.orden ?? [];
@@ -35,6 +36,8 @@ export function terminarMision(ctx, resultado, motivo) {
     abandono: 'abandonada',
   };
   ctx.estado.mision.estado = mapaEstadoMision[resultado] ?? resultado;
+
+  for (const figura of ctx.estado.figuras ?? []) devolverEquipo(ctx, figura);
 
   const heroes = (ctx.estado.figuras ?? []).filter((f) => f && f.bando === 'heroe');
   const vivos = heroes.filter((f) => f.vivo !== false);
@@ -157,6 +160,19 @@ function evaluarObjetivo(ctx, objetivo, rol, id, cumplidoAntes) {
 export function comprobarFin(ctx) {
   if (ctx.estado.fin != null || ctx.estado.mision?.estado !== 'en_curso') {
     return;
+  }
+
+  // La muerte puede venir de trampas, hechizos o correcciones, no solo del combate. Antes de que una activación posterior
+  // pueda reclamar el cadáver, se devuelve aquí lo requisado y se incorpora a la lista ya calculada por muerte.js.
+  for (const figura of ctx.estado.figuras ?? []) {
+    if (figura?.bando !== 'heroe' || figura.vivo !== false || !figura.requisado) continue;
+    devolverEquipo(ctx, figura);
+    const posesiones = new Set(figura.posesiones ?? []);
+    for (const item of figura.equipo ?? []) {
+      const ref = typeof item === 'string' ? item : (item?.ref ?? item?.id);
+      if (ref) posesiones.add(ref);
+    }
+    figura.posesiones = [...posesiones];
   }
 
   // Comprobar derrota por muerte de aliado de escolta/rescate (decisión 58)

@@ -3080,7 +3080,7 @@
     },
     "pasa_con": {
      "type": "integer",
-     "enum": [2, 3]
+     "minimum": 0
     },
     "nota": {
      "type": "string"
@@ -3114,7 +3114,7 @@
     },
     "pasa_con": {
      "type": "integer",
-     "enum": [2, 3]
+     "minimum": 0
     },
     "nota": {
      "type": "string"

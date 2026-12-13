@@ -14,6 +14,7 @@ export function accionesPosibles(estado, actor) {
 
   for (const tipo of TIPOS_ACCION) {
     if (esAliado && !ACCIONES_DEL_ALIADO_DE_MISION.includes(tipo)) continue;
+    if (figuraActor?.requisado && ['beber_pocion', 'usar_objeto', 'lanzar_hechizo', 'equipar', 'dar_objeto'].includes(tipo)) continue;
     const manejador = MANEJADORES[tipo];
     if (typeof manejador?.plantillas !== 'function') continue;
     const plantillas = manejador.plantillas(normalizado, actor) ?? [];

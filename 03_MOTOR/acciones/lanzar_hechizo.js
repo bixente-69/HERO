@@ -31,6 +31,7 @@ export function aplicar(ctx, accion) {
 
   const lanzador = obtenerFiguraActor(ctx);
   comprobarBando(ctx, lanzador, BANDOS_LANZADORES);
+  if (lanzador.bando === 'heroe' && lanzador.requisado) ctx.rechazar('equipo_requisado');
 
   if (estaInactiva(ctx.estado, lanzador)) {
     ctx.rechazar('no_permitido_a_figura');
@@ -251,6 +252,7 @@ export function aplicar(ctx, accion) {
 
 export function plantillas(estado, actor) {
   const figura = figuraPorId(estado, actor);
+  if (figura?.bando === 'heroe' && figura.requisado) return [];
   if (
     !figura
     || figura.vivo === false

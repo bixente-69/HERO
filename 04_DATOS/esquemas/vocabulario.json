@@ -30,11 +30,13 @@
         "fuera_de_alcance": "El objetivo está fuera del alcance de la acción.",
         "sin_linea_de_vision": "No hay línea de visión al objetivo.",
         "monstruos_a_la_vista": "Hay monstruos a la vista: no se puede buscar.",
+        "busqueda_prohibida": "La misión prohíbe este tipo de búsqueda en la sala.",
         "sala_ya_explorada": "El héroe ya buscó en esa habitación.",
         "fuera_de_sala": "Hay que estar físicamente dentro de la habitación o pasillo que se busca.",
         "declaracion_requerida": "Falta la declaración previa obligatoria («busco trampas», «voy a desactivar»…).",
         "no_permitido_a_figura": "Este tipo de figura no puede hacer esto (monstruos no abren puertas ni buscan, etc.).",
         "no_puede_equipar": "La clase o el equipo actual no permite ese objeto.",
+        "equipo_requisado": "El héroe no puede usar, equipar ni transferir equipo mientras esté requisado.",
         "arma_no_permitida": "La clase, exclusividad o equipo actual no permite usar esa arma.",
         "objetivo_no_afectado": "El efecto no actúa contra ese objetivo.",
         "objeto_no_poseido": "La figura no tiene ese objeto.",
@@ -1670,7 +1672,8 @@
                 "trampa!": "id_local",
                 "exito!": "bool",
                 "destino": "coordenada",
-                "casillas_gastadas": "natural"
+                "casillas_gastadas": "natural",
+                "pasa_con": "natural"
             }
         },
         "desactivacion_resuelta": {
@@ -1680,7 +1683,8 @@
                 "actor!": "id_local",
                 "trampa!": "id_local",
                 "exito!": "bool",
-                "con": "herramientas|intuicion"
+                "con": "herramientas|intuicion",
+                "pasa_con": "natural"
             }
         },
         "ataque_declarado": {

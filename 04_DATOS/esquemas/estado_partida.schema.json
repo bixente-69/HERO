@@ -72,7 +72,8 @@
     "momentos": {"type": "array", "items": {"type": "object"}},
     "momentos_hechos": {"type": "array", "items": {"type": "string"}},
     "fin_al_cumplir": {"type": "boolean"},
-    "avances": {"type": "array", "items": {"type": "object"}}, "momentos_dentro": {"type": "object"}
+    "avances": {"type": "array", "items": {"type": "object"}}, "momentos_dentro": {"type": "object"},
+    "sin_busqueda": {"type": "array", "items": {"type": "object", "required": ["casillas", "que"], "properties": {"casillas": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/coordenada"}}, "que": {"type": "array", "items": {"enum": ["tesoro", "trampas", "puertas_secretas"]}}}, "additionalProperties": false}}
    },
    "additionalProperties": false
   },
@@ -135,6 +136,7 @@
     "movimiento_dados": {"type": "integer", "minimum": 0, "description": "Dados rojos de movimiento (héroes)."},
     "base": {"type": "object", "properties": {"pc_max": {"type": "integer", "minimum": 0}, "pm_max": {"type": "integer", "minimum": 0}, "ataque_dados": {"type": "integer", "minimum": 0}, "defensa_dados": {"type": "integer", "minimum": 0}, "movimiento": {"type": "integer", "minimum": 0}, "movimiento_dados": {"type": "integer", "minimum": 0}}, "additionalProperties": false, "description": "Cifras sin equipo ni efectos; las de arriba son las vigentes."},
     "arma": {"anyOf": [{"$ref": "comun.schema.json#/$defs/id_catalogo"}, {"type": "null"}]},
+    "requisado": {"type": "object", "required": ["dados"], "properties": {"arma": {"anyOf": [{"$ref": "comun.schema.json#/$defs/id_catalogo"}, {"type": "null"}]}, "equipo": {"type": "array"}, "hechizos": {"type": "array"}, "ataque_por_modalidad": {"type": "object"}, "dados": {"type": "object", "required": ["ataque", "defensa"], "properties": {"ataque": {"type": "integer", "minimum": 0}, "defensa": {"type": "integer", "minimum": 0}}, "additionalProperties": false}}, "additionalProperties": false},
     "equipo": {"type": "array", "items": {"type": "object", "required": ["ref"], "properties": {"ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "equipado": {"type": "boolean"}, "cantidad": {"type": "integer", "minimum": 1}}, "additionalProperties": false}},
     "hechizos": {"type": "array", "items": {"type": "object", "required": ["ref"], "properties": {"ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "usado": {"type": "boolean"}, "grupo": {"$ref": "comun.schema.json#/$defs/id_grupo"}}, "additionalProperties": false}},
     "habilidades": {"type": "array", "items": {"type": "object", "required": ["ref"], "properties": {"ref": {"$ref": "comun.schema.json#/$defs/id_habilidad"}, "usos_restantes": {"type": "integer", "minimum": 0}}, "additionalProperties": false}},

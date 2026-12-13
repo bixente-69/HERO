@@ -82,6 +82,7 @@ export function aplicar(ctx, accion) {
   if (esActorEspecial(accion.actor)) ctx.rechazar('no_permitido_a_figura');
   const atacante = obtenerFiguraActor(ctx);
   comprobarBando(ctx, atacante, BANDOS_ATACANTES);
+  if (atacante.requisado && accion.arma != null) ctx.rechazar('equipo_requisado');
 
   const origen = accion.origen ?? 'normal';
   const adicionalActivo = ctx.estado.turno?.ataque_adicional;

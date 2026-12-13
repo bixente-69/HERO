@@ -29,6 +29,16 @@ import { tesoroDeMomentoPendiente } from '../nucleo/momentos.js';
 export const tipo = 'buscar_tesoro';
 export const tanda = 'A3d';
 
+export function busquedaProhibida(estado, figura, que) {
+  if (!figura?.pos) return false;
+  const geom = estado.datos?.geometria;
+  const sala = salaDe(geom, figura.pos);
+  if (sala == null) return false;
+  return (estado.mision?.sin_busqueda ?? []).some((entrada) =>
+    (entrada.que ?? ['tesoro']).includes(que)
+    && (entrada.casillas ?? []).some((c) => salaDe(geom, c) === sala));
+}
+
 export function aplicar(ctx, accion) {
   if (esActorEspecial(accion.actor)) {
     ctx.rechazar('no_permitido_a_figura');
@@ -37,6 +47,8 @@ export function aplicar(ctx, accion) {
   const figura = obtenerFiguraActor(ctx);
   comprobarBando(ctx, figura, ['heroe', 'aliado']);
   comprobarTurnoDeFigura(ctx, figura);
+
+  if (busquedaProhibida(ctx.estado, figura, 'tesoro')) ctx.rechazar('busqueda_prohibida');
 
   if (ctx.estado.turno.accion_usada) {
     ctx.rechazar('accion_ya_usada');
@@ -139,6 +151,7 @@ export function plantillas(estado, actor) {
   ) {
     return [];
   }
+  if (busquedaProhibida(estado, figura, 'tesoro')) return [];
   return [{ tipo, actor, declarada: true }];
 }
 

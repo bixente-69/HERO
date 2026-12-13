@@ -417,9 +417,16 @@
     "repite": false,
     "titulo": "¡Sin armas ni hechizos!",
     "texto": "Despertáis encerrados en las mazmorras de Grak tras forzar el cerrojo con un hueso de rata. Todo vuestro equipo ha sido confiscado.",
-    "mesa": "Hasta entrar en la sala del armario (A), atacáis con 1 dado, defendéis con 2 y no podéis usar armas, armaduras, pociones ni hechizos.",
+    "mesa": "Hasta recuperar vuestro equipo en la sala del armario (A), atacáis con 1 dado, defendéis con 2 y no podéis usar objetos, pociones ni hechizos.",
     "imagen": "escena.original.m06",
-    "efectos": []
+    "efectos": [
+     {
+      "tipo": "requisar_equipo",
+      "a": "todos",
+      "ataque": 1,
+      "defensa": 2
+     }
+    ]
    },
    {
     "id": "m06_celda_vacia",
@@ -432,13 +439,23 @@
     "repite": false,
     "titulo": "Celda desierta",
     "texto": "Entre la paja húmeda y los grilletes rotos de vuestra celda no hay nada que pueda serviros para escapar.",
-    "mesa": "Está prohibido buscar tesoros en la celda.",
+    "mesa": "Ya no se puede volver a buscar tesoros en la celda.",
     "imagen": "escena.general.mazmorra",
     "efectos": [
      {
       "tipo": "tesoro",
       "oro": 0,
       "objetos": []
+     },
+     {
+      "tipo": "prohibir_busqueda",
+      "casillas": [
+       "G12"
+      ],
+      "que": [
+       "tesoro"
+      ],
+      "motivo": "celda"
      }
     ]
    },
@@ -453,13 +470,40 @@
     "repite": false,
     "titulo": "¡Equipo recuperado!",
     "texto": "Abrís el recio armario de madera y encontráis vuestras armas, escudos, pociones y libros de magia amontonados en su interior.",
-    "mesa": "Cada héroe recupera su equipo y vuelve a lanzar hechizos en cuanto entra físicamente en esta sala.",
+    "mesa": "Los héroes que están en esta sala recuperan su equipo. Los demás lo recuperarán en cuanto entren en ella.",
     "imagen": "escena.original.armario",
     "efectos": [
      {
       "tipo": "tesoro",
       "oro": 0,
       "objetos": []
+     },
+     {
+      "tipo": "devolver_equipo",
+      "a": "sala"
+     }
+    ]
+   },
+   {
+    "id": "m06_entrar_armario",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "B4"
+     ],
+     "sala": true,
+     "tras": "m06_armario_a"
+    },
+    "repite": true,
+    "solo_si_efecto": true,
+    "titulo": "Recuperas tu equipo",
+    "texto": "Rebuscas en el armario y recuperas tus armas, tu armadura y tus pertenencias.",
+    "mesa": null,
+    "imagen": "escena.original.armario",
+    "efectos": [
+     {
+      "tipo": "devolver_equipo",
+      "a": "sala"
      }
     ]
    },
@@ -552,11 +596,7 @@
   "reglas_especiales": "La expedición comienza encerrada en la cámara rotulada como Celda. Queda terminantemente prohibido registrar o buscar tesoros dentro de dicha celda. Todo el armamento, armaduras, pociones y componentes mágicos han sido requisados; hasta que no alcancen el armario de la habitación A, los aventureros únicamente lanzan 1 dado de combate al atacar y 2 dados al defenderse, sin posibilidad de invocar hechizos. Para representar al jefe Grak se utiliza una figura de orco provista de bastón (Movimiento 8, Ataque 4, Defensa 4, Cuerpo 3, Mente 3). Una vez por turno, en lugar de combatir cuerpo a cuerpo, Grak puede invocar uno de sus tres hechizos del Terror: Miedo, Dormir o Tempestad. Al ser eliminado, el mago del grupo puede reclamar el artefacto Capa de Archimago.",
   "cierre": "Con el botín personal recuperado y el hechicero orco derrotado en sus propias galerías, ganáis la escalera y dejáis atrás el hedor de las celdas. Vuestra fuga frustra los planes de venganza del clan orco y demuestra vuestro coraje aun desarmados."
  },
- "avisos": [
-  "Inicio sin armas ni magia: hasta entrar en la sala del armario (A), cada héroe ataca con 1 dado, defiende con 2 y no puede usar equipo ni hechizos (se aplica en mesa).",
-  "Prohibición permanente de buscar tesoros en la celda tras la primera búsqueda.",
-  "Hechizos de Grak (Miedo, Dormir y Tempestad, uno por turno en lugar de atacar) en mesa si la IA no los lanza."
- ],
+ "avisos": [],
  "procedencia": {
   "generado": "2026-11-27",
   "motor": 1

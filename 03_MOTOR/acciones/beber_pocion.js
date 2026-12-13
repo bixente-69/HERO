@@ -18,6 +18,7 @@ export function aplicar(ctx, accion) {
     ctx.rechazar('figura_muerta');
   }
   comprobarBando(ctx, figura, ['heroe', 'aliado']);
+  if (figura.requisado) ctx.rechazar('equipo_requisado');
 
   const pocionId = accion.pocion;
   const catalogo = ctx.estado.datos?.catalogo ?? {};

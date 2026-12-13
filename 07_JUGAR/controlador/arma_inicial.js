@@ -37,6 +37,19 @@ export function armarFigurasSinArma(estados, catalogoEquipo) {
     const equipoPartida = estado.datos?.catalogo?.equipo ?? {};
     for (const figura of estado.figuras) {
       if (!figura || figura.bando !== 'heroe' || !figura.ref) continue;
+      // Reglas de misión (13/12/2026): a un héroe con el equipo requisado (M06, Grak) no se le da arma; si una versión anterior
+      // se la dio al continuar, se le quita (solo lo que añadió este arreglo: {ref, equipado} de sus armas iniciales).
+      if (figura.requisado) {
+        if (figura.arma) {
+          const iniciales = armasInicialesDe(figura.ref, catalogoEquipo);
+          const anadidaAqui = (item) => item && typeof item === 'object' && iniciales.includes(item.ref)
+            && Object.keys(item).every((k) => k === 'ref' || k === 'equipado');
+          figura.equipo = (Array.isArray(figura.equipo) ? figura.equipo : []).filter((item) => !anadidaAqui(item));
+          figura.arma = null;
+          if (!cambios.some((c) => c.figura === figura.id)) cambios.push({ figura: figura.id, arma: null });
+        }
+        continue;
+      }
       if (!sinArma(figura.equipo, figura.arma, catalogoEquipo, equipoPartida)) continue;
       const iniciales = armasInicialesDe(figura.ref, catalogoEquipo);
       if (iniciales.length === 0) continue;

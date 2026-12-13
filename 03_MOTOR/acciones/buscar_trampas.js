@@ -10,6 +10,7 @@ import {
 import { salaDe } from '../geometria/geometria.js';
 import { lineaDeVision } from '../geometria/vision.js';
 import { enZona, monstruosALaVista, zonaDeBusqueda } from '../nucleo/zona.js';
+import { busquedaProhibida } from './buscar_tesoro.js';
 
 export const tipo = 'buscar_trampas';
 export const tanda = 'A3b';
@@ -22,6 +23,7 @@ export function aplicar(ctx, accion) {
   const figura = obtenerFiguraActor(ctx);
   comprobarBando(ctx, figura, ['heroe', 'aliado']);
   comprobarTurnoDeFigura(ctx, figura);
+  if (busquedaProhibida(ctx.estado, figura, 'trampas')) ctx.rechazar('busqueda_prohibida');
 
   if (ctx.estado.turno.accion_usada) {
     ctx.rechazar('accion_ya_usada');
@@ -104,6 +106,7 @@ export function plantillas(estado, actor) {
   ) {
     return [];
   }
+  if (busquedaProhibida(estado, figura, 'trampas')) return [];
   return [{ tipo, actor, declarada: true }];
 }
 

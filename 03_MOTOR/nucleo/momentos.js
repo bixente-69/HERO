@@ -5,6 +5,14 @@ import { abrirPuertaADistancia } from '../acciones/abrir_puerta.js';
 import { tirarDadoCombate, tirarDadoMovimiento } from './rng.js';
 import { tratarDanoRecibido } from './muerte.js';
 import { anotarOroHallado, anotarObjetoHallado } from './hallazgos.js';
+import { devolverEquipo, requisarEquipo } from './equipo.js';
+
+function salaDeMision(geometria, casilla) {
+  const p = parseCasilla(casilla);
+  const explicita = p && (geometria?.rooms ?? []).find((r) => p.c >= (r.c1 ?? r.x1) && p.c <= (r.c2 ?? r.x2)
+    && p.r >= (r.r1 ?? r.y1) && p.r <= (r.r2 ?? r.y2));
+  return explicita?.id ?? salaDe(geometria, casilla);
+}
 
 function puertaPorDescriptor(estado, descriptor) {
   return (estado.tablero?.puertas ?? []).find((p) => p.pos === descriptor?.at && p.borde === descriptor?.borde);
@@ -18,7 +26,11 @@ function eventoPuertaCoincide(estado, cuando, eventos) {
 
 function heroesDentro(estado, momento) {
   const casillas = momento.cuando?.casillas ?? [];
-  return (estado.figuras ?? []).filter((f) => f?.bando === 'heroe' && f.vivo !== false && f.pos && casillas.includes(f.pos)).map((f) => f.id);
+  const salas = momento.cuando?.sala === true
+    ? new Set(casillas.map((c) => salaDeMision(estado.datos?.geometria, c)).filter((s) => s != null))
+    : null;
+  return (estado.figuras ?? []).filter((f) => f?.bando === 'heroe' && f.vivo !== false && f.pos
+    && (salas ? salas.has(salaDeMision(estado.datos?.geometria, f.pos)) : casillas.includes(f.pos))).map((f) => f.id);
 }
 
 function recienLlegados(estado, momento) {
@@ -50,6 +62,7 @@ function disparadorDe(ctx, momento) {
 
 function seCumple(ctx, momento, eventos) {
   const cuando = momento.cuando ?? {};
+  if (cuando.tras && !(ctx.estado.mision?.momentos_hechos ?? []).includes(cuando.tras)) return false;
   const heroes = (ctx.estado.figuras ?? []).filter((f) => f?.bando === 'heroe' && f.vivo !== false && f.pos);
   switch (cuando.tipo) {
     case 'inicio': return eventos.some((e) => e.tipo === 'mision_iniciada');
@@ -61,11 +74,10 @@ function seCumple(ctx, momento, eventos) {
     case 'turno_zargon': {
       const inicio = eventos.some((e) => e.tipo === 'turno_zargon_iniciado');
       const ronda = ctx.estado.turno?.ronda ?? 1;
-      const tras = !cuando.tras || (ctx.estado.mision?.momentos_hechos ?? []).includes(cuando.tras);
       const vivo = !cuando.si_vivo || (ctx.estado.figuras ?? []).some((f) => f.pos_inicial === cuando.si_vivo && f.vivo !== false);
-      return inicio && ronda >= (cuando.desde_ronda ?? 1) && tras && vivo;
+      return inicio && ronda >= (cuando.desde_ronda ?? 1) && vivo;
     }
-    case 'fin_turno_en': return eventos.some((e) => e.tipo === 'turno_heroe_terminado' && heroes.some((h) => h.id === e.heroe && (cuando.casillas ?? []).includes(h.pos)));
+    case 'fin_turno_en': return eventos.some((e) => e.tipo === 'turno_heroe_terminado' && heroesDentro(ctx.estado, momento).includes(e.heroe));
     case 'buscar_tesoro_en': {
       if (!eventos.some((e) => e.tipo === 'busqueda_realizada' && e.que === 'tesoro')) return false;
       const actor = ctx.estado.figuras?.find((f) => f.id === ctx.accion?.actor);
@@ -140,7 +152,10 @@ function aplicarDano(ctx, efecto, disparador, dadosTodos) {
       figura[campo] = Math.max(0, antes - dano);
       if (campo === 'pc') ctx.emitir({ tipo: 'dano_infligido', figura: figura.id, cantidad: dano, origen: 'sistema', fuente: 'momento', pc_antes: antes, pc_despues: figura.pc });
       else ctx.emitir({ tipo: 'pm_cambiados', figura: figura.id, delta: -dano, pm_antes: antes, pm_despues: figura.pm, motivo: 'correccion' });
-      if (campo === 'pc') tratarDanoRecibido(ctx, figura, { origen: 'momento' });
+      if (campo === 'pc') {
+        if (figura.pc <= 0) devolverEquipo(ctx, figura);
+        tratarDanoRecibido(ctx, figura, { origen: 'momento' });
+      }
     }
     hechos.push({ tipo: 'dano', figura: figura.id, cantidad: dano, cifra: efecto.cifra ?? 'cuerpo' });
   }
@@ -179,6 +194,30 @@ function aplicarTesoro(ctx, efecto, disparador) {
 }
 
 function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
+  if (efecto.tipo === 'requisar_equipo') {
+    const ids = [];
+    for (const figura of ctx.estado.figuras ?? []) {
+      if (figura?.bando === 'heroe' && figura.vivo !== false && requisarEquipo(ctx, figura, efecto)) ids.push(figura.id);
+    }
+    return ids.length ? [{ tipo: 'requisar_equipo', heroes: ids }] : [];
+  }
+  if (efecto.tipo === 'devolver_equipo') {
+    const actor = ctx.estado.figuras?.find((f) => f.id === disparador);
+    let candidatos = (ctx.estado.figuras ?? []).filter((f) => f?.bando === 'heroe' && f.vivo !== false);
+    if (efecto.a === 'heroe') candidatos = actor ? [actor] : [];
+    if (efecto.a === 'sala') {
+      const sala = actor?.pos ? salaDeMision(ctx.estado.datos?.geometria, actor.pos) : null;
+      candidatos = sala == null ? [] : candidatos.filter((f) => f.pos && salaDeMision(ctx.estado.datos?.geometria, f.pos) === sala);
+    }
+    const ids = candidatos.filter((f) => devolverEquipo(ctx, f)).map((f) => f.id);
+    return ids.length ? [{ tipo: 'devolver_equipo', heroes: ids }] : [];
+  }
+  if (efecto.tipo === 'prohibir_busqueda') {
+    const casillas = structuredClone(efecto.casillas ?? []);
+    ctx.estado.mision.sin_busqueda = ctx.estado.mision.sin_busqueda ?? [];
+    ctx.estado.mision.sin_busqueda.push({ casillas, que: structuredClone(efecto.que ?? ['tesoro']) });
+    return [{ tipo: 'prohibir_busqueda', casillas }];
+  }
   if (efecto.tipo === 'abrir_puertas') {
     const abiertas = [];
     for (const d of efecto.puertas ?? []) {
@@ -388,13 +427,14 @@ export function evaluarMomentos(ctx) {
       const disparador = disparadorDe(ctx, momento);
       ctx._focoMomento = momento.cuando?.si_vivo ?? null;
       if (momento.cuando?.tipo === 'llegar') recordarDentro(ctx.estado, momento);
-      ctx._momentosEnEstaAccion.add(momento.id);
-      if (!ctx.estado.mision.momentos_hechos.includes(momento.id)) ctx.estado.mision.momentos_hechos.push(momento.id);
       const eventosEfecto = []; const emitirReal = ctx.emitir;
       ctx.emitir = (e) => eventosEfecto.push(e);
       const dados = []; const efectos = []; const textosAzar = [];
       for (const efecto of momento.efectos ?? []) efectos.push(...aplicarEfecto(ctx, efecto, disparador, dados, textosAzar));
       ctx.emitir = emitirReal;
+      ctx._momentosEnEstaAccion.add(momento.id);
+      if (momento.solo_si_efecto === true && efectos.length === 0) continue;
+      if (!ctx.estado.mision.momentos_hechos.includes(momento.id)) ctx.estado.mision.momentos_hechos.push(momento.id);
       const texto = [momento.texto ?? '', ...textosAzar].filter(Boolean).join('\n\n');
       emitirReal({ tipo: 'momento', id: momento.id, titulo: momento.titulo ?? null, texto, mesa: momento.mesa ?? null, imagen: momento.imagen ?? null, efectos, dados });
       for (const e of eventosEfecto) emitirReal(e);

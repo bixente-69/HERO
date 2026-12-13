@@ -6,6 +6,7 @@ import {
   casillasDePieza,
   vecina,
   ORDEN_DIRECCIONES,
+  OPUESTA,
   compararCasillas,
 } from '../nucleo/coordenadas.js';
 
@@ -20,7 +21,9 @@ import { entradaCatalogo } from '../nucleo/estado.js';
 // ── Trampas a la vista (11/12/2026, reglas de Bixente) ───────────────────────────────────────────────────────────────
 // · El alcance de un héroe SIGUE más allá de las trampas a la vista que se pueden saltar o esquivar (foso, lanza, dardo…):
 //   cada casilla de trampa cuesta 1 como una normal. Al cruzarlas hay que tirar: 1 trampa = 1 dado, 2 seguidas = 1+2 = 3,
-//   3 seguidas = 1+2+4 = 7… (`dadosPorTrampas`). Todos los dados deben sacar 3 o más. El salto va en línea recta.
+//   3 seguidas = 1+2+4 = 7… (`dadosPorTrampas`). Todos los dados deben sacar 3 o más. Las trampas de un tramo se cruzan en línea recta;
+//   13/12/2026 (Bixente, foso en la esquina de un pasillo): el paso de SALIDA puede girar (no volver atrás) y caer en
+//   cualquier casilla libre junto a la última trampa, como dice la regla del libro («hasta tres casillas posibles»).
 // · Los monstruos ignoran las trampas, salvo los fosos (y los bloques caídos, que ya son casillas bloqueadas): los rodean.
 
 /** Dados para saltar/esquivar o desactivar `n` trampas seguidas: 2^n − 1 (1, 3, 7, 15…). */
@@ -87,7 +90,7 @@ function direccionPaso(desde, hacia) {
 /**
  * Tramos de trampas a la vista que una ruta de héroe cruza (sin terminar en ellas).
  * Devuelve [{ inicio, fin, trampas:[ids], dados }] (índices en la ruta: inicio = primera trampa, fin = primera casilla tras el tramo)
- * o { error } si un tramo no se puede saltar o no va en línea recta.
+ * o { error } si un tramo no se puede saltar, no va en línea recta o la salida vuelve atrás (la salida sí puede girar).
  */
 export function tramosDeSalto(estado, figura, ruta) {
   const porCasilla = new Map();
@@ -110,7 +113,9 @@ export function tramosDeSalto(estado, figura, ruta) {
     const dir = direccionPaso(antes, ruta[inicio]);
     for (let k = inicio; k <= i; k++) {
       const previa = k === 0 ? figura.pos : ruta[k - 1];
-      if (direccionPaso(previa, ruta[k]) !== dir) return { error: 'requisitos_salto' };
+      const paso = direccionPaso(previa, ruta[k]);
+      // Las trampas, en línea recta; el paso de salida (k === i) puede girar, pero no volver atrás.
+      if (k < i ? paso !== dir : (paso == null || paso === OPUESTA[dir])) return { error: 'requisitos_salto' };
     }
     tramos.push({ inicio, fin: i, trampas, dados: dadosPorTrampas(trampas.length) });
   }
@@ -342,7 +347,7 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
   // Trampas A LA VISTA (descubiertas, con ficha o ya disparadas), solo para héroes/aliados.
   // Campo misión 4 (30/11/2026): una trampa OCULTA no corta el alcance ni se anuncia; `mover` la dispara al pisarla.
   // 11/12/2026: las trampas a la vista que se pueden saltar/esquivar ya NO cortan el alcance: se cruzan en línea recta
-  // (cuestan 1 casilla cada una) y la casilla de destino lleva `salto` con los dados que habrá que tirar.
+  // (cuestan 1 casilla cada una; 13/12/2026: al salir se puede girar) y la casilla de destino lleva `salto` con los dados que habrá que tirar.
   const trampaPorCasilla = new Map();
   if (esHeroeAliado) {
     for (const t of estado?.tablero?.trampas ?? []) {
@@ -394,9 +399,10 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
     if (cur.coste >= limite || cur.terminal) continue;
 
     for (const dir of ORDEN_DIRECCIONES) {
-      if (cur.tramo && dir !== cur.tramo.dir) continue;
       const sig = vecina(cur.pos, dir);
       if (!sig) continue;
+      // Sobre un tramo de trampas: se sigue recto; girar solo para SALIR a una casilla sin trampa (13/12/2026), nunca atrás.
+      if (cur.tramo && dir !== cur.tramo.dir && (dir === OPUESTA[cur.tramo.dir] || trampaPorCasilla.has(sig))) continue;
       if (sig === orig) continue;
       if (fosos.has(sig)) continue;
 

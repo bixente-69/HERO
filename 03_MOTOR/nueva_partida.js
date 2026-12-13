@@ -20,6 +20,38 @@ function buscarCatalogo(catalogo, id) {
   return null;
 }
 
+function claveNombre(texto) {
+  return String(texto ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+function hechizosDeMonstruo(paquete, entrada) {
+  const fuente = paquete.catalogo?.hechizos;
+  // El generador de paquetes (paquete_app.py) ya deja resueltos los ids en `hechizos_ids` (con repeticiones y los de la capa del usuario).
+  if (Array.isArray(entrada?.hechizos_ids) && entrada.hechizos_ids.length) {
+    const existe = (id) => (Array.isArray(fuente) ? fuente.some((e) => e?.id === id) : Object.hasOwn(fuente ?? {}, id));
+    return entrada.hechizos_ids.filter((id) => typeof id === 'string' && existe(id)).map((ref) => ({ ref }));
+  }
+  if (!Array.isArray(entrada?.hechizos)) return [];
+  const entradas = Array.isArray(fuente)
+    ? fuente.map((e) => [e?.id, e])
+    : Object.entries(fuente ?? {});
+  const terror = entradas.filter(([, e]) => e?.tipo === 'terror');
+  const resultado = [];
+  for (const original of entrada.hechizos) {
+    const texto = typeof original === 'string' ? original : original?.id;
+    if (!texto) continue;
+    const doble = /\(\s*dos\s+veces\s*\)\s*$/i.test(texto);
+    const limpio = texto.replace(/\(\s*dos\s+veces\s*\)\s*$/i, '').trim();
+    const clave = claveNombre(limpio);
+    const hallado = terror.find(([id, e]) => id === limpio || claveNombre(e?.nombre) === clave
+      || (Array.isArray(e?.alias) ? e.alias : [e?.alias]).some((a) => claveNombre(a) === clave));
+    if (!hallado?.[0]) continue;
+    resultado.push({ ref: hallado[0] });
+    if (doble) resultado.push({ ref: hallado[0] });
+  }
+  return resultado;
+}
+
 /**
  * C1 (Luna, 09/12/2026): una Plaza cubre habitaciones y pasillos y «no tiene paredes»; el paquete lo dice con `plan.sin_muros: ["J7:Q13"]`.
  * Se quitan las paredes del tablero que quedan entre dos casillas de ese rectángulo (las de su contorno exterior se conservan).
@@ -213,6 +245,11 @@ function figurasDeMonstruos(paquete, indicesOmitidos = new Set()) {
     if (entrada.w !== undefined) figura.w = clonar(entrada.w);
     if (entrada.h !== undefined) figura.h = clonar(entrada.h);
     poner('pm', stats.mente);
+    if (Object.hasOwn(monstruo, 'hechizos')) figura.hechizos = clonar(monstruo.hechizos);
+    else {
+      const hechizos = hechizosDeMonstruo(paquete, entrada);
+      if (hechizos.length) figura.hechizos = hechizos;
+    }
     figuras.push(figura);
   });
   return figuras;

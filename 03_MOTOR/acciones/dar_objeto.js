@@ -17,6 +17,7 @@ export const tanda = 'A3d';
 export function aplicar(ctx, accion) {
   const figura = obtenerFiguraActor(ctx);
   comprobarBando(ctx, figura, ['heroe', 'aliado']);
+  if (figura.requisado) ctx.rechazar('equipo_requisado');
 
   // no_es_su_turno si el que da no tiene el turno
   if (ctx.estado.turno?.fase !== 'heroes' || ctx.estado.turno?.actor !== figura.id) {
@@ -32,6 +33,7 @@ export function aplicar(ctx, accion) {
   if (!destinatario || destinatario.vivo === false || destinatario.bando !== 'heroe') {
     ctx.rechazar('objetivo_invalido');
   }
+  if (destinatario.requisado) ctx.rechazar('equipo_requisado');
 
   const esAdyacente = contiguas(figura, destinatario);
   const zona = zonaDeBusqueda(ctx.estado, figura);

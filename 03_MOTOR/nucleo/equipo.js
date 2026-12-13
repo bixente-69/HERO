@@ -277,6 +277,12 @@ export function empunarArma(ctx, figura, ref) {
 }
 
 export function dadosDeEquipo(catalogo, figura) {
+  if (figura?.requisado) {
+    return {
+      ataque_dados: figura.requisado.dados?.ataque ?? 1,
+      defensa_dados: figura.requisado.dados?.defensa ?? 2,
+    };
+  }
   const equipados = itemsEquipados(figura);
   let ataqueArma = 0;
   let armaInicial = false;
@@ -322,6 +328,37 @@ export function dadosDeEquipo(catalogo, figura) {
     ataque_dados: ataqueTotal,
     defensa_dados: defensaTotal,
   };
+}
+
+export function requisarEquipo(ctx, figura, dados = {}) {
+  if (!figura || figura.requisado) return false;
+  const guardado = { dados: { ataque: dados.ataque ?? 1, defensa: dados.defensa ?? 2 } };
+  for (const clave of ['arma', 'equipo', 'hechizos', 'ataque_por_modalidad']) {
+    if (Object.hasOwn(figura, clave)) guardado[clave] = structuredClone(figura[clave]);
+  }
+  figura.requisado = guardado;
+  figura.arma = null;
+  figura.equipo = [];
+  figura.hechizos = [];
+  delete figura.ataque_por_modalidad;
+  recalcularDados(ctx, figura);
+  return true;
+}
+
+export function devolverEquipo(ctx, figura) {
+  if (!figura?.requisado) return false;
+  const guardado = figura.requisado;
+  const recogido = Array.isArray(figura.equipo) ? structuredClone(figura.equipo) : [];
+  if (Object.hasOwn(guardado, 'arma')) figura.arma = structuredClone(guardado.arma);
+  else delete figura.arma;
+  figura.equipo = [...(guardado.equipo ?? []), ...recogido];
+  if (Object.hasOwn(guardado, 'hechizos')) figura.hechizos = structuredClone(guardado.hechizos);
+  else delete figura.hechizos;
+  if (Object.hasOwn(guardado, 'ataque_por_modalidad')) figura.ataque_por_modalidad = structuredClone(guardado.ataque_por_modalidad);
+  else delete figura.ataque_por_modalidad;
+  delete figura.requisado;
+  recalcularDados(ctx, figura);
+  return true;
 }
 
 export function recalcularDados(ctx, figura) {

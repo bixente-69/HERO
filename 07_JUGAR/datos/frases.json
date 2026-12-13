@@ -241,7 +241,7 @@
     "puerta_no_cerrable": "Una puerta abierta no se puede volver a cerrar.",
     "sin_herramientas": "Necesitas herramientas o ser el Enano para desactivar trampas o despejar bloques.",
     "trampa_no_descubierta": "La trampa no ha sido descubierta todavía.",
-    "requisitos_salto": "Para saltar o esquivar trampas hay que cruzarlas en línea recta y caer en una casilla libre.",
+    "requisitos_salto": "Para saltar o esquivar trampas hay que cruzarlas en línea recta (al caer puedes girar, pero no volver atrás) y caer en una casilla libre.",
     "trampa_no_saltable": "Esta trampa no se puede saltar.",
     "trampa_no_desactivable": "Esta trampa no se puede desactivar.",
     "pendiente_sin_resolver": "Tienes una tirada o elección pendiente por resolver.",
@@ -264,7 +264,9 @@
     "sin_camino": "No puede llegar hasta ningún héroe.",
     "sin_objetivo": "No tiene objetivos a su alcance.",
     "inmovil": "No se puede mover.",
-    "hechizo_usado": "Ya ha usado su hechizo."
+    "hechizo_usado": "Ya ha usado su hechizo.",
+    "equipo_requisado": "Te han quitado el equipo: hasta recuperarlo no puedes usar armas, objetos, pociones ni hechizos.",
+    "busqueda_prohibida": "Aquí no se puede buscar."
   },
   "escena": {
     "resistencia": "RESISTENCIA",

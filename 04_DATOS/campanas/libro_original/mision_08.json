@@ -2451,7 +2451,15 @@
      "hechizos de fuego"
     ],
     "carta_estado": "pendiente",
-    "carta_nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales."
+    "carta_nota": "Los jefes de los libros de misiones no traen hoja de monstruo (sus cifras salen de la tabla del libro). Hoja nueva al estilo de las originales.",
+    "hechizos_ids": [
+     "hechizo_bola_en_llamas",
+     "hechizo_tormenta_de_fuego",
+     "hechizo_tempestad_terror",
+     "hechizo_invocar_orcos",
+     "hechizo_miedo",
+     "hechizo_huida_fugaz"
+    ]
    },
    "esqueleto": {
     "id": "esqueleto",
@@ -3313,6 +3321,57 @@
      "zoryana"
     ]
    },
+   "hechizo_bola_en_llamas": {
+    "id": "hechizo_bola_en_llamas",
+    "nombre": "Bola en Llamas",
+    "alias": [
+     "Bola en Llamas"
+    ],
+    "grupo": "terror",
+    "tipo": "terror",
+    "origen": "heroquest",
+    "expansion": "caja_base",
+    "soporte": "carta",
+    "efecto": "Este Hechizo puede lanzarse sobre cualquier Héroe, envolviéndolo en una Bola en Llamas. Provoca un Daño de 2 Puntos Corporales. El Héroe tira 2 Dados Rojos. Por cada 5 o 6 que saque, el Daño se reduce 1 Punto.",
+    "alcance": "linea_de_vision",
+    "objetivo": "heroe",
+    "usos": 1,
+    "usos_por": "mision",
+    "lanzadores": [],
+    "lanzador_texto": "Zargon, a través de los monstruos a los que se otorgue en las Notas de la Misión",
+    "permite_atravesar": {
+     "paredes": false,
+     "mobiliario": false,
+     "monstruos": false
+    },
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "requiere_linea_de_vision": true,
+    "dano_pc": 2,
+    "duracion": "instantaneo",
+    "resistencia": "El héroe tira 2 dados rojos; por cada 5 o 6 el daño se reduce 1 punto.",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf), p. 9",
+    "estado_texto": "literal_pdf",
+    "miniatura": "miniaturas/hechizo_bola_en_llamas.png",
+    "miniatura_estado": "adaptada",
+    "lanzado_por": [
+     "balur",
+     "senor_de_los_brujos",
+     "delzarron",
+     "tirrit"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/hechizos/arte_hechizo_bola_en_llamas.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
    "hechizo_cura_corporal": {
     "id": "hechizo_cura_corporal",
     "nombre": "Cura Corporal",
@@ -3849,6 +3908,52 @@
      "recorte": null
     }
    },
+   "hechizo_huida_fugaz": {
+    "id": "hechizo_huida_fugaz",
+    "nombre": "Huída Fugaz",
+    "alias": [
+     "Huída Fugaz"
+    ],
+    "grupo": "terror",
+    "tipo": "terror",
+    "origen": "heroquest",
+    "expansion": "caja_base",
+    "soporte": "carta",
+    "efecto": "Este Hechizo permite a quien lo lance desaparecer y teletransportarse instantáneamente a un lugar seguro que solo Zargon conoce. Este lugar está marcado en el Mapa de la Misión.",
+    "alcance": "lanzador",
+    "objetivo": "lanzador",
+    "usos": 1,
+    "usos_por": "mision",
+    "lanzadores": [],
+    "lanzador_texto": "Zargon, a través de los monstruos a los que se otorgue en las Notas de la Misión",
+    "permite_atravesar": {
+     "paredes": false,
+     "mobiliario": false,
+     "monstruos": false
+    },
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "duracion": "instantaneo",
+    "notas": "Teletransporta a quien lo lanza a un lugar seguro que solo Zargon conoce, marcado en el mapa de la misión.",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf), p. 9",
+    "estado_texto": "literal_pdf",
+    "miniatura": "miniaturas/hechizo_huida_fugaz.png",
+    "miniatura_estado": "adaptada",
+    "lanzado_por": [
+     "balur"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/hechizos/arte_hechizo_huida_fugaz.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
    "hechizo_imagen_doble": {
     "id": "hechizo_imagen_doble",
     "nombre": "Imagen Doble",
@@ -3913,6 +4018,58 @@
      "recorte": null
     }
    },
+   "hechizo_invocar_orcos": {
+    "id": "hechizo_invocar_orcos",
+    "nombre": "Invocar Orcos",
+    "alias": [
+     "Invocar Orcos"
+    ],
+    "grupo": "terror",
+    "tipo": "terror",
+    "origen": "heroquest",
+    "expansion": "caja_base",
+    "soporte": "carta",
+    "efecto": "Este Hechizo conjura un Grupo de Orcos para rodear y proteger a quien lo lanza. Tira 1 Dado Rojo: 1, 2 o 3 = 4 Orcos. 4 o 5 = 5 Orcos. 6 = 6 Orcos.",
+    "alcance": "lanzador",
+    "objetivo": "lanzador",
+    "usos": 1,
+    "usos_por": "mision",
+    "lanzadores": [],
+    "lanzador_texto": "Zargon, a través de los monstruos a los que se otorgue en las Notas de la Misión",
+    "permite_atravesar": {
+     "paredes": false,
+     "mobiliario": false,
+     "monstruos": false
+    },
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "duracion": "instantaneo",
+    "invoca": [
+     "orco"
+    ],
+    "notas": "Tira 1 dado rojo: 1, 2 o 3 = 4 orcos; 4 o 5 = 5 orcos; 6 = 6 orcos, alrededor de quien lo lanza.",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf), p. 7",
+    "estado_texto": "literal_pdf",
+    "miniatura": "miniaturas/hechizo_invocar_orcos.png",
+    "miniatura_estado": "adaptada",
+    "lanzado_por": [
+     "balur"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/hechizos/arte_hechizo_invocar_orcos.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "aparece_en": [
+     "junglas_m08_el_templo_en_ruinas"
+    ]
+   },
    "hechizo_madera_torcida": {
     "id": "hechizo_madera_torcida",
     "nombre": "Madera Torcida",
@@ -3975,6 +4132,63 @@
      "h": 1,
      "recorte": null
     }
+   },
+   "hechizo_miedo": {
+    "id": "hechizo_miedo",
+    "nombre": "Miedo",
+    "alias": [
+     "Miedo"
+    ],
+    "grupo": "terror",
+    "tipo": "terror",
+    "origen": "heroquest",
+    "expansion": "caja_base",
+    "soporte": "carta",
+    "efecto": "Este Hechizo hace que un Héroe entre en pánico y solo pueda utilizar un Dado de Combate para atacar. El Hechizo puede romperse en el siguiente turno. El Héroe tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe.",
+    "alcance": "linea_de_vision",
+    "objetivo": "heroe",
+    "usos": 1,
+    "usos_por": "mision",
+    "lanzadores": [],
+    "lanzador_texto": "Zargon, a través de los monstruos a los que se otorgue en las Notas de la Misión",
+    "permite_atravesar": {
+     "paredes": false,
+     "mobiliario": false,
+     "monstruos": false
+    },
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "requiere_linea_de_vision": true,
+    "duracion": "hasta_romperse",
+    "resistencia": "El héroe tira 1 dado rojo por cada Punto Mental; con un 6 el hechizo se rompe (solo puede romperse en el siguiente turno).",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf), p. 9",
+    "estado_texto": "literal_pdf",
+    "miniatura": "miniaturas/hechizo_miedo.png",
+    "miniatura_estado": "adaptada",
+    "lanzado_por": [
+     "grak",
+     "balur",
+     "senor_de_los_brujos",
+     "aparicion_terror",
+     "kessandria",
+     "senor_de_los_brujos_retorno",
+     "magrian"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/hechizos/arte_hechizo_miedo.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "aparece_en": [
+     "junglas_m04_los_tumulos_de_la_maldicion",
+     "junglas_m12_camino_a_el_desgarro_de_la_maldicion"
+    ]
    },
    "hechizo_niebla": {
     "id": "hechizo_niebla",
@@ -4386,6 +4600,120 @@
     },
     "lanzado_por": [
      "guardia_magico"
+    ]
+   },
+   "hechizo_tempestad_terror": {
+    "id": "hechizo_tempestad_terror",
+    "nombre": "Tempestad",
+    "alias": [
+     "Tempestad"
+    ],
+    "grupo": "terror",
+    "tipo": "terror",
+    "origen": "heroquest",
+    "expansion": "caja_base",
+    "soporte": "carta",
+    "efecto": "Este Hechizo crea una pequeña Tempestad que rodea a un Héroe de tu elección. Ese Héroe pierde su siguiente turno.",
+    "alcance": "linea_de_vision",
+    "objetivo": "heroe",
+    "usos": 1,
+    "usos_por": "mision",
+    "lanzadores": [],
+    "lanzador_texto": "Zargon, a través de los monstruos a los que se otorgue en las Notas de la Misión",
+    "permite_atravesar": {
+     "paredes": false,
+     "mobiliario": false,
+     "monstruos": false
+    },
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "requiere_linea_de_vision": true,
+    "duracion": "siguiente_turno",
+    "notas": "No confundir con la Tempestad heroica (hechizo_tempestad), que afecta a un monstruo.",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf), p. 7",
+    "estado_texto": "literal_pdf",
+    "miniatura": "miniaturas/hechizo_tempestad_terror.png",
+    "miniatura_estado": "adaptada",
+    "lanzado_por": [
+     "grak",
+     "balur",
+     "senor_de_los_brujos",
+     "guardia_magico",
+     "kessandria",
+     "senor_de_los_brujos_retorno",
+     "jracksfot"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/hechizos/arte_hechizo_tempestad_terror.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "aparece_en": [
+     "despertar_m05_los_horrores_de_la_sincroforma",
+     "despertar_m06_el_anillo_de_retorno",
+     "despertar_m09_el_sonido_del_cuerno_de_los_forjados",
+     "despertar_m10_el_poder_de_la_sincroforma"
+    ]
+   },
+   "hechizo_tormenta_de_fuego": {
+    "id": "hechizo_tormenta_de_fuego",
+    "nombre": "Tormenta de Fuego",
+    "alias": [
+     "Tormenta de Fuego"
+    ],
+    "grupo": "terror",
+    "tipo": "terror",
+    "origen": "heroquest",
+    "expansion": "caja_base",
+    "soporte": "carta",
+    "efecto": "Este Hechizo crea una zona de fuego que provocará un daño de 3 Puntos Corporales a todos los Héroes y Monstruos en la misma Habitación. No afecta a quien lo lanza. Inmediatamente, todas las víctimas tiran 2 Dados Rojos. Por cada 5 o 6 que saquen, el daño se reduce 1 Punto, No puede utilizarse en Pasillos.",
+    "alcance": "habitacion",
+    "objetivo": "area",
+    "usos": 1,
+    "usos_por": "mision",
+    "lanzadores": [],
+    "lanzador_texto": "Zargon, a través de los monstruos a los que se otorgue en las Notas de la Misión",
+    "permite_atravesar": {
+     "paredes": false,
+     "mobiliario": false,
+     "monstruos": false
+    },
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "dano_pc": 3,
+    "duracion": "instantaneo",
+    "resistencia": "Cada víctima tira 2 dados rojos; por cada 5 o 6 el daño se reduce 1 punto.",
+    "notas": "Daña a héroes y monstruos de la habitación, salvo a quien lo lanza. No puede usarse en pasillos.",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf), p. 9",
+    "estado_texto": "literal_pdf",
+    "miniatura": "miniaturas/hechizo_tormenta_de_fuego.png",
+    "miniatura_estado": "adaptada",
+    "lanzado_por": [
+     "balur",
+     "senor_de_los_brujos_retorno",
+     "sinestra"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/hechizos/arte_hechizo_tormenta_de_fuego.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "aparece_en": [
+     "despertar_m03_el_oraculo_de_morlenis",
+     "despertar_m06_el_anillo_de_retorno",
+     "despertar_m08_los_tesoros_del_rey_forgrin"
     ]
    },
    "hechizo_valentia": {
@@ -6409,6 +6737,7 @@
   "hechizo_a_traves_de_la_roca": "miniaturas/hechizo_a_traves_de_la_roca.png",
   "hechizo_agua_milagrosa": "miniaturas/hechizo_agua_milagrosa.png",
   "hechizo_bola_de_fuego": "miniaturas/hechizo_bola_de_fuego.png",
+  "hechizo_bola_en_llamas": "miniaturas/hechizo_bola_en_llamas.png",
   "hechizo_cura_corporal": "miniaturas/hechizo_cura_corporal.png",
   "hechizo_desaparecer": "miniaturas/hechizo_desaparecer.png",
   "hechizo_detener_el_tiempo": "miniaturas/hechizo_detener_el_tiempo.png",
@@ -6417,14 +6746,19 @@
   "hechizo_fuego_de_la_ira": "miniaturas/hechizo_fuego_de_la_ira.png",
   "hechizo_fuego_hipnotico": "miniaturas/hechizo_fuego_hipnotico.png",
   "hechizo_genio": "miniaturas/hechizo_genio.png",
+  "hechizo_huida_fugaz": "miniaturas/hechizo_huida_fugaz.png",
   "hechizo_imagen_doble": "miniaturas/hechizo_imagen_doble.png",
+  "hechizo_invocar_orcos": "miniaturas/hechizo_invocar_orcos.png",
   "hechizo_madera_torcida": "miniaturas/hechizo_madera_torcida.png",
+  "hechizo_miedo": "miniaturas/hechizo_miedo.png",
   "hechizo_niebla": "miniaturas/hechizo_niebla.png",
   "hechizo_piel_de_roca": "miniaturas/hechizo_piel_de_roca.png",
   "hechizo_rafaga": "miniaturas/hechizo_rafaga.png",
   "hechizo_regresion": "miniaturas/hechizo_regresion.png",
   "hechizo_sueno_profundo": "miniaturas/hechizo_sueno_profundo.png",
   "hechizo_tempestad": "miniaturas/hechizo_tempestad.png",
+  "hechizo_tempestad_terror": "miniaturas/hechizo_tempestad_terror.png",
+  "hechizo_tormenta_de_fuego": "miniaturas/hechizo_tormenta_de_fuego.png",
   "hechizo_valentia": "miniaturas/hechizo_valentia.png",
   "kehli": "miniaturas/kehli.png",
   "kit_herramientas": "miniaturas/kit_herramientas.png",

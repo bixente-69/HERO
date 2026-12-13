@@ -4,7 +4,7 @@ import { tirarOPedir } from './turno.js';
 import { puedePasar } from '../geometria/geometria.js';
 import { casillasDelSegmento, lineaDeVision } from '../geometria/vision.js';
 import { tratarDanoRecibido } from './muerte.js';
-import { empunarArma, esArmaInicialDe, puedeEquipar } from './equipo.js';
+import { devolverEquipo, empunarArma, esArmaInicialDe, puedeEquipar } from './equipo.js';
 import {
   estaInactiva,
   minimoDeModificadores,
@@ -67,6 +67,7 @@ export function encontrarPiezaEquipo(figura, id) {
 
 export function armaDeAtaque(ctx, figura, accion) {
   const solicitada = accion?.arma;
+  if (solicitada != null && figura?.requisado) ctx.rechazar('equipo_requisado');
   if (solicitada != null && solicitada !== figura?.arma) {
     const pieza = encontrarPiezaEquipo(figura, solicitada);
     if (!pieza) {
@@ -459,6 +460,7 @@ export function aplicarDanoDeAtaque(ctx, objetivo, atacante, dano) {
       });
     }
   }
+  if ((objetivo.pc ?? 0) <= 0) devolverEquipo(ctx, objetivo);
   tratarDanoRecibido(ctx, objetivo, { origen: 'ataque', atacante: atacante.id });
   return cantidad;
 }

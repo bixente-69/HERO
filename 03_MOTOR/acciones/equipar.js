@@ -11,6 +11,7 @@ export const tanda = 'A3d';
 export function aplicar(ctx, accion) {
   const figura = obtenerFiguraActor(ctx);
   comprobarBando(ctx, figura, ['heroe', 'aliado']);
+  if (figura.requisado) ctx.rechazar('equipo_requisado');
 
   if (ctx.estado.turno?.fase === 'heroes') {
     comprobarTurnoDeFigura(ctx, figura);
