@@ -58,7 +58,7 @@ function asegurarEstilos(doc) {
 
 function humanizarRef(ref, catalogo = {}) {
   if (!ref || typeof ref !== 'string') return '';
-  const entrada = catalogo?.equipo?.[ref] || catalogo?.artefactos?.[ref] || catalogo?.tesoros?.[ref] || catalogo?.[ref];
+  const entrada = catalogo?.equipo?.[ref] || catalogo?.mobiliario_tesoros_elementos?.[ref] || catalogo?.artefactos?.[ref] || catalogo?.tesoros?.[ref] || catalogo?.[ref];
   if (entrada?.nombre && typeof entrada.nombre === 'string') {
     return entrada.nombre;
   }
@@ -192,6 +192,7 @@ export function dibujarFin(raiz, contexto = {}) {
   async function ejecutarAnotar() {
     if (procesandoAnotar || !controlador || !libroId) return;
     procesandoAnotar = true;
+    mensajeError = '';
     render();
 
     try {
@@ -624,6 +625,15 @@ export function dibujarFin(raiz, contexto = {}) {
       ejecutarAnotar();
     });
 
+    // 13/12/2026: si «Anotar en el libro» falla, se dice aquí; antes el botón volvía sin más y parecía que no hacía nada.
+    if (mensajeError) {
+      const avisoAnotar = doc.createElement('p');
+      avisoAnotar.setAttribute('data-zona', 'error-anotar');
+      avisoAnotar.setAttribute('role', 'alert');
+      avisoAnotar.className = 'camp-fin-aviso camp-fin-aviso-error';
+      avisoAnotar.textContent = mensajeError === TXB2.errorAnotar ? mensajeError : `${TXB2.errorAnotar} ${mensajeError}`;
+      secAcciones.append(avisoAnotar);
+    }
     secAcciones.append(btnAnotar);
     cont.append(secAcciones);
 

@@ -186,6 +186,14 @@ export function completarCatalogo(paquete, catalogoApp, personajesElegidos) {
       .map(([ref]) => ref);
     const hechizos = [...new Set([...lanzables, ...propios])];
     for (const ref of equipo) if (catalogoApp.equipo?.[ref] !== undefined) resultado.catalogo.equipo[ref] ??= copia(catalogoApp.equipo[ref]);
+    // 13/12/2026: los tesoros que el héroe lleva de misiones anteriores (pociones, artefactos) viajan con él a la misión nueva.
+    for (const ref of equipo) {
+      const tesoro = catalogoApp.mobiliario_tesoros_elementos?.[ref];
+      if (catalogoApp.equipo?.[ref] === undefined && tesoro !== undefined) {
+        resultado.catalogo.mobiliario_tesoros_elementos ??= {};
+        resultado.catalogo.mobiliario_tesoros_elementos[ref] ??= copia(tesoro);
+      }
+    }
     for (const ref of hechizos) if (catalogoApp.hechizos?.[ref] !== undefined) resultado.catalogo.hechizos[ref] ??= copia(catalogoApp.hechizos[ref]);
     if (!(base in resultado.miniaturas) && heroe.miniatura_estado !== 'pendiente' && esTexto(heroe.miniatura)) {
       resultado.miniaturas[base] = heroe.miniatura;

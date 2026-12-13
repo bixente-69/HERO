@@ -13,7 +13,7 @@ export { exportar, importar, migrarPersonaje, VERSION_PERSONAJE, MIGRACIONES } f
 // ---- ayudas de la lógica ----
 export { motivoNoEquipable, equiparAlAnadir, tokensClase, claseAdmite } from './calculo/equipo.js';
 export { validarPersonaje } from './logica/validacion.js';
-export { buscarEntrada, esPermanente, cifrasDeCarta } from './calculo/catalogo.js';
+export { buscarEntrada, esPermanente, cifrasDeCarta, objetoLlevable } from './calculo/catalogo.js';
 export { slug, entero } from './logica/util.js';
 export { inversaDe } from './logica/historial.js';
 export { desglose } from './calculo/desglose.js';

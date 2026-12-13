@@ -1,7 +1,7 @@
 import { esEntero } from './util.js';
 import { validarPersonaje } from './validacion.js';
 import { buscarEntrada } from '../calculo/catalogo.js';
-import { efectosEquipo } from '../calculo/recalcular.js';
+import { efectosEquipo, recalcular } from '../calculo/recalcular.js';
 
 /**
  * Convierte un personaje guardado en la figura inicial del estado de partida (§7).
@@ -75,6 +75,19 @@ export function aFiguraInicial(personaje, idFigura, catalogo) {
       figura[k] = actuales[k];
     }
   }
+
+  // 13/12/2026 (Melar): hojas anotadas antes de que contaran los artefactos llevados (Talismán +1 PM) traen el máximo viejo;
+  // si al recalcular sale más Cuerpo o Mente, se sube el máximo y lo actual en esa diferencia (nunca se baja nada).
+  try {
+    const recalc = recalcular(personaje, catalogo)?.caracteristicas?.actuales ?? {};
+    for (const [maxK, k] of [['pc_max', 'pc'], ['pm_max', 'pm']]) {
+      if (esEntero(recalc[maxK]) && esEntero(figura[maxK]) && recalc[maxK] > figura[maxK]) {
+        const extra = recalc[maxK] - figura[maxK];
+        figura[maxK] += extra;
+        if (esEntero(figura[k])) figura[k] += extra;
+      }
+    }
+  } catch (_) { /* una hoja rara se queda con sus cifras guardadas */ }
 
   const porModalidad = actuales.ataque_por_modalidad ?? baseOrigen.ataque_por_modalidad;
   if (porModalidad && typeof porModalidad === 'object') figura.ataque_por_modalidad = { ...porModalidad };

@@ -1824,3 +1824,50 @@
   line-height: 1.3;
 }
 
+
+/* ==========================================================================
+   13/12/2026 · Dar objeto: tarjeta por compañero (miniatura, nombre, dónde está y su vida)
+   ========================================================================== */
+[data-jugar="raiz"] [data-zona="parametro"][data-modo="dar-objeto"] .dar-objeto-que {
+  color: var(--j-texto, #1f2937);
+  font-weight: 600;
+}
+[data-jugar="raiz"] [data-zona="parametro"] .dar-objeto-ayuda {
+  margin: -4px 0 8px;
+  font-size: 12px;
+  color: var(--j-texto-suave, #6b7280);
+}
+[data-jugar="raiz"] [data-zona="parametro"] button.companero-dar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px 6px 6px;
+  text-align: left;
+  border: 2px solid #c9961a;
+  transition: box-shadow .15s ease, background-color .15s ease;
+}
+[data-jugar="raiz"] [data-zona="parametro"] button.companero-dar:hover,
+[data-jugar="raiz"] [data-zona="parametro"] button.companero-dar:focus-visible {
+  background-color: rgba(245, 179, 1, .14);
+  box-shadow: 0 0 14px rgba(245, 179, 1, .55);
+}
+[data-jugar="raiz"] button.companero-dar .objetivo-miniatura-contenedor {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid #f5b301;
+}
+[data-jugar="raiz"] .companero-dar-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+[data-jugar="raiz"] .companero-dar-nombre {
+  font-weight: 700;
+  font-size: 14px;
+}
+[data-jugar="raiz"] .companero-dar-detalle {
+  font-size: 11px;
+  color: var(--j-texto-suave, #6b7280);
+}

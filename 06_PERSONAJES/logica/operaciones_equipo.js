@@ -1,4 +1,4 @@
-import { buscarEntrada } from '../calculo/catalogo.js';
+import { buscarEntrada, objetoLlevable } from '../calculo/catalogo.js';
 import { motivoNoEquipable } from '../calculo/equipo.js';
 import { anadirEquipo, sinUndefined } from './comun.js';
 import { clonar } from './util.js';
@@ -6,7 +6,7 @@ import { esVendible, precioDeVenta } from './precios.js';
 
 const fijarEquipo = (personaje, op, catalogo, opts = {}) => {
   if (opts.en_mision === true) return { rechazo: 'fuera_de_fase' };
-  if (op.equipo.some(({ ref }) => !catalogo?.equipo?.[ref])) return { rechazo: 'objeto_desconocido' };
+  if (op.equipo.some(({ ref }) => !objetoLlevable(catalogo, ref))) return { rechazo: 'objeto_desconocido' };
   if (op.equipo.some(({ cantidad }) => cantidad !== undefined && (!Number.isInteger(cantidad) || cantidad < 1))) return { rechazo: 'valor_fuera_de_rango' };
 
   const anteriores = new Map();

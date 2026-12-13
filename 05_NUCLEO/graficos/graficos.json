@@ -2128,6 +2128,17 @@
             "escena «INTERACCIÓN» cuando un portador llega a la escalera con la pieza"
           ],
           "descripcion": "un héroe sube la escalera de la mazmorra cargando un arcón hacia la luz"
+        },
+        "interaccion.dar_objeto": {
+          "archivo": "interaccion_dar_objeto.jpg",
+          "estado": "listo",
+          "fallback": "las cartas de los dos héroes y el objeto",
+          "usado_en": [
+            "escena «ENTREGA» cuando un héroe le da un objeto a otro (⋯ → Dar objeto)"
+          ],
+          "descripcion": "una guerrera le tiende un escudo a un enano en una sala de mazmorra; el objeto entregado brilla",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-12-13; original en graficos/_originales/trampas/interaccion_dar_objeto__original.png",
+          "tam_final": "960x640"
         }
       }
     }

@@ -2438,3 +2438,41 @@ to {
 }
 .momento-continuar:focus-visible { outline:3px solid #fff; outline-offset:3px; }
 @media (max-width:375px) { .momento-contenido{padding-left:16px;padding-right:16px}.momento-mesa{display:block}.momento-mesa-titulo{display:block;margin-bottom:5px} }
+
+/* 13/12/2026 · ENTREGA (Dar objeto): ilustración arriba en su fila, y entre las dos cartas el objeto cruza de una a otra */
+.escena-interaccion[data-momento="dar"] .escena-mesa { display: flex !important; flex-direction: column; align-items: center; gap: 10px; }
+.escena-interaccion[data-momento="dar"] .escena-interaccion-img { max-width: 100%; max-height: 30vh; }
+/* vertical (móvil): las dos cartas lado a lado, como en un combate, y debajo la ilustración y el objeto */
+.escena-interaccion[data-momento="dar"] .escena-cartas { display: grid; }
+/* apaisado: quien da a la izquierda, la entrega en el centro y quien recibe a la derecha (como un combate) */
+@media (min-width: 700px) and (orientation: landscape) {
+  .escena-interaccion[data-momento="dar"] .escena-cartas { display: contents; }
+  .escena-interaccion[data-momento="dar"] .escena-cartas > .escena-carta:first-child { grid-area: atacante; justify-self: end; }
+  .escena-interaccion[data-momento="dar"] .escena-cartas > .escena-carta[data-recibe="true"] { grid-area: defensor; justify-self: start; }
+}
+.escena-entrega {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  min-height: 90px;
+}
+.escena-entrega-img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(245, 179, 1, .8));
+  animation: escena-entrega-cruza 1.6s ease-in-out infinite;
+}
+.escena-entrega-icono::before { content: "\1F91D"; font-size: 44px; }
+.escena-entrega-flecha { color: #e9b949; font-size: 26px; line-height: 1; }
+@keyframes escena-entrega-cruza {
+  0% { transform: translateX(-34px) rotate(-14deg) scale(.85); opacity: .35; }
+  50% { transform: translateX(0) rotate(0) scale(1.12); opacity: 1; }
+  100% { transform: translateX(34px) rotate(12deg) scale(.9); opacity: .9; }
+}
+.escena-carta[data-recibe="true"] { box-shadow: 0 0 0 2px #f5b301, 0 0 18px rgba(245, 179, 1, .65); border-radius: 10px; }
+@media (max-width: 375px) { .escena-entrega { width: 70px; } .escena-entrega-img { width: 52px; height: 52px; } }
+@media (prefers-reduced-motion: reduce) { .escena-entrega-img { animation: none; } }

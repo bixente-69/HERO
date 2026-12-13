@@ -12,7 +12,7 @@ export function datosDeCarta(personaje = {}, catalogo = {}) {
   const heroe = catalogo?.personajes?.[personaje?.heroe_base] ?? {};
   const equipados = (personaje?.equipo ?? [])
     .filter((pieza) => pieza?.equipado)
-    .map((pieza) => catalogo?.equipo?.[pieza.ref]?.nombre ?? pieza.ref ?? '')
+    .map((pieza) => catalogo?.equipo?.[pieza.ref]?.nombre ?? catalogo?.mobiliario_tesoros_elementos?.[pieza.ref]?.nombre ?? pieza.ref ?? '')
     .filter(Boolean);
   return {
     id: personaje?.id ?? '', nombre: personaje?.nombre ?? heroe.nombre ?? 'Héroe',

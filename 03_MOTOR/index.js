@@ -9,7 +9,7 @@ export { puedePasar, salaDe, casillasDeSala } from './geometria/geometria.js';
 export { casillasAlcanzables, evaluarRuta, destinosSalto } from './geometria/movimiento.js';
 export { lineaDeVision, casillasVisibles } from './geometria/vision.js';
 export { casillasReveladas, estaRevelada } from './geometria/niebla.js';
-export { nuevaPartida } from './nueva_partida.js';
+export { nuevaPartida, mazosDePaquete } from './nueva_partida.js';
 export { adaptarAlNumeroDeHeroes, PARAMETROS_ADAPTACION } from './adaptar_heroes.js';
 export { validarEstado } from './validar.js';
 export { crearPartida, aplicarEnPartida, deshacer, repetir, verificarRepeticion, COMPAT_REPETICION } from './partida/partida.js';

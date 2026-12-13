@@ -11,7 +11,7 @@
  */
 
 export const PASO_TECLADO = 24;
-export const ANCHO_BASE = 460; // ancho de arranque (px): a este ancho todo cabe en dos filas
+export const ANCHO_BASE = 490; // ancho de arranque (px): a este ancho todo cabe en dos filas (490 desde que el tirador tiene franja propia)
 export const ANCHO_MAXIMO = 900;
 export const ANCHO_CONTENIDO = 560; // a partir de este ancho el contenido de las pestañas se ve a tamaño normal
 export const ESCALA_MINIMA = 0.82; // a anchos menores se encoge hasta esto para que quepa más sin hacer scroll

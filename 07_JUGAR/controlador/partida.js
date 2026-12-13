@@ -6,6 +6,7 @@
 import * as motorPorDefecto from '../../03_MOTOR/index.js';
 import * as personajesPorDefecto from '../../06_PERSONAJES/index.js';
 import { paqueteParaMotor } from './catalogo.js';
+import { completarMisionVieja } from './mision_vieja.js';
 import { describirPendiente, respuestaTirada, respuestaEleccion } from './pendientes.js';
 import { grupoDeAccion } from './grupos.js';
 import { modeloMapa, casillasDePieza, dadosDeCarga } from './mapa.js';
@@ -114,6 +115,11 @@ export function crearControlador(deps = {}) {
           ataque_dados: f.ataque_dados ?? stats.ataque ?? null,
           defensa_dados: f.defensa_dados ?? stats.defensa ?? null,
         };
+      },
+      // 13/12/2026: nombre de cualquier ficha del catálogo (p. ej. el objeto de una entrega)
+      nombre: (ref) => {
+        const ent = ref && motor.entradaCatalogo ? motor.entradaCatalogo(estado, ref) : null;
+        return ent?.nombre ?? null;
       },
       nombreHechizo: (hid) => {
         const ent = hid && motor.entradaCatalogo ? motor.entradaCatalogo(estado, hid) : null;
@@ -790,6 +796,24 @@ export function crearControlador(deps = {}) {
         }
       }
     } catch (_) { /* sin campaña a mano, la partida sigue como estaba */ }
+    // 13/12/2026 (Melar): partidas empezadas con una copia vieja de la misión (sin sus sucesos) o con el mazo de tesoro vacío.
+    // Se completan desde la misión actual (la de la campaña, o la guardada) y la partida se «rebasa» aquí: deshacer no
+    // vuelve a antes de este arreglo, porque el registro viejo no se repetiría igual con sucesos y cartas.
+    try {
+      let paqMision = null;
+      if (part.campana?.libro && typeof deps.campanas === 'function') {
+        paqMision = await deps.campanas()?.paqueteDeMision?.(part.campana.libro, part.campana.mision);
+      }
+      const cambios = completarMisionVieja(partidaActual.estado, paqMision ?? paq, partidaActual.registro);
+      if (paqMision && !cambios.includes('mazo')) {
+        cambios.push(...completarMisionVieja(partidaActual.estado, paq, partidaActual.registro));
+      }
+      if (cambios.length > 0) {
+        partidaActual.estado_inicial = structuredClone(partidaActual.estado);
+        partidaActual.base = partidaActual.registro?.length ?? 0;
+        if (almacen) await almacen.guardar('partidas', partidaActual.id, structuredClone(partidaActual));
+      }
+    } catch (_) { /* sin misión a mano, la partida sigue como estaba */ }
     // A8t: una partida guardada con un motor anterior puede no repetirse con las reglas de ahora («la acción 69 del registro fue rechazada al
     // repetirla» al deshacer): se comprueba una vez y, si no se repite, se «rebasa» (deshacer sigue desde aquí; lo anterior queda de historial)
     try {

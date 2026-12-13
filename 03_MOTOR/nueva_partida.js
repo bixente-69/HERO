@@ -249,6 +249,18 @@ function casillasBloqueadas(quest) {
   return resultado;
 }
 
+/**
+ * 13/12/2026: el mazo de tesoro de la misión (`plan.app.mazos.tesoro`) entra en la partida sin barajar; se baraja con la
+ * semilla al robar la primera carta. Antes la partida empezaba con `mazos: {}` y «Buscar tesoro» siempre salía vacío.
+ */
+export function mazosDePaquete(paquete) {
+  const lista = paquete?.plan?.app?.mazos?.tesoro;
+  if (!Array.isArray(lista)) return {};
+  const cartas = lista.filter((id) => typeof id === 'string' && id.length > 0);
+  if (cartas.length === 0) return {};
+  return { tesoro: { robo: [...cartas], descarte: [], barajado: false } };
+}
+
 export function nuevaPartida({ paquete, personajes, ajustes, semilla, aFiguraInicial } = {}) {
   if (!paquete || typeof paquete !== 'object' || Array.isArray(paquete)) {
     throw new DocumentoInvalido('Falta el paquete de misión');
@@ -396,7 +408,7 @@ export function nuevaPartida({ paquete, personajes, ajustes, semilla, aFiguraIni
       declaraciones: [],
     },
     pendiente: null,
-    mazos: {},
+    mazos: mazosDePaquete(paquete),
     exploraciones: [],
     fin: null,
   };

@@ -17,6 +17,19 @@ export function buscarEntrada(catalogo, id) {
   return resultado;
 }
 
+/**
+ * 13/12/2026 (Melar): lo que un héroe puede llevar en su hoja. Además del equipo de las tiendas (`equipo`), los tesoros
+ * que se encuentran jugando y se guardan en la mochila (pociones de las cartas de tesoro, la poción del laboratorio,
+ * artefactos como el Talismán): están en `mobiliario_tesoros_elementos` y no se colocan en el mapa. Antes la hoja solo
+ * aceptaba `equipo` y «Anotar en el libro» fallaba en cuanto alguien había encontrado algo.
+ */
+export function objetoLlevable(catalogo, id) {
+  const deTienda = catalogo?.equipo?.[id];
+  if (deTienda) return deTienda;
+  const tesoro = catalogo?.mobiliario_tesoros_elementos?.[id];
+  return tesoro && tesoro.colocable_en_mapa === false ? tesoro : null;
+}
+
 export function esPermanente(entrada) {
   return Boolean(entrada)
     && entrada.categoria !== 'pocion'

@@ -1,6 +1,7 @@
 import { crearPersonaje } from './personaje.js';
 import { esDeReserva, origenDe } from './origen.js';
 import { validarPersonaje } from './validacion.js';
+import { objetoLlevable } from '../calculo/catalogo.js';
 
 const enteroONull = (valor) => Number.isInteger(valor) ? valor : null;
 const textoNoVacio = (valor) => typeof valor === 'string' && valor.length > 0 ? valor : null;
@@ -11,7 +12,7 @@ export function resumenDe(personaje, catalogo) {
   const heroe = catalogo?.personajes?.[personaje.heroe_base];
   const actuales = personaje.caracteristicas?.actuales ?? {};
   const pieza = (elemento) => {
-    const entrada = catalogo?.equipo?.[elemento.ref];
+    const entrada = objetoLlevable(catalogo, elemento.ref);
     return {
       ref: elemento.ref,
       nombre: entrada?.nombre ?? elemento.ref,

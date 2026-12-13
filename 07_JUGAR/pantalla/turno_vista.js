@@ -10,7 +10,7 @@
 
 import { t, etiquetaAccion, textoMotivo, segunTablero } from './textos.js';
 import { parseCoord, rectanguloDeEnfoque } from './mapa_vista.js';
-import { dibujarHojaElegir, prepararDatosAtaque } from './hoja_elegir_vista.js';
+import { dibujarHojaElegir, prepararDatosAtaque, crearContenedorMiniaturaObjetivo } from './hoja_elegir_vista.js';
 import { datosHojaUso, explicarMotivoUso } from './uso_vista.js';
 export { rectanguloDeEnfoque };
 
@@ -684,6 +684,24 @@ export function dibujarZonaTurno(doc, params = {}) {
       h3P.textContent = etiquetaAccion(modoSeleccion.plantilla.tipo);
       zonaParam.append(h3P);
 
+      // 13/12/2026 · Dar objeto lucido: qué objeto se da, a quién (tarjeta con miniatura) y el héroe brilla en el tablero
+      const esDarObjeto = modoSeleccion.plantilla.tipo === 'dar_objeto';
+      if (esDarObjeto) {
+        zonaParam.setAttribute('data-modo', 'dar-objeto');
+        const refObj = modoSeleccion.plantilla.objeto;
+        if (refObj) {
+          const nomObj = resolverNombreActor(refObj, controlador);
+          const spanObj = doc.createElement('span');
+          spanObj.className = 'dar-objeto-que';
+          spanObj.textContent = ` · ${nomObj}`;
+          h3P.append(spanObj);
+        }
+        const pAyuda = doc.createElement('p');
+        pAyuda.className = 'dar-objeto-ayuda';
+        pAyuda.textContent = t('dar_objeto_ayuda', {}, '¿A quién se lo das? Pasa el ratón por encima para verlo en el tablero.');
+        zonaParam.append(pAyuda);
+      }
+
       const opcionesParam = modoSeleccion.parametro?.opciones ?? [];
 
       if (opcionesParam.length === 0) {
@@ -707,7 +725,11 @@ export function dibujarZonaTurno(doc, params = {}) {
           } else {
             etiquetaOpt = resolverNombreActor(optId, controlador);
           }
-          btnOpt.textContent = etiquetaOpt;
+          if (esDarObjeto) {
+            pintarCompaneroDarObjeto(doc, btnOpt, optId, etiquetaOpt, modoSeleccion.plantilla.actor, controlador, opciones);
+          } else {
+            btnOpt.textContent = etiquetaOpt;
+          }
 
           if (esMultiple) {
             const estaSel = (modoSeleccion.seleccionMultiple ?? []).includes(optId);
@@ -996,4 +1018,55 @@ export function dibujarZonaTurno(doc, params = {}) {
   }
 
   return zonaAcciones;
+}
+
+/**
+ * 13/12/2026 · Dar objeto: el botón de cada compañero es una tarjeta (miniatura + nombre + dónde está y su vida)
+ * y, al pasar el ratón o el foco, ese héroe brilla en el tablero ([data-figura][data-resaltado="entrega"]).
+ */
+function pintarCompaneroDarObjeto(doc, btn, id, nombre, actorId, controlador, opciones) {
+  btn.classList.add('companero-dar');
+  const fig = typeof controlador?.figura === 'function' ? controlador.figura(id) : null;
+  const actor = actorId && typeof controlador?.figura === 'function' ? controlador.figura(actorId) : null;
+  let archivoMin = fig?.miniatura || null;
+  if (!archivoMin && fig?.ref) {
+    let ent = null;
+    try { ent = typeof controlador?.entrada === 'function' ? controlador.entrada(fig.ref) : null; } catch (_) {}
+    archivoMin = ent?.miniatura || `miniaturas/${fig.ref}.png`;
+  }
+  btn.append(crearContenedorMiniaturaObjetivo(doc, nombre, archivoMin, opciones || {}));
+  const texto = doc.createElement('span');
+  texto.className = 'companero-dar-texto';
+  const nom = doc.createElement('span');
+  nom.className = 'companero-dar-nombre';
+  nom.textContent = nombre;
+  texto.append(nom);
+  const partes = [];
+  const a = parseCoord(actor?.pos), b = parseCoord(fig?.pos);
+  if (a && b) {
+    const pegado = Math.abs(a.col - b.col) + Math.abs(a.fila - b.fila) === 1;
+    const nomActor = actor ? resolverNombreActor(actor.id, controlador) : '';
+    partes.push(pegado
+      ? t('dar_objeto_al_lado', { heroe: nomActor }, `Al lado de ${nomActor}`)
+      : t('dar_objeto_misma_sala', {}, 'En la misma sala'));
+  }
+  if (Number.isFinite(fig?.pc)) {
+    partes.push(Number.isFinite(fig?.pc_max) ? `Vida ${fig.pc}/${fig.pc_max}` : `Vida ${fig.pc}`);
+  }
+  if (partes.length) {
+    const det = doc.createElement('span');
+    det.className = 'companero-dar-detalle';
+    det.textContent = partes.join(' · ');
+    texto.append(det);
+  }
+  btn.append(texto);
+  const resaltar = (si) => {
+    for (const el of doc.querySelectorAll?.('[data-resaltado="entrega"]') ?? []) el.removeAttribute('data-resaltado');
+    if (!si) return;
+    for (const el of doc.querySelectorAll?.(`[data-figura="${String(id).replace(/"/g, '')}"]`) ?? []) el.setAttribute('data-resaltado', 'entrega');
+  };
+  btn.addEventListener('mouseenter', () => resaltar(true));
+  btn.addEventListener('focus', () => resaltar(true));
+  btn.addEventListener('mouseleave', () => resaltar(false));
+  btn.addEventListener('blur', () => resaltar(false));
 }

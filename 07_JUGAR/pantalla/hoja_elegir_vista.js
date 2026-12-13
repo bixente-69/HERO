@@ -827,7 +827,7 @@ function crearContenedorMiniatura(doc, nombre, archivoMin, optsExtra = {}) {
   return crearTileUso(doc, { etiqueta: nombre, miniatura: archivoMin }, optsExtra);
 }
 
-function crearContenedorMiniaturaObjetivo(doc, nombre, archivoMin, optsExtra = {}) {
+export function crearContenedorMiniaturaObjetivo(doc, nombre, archivoMin, optsExtra = {}) {
   const cont = doc.createElement('div');
   cont.className = 'objetivo-miniatura-contenedor';
 

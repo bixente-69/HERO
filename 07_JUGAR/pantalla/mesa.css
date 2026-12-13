@@ -207,9 +207,9 @@
 [data-jugar="raiz"] .ventana-juego {
   position: absolute;
   z-index: 40;
-  width: min(var(--vj-ancho, 460px), calc(100vw - 12px));
+  width: min(var(--vj-ancho, 490px), calc(100vw - 12px));
   /* centrada SIN transform (un transform haría de la ventana el bloque contenedor de lo que va en position:fixed) */
-  left: calc((100% - min(var(--vj-ancho, 460px), 100vw - 12px)) / 2);
+  left: calc((100% - min(var(--vj-ancho, 490px), 100vw - 12px)) / 2);
   bottom: 14px;
   box-sizing: border-box;
   background-color: var(--j-tarjeta, #ffffff);
@@ -341,21 +341,23 @@
   display: none;
 }
 
-/* tirador de la esquina de abajo a la derecha */
+/* tirador de la esquina de abajo a la derecha: franja PROPIA de 24 px a la derecha de la barra
+   (13/12/2026: con 44×44 tapaba dos tercios del botón «⋯» y al pulsarlo se cogía el tirador) */
 [data-jugar="raiz"] .vj-redim {
   position: absolute;
   right: 0;
   bottom: 0;
   z-index: 3;
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
+  width: 24px;
+  height: 48px;
+  min-width: 24px;
+  min-height: 48px;
   margin: 0;
   padding: 0;
   border: 0;
+  border-left: 1px solid var(--j-borde, #d1d5db);
   border-radius: 0 0 13px 0;
-  background: transparent;
+  background: rgba(127, 127, 127, .10);
   color: var(--j-texto-suave, #4b5563);
   cursor: nwse-resize;
   touch-action: none;
@@ -363,8 +365,8 @@
 [data-jugar="raiz"] .vj-redim::after {
   content: "";
   position: absolute;
-  right: 4px;
-  bottom: 4px;
+  right: 5px;
+  bottom: 6px;
   width: 12px;
   height: 12px;
   opacity: .8;
@@ -414,7 +416,7 @@
 
 [data-jugar="raiz"][data-mesa="true"] .vj-panel [data-zona="turno"] {
   gap: 4px !important;
-  padding: 5px 14px 8px 6px !important; /* hueco a la derecha y abajo para el tirador de la esquina */
+  padding: 5px 30px 8px 6px !important; /* franja a la derecha para el tirador de la esquina: nada de la barra queda debajo */
   align-items: stretch !important;
 }
 
@@ -465,9 +467,11 @@
 }
 [data-jugar="raiz"][data-mesa="true"] .vj-panel .opcion-turno[data-opcion-turno="gratis"] {
   display: flex;
-  flex: 0 0 34px;
-  min-width: 34px;
+  flex: 0 0 38px;
+  min-width: 38px;
   justify-content: center;
+  font-size: 20px;
+  border: 1px solid var(--j-texto-suave, #6b7280);
 }
 
 

@@ -1604,3 +1604,20 @@
   opacity: 0.5;
   filter: grayscale(1);
 }
+
+/* 13/12/2026 · Dar objeto: el compañero sobre el que está el ratón brilla en el tablero */
+@keyframes resaltado-entrega {
+  0%, 100% { box-shadow: 0 0 0 3px #f5b301, 0 0 12px 4px rgba(245, 179, 1, .75); }
+  50% { box-shadow: 0 0 0 5px #f5b301, 0 0 24px 9px rgba(245, 179, 1, .9); }
+}
+[data-jugar="raiz"] .elemento-mapa.figura[data-resaltado="entrega"] {
+  border-radius: 50%;
+  z-index: 6;
+  animation: resaltado-entrega 1.1s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-jugar="raiz"] .elemento-mapa.figura[data-resaltado="entrega"] {
+    animation: none;
+    box-shadow: 0 0 0 4px #f5b301, 0 0 18px 6px rgba(245, 179, 1, .85);
+  }
+}

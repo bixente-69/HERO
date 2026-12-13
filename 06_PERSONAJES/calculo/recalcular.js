@@ -30,10 +30,18 @@ export function recalcular(personaje, catalogo) {
     return total + (esEntero(entrada.bonus?.[k]) ? entrada.bonus[k] : 0);
   }, 0);
   const sumaCampo = (k) => objetos.reduce((total, { entrada }) => total + (esEntero(entrada[k]) ? entrada[k] : 0), 0);
+  // 13/12/2026 (Melar): un artefacto permanente que da puntos de Cuerpo o Mente (Talismán de la Sabiduría +1 PM, Anillo de
+  // Fortaleza +1 PC) cuenta con solo llevarlo, sin «equiparlo». Su catálogo lo escribe como `bonus.pm` / `bonus.pc`.
+  const extraDeArtefactos = (recurso) => (Array.isArray(copia?.equipo) ? copia.equipo : []).reduce((total, objeto) => {
+    const entrada = buscarEntrada(catalogo, objeto?.ref);
+    if (!entrada || entrada.subtipo !== 'artefacto' || !esPermanente(entrada)) return total;
+    const cifra = entrada.bonus?.[recurso];
+    return total + (esEntero(cifra) ? cifra : 0);
+  }, 0);
   const actuales = {};
   const maximos = Object.keys(base).filter((k) => k.endsWith('_max'));
   for (const k of maximos) {
-    const maximo = Math.max(0, numeroBase(k) + bonus(k) + ajuste(k));
+    const maximo = Math.max(0, numeroBase(k) + bonus(k) + extraDeArtefactos(k.slice(0, -4)) + ajuste(k));
     const recurso = k.slice(0, -4);
     actuales[recurso] = Math.min(maximo, Math.max(0, maximo + ajuste(recurso)));
     actuales[k] = maximo;

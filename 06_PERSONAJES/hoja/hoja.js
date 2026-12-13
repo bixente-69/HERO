@@ -525,7 +525,7 @@ export function montarHoja(raiz, { controlador, ctx, urlImagen, ficheros } = {})
         .filter((eq) => typeof eq === 'object' && Boolean(eq.equipado))
         .map((eq) => {
           const ref = eq.ref || eq.id;
-          return catalogo?.equipo?.[ref]?.nombre || ref;
+          return catalogo?.equipo?.[ref]?.nombre || catalogo?.mobiliario_tesoros_elementos?.[ref]?.nombre || ref;
         });
 
       const datosCarta = {

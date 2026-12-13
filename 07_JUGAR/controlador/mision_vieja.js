@@ -1,0 +1,71 @@
+/**
+ * 07_JUGAR/controlador/mision_vieja.js — 13/12/2026 (Melar, ronda 33).
+ * Una partida guarda su propia copia de la misión al empezar. Las empezadas antes de que la misión tuviera sus sucesos
+ * (`plan.momentos`: la Llave del trono, el Talismán, la gárgola…) no los traen, y todas las empezadas antes de esta fecha
+ * tienen el mazo de tesoro vacío («Buscar tesoro» siempre «nada»). Al continuar se completan desde el paquete actual
+ * de la misión. Módulo puro: solo toca el estado que se le pasa.
+ */
+
+function casillasDeMuebles(estado) {
+  return new Set((estado?.tablero?.muebles ?? []).map((m) => m?.pos).filter(Boolean));
+}
+
+function refsDeFiguras(estado) {
+  return new Set((estado?.figuras ?? []).map((f) => f?.ref).filter(Boolean));
+}
+
+/**
+ * Un suceso ya no tiene sentido en una partida en marcha si es de inicio (la partida ya empezó) o si despierta una
+ * estatua que en la versión vieja de la misión ya era un monstruo (no hay mueble que quitar y ese monstruo ya existe).
+ */
+function sucesoYaPasado(momento, estado) {
+  if (momento?.cuando?.tipo === 'inicio') return true;
+  const efectos = Array.isArray(momento?.efectos) ? momento.efectos : [];
+  const muebles = casillasDeMuebles(estado);
+  const figuras = refsDeFiguras(estado);
+  const quitaMuebleQueNoEsta = efectos.some((e) => e?.tipo === 'quitar_mueble' && e.at && !muebles.has(e.at));
+  const traeMonstruoQueYaEsta = efectos.some((e) => e?.tipo === 'refuerzos' && e.kind && figuras.has(e.kind));
+  return quitaMuebleQueNoEsta && traeMonstruoQueYaEsta;
+}
+
+function cartasDeLaMision(paquete, estado) {
+  const lista = paquete?.plan?.app?.mazos?.tesoro;
+  if (!Array.isArray(lista)) return [];
+  const catalogo = estado?.datos?.catalogo ?? {};
+  const existe = (id) => Object.values(catalogo).some((col) => col && typeof col === 'object' && col[id]);
+  return lista.filter((id) => typeof id === 'string' && id && existe(id));
+}
+
+function seRoboAlgunaCarta(registro) {
+  return (registro ?? []).some((r) => (r?.eventos ?? []).some((e) => e?.tipo === 'carta_robada' && (e.mazo ?? 'tesoro') === 'tesoro'));
+}
+
+/**
+ * Completa en `estado` los sucesos y el mazo de tesoro que le falten. Devuelve la lista de lo que cambió
+ * (['sucesos', 'mazo']), vacía si nada.
+ */
+export function completarMisionVieja(estado, paqueteActual, registro = []) {
+  const cambios = [];
+  if (!estado || !paqueteActual) return cambios;
+  if (paqueteActual.id && estado.mision?.id && paqueteActual.id !== estado.mision.id) return cambios;
+
+  const momentos = paqueteActual.plan?.momentos;
+  if (estado.mision && !Array.isArray(estado.mision.momentos) && Array.isArray(momentos) && momentos.length > 0) {
+    const copia = structuredClone(momentos);
+    estado.mision.momentos = copia;
+    estado.mision.momentos_hechos = copia.filter((m) => sucesoYaPasado(m, estado)).map((m) => m.id);
+    cambios.push('sucesos');
+  }
+
+  const mazo = estado.mazos?.tesoro;
+  const vacio = !mazo || ((mazo.robo ?? []).length === 0 && (mazo.descarte ?? []).length === 0);
+  if (vacio && !seRoboAlgunaCarta(registro)) {
+    const cartas = cartasDeLaMision(paqueteActual, estado);
+    if (cartas.length > 0) {
+      estado.mazos = estado.mazos ?? {};
+      estado.mazos.tesoro = { robo: cartas, descarte: [], barajado: false };
+      cambios.push('mazo');
+    }
+  }
+  return cambios;
+}

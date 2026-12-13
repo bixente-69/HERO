@@ -126,6 +126,23 @@ export function construirGuion(eventos, lector) {
         break;
       }
 
+      // 13/12/2026: un héroe le da un objeto a otro → escena «ENTREGA» (cartas de los dos, el objeto y `interaccion.dar_objeto`).
+      case 'objeto_transferido': {
+        if (!ev.de || !ev.a) break;
+        const pcDe = pcEn(ev.de, i);
+        const pcA = pcEn(ev.a, i);
+        poner(i, 0, {
+          tipo: 'interaccion',
+          clave: 'dar_objeto',
+          momento: 'dar',
+          atacante: combatiente(ev.de, pcDe, pcDe),
+          defensor: combatiente(ev.a, pcA, pcA),
+          objeto: ev.objeto ?? null,
+          nombre_objeto: ev.objeto ? (lector.nombre?.(ev.objeto) ?? null) : null,
+        });
+        break;
+      }
+
       case 'objetivo_elegido': {
         const pcA = pcEn(ev.monstruo, i);
         const pcD = pcEn(ev.objetivo, i);

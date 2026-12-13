@@ -71,6 +71,9 @@ const MODALIDADES = Object.freeze({
 });
 
 const seguro = (v, d = '') => v == null || String(v) === 'undefined' || String(v) === 'null' ? d : String(v);
+function nombreObjetoEscena(paso) {
+  return seguro(paso?.nombre_objeto, paso?.objeto ? String(paso.objeto).replace(/_/g, ' ') : 'un objeto');
+}
 function numero(v, d = 0) { const n = Number(v); return Number.isFinite(n) ? n : d; }
 function tabla(frases) { return frases?.escena && typeof frases.escena === 'object' ? frases.escena : (frases || {}); }
 function f(frases, clave, defecto, datos = {}) {
@@ -89,6 +92,9 @@ export function textoDelPaso(paso = {}, frases = {}) {
     return f(frases, 'resultado_objetivo', 'Elige a {defensor}: {motivo}', { defensor: d, motivo: motivos[paso.criterio] || seguro(paso.criterio, 'es un objetivo válido').replace(/_/g, ' ') });
   }
   // Campo misión 4: interacción narrativa (coger/sacar el arcón)
+  if (paso.tipo === 'interaccion' && paso.momento === 'dar') {
+    return f(frases, 'resultado_dar_objeto', '{atacante} le da su {objeto} a {defensor}.', { atacante: a, defensor: d, objeto: nombreObjetoEscena(paso) });
+  }
   if (paso.tipo === 'interaccion') {
     const pieza = seguro(paso.pieza, 'la pieza');
     return paso.momento === 'sacar'
@@ -1005,6 +1011,8 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
       : f(frases, 'titulo_desactivar', 'DESACTIVAR TRAMPA');
   } else if (paso.tipo === 'efecto' && paso.origen === 'trampa') {
     textoTitulo = 'TRAMPA';
+  } else if (paso.tipo === 'interaccion' && paso.momento === 'dar') {
+    textoTitulo = f(frases, 'titulo_entrega', 'ENTREGA');
   } else {
     textoTitulo = f(frases, paso.tipo, TITULOS[paso.tipo]);
   }
@@ -1013,6 +1021,7 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
 
   let def = null;
   const visores = [];
+  const enMesa = []; // 13/12/2026: en la ENTREGA, la ilustración y el objeto van en el centro (la mesa), entre las dos cartas
   if (!mov) {
     const cartas = el(doc, 'div', 'escena-cartas'), atacante = paso.atacante || (paso.tipo === 'efecto' || paso.tipo === 'trampa' ? null : {});
     const contexto = { tipo: paso.tipo, raiz };
@@ -1025,7 +1034,10 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     // Campo misión 4: hueco de imagen de la interacción (interaccion.<clave> en graficos.json); sin imagen no se pinta nada.
     if (paso.tipo === 'interaccion' && paso.clave) {
       let urlInter = null; try { urlInter = opciones.urlGrafico?.(`interaccion.${paso.clave}`); } catch (_) {}
-      if (urlInter) cartas.append(el(doc, 'img', 'escena-interaccion-img', { src: urlInter, alt: '', 'data-escena': 'imagen-interaccion' }));
+      if (urlInter) {
+        const imgInter = el(doc, 'img', 'escena-interaccion-img', { src: urlInter, alt: '', 'data-escena': 'imagen-interaccion' });
+        if (paso.momento === 'dar') enMesa.push(imgInter); else cartas.append(imgInter);
+      }
     }
     const figuraDef = paso.defensor || paso.objetivos?.[0];
     if (figuraDef) {
@@ -1033,7 +1045,24 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
       cartas.append(def.c);
       visores.push(def.visor);
     }
-    if (atacante && figuraDef) {
+    if (atacante && figuraDef && paso.tipo === 'interaccion' && paso.momento === 'dar') {
+      // 13/12/2026 · ENTREGA: entre las dos cartas no va «VS» sino el objeto, que cruza de una a otra
+      const entrega = el(doc, 'span', 'escena-entrega', { 'data-escena': 'objeto-entregado' });
+      let urlObj = null;
+      try {
+        const ent = paso.objeto && typeof opciones.entradaDe === 'function' ? opciones.entradaDe(paso.objeto) : null;
+        const archivo = ent?.miniatura || (paso.objeto ? `miniaturas/${paso.objeto}.png` : null);
+        urlObj = archivo ? opciones.urlMiniatura?.(archivo) : null;
+      } catch (_) {}
+      if (urlObj) entrega.append(el(doc, 'img', 'escena-entrega-img', { src: urlObj, alt: nombreObjetoEscena(paso) }));
+      else entrega.append(el(doc, 'span', 'escena-entrega-icono', { 'aria-hidden': 'true' }));
+      const flecha = el(doc, 'span', 'escena-entrega-flecha', { 'aria-hidden': 'true' });
+      flecha.textContent = '➜';
+      entrega.append(flecha);
+      enMesa.push(entrega);
+      def?.c?.setAttribute?.('data-recibe', 'true');
+      raiz.setAttribute('data-momento', 'dar');
+    } else if (atacante && figuraDef) {
       const vs = el(doc, 'span', 'escena-vs', { 'aria-hidden': 'true' });
       let vsUrl = null; try { vsUrl = opciones.urlGrafico?.('medallon.vs'); } catch (_) {}
       if (vsUrl) { vs.classList.add('con-imagen'); vs.append(el(doc, 'img', '', { src: vsUrl, alt: '' })); }
@@ -1177,6 +1206,7 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
   }
 
   const mesa = el(doc, 'div', 'escena-mesa', { 'data-escena': 'mesa' });
+  for (const nodo of enMesa) mesa.append(nodo);
 
   // 1. Banner de arma
   if (paso.tipo === 'ataque' || paso.tipo === 'defensa' || paso.arma || paso.modalidad) {
