@@ -3511,7 +3511,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
                 delete plantilla.modalidad;
                 const actId = item.actor || sit.turno?.actor || sit.actor;
                 const datosAtaque = prepararDatosAtaque(controlador, actId, plantilla);
-                if (!plantilla.arma && datosAtaque.usoElegido) {
+                if (!plantilla.arma && datosAtaque.usoElegido && datosAtaque.usoElegido !== 'desarmado') {
                   plantilla.arma = datosAtaque.usoElegido;
                 }
               }

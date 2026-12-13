@@ -82,7 +82,7 @@ export function aplicar(ctx, accion) {
   if (esActorEspecial(accion.actor)) ctx.rechazar('no_permitido_a_figura');
   const atacante = obtenerFiguraActor(ctx);
   comprobarBando(ctx, atacante, BANDOS_ATACANTES);
-  if (atacante.requisado && accion.arma != null) ctx.rechazar('equipo_requisado');
+  if (atacante.requisado && accion.arma != null && accion.arma !== 'desarmado') ctx.rechazar('equipo_requisado');
 
   const origen = accion.origen ?? 'normal';
   const adicionalActivo = ctx.estado.turno?.ataque_adicional;
@@ -276,6 +276,7 @@ function cifraDeEstado(estado, figura, rol) {
 }
 
 function armaSinRechazo(estado, figura, accion) {
+  if (accion?.arma === 'desarmado') return null; // ficha «desarmado» de la hoja de atacar (13/12/2026)
   if (accion?.arma != null && accion.arma !== figura?.arma) {
     const enEquipado = Array.isArray(figura?.equipado) && figura.equipado.includes(accion.arma);
     const pieza = (figura?.equipo ?? []).find((item) => (

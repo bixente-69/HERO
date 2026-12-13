@@ -66,7 +66,8 @@ export function encontrarPiezaEquipo(figura, id) {
 }
 
 export function armaDeAtaque(ctx, figura, accion) {
-  const solicitada = accion?.arma;
+  // 13/12/2026: «desarmado» (ficha de la hoja de atacar) = sin arma.
+  const solicitada = accion?.arma === 'desarmado' ? null : accion?.arma;
   if (solicitada != null && figura?.requisado) ctx.rechazar('equipo_requisado');
   if (solicitada != null && solicitada !== figura?.arma) {
     const pieza = encontrarPiezaEquipo(figura, solicitada);
