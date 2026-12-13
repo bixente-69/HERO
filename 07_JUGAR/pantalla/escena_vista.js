@@ -1286,6 +1286,11 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     }
     veredicto.textContent = textoVeredicto;
     mesa.append(veredicto);
+    // 13/12/2026: ilustración del resultado (trampa.resultado_<salto|desactivar>_<exito|fallo> en graficos.json);
+    // si no existe esa imagen, no se pinta nada.
+    const claveRes = `trampa.resultado_${paso.prueba === 'salto' ? 'salto' : 'desactivar'}_${paso.exito ? 'exito' : 'fallo'}`;
+    let urlRes = null; try { urlRes = opciones.urlGrafico?.(claveRes); } catch (_) {}
+    if (urlRes) mesa.append(el(doc, 'img', 'escena-resultado-img', { src: urlRes, alt: '', 'data-escena': 'imagen-resultado' }));
   }
 
   if (paso.tipo === 'trampa') {

@@ -621,6 +621,30 @@
           "descripcion": "cualquier otra trampa: runa mágica de peligro",
           "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-23; original en graficos/_originales/trampas/trampa_otra__original.webp",
           "tam_final": "960x640"
+        },
+        "trampa.resultado_salto_exito": {
+          "archivo": "trampa_resultado_salto_exito.jpg",
+          "estado": "listo",
+          "fallback": "solo el sello del resultado",
+          "usado_en": [
+            "escena de SALTO o DESACTIVAR TRAMPA, debajo del resultado"
+          ]
+        },
+        "trampa.resultado_salto_fallo": {
+          "archivo": "trampa_resultado_salto_fallo.jpg",
+          "estado": "listo",
+          "fallback": "solo el sello del resultado",
+          "usado_en": [
+            "escena de SALTO o DESACTIVAR TRAMPA, debajo del resultado"
+          ]
+        },
+        "trampa.resultado_desactivar_fallo": {
+          "archivo": "trampa_resultado_desactivar_fallo.jpg",
+          "estado": "listo",
+          "fallback": "solo el sello del resultado",
+          "usado_en": [
+            "escena de SALTO o DESACTIVAR TRAMPA, debajo del resultado"
+          ]
         }
       }
     },
@@ -1974,6 +1998,106 @@
         },
         "escena.tormento.suelo_sala_b": {
           "archivo": "tormento_suelo_sala_b.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.bellthor": {
+          "archivo": "retorno_bellthor.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.consejo": {
+          "archivo": "retorno_consejo.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.epilogo": {
+          "archivo": "retorno_epilogo.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.jinetes": {
+          "archivo": "retorno_jinetes.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.kessandria": {
+          "archivo": "retorno_kessandria.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.m01": {
+          "archivo": "retorno_m01.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.m02": {
+          "archivo": "retorno_m02.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.m03": {
+          "archivo": "retorno_m03.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.m04": {
+          "archivo": "retorno_m04.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.m05": {
+          "archivo": "retorno_m05.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.m06": {
+          "archivo": "retorno_m06.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.m07": {
+          "archivo": "retorno_m07.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.m08": {
+          "archivo": "retorno_m08.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.m09": {
+          "archivo": "retorno_m09.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.m10": {
+          "archivo": "retorno_m10.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.mazmorra": {
+          "archivo": "retorno_mazmorra.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.momias": {
+          "archivo": "retorno_momias.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.niebla": {
+          "archivo": "retorno_niebla.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.panteones": {
+          "archivo": "retorno_panteones.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.portada": {
+          "archivo": "retorno_portada.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.senor_de_los_brujos": {
+          "archivo": "retorno_senor_de_los_brujos.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.skulmar": {
+          "archivo": "retorno_skulmar.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.tesoro": {
+          "archivo": "retorno_tesoro.jpg",
+          "estado": "listo"
+        },
+        "escena.retorno.trampa": {
+          "archivo": "retorno_trampa.jpg",
+          "estado": "listo"
+        },
+        "escena.cripta.banco": {
+          "archivo": "cripta_banco.jpg",
           "estado": "listo"
         }
       }

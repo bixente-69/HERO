@@ -2348,7 +2348,7 @@
     "titulo": "El banco se aparta",
     "texto": "Al empujar el panel oculto, el banco de alquimista se desliza un espacio hacia el norte, siguiendo la flecha marcada, y deja libre el acceso.",
     "mesa": null,
-    "imagen": null,
+    "imagen": "escena.cripta.banco",
     "efectos": [
      {
       "tipo": "mover_mueble",

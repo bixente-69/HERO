@@ -2306,6 +2306,18 @@ to {
   content: '✖';
 }
 
+/* 13/12/2026: ilustración del resultado del salto o de desactivar, debajo del sello */
+.escena-prueba_trampa .escena-resultado-img {
+  display: block;
+  margin: 10px auto 0;
+  width: min(420px, 90%);
+  max-height: 30vh;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid rgba(201, 162, 75, 0.85);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
 /* pantalla ancha: la trampa ocupa más que el héroe */
 @media (min-width: 700px) and (orientation: landscape) {
   .escena-prueba_trampa .escena-contenido,
