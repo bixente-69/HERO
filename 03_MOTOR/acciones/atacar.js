@@ -359,6 +359,8 @@ export function analisisAtaque(estado, { actor, arma, origen } = {}) {
 export function armasDelHeroe(estado, actor) {
   const heroe = figuraPorId(estado, actor);
   if (!heroe || !esHeroeOAliado(heroe)) return [];
+  // Reglas de misión (13/12/2026): con el equipo requisado no hay armas (ni las «de serie» del héroe): lucha con los dados fijos.
+  if (heroe.requisado) return [];
   const refs = new Set();
   if (heroe.arma) refs.add(heroe.arma);
   for (const item of heroe.equipo ?? []) {
