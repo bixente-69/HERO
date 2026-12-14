@@ -4,6 +4,7 @@ import { tirarOPedir } from './turno.js';
 import { puedePasar } from '../geometria/geometria.js';
 import { casillasDelSegmento, lineaDeVision } from '../geometria/vision.js';
 import { tratarDanoRecibido } from './muerte.js';
+import { danoAnulado } from './inmunidad.js';
 import { devolverEquipo, empunarArma, esArmaInicialDe, puedeEquipar } from './equipo.js';
 import {
   estaInactiva,
@@ -383,7 +384,7 @@ function resolverDefensa(ctx, contexto, dados) {
     escudos,
     dano,
   });
-  aplicarDanoDeAtaque(ctx, objetivo, atacante, dano);
+  aplicarDanoDeAtaque(ctx, objetivo, atacante, dano, contexto.arma);
   finalizarAtaque(ctx, contexto);
   return { suspendido: false };
 }
@@ -430,7 +431,15 @@ export function reanudarAtaque(ctx, pendiente, dados) {
   ctx.rechazar('objetivo_invalido');
 }
 
-export function aplicarDanoDeAtaque(ctx, objetivo, atacante, dano) {
+export function aplicarDanoDeAtaque(ctx, objetivo, atacante, dano, arma) {
+  // A1: jefes inmunes salvo un arma (Señor de los Brujos) y héroes de piedra (brebaje púrpura): el golpe no hace nada.
+  const anulado = dano > 0 ? danoAnulado(ctx.estado, objetivo, { arma: arma ?? undefined }) : null;
+  if (anulado) {
+    const evento = { tipo: 'dano_anulado', figura: objetivo.id, cantidad: dano, motivo: anulado };
+    if (typeof atacante?.ref === 'string' && atacante.ref.length > 0) evento.fuente = atacante.ref;
+    ctx.emitir(evento);
+    return 0;
+  }
   const pcAntes = typeof objetivo.pc === 'number' ? objetivo.pc : 0;
   const cantidad = Math.min(Math.max(0, dano), pcAntes);
   if (cantidad > 0) {

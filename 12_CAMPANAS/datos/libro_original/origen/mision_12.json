@@ -523,6 +523,13 @@
       ],
       "hasta": null,
       "motivo": "Es una puerta falsa tallada en roca maciza; no se puede abrir."
+     },
+     {
+      "tipo": "inmunidad",
+      "figura": "C11",
+      "salvo_armas": [
+       "filo_espiritu"
+      ]
      }
     ]
    },
@@ -601,7 +608,7 @@
     "repite": false,
     "titulo": "¡El Señor de los Brujos despierta!",
     "texto": "Al pisar la cripta rompéis el sello arcano de su prisión. Entre humo verdoso se alza el Señor de los Brujos: ningún acero ni conjuro común puede herirlo; solo el Filo del Espíritu lo daña. ¡Huid!",
-    "mesa": "Aquí es invulnerable. Avanza 1 casilla por turno, ataca con 2 dados y dispone de cuatro hechizos: Bola en Llamas, Miedo, Dominación e Invocar Muertos Vivientes.",
+    "mesa": "Avanza 1 casilla por turno y ataca con 2 dados.",
     "imagen": "escena.original.senor_brujos",
     "efectos": []
    },
@@ -681,7 +688,6 @@
  },
  "avisos": [
   "Trampa de bloque movedizo de la nota C que cae tras pasar el último héroe → opción simple: Zargon coloca el bloque en el tablero tras el paso del último aventurero.",
-  "El Señor de los Brujos consta como jefe pero es invulnerable en este reto (solo vulnerable al Filo del Espíritu) y conoce cuatro hechizos del Terror → opción simple: regla de mesa al despertar en la tumba D mientras el objetivo activo es hallar la Estrella de Occidente.",
   "El Señor de los Brujos carece de símbolo propio en el mapa; la aplicación sitúa su miniatura propia en la casilla asignada.",
   "miniaturas pendientes (sin fichero): senor_de_los_brujos"
  ],

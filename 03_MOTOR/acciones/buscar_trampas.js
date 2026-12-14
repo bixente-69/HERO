@@ -74,6 +74,11 @@ export function aplicar(ctx, accion) {
     evBusqueda.zona = zona.sala;
   }
   ctx.emitir(evBusqueda);
+  // A1: las trampas de cofre de los sucesos de misión se evitan si antes se buscaron trampas en la sala.
+  if (zona.sala != null && ctx.estado.mision && typeof ctx.estado.mision === 'object') {
+    const buscadas = Array.isArray(ctx.estado.mision.trampas_buscadas_en) ? ctx.estado.mision.trampas_buscadas_en : [];
+    if (!buscadas.includes(zona.sala)) ctx.estado.mision.trampas_buscadas_en = [...buscadas, zona.sala];
+  }
 
   for (const t of hallazgos) {
     const evTrampa = {

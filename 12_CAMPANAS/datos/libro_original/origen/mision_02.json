@@ -381,14 +381,16 @@
     "repite": false,
     "titulo": "¡Aguja envenenada!",
     "texto": "Al forzar el cierre del cofre salta una fina aguja impregnada de ponzoña que hiere al explorador. Para colmo, dentro no hay ni una sola moneda.",
-    "mesa": "Si ya habíais desarmado la trampa de aguja en mesa, ignorad la pérdida de 1 punto de cuerpo.",
+    "mesa": null,
     "imagen": "escena.general.trampa",
     "efectos": [
      {
       "tipo": "dano",
       "puntos": 1,
       "cifra": "cuerpo",
-      "a": "heroe"
+      "a": "heroe",
+      "trampa_cofre": true,
+      "texto_evitada": "Como ya habíais buscado trampas en esta sala, la aguja estaba a la vista: la apartáis sin pincharos."
      },
      {
       "tipo": "tesoro",
@@ -447,9 +449,19 @@
     "repite": false,
     "titulo": "¡Sir Ragnar hallado!",
     "texto": "Tras la puerta de la celda encontráis al caballero del rey, magullado pero firme. Desatáis sus cadenas y le ayudáis a ponerse en pie para emprender la huida.",
-    "mesa": "Quien abrió la celda mueve a Sir Ragnar tras su turno tirando 1 dado rojo (2 puntos de cuerpo, 2 dados de defensa, no ataca). No se puede buscar tesoro en la celda.",
+    "mesa": "Quien abrió la celda mueve a Sir Ragnar tras su turno tirando 1 dado rojo (2 puntos de cuerpo, 2 dados de defensa, no ataca).",
     "imagen": "escena.original.ragnar",
-    "efectos": []
+    "efectos": [
+     {
+      "tipo": "prohibir_busqueda",
+      "casillas": [
+       "F12"
+      ],
+      "que": [
+       "tesoro"
+      ]
+     }
+    ]
    },
    {
     "id": "m02_alarma",
@@ -511,27 +523,6 @@
       ]
      }
     ]
-   },
-   {
-    "id": "m02_celda_vacia",
-    "cuando": {
-     "tipo": "buscar_tesoro_en",
-     "casillas": [
-      "F12"
-     ]
-    },
-    "repite": false,
-    "titulo": "Sin tiempo en la celda",
-    "texto": "En el calabozo húmedo de Sir Ragnar no hay tesoro alguno; cada instante que perdéis aquí acerca a los guardias hacia vosotros.",
-    "mesa": "Está prohibido buscar tesoros en la celda del prisionero.",
-    "imagen": "escena.general.mazmorra",
-    "efectos": [
-     {
-      "tipo": "tesoro",
-      "oro": 0,
-      "objetos": []
-     }
-    ]
    }
   ],
   "imagenes": {
@@ -570,9 +561,7 @@
   "cierre": "Sir Ragnar logra pisar los peldaños de la escalera arropado por la escolta de los aventureros. Pese a sus graves heridas, el noble caballero dedica palabras de gratitud a sus salvadores antes de ser conducido a palacio, donde el príncipe Magnus hace entrega de la generosa paga prometida."
  },
  "avisos": [
-  "La trampa de aguja envenenada del cofre A no puede detectarse ni desactivarse previamente en la aplicación; salta automáticamente al buscar tesoro.",
-  "Control y perfil de Sir Ragnar en mesa: 2 puntos de cuerpo, defiende con 2 dados, no ataca y lo mueve quien abrió su celda tirando 1 dado rojo tras su turno.",
-  "La prohibición de buscar tesoros en la celda de Sir Ragnar tras el primer intento se mantiene en mesa."
+  "Control y perfil de Sir Ragnar en mesa: 2 puntos de cuerpo, defiende con 2 dados, no ataca y lo mueve quien abrió su celda tirando 1 dado rojo tras su turno."
  ],
  "procedencia": {
   "generado": "2026-11-27",

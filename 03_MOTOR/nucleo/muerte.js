@@ -4,6 +4,7 @@ import { terminarTurnoHeroe, consumirAccion } from './turno.js';
 import { zonaDeBusqueda } from './zona.js';
 import { aplicarEfectos, resolverEntrada } from './efectos.js';
 import { comprobarFin } from './fin.js';
+import { anotarOroHallado } from './hallazgos.js';
 
 /**
  * Calcula los candidatos de rescate para una figura de héroe a 0 PC:
@@ -161,6 +162,17 @@ export function morir(ctx, figura, causa) {
  * - Héroe a 0 PC: emite heroe_a_cero; si tiene candidatos genera pendiente 'salvar_heroe';
  *   si no tiene candidatos, muere directamente.
  */
+// A1 (M11, Bastión del Terror): el rey paga por cada monstruo abatido; el oro es para el héroe que da el golpe final.
+function pagarBaja(ctx, figura, atacanteId) {
+  const oro = ctx.estado.mision?.pago_por_baja?.[figura.ref];
+  if (figura.bando !== 'monstruo' || typeof oro !== 'number' || oro <= 0 || atacanteId == null) return;
+  const heroe = (ctx.estado.figuras ?? []).find((f) => f?.id === atacanteId);
+  if (!heroe || heroe.bando !== 'heroe' || heroe.vivo === false) return;
+  heroe.oro = (heroe.oro ?? 0) + oro;
+  anotarOroHallado(heroe, oro);
+  ctx.emitir({ tipo: 'tesoro_encontrado', actor: heroe.id, hallazgo: 'oro', oro, objeto: 'oro', especial: true });
+}
+
 export function tratarDanoRecibido(ctx, figura, info = {}) {
   if (!figura || figura.vivo === false || figura.pc > 0) {
     return;
@@ -182,6 +194,7 @@ export function tratarDanoRecibido(ctx, figura, info = {}) {
       figura: figura.id,
       motivo: 'muerte',
     });
+    pagarBaja(ctx, figura, info.atacante);
     return;
   }
 

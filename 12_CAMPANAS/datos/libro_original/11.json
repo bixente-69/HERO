@@ -39,9 +39,7 @@
     "cierre": "Con el último ocupante derrotado, el eco de la batalla se apaga en las galerías del bastión. Los héroes aseguran el complejo para las tropas del Rey y recogen las armas mágicas confiscadas a los líderes caídos."
   },
   "resumen": "El grupo asalta el Bastión del Terror para eliminar la guarnición enemiga que asola el este, neutralizar una gárgola latente vinculada a un cofre trampa y reclamar la espada mágica Azote de Orcos.",
-  "pendientes": [
-    "Cobro por monstruo eliminado (10 po goblin, 20 po orco, 30 po abominación, 50 po guerrero del terror) → opción simple: recompensa.oro en 0 y Zargon anota las bajas en la mesa para repartir el oro manualmente."
-  ],
+  "pendientes": [],
   "salida": null,
   "transporte": null,
   "cambios_mapa": [
@@ -62,6 +60,28 @@
     "derrota": null
   },
   "momentos": [
+    {
+      "id": "m11_paga_por_cabeza",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Paga por cabeza",
+      "texto": "El rey pagará por cada enemigo abatido: 10 monedas por goblin, 20 por orco, 30 por abominación y 50 por Guerrero del Terror. El oro es para quien da el golpe final.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "pago_por_baja",
+          "tarifas": {
+            "goblin": 10,
+            "orco": 20,
+            "abominacion": 30,
+            "guerrero_terror": 50
+          }
+        }
+      ]
+    },
     {
       "id": "m11_salon_trono",
       "cuando": {

@@ -131,6 +131,10 @@
       "uno": "{nombre:figura} pierde 1 punto de Cuerpo.",
       "otro": "{nombre:figura} pierde {cantidad} puntos de Cuerpo."
     },
+    "dano_anulado": {
+      "inmune": "El golpe no le hace nada a {nombre:figura}: solo puede herirle un arma muy concreta, o esa magia no le afecta.",
+      "invulnerable": "{nombre:figura} es de piedra: el daño no le afecta."
+    },
     "pc_recuperados": {
       "uno": "{nombre:figura} recupera 1 punto de Cuerpo.",
       "otro": "{nombre:figura} recupera {cantidad} puntos de Cuerpo."

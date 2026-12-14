@@ -2018,7 +2018,15 @@
     "texto": "Llamas verdes bañan la inmensa cámara de arcos negros. Rodeado de momias, el Señor de los Brujos se yergue junto a su trono, mientras el Filo del Espíritu destella en vuestras manos.",
     "mesa": "Solo el Filo del Espíritu puede dañarlo (Mov 10, Atq 5, Def 6, Cuerpo 4, Mente 6). Conoce Invocar Muertos Vivientes, Bola en Llamas, Dominación, Tempestad y dos usos de Miedo.",
     "imagen": "escena.original.trono",
-    "efectos": []
+    "efectos": [
+     {
+      "tipo": "inmunidad",
+      "figura": "X5",
+      "salvo_armas": [
+       "filo_espiritu"
+      ]
+     }
+    ]
    },
    {
     "id": "m14_senor_caido",
@@ -4825,6 +4833,50 @@
      "Ficha de Escalera de Caracol"
     ]
    },
+   "filo_espiritu": {
+    "id": "filo_espiritu",
+    "nombre": "Filo del Espíritu",
+    "categoria": "tesoro",
+    "subtipo": "artefacto",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/filo_espiritu.png",
+    "miniatura_estado": "adaptada",
+    "mision": "13. En Busca del Filo del Espíritu",
+    "descripcion": "Única arma que daña al Señor de los Brujos.",
+    "fuente": "Libro de Misiones original (nombre y misión); el efecto está en la carta física",
+    "texto_carta": "Arma: Esta Espada Mágica tiene un espeluznante mango de hueso tallado. Al utilizarla, tira 3 Dados de Ataque, o tira 4 si atacas a un Muerto Viviente (Esqueletos, Zombis o Momias). No puede ser utilizada por el Mago.",
+    "nombre_en_carta": "Filo del Espíritu",
+    "fuente_efecto": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+    "pagina_pdf": 25,
+    "fiabilidad": "texto_pdf",
+    "slot": "arma",
+    "alcance": "cuerpo_a_cuerpo",
+    "uso": "permanente",
+    "bonus": {
+     "ataque_dados": 3,
+     "ataque_dados_contra_muertos_vivientes": 4
+    },
+    "clases_excluidas": [
+     "mago"
+    ],
+    "efectos": [
+     "mas_dados_contra_muertos_vivientes"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_filo_espiritu.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
    "pocion_curativa": {
     "id": "pocion_curativa",
     "nombre": "Poción curativa",
@@ -6249,6 +6301,7 @@
   "espada_corta": "miniaturas/espada_corta.png",
   "espada_larga": "miniaturas/espada_larga.png",
   "esqueleto": "miniaturas/esqueleto.png",
+  "filo_espiritu": "miniaturas/filo_espiritu.png",
   "galaden": "miniaturas/galaden.png",
   "hechicero": "miniaturas/hechicero.png",
   "hechizo_a_traves_de_la_roca": "miniaturas/hechizo_a_traves_de_la_roca.png",
@@ -6362,8 +6415,6 @@
   ]
  },
  "avisos": [
-  "Inmunidad del Señor de los Brujos a todo salvo el Filo del Espíritu → opción simple: nota de Zargon; los jugadores aplican la restricción de daño en la mesa.",
-  "Hechizo de Miedo lanzado dos veces y repertorio ampliado del jefe → opción simple: nota de Zargon en la mesa.",
   "El Señor de los Brujos carece de símbolo propio en el mapa; la aplicación sitúa su miniatura propia de catálogo en la casilla asignada.",
   "Dificultad ajustada a difícil para cumplir el esquema de la misión.",
   "miniaturas pendientes (sin fichero): senor_de_los_brujos"

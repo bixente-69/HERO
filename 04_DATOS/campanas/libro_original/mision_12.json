@@ -2112,6 +2112,13 @@
       ],
       "hasta": null,
       "motivo": "Es una puerta falsa tallada en roca maciza; no se puede abrir."
+     },
+     {
+      "tipo": "inmunidad",
+      "figura": "C11",
+      "salvo_armas": [
+       "filo_espiritu"
+      ]
      }
     ]
    },
@@ -2190,7 +2197,7 @@
     "repite": false,
     "titulo": "¡El Señor de los Brujos despierta!",
     "texto": "Al pisar la cripta rompéis el sello arcano de su prisión. Entre humo verdoso se alza el Señor de los Brujos: ningún acero ni conjuro común puede herirlo; solo el Filo del Espíritu lo daña. ¡Huid!",
-    "mesa": "Aquí es invulnerable. Avanza 1 casilla por turno, ataca con 2 dados y dispone de cuatro hechizos: Bola en Llamas, Miedo, Dominación e Invocar Muertos Vivientes.",
+    "mesa": "Avanza 1 casilla por turno y ataca con 2 dados.",
     "imagen": "escena.original.senor_brujos",
     "efectos": []
    },
@@ -5116,6 +5123,50 @@
      "Ficha de Escalera de Caracol"
     ]
    },
+   "filo_espiritu": {
+    "id": "filo_espiritu",
+    "nombre": "Filo del Espíritu",
+    "categoria": "tesoro",
+    "subtipo": "artefacto",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/filo_espiritu.png",
+    "miniatura_estado": "adaptada",
+    "mision": "13. En Busca del Filo del Espíritu",
+    "descripcion": "Única arma que daña al Señor de los Brujos.",
+    "fuente": "Libro de Misiones original (nombre y misión); el efecto está en la carta física",
+    "texto_carta": "Arma: Esta Espada Mágica tiene un espeluznante mango de hueso tallado. Al utilizarla, tira 3 Dados de Ataque, o tira 4 si atacas a un Muerto Viviente (Esqueletos, Zombis o Momias). No puede ser utilizada por el Mago.",
+    "nombre_en_carta": "Filo del Espíritu",
+    "fuente_efecto": "Cartas HQ 1.0 sMigol 2022 (reproduccion fan de las cartas oficiales de HeroQuest 2021), texto del PDF",
+    "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf",
+    "pagina_pdf": 25,
+    "fiabilidad": "texto_pdf",
+    "slot": "arma",
+    "alcance": "cuerpo_a_cuerpo",
+    "uso": "permanente",
+    "bonus": {
+     "ataque_dados": 3,
+     "ataque_dados_contra_muertos_vivientes": 4
+    },
+    "clases_excluidas": [
+     "mago"
+    ],
+    "efectos": [
+     "mas_dados_contra_muertos_vivientes"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_filo_espiritu.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
    "mesa": {
     "id": "mesa",
     "nombre": "Mesa",
@@ -6622,6 +6673,7 @@
   "espada_corta": "miniaturas/espada_corta.png",
   "espada_larga": "miniaturas/espada_larga.png",
   "esqueleto": "miniaturas/esqueleto.png",
+  "filo_espiritu": "miniaturas/filo_espiritu.png",
   "galaden": "miniaturas/galaden.png",
   "gargola": "miniaturas/gargola.png",
   "hechicero": "miniaturas/hechicero.png",
@@ -6739,7 +6791,6 @@
  },
  "avisos": [
   "Trampa de bloque movedizo de la nota C que cae tras pasar el último héroe → opción simple: Zargon coloca el bloque en el tablero tras el paso del último aventurero.",
-  "El Señor de los Brujos consta como jefe pero es invulnerable en este reto (solo vulnerable al Filo del Espíritu) y conoce cuatro hechizos del Terror → opción simple: regla de mesa al despertar en la tumba D mientras el objetivo activo es hallar la Estrella de Occidente.",
   "El Señor de los Brujos carece de símbolo propio en el mapa; la aplicación sitúa su miniatura propia en la casilla asignada.",
   "miniaturas pendientes (sin fichero): senor_de_los_brujos"
  ],

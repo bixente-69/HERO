@@ -429,7 +429,15 @@
     "texto": "Llamas verdes bañan la inmensa cámara de arcos negros. Rodeado de momias, el Señor de los Brujos se yergue junto a su trono, mientras el Filo del Espíritu destella en vuestras manos.",
     "mesa": "Solo el Filo del Espíritu puede dañarlo (Mov 10, Atq 5, Def 6, Cuerpo 4, Mente 6). Conoce Invocar Muertos Vivientes, Bola en Llamas, Dominación, Tempestad y dos usos de Miedo.",
     "imagen": "escena.original.trono",
-    "efectos": []
+    "efectos": [
+     {
+      "tipo": "inmunidad",
+      "figura": "X5",
+      "salvo_armas": [
+       "filo_espiritu"
+      ]
+     }
+    ]
    },
    {
     "id": "m14_senor_caido",
@@ -489,8 +497,6 @@
   "cierre": "Al recibir el tajo inexorable del Filo del Espíritu, el Señor de los Brujos se disuelve en una nube fétida dejando caer un anillo mágico. Victoriosos, los héroes ascienden a la superficie donde son aclamados y condecorados solemnemente con la dignidad de Campeones del Reino."
  },
  "avisos": [
-  "Inmunidad del Señor de los Brujos a todo salvo el Filo del Espíritu → opción simple: nota de Zargon; los jugadores aplican la restricción de daño en la mesa.",
-  "Hechizo de Miedo lanzado dos veces y repertorio ampliado del jefe → opción simple: nota de Zargon en la mesa.",
   "El Señor de los Brujos carece de símbolo propio en el mapa; la aplicación sitúa su miniatura propia de catálogo en la casilla asignada.",
   "Dificultad ajustada a difícil para cumplir el esquema de la misión.",
   "miniaturas pendientes (sin fichero): senor_de_los_brujos"

@@ -178,6 +178,7 @@
     "ataque_declarado",
     "ataque_resuelto",
     "dano_infligido",
+    "dano_anulado",
     "pc_recuperados",
     "pm_cambiados",
     "ficha_calavera_colocada",

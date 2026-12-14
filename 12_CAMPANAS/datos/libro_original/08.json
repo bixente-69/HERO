@@ -45,8 +45,7 @@
   "resumen": "Los héroes descienden a las ardientes cavernas de Darkfire Crag para abatir al hechicero Balur, inmune al fuego y capaz de teletransportarse, cobrando 100 monedas de oro cada uno al regresar.",
   "pendientes": [
     "La paga real asciende a 100 piezas por aventurero (sumando 400 monedas en total para el grupo).",
-    "Balur carece de símbolo propio en el mapa; la aplicación sitúa su miniatura propia de catálogo en la casilla asignada.",
-    "Inmunidad al fuego y conjuros de Balur (incluyendo Huida Fugaz hacia XX): se gestionan en mesa mediante nota de Zargon."
+    "Balur carece de símbolo propio en el mapa; la aplicación sitúa su miniatura propia de catálogo en la casilla asignada."
   ],
   "salida": null,
   "transporte": null,
@@ -70,9 +69,17 @@
       "repite": false,
       "titulo": "El señor del fuego",
       "texto": "Un calor sofocante brota de la cámara. Escoltado por cuatro esqueletos, Balur envuelve sus manos en llamas vivas y os observa desde el fondo de la guarida.",
-      "mesa": "Los hechizos de fuego no dañan a Balur. Dispone de un solo uso de cada conjuro: Miedo, Huida Fugaz, Invocar Orcos, Tempestad, Bola en Llamas y Tormenta de Fuego.",
+      "mesa": null,
       "imagen": "escena.original.fuego",
-      "efectos": []
+      "efectos": [
+        {
+          "tipo": "inmunidad",
+          "figura": "D4",
+          "hechizos_grupo": [
+            "fuego"
+          ]
+        }
+      ]
     },
     {
       "id": "m08_camara_central",

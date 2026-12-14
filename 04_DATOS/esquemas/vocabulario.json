@@ -96,6 +96,7 @@
         "tirada",
         "tirada_pedida",
         "dano_infligido",
+        "dano_anulado",
         "pc_recuperados",
         "pm_cambiados",
         "figura_muerta",
@@ -1734,6 +1735,15 @@
                 "fuente": "cadena",
                 "pc_antes!": "natural",
                 "pc_despues!": "natural"
+            }
+        },
+        "dano_anulado": {
+            "descripcion": "Un golpe, hechizo o suceso no hace daño porque la figura es inmune (solo la hiere un arma concreta, o no le afecta ese tipo de magia) o invulnerable (convertida en piedra).",
+            "campos": {
+                "figura!": "id_local",
+                "cantidad!": "natural",
+                "motivo!": "inmune|invulnerable",
+                "fuente": "cadena"
             }
         },
         "pc_recuperados": {

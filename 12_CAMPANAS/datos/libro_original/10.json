@@ -51,7 +51,7 @@
     "El botín de 5.000 monedas de oro de la casilla B es ilusorio y desaparece al terminar la misión.",
     "El mapa oficial de esta misión no incluye marcador para el número 10 (omisión del diseño original del libro).",
     "Fantasma de Ollar actúa únicamente como monstruo errante (no hay figura de jefe en el tablero).",
-    "Las puertas del castillo trasladan al abrirlas (en el libro, al cruzarlas) y se vuelven a cerrar solas; quien cae sobre otro personaje no le quita un punto de cuerpo: se coloca a su lado."
+    "Las puertas del castillo trasladan al abrirlas (en el libro, al cruzarlas) y se vuelven a cerrar solas; si en la casilla de llegada hay alguien, pierde 1 punto de Cuerpo y se aparta a la casilla libre más cercana (en el libro vuelve a tirar los dados)."
   ],
   "salida": null,
   "transporte": null,
@@ -113,7 +113,7 @@
       "repite": false,
       "titulo": "Umbrales encantados",
       "texto": "Al abrir la puerta, no aparece ningún pasillo: un torbellino azulado ruge al otro lado del marco, listo para arrastraros a otro rincón de la fortaleza.",
-      "mesa": "Al cruzar una puerta, deteneos y tirad 2 dados rojos para moveros al número obtenido (1 puerta por turno). Si está ocupada, quien la ocupa sufre 1 daño corporal y se reubica con otra tirada.",
+      "mesa": null,
       "imagen": "escena.original.portal",
       "efectos": []
     },
@@ -208,7 +208,7 @@
       "repite": true,
       "titulo": "¡El umbral os traslada!",
       "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
-      "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+      "mesa": null,
       "imagen": "escena.original.portal",
       "efectos": [
         {
@@ -222,7 +222,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -233,7 +236,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J3"
+                  "a": "J3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -244,7 +250,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E7"
+                  "a": "E7",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -255,7 +264,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "G12"
+                  "a": "G12",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -266,7 +278,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J16"
+                  "a": "J16",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -277,7 +292,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "P10"
+                  "a": "P10",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -288,7 +306,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "Q3"
+                  "a": "Q3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -299,7 +320,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "R17"
+                  "a": "R17",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -310,7 +334,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W14"
+                  "a": "W14",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -321,7 +348,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W5"
+                  "a": "W5",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -332,7 +362,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             }
@@ -361,7 +394,7 @@
       "repite": true,
       "titulo": "¡El umbral os traslada!",
       "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
-      "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+      "mesa": null,
       "imagen": "escena.original.portal",
       "efectos": [
         {
@@ -375,7 +408,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -386,7 +422,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J3"
+                  "a": "J3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -397,7 +436,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E7"
+                  "a": "E7",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -408,7 +450,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "G12"
+                  "a": "G12",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -419,7 +464,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J16"
+                  "a": "J16",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -430,7 +478,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "P10"
+                  "a": "P10",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -441,7 +492,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "Q3"
+                  "a": "Q3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -452,7 +506,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "R17"
+                  "a": "R17",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -463,7 +520,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W14"
+                  "a": "W14",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -474,7 +534,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W5"
+                  "a": "W5",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -485,7 +548,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             }
@@ -514,7 +580,7 @@
       "repite": true,
       "titulo": "¡El umbral os traslada!",
       "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
-      "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+      "mesa": null,
       "imagen": "escena.original.portal",
       "efectos": [
         {
@@ -528,7 +594,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -539,7 +608,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J3"
+                  "a": "J3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -550,7 +622,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E7"
+                  "a": "E7",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -561,7 +636,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "G12"
+                  "a": "G12",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -572,7 +650,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J16"
+                  "a": "J16",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -583,7 +664,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "P10"
+                  "a": "P10",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -594,7 +678,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "Q3"
+                  "a": "Q3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -605,7 +692,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "R17"
+                  "a": "R17",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -616,7 +706,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W14"
+                  "a": "W14",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -627,7 +720,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W5"
+                  "a": "W5",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -638,7 +734,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             }
@@ -667,7 +766,7 @@
       "repite": true,
       "titulo": "¡El umbral os traslada!",
       "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
-      "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+      "mesa": null,
       "imagen": "escena.original.portal",
       "efectos": [
         {
@@ -681,7 +780,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -692,7 +794,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J3"
+                  "a": "J3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -703,7 +808,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E7"
+                  "a": "E7",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -714,7 +822,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "G12"
+                  "a": "G12",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -725,7 +836,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J16"
+                  "a": "J16",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -736,7 +850,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "P10"
+                  "a": "P10",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -747,7 +864,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "Q3"
+                  "a": "Q3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -758,7 +878,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "R17"
+                  "a": "R17",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -769,7 +892,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W14"
+                  "a": "W14",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -780,7 +906,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W5"
+                  "a": "W5",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -791,7 +920,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             }
@@ -820,7 +952,7 @@
       "repite": true,
       "titulo": "¡El umbral os traslada!",
       "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
-      "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+      "mesa": null,
       "imagen": "escena.original.portal",
       "efectos": [
         {
@@ -834,7 +966,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -845,7 +980,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J3"
+                  "a": "J3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -856,7 +994,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E7"
+                  "a": "E7",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -867,7 +1008,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "G12"
+                  "a": "G12",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -878,7 +1022,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J16"
+                  "a": "J16",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -889,7 +1036,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "P10"
+                  "a": "P10",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -900,7 +1050,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "Q3"
+                  "a": "Q3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -911,7 +1064,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "R17"
+                  "a": "R17",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -922,7 +1078,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W14"
+                  "a": "W14",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -933,7 +1092,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W5"
+                  "a": "W5",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -944,7 +1106,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             }
@@ -973,7 +1138,7 @@
       "repite": true,
       "titulo": "¡El umbral os traslada!",
       "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
-      "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+      "mesa": null,
       "imagen": "escena.original.portal",
       "efectos": [
         {
@@ -987,7 +1152,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -998,7 +1166,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J3"
+                  "a": "J3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1009,7 +1180,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E7"
+                  "a": "E7",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1020,7 +1194,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "G12"
+                  "a": "G12",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1031,7 +1208,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J16"
+                  "a": "J16",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1042,7 +1222,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "P10"
+                  "a": "P10",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1053,7 +1236,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "Q3"
+                  "a": "Q3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1064,7 +1250,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "R17"
+                  "a": "R17",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1075,7 +1264,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W14"
+                  "a": "W14",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1086,7 +1278,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W5"
+                  "a": "W5",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1097,7 +1292,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             }
@@ -1126,7 +1324,7 @@
       "repite": true,
       "titulo": "¡El umbral os traslada!",
       "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
-      "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+      "mesa": null,
       "imagen": "escena.original.portal",
       "efectos": [
         {
@@ -1140,7 +1338,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1151,7 +1352,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J3"
+                  "a": "J3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1162,7 +1366,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E7"
+                  "a": "E7",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1173,7 +1380,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "G12"
+                  "a": "G12",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1184,7 +1394,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J16"
+                  "a": "J16",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1195,7 +1408,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "P10"
+                  "a": "P10",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1206,7 +1422,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "Q3"
+                  "a": "Q3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1217,7 +1436,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "R17"
+                  "a": "R17",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1228,7 +1450,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W14"
+                  "a": "W14",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1239,7 +1464,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W5"
+                  "a": "W5",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1250,7 +1478,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             }
@@ -1279,7 +1510,7 @@
       "repite": true,
       "titulo": "¡El umbral os traslada!",
       "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
-      "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+      "mesa": null,
       "imagen": "escena.original.portal",
       "efectos": [
         {
@@ -1293,7 +1524,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1304,7 +1538,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J3"
+                  "a": "J3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1315,7 +1552,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E7"
+                  "a": "E7",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1326,7 +1566,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "G12"
+                  "a": "G12",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1337,7 +1580,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J16"
+                  "a": "J16",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1348,7 +1594,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "P10"
+                  "a": "P10",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1359,7 +1608,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "Q3"
+                  "a": "Q3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1370,7 +1622,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "R17"
+                  "a": "R17",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1381,7 +1636,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W14"
+                  "a": "W14",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1392,7 +1650,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W5"
+                  "a": "W5",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1403,7 +1664,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             }
@@ -1432,7 +1696,7 @@
       "repite": true,
       "titulo": "¡El umbral os traslada!",
       "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
-      "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+      "mesa": null,
       "imagen": "escena.original.portal",
       "efectos": [
         {
@@ -1446,7 +1710,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1457,7 +1724,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J3"
+                  "a": "J3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1468,7 +1738,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E7"
+                  "a": "E7",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1479,7 +1752,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "G12"
+                  "a": "G12",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1490,7 +1766,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J16"
+                  "a": "J16",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1501,7 +1780,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "P10"
+                  "a": "P10",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1512,7 +1794,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "Q3"
+                  "a": "Q3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1523,7 +1808,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "R17"
+                  "a": "R17",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1534,7 +1822,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W14"
+                  "a": "W14",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1545,7 +1836,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W5"
+                  "a": "W5",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1556,7 +1850,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             }
@@ -1585,7 +1882,7 @@
       "repite": true,
       "titulo": "¡El umbral os traslada!",
       "texto": "Al cruzar la puerta, el suelo gira bajo vuestros pies y las paredes se desdibujan: la magia de Ollar os arroja a otra cámara del castillo.",
-      "mesa": "Quien cruza el umbral se detiene y reaparece en la sala que marcan los dados rojos; si allí ya había alguien, se coloca a su lado. La puerta se cierra sola y vuelve a trasladar a quien la abra.",
+      "mesa": null,
       "imagen": "escena.original.portal",
       "efectos": [
         {
@@ -1599,7 +1896,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1610,7 +1910,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J3"
+                  "a": "J3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1621,7 +1924,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E7"
+                  "a": "E7",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1632,7 +1938,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "G12"
+                  "a": "G12",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1643,7 +1952,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "J16"
+                  "a": "J16",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1654,7 +1966,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "P10"
+                  "a": "P10",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1665,7 +1980,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "Q3"
+                  "a": "Q3",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1676,7 +1994,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "R17"
+                  "a": "R17",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1687,7 +2008,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W14"
+                  "a": "W14",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1698,7 +2022,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "W5"
+                  "a": "W5",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             },
@@ -1709,7 +2036,10 @@
               "efectos": [
                 {
                   "tipo": "teletransporte",
-                  "a": "E15"
+                  "a": "E15",
+                  "si_ocupada": {
+                    "dano": 1
+                  }
                 }
               ]
             }

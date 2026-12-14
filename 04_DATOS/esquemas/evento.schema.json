@@ -60,6 +60,7 @@
     "ataque_declarado",
     "ataque_resuelto",
     "dano_infligido",
+    "dano_anulado",
     "pc_recuperados",
     "pm_cambiados",
     "ficha_calavera_colocada",
@@ -870,6 +871,21 @@
    },
    "then": {
     "$ref": "#/$defs/dano_infligido"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "dano_anulado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/dano_anulado"
    }
   },
   {
@@ -3446,6 +3462,41 @@
     "pc_despues": {
      "type": "integer",
      "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "dano_anulado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "figura",
+    "cantidad",
+    "motivo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "dano_anulado"
+    },
+    "figura": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "cantidad": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "motivo": {
+     "enum": [
+      "inmune",
+      "invulnerable"
+     ]
+    },
+    "fuente": {
+     "type": "string",
+     "minLength": 1
     },
     "nota": {
      "type": "string"

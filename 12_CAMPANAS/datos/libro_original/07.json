@@ -55,6 +55,24 @@
   "resumen": "El mago de la corte ha desaparecido y el monarca encarga investigar su paradero. En su fortaleza protegida por guerreros de piedra, los héroes descubren que Wardoz ha mutado en zombi por culpa de la magia del Terror.",
   "momentos": [
     {
+      "id": "m07_petreos_inicio",
+      "cuando": {
+        "tipo": "inicio"
+      },
+      "repite": false,
+      "titulo": "Guardianes de roca",
+      "texto": "Se dice que los Guerreros del Terror de este bastión están tallados en roca mágica: cada uno defiende con 1 dado más de lo normal.",
+      "mesa": null,
+      "imagen": "escena.original.petreos",
+      "efectos": [
+        {
+          "tipo": "ajustar_figuras",
+          "ref": "guerrero_terror",
+          "defensa": 1
+        }
+      ]
+    },
+    {
       "id": "m07_umbral",
       "cuando": {
         "tipo": "descubrir",
@@ -83,7 +101,7 @@
       "repite": false,
       "titulo": "Guerreros de piedra",
       "texto": "Estatuas acorazadas de granito cobran impulso en las salas de guardia. Su dura piel mineral resiste los golpes mejor que el hierro.",
-      "mesa": "Los guerreros acorazados de piedra lanzan 1 dado adicional al defenderse durante toda la aventura.",
+      "mesa": null,
       "imagen": "escena.original.petreos",
       "efectos": []
     },
@@ -98,14 +116,16 @@
       "repite": false,
       "titulo": "Aguja y frasco púrpura",
       "texto": "Una aguja envenenada hiere a quien abre el cofre. En su interior solo hay un frasco sellado con un líquido violáceo imposible de identificar.",
-      "mesa": "Si ya desactivasteis la aguja en mesa, ignorad los 2 puntos de daño. Guardad el frasco hasta que alguien decida beberlo.",
+      "mesa": "Nadie sabe qué hace el frasco hasta que alguien se lo bebe.",
       "imagen": "escena.general.trampa",
       "efectos": [
         {
           "tipo": "dano",
           "puntos": 2,
           "cifra": "cuerpo",
-          "a": "heroe"
+          "a": "heroe",
+          "trampa_cofre": true,
+          "texto_evitada": "Como ya habíais buscado trampas en esta sala, la aguja estaba a la vista: la apartáis sin pincharos."
         },
         {
           "tipo": "tesoro",
@@ -175,10 +195,7 @@
     }
   ],
   "pendientes": [
-    "La gratificación real es de 100 monedas por cada héroe que regrese con vida a la escalera (400 en total para el grupo completo).",
-    "Guerreros pétreos: los enemigos acorazados de piedra suman 1 dado extra al defenderse en mesa durante esta aventura.",
-    "La trampa de aguja envenenada del cofre C no puede detectarse ni desactivarse previamente en la aplicación; salta al buscar tesoro.",
-    "Brebaje púrpura del cofre C: si un héroe lo bebe, queda petrificado durante 5 turnos completos (sin moverse, pero invulnerable a cualquier daño) y luego vuelve a la normalidad; se aplica en mesa."
+    "La gratificación real es de 100 monedas por cada héroe que regrese con vida a la escalera (400 en total para el grupo completo)."
   ],
   "fuente": {
     "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",

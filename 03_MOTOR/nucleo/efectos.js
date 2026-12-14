@@ -1,6 +1,7 @@
 import { clonar, elementoPorRef, figuraPorId } from './estado.js';
 import { debePedirTirada } from './tiradas.js';
 import { tratarDanoRecibido } from './muerte.js';
+import { danoAnulado } from './inmunidad.js';
 import { casillasDePieza, parseCasilla, vecina } from './coordenadas.js';
 import { infoGeometria, puedePasar } from '../geometria/geometria.js';
 import { aplicar as colocarMonstruo } from '../acciones/colocar_monstruo.js';
@@ -244,6 +245,15 @@ function danoTrasResistencia(cantidad, resistencia, exitos) {
 }
 
 function infligirDano(ctx, objetivo, cantidad, datos) {
+  // A1: inmunes (Balur y el fuego, el Señor de los Brujos) e invulnerables (brebaje púrpura) no pierden cuerpo.
+  const esHechizo = typeof datos.origenId === 'string' && ctx.estado.datos?.catalogo?.hechizos?.[datos.origenId] != null;
+  const anulado = Math.trunc(Number(cantidad) || 0) > 0
+    ? danoAnulado(ctx.estado, objetivo, esHechizo ? { hechizo: datos.origenId } : {})
+    : null;
+  if (anulado) {
+    ctx.emitir({ tipo: 'dano_anulado', figura: objetivo.id, cantidad: Math.trunc(cantidad), motivo: anulado, fuente: datos.origenId });
+    return;
+  }
   const pcAntes = Math.max(0, objetivo.pc ?? 0);
   const aplicado = Math.min(pcAntes, Math.max(0, Math.trunc(cantidad)));
   objetivo.pc = pcAntes - aplicado;

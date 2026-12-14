@@ -272,6 +272,31 @@
    "texto": "Armadura: Estos Brazaletes de cuero reforzado te otorgan 1 Dado de Defensa adicional. Pueden combinarse con el Yelmo y/o el Escudo."
   },
   {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": {
+      "turnos": 5
+     },
+     "modificadores": [
+      {
+       "inactivo": true
+      },
+      {
+       "invulnerable": true
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "brebaje_purpura",
+   "texto": "Quien lo bebe se convierte en estatua de piedra durante 5 turnos: no puede moverse ni actuar, pero ningún daño le afecta.",
+   "usos": 1,
+   "usos_por": "mision"
+  },
+  {
    "clase": "heroe",
    "efectos": [],
    "fiabilidad": "estructurado",

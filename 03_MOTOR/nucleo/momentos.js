@@ -6,6 +6,7 @@ import { tirarDadoCombate, tirarDadoMovimiento } from './rng.js';
 import { tratarDanoRecibido } from './muerte.js';
 import { anotarOroHallado, anotarObjetoHallado } from './hallazgos.js';
 import { devolverEquipo, requisarEquipo } from './equipo.js';
+import { danoAnulado } from './inmunidad.js';
 
 function salaDeMision(geometria, casilla) {
   const p = parseCasilla(casilla);
@@ -146,6 +147,12 @@ function aplicarDano(ctx, efecto, disparador, dadosTodos) {
       : [];
     dadosTodos.push(...dados);
     const dano = efecto.puntos == null ? dados.filter((d) => d === 'calavera').length : Math.max(0, efecto.puntos);
+    const anulado = dano > 0 && (efecto.cifra ?? 'cuerpo') === 'cuerpo' ? danoAnulado(ctx.estado, figura, {}) : null;
+    if (anulado) {
+      ctx.emitir({ tipo: 'dano_anulado', figura: figura.id, cantidad: dano, motivo: anulado, fuente: 'momento' });
+      hechos.push({ tipo: 'dano', figura: figura.id, cantidad: 0, cifra: 'cuerpo' });
+      continue;
+    }
     if (dano > 0) {
       const campo = efecto.cifra === 'mente' ? 'pm' : 'pc';
       const antes = figura[campo] ?? 0;
@@ -191,6 +198,29 @@ function aplicarTesoro(ctx, efecto, disparador) {
   }
   if (!oro && objetos.length === 0) ctx.emitir({ tipo: 'tesoro_encontrado', actor: buscador.id, hallazgo: 'vacio', especial: true });
   return [{ tipo: 'tesoro', oro: concesiones, objetos }];
+}
+
+function apartarOcupante(ctx, ocupante, siOcupada, dados) {
+  const dano = Math.max(0, siOcupada?.dano ?? 0);
+  if (dano > 0) {
+    const anulado = danoAnulado(ctx.estado, ocupante, {});
+    if (anulado) ctx.emitir({ tipo: 'dano_anulado', figura: ocupante.id, cantidad: dano, motivo: anulado, fuente: 'momento' });
+    else {
+      const antes = ocupante.pc ?? 0;
+      ocupante.pc = Math.max(0, antes - dano);
+      ctx.emitir({ tipo: 'dano_infligido', figura: ocupante.id, cantidad: Math.min(dano, antes), origen: 'sistema', fuente: 'momento', pc_antes: antes, pc_despues: ocupante.pc });
+      if (ocupante.pc <= 0) devolverEquipo(ctx, ocupante);
+      tratarDanoRecibido(ctx, ocupante, { origen: 'momento' });
+    }
+  }
+  if (ocupante.vivo === false || !ocupante.pos) return;
+  const desde = ocupante.pos;
+  const armadas = new Set((ctx.estado.tablero?.trampas ?? []).filter((t) => t?.desactivada !== true && t?.activada !== true).map((t) => t.pos));
+  const libres = casillasLibresCercanas(ctx.estado, desde).filter((c) => c !== desde);
+  const destino = libres.find((c) => !armadas.has(c)) ?? libres[0];
+  if (!destino) return;
+  ocupante.pos = destino;
+  ctx.emitir({ tipo: 'figura_reubicada', figura: ocupante.id, desde, hasta: destino, motivo: 'otro' });
 }
 
 function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
@@ -285,7 +315,42 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
     muebles.splice(muebles.indexOf(mueble), 1);
     return [{ tipo: 'quitar_mueble', mueble: mueble.ref ?? mueble.id, at: efecto.at }];
   }
+  if (efecto.tipo === 'dano' && efecto.trampa_cofre === true) {
+    // A1: la aguja del cofre no salta si antes se buscaron trampas en esta sala (M02, M07).
+    const actor = ctx.estado.figuras?.find((f) => f.id === disparador);
+    const sala = actor?.pos ? salaDe(ctx.estado.datos?.geometria, actor.pos) : null;
+    if (sala != null && (ctx.estado.mision?.trampas_buscadas_en ?? []).includes(sala)) {
+      if (efecto.texto_evitada) textosAzar.push(efecto.texto_evitada);
+      return [{ tipo: 'dano', figura: actor.id, cantidad: 0, evitada: true }];
+    }
+  }
   if (efecto.tipo === 'dano') return aplicarDano(ctx, efecto, disparador, dados);
+  if (efecto.tipo === 'inmunidad') {
+    // A1: jefes a los que solo hiere un arma (Señor de los Brujos) o a los que no dañan unos hechizos (Balur y el fuego).
+    const f = (ctx.estado.figuras ?? []).find((x) => x?.pos_inicial === efecto.figura && x.vivo !== false);
+    if (!f) return [];
+    const inmunidad = {};
+    if (Array.isArray(efecto.salvo_armas)) inmunidad.salvo_armas = [...efecto.salvo_armas];
+    if (Array.isArray(efecto.hechizos_grupo)) inmunidad.hechizos_grupo = [...efecto.hechizos_grupo];
+    f.inmunidad = inmunidad;
+    return [{ tipo: 'inmunidad', figura: f.id }];
+  }
+  if (efecto.tipo === 'ajustar_figuras') {
+    // A1 (M07): todos los monstruos de un tipo ganan (o pierden) dados, como los Guerreros del Terror de piedra.
+    const ids = [];
+    for (const f of ctx.estado.figuras ?? []) {
+      if (f?.bando !== 'monstruo' || f.ref !== efecto.ref) continue;
+      if (typeof efecto.defensa === 'number') f.defensa_dados = (f.defensa_dados ?? 0) + efecto.defensa;
+      if (typeof efecto.ataque === 'number') f.ataque_dados = (f.ataque_dados ?? 0) + efecto.ataque;
+      ids.push(f.id);
+    }
+    return ids.length ? [{ tipo: 'ajustar_figuras', figuras: ids }] : [];
+  }
+  if (efecto.tipo === 'pago_por_baja') {
+    // A1 (M11): oro por cada monstruo abatido (lo cobra muerte.js al morir el monstruo).
+    ctx.estado.mision.pago_por_baja = structuredClone(efecto.tarifas ?? {});
+    return [{ tipo: 'pago_por_baja' }];
+  }
   if (efecto.tipo === 'tesoro') return aplicarTesoro(ctx, efecto, disparador);
   if (efecto.tipo === 'azar') {
     const tirada = Array.from({ length: efecto.dados_rojos ?? 1 }, () => tirarDadoMovimiento(ctx.estado.rng).resultado);
@@ -302,6 +367,11 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
   }
   if (efecto.tipo === 'teletransporte') {
     const f = ctx.estado.figuras?.find((x) => x.id === disparador);
+    // A1 (M10): con «si_ocupada», quien estaba en la casilla de llegada pierde cuerpo y se aparta a la libre más cercana.
+    const ocupante = f && efecto.si_ocupada
+      ? (ctx.estado.figuras ?? []).find((x) => x !== f && x?.vivo !== false && x.pos === efecto.a)
+      : null;
+    if (ocupante) apartarOcupante(ctx, ocupante, efecto.si_ocupada, dados);
     // C1: quien llega y encuentra el sitio ocupado no debe aparecer encima de una trampa sin activarla.
     const libres = f ? casillasLibresCercanas(ctx.estado, efecto.a) : [];
     const armadas = new Set((ctx.estado.tablero?.trampas ?? []).filter((t) => t?.desactivada !== true && t?.activada !== true).map((t) => t.pos));
