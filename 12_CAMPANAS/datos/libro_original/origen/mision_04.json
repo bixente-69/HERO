@@ -431,7 +431,8 @@
   "recompensa": {
    "oro": 240,
    "objetos": [],
-   "arrastra": []
+   "arrastra": [],
+   "reparto": "a_repartir"
   },
   "mecanicas_tags": [
    "cofres_que_frenan"

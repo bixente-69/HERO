@@ -131,6 +131,8 @@
       "uno": "{nombre:figura} pierde 1 punto de Cuerpo.",
       "otro": "{nombre:figura} pierde {cantidad} puntos de Cuerpo."
     },
+    "bloque_caido": "¡Un bloque de piedra cae a vuestra espalda y cierra el paso en {casilla}!",
+    "traslado_por_tirada": "{nombre:figura} vuelve a tirar los dados: saca {total} y aparece en {hasta}.",
     "dano_anulado": {
       "inmune": "El golpe no le hace nada a {nombre:figura}: solo puede herirle un arma muy concreta, o esa magia no le afecta.",
       "invulnerable": "{nombre:figura} es de piedra: el daño no le afecta."

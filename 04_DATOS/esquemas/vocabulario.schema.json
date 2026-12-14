@@ -178,6 +178,8 @@
     "ataque_declarado",
     "ataque_resuelto",
     "dano_infligido",
+    "bloque_caido",
+    "traslado_por_tirada",
     "dano_anulado",
     "pc_recuperados",
     "pm_cambiados",

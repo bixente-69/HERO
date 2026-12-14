@@ -337,6 +337,8 @@ export function entrarEnCasilla(ctx, figura, casilla, opciones = {}) {
     (item) => item?.pos === casilla && item.desactivada !== true
   );
   if (!trampa) return { detenido: false, suspendido: false, continuar: false };
+  // A1b (M12, nota C): la trampa que espera a un momento «caer_bloque» no salta al pisarla; cae cuando lo diga el momento.
+  if (trampaEnEspera(ctx.estado, trampa)) return { detenido: false, suspendido: false, continuar: false };
   return activarTrampa(ctx, figura, trampa, {
     causa: opciones.causa ?? 'entrada',
     rutaRestante: opciones.rutaRestante,
@@ -417,4 +419,12 @@ export function bloqueCaidoDe(estado, trampa) {
   if (!perfilTrampa(entradaCatalogo(estado, trampa.ref)).bloquea) return null;
   const id = `cb_${trampa.id}`;
   return (estado?.tablero?.casillas_bloqueadas ?? []).find((cb) => cb?.id === id) ?? null;
+}
+
+/** A1b: true si la trampa espera a que un momento aún sin ocurrir la haga caer (efecto «caer_bloque» en su casilla). */
+export function trampaEnEspera(estado, trampa) {
+  if (!trampa || trampa.desactivada === true || trampa.activada === true) return false;
+  const hechos = estado?.mision?.momentos_hechos ?? [];
+  return (estado?.mision?.momentos ?? []).some((m) => !hechos.includes(m?.id)
+    && (m?.efectos ?? []).some((e) => e?.tipo === 'caer_bloque' && e.casilla === trampa.pos));
 }

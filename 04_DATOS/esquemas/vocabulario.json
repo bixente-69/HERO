@@ -97,6 +97,8 @@
         "tirada_pedida",
         "dano_infligido",
         "dano_anulado",
+        "bloque_caido",
+        "traslado_por_tirada",
         "pc_recuperados",
         "pm_cambiados",
         "figura_muerta",
@@ -1735,6 +1737,22 @@
                 "fuente": "cadena",
                 "pc_antes!": "natural",
                 "pc_despues!": "natural"
+            }
+        },
+        "bloque_caido": {
+            "descripcion": "Cae un bloque de piedra que deja la casilla cerrada para siempre.",
+            "campos": {
+                "casilla!": "coordenada",
+                "trampa": "id_local"
+            }
+        },
+        "traslado_por_tirada": {
+            "descripcion": "Quien estaba en la casilla de llegada de un umbral vuelve a tirar los dados y va adonde le toque.",
+            "campos": {
+                "figura!": "id_local",
+                "dados": "[positivo]",
+                "total!": "natural",
+                "hasta!": "coordenada"
             }
         },
         "dano_anulado": {

@@ -1951,7 +1951,8 @@
   "recompensa": {
    "oro": 240,
    "objetos": [],
-   "arrastra": []
+   "arrastra": [],
+   "reparto": "a_repartir"
   },
   "mecanicas_tags": [
    "rescate_de_pnj",
@@ -2038,7 +2039,7 @@
     "repite": false,
     "titulo": "¡Sir Ragnar hallado!",
     "texto": "Tras la puerta de la celda encontráis al caballero del rey, magullado pero firme. Desatáis sus cadenas y le ayudáis a ponerse en pie para emprender la huida.",
-    "mesa": "Quien abrió la celda mueve a Sir Ragnar tras su turno tirando 1 dado rojo (2 puntos de cuerpo, 2 dados de defensa, no ataca).",
+    "mesa": "Sir Ragnar tiene 2 puntos de cuerpo, se defiende con 2 dados y no ataca. Lo mueve quien abrió su celda: la app le da su turno y tira 1 dado rojo para moverlo.",
     "imagen": "escena.original.ragnar",
     "efectos": [
      {
@@ -2123,7 +2124,8 @@
   "pnj": {
    "id": "sir_ragnar",
    "at": "F12",
-   "modo": "encerrado"
+   "modo": "encerrado",
+   "movimiento_dados": 1
   },
   "fondos": {
    "sala": [
@@ -6302,9 +6304,7 @@
    }
   ]
  },
- "avisos": [
-  "Control y perfil de Sir Ragnar en mesa: 2 puntos de cuerpo, defiende con 2 dados, no ataca y lo mueve quien abrió su celda tirando 1 dado rojo tras su turno."
- ],
+ "avisos": [],
  "procedencia": {
   "generado": "2026-11-27",
   "motor": 1,

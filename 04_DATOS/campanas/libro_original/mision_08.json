@@ -81,7 +81,7 @@
     "mesa",
     "mesa_hechicero"
    ],
-   "recompensa_oro": 400,
+   "recompensa_oro": 100,
    "monstruo_errante": "abominacion"
   }
  },
@@ -2064,7 +2064,7 @@
    }
   ],
   "recompensa": {
-   "oro": 400,
+   "oro": 100,
    "objetos": [
     "varita_celeridad"
    ],
@@ -6857,7 +6857,6 @@
   ]
  },
  "avisos": [
-  "La paga real asciende a 100 piezas por aventurero (sumando 400 monedas en total para el grupo).",
   "Balur carece de símbolo propio en el mapa; la aplicación sitúa su miniatura propia de catálogo en la casilla asignada.",
   "miniaturas pendientes (sin fichero): balur"
  ],

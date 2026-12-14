@@ -3,7 +3,7 @@
  "version": 1,
  "app": {
   "nombre": "HERO",
-  "version": "0.31.15"
+  "version": "0.31.16"
  },
  "contratos": [
   {

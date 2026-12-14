@@ -82,7 +82,7 @@
     "estante_armas",
     "mesa"
    ],
-   "recompensa_oro": 400,
+   "recompensa_oro": 100,
    "monstruo_errante": "momia"
   }
  },
@@ -436,7 +436,7 @@
    }
   ],
   "recompensa": {
-   "oro": 400,
+   "oro": 100,
    "objetos": [
     "armadura_borin"
    ],
@@ -634,9 +634,7 @@
   "reglas_especiales": "Los Guerreros del Terror que custodian esta fortaleza están esculpidos en sólida roca mágica, lo que les confiere 1 dado de defensa adicional en cualquier combate. Para representar a Wardoz se emplea la figura de zombi situada en la cámara D, reconociéndolo por sus andrajosas vestiduras talares. La misión se cumple al abatir a Wardoz y retornar con vida a los escalones de partida.",
   "cierre": "Con los escritos de Wardoz bajo el brazo y tras comprobar con pesar su trágica transformación, abandonáis el baluarte y regresáis al campamento. El monarca recompensa vuestro valor con el oro convenido, lamentando la pérdida de su antiguo consejero."
  },
- "avisos": [
-  "La gratificación real es de 100 monedas por cada héroe que regrese con vida a la escalera (400 en total para el grupo completo)."
- ],
+ "avisos": [],
  "procedencia": {
   "generado": "2026-11-27",
   "motor": 1

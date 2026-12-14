@@ -3096,7 +3096,12 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
           if (fin.recompensa?.general) {
             const rg = fin.recompensa.general;
             const pGeneral = doc.createElement('p');
-            const oroG = rg.oro ? `Oro: ${rg.oro}` : '';
+            // A1b (14/12/2026): la paga «a repartir» del libro se divide entre los que cobran.
+            const nCobran = Array.isArray(rg.heroes) ? rg.heroes.length : 0;
+            const oroG = !rg.oro ? ''
+              : (rg.reparto === 'equitativo' && nCobran > 1
+                ? `Oro: ${rg.oro} a repartir entre ${nCobran} (${Math.floor(rg.oro / nCobran)} cada uno)`
+                : `Oro: ${rg.oro}`);
             const objG = Array.isArray(rg.objetos) && rg.objetos.length > 0 ? `Objetos: ${rg.objetos.join(', ')}` : '';
             const notasG = rg.notas ? `Notas: ${rg.notas}` : '';
             pGeneral.textContent = [oroG, objG, notasG].filter(Boolean).join(' · ');

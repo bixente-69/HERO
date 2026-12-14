@@ -82,7 +82,7 @@
     "estante_armas",
     "mesa"
    ],
-   "recompensa_oro": 400,
+   "recompensa_oro": 100,
    "monstruo_errante": "momia"
   }
  },
@@ -2025,7 +2025,7 @@
    }
   ],
   "recompensa": {
-   "oro": 400,
+   "oro": 100,
    "objetos": [
     "armadura_borin"
    ],
@@ -6465,9 +6465,7 @@
    }
   ]
  },
- "avisos": [
-  "La gratificación real es de 100 monedas por cada héroe que regrese con vida a la escalera (400 en total para el grupo completo)."
- ],
+ "avisos": [],
  "procedencia": {
   "generado": "2026-11-27",
   "motor": 1,

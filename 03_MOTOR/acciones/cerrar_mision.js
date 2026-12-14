@@ -63,6 +63,9 @@ export function aplicar(ctx, accion) {
   if (objetos !== undefined) recompensaSugerida.objetos = objetos;
   if (notas !== undefined) recompensaSugerida.notas = notas;
 
+  // A1b: la paga «a repartir» del libro (datos.recompensa.reparto) se divide entre los que cobran.
+  if (ctx.estado.datos?.recompensa?.reparto === 'a_repartir') recompensaSugerida.reparto = 'equitativo';
+
   recompensaSugerida.reparto_oro = modoReparto;
   recompensaSugerida.por_heroe = clonar(reparto.por_heroe);
 

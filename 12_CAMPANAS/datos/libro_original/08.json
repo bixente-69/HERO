@@ -23,7 +23,7 @@
     "at": "V8"
   },
   "recompensa": {
-    "oro": 400,
+    "oro": 100,
     "objetos": [
       "varita_celeridad"
     ],
@@ -44,7 +44,6 @@
   },
   "resumen": "Los héroes descienden a las ardientes cavernas de Darkfire Crag para abatir al hechicero Balur, inmune al fuego y capaz de teletransportarse, cobrando 100 monedas de oro cada uno al regresar.",
   "pendientes": [
-    "La paga real asciende a 100 piezas por aventurero (sumando 400 monedas en total para el grupo).",
     "Balur carece de símbolo propio en el mapa; la aplicación sitúa su miniatura propia de catálogo en la casilla asignada."
   ],
   "salida": null,

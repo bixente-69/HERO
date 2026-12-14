@@ -32,7 +32,7 @@
     "derrota": null
   },
   "recompensa": {
-    "oro": 400,
+    "oro": 100,
     "objetos": [
       "armadura_borin"
     ],
@@ -194,9 +194,7 @@
       ]
     }
   ],
-  "pendientes": [
-    "La gratificación real es de 100 monedas por cada héroe que regrese con vida a la escalera (400 en total para el grupo completo)."
-  ],
+  "pendientes": [],
   "fuente": {
     "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
     "paginas": "16-17"

@@ -34,7 +34,8 @@
   "recompensa": {
     "oro": 180,
     "objetos": [],
-    "arrastra": []
+    "arrastra": [],
+    "reparto": "a_repartir"
   },
   "monstruo_errante": "orco",
   "dificultad": "media",

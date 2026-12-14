@@ -2202,7 +2202,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2216,7 +2217,8 @@
           "tipo": "teletransporte",
           "a": "J3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2230,7 +2232,8 @@
           "tipo": "teletransporte",
           "a": "E7",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2244,7 +2247,8 @@
           "tipo": "teletransporte",
           "a": "G12",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2258,7 +2262,8 @@
           "tipo": "teletransporte",
           "a": "J16",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2272,7 +2277,8 @@
           "tipo": "teletransporte",
           "a": "P10",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2286,7 +2292,8 @@
           "tipo": "teletransporte",
           "a": "Q3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2300,7 +2307,8 @@
           "tipo": "teletransporte",
           "a": "R17",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2314,7 +2322,8 @@
           "tipo": "teletransporte",
           "a": "W14",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2328,7 +2337,8 @@
           "tipo": "teletransporte",
           "a": "W5",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2342,7 +2352,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2388,7 +2399,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2402,7 +2414,8 @@
           "tipo": "teletransporte",
           "a": "J3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2416,7 +2429,8 @@
           "tipo": "teletransporte",
           "a": "E7",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2430,7 +2444,8 @@
           "tipo": "teletransporte",
           "a": "G12",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2444,7 +2459,8 @@
           "tipo": "teletransporte",
           "a": "J16",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2458,7 +2474,8 @@
           "tipo": "teletransporte",
           "a": "P10",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2472,7 +2489,8 @@
           "tipo": "teletransporte",
           "a": "Q3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2486,7 +2504,8 @@
           "tipo": "teletransporte",
           "a": "R17",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2500,7 +2519,8 @@
           "tipo": "teletransporte",
           "a": "W14",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2514,7 +2534,8 @@
           "tipo": "teletransporte",
           "a": "W5",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2528,7 +2549,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2574,7 +2596,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2588,7 +2611,8 @@
           "tipo": "teletransporte",
           "a": "J3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2602,7 +2626,8 @@
           "tipo": "teletransporte",
           "a": "E7",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2616,7 +2641,8 @@
           "tipo": "teletransporte",
           "a": "G12",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2630,7 +2656,8 @@
           "tipo": "teletransporte",
           "a": "J16",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2644,7 +2671,8 @@
           "tipo": "teletransporte",
           "a": "P10",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2658,7 +2686,8 @@
           "tipo": "teletransporte",
           "a": "Q3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2672,7 +2701,8 @@
           "tipo": "teletransporte",
           "a": "R17",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2686,7 +2716,8 @@
           "tipo": "teletransporte",
           "a": "W14",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2700,7 +2731,8 @@
           "tipo": "teletransporte",
           "a": "W5",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2714,7 +2746,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2760,7 +2793,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2774,7 +2808,8 @@
           "tipo": "teletransporte",
           "a": "J3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2788,7 +2823,8 @@
           "tipo": "teletransporte",
           "a": "E7",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2802,7 +2838,8 @@
           "tipo": "teletransporte",
           "a": "G12",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2816,7 +2853,8 @@
           "tipo": "teletransporte",
           "a": "J16",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2830,7 +2868,8 @@
           "tipo": "teletransporte",
           "a": "P10",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2844,7 +2883,8 @@
           "tipo": "teletransporte",
           "a": "Q3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2858,7 +2898,8 @@
           "tipo": "teletransporte",
           "a": "R17",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2872,7 +2913,8 @@
           "tipo": "teletransporte",
           "a": "W14",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2886,7 +2928,8 @@
           "tipo": "teletransporte",
           "a": "W5",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2900,7 +2943,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2946,7 +2990,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2960,7 +3005,8 @@
           "tipo": "teletransporte",
           "a": "J3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2974,7 +3020,8 @@
           "tipo": "teletransporte",
           "a": "E7",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -2988,7 +3035,8 @@
           "tipo": "teletransporte",
           "a": "G12",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3002,7 +3050,8 @@
           "tipo": "teletransporte",
           "a": "J16",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3016,7 +3065,8 @@
           "tipo": "teletransporte",
           "a": "P10",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3030,7 +3080,8 @@
           "tipo": "teletransporte",
           "a": "Q3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3044,7 +3095,8 @@
           "tipo": "teletransporte",
           "a": "R17",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3058,7 +3110,8 @@
           "tipo": "teletransporte",
           "a": "W14",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3072,7 +3125,8 @@
           "tipo": "teletransporte",
           "a": "W5",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3086,7 +3140,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3132,7 +3187,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3146,7 +3202,8 @@
           "tipo": "teletransporte",
           "a": "J3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3160,7 +3217,8 @@
           "tipo": "teletransporte",
           "a": "E7",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3174,7 +3232,8 @@
           "tipo": "teletransporte",
           "a": "G12",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3188,7 +3247,8 @@
           "tipo": "teletransporte",
           "a": "J16",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3202,7 +3262,8 @@
           "tipo": "teletransporte",
           "a": "P10",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3216,7 +3277,8 @@
           "tipo": "teletransporte",
           "a": "Q3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3230,7 +3292,8 @@
           "tipo": "teletransporte",
           "a": "R17",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3244,7 +3307,8 @@
           "tipo": "teletransporte",
           "a": "W14",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3258,7 +3322,8 @@
           "tipo": "teletransporte",
           "a": "W5",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3272,7 +3337,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3318,7 +3384,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3332,7 +3399,8 @@
           "tipo": "teletransporte",
           "a": "J3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3346,7 +3414,8 @@
           "tipo": "teletransporte",
           "a": "E7",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3360,7 +3429,8 @@
           "tipo": "teletransporte",
           "a": "G12",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3374,7 +3444,8 @@
           "tipo": "teletransporte",
           "a": "J16",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3388,7 +3459,8 @@
           "tipo": "teletransporte",
           "a": "P10",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3402,7 +3474,8 @@
           "tipo": "teletransporte",
           "a": "Q3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3416,7 +3489,8 @@
           "tipo": "teletransporte",
           "a": "R17",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3430,7 +3504,8 @@
           "tipo": "teletransporte",
           "a": "W14",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3444,7 +3519,8 @@
           "tipo": "teletransporte",
           "a": "W5",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3458,7 +3534,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3504,7 +3581,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3518,7 +3596,8 @@
           "tipo": "teletransporte",
           "a": "J3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3532,7 +3611,8 @@
           "tipo": "teletransporte",
           "a": "E7",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3546,7 +3626,8 @@
           "tipo": "teletransporte",
           "a": "G12",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3560,7 +3641,8 @@
           "tipo": "teletransporte",
           "a": "J16",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3574,7 +3656,8 @@
           "tipo": "teletransporte",
           "a": "P10",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3588,7 +3671,8 @@
           "tipo": "teletransporte",
           "a": "Q3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3602,7 +3686,8 @@
           "tipo": "teletransporte",
           "a": "R17",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3616,7 +3701,8 @@
           "tipo": "teletransporte",
           "a": "W14",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3630,7 +3716,8 @@
           "tipo": "teletransporte",
           "a": "W5",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3644,7 +3731,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3690,7 +3778,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3704,7 +3793,8 @@
           "tipo": "teletransporte",
           "a": "J3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3718,7 +3808,8 @@
           "tipo": "teletransporte",
           "a": "E7",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3732,7 +3823,8 @@
           "tipo": "teletransporte",
           "a": "G12",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3746,7 +3838,8 @@
           "tipo": "teletransporte",
           "a": "J16",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3760,7 +3853,8 @@
           "tipo": "teletransporte",
           "a": "P10",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3774,7 +3868,8 @@
           "tipo": "teletransporte",
           "a": "Q3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3788,7 +3883,8 @@
           "tipo": "teletransporte",
           "a": "R17",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3802,7 +3898,8 @@
           "tipo": "teletransporte",
           "a": "W14",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3816,7 +3913,8 @@
           "tipo": "teletransporte",
           "a": "W5",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3830,7 +3928,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3876,7 +3975,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3890,7 +3990,8 @@
           "tipo": "teletransporte",
           "a": "J3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3904,7 +4005,8 @@
           "tipo": "teletransporte",
           "a": "E7",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3918,7 +4020,8 @@
           "tipo": "teletransporte",
           "a": "G12",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3932,7 +4035,8 @@
           "tipo": "teletransporte",
           "a": "J16",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3946,7 +4050,8 @@
           "tipo": "teletransporte",
           "a": "P10",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3960,7 +4065,8 @@
           "tipo": "teletransporte",
           "a": "Q3",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3974,7 +4080,8 @@
           "tipo": "teletransporte",
           "a": "R17",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -3988,7 +4095,8 @@
           "tipo": "teletransporte",
           "a": "W14",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -4002,7 +4110,8 @@
           "tipo": "teletransporte",
           "a": "W5",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]
@@ -4016,7 +4125,8 @@
           "tipo": "teletransporte",
           "a": "E15",
           "si_ocupada": {
-           "dano": 1
+           "dano": 1,
+           "volver_a_tirar": true
           }
          }
         ]

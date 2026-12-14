@@ -17,7 +17,8 @@
     {
       "id": "sir_ragnar",
       "at": "F12",
-      "modo": "encerrado"
+      "modo": "encerrado",
+      "movimiento_dados": 1
     }
   ],
   "inicio": {
@@ -36,7 +37,8 @@
   "recompensa": {
     "oro": 240,
     "objetos": [],
-    "arrastra": []
+    "arrastra": [],
+    "reparto": "a_repartir"
   },
   "monstruo_errante": "orco",
   "dificultad": "media",
@@ -132,7 +134,7 @@
       "repite": false,
       "titulo": "¡Sir Ragnar hallado!",
       "texto": "Tras la puerta de la celda encontráis al caballero del rey, magullado pero firme. Desatáis sus cadenas y le ayudáis a ponerse en pie para emprender la huida.",
-      "mesa": "Quien abrió la celda mueve a Sir Ragnar tras su turno tirando 1 dado rojo (2 puntos de cuerpo, 2 dados de defensa, no ataca).",
+      "mesa": "Sir Ragnar tiene 2 puntos de cuerpo, se defiende con 2 dados y no ataca. Lo mueve quien abrió su celda: la app le da su turno y tira 1 dado rojo para moverlo.",
       "imagen": "escena.original.ragnar",
       "efectos": [
         {
@@ -208,9 +210,7 @@
       ]
     }
   ],
-  "pendientes": [
-    "Control y perfil de Sir Ragnar en mesa: 2 puntos de cuerpo, defiende con 2 dados, no ataca y lo mueve quien abrió su celda tirando 1 dado rojo tras su turno."
-  ],
+  "pendientes": [],
   "fuente": {
     "pdf": "01.1 - HEROQUEST - Libro de Misiones.pdf",
     "paginas": "6-7"

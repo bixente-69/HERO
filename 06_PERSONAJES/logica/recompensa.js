@@ -22,7 +22,8 @@ export function sugerirRecompensa(personaje, resumenMision) {
   const hechizos = Array.isArray(rec.hechizos) ? [...rec.hechizos] : [];
 
   if (rec.reparto === 'equitativo') {
-    const heroesVivos = resumenMision?.heroes_vivos;
+    // A1b: se divide entre los que cobran (rec.heroes); sin esa lista, entre los vivos como antes.
+    const heroesVivos = Array.isArray(rec.heroes) && rec.heroes.length > 0 ? rec.heroes : resumenMision?.heroes_vivos;
     const n = Array.isArray(heroesVivos) ? heroesVivos.length : (Number.isInteger(heroesVivos) ? heroesVivos : 0);
     if (n >= 1) {
       oro = Math.floor(oro / n);

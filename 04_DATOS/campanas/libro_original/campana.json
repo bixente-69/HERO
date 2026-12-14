@@ -132,7 +132,7 @@
    "resumen": "La corte real se halla sumida en la incertidumbre tras la súbita ausencia de Wardoz, el hechicero de confianza del monarca.",
    "arrastra_de": [],
    "recompensa": {
-    "oro": 400,
+    "oro": 100,
     "objetos": [
      "armadura_borin"
     ],
@@ -150,7 +150,7 @@
    "resumen": "Balur, un hechicero renegado instruido en la piromancia oscura, se ha refugiado en las profundidades ígneas de Darkfire Crag.",
    "arrastra_de": [],
    "recompensa": {
-    "oro": 400,
+    "oro": 100,
     "objetos": [
      "varita_celeridad"
     ],

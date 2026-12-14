@@ -7,6 +7,8 @@ import { tratarDanoRecibido } from './muerte.js';
 import { anotarOroHallado, anotarObjetoHallado } from './hallazgos.js';
 import { devolverEquipo, requisarEquipo } from './equipo.js';
 import { danoAnulado } from './inmunidad.js';
+import { entradaCatalogo } from './estado.js';
+import { perfilTrampa } from './trampas.js';
 
 function salaDeMision(geometria, casilla) {
   const p = parseCasilla(casilla);
@@ -46,11 +48,30 @@ function recordarDentro(estado, momento) {
   estado.mision.momentos_dentro = { ...mapa, [momento.id]: dentro };
 }
 
+// A1b (M12): con «cuando.todos», cada héroe que pisa alguna de las casillas queda apuntado para siempre en
+// mision.momentos_pasaron; el momento ocurre cuando han pasado todos los héroes vivos que están en el tablero.
+function apuntarPasaron(estado) {
+  for (const momento of estado.mision?.momentos ?? []) {
+    if (momento.cuando?.tipo !== 'llegar' || momento.cuando.todos !== true) continue;
+    const dentro = heroesDentro(estado, momento);
+    const antes = estado.mision.momentos_pasaron?.[momento.id] ?? [];
+    const nuevos = dentro.filter((id) => !antes.includes(id));
+    if (nuevos.length === 0) continue;
+    estado.mision.momentos_pasaron = { ...(estado.mision.momentos_pasaron ?? {}), [momento.id]: [...antes, ...nuevos] };
+  }
+}
+
+function hanPasadoTodos(estado, momento) {
+  const pasaron = estado.mision?.momentos_pasaron?.[momento.id] ?? [];
+  const vivos = (estado.figuras ?? []).filter((f) => f?.bando === 'heroe' && f.vivo !== false && f.pos);
+  return vivos.length > 0 && vivos.every((f) => pasaron.includes(f.id));
+}
+
 // El héroe que ha provocado el momento (no siempre es quien firma la acción).
 function disparadorDe(ctx, momento) {
   if (momento.cuando?.tipo === 'llegar') {
     const nuevos = recienLlegados(ctx.estado, momento);
-    return nuevos.includes(ctx.accion?.actor) ? ctx.accion.actor : nuevos[0];
+    return nuevos.includes(ctx.accion?.actor) ? ctx.accion.actor : (nuevos[0] ?? ctx.accion?.actor);
   }
   if (momento.cuando?.tipo === 'fin_turno_en') {
     const casillas = momento.cuando.casillas ?? [];
@@ -68,7 +89,7 @@ function seCumple(ctx, momento, eventos) {
   switch (cuando.tipo) {
     case 'inicio': return eventos.some((e) => e.tipo === 'mision_iniciada');
     case 'descubrir': return (cuando.casillas ?? []).some((c) => estaRevelada(ctx.estado, c));
-    case 'llegar': return recienLlegados(ctx.estado, momento).length > 0;
+    case 'llegar': return cuando.todos === true ? hanPasadoTodos(ctx.estado, momento) : recienLlegados(ctx.estado, momento).length > 0;
     case 'puerta': return eventoPuertaCoincide(ctx.estado, cuando, eventos);
     case 'coger_pieza': return eventos.some((e) => e.tipo === 'carga_cogida' && (!cuando.pieza || e.ref === cuando.pieza));
     case 'derrotar': return eventos.some((e) => e.tipo === 'figura_muerta' && (ctx.estado.figuras ?? []).find((f) => f.id === e.figura)?.pos_inicial === cuando.en);
@@ -201,6 +222,11 @@ function aplicarTesoro(ctx, efecto, disparador) {
 }
 
 function apartarOcupante(ctx, ocupante, siOcupada, dados) {
+  danarOcupante(ctx, ocupante, siOcupada);
+  moverALibreCercana(ctx, ocupante, ocupante.pos);
+}
+
+function danarOcupante(ctx, ocupante, siOcupada) {
   const dano = Math.max(0, siOcupada?.dano ?? 0);
   if (dano > 0) {
     const anulado = danoAnulado(ctx.estado, ocupante, {});
@@ -213,14 +239,57 @@ function apartarOcupante(ctx, ocupante, siOcupada, dados) {
       tratarDanoRecibido(ctx, ocupante, { origen: 'momento' });
     }
   }
-  if (ocupante.vivo === false || !ocupante.pos) return;
-  const desde = ocupante.pos;
+}
+
+// Lleva la figura a la casilla libre más cercana a «cerca» (prefiere las que no tienen trampa armada). Devuelve la casilla o null.
+function moverALibreCercana(ctx, figura, cerca) {
+  if (figura.vivo === false || !figura.pos || !cerca) return null;
+  const desde = figura.pos;
   const armadas = new Set((ctx.estado.tablero?.trampas ?? []).filter((t) => t?.desactivada !== true && t?.activada !== true).map((t) => t.pos));
-  const libres = casillasLibresCercanas(ctx.estado, desde).filter((c) => c !== desde);
+  const libres = casillasLibresCercanas(ctx.estado, cerca).filter((c) => c !== desde);
   const destino = libres.find((c) => !armadas.has(c)) ?? libres[0];
-  if (!destino) return;
-  ocupante.pos = destino;
-  ctx.emitir({ tipo: 'figura_reubicada', figura: ocupante.id, desde, hasta: destino, motivo: 'otro' });
+  if (!destino) return null;
+  figura.pos = destino;
+  ctx.emitir({ tipo: 'figura_reubicada', figura: figura.id, desde, hasta: destino, motivo: 'otro' });
+  return destino;
+}
+
+// A1b (M10, como el libro): quien estaba en la casilla de llegada vuelve a tirar los dados del umbral (la tabla de azar en curso)
+// y va adonde le toque; si sale la misma casilla, repite. Si su nueva casilla está ocupada, se queda en la libre más cercana.
+function volverATirar(ctx, ocupante, azar, origen, dados) {
+  if (ocupante.vivo === false || !ocupante.pos) return;
+  for (let intento = 0; intento < 20; intento++) {
+    const tirada = Array.from({ length: azar.dados_rojos ?? 1 }, () => tirarDadoMovimiento(ctx.estado.rng).resultado);
+    dados.push(...tirada);
+    const total = tirada.reduce((s, n) => s + n, 0);
+    const tramo = (azar.tabla ?? []).find((t) => total >= t.de && total <= t.a);
+    const destino = (tramo?.efectos ?? []).find((e) => e?.tipo === 'teletransporte')?.a;
+    if (!destino || destino === origen) continue;
+    const hasta = moverALibreCercana(ctx, ocupante, destino);
+    if (hasta) ctx.emitir({ tipo: 'traslado_por_tirada', figura: ocupante.id, dados: tirada, total, hasta });
+    return;
+  }
+  moverALibreCercana(ctx, ocupante, origen);
+}
+
+// A1b (M12, nota C): cae el bloque de la trampa de esa casilla sin que nadie la pise; la casilla queda cerrada para siempre.
+function caerBloque(ctx, casilla) {
+  const trampa = (ctx.estado.tablero?.trampas ?? []).find((t) => t?.pos === casilla && t.activada !== true
+    && perfilTrampa(entradaCatalogo(ctx.estado, t.ref)).bloquea);
+  if (!trampa) return [];
+  const entrada = entradaCatalogo(ctx.estado, trampa.ref);
+  trampa.activada = true;
+  trampa.descubierta = true;
+  for (const f of ctx.estado.figuras ?? []) {
+    if (f?.vivo !== false && f.pos === casilla) moverALibreCercana(ctx, f, casilla);
+  }
+  if (!Array.isArray(ctx.estado.tablero.casillas_bloqueadas)) ctx.estado.tablero.casillas_bloqueadas = [];
+  const id = `cb_${trampa.id}`;
+  if (!ctx.estado.tablero.casillas_bloqueadas.some((cb) => cb?.id === id)) {
+    ctx.estado.tablero.casillas_bloqueadas.push({ id, pos: trampa.pos, w: entrada?.w ?? 1, h: entrada?.h ?? 1, revelada: true });
+  }
+  ctx.emitir({ tipo: 'bloque_caido', casilla, trampa: trampa.id });
+  return [{ tipo: 'caer_bloque', casilla }];
 }
 
 function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
@@ -360,9 +429,12 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
     if (!tramo) return [{ tipo: 'azar', total, efectos: [] }];
     if (tramo.texto) textosAzar.push(tramo.texto);
     const aplicados = [];
+    const azarAntes = ctx._azarEnCurso;
+    ctx._azarEnCurso = efecto; // A1b: la tabla en curso, por si alguien tiene que volver a tirar (M10)
     for (const anidado of tramo.efectos ?? []) {
       if (anidado?.tipo !== 'azar') aplicados.push(...aplicarEfecto(ctx, anidado, disparador, dados, textosAzar));
     }
+    ctx._azarEnCurso = azarAntes;
     return [{ tipo: 'azar', total, texto: tramo.texto ?? '', efectos: aplicados }];
   }
   if (efecto.tipo === 'teletransporte') {
@@ -371,7 +443,10 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
     const ocupante = f && efecto.si_ocupada
       ? (ctx.estado.figuras ?? []).find((x) => x !== f && x?.vivo !== false && x.pos === efecto.a)
       : null;
-    if (ocupante) apartarOcupante(ctx, ocupante, efecto.si_ocupada, dados);
+    if (ocupante && efecto.si_ocupada.volver_a_tirar === true && ctx._azarEnCurso) {
+      danarOcupante(ctx, ocupante, efecto.si_ocupada);
+      volverATirar(ctx, ocupante, ctx._azarEnCurso, efecto.a, dados);
+    } else if (ocupante) apartarOcupante(ctx, ocupante, efecto.si_ocupada, dados);
     // C1: quien llega y encuentra el sitio ocupado no debe aparecer encima de una trampa sin activarla.
     const libres = f ? casillasLibresCercanas(ctx.estado, efecto.a) : [];
     const armadas = new Set((ctx.estado.tablero?.trampas ?? []).filter((t) => t?.desactivada !== true && t?.activada !== true).map((t) => t.pos));
@@ -385,6 +460,7 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
     ctx.emitir({ tipo: 'figura_reubicada', figura: f.id, desde, hasta: destino, motivo: 'otro' });
     return [{ tipo: 'teletransporte', figura: f.id, a: destino }];
   }
+  if (efecto.tipo === 'caer_bloque') return caerBloque(ctx, efecto.casilla);
   if (efecto.tipo === 'refuerzos') {
     const entrada = ctx.catalogo(efecto.kind); const stats = entrada?.stats ?? {};
     const cantidad = efecto.cantidad === '1d6' ? tirarDadoMovimiento(ctx.estado.rng).resultado : efecto.cantidad;
@@ -486,6 +562,7 @@ export function evaluarMomentos(ctx) {
   const lista = ctx.estado.mision?.momentos ?? [];
   if (!lista.length) { despejarPuertas(ctx); return; }
   if (!Array.isArray(ctx.estado.mision.momentos_hechos)) ctx.estado.mision.momentos_hechos = [];
+  apuntarPasaron(ctx.estado);
   if (!ctx._momentosEnEstaAccion) ctx._momentosEnEstaAccion = new Set();
   for (let pasada = 0; pasada < 20; pasada++) {
     let ocurrio = false;
@@ -512,6 +589,7 @@ export function evaluarMomentos(ctx) {
     }
     if (!ocurrio) break;
   }
+  apuntarPasaron(ctx.estado);
   // Quien sale de una casilla vuelve a poder «llegar» a ella.
   for (const momento of lista) if (momento.cuando?.tipo === 'llegar') recordarDentro(ctx.estado, momento);
   despejarPuertas(ctx);

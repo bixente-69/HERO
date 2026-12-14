@@ -72,7 +72,7 @@
     "momentos": {"type": "array", "items": {"type": "object"}},
     "momentos_hechos": {"type": "array", "items": {"type": "string"}},
     "fin_al_cumplir": {"type": "boolean"},
-    "avances": {"type": "array", "items": {"type": "object"}}, "momentos_dentro": {"type": "object"},
+    "avances": {"type": "array", "items": {"type": "object"}}, "momentos_dentro": {"type": "object"}, "momentos_pasaron": {"type": "object"},
     "trampas_buscadas_en": {"type": "array", "items": {"type": "string"}, "description": "Salas donde ya se han buscado trampas: las agujas de los cofres de los sucesos de misión no saltan (A1)."},
     "pago_por_baja": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}, "description": "Oro que gana el héroe que mata a un monstruo de cada tipo (A1, Bastión del Terror)."},
     "sin_busqueda": {"type": "array", "items": {"type": "object", "required": ["casillas", "que"], "properties": {"casillas": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/coordenada"}}, "que": {"type": "array", "items": {"enum": ["tesoro", "trampas", "puertas_secretas"]}}}, "additionalProperties": false}}

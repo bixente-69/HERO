@@ -349,7 +349,8 @@
   "recompensa": {
    "oro": 180,
    "objetos": [],
-   "arrastra": []
+   "arrastra": [],
+   "reparto": "a_repartir"
   },
   "mecanicas_tags": [
    "limpieza_por_recompensa"

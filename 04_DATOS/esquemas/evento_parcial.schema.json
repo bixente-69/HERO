@@ -60,6 +60,8 @@
     "ataque_declarado",
     "ataque_resuelto",
     "dano_infligido",
+    "bloque_caido",
+    "traslado_por_tirada",
     "dano_anulado",
     "pc_recuperados",
     "pm_cambiados",
@@ -871,6 +873,36 @@
    },
    "then": {
     "$ref": "#/$defs/dano_infligido"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "bloque_caido"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/bloque_caido"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "traslado_por_tirada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/traslado_por_tirada"
    }
   },
   {
@@ -3326,6 +3358,59 @@
     "pc_despues": {
      "type": "integer",
      "minimum": 0
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "bloque_caido": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "bloque_caido"
+    },
+    "casilla": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
+    },
+    "trampa": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "traslado_por_tirada": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "traslado_por_tirada"
+    },
+    "figura": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "dados": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     }
+    },
+    "total": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "hasta": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
     },
     "nota": {
      "type": "string"

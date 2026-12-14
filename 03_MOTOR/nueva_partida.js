@@ -192,6 +192,8 @@ function figurasDeAliados(paquete) {
       comportamiento: modo,
     };
     if (pnj.no_objetivo === true) figura.no_objetivo = true;
+    // A1b (M02): un PNJ puede traer sus propios dados de movimiento (Sir Ragnar, 1 dado rojo).
+    if (Number.isInteger(pnj.movimiento_dados) && pnj.movimiento_dados >= 0) figura.movimiento_dados = pnj.movimiento_dados;
 
     const poner = (clave, valor) => {
       if (valor !== undefined && valor !== null) figura[clave] = clonar(valor);

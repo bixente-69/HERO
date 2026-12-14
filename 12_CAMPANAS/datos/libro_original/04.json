@@ -43,7 +43,8 @@
   "recompensa": {
     "oro": 240,
     "objetos": [],
-    "arrastra": []
+    "arrastra": [],
+    "reparto": "a_repartir"
   },
   "monstruo_errante": "abominacion",
   "dificultad": "media",

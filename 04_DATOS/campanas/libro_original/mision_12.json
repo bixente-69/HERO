@@ -2074,7 +2074,8 @@
    "objetos": [
     "baculo_magico"
    ],
-   "arrastra": []
+   "arrastra": [],
+   "reparto": "a_repartir"
   },
   "mecanicas_tags": [
    "busqueda_de_reliquia",
@@ -2134,9 +2135,31 @@
     "repite": false,
     "titulo": "Techo resquebrajado",
     "texto": "Un crujido sordo recorre la bóveda del pasadizo detrás de vosotros. El bloque suspendido sobre el corredor aguarda el paso del último compañero para desplomarse.",
-    "mesa": "Esta trampa no se activa con los primeros pasos: espera a que cruce el último héroe y entonces derrumba el túnel, impidiendo regresar por ahí a la escalera.",
+    "mesa": "La app lo hace sola: el bloque cae cuando haya pasado el último héroe.",
     "imagen": "escena.original.bloque",
     "efectos": []
+   },
+   {
+    "id": "m12_bloque_cae",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "B1",
+      "C1"
+     ],
+     "todos": true
+    },
+    "repite": false,
+    "titulo": "¡El bloque se desploma!",
+    "texto": "Con un estruendo, el bloque de piedra cae a vuestra espalda y cierra para siempre el pasadizo de vuelta a la escalera.",
+    "mesa": null,
+    "imagen": "escena.original.bloque",
+    "efectos": [
+     {
+      "tipo": "caer_bloque",
+      "casilla": "A1"
+     }
+    ]
    },
    {
     "id": "m12_cripta_estrella",
@@ -6790,7 +6813,6 @@
   ]
  },
  "avisos": [
-  "Trampa de bloque movedizo de la nota C que cae tras pasar el último héroe → opción simple: Zargon coloca el bloque en el tablero tras el paso del último aventurero.",
   "El Señor de los Brujos carece de símbolo propio en el mapa; la aplicación sitúa su miniatura propia en la casilla asignada.",
   "miniaturas pendientes (sin fichero): senor_de_los_brujos"
  ],
