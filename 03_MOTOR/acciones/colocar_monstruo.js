@@ -192,11 +192,7 @@ function miniaturaDisponible(estado, ref, entrada) {
   const reutilizable = estado.figuras.find(
     (figura) => figura?.ref === ref && figura.vivo === false
   ) ?? null;
-  const vivas = estado.figuras.filter(
-    (figura) => figura?.ref === ref && figura.vivo !== false
-  ).length;
-  const agotada = typeof entrada.cantidad === 'number' && vivas >= entrada.cantidad;
-  return { reutilizable, agotada };
+  return { reutilizable };
 }
 
 export function aplicar(ctx, accion) {
@@ -229,7 +225,6 @@ export function aplicar(ctx, accion) {
   }
 
   const disponibilidad = miniaturaDisponible(ctx.estado, accion.ref, entrada);
-  if (disponibilidad.agotada) ctx.rechazar('articulo_no_disponible');
 
   const w = disponibilidad.reutilizable?.w ?? perfil.w;
   const h = disponibilidad.reutilizable?.h ?? perfil.h;

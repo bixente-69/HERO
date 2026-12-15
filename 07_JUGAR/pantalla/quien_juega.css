@@ -119,6 +119,16 @@
   white-space: nowrap;
 }
 
+/* A5 (15/12/2026): dentro de la carta del orden (84-110 px) la etiqueta parte en líneas;
+   con «nowrap» «En la campaña «…»» se salía y se montaba sobre las cartas de al lado. */
+.quien-juega-puesto-extra .quien-juega-chip {
+  white-space: normal;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+}
+
 [data-etiqueta="mision"] {
   background: var(--e-cinta, #fef3c7);
   color: var(--e-cinta-texto, #78350f);

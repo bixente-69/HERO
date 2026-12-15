@@ -6,6 +6,7 @@
  "$defs": {
   "motivo_rechazo": {
    "enum": [
+    "foso_abierto",
     "no_es_su_turno",
     "fuera_de_fase",
     "accion_ya_usada",

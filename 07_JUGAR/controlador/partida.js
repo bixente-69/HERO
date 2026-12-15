@@ -403,7 +403,20 @@ export function crearControlador(deps = {}) {
     };
   }
 
-  async function nueva({ paquete: paqueteEntrada, personajes: personajesEntrada, jugadores, ajustes, semilla, id, nombre: nombreElegido, practica, campana, adaptar } = {}) {
+  // 15/12/2026: una sola partida nueva a la vez. Dos pulsaciones seguidas de «Empezar partida» lanzaban dos
+  // y, en campaña, copiaban dos veces el mismo héroe de «Mis héroes» (Syrus duplicado en la misión 6 del libro original).
+  // La segunda llamada mientras la primera sigue en marcha recibe el mismo resultado y no crea nada.
+  let nuevaEnCurso = null;
+  function nueva(argumentos) {
+    if (nuevaEnCurso) return nuevaEnCurso;
+    const enMarcha = nuevaSinCerrojo(argumentos);
+    nuevaEnCurso = enMarcha;
+    const soltar = () => { if (nuevaEnCurso === enMarcha) nuevaEnCurso = null; };
+    enMarcha.then(soltar, soltar);
+    return enMarcha;
+  }
+
+  async function nuevaSinCerrojo({ paquete: paqueteEntrada, personajes: personajesEntrada, jugadores, ajustes, semilla, id, nombre: nombreElegido, practica, campana, adaptar } = {}) {
     vaciarEscenas();
     if (!paqueteEntrada || typeof paqueteEntrada !== 'object') {
       throw new Error('Falta el paquete de misión para iniciar una partida nueva');

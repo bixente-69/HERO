@@ -1,4 +1,5 @@
 const MOTIVOS = {
+  foso_abierto: 'No puedes pararte en un foso abierto: solo puedes saltarlo, y la casilla de detr\u00e1s tiene que estar libre.',
   no_es_su_turno: 'No es su turno.', fuera_de_fase: 'No se puede hacer en esta fase.',
   accion_ya_usada: 'La acción ya se ha usado.', movimiento_terminado: 'El movimiento ya ha terminado.',
   sin_movimiento: 'No queda movimiento.', ruta_invalida: 'La ruta no es válida.',

@@ -330,6 +330,45 @@ export function heroesActivos(libro) {
     .map((h) => h.personaje);
 }
 
+export function heroeSinEstrenar(libro, personajeId) {
+  if (!Array.isArray(libro?.heroes) || !libro.heroes.some((h) => h?.personaje === personajeId)) return false;
+  return !(libro.misiones ?? []).some((m) => m?.anotada === true && (m.participantes ?? []).includes(personajeId));
+}
+
+export function tomarFoto(libro, { mision, personajes = [], fecha } = {}) {
+  if (!libro || typeof libro !== 'object') throw new TypeError('libro debe ser un objeto');
+  const copiaLibro = structuredClone(libro);
+  delete copiaLibro.fotos;
+  const anteriores = (Array.isArray(libro.fotos) ? libro.fotos : [])
+    .filter((foto) => Number.isInteger(foto?.mision) && foto.mision < mision)
+    .map((foto) => structuredClone(foto));
+  return {
+    ...structuredClone(libro),
+    fotos: [...anteriores, {
+      mision,
+      fecha,
+      libro: copiaLibro,
+      personajes: structuredClone(Array.isArray(personajes) ? personajes : []),
+    }],
+  };
+}
+
+export function volverAFoto(libro, mision, { fecha } = {}) {
+  const fotos = Array.isArray(libro?.fotos) ? libro.fotos : [];
+  const foto = fotos.find((item) => item?.mision === mision);
+  if (!foto) return { ok: false, motivo: 'sin_foto', texto: 'Esa misión no tiene foto guardada.' };
+  const restaurado = structuredClone(foto.libro);
+  restaurado.fotos = fotos.filter((item) => item?.mision <= mision).map((item) => structuredClone(item));
+  restaurado.modificado = fecha;
+  restaurado.historial = [...(Array.isArray(restaurado.historial) ? restaurado.historial : []), {
+    fecha,
+    tipo: 'vuelta_a_mision',
+    mision,
+    nota: `Vuelta al inicio de la misión ${mision}.`,
+  }];
+  return { ok: true, libro: restaurado };
+}
+
 /**
  * Registra héroes en el libro de campaña de forma idempotente (§5).
  * @param {object} libro - Libro de campaña.
@@ -505,7 +544,7 @@ export function recibirResultado(libro, payload, { fecha } = {}) {
  * Deshace «misión lanzada» cuando la partida de esa misión ya no existe (se borró o no llegó a empezar):
  * el libro vuelve a la fase `listo` para poder lanzarla de nuevo. Solo vale en la fase `jugando`.
  */
-export function deshacerLanzada(libro, { fecha } = {}) {
+export function deshacerLanzada(libro, { fecha, motivo } = {}) {
   if (!libro || typeof libro !== 'object') throw new TypeError('libro debe ser un objeto');
   if (libro.estado !== 'en_curso' || libro.fase !== 'jugando') {
     return { ok: false, motivo: 'fase_incorrecta', texto: 'La misión no está en juego, no hay nada que deshacer.' };
@@ -517,9 +556,11 @@ export function deshacerLanzada(libro, { fecha } = {}) {
   if (fecha) nuevoLibro.modificado = fecha;
   nuevoLibro.historial.push({
     fecha: fecha ?? nuevoLibro.modificado,
-    tipo: 'mision_sin_partida',
+    tipo: motivo === 'reinicio' ? 'mision_reiniciada' : 'mision_sin_partida',
     mision: nuevoLibro.actual,
-    nota: 'La partida de esta misión ya no existe: se puede lanzar de nuevo.',
+    nota: motivo === 'reinicio'
+      ? 'Misión reiniciada desde el libro.'
+      : 'La partida de esta misión ya no existe: se puede lanzar de nuevo.',
   });
   return { ok: true, libro: nuevoLibro };
 }

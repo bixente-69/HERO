@@ -22,7 +22,7 @@
   "ir-pueblo": "Lleva a los héroes al pueblo después de descansar y recuperar cuerpo y mente.",
   "ir-tiendas": "Abre el pueblo para que los héroes compren o vendan equipo entre misiones.",
   "jugar-mision": "Prepara una partida nueva con la misión actual de esta campaña.",
-  "partida-no-existe": "Deshace el inicio de la partida perdida para poder lanzar de nuevo la misión.",
+  "reiniciar-mision": "Permite confirmar que quieres empezar esta misión de cero.",
   "redactar-textos": "Abre la zona donde puedes escribir y completar los textos de esta campaña.",
   "seguir-mision": "Cierra la visita al pueblo y deja preparada la siguiente misión de la campaña.",
   "terminar-campana": "Abre el final de la campaña para leer el epílogo y ver a los héroes.",

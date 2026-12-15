@@ -18,6 +18,15 @@
     "heroes": {"type": "array", "items": {"type": "object", "required": ["personaje"], "properties": {"personaje": {"type": "string", "minLength": 1}, "copiado_de": {"type": ["string", "null"]}}}}
    }
   },
+  "campana_mision_reiniciada": {
+   "type": "object",
+   "required": ["libro", "mision"],
+   "properties": {
+    "libro": {"type": "string", "minLength": 1},
+    "mision": {"type": "integer", "minimum": 1},
+    "partida": {"type": ["string", "null"]}
+   }
+  },
   "campana_mision_cerrada": {
    "type": "object",
    "required": ["tipo", "libro", "mision", "partida", "resultado", "heroes", "premios", "pistas"],

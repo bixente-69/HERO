@@ -74,6 +74,13 @@ async function arrancar(api, opciones) {
       try { return api?.proveedor?.('campanas', 1) ?? null; } catch (_) { return null; }
     },
   });
+  if (api?.bus && typeof api.bus.escuchar === 'function') {
+    api.bus.escuchar('campana_mision_reiniciada', async (payload) => {
+      try {
+        if (payload?.partida) await controlador?.borrarPartida?.(payload.partida);
+      } catch (_) {}
+    });
+  }
   const ejemplos = Array.isArray(lista?.paquetes) ? lista.paquetes : [];
   const ficherosObj = opciones.ficheros ?? api?.ficheros ?? null;
   opcionesPantalla = {

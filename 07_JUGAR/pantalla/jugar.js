@@ -1969,13 +1969,32 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     }
     empezar.disabled = deshabilitado;
     if (deshabilitado) empezar.setAttribute('disabled', '');
-    empezar.addEventListener('click', () => empezarPartidaElegida(tieneMision, misiones));
+    empezar.addEventListener('click', () => {
+      if (empezandoPartida) return;
+      // 15/12/2026: el botón se apaga al pulsarlo para que una segunda pulsación no lance otra partida.
+      empezar.disabled = true;
+      empezar.setAttribute('disabled', '');
+      empezar.textContent = 'Preparando la partida…';
+      empezarPartidaElegida(tieneMision, misiones);
+    });
     pie.append(estado, empezar);
     return pie;
   }
 
+  // 15/12/2026: con dos pulsaciones seguidas de «Empezar partida» se lanzaban dos partidas y en campaña
+  // se copiaba dos veces el mismo héroe. Mientras se prepara una, las demás pulsaciones no hacen nada.
+  let empezandoPartida = false;
   async function empezarPartidaElegida(tieneMision, misiones) {
-    if (!tieneMision) return;
+    if (!tieneMision || empezandoPartida) return;
+    empezandoPartida = true;
+    try {
+      await empezarPartidaElegidaSinCerrojo(tieneMision, misiones);
+    } finally {
+      empezandoPartida = false;
+    }
+  }
+
+  async function empezarPartidaElegidaSinCerrojo(tieneMision, misiones) {
     let mision = campanaDatos?.paquete || paqueteImportado || paqueteCargado;
     if (!mision && paqueteElegidoId) mision = await opciones?.cargarPaquete?.(paqueteElegidoId);
     if (!mision) mision = misiones.find((item) => item.id === paqueteElegidoId);

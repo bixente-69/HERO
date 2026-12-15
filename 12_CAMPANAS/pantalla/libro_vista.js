@@ -10,6 +10,7 @@ import { TX, humanizarTexto } from './textos.js';
 import { urlsKit } from '../../05_NUCLEO/src/urls_kit.js';
 import { hayTiendas } from '../logica/pueblo.js';
 import { TXT_TIENDAS } from './textos_tiendas.js';
+import { heroeSinEstrenar } from '../logica/libro.js';
 
 function asegurarEstilosCampanas(doc) {
   const head = doc?.head || doc?.defaultView?.document?.head || (typeof document !== 'undefined' ? document?.head : null);
@@ -68,6 +69,20 @@ function misionesJugadasPorHeroe(libro, heroeId) {
  * @param {object} contexto - { doc, controlador, ctx, navegar, parametros }.
  * @returns {{ desmontar: Function, then: Function }}
  */
+
+// A5: [1,2,3,5,7,8] → «1-3, 5, 7-8» (misiones jugadas sin foto)
+export function tramosDeMisiones(lista) {
+  const n = [...new Set((lista ?? []).filter(Number.isInteger))].sort((a, b) => a - b);
+  const tramos = [];
+  for (let i = 0; i < n.length; i++) {
+    let j = i;
+    while (j + 1 < n.length && n[j + 1] === n[j] + 1) j++;
+    tramos.push(j > i ? `${n[i]}-${n[j]}` : `${n[i]}`);
+    i = j;
+  }
+  return tramos.join(', ');
+}
+
 export function dibujarLibro(raiz, contexto = {}) {
   const doc = contexto?.doc ?? raiz?.ownerDocument ?? globalThis.document;
   asegurarEstilosCampanas(doc);
@@ -77,6 +92,9 @@ export function dibujarLibro(raiz, contexto = {}) {
 
   let desmontado = false;
   let avisoLocal = null;
+  let confirmarReinicio = false;
+  let confirmarVolver = null;
+  let confirmarQuitar = null;
 
   const libroId =
     contexto?.parametros?.libro ||
@@ -177,6 +195,7 @@ export function dibujarLibro(raiz, contexto = {}) {
     const totalMisiones = misionesLista.length;
     const hechasMisiones = misionesLista.filter((m) => m && m.estado === 'hecha').length;
     const misionActualNum = Number.isInteger(libroDoc.actual) ? libroDoc.actual : 1;
+    const nombresPorId = new Map(personajesDocs.map((p) => [p?.id, p?.nombre || 'Héroe']));
 
     const progresoP = doc.createElement('p');
     progresoP.setAttribute('data-zona', 'progreso');
@@ -284,25 +303,68 @@ export function dibujarLibro(raiz, contexto = {}) {
         navegar('jugar', partida ? `continuar/${encodeURIComponent(partida)}` : 'continuar');
       });
 
-      const btnNoExiste = doc.createElement('button');
-      btnNoExiste.setAttribute('type', 'button');
-      btnNoExiste.setAttribute('data-accion', 'partida-no-existe');
-      btnNoExiste.className = 'btn btn-secundario';
-      btnNoExiste.textContent = TX.libro.partidaNoExiste;
-      btnNoExiste.addEventListener('click', async () => {
-        try {
-          const res = await contexto?.controlador?.cancelarLanzamiento?.(libroDoc.id);
-          avisoLocal = res?.ok
-            ? { tipo: 'info', texto: 'Listo: ya puedes lanzar la misión de nuevo.' }
-            : { tipo: 'error', texto: res?.texto || 'No se pudo deshacer. Inténtalo de nuevo.' };
-        } catch (_) {
-          avisoLocal = { tipo: 'error', texto: 'No se pudo deshacer. Inténtalo de nuevo.' };
-        }
+      const btnReiniciar = doc.createElement('button');
+      btnReiniciar.setAttribute('type', 'button');
+      btnReiniciar.setAttribute('data-accion', 'reiniciar-mision');
+      btnReiniciar.className = 'btn btn-secundario';
+      btnReiniciar.textContent = TX.libro.reiniciarMision(misionActualNum);
+      btnReiniciar.addEventListener('click', async () => {
+        confirmarReinicio = true;
         await render();
       });
 
-      filaBotones.append(btnContinuarPartida, btnNoExiste);
+      filaBotones.append(btnContinuarPartida, btnReiniciar);
       recuadroPrincipal.append(filaBotones);
+
+      if (confirmarReinicio) {
+        const confirmar = doc.createElement('div');
+        confirmar.setAttribute('data-zona', 'confirmar-reinicio');
+        confirmar.setAttribute('role', 'alertdialog');
+
+        const pregunta = doc.createElement('h3');
+        pregunta.textContent = TX.libro.reiniciarPregunta(misionActualNum);
+        const explica = doc.createElement('p');
+        explica.textContent = TX.libro.reiniciarExplica;
+
+        const salen = (libroDoc.heroes ?? []).filter((h) => h?.entrada === misionActualNum && heroeSinEstrenar(libroDoc, h.personaje));
+        const avisoSalen = salen.length ? doc.createElement('p') : null;
+        if (avisoSalen) avisoSalen.textContent = TX.libro.reiniciarQuitados(salen.map((h) => nombresPorId.get(h.personaje) || 'Héroe'));
+
+        const btnSi = doc.createElement('button');
+        btnSi.setAttribute('type', 'button');
+        btnSi.setAttribute('data-accion', 'reiniciar-si');
+        btnSi.className = 'btn btn-principal';
+        btnSi.textContent = TX.libro.reiniciarSi;
+        btnSi.addEventListener('click', async () => {
+          try {
+            const res = await contexto?.controlador?.reiniciarMision?.(libroDoc.id);
+            if (res?.ok) {
+              avisoLocal = { tipo: 'info', texto: TX.libro.reiniciarHecho };
+              navegar('jugar', `nueva/campana/${libroDoc.id}/${misionActualNum}`);
+              return;
+            }
+            avisoLocal = { tipo: 'error', texto: res?.texto || 'No se pudo reiniciar la misión. Inténtalo de nuevo.' };
+          } catch (_) {
+            avisoLocal = { tipo: 'error', texto: 'No se pudo reiniciar la misión. Inténtalo de nuevo.' };
+          }
+          await render();
+        });
+
+        const btnVolver = doc.createElement('button');
+        btnVolver.setAttribute('type', 'button');
+        btnVolver.setAttribute('data-accion', 'reiniciar-volver');
+        btnVolver.className = 'btn btn-secundario';
+        btnVolver.textContent = TX.libro.reiniciarVolver;
+        btnVolver.addEventListener('click', async () => {
+          confirmarReinicio = false;
+          await render();
+        });
+
+        confirmar.append(pregunta, explica);
+        if (avisoSalen) confirmar.append(avisoSalen);
+        confirmar.append(btnSi, btnVolver);
+        recuadroPrincipal.append(confirmar);
+      }
     } else if (libroDoc.fase === 'por_anotar') {
       const h2PorAnotar = doc.createElement('h2');
       h2PorAnotar.textContent = `Misión ${misionActualNum} terminada`;
@@ -344,6 +406,43 @@ export function dibujarLibro(raiz, contexto = {}) {
     }
 
     fragmento.push(recuadroPrincipal);
+
+    const fotos = Array.isArray(libroDoc.fotos) ? libroDoc.fotos : [];
+    const jugadasSinFoto = misionesLista.filter((m) => m?.anotada === true && !fotos.some((f) => f?.mision === m.orden)).map((m) => m.orden);
+    if (fotos.length || jugadasSinFoto.length) {
+      const details = doc.createElement('details');
+      details.setAttribute('data-zona', 'volver-mision');
+      const summary = doc.createElement('summary'); summary.textContent = TX.libro.volverMisionTitulo; details.append(summary);
+      for (const foto of [...fotos].sort((a, b) => b.mision - a.mision)) {
+        const fila = doc.createElement('div'); fila.className = 'campana-acciones'; fila.style.alignItems = 'center';
+        const fecha = String(foto.fecha || '').match(/^\d{4}-(\d{2})-(\d{2})/);
+        const etiqueta = doc.createElement('span'); etiqueta.textContent = `Misión ${foto.mision} · ${fecha ? `${fecha[2]}/${fecha[1]}` : ''}`;
+        const boton = doc.createElement('button'); boton.setAttribute('type', 'button'); boton.setAttribute('data-accion', 'volver-a-mision'); boton.setAttribute('data-mision', String(foto.mision)); boton.className = 'btn btn-secundario'; boton.textContent = TX.libro.volverAqui;
+        boton.addEventListener('click', async () => { confirmarVolver = foto.mision; await render(); });
+        fila.append(etiqueta, boton); details.append(fila);
+      }
+      if (jugadasSinFoto.length) {
+        const sin = doc.createElement('p'); sin.setAttribute('data-zona', 'sin-foto');
+        sin.textContent = `${jugadasSinFoto.length === 1 ? 'Misión' : 'Misiones'} ${tramosDeMisiones(jugadasSinFoto)}: sin foto (jugadas antes de este cambio)`;
+        details.append(sin);
+      }
+      if (confirmarVolver !== null) {
+        details.open = true; // A5: al redibujar, la confirmación no puede quedar escondida en el desplegable cerrado
+        const dialogo = doc.createElement('div'); dialogo.setAttribute('data-zona', 'confirmar-volver'); dialogo.setAttribute('role', 'alertdialog');
+        const pregunta = doc.createElement('h3'); pregunta.textContent = TX.libro.volverPregunta(confirmarVolver);
+        const explica = doc.createElement('p'); explica.textContent = TX.libro.volverExplica; dialogo.append(pregunta, explica);
+        const foto = fotos.find((f) => f?.mision === confirmarVolver);
+        const ids = new Set((foto?.personajes ?? []).map((p) => p.id));
+        const posteriores = personajesDocs.filter((p) => p?.origen === `campana:${libroDoc.id}` && !ids.has(p.id));
+        if (posteriores.length) { const p = doc.createElement('p'); p.textContent = TX.libro.volverQuitados(posteriores.map((x) => x.nombre || 'Héroe')); dialogo.append(p); }
+        const si = doc.createElement('button'); si.setAttribute('type', 'button'); si.setAttribute('data-accion', 'volver-si'); si.className = 'btn btn-principal'; si.textContent = TX.libro.volverAqui;
+        si.addEventListener('click', async () => { const n = confirmarVolver; const res = await contexto?.controlador?.volverAMision?.(libroDoc.id, n); confirmarVolver = null; avisoLocal = res?.ok ? { tipo: 'info', texto: TX.libro.volverHecho(n) } : { tipo: 'error', texto: res?.texto || 'No se pudo volver a esa misión.' }; await render(); });
+        const cancelar = doc.createElement('button'); cancelar.setAttribute('type', 'button'); cancelar.setAttribute('data-accion', 'volver-cancelar'); cancelar.className = 'btn btn-secundario'; cancelar.textContent = TX.libro.volverCancelar;
+        cancelar.addEventListener('click', async () => { confirmarVolver = null; await render(); });
+        const filaSi = doc.createElement('div'); filaSi.className = 'campana-acciones'; filaSi.append(si, cancelar); dialogo.append(filaSi); details.append(dialogo);
+      }
+      fragmento.push(details);
+    }
 
     // ----------------------------------------------------------------------
     // Lista de misiones de la campaña
@@ -505,6 +604,20 @@ export function dibujarLibro(raiz, contexto = {}) {
           });
 
           tarjeta.append(btnVerHeroe);
+          if (libroDoc.fase !== 'jugando' && heroeSinEstrenar(libroDoc, h.personaje)) {
+            const quitar = doc.createElement('button'); quitar.setAttribute('type', 'button'); quitar.setAttribute('data-accion', 'quitar-heroe'); quitar.className = 'btn btn-secundario'; quitar.textContent = TX.libro.quitarHeroe;
+            quitar.addEventListener('click', async () => { confirmarQuitar = h.personaje; await render(); }); tarjeta.append(quitar);
+            if (confirmarQuitar === h.personaje) {
+              const dialogo = doc.createElement('div'); dialogo.setAttribute('data-zona', 'confirmar-quitar'); dialogo.setAttribute('role', 'alertdialog');
+              const q = doc.createElement('h3'); q.textContent = TX.libro.quitarPregunta(nombreHeroe);
+              const original = doc.createElement('p'); original.textContent = TX.libro.quitarOriginal(nombreHeroe);
+              const si = doc.createElement('button'); si.setAttribute('type', 'button'); si.setAttribute('data-accion', 'quitar-si'); si.className = 'btn btn-principal'; si.textContent = TX.libro.quitarSi;
+              si.addEventListener('click', async () => { const res = await contexto?.controlador?.quitarHeroe?.(libroDoc.id, h.personaje); confirmarQuitar = null; if (!res?.ok) avisoLocal = { tipo: 'error', texto: res?.texto || 'No se pudo quitar al héroe.' }; await render(); });
+              const volver = doc.createElement('button'); volver.setAttribute('type', 'button'); volver.setAttribute('data-accion', 'quitar-volver'); volver.className = 'btn btn-secundario'; volver.textContent = TX.libro.quitarVolver;
+              volver.addEventListener('click', async () => { confirmarQuitar = null; await render(); });
+              dialogo.append(q, original, si, volver); tarjeta.append(dialogo);
+            }
+          }
           rejillaActivos.append(tarjeta);
         }
 

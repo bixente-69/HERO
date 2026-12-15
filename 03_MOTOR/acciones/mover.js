@@ -39,6 +39,18 @@ function esHeroeOAliado(figura) {
   return figura.bando === 'heroe' || figura.bando === 'aliado';
 }
 
+function terminaEnFosoAbierto(ctx, figura, ruta) {
+  if (!esHeroeOAliado(figura) || !Array.isArray(ruta) || ruta.length === 0) return false;
+  const destino = ruta[ruta.length - 1];
+  return (ctx.estado.tablero?.trampas ?? []).some((trampa) => {
+    if (trampa?.pos !== destino || trampa.desactivada === true
+      || (trampa.activada !== true && trampa.ficha !== true)) return false;
+    const entrada = ctx.catalogo(trampa.ref);
+    return entrada?.ficha_fisica === true
+      && !/bloquead/i.test(String(entrada?.queda_en_tablero ?? ''));
+  });
+}
+
 function primeraTrampaActiva(estado, figura, ruta) {
   if (!esHeroeOAliado(figura)) return -1;
   const trampas = estado.tablero.trampas ?? [];
@@ -360,6 +372,7 @@ export function aplicar(ctx, accion) {
     ctx.rechazar('sin_movimiento');
   }
   if (!evaluacion.ok) ctx.rechazar(evaluacion.motivo, evaluacion.detalle);
+  if (terminaEnFosoAbierto(ctx, figura, accion.ruta)) ctx.rechazar('foso_abierto');
 
   const indiceTrampa = primeraTrampaActiva(ctx.estado, figura, accion.ruta);
   // 12/12/2026 (Melar): una trampa a la vista que se salta NO es una parada; si un compañero está encima, se pasa por encima.

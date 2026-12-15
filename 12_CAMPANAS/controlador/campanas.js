@@ -38,6 +38,9 @@ import {
   deshacerLanzada as logicaDeshacerLanzada,
   recibirResultado as logicaRecibirResultado,
   idNuevoLibro,
+  heroeSinEstrenar,
+  tomarFoto,
+  volverAFoto,
 } from '../logica/libro.js';
 
 import {
@@ -212,7 +215,11 @@ export function crearControladorCampanas({
       } catch (err1) {
         try {
           const texto = typeof sobre === 'string' ? sobre : JSON.stringify(sobre, null, 2);
-          await ficheros.guardar('campanas', { nombre: nombreFichero, id: libro.id, texto, fecha });
+          // A5 (15/12/2026): el núcleo pone él solo «deshero-…-<fecha>.json»; aquí va el nombre de la
+          // campaña, nunca un nombre de fichero (si no, crecía «deshero-deshero-deshero-campana-…»).
+          const nombreCampana = `campana ${libro?.nombre || libro?.campana_id || 'sin nombre'}`;
+          const destino = await ficheros.guardar('campanas', { nombre: nombreCampana, id: libro.id, texto, fecha });
+          if (typeof destino?.fichero === 'string') mapaFicherosLibro.set(libro.id, destino.fichero);
         } catch (_) {}
       }
     } catch (_) {}
@@ -555,6 +562,106 @@ export function crearControladorCampanas({
       return { ok: true, libro: res.libro };
     } catch (err) {
       return { ok: false, texto: err?.message || 'No se pudo deshacer el lanzamiento de la misión.' };
+    }
+  }
+
+  async function reiniciarMision(libroId) {
+    try {
+      const l = await obtenerLibro(libroId);
+      if (!l) return { ok: false, texto: 'No se encontró el libro de campaña.' };
+      const orden = l.actual;
+      const partida = l.misiones?.find((m) => m.orden === orden)?.partida ?? null;
+      const res = logicaDeshacerLanzada(l, { fecha: obtenerFecha(), motivo: 'reinicio' });
+      if (!res.ok) return { ok: false, motivo: res.motivo, texto: res.texto };
+      const candidatos = (l.heroes ?? []).filter((h) => h?.entrada === orden && heroeSinEstrenar(l, h.personaje));
+      const quitados = [];
+      for (const h of candidatos) {
+        const p = await almacen?.cargar?.('personajes', h.personaje);
+        quitados.push(p?.nombre || 'Héroe');
+        await almacen?.borrar?.('personajes', h.personaje);
+      }
+      res.libro.heroes = (res.libro.heroes ?? []).filter((h) => !candidatos.some((c) => c.personaje === h.personaje));
+      if (almacen && typeof almacen.guardar === 'function') await almacen.guardar('campanas', res.libro.id, res.libro);
+      await guardarEnDisco(res.libro);
+      if (partida && bus && typeof bus.emitir === 'function') {
+        try {
+          await bus.emitir('campana_mision_reiniciada', { libro: libroId, mision: orden, partida });
+        } catch (_) {}
+      }
+      return { ok: true, libro: res.libro, quitados };
+    } catch (_) {
+      return { ok: false, texto: 'No se pudo reiniciar la misión. Inténtalo de nuevo.' };
+    }
+  }
+
+  async function fotografiar(libroId, orden) {
+    try {
+      const l = await obtenerLibro(libroId);
+      if (!l) return { ok: false, texto: 'No se encontró el libro de campaña.' };
+      if (l.fase === 'jugando' && l.actual === orden) return { ok: true, libro: l };
+      const personajes = [];
+      for (const h of l.heroes ?? []) {
+        const p = await almacen?.cargar?.('personajes', h.personaje);
+        if (p) personajes.push(p);
+      }
+      const nuevo = tomarFoto(l, { mision: orden, personajes, fecha: obtenerFecha() });
+      await almacen?.guardar?.('campanas', libroId, nuevo);
+      await guardarEnDisco(nuevo, personajes);
+      return { ok: true, libro: nuevo };
+    } catch (_) {
+      return { ok: false, texto: 'No se pudo guardar el inicio de la misión.' };
+    }
+  }
+
+  async function volverAMision(libroId, mision) {
+    try {
+      const l = await obtenerLibro(libroId);
+      if (!l) return { ok: false, texto: 'No se encontró el libro de campaña.' };
+      const foto = (l.fotos ?? []).find((item) => item?.mision === mision);
+      const res = volverAFoto(l, mision, { fecha: obtenerFecha() });
+      if (!res.ok) return res;
+      const partida = l.misiones?.find((item) => item?.orden === l.actual)?.partida ?? null;
+      if (l.fase === 'jugando') {
+        await bus?.emitir?.('campana_mision_reiniciada', { libro: libroId, mision: l.actual, partida });
+      }
+      const idsFoto = new Set((foto.personajes ?? []).map((p) => p?.id).filter(Boolean));
+      for (const p of foto.personajes ?? []) {
+        await almacen?.guardar?.('personajes', p.id, p);
+        await bus?.emitir?.('personaje_cambiado', p);
+      }
+      const quitados = [];
+      for (const p of await obtenerPersonajesDeCampana(libroId)) {
+        if (!idsFoto.has(p.id)) {
+          quitados.push(p.nombre || 'Héroe');
+          await almacen?.borrar?.('personajes', p.id);
+        }
+      }
+      await almacen?.guardar?.('campanas', libroId, res.libro);
+      await guardarEnDisco(res.libro, foto.personajes ?? []);
+      return { ok: true, libro: res.libro, quitados };
+    } catch (_) {
+      return { ok: false, texto: 'No se pudo volver a esa misión.' };
+    }
+  }
+
+  async function quitarHeroe(libroId, personajeId) {
+    try {
+      const l = await obtenerLibro(libroId);
+      if (!l) return { ok: false, texto: 'No se encontró el libro de campaña.' };
+      if (l.fase === 'jugando') return { ok: false, texto: 'Primero reinicia o termina la misión en curso.' };
+      if (!heroeSinEstrenar(l, personajeId)) return { ok: false, texto: 'Este héroe ya ha jugado en la campaña.' };
+      const p = await almacen?.cargar?.('personajes', personajeId);
+      const nombre = p?.nombre || 'Héroe';
+      const nuevo = structuredClone(l);
+      nuevo.heroes = (nuevo.heroes ?? []).filter((h) => h?.personaje !== personajeId);
+      nuevo.modificado = obtenerFecha();
+      nuevo.historial = [...(nuevo.historial ?? []), { fecha: nuevo.modificado, tipo: 'heroe_quitado', nota: `${nombre} sale de la campaña.` }];
+      await almacen?.borrar?.('personajes', personajeId);
+      await almacen?.guardar?.('campanas', libroId, nuevo);
+      await guardarEnDisco(nuevo);
+      return { ok: true, libro: nuevo };
+    } catch (_) {
+      return { ok: false, texto: 'No se pudo quitar al héroe de la campaña.' };
     }
   }
 
@@ -1020,6 +1127,10 @@ export function crearControladorCampanas({
     paqueteDeMision,
     marcarLanzada,
     cancelarLanzamiento,
+    reiniciarMision,
+    fotografiar,
+    volverAMision,
+    quitarHeroe,
     recibirResultado,
     propuestaDePremios,
     anotar,

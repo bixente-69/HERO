@@ -78,6 +78,7 @@ export async function iniciar(api, opciones = {}) {
     bus.escuchar('campana_heroes_unidos', async (payload) => {
       try {
         if (!payload?.libro) return;
+        await controlador?.fotografiar(payload.libro, payload.mision);
         await controlador?.registrarHeroes(payload.libro, payload.heroes, { entrada: payload.mision });
         await controlador?.marcarLanzada(payload.libro, { orden: payload.mision, partida: payload.partida });
       } catch (_) {}
@@ -175,6 +176,10 @@ export async function borrarPropia(id) {
   return controlador?.borrarPropia(id);
 }
 
+export async function reiniciarMision(libroId) {
+  return controlador?.reiniciarMision(libroId);
+}
+
 // ---- Exportaciones del controlador y la lógica pura (A8g) ----
 export { crearControladorCampanas, crearControladorCampanas as crearControlador } from './controlador/campanas.js';
 export * from './logica/constantes.js';
@@ -190,6 +195,9 @@ export {
   recibirResultado,
   idNuevoLibro,
   formatearFechaEspanola,
+  heroeSinEstrenar,
+  tomarFoto,
+  volverAFoto,
 } from './logica/libro.js';
 export * from './logica/fin_mision.js';
 export { pasarPorPueblo } from './logica/pueblo.js';

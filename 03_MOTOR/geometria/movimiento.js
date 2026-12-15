@@ -443,7 +443,9 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
 
       // Destino posible (no ocupado por compañero ni roca); se guarda el mejor por casilla al sacarlo de la cola.
       let item = null;
-      if (!ocup && !roca.has(sig)) {
+      // 15/12/2026 (decisión 160): en un foso ya abierto no se para nadie; solo se cruza saltando.
+      const fosoAbierto = Boolean(trampa) && (trampa.activada === true || trampa.ficha === true) && esFoso(estado, trampa);
+      if (!ocup && !roca.has(sig) && !fosoAbierto) {
         item = { pos: sig, coste: nuevoCoste, ruta: nuevaRuta };
         if (trampa) item.trampa = trampa.id;
         // Si termina SOBRE una trampa de un tramo, los dados son los de las anteriores del tramo.

@@ -214,6 +214,7 @@
     "aliado_revelado": "Aparece {nombre:aliado}."
   },
   "motivos": {
+    "foso_abierto": "No puedes pararte en un foso abierto. Solo puedes saltarlo, y para eso la casilla de detr\u00e1s tiene que estar libre.",
     "no_es_su_turno": "No es el turno de este personaje.",
     "fuera_de_fase": "Ahora no se puede hacer.",
     "accion_ya_usada": "Ya has usado tu acción en este turno.",

@@ -17,6 +17,7 @@
         "jugador"
     ],
     "motivos_rechazo": {
+        "foso_abierto": "No puedes pararte en un foso abierto: solo puedes saltarlo, y la casilla de detr\u00e1s tiene que estar libre.",
         "no_es_su_turno": "El actor no es quien tiene el turno.",
         "fuera_de_fase": "La acción no cabe en la fase actual (héroes / Zargon / fin / preparación).",
         "accion_ya_usada": "El héroe ya gastó su acción del turno.",
@@ -2321,6 +2322,11 @@
             "emisor": "07_JUGAR",
             "receptor": "12_CAMPANAS",
             "payload": "{libro, mision, partida, heroes:[{personaje, copiado_de|null}]} (esquema en contrato_nucleo.json)"
+        },
+        "campana_mision_reiniciada": {
+            "emisor": "12_CAMPANAS",
+            "receptor": "07_JUGAR",
+            "payload": "{libro, mision, partida|null} (esquema en contrato_nucleo.json)"
         },
         "campana_mision_cerrada": {
             "emisor": "07_JUGAR",
