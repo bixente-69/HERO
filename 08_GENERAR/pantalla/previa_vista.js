@@ -71,7 +71,7 @@ export function dibujarPrevia(raiz, estado, controlador, ctx) {
     avisoGuardado.setAttribute('aria-live', 'polite');
     avisoGuardado.classList.add('generar-aviso-guardado');
 
-    const nombreFichero = estado.guardado.fichero || estado.guardado.id || '';
+    const nombreFichero = estado.guardado.fichero || '';
     avisoGuardado.textContent = TX.previa.guardadoExito(nombreFichero);
 
     previa.append(avisoGuardado);

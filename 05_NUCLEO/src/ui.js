@@ -20,6 +20,55 @@ const COLECCION_A_CLASE = {
     partidas: 'partidas'
 };
 
+const NOMBRE_COLECCION = {
+    misiones: 'Misión',
+    paquetes: 'Misión',
+    personajes: 'Personaje',
+    partidas: 'Partida',
+    campanas: 'Campaña'
+};
+
+const ARTICULO_COLECCION = {
+    misiones: 'la misión',
+    paquetes: 'la misión',
+    personajes: 'el personaje',
+    partidas: 'la partida',
+    campanas: 'la campaña'
+};
+
+async function nombreCopia(app, coleccion, id, defecto = 'sin nombre') {
+    const clase = COLECCION_A_CLASE[coleccion] ?? coleccion;
+    let doc = null;
+    try {
+        doc = await app.almacen?.cargar?.(coleccion, id);
+    } catch {
+        doc = null;
+    }
+    if (doc && typeof app.ficheros?.nombreLegible === 'function') {
+        try {
+            const legible = app.ficheros.nombreLegible(clase, doc);
+            if (typeof legible === 'string' && legible.trim()) return legible.trim();
+        } catch {
+            // cae al nombre del propio documento
+        }
+    }
+    const nombreDoc = typeof doc?.nombre === 'string' && doc.nombre.trim() ? doc.nombre.trim() : null;
+    const tituloDoc = typeof doc?.titulo === 'string' && doc.titulo.trim() ? doc.titulo.trim() : null;
+    return nombreDoc ?? tituloDoc ?? defecto;
+}
+
+async function mensajeImportado(app, resultado) {
+    const col = resultado?.coleccion;
+    const id = resultado?.id;
+    const articulo = ARTICULO_COLECCION[col] ?? ARTICULO_COLECCION[COLECCION_A_CLASE[col]] ?? 'la copia';
+    let nombre = resultado?.documento?.nombre ?? resultado?.documento?.titulo ?? resultado?.nombre ?? resultado?.titulo ?? null;
+    if (typeof nombre === 'string') nombre = nombre.trim() || null;
+    if (!nombre && col && id) {
+        nombre = await nombreCopia(app, col, id, null);
+    }
+    return nombre ? `Se ha importado ${articulo} «${nombre}».` : `Se ha importado ${articulo}.`;
+}
+
 const PANTALLAS_NUCLEO = ['inicio', 'juego', 'ajustes', 'piezas'];
 
 function buscarEnArbol(raiz, attr, val) {
@@ -466,7 +515,10 @@ export function montarUI({ raiz, app }) {
                 if (!viva || marca !== zonaPantalla._marcaUi) return;
                 const clase = COLECCION_A_CLASE[coleccion] ?? coleccion;
                 for (const id of ids) {
-                    const linea = crear('li', `${coleccion}: ${id} `);
+                    const nombre = await nombreCopia(app, coleccion, id);
+                    if (!viva || marca !== zonaPantalla._marcaUi) return;
+                    const etiquetaCol = NOMBRE_COLECCION[coleccion] ?? NOMBRE_COLECCION[clase] ?? 'Copia';
+                    const linea = crear('li', `${etiquetaCol}: ${nombre} `);
                     ponerDato(linea, 'copia', `${coleccion}/${id}`);
                     const exportar = crear('button', 'Exportar');
                     exportar.type = 'button';
@@ -489,7 +541,7 @@ export function montarUI({ raiz, app }) {
                                 enlace.setAttribute('download', `${id}.json`);
                                 enlace.click();
                             }
-                        } catch (error) { anotarAviso(error, `No se pudo exportar ${id}.`); }
+                        } catch (error) { anotarAviso(error, `No se pudo exportar «${nombre}».`); }
                     });
                     linea.append(exportar);
 
@@ -667,7 +719,8 @@ export function montarUI({ raiz, app }) {
             if (!importar.files?.[0]) return;
             try {
                 const resultado = await app.importarYGuardar(importar.files[0]);
-                avisosLocales.push({codigo: 'importacion_completada', mensaje: `Se importó ${resultado.coleccion}/${resultado.id}.`, _ui: ++numeroAviso});
+                const mensaje = await mensajeImportado(app, resultado);
+                avisosLocales.push({codigo: 'importacion_completada', mensaje, _ui: ++numeroAviso});
                 dibujarAvisos();
                 redibujar();
             } catch (error) { anotarAviso(error, 'No se pudo importar el archivo.'); }
@@ -695,9 +748,10 @@ export function montarUI({ raiz, app }) {
                     alElegir: async (texto, fichero) => {
                         try {
                             const resultado = await app.importarYGuardar(texto);
+                            const mensaje = await mensajeImportado(app, resultado);
                             avisosLocales.push({
                                 codigo: 'importacion_completada',
-                                mensaje: `Se importó ${resultado.coleccion}/${resultado.id}.`,
+                                mensaje,
                                 _ui: ++numeroAviso
                             });
                             dibujarAvisos();

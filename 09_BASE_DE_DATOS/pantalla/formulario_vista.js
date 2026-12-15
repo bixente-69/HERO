@@ -48,7 +48,7 @@ export function vistaFormulario(doc, controlador, deps) {
     const nueva = estructuraDe(estado);
     if (nueva !== clave) { clave = nueva; construir(estado); }
     const catalogo = humanizar(estado.catalogoActivo);
-    const copiaDe = estado.modoFormulario === 'nueva' && estado.base ? (estado.base.nombre ?? estado.base.id) : null;
+    const copiaDe = estado.modoFormulario === 'nueva' && estado.base ? (estado.base.nombre || TX.sinNombre) : null;
     titulo.textContent = copiaDe ? TX.editarCopia(copiaDe)
       : estado.modoFormulario === 'editar' ? `${TX.editar} · ${catalogo}` : `${TX.anadir} · ${catalogo}`;
     mini.actualizar(estado);

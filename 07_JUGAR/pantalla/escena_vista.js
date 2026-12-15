@@ -1,4 +1,4 @@
-import { frasesActuales, segunTablero } from './textos.js';
+import { frasesActuales, segunTablero, t } from './textos.js';
 import { dibujarCartaEscena } from './carta_escena.js';
 
 export const ICONOS_DADO = Object.freeze({
@@ -671,7 +671,7 @@ export function crearPanelHechizo(doc, paso, opciones = {}) {
         'data-escena': 'objetivo-area',
         'data-id': String(obj.id || obj.ref || ''),
       });
-      chip.textContent = String(obj.nombre || obj.id || 'Objetivo');
+      chip.textContent = String(obj.nombre || t('objetivo_sin_nombre', {}, 'Objetivo'));
       filaChips.append(chip);
     }
     panel.append(filaChips);

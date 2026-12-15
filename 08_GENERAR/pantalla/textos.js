@@ -5,7 +5,10 @@
  * Módulo ES puro, sin dependencias.
  */
 
+export const SIN_NOMBRE = 'Sin nombre';
+
 export const TX = Object.freeze({
+  sinNombre: SIN_NOMBRE,
   comun: Object.freeze({
     tituloArea: 'Crear una misión',
     cargando: 'Cargando…',
@@ -159,7 +162,7 @@ export const TX = Object.freeze({
     jefe: 'Jefe',
     heroes: 'Héroes',
     formatoHeroes: (heroes) =>
-      (Array.isArray(heroes) ? heroes.map((h) => h?.nombre || h?.id || '').filter(Boolean).join(', ') : ''),
+      (Array.isArray(heroes) ? heroes.map((h) => (h ? (h.nombre || SIN_NOMBRE) : '')).filter(Boolean).join(', ') : ''),
     codigoCampana: (c) => `Código de la campaña: ${c}`,
     avisosTitulo: (n) => `Avisos del generador (${n})`,
     formatoAviso: (aviso) => (typeof aviso === 'string' ? aviso : (aviso?.mensaje || String(aviso))),

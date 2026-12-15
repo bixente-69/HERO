@@ -66,7 +66,7 @@ export function dibujarCampanaPrevia(raiz, estado, controlador, ctx) {
     avisoGuardado.setAttribute('aria-live', 'polite');
     avisoGuardado.classList.add('generar-aviso-guardado');
 
-    const nombreFichero = estado.guardado.fichero || estado.guardado.id || '';
+    const nombreFichero = estado.guardado.fichero || '';
     if (estado.guardado.repetida) {
       avisoGuardado.textContent = TX.campanaPrevia.guardadoRepetida(nombreFichero);
     } else {
@@ -144,7 +144,7 @@ export function dibujarCampanaPrevia(raiz, estado, controlador, ctx) {
       etqProt.textContent = `${TX.campanaPrevia.protagonista}: `;
 
       const nombreProt = doc.createElement('span');
-      nombreProt.textContent = m.protagonista.nombre || m.protagonista.id || '';
+      nombreProt.textContent = m.protagonista.nombre || TX.sinNombre;
 
       elProtagonista.append(etqProt, nombreProt);
       tarjeta.append(elProtagonista);
@@ -167,7 +167,7 @@ export function dibujarCampanaPrevia(raiz, estado, controlador, ctx) {
       etqJefe.textContent = `${TX.campanaPrevia.jefe}: `;
 
       const nombreJefe = doc.createElement('span');
-      nombreJefe.textContent = m.jefe.nombre || m.jefe.id || '';
+      nombreJefe.textContent = m.jefe.nombre || TX.sinNombre;
 
       elJefe.append(etqJefe, nombreJefe);
       tarjeta.append(elJefe);

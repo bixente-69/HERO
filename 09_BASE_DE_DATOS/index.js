@@ -65,7 +65,42 @@ export function montar(raiz, ctx) {
   let vivo = null;
   Promise.resolve(catalogoExtracto()).then((x) => { vivo = x; }).catch(() => {});
   const nombreDe = (catalogo, id) => vivo?.[catalogo]?.[id]?.nombre ?? null;
-  const deps = { entradasDe: (catalogo) => cliente.entradas(catalogo), cartas, nombreDe, ...(ctx?.dependencias ?? {}) };
+  const normalizarNombrePieza = (texto) => String(texto ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ');
+  const nombreDePieza = (id) => {
+    if (!vivo || id == null) return null;
+    const buscado = String(id);
+    for (const catalogo of Object.keys(vivo)) {
+      const seccion = vivo[catalogo];
+      if (!seccion || typeof seccion !== 'object') continue;
+      if (Array.isArray(seccion)) {
+        const encontrada = seccion.find((p) => p && String(p.id) === buscado);
+        if (encontrada) return encontrada.nombre ?? null;
+      } else if (seccion[buscado]) {
+        return seccion[buscado].nombre ?? null;
+      }
+    }
+    return null;
+  };
+  const piezaDeNombre = (texto) => {
+    if (!vivo || texto == null) return null;
+    const buscado = normalizarNombrePieza(texto);
+    if (!buscado) return null;
+    for (const catalogo of Object.keys(vivo)) {
+      const seccion = vivo[catalogo];
+      if (!seccion || typeof seccion !== 'object') continue;
+      if (Array.isArray(seccion)) {
+        for (const pieza of seccion) {
+          if (pieza && normalizarNombrePieza(pieza.nombre ?? '') === buscado) return pieza.id ?? null;
+        }
+      } else {
+        for (const [idPieza, pieza] of Object.entries(seccion)) {
+          if (pieza && normalizarNombrePieza(pieza.nombre ?? '') === buscado) return idPieza;
+        }
+      }
+    }
+    return null;
+  };
+  const deps = { entradasDe: (catalogo) => cliente.entradas(catalogo), cartas, nombreDe, nombreDePieza, piezaDeNombre, ...(ctx?.dependencias ?? {}) };
   // «‹ Volver» de la barra de la app (decisión 142): primero cierra la ficha o el formulario; en la lista vuelve a la pantalla anterior.
   const bajaVolver = ctx?.registrarVolver?.(() => controlador.volverUnPaso());
   const pantalla = dibujar(raiz, controlador, deps);

@@ -26,24 +26,48 @@ export function hashString(str) {
   return Math.abs(hash);
 }
 
+function nombreCatalogoFigura(f, opciones, opcionesExtra) {
+  if (!f?.ref) return null;
+  const ctrl = opcionesExtra?.controlador ?? opciones?.controlador;
+  if (typeof ctrl?.entrada === 'function') {
+    const nom = ctrl.entrada(f.ref)?.nombre;
+    if (nom) return nom;
+  }
+  if (typeof opciones?.entrada === 'function') {
+    const nom = opciones.entrada(f.ref)?.nombre;
+    if (nom) return nom;
+  }
+  return null;
+}
+
+function nombreElementoMapa(controlador, item) {
+  if (item?.nombre) return item.nombre;
+  if (item?.ref && typeof controlador?.entrada === 'function') {
+    const ent = controlador.entrada(item.ref);
+    if (ent?.nombre) return ent.nombre;
+  }
+  return '';
+}
+
 /**
  * Crea el respaldo gráfico para una figura sin imagen válida (.figura-respaldo).
  * @param {object} doc - Documento DOM mínimo.
  * @param {object} f - Datos de la figura.
+ * @param {object} [opciones={}] - Opciones con posible acceso al catálogo.
  * @returns {object} Nodo con clase .figura-respaldo
  */
-export function crearRespaldoFigura(doc, f) {
+export function crearRespaldoFigura(doc, f, opciones = {}) {
   const cont = doc.createElement('div');
   const bandoClase = f?.bando ? `bando-${f.bando}` : 'bando-heroe';
   cont.className = `figura-respaldo ${bandoClase}`;
-  const hVal = hashString(f.ref || f.id);
+  const hVal = hashString(f?.ref || f?.id);
   const hueDeg = hVal % 360;
   cont.setAttribute('style', `--respaldo-hue: ${hueDeg}deg;`);
 
   const letrasSpan = doc.createElement('span');
   letrasSpan.setAttribute('data-valor', 'respaldo-letras');
   letrasSpan.className = 'respaldo-letras';
-  const nombre = f.nombre || f.ref || f.id || '?';
+  const nombre = f?.nombre || nombreCatalogoFigura(f, opciones) || '?';
   const palabras = nombre.trim().split(/\s+/);
   let letras = '';
   if (palabras.length >= 2) {
@@ -66,7 +90,7 @@ export function crearRespaldoFigura(doc, f) {
   const selloSpan = doc.createElement('span');
   selloSpan.setAttribute('data-valor', 'respaldo-sello');
   selloSpan.className = 'respaldo-sello';
-  const sello = f.bando === 'heroe' ? '🛡' : (f.bando === 'aliado' ? '⚔' : '💀');
+  const sello = f?.bando === 'heroe' ? '🛡' : (f?.bando === 'aliado' ? '⚔' : '💀');
   selloSpan.textContent = sello;
   cont.append(selloSpan);
 
@@ -92,6 +116,7 @@ export function crearGraficoFigura(doc, f, opciones = {}, opcionesExtra = {}) {
 
   const contenedor = opcionesExtra?.contenedor || null;
   const claseImg = opcionesExtra?.claseImg || 'figura-img';
+  const opcRespaldo = opcionesExtra?.controlador ? { ...opciones, controlador: opcionesExtra.controlador } : opciones;
 
   if (url) {
     if (contenedor && typeof contenedor.setAttribute === 'function') {
@@ -100,12 +125,12 @@ export function crearGraficoFigura(doc, f, opciones = {}, opcionesExtra = {}) {
     const img = doc.createElement('img');
     img.className = claseImg;
     img.setAttribute('src', url);
-    img.setAttribute('alt', f?.nombre || f?.id || 'Figura');
+    img.setAttribute('alt', f?.nombre || nombreCatalogoFigura(f, opciones, opcionesExtra) || t('figura_sin_nombre', {}, 'Figura sin nombre'));
     img.addEventListener('error', () => {
       if (contenedor && typeof contenedor.setAttribute === 'function') {
         contenedor.setAttribute('data-miniatura', 'respaldo');
       }
-      const respaldo = crearRespaldoFigura(doc, f);
+      const respaldo = crearRespaldoFigura(doc, f, opcRespaldo);
       if (contenedor) {
         if (typeof contenedor.replaceChildren === 'function') {
           const otrosHijos = Array.from(contenedor.children || []).filter((c) => c !== img); // HTMLCollection no tiene .filter (fallo real al fallar una imagen)
@@ -126,7 +151,7 @@ export function crearGraficoFigura(doc, f, opciones = {}, opcionesExtra = {}) {
   if (contenedor && typeof contenedor.setAttribute === 'function') {
     contenedor.setAttribute('data-miniatura', 'respaldo');
   }
-  return crearRespaldoFigura(doc, f);
+  return crearRespaldoFigura(doc, f, opcRespaldo);
 }
 
 /**
@@ -1204,17 +1229,18 @@ export function dibujarZonaMapa(doc, {
       if (urlMueble) tipoMinMueble = 'imagen';
     }
 
+    const nomMueble = nombreElementoMapa(controlador, m);
     if (urlMueble) {
       elMueble.setAttribute('data-miniatura', tipoMinMueble || 'icono');
       const img = doc.createElement('img');
       img.className = 'mueble-img';
       img.setAttribute('src', urlMueble);
-      img.setAttribute('alt', m.nombre ?? m.ref ?? 'Mueble');
+      img.setAttribute('alt', nomMueble || t('mueble_sin_nombre', {}, 'Mueble'));
       img.addEventListener('error', () => {
         elMueble.setAttribute('data-miniatura', 'respaldo');
         const lbl = doc.createElement('span');
         lbl.className = 'mueble-nombre';
-        lbl.textContent = m.nombre ?? m.ref ?? '';
+        lbl.textContent = nomMueble;
         if (typeof elMueble.replaceChildren === 'function') {
           elMueble.replaceChildren(lbl);
         } else {
@@ -1227,7 +1253,7 @@ export function dibujarZonaMapa(doc, {
       elMueble.setAttribute('data-miniatura', 'respaldo');
       const lbl = doc.createElement('span');
       lbl.className = 'mueble-nombre';
-      lbl.textContent = m.nombre ?? m.ref ?? '';
+      lbl.textContent = nomMueble;
       elMueble.append(lbl);
     }
 
@@ -1268,12 +1294,13 @@ export function dibujarZonaMapa(doc, {
       urlTrampa = opciones.urlIcono(tr.ref);
       if (urlTrampa) tipoMinTrampa = 'icono';
     }
+    const nomTrampa = nombreElementoMapa(controlador, tr);
     if (urlTrampa) {
       elTrampa.setAttribute('data-miniatura', tipoMinTrampa || 'icono');
       const img = doc.createElement('img');
       img.className = 'trampa-img';
       img.setAttribute('src', urlTrampa);
-      img.setAttribute('alt', tr.nombre ?? tr.ref ?? 'Trampa');
+      img.setAttribute('alt', nomTrampa || t('trampa_sin_nombre', {}, 'Trampa'));
       img.addEventListener('error', () => {
         elTrampa.setAttribute('data-miniatura', 'respaldo');
         const lbl = doc.createElement('span');
@@ -1338,17 +1365,18 @@ export function dibujarZonaMapa(doc, {
       if (urlBloq) tipoMinBloq = 'imagen';
     }
 
+    const nomBloq = nombreElementoMapa(controlador, b);
     if (urlBloq) {
       elBloq.setAttribute('data-miniatura', tipoMinBloq || 'icono');
       const img = doc.createElement('img');
       img.className = 'bloqueada-img';
       img.setAttribute('src', urlBloq);
-      img.setAttribute('alt', b.nombre ?? 'Bloque');
+      img.setAttribute('alt', nomBloq || t('bloqueo_sin_nombre', {}, 'Bloqueo'));
       img.addEventListener('error', () => {
         elBloq.setAttribute('data-miniatura', 'respaldo');
         const lbl = doc.createElement('span');
         lbl.className = 'bloqueada-nombre';
-        lbl.textContent = b.nombre ?? b.ref ?? '';
+        lbl.textContent = nomBloq;
         if (typeof elBloq.replaceChildren === 'function') {
           elBloq.replaceChildren(lbl);
         } else {
@@ -1361,7 +1389,7 @@ export function dibujarZonaMapa(doc, {
       elBloq.setAttribute('data-miniatura', 'respaldo');
       const lbl = doc.createElement('span');
       lbl.className = 'bloqueada-nombre';
-      lbl.textContent = b.nombre ?? b.ref ?? '';
+      lbl.textContent = nomBloq;
       elBloq.append(lbl);
     }
 
@@ -1509,6 +1537,7 @@ export function dibujarZonaMapa(doc, {
     const graficoFig = crearGraficoFigura(doc, f, opciones, {
       contenedor: elFig,
       claseImg: 'figura-img',
+      controlador,
     });
     elFig.append(graficoFig);
     elFig.append(spanEtiq);
@@ -2189,7 +2218,7 @@ export function dibujarZonaMapa(doc, {
     if (!fDet && fRaw) {
       let min = fRaw.miniatura ?? null;
       let minEst = fRaw.miniatura_estado ?? null;
-      let nom = fRaw.nombre ?? fRaw.id;
+      let nom = fRaw.nombre || null;
       if (fRaw.ref && typeof controlador?.entrada === 'function') {
         const ent = controlador.entrada(fRaw.ref);
         if (ent) {
@@ -2205,7 +2234,7 @@ export function dibujarZonaMapa(doc, {
       }
       fDet = {
         ...fRaw,
-        nombre: nom,
+        nombre: nom || (fRaw.ref && typeof controlador?.nombre === 'function' ? controlador.nombre(fRaw.ref) : null) || t('figura_sin_nombre', {}, 'Figura sin nombre'),
         miniatura: min,
         miniatura_estado: minEst,
       };
@@ -2227,6 +2256,7 @@ export function dibujarZonaMapa(doc, {
       const graficoDet = crearGraficoFigura(doc, fDet, opciones, {
         contenedor: contMin,
         claseImg: 'detalle-miniatura-img',
+        controlador,
       });
       contMin.append(graficoDet);
       cabDetalle.append(contMin);
@@ -2235,7 +2265,10 @@ export function dibujarZonaMapa(doc, {
       infoDetalle.className = 'detalle-info';
 
       const h4 = doc.createElement('h4');
-      const nomDet = fDet.nombre || (fDet.ref && typeof controlador?.nombre === 'function' ? controlador.nombre(fDet.ref) : null) || fDet.id;
+      const nomDet = fDet.nombre
+        || (fDet.ref && typeof controlador?.entrada === 'function' ? controlador.entrada(fDet.ref)?.nombre : null)
+        || (fDet.ref && typeof controlador?.nombre === 'function' ? controlador.nombre(fDet.ref) : null)
+        || t('figura_sin_nombre', {}, 'Figura sin nombre');
       h4.textContent = nomDet;
       infoDetalle.append(h4);
 

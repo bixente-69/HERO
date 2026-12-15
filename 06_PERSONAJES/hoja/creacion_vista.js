@@ -7,6 +7,7 @@ import { dibujarCarta } from './carta_vista.js';
 import { dibujarResumenHeroe } from './resumen_vista.js';
 import { urlImagen as defaultUrlImagen } from './pieza.js';
 import { resumenDeBase } from '../logica/resumen.js';
+import { SIN_NOMBRE } from './textos.js';
 
 function asegurarEstilosResumen(doc) {
   const head = doc?.head || doc?.defaultView?.document?.head || (typeof document !== 'undefined' ? document?.head : null);
@@ -94,7 +95,7 @@ export function dibujarPanelCreacion(doc, datos = {}, manejadores = {}) {
       : (cat?.personajes?.[heroeRef] ?? heroeObj);
     return {
       id: 'borrador',
-      nombre: entrada?.nombre ?? heroeObj?.nombre ?? heroeRef,
+      nombre: entrada?.nombre ?? heroeObj?.nombre ?? SIN_NOMBRE,
       heroe_base: heroeRef,
       titulo: entrada?.titulo ?? heroeObj?.titulo ?? null,
       clase: entrada?.clase_hq ?? entrada?.clase ?? heroeObj?.clase_hq ?? heroeObj?.clase ?? null,
@@ -124,7 +125,7 @@ export function dibujarPanelCreacion(doc, datos = {}, manejadores = {}) {
   }
 
   function construirDatosCarta(heroeRef, resumenHeroe) {
-    const heroeObj = heroes.find((h) => h.id === heroeRef) || { id: heroeRef, nombre: heroeRef };
+    const heroeObj = heroes.find((h) => h.id === heroeRef) || { id: heroeRef, nombre: SIN_NOMBRE };
     const cat = typeof datos.catalogo === 'function' ? datos.catalogo() : (datos.catalogo ?? null);
     const entradaHeroe = typeof datos.entradaCatalogo === 'function'
       ? datos.entradaCatalogo(heroeRef)
@@ -136,7 +137,7 @@ export function dibujarPanelCreacion(doc, datos = {}, manejadores = {}) {
 
     return {
       id: resumenHeroe?.id ?? 'borrador',
-      nombre: resumenHeroe?.nombre ?? entradaHeroe?.nombre ?? heroeObj.nombre ?? heroeRef,
+      nombre: resumenHeroe?.nombre ?? entradaHeroe?.nombre ?? heroeObj.nombre ?? SIN_NOMBRE,
       titulo: resumenHeroe?.titulo ?? entradaHeroe?.titulo ?? heroeObj.titulo ?? null,
       clase: resumenHeroe?.clase ?? entradaHeroe?.clase_hq ?? entradaHeroe?.clase ?? heroeObj.clase_hq ?? null,
       heroe_base: heroeRef,
@@ -182,7 +183,7 @@ export function dibujarPanelCreacion(doc, datos = {}, manejadores = {}) {
     // Miniatura o respaldo con iniciales
     const rutaMini = (h.miniatura && h.miniatura_estado !== 'pendiente') ? h.miniatura : null;
     const urlMini = (rutaMini && typeof resolverUrlImagen === 'function') ? resolverUrlImagen(rutaMini) : null;
-    const iniciales = calcularIniciales(h.nombre || h.id);
+    const iniciales = calcularIniciales(h.nombre || SIN_NOMBRE);
 
     if (urlMini) {
       const img = doc.createElement('img');
@@ -225,7 +226,7 @@ export function dibujarPanelCreacion(doc, datos = {}, manejadores = {}) {
 
     const spanNombre = doc.createElement('span');
     spanNombre.className = 'creacion-heroe-nombre';
-    spanNombre.textContent = limpiarJerga(h.nombre || h.id);
+    spanNombre.textContent = limpiarJerga(h.nombre) || SIN_NOMBRE;
     btnHeroe.append(spanNombre);
 
     btnHeroe.addEventListener('click', () => {
@@ -286,7 +287,7 @@ export function dibujarPanelCreacion(doc, datos = {}, manejadores = {}) {
   const divCampos = doc.createElement('div');
   divCampos.className = 'creacion-campos';
 
-  const heroeInicialObj = heroes.find((h) => h.id === heroeSeleccionado) || { id: heroeSeleccionado, nombre: heroeSeleccionado };
+  const heroeInicialObj = heroes.find((h) => h.id === heroeSeleccionado) || { id: heroeSeleccionado, nombre: SIN_NOMBRE };
 
   // Campo Nombre
   const labelNombre = doc.createElement('label');
@@ -299,7 +300,7 @@ export function dibujarPanelCreacion(doc, datos = {}, manejadores = {}) {
   inputNombre.type = 'text';
   inputNombre.setAttribute('type', 'text');
   inputNombre.setAttribute('data-campo', 'nombre');
-  inputNombre.placeholder = heroeInicialObj.nombre || heroeInicialObj.id;
+  inputNombre.placeholder = heroeInicialObj.nombre || SIN_NOMBRE;
   inputNombre.value = datos.nombre || '';
   inputNombre.addEventListener('input', () => {
     if (typeof manejadores.onInputNombre === 'function') {
@@ -374,7 +375,7 @@ export function dibujarPanelCreacion(doc, datos = {}, manejadores = {}) {
 
   function seleccionarHeroe(nuevoRef, enfocar = false) {
     if (!nuevoRef) return;
-    const heroeObj = heroes.find((h) => h.id === nuevoRef) || { id: nuevoRef, nombre: nuevoRef };
+    const heroeObj = heroes.find((h) => h.id === nuevoRef) || { id: nuevoRef, nombre: SIN_NOMBRE };
 
     for (const b of botonesHeroes) {
       const esEste = b.getAttribute('data-heroe') === nuevoRef;
@@ -398,7 +399,7 @@ export function dibujarPanelCreacion(doc, datos = {}, manejadores = {}) {
     if (nuevoRef === heroeSeleccionado) return;
     heroeSeleccionado = nuevoRef;
 
-    inputNombre.placeholder = heroeObj.nombre || heroeObj.id;
+    inputNombre.placeholder = heroeObj.nombre || SIN_NOMBRE;
 
     resumenActual = obtenerResumen(nuevoRef);
     datosCartaActual = construirDatosCarta(nuevoRef, resumenActual);

@@ -1,3 +1,5 @@
+import { SIN_NOMBRE } from '../pantalla/textos.js';
+
 // Localiza un elemento por su identificador en una lista.
 function entrada(elementos, id) {
   return (elementos ?? []).find((x) => x?.id === id);
@@ -5,7 +7,7 @@ function entrada(elementos, id) {
 
 // Obtiene el nombre legible de una entidad desde el catálogo de datos.
 function nombreCatalogo(catalogo, grupo, id) {
-  return catalogo?.[grupo]?.[id]?.nombre ?? id;
+  return catalogo?.[grupo]?.[id]?.nombre || SIN_NOMBRE;
 }
 
 // Construye un resumen estructurado de la misión generada para su presentación en la vista previa.

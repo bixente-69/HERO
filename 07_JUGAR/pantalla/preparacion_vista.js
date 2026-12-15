@@ -35,6 +35,25 @@ function unirConO(lista) {
   return lista.slice(0, -1).join(', ') + conj + ult;
 }
 
+function nombreCatalogoHeroe(ref, opciones = {}) {
+  if (!ref) return null;
+  if (typeof opciones?.nombreHeroe === 'function') {
+    const nom = opciones.nombreHeroe(ref);
+    if (nom) return nom;
+  }
+  if (typeof opciones?.controlador?.entrada === 'function') {
+    const nom = opciones.controlador.entrada(ref)?.nombre;
+    if (nom) return nom;
+  }
+  if (typeof opciones?.entrada === 'function') {
+    const nom = opciones.entrada(ref)?.nombre;
+    if (nom) return nom;
+  }
+  const cat = opciones?.catalogo?.personajes?.[ref];
+  if (cat?.nombre) return cat.nombre;
+  return null;
+}
+
 /**
  * Resuelve el nombre legible de un héroe a partir de su identificador o referencia.
  * @param {Map<string, string>} mapaNombres
@@ -42,10 +61,9 @@ function unirConO(lista) {
  * @returns {string}
  */
 function resolverNombreHeroe(mapaNombres, id) {
-  if (!id) return '';
+  if (!id) return t('heroe_sin_nombre', {}, 'Héroe sin nombre');
   if (mapaNombres.has(id)) return mapaNombres.get(id);
-  const limpio = String(id).replace(/_/g, ' ');
-  return limpio.charAt(0).toUpperCase() + limpio.slice(1);
+  return t('heroe_sin_nombre', {}, 'Héroe sin nombre');
 }
 
 /**
@@ -75,7 +93,7 @@ export function construirModeloMagia(reparto, seleccion = {}, opciones = {}) {
   // Mapa para resolver nombres de héroes por heroe, id o ref
   const mapaNombresHeroes = new Map();
   for (const h of heroesEntrada) {
-    const nom = h.nombre ?? h.heroe ?? h.id ?? h.ref;
+    const nom = h.nombre || nombreCatalogoHeroe(h.ref, opciones) || nombreCatalogoHeroe(h.heroe, opciones) || t('heroe_sin_nombre', {}, 'Héroe sin nombre');
     if (h.heroe) mapaNombresHeroes.set(h.heroe, nom);
     if (h.id) mapaNombresHeroes.set(h.id, nom);
     if (h.ref) mapaNombresHeroes.set(h.ref, nom);
@@ -104,7 +122,7 @@ export function construirModeloMagia(reparto, seleccion = {}, opciones = {}) {
   for (const h of heroesEntrada) {
     const heroeId = h.heroe ?? h.id ?? h.ref;
     const heroeRef = h.ref ?? null;
-    const heroeNombre = h.nombre ?? resolverNombreHeroe(mapaNombresHeroes, heroeId);
+    const heroeNombre = h.nombre || resolverNombreHeroe(mapaNombresHeroes, heroeId);
     const esCompleto = Boolean(h.completo);
 
     const cupoGrupos = h.cupo?.grupos ?? 0;
@@ -743,6 +761,8 @@ export function dibujarOrdenMesa(doc, ordenHeroes = [], callbacks = {}, opciones
     if (!nodoCarta && typeof opciones?.avatarHeroe === 'function') {
       try { nodoCarta = opciones.avatarHeroe(h); } catch (_) {}
     }
+    const nomHeroeOrden = h.nombre || nombreCatalogoHeroe(h.ref || h.heroe_base, opciones) || t('heroe_sin_nombre', {}, 'Héroe sin nombre');
+
     if (nodoCarta) {
       contMin.append(nodoCarta);
     } else {
@@ -750,8 +770,7 @@ export function dibujarOrdenMesa(doc, ordenHeroes = [], callbacks = {}, opciones
       respaldo.setAttribute('class', 'orden-carta-respaldo');
       respaldo.className = 'orden-carta-respaldo';
       respaldo.setAttribute('data-miniatura', 'respaldo');
-      const nom = h.nombre || h.id || '';
-      respaldo.textContent = nom ? nom.slice(0, 2).toUpperCase() : '?';
+      respaldo.textContent = nomHeroeOrden ? nomHeroeOrden.slice(0, 2).toUpperCase() : '?';
       contMin.append(respaldo);
     }
     item.append(contMin);
@@ -760,7 +779,7 @@ export function dibujarOrdenMesa(doc, ordenHeroes = [], callbacks = {}, opciones
     const spanNombre = doc.createElement('span');
     spanNombre.setAttribute('class', 'orden-carta-nombre');
     spanNombre.className = 'orden-carta-nombre';
-    spanNombre.textContent = h.nombre || h.id;
+    spanNombre.textContent = nomHeroeOrden;
     item.append(spanNombre);
 
     if (typeof opciones?.extraItem === 'function') {
@@ -888,6 +907,8 @@ export function dibujarOrdenMesa(doc, ordenHeroes = [], callbacks = {}, opciones
     if (!nodoCartaA && typeof opciones?.avatarHeroe === 'function') {
       try { nodoCartaA = opciones.avatarHeroe(a); } catch (_) {}
     }
+    const nomAliadoOrden = a.nombre || nombreCatalogoHeroe(a.ref || a.heroe_base, opciones) || t('aliado_sin_nombre', {}, 'Aliado sin nombre');
+
     if (nodoCartaA) {
       contMinA.append(nodoCartaA);
     } else {
@@ -895,8 +916,7 @@ export function dibujarOrdenMesa(doc, ordenHeroes = [], callbacks = {}, opciones
       respA.setAttribute('class', 'orden-carta-respaldo');
       respA.className = 'orden-carta-respaldo';
       respA.setAttribute('data-miniatura', 'respaldo');
-      const nomA = a.nombre || a.id || '';
-      respA.textContent = nomA ? nomA.slice(0, 2).toUpperCase() : '?';
+      respA.textContent = nomAliadoOrden ? nomAliadoOrden.slice(0, 2).toUpperCase() : '?';
       contMinA.append(respA);
     }
     itemAliado.append(contMinA);
@@ -904,7 +924,7 @@ export function dibujarOrdenMesa(doc, ordenHeroes = [], callbacks = {}, opciones
     const spanNombreA = doc.createElement('span');
     spanNombreA.setAttribute('class', 'orden-carta-nombre');
     spanNombreA.className = 'orden-carta-nombre';
-    spanNombreA.textContent = a.nombre || a.id;
+    spanNombreA.textContent = nomAliadoOrden;
     itemAliado.append(spanNombreA);
 
     lista.append(itemAliado);

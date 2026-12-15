@@ -806,7 +806,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
         const img = doc.createElement('img');
         img.className = 'orden-carta-imagen';
         img.setAttribute('src', url);
-        img.setAttribute('alt', heroe.nombre || ent.nombre || heroe.id);
+        img.setAttribute('alt', heroe.nombre || ent.nombre || t('heroe_sin_nombre', {}, 'Héroe sin nombre'));
         img.setAttribute('data-miniatura', 'imagen');
         img.addEventListener('error', () => {
           const respaldo = envolverAvatarHeroe(heroe);
@@ -1180,7 +1180,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     const resumir = (clase, docPaq) => {
       const titulo = typeof ficheros.nombreLegible === 'function'
         ? ficheros.nombreLegible('misiones', docPaq)
-        : (docPaq?.titulo ?? docPaq?.id ?? 'sin nombre');
+        : (docPaq?.titulo || t('mision_sin_titulo', {}, 'Misión sin título'));
 
       const partes = [];
       const pet = docPaq?.peticion;
@@ -1807,7 +1807,11 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
       const heroes = datosHeroesElegidos();
       const nombres = doc.createElement('p');
       nombres.className = 'texto-nombres-heroes';
-      nombres.textContent = heroes.map((h) => h.nombre || h.id).join(', ');
+      nombres.textContent = heroes.map((h) => (
+        h.nombre
+        || ((h.ref || h.heroe_base) && typeof controlador?.entrada === 'function' ? controlador.entrada(h.ref || h.heroe_base)?.nombre : null)
+        || t('heroe_sin_nombre', {}, 'Héroe sin nombre')
+      )).join(', ');
 
       const avatares = doc.createElement('div');
       avatares.className = 'fila-avatares';
@@ -1873,7 +1877,11 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     const heroes = datosHeroesMision();
     const nombres = doc.createElement('p');
     nombres.className = 'texto-nombres-heroes';
-    nombres.textContent = heroes.map((heroe) => heroe.nombre || heroe.id).join(', ');
+    nombres.textContent = heroes.map((heroe) => (
+      heroe.nombre
+      || ((heroe.ref || heroe.heroe_base) && typeof controlador?.entrada === 'function' ? controlador.entrada(heroe.ref || heroe.heroe_base)?.nombre : null)
+      || t('heroe_sin_nombre', {}, 'Héroe sin nombre')
+    )).join(', ');
     const avatares = doc.createElement('div');
     avatares.className = 'fila-avatares';
     for (const heroe of heroes) {
@@ -3256,7 +3264,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
 
       let modeloMagia = null;
       if (reparto?.heroes?.length > 0) {
-        modeloMagia = construirModeloMagia(reparto, seleccionMagia);
+        modeloMagia = construirModeloMagia(reparto, seleccionMagia, { controlador });
         const nodoMagia = dibujarPreparacionMagia(doc, modeloMagia, {
           onAlternarGrupo(heroeId, grupoId) {
             if (!seleccionMagia[heroeId]) {
@@ -3333,6 +3341,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
           },
         }, {
           ...opciones,
+          controlador,
           aliados: aliadosMesa,
           sitiosEscalera: sit.sitiosEscalera,
           cartaHeroe: (h) => obtenerMiniaturaCartaHeroe(h),

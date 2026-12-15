@@ -4,6 +4,8 @@
  * al número de héroes (A8f), y constructores DOM asociados.
  */
 
+import { t } from './textos.js';
+
 /**
  * Convierte un identificador o texto a formato legible sin guiones bajos
  * y con mayúscula inicial.
@@ -130,7 +132,7 @@ export function textoJefe(jefe) {
   const ca = jefe.cuerpo_antes;
   const cd = jefe.cuerpo_despues;
   if (typeof ca !== 'number' || typeof cd !== 'number' || ca === cd) return null;
-  const nom = humanizarTexto(jefe.nombre || jefe.id || 'Jefe');
+  const nom = jefe.nombre ? humanizarTexto(jefe.nombre) : t('jefe_sin_nombre', {}, 'El jefe');
   const pts = cd === 1 ? '1 punto de cuerpo' : `${cd} puntos de cuerpo`;
   return `Jefe: ${nom} pasa de ${ca} a ${pts}`;
 }

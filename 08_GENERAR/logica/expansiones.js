@@ -1,3 +1,5 @@
+import { SIN_NOMBRE } from '../pantalla/textos.js';
+
 // Suma las unidades de todas las entradas del catálogo que aporta una expansión.
 function sumarPiezasDeEntradas(entradas) {
   if (!entradas || typeof entradas !== 'object') {
@@ -13,7 +15,7 @@ export function chipsDeExpansiones(opciones, seleccion = []) {
 
   return lista.map((exp) => ({
     id: exp.id,
-    nombre: exp.nombre ?? exp.id,
+    nombre: exp.nombre || SIN_NOMBRE,
     piezas: sumarPiezasDeEntradas(exp.entradas),
     marcada: marcadas.has(exp.id)
   }));

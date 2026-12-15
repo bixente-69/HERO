@@ -103,7 +103,7 @@ export function repartoDeMagia(estado) {
         if (delGrupo.length !== HECHIZOS_POR_GRUPO) continue;
 
         const hechizosGrupo = delGrupo
-          .map((h) => ({ id: h.id, nombre: h.nombre ?? h.id }))
+          .map((h) => ({ id: h.id, nombre: h.nombre || 'Hechizo sin nombre' }))
           .sort((a, b) => compararCadenas(a.id, b.id));
 
         const elegido = hechosGrupos.includes(g);
@@ -161,7 +161,7 @@ export function repartoDeMagia(estado) {
 
         listaSueltos.push({
           id,
-          nombre: h.nombre ?? id,
+          nombre: h.nombre || 'Hechizo sin nombre',
           grupo: h.grupo ?? null,
           elegible,
           elegido,
@@ -178,7 +178,7 @@ export function repartoDeMagia(estado) {
     heroes.push({
       heroe: figura.id,
       ref: figura.ref,
-      nombre: figura.nombre ?? figura.ref,
+      nombre: figura.nombre || entradaCatalogo(estado, figura.ref)?.nombre || 'Héroe sin nombre',
       cupo: {
         grupos: cupo.grupos,
         sueltos: cupo.sueltos,

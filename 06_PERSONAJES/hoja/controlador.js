@@ -4,7 +4,7 @@ import { motivoNoEquipable as calcularMotivoNoEquipable, claseAdmite } from '../
 import { validarPersonaje } from '../logica/validacion.js';
 import { importar } from '../logica/archivo.js';
 import { inversaDe } from '../logica/historial.js';
-import { textoMotivo } from './textos.js';
+import { textoMotivo, avisoPersonajeDanado, SIN_NOMBRE_OBJETO } from './textos.js';
 import { listarReserva, resumenDe, resumenDeBase } from '../logica/resumen.js';
 
 const copia = (valor) => valor == null ? valor : structuredClone(valor);
@@ -47,7 +47,10 @@ export async function crearControlador({ api, catalogo = {}, hoy = fechaHoy, enM
   for (const id of await api.almacen.listar('personajes')) {
     const personaje = await api.almacen.cargar('personajes', id);
     if (personaje && validarPersonaje(personaje).length === 0) guardarCache(personaje);
-    else avisoActual = { tipo: 'info', texto: `Se ha ignorado el personaje no válido «${id}».` };
+    else {
+      const nombreDanado = typeof personaje?.nombre === 'string' && personaje.nombre.trim() ? personaje.nombre.trim() : null;
+      avisoActual = { tipo: 'info', texto: avisoPersonajeDanado(nombreDanado) };
+    }
   }
   if (!catalogoValido) avisoActual = { tipo: 'info', texto: 'Sin catálogo: no se puede crear ni equipar.' };
 
@@ -152,7 +155,7 @@ export async function crearControlador({ api, catalogo = {}, hoy = fechaHoy, enM
     desglose: () => activoId ? calcularDesglose(personajes.get(activoId), catalogo) : {},
     motivoNoEquipable: (ref) => activoId ? calcularMotivoNoEquipable(personajes.get(activoId), ref, catalogo) : 'personaje_invalido',
     puedeLlevar: (ref) => activoId && personajes.get(activoId) ? claseAdmite(personajes.get(activoId), ref, catalogo) : true,
-    opcionesEquipo: () => Object.entries(catalogo?.equipo ?? {}).map(([id, e]) => ({ id, nombre: e.nombre ?? id, categoria: e.categoria, coste_oro: e.coste_oro, tienda: e.tienda })).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')),
+    opcionesEquipo: () => Object.entries(catalogo?.equipo ?? {}).map(([id, e]) => ({ id, nombre: e.nombre || SIN_NOMBRE_OBJETO, categoria: e.categoria, coste_oro: e.coste_oro, tienda: e.tienda })).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')),
     heroesDisponibles: () => {
       const g0 = [];
       const g1 = [];

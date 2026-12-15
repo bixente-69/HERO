@@ -34,6 +34,15 @@ export function textoMotivo(motivo) {
   return MOTIVOS[motivo] ?? `No se ha podido hacer: ${motivo}.`;
 }
 
+export const SIN_NOMBRE = 'Héroe sin nombre';
+export const SIN_NOMBRE_OBJETO = 'Objeto sin nombre';
+
+export function avisoPersonajeDanado(nombre) {
+  return nombre
+    ? `No se ha podido abrir el personaje «${nombre}»: la ficha está dañada.`
+    : 'No se ha podido abrir un personaje guardado: la ficha está dañada.';
+}
+
 export function textoEvento(evento) {
   const e = evento ?? {};
   const textos = {

@@ -41,7 +41,7 @@ export function valorLegible(valor, textos = null) {
 
 // Miniatura pequeña: la imagen si existe y, si no, un recuadro con la inicial.
 export function miniatura(doc, entrada, clase = 'bd-mini') {
-  const inicial = () => el(doc, 'span', { class: `${clase} bd-mini-vacia`, 'aria-hidden': 'true', texto: (entrada?.nombre ?? entrada?.id ?? '?').charAt(0).toUpperCase() });
+  const inicial = () => el(doc, 'span', { class: `${clase} bd-mini-vacia`, 'aria-hidden': 'true', texto: (entrada?.nombre || '?').charAt(0).toUpperCase() });
   const url = entrada?.miniatura_estado === 'pendiente' ? null : urlCatalogo(entrada?.miniatura);
   if (!url) return inicial();
   // Si el fichero no está (404), se cambia por el recuadro con la inicial.

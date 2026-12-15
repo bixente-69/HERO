@@ -5,6 +5,7 @@
 // className, classList, hidden, dataset, addEventListener, type, click.
 
 import { dibujarPanelCreacion } from './creacion_vista.js';
+import { SIN_NOMBRE } from './textos.js';
 
 export function calcularIniciales(nombre = '') {
   if (!nombre) return '';
@@ -182,7 +183,7 @@ export function dibujarSelectorPersonajes(doc, datos = {}, manejadores = {}) {
   nomResumen.className = 'selector-resumen-nombre';
   if (activo) {
     const sufijo = calcularSufijoHomonimo(activo, lista);
-    const nomLimpio = limpiarNombrePersonaje(activo.nombre || activo.id);
+    const nomLimpio = limpiarNombrePersonaje(activo.nombre || entActivo?.nombre || SIN_NOMBRE) || SIN_NOMBRE;
     nomResumen.textContent = `${nomLimpio}${sufijo}`;
   } else {
     nomResumen.textContent = total === 0 ? 'Aún no tienes personajes' : 'Elige un personaje';
@@ -265,7 +266,7 @@ export function dibujarSelectorPersonajes(doc, datos = {}, manejadores = {}) {
         rutaP = entP.miniatura;
       }
 
-      const nombreParaIniciales = entP?.nombre || p.nombre || p.id || '';
+      const nombreParaIniciales = entP?.nombre || p.nombre || SIN_NOMBRE;
       const miniP = crearMiniatura(doc, {
         ruta: rutaP,
         nombre: nombreParaIniciales,
@@ -273,7 +274,7 @@ export function dibujarSelectorPersonajes(doc, datos = {}, manejadores = {}) {
       });
 
       const sufijoP = calcularSufijoHomonimo(p, lista);
-      const nombreLimpio = limpiarNombrePersonaje(p.nombre || p.id);
+      const nombreLimpio = limpiarNombrePersonaje(p.nombre || entP?.nombre || SIN_NOMBRE) || SIN_NOMBRE;
       const nombreP = `${nombreLimpio}${sufijoP}`;
       const subTexto = obtenerTextoHeroeYClase(p, datos.catalogo);
       const pPc = p.pc ?? p.caracteristicas?.actuales?.pc ?? 0;

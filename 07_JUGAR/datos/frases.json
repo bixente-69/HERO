@@ -729,7 +729,20 @@
     "reparto_oro_equitativo": "A partes iguales",
     "reparto_oro_cada_uno": "Cada uno el suyo",
     "hallazgos_repartidos_equitativo": "El oro encontrado se ha repartido a partes iguales entre los supervivientes.",
-    "hallazgos_repartidos_cada_uno": "Cada uno se queda con el oro que ha encontrado."
+    "hallazgos_repartidos_cada_uno": "Cada uno se queda con el oro que ha encontrado.",
+    "heroe_sin_nombre": "Héroe sin nombre",
+    "aliado_sin_nombre": "Aliado sin nombre",
+    "monstruo_sin_nombre": "Monstruo sin nombre",
+    "figura_sin_nombre": "Figura sin nombre",
+    "objetivo_sin_nombre": "Objetivo",
+    "mision_sin_titulo": "Misión sin título",
+    "jefe_sin_nombre": "El jefe",
+    "objeto_sin_nombre": "Objeto",
+    "hechizo_sin_nombre": "Hechizo",
+    "habilidad_sin_nombre": "Habilidad",
+    "mueble_sin_nombre": "Mueble",
+    "trampa_sin_nombre": "Trampa",
+    "bloqueo_sin_nombre": "Bloqueo"
   },
   "dificultades": {
     "facil": "Fácil",

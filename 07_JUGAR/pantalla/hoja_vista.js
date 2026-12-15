@@ -6,6 +6,14 @@
 
 import { t, frasesActuales } from './textos.js';
 
+function nombreRef(controlador, item, claveDefecto, textoDefecto) {
+  if (item?.nombre) return item.nombre;
+  const ref = item?.ref;
+  const ent = ref && typeof controlador?.entrada === 'function' ? controlador.entrada(ref) : null;
+  if (ent?.nombre) return ent.nombre;
+  return t(claveDefecto, {}, textoDefecto);
+}
+
 /**
  * Dibuja la zona de estados/efectos activos de un héroe.
  * @param {object} doc - Documento DOM mínimo.
@@ -182,6 +190,7 @@ export function dibujarZonaHoja(doc, {
   filaHeroes.setAttribute('data-lista', 'heroes');
   filaHeroes.className = 'hoja-heroes-fila';
 
+  const aliadosMesa = typeof controlador?.aliadosDeMesa === 'function' ? controlador.aliadosDeMesa() : [];
   const heroes = typeof controlador?.heroes === 'function' ? controlador.heroes() : [];
   for (const hFig of heroes) {
     const btnHero = doc.createElement('button');
@@ -190,7 +199,13 @@ export function dibujarZonaHoja(doc, {
       btnHero.setAttribute('aria-current', 'true');
     }
     const pcActual = hFig.pc ?? 0;
-    btnHero.textContent = `${hFig.nombre || hFig.id} (${pcActual} PC)`;
+    const refHero = hFig.ref || (typeof controlador?.figura === 'function' ? controlador.figura(hFig.id)?.ref : null);
+    const entHero = refHero && typeof controlador?.entrada === 'function' ? controlador.entrada(refHero) : null;
+    const esAliadoFig = hFig.bando === 'aliado' || aliadosMesa.some((a) => a.id === hFig.id);
+    const defectoHero = esAliadoFig
+      ? t('aliado_sin_nombre', {}, 'Aliado sin nombre')
+      : t('heroe_sin_nombre', {}, 'Héroe sin nombre');
+    btnHero.textContent = `${hFig.nombre || entHero?.nombre || defectoHero} (${pcActual} PC)`;
     if (hFig.fuera) {
       btnHero.setAttribute('data-fuera', hFig.fuera);
       btnHero.className = 'heroe-fuera';
@@ -212,7 +227,6 @@ export function dibujarZonaHoja(doc, {
     return contHoja;
   }
 
-  const aliadosMesa = typeof controlador?.aliadosDeMesa === 'function' ? controlador.aliadosDeMesa() : [];
   const esAliado = aliadosMesa.some((a) => a.id === heroeId);
 
   const fig = typeof controlador?.figura === 'function' ? controlador.figura(heroeId) : null;
@@ -222,7 +236,7 @@ export function dibujarZonaHoja(doc, {
   if (!h && esAliado && fig) {
     h = {
       id: fig.id,
-      nombre: fig.nombre || ent?.nombre || fig.id,
+      nombre: fig.nombre || ent?.nombre || t('aliado_sin_nombre', {}, 'Aliado sin nombre'),
       pc: fig.pc ?? 0,
       pc_max: fig.pc_max ?? fig.pc ?? 0,
       pm: null,
@@ -253,18 +267,24 @@ export function dibujarZonaHoja(doc, {
     }
   }
 
+  const nombreHoja = h.nombre || ent?.nombre || (
+    esAliado
+      ? t('aliado_sin_nombre', {}, 'Aliado sin nombre')
+      : t('heroe_sin_nombre', {}, 'Héroe sin nombre')
+  );
+
   // Carta del héroe o aliado (A8c: compacta siempre visible + grande si cartaAbierta)
   if (typeof opciones?.dibujarCartaCompacta === 'function' && typeof opciones?.dibujarCarta === 'function') {
     const estadoCarta = cartaAbierta ? 'abierta' : 'cerrada';
     contHoja.setAttribute('data-estado-carta', estadoCarta);
 
     const equipados = Array.isArray(h.equipo)
-      ? h.equipo.filter((item) => item?.equipado).map((item) => item.nombre || item.ref).filter(Boolean)
+      ? h.equipo.filter((item) => item?.equipado).map((item) => nombreRef(controlador, item, 'objeto_sin_nombre', 'Objeto')).filter(Boolean)
       : [];
 
     const datosCarta = {
       id: h.id,
-      nombre: h.nombre,
+      nombre: nombreHoja,
       titulo: ent?.titulo,
       clase: esAliado ? '' : h.clase,
       heroe_base: fig?.ref,
@@ -350,7 +370,7 @@ export function dibujarZonaHoja(doc, {
 
   const h3Nombre = doc.createElement('h3');
   h3Nombre.className = 'hoja-nombre';
-  h3Nombre.textContent = h.nombre || h.id;
+  h3Nombre.textContent = nombreHoja;
   cabecera.append(h3Nombre);
 
   if (h.clase) {
@@ -500,7 +520,7 @@ export function dibujarZonaHoja(doc, {
   for (const item of h.equipo ?? []) {
     const li = doc.createElement('li');
     li.setAttribute('data-equipo', String(item.ref));
-    const nom = item.nombre || item.ref;
+    const nom = nombreRef(controlador, item, 'objeto_sin_nombre', 'Objeto');
     const eqTag = item.equipado ? ' [equipado]' : '';
     const cantTag = item.cantidad > 1 ? ` ×${item.cantidad}` : '';
     li.textContent = `${nom}${eqTag}${cantTag}`;
@@ -531,7 +551,7 @@ export function dibujarZonaHoja(doc, {
     for (const hechizo of h.hechizos ?? []) {
       const li = doc.createElement('li');
       li.setAttribute('data-hechizo', String(hechizo.ref));
-      const nom = hechizo.nombre || hechizo.ref;
+      const nom = nombreRef(controlador, hechizo, 'hechizo_sin_nombre', 'Hechizo');
       const grpTag = hechizo.grupo ? ` (${hechizo.grupo})` : '';
       const usTag = hechizo.usado ? ' [usado]' : '';
       li.textContent = `${nom}${grpTag}${usTag}`;
@@ -562,7 +582,7 @@ export function dibujarZonaHoja(doc, {
   for (const hab of h.habilidades ?? []) {
     const li = doc.createElement('li');
     li.setAttribute('data-habilidad', String(hab.ref));
-    li.textContent = hab.nombre || hab.ref;
+    li.textContent = nombreRef(controlador, hab, 'habilidad_sin_nombre', 'Habilidad');
     ulHab.append(li);
   }
   detHab.append(ulHab);

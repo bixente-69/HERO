@@ -63,12 +63,12 @@ export function vistaLista(doc, controlador, deps = {}) {
     resumen.textContent = lista.length ? TX.resultados(lista.length) : TX.sinResultados;
     filas.replaceChildren(...lista.map((e) => el(doc, 'div', { class: 'bd-fila-con-marca' },
       conCartas ? el(doc, 'input', { type: 'checkbox', class: 'bd-marcar', 'data-basedatos': 'marcar', 'data-id': e.id,
-        checked: estado.marcadas?.includes(e.id), 'aria-label': `${TX.imprimir}: ${e.nombre ?? e.id}`,
+        checked: estado.marcadas?.includes(e.id), 'aria-label': `${TX.imprimir}: ${e.nombre || TX.sinNombre}`,
         onchange: (ev) => controlador.marcar(e.id, ev.target.checked) }) : null,
       el(doc, 'button', {
         type: 'button', class: 'bd-fila', 'data-basedatos': 'fila', 'data-id': e.id, onclick: () => controlador.verFicha(e.id),
       }, miniatura(doc, e), el(doc, 'span', { class: 'bd-fila-texto' },
-      el(doc, 'strong', { texto: e.nombre ?? e.id }),
+      el(doc, 'strong', { texto: e.nombre || TX.sinNombre }),
       el(doc, 'small', { texto: nombreDeExpansion(e._expansion) }),
     ), e._capa === 'usuario' ? el(doc, 'span', { class: 'bd-etiqueta', texto: TX.mia }) : null))));
   }

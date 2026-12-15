@@ -90,7 +90,7 @@ export function vistaFicha(doc, controlador, deps = {}) {
     }
     cuerpo.replaceChildren(...[
       el(doc, 'div', { class: 'bd-ficha-cabecera' }, miniatura(doc, e, 'bd-mini bd-mini-grande'),
-        el(doc, 'div', {}, el(doc, 'h2', { class: 'bd-titulo', texto: e.nombre ?? e.id }),
+        el(doc, 'div', {}, el(doc, 'h2', { class: 'bd-titulo', texto: e.nombre || TX.sinNombre }),
           el(doc, 'p', { class: 'bd-etiquetas' },
             el(doc, 'span', { class: 'bd-etiqueta', texto: nombreDeExpansion(e._expansion) }),
             ...(e._juegos ?? []).map((j) => el(doc, 'span', { class: 'bd-etiqueta', texto: j === 'herodes' ? 'Herodes' : 'DesHero' })),

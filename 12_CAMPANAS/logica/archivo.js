@@ -107,7 +107,7 @@ export function exportarCampana({ libro, personajes = [], fecha } = {}) {
       campana: libro.campana_id,
       mision_actual: libro.actual,
       misiones_hechas: misionesHechas,
-      heroes: filtrados.map((p) => p.nombre ?? p.id),
+      heroes: filtrados.map((p) => p.nombre || 'Héroe sin nombre'),
     },
     libro: structuredClone(libro),
     personajes: structuredClone(filtrados),

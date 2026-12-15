@@ -5,6 +5,7 @@
 
 import { dibujarCarta } from './carta_vista.js';
 import { dibujarSelectorPersonajes, dibujarPanelNuevo } from './selector_vista.js';
+import { SIN_NOMBRE, SIN_NOMBRE_OBJETO } from './textos.js';
 import {
   dibujarCabeceraPersonaje,
   dibujarFranjaMuerto,
@@ -115,8 +116,8 @@ export function montarHoja(raiz, { controlador, ctx, urlImagen, ficheros } = {})
 
   const resumirPersonaje = (clase, docP) => {
     const p = docP?.personaje ?? docP ?? {};
-    const nombre = docP?.personaje?.nombre ?? docP?.nombre ?? (typeof ficherosInstancia?.nombreLegible === 'function' ? ficherosInstancia.nombreLegible('personajes', docP) : (docP?.id ?? 'sin nombre'));
-    const titulo = nombre || 'sin nombre';
+    const nombre = docP?.personaje?.nombre ?? docP?.nombre ?? (typeof ficherosInstancia?.nombreLegible === 'function' ? ficherosInstancia.nombreLegible('personajes', docP) : SIN_NOMBRE);
+    const titulo = nombre || SIN_NOMBRE;
 
     const partes = [];
     const claseHeroe = p.clase ?? p.heroe ?? p.heroe_base;
@@ -279,7 +280,7 @@ export function montarHoja(raiz, { controlador, ctx, urlImagen, ficheros } = {})
     const fechaHoy = typeof controlador?.hoy === 'function' ? controlador.hoy() : new Date().toISOString().slice(0, 10);
     const nomLegible = typeof ficherosInstancia?.nombreLegible === 'function'
       ? ficherosInstancia.nombreLegible('personajes', act)
-      : (act.nombre || act.id || 'sin nombre');
+      : (act.nombre || SIN_NOMBRE);
     const nomFichero = typeof ficherosInstancia?.nombreFichero === 'function'
       ? ficherosInstancia.nombreFichero(nomLegible, fechaHoy)
       : (arch.nombre || `${act.id}.deshero.json`);
@@ -525,7 +526,7 @@ export function montarHoja(raiz, { controlador, ctx, urlImagen, ficheros } = {})
         .filter((eq) => typeof eq === 'object' && Boolean(eq.equipado))
         .map((eq) => {
           const ref = eq.ref || eq.id;
-          return catalogo?.equipo?.[ref]?.nombre || catalogo?.mobiliario_tesoros_elementos?.[ref]?.nombre || ref;
+          return catalogo?.equipo?.[ref]?.nombre || catalogo?.mobiliario_tesoros_elementos?.[ref]?.nombre || SIN_NOMBRE_OBJETO;
         });
 
       const datosCarta = {
@@ -761,7 +762,7 @@ export function montarHoja(raiz, { controlador, ctx, urlImagen, ficheros } = {})
             const fechaHoy = typeof controlador?.hoy === 'function' ? controlador.hoy() : new Date().toISOString().slice(0, 10);
             const nomLegible = typeof ficherosInstancia?.nombreLegible === 'function'
               ? ficherosInstancia.nombreLegible('personajes', activo)
-              : (activo.nombre || activo.id || 'sin nombre');
+              : (activo.nombre || SIN_NOMBRE);
             const nomFichero = typeof ficherosInstancia?.nombreFichero === 'function'
               ? ficherosInstancia.nombreFichero(nomLegible, fechaHoy)
               : (arch.nombre || `${activo.id}.deshero.json`);
