@@ -178,19 +178,30 @@ function primerTramoDeSalto(ctx, figura, ruta) {
   return tramo;
 }
 
+// 15/12/2026 (M06, Galaden; opción A de Bixente): si hay compañeros en las casillas de justo antes de la trampa, el héroe despega
+// desde la última casilla LIBRE: los cruza junto con el tramo si sale bien y, si falla, se queda en esa casilla libre.
+function casillaOcupadaPorOtro(estado, figura, casilla) {
+  return (estado.figuras ?? []).some(
+    (f) => f && f.id !== figura.id && f.vivo !== false && f.pos && casillasDePieza(f).includes(casilla)
+  );
+}
+
 function ejecutarConSalto(ctx, figura, ruta, tramo) {
-  if (tramo.inicio > 0) {
-    ejecutarRuta(ctx, figura, ruta.slice(0, tramo.inicio), { sinFinal: true });
+  let despegue = tramo.inicio; // nº de casillas de la ruta que se recorren andando antes de tirar
+  while (despegue > 0 && casillaOcupadaPorOtro(ctx.estado, figura, ruta[despegue - 1])) despegue -= 1;
+  if (despegue > 0) {
+    ejecutarRuta(ctx, figura, ruta.slice(0, despegue), { sinFinal: true });
     const mov = ctx.estado.turno.movimiento;
     if (ctx.estado.pendiente != null || figura.vivo === false || !(figura.pc > 0)
-      || mov.estado === 'terminado' || figura.pos !== ruta[tramo.inicio - 1]) return;
+      || mov.estado === 'terminado' || figura.pos !== ruta[despegue - 1]) return;
   }
   const contexto = {
     trampa: tramo.trampas[0],
     trampas: [...tramo.trampas],
     en_ruta: true,
-    ruta: ruta.slice(tramo.inicio),
+    ruta: ruta.slice(despegue),
   };
+  if (tramo.inicio > despegue) contexto.previas = tramo.inicio - despegue;
   const resultado = tirarOPedir(ctx, {
     actor: figura.id,
     para: 'salto',
@@ -202,7 +213,8 @@ function ejecutarConSalto(ctx, figura, ruta, tramo) {
 
 export function resolverSaltoEnRuta(ctx, figura, contexto, dados) {
   const trampas = (contexto.trampas ?? [contexto.trampa]).filter((id) => id != null);
-  const n = trampas.length;
+  // `previas`: casillas de compañeros que se cruzan antes del tramo (ver ejecutarConSalto); cuentan como parte del salto.
+  const n = trampas.length + (Number.isInteger(contexto.previas) && contexto.previas > 0 ? contexto.previas : 0);
   const ruta = Array.isArray(contexto.ruta) ? contexto.ruta : [];
   const primera = elementoPorRef(ctx.estado.tablero.trampas, trampas[0]);
   if (!primera || ruta.length <= n) ctx.rechazar('no_encontrado');

@@ -19,6 +19,7 @@
     "no_adyacente",
     "fuera_de_alcance",
     "sin_linea_de_vision",
+    "medio_cuerpo_tras_esquina",
     "monstruos_a_la_vista",
     "busqueda_prohibida",
     "sala_ya_explorada",

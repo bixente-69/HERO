@@ -195,7 +195,21 @@ export function lineaDeVision(estado, desde, hacia, opciones = {}, ctx = null) {
         if ((vx - X1) * dY !== (vy - Y1) * dX) continue;
         const h = contexto.tramosH.some((t) => t.y === r && vx >= 2 * t.xMin && vx <= 2 * t.xMax);
         const v = contexto.tramosV.some((t) => t.x === c && vy >= 2 * t.yMin && vy <= 2 * t.yMax);
-        if (h && v) candidatos.push({ num_t: Math.abs(vx - X1), den_t: Math.abs(dX), tipo: 'pared' });
+        if (!(h && v)) continue;
+        // Decisión del usuario 15/12/2026: con `rozarEsquinas` (hechizos y lo que se descubre del mapa) la línea
+        // que solo roza la PUNTA de una esquina por fuera, con todas sus paredes a un mismo lado, sí ve. Si hay
+        // pared a los dos lados de la línea (meterse en una sala por su esquina) sigue bloqueada. Los disparos
+        // no usan la opción: tras la esquina solo asoma medio cuerpo.
+        if (opciones.rozarEsquinas) {
+          const brazos = [];
+          if (contexto.tramosV.some((t) => t.x === c && t.yMin <= r - 1 && t.yMax >= r)) brazos.push([0, -1]);
+          if (contexto.tramosV.some((t) => t.x === c && t.yMin <= r && t.yMax >= r + 1)) brazos.push([0, 1]);
+          if (contexto.tramosH.some((t) => t.y === r && t.xMin <= c - 1 && t.xMax >= c)) brazos.push([-1, 0]);
+          if (contexto.tramosH.some((t) => t.y === r && t.xMin <= c && t.xMax >= c + 1)) brazos.push([1, 0]);
+          const lados = new Set(brazos.map(([ax, ay]) => Math.sign(dX * ay - dY * ax)).filter((s) => s !== 0));
+          if (lados.size < 2) continue;
+        }
+        candidatos.push({ num_t: Math.abs(vx - X1), den_t: Math.abs(dX), tipo: 'pared' });
       }
     }
   }

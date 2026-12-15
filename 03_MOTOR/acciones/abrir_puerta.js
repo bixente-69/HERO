@@ -51,6 +51,7 @@ export function abrirPuertaADistancia(ctx, actorId, puerta) {
   for (const casilla of pasillos) {
     const visiblesPasillo = casillasVisibles(ctx.estado, casilla, {
       ignorarMonstruos: true,
+      rozarEsquinas: true,
     }).filter((c) => salaDe(geom, c) == null);
     revelar(ctx, {
       casillas: visiblesPasillo,
@@ -104,6 +105,7 @@ export function aplicarApertura(ctx, accion, secreta) {
   } else {
     const visiblesPasillo = casillasVisibles(ctx.estado, figura.pos, {
       ignorarMonstruos: true,
+      rozarEsquinas: true,
     }).filter((casilla) => salaDe(ctx.estado.datos.geometria, casilla) == null);
     revelar(ctx, {
       casillas: visiblesPasillo,

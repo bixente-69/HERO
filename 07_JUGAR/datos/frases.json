@@ -227,6 +227,7 @@
     "no_adyacente": "El objetivo no está en una casilla adyacente.",
     "fuera_de_alcance": "El objetivo está fuera de tu alcance.",
     "sin_linea_de_vision": "No tienes línea de visión hacia el objetivo.",
+    "medio_cuerpo_tras_esquina": "Tras la esquina solo le asoma medio cuerpo: no tienes un blanco claro y el disparo es casi imposible. Muévete un poco para tenerlo de frente.",
     "monstruos_a_la_vista": "No puedes hacer esto mientras haya monstruos a la vista.",
     "puerta_sellada": "La puerta está sellada: ahora no se puede abrir.",
     "sala_ya_explorada": "Ya has buscado en esta habitación.",

@@ -137,7 +137,8 @@ export function hechizoDeFigura(figura, id, catalogo) {
 }
 
 export function lineaDeVisionHechizo(estado, desde, hacia) {
-  return lineaDeVision(estado, desde, hacia, {});
+  // Hechizos: rozar la punta de una esquina por fuera deja lanzar (decisión 15/12/2026).
+  return lineaDeVision(estado, desde, hacia, { rozarEsquinas: true });
 }
 
 /**

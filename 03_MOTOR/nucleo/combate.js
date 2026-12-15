@@ -314,7 +314,13 @@ export function evaluarAlcanceAtaque(
       },
     };
   }
-  return { ok: false, motivo: 'sin_linea_de_vision', modalidad };
+  // Decisión 15/12/2026: un disparo no pasa rozando la punta de una esquina (solo asoma medio cuerpo),
+  // aunque un hechizo sí. Se distingue para decírselo al jugador con palabras del juego.
+  const medioCuerpo = parejas.some(({ desde, hacia }) => (
+    lineaDeVision(estado, desde, hacia, { ignorarFiguras: true, rozarEsquinas: true }).visible
+    && !obstaculoAdicionalEnSegmento(estado, desde, hacia, atacante)
+  ));
+  return { ok: false, motivo: medioCuerpo ? 'medio_cuerpo_tras_esquina' : 'sin_linea_de_vision', modalidad };
 }
 
 function contar(dados, resultado) {

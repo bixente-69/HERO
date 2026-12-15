@@ -30,6 +30,7 @@
         "no_adyacente": "El objetivo no está adyacente (o en la diagonal permitida por el arma).",
         "fuera_de_alcance": "El objetivo está fuera del alcance de la acción.",
         "sin_linea_de_vision": "No hay línea de visión al objetivo.",
+        "medio_cuerpo_tras_esquina": "Disparo a distancia rozando la punta de una esquina: solo asoma medio cuerpo y no hay blanco claro (los hechizos sí pasan).",
         "monstruos_a_la_vista": "Hay monstruos a la vista: no se puede buscar.",
         "busqueda_prohibida": "La misión prohíbe este tipo de búsqueda en la sala.",
         "sala_ya_explorada": "El héroe ya buscó en esa habitación.",

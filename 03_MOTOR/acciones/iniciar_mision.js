@@ -186,7 +186,7 @@ export function aplicar(ctx, accion) {
       const desde = inicio?.modo === 'entrada'
         ? [origen, ...heroes.map((heroe) => heroe.pos).filter(Boolean)]
         : [origen];
-      const opciones = inicio?.modo === 'entrada' ? { ignorarFiguras: true } : { ignorarMonstruos: true };
+      const opciones = inicio?.modo === 'entrada' ? { ignorarFiguras: true, rozarEsquinas: true } : { ignorarMonstruos: true, rozarEsquinas: true };
       revelar(ctx, {
         ...datos,
         casillas: desde.flatMap((casilla) => [casilla, ...casillasVisibles(ctx.estado, casilla, opciones)]),

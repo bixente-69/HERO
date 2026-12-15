@@ -17,7 +17,8 @@ import { revelar } from '../geometria/niebla.js';
 export const tipo = 'mirar';
 export const tanda = 'A3a';
 
-const OPCIONES_VISION = { ignorarMonstruos: true };
+// rozarEsquinas: lo que se descubre del mapa ve rozando la punta de una esquina (decisión 15/12/2026).
+const OPCIONES_VISION = { ignorarMonstruos: true, rozarEsquinas: true };
 
 function compararTexto(a, b) {
   const aa = String(a);
