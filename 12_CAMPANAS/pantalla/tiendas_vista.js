@@ -20,7 +20,12 @@ function imagenConRespaldo(doc, url, nombre, atributo, valor = 'imagen') {
 export function dibujarTiendas(doc, opciones = {}) {
   const controlador = opciones.controlador ?? {};
   const catalogo = opciones.catalogo ?? {};
-  const tiendas = listarTiendas(catalogo, opciones.datos ?? {});
+  const todasLasTiendas = Object.prototype.hasOwnProperty.call(opciones, 'campana')
+    ? listarTiendas(catalogo, opciones.datos ?? {}, { campana: opciones.campana })
+    : listarTiendas(catalogo, opciones.datos ?? {});
+  const tiendas = typeof opciones.soloTienda === 'string'
+    ? todasLasTiendas.filter((tienda) => tienda.id === opciones.soloTienda)
+    : todasLasTiendas;
   let personajes = Array.isArray(opciones.personajes) ? opciones.personajes : [];
   let heroeId = personajes[0]?.id ?? '';
   let cesta = cestaVacia(); let procesando = false; let aviso = '';
@@ -96,7 +101,8 @@ export function dibujarTiendas(doc, opciones = {}) {
       if (tiendaAbierta) det.setAttribute('open', ''); else det.removeAttribute('open');
       det.addEventListener('toggle', () => { if (det.open) tiendasAbiertas.add(t.id); else tiendasAbiertas.delete(t.id); });
       const sum = doc.createElement('summary');
-      const url = grafico(t.grafico || `tienda.${t.id}`);
+      // P3: dentro de un sitio del pueblo la imagen ya está en su cabecera; aquí no se repite
+      const url = typeof opciones.soloTienda === 'string' ? null : grafico(t.grafico || `tienda.${t.id}`);
       if (url) { const img = doc.createElement('img'); img.setAttribute('data-grafico', t.grafico || `tienda.${t.id}`); img.setAttribute('src', url); img.setAttribute('alt', ''); img.addEventListener('error', () => { img.hidden = true; }); sum.append(img); }
       const titulo = doc.createElement('strong'); titulo.textContent = t.nombre; const lema = doc.createElement('span'); lema.textContent = t.lema || ''; sum.append(titulo, lema); det.append(sum);
       for (const sec of t.secciones) {
@@ -110,6 +116,9 @@ export function dibujarTiendas(doc, opciones = {}) {
           if (seccionesAbiertas.has(claveSeccion)) seccionesAbiertas.delete(claveSeccion); else seccionesAbiertas.add(claveSeccion);
           render();
         });
+        const etiquetaPlegar = plegar.textContent; plegar.textContent = ''; const minis = doc.createElement('span'); minis.className = 'ti-seccion-minis';
+        for (const articulo of sec.articulos.slice(0, 3)) minis.append(...imagenConRespaldo(doc, mini(articulo.miniatura || articulo.ref), articulo.nombre, 'data-miniatura-seccion'));
+        const etiqueta = doc.createElement('span'); etiqueta.textContent = etiquetaPlegar; plegar.append(minis, etiqueta);
         plegar.setAttribute('aria-expanded', abierta ? 'true' : 'false'); h4.append(plegar);
         const ul = doc.createElement('ul');
         ul.hidden = !abierta; if (!abierta) ul.setAttribute('hidden', '');
@@ -188,7 +197,9 @@ export function dibujarTiendas(doc, opciones = {}) {
       // 15/12/2026: el controlador devuelve TODOS los héroes de la campaña (también caídos y repetidos); en la tienda
       // solo siguen los que entraron (los activos que le pasó el pueblo). Antes aparecían caídos y Syrus repetidos.
       cesta = cestaVacia(); personajes = personajes.map((p) => (Array.isArray(res.personajes) ? res.personajes.find((n) => n?.id === p.id) : null) ?? (p.id === heroeId ? (res.personaje ?? p) : p));
-      await animarVenta(doc, { seccion: elemento, oro: oroElegido, origen, botones: [confirmar, confirmarRapido] }, { ...balance, oroDespues: res.resumen?.oroDespues ?? res.personaje?.oro, urlGrafico: opciones.urlGrafico });
+      const primeraCompra = balance.lineas.find((l) => l.tipo === 'compra');
+      const filaCompra = primeraCompra ? Array.from(elemento.querySelectorAll?.('[data-articulo]') ?? []).find((n) => n.getAttribute?.('data-articulo') === primeraCompra.ref) : null;
+      await animarVenta(doc, { seccion: elemento, oro: oroElegido, origen, botones: [confirmar, confirmarRapido], origenObjeto: filaCompra, destinoObjeto: aside }, { ...balance, articulo: primeraCompra ? { nombre: primeraCompra.nombre, url: mini(primeraCompra.ref) } : null, oroDespues: res.resumen?.oroDespues ?? res.personaje?.oro, urlGrafico: opciones.urlGrafico });
       procesando = false; opciones.alActualizar?.(personajes); render();
     };
     confirmar = boton('confirmar-cesta', procesando ? T.confirmando : T.confirmar, (evento) => confirmarCompra(evento?.currentTarget ?? confirmar), procesando || balance.vacia || !balance.alcanza);

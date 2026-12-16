@@ -5,6 +5,7 @@ import { crearPersonaje } from './personaje.js';
 import { comprobarOp, OPS_BLOQUEA_MUERTO, rechazo, fechaDe, registrar, eventosDerivados, eventoEquipo, sinUndefined } from './comun.js';
 import { manejadoresEquipo } from './operaciones_equipo.js';
 import { manejadoresArchivo } from './operaciones_archivo.js';
+import { buscarEntrada } from '../calculo/catalogo.js';
 
 const crear = (_personaje, op, catalogo, opts) => {
   if (!catalogo?.personajes?.[op.heroe_base]) return { rechazo: 'no_encontrado' };
@@ -70,6 +71,22 @@ const anotarMision = (personaje, op, _catalogo, opts) => {
   return { personaje: copia, historial: {}, eventos: [sinUndefined({ tipo: 'mision_anotada', mision: op.mision, resultado: op.resultado })] };
 };
 
+const fijarHechizos = (personaje, op, catalogo) => {
+  const refs = [...new Set(op.hechizos ?? [])];
+  if (refs.length === 0 || refs.some((ref) => !/^[a-z][a-z0-9_]*$/.test(ref))) return { rechazo: 'valor_fuera_de_rango' };
+  const copia = clonar(personaje);
+  copia.hechizos = refs.map((ref) => sinUndefined({
+    ref,
+    usado: false,
+    grupo: buscarEntrada(catalogo, ref)?.grupo,
+  }));
+  return {
+    personaje: copia,
+    historial: { nota: refs.join(',') },
+    eventos: [{ tipo: 'hechizos_fijados', personaje: copia.id, hechizos: refs }],
+  };
+};
+
 const restaurar = (personaje, op) => {
   const copia = clonar(personaje); copia.caracteristicas.ajustes ??= {};
   if (op.que === 'pc' || op.que === 'todo') delete copia.caracteristicas.ajustes.pc;
@@ -122,7 +139,7 @@ const borrarHistorial = (personaje, op, _catalogo, opts = {}) => {
   };
 };
 
-export const manejadoresSimples = { crear, ajustar, ajustar_oro: ajustarOro, anotar_mision: anotarMision, restaurar, marcar_muerto: marcarMuerto, renombrar, borrar, borrar_historial: borrarHistorial };
+export const manejadoresSimples = { crear, ajustar, ajustar_oro: ajustarOro, anotar_mision: anotarMision, fijar_hechizos: fijarHechizos, restaurar, marcar_muerto: marcarMuerto, renombrar, borrar, borrar_historial: borrarHistorial };
 
 export function aplicarOp(personaje, op, catalogo, opts = {}) {
   comprobarOp(op);

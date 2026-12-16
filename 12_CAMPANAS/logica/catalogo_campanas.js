@@ -110,6 +110,10 @@ export function validarCampana(doc) {
   if (!GRUPOS_CAMPANA.includes(doc.grupo)) {
     defectos.push('campana.grupo: grupo desconocido');
   }
+  // P3 (16/12/2026): nombre del pueblo donde descansan los héroes; opcional (sin él, «Weissbruck»)
+  if (doc.pueblo !== undefined && !esTextoNoVacio(doc.pueblo)) {
+    defectos.push('campana.pueblo: si está, debe ser un nombre');
+  }
   for (const campo of ['descripcion', 'relato', 'epilogo', 'villano', 'dificultad']) {
     if (typeof doc[campo] !== 'string') {
       defectos.push(`campana.${campo}: debe ser cadena`);

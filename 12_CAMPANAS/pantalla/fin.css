@@ -594,6 +594,46 @@
   margin-top: 32px;
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.camp-pueblo-vista { min-width: 0; overflow-x: hidden; }
+.camp-pueblo-portada,
+.camp-pueblo-sitio-cabecera {
+  position: relative; overflow: hidden; min-height: 220px; margin-bottom: 24px;
+  border-radius: var(--e-radio); background: #18202a;
+}
+.camp-pueblo-sitio-cabecera { min-height: 150px; }
+.camp-pueblo-fondo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.camp-pueblo-cabecera-texto {
+  position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column;
+  justify-content: flex-end; align-items: flex-start; padding: 24px; color: #fff;
+  background: linear-gradient(transparent 25%, rgba(5, 9, 14, .88));
+}
+.camp-pueblo-cabecera-texto h1 { margin: 0; color: #fff; font-size: clamp(30px, 7vw, 52px); line-height: 1; }
+.camp-pueblo-cabecera-texto p { margin: 8px 0 0; color: #f0f3f6; }
+.camp-pueblo-sitio-cabecera .camp-pueblo-btn { margin-top: 14px; }
+.camp-pueblo-sitios { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.camp-pueblo-sitio-btn {
+  min-width: 0; min-height: 44px; padding: 0 0 14px; overflow: hidden; border: 1px solid var(--e-borde);
+  border-radius: var(--e-radio); background: var(--e-tarjeta); color: var(--e-texto); cursor: pointer;
+  display: flex; flex-direction: column; align-items: stretch; text-align: left;
+}
+.camp-pueblo-sitio-miniatura { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.camp-pueblo-sitio-btn strong { padding: 12px 14px 2px; font-size: 18px; }
+.camp-pueblo-sitio-btn span, .camp-pueblo-sitio-btn em { padding: 0 14px; }
+.camp-pueblo-sitio-btn em { margin-top: 8px; color: var(--e-aviso, #9a5b00); font-style: normal; font-weight: 700; }
+.camp-pueblo-descanso { margin-top: 12px; }
+.camp-pueblo-descanso > summary { cursor: pointer; font-size: 20px; font-weight: 700; margin-bottom: 14px; }
+
+@media (max-width: 400px) {
+  .camp-pueblo-portada { min-height: 160px; }
+  .camp-pueblo-sitio-cabecera { min-height: 130px; }
+  .camp-pueblo-cabecera-texto { padding: 16px; }
+  .camp-pueblo-sitios { grid-template-columns: minmax(0, 1fr); }
+  .camp-pueblo-sitio-miniatura { aspect-ratio: 5 / 2; }
+  .camp-pueblo-acciones > * { width: 100%; }
 }
 
 /* ==========================================================================
@@ -749,3 +789,14 @@
   justify-content: center;
 }
 .camp-final-seccion-epilogo[data-zona-imagen="epilogo-imagen"] { min-height:clamp(260px,48vw,520px); display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(22px,6vw,58px); background-position:center; background-size:cover; color:#fff2d0; text-shadow:0 2px 8px #000; border:2px solid #b8862b; border-radius:16px; }
+.camp-cuentas{margin:1rem 0;padding:1rem;border:1px solid rgba(255,215,120,.35);border-radius:.7rem}.camp-cuentas h2{margin-top:0}.camp-cuentas article{padding:.55rem;border-top:1px solid rgba(255,255,255,.12)}.camp-cuentas article[data-recien="si"]{animation:camp-cuentas-brillo 1.2s ease-out}@keyframes camp-cuentas-brillo{0%,100%{box-shadow:none}35%{box-shadow:0 0 1.2rem #ffd66b;background:rgba(255,214,107,.2)}}
+.camp-taberna-cartas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:1rem}.camp-taberna-carta{min-width:0;padding:.75rem;border-radius:.75rem;background:rgba(20,16,14,.45)}.camp-taberna-carta-visual{max-width:220px;margin:auto}.camp-taberna-gris{filter:grayscale(1);opacity:.72}.camp-taberna-lapida{position:relative;width:96px;height:110px;margin:auto;border-radius:48px 48px 8px 8px;background:#777;display:grid;place-items:center;overflow:hidden}.camp-taberna-lapida strong{position:relative;z-index:1;font-size:1.55rem;color:#fff;text-shadow:0 2px 3px #000}.camp-taberna-lapida-img{position:absolute;width:100%;height:100%;object-fit:contain}
+@media(prefers-reduced-motion:reduce){.camp-cuentas article[data-recien="si"]{animation:none;outline:2px solid #ffd66b}}
+/* P3 16/12/2026: libro de cuentas en columnas (una tarjeta por héroe) */
+.camp-cuentas{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.5rem}
+.camp-cuentas>h2{grid-column:1/-1;margin-bottom:.2rem}
+.camp-cuentas article{border:1px solid rgba(255,255,255,.12);border-radius:.5rem}
+.camp-cuentas article h3{margin:0 0 .2rem;font-size:1rem}
+.camp-cuentas article p{margin:.1rem 0;font-size:.9rem}
+.camp-pueblo-sitio [data-zona="tiendas"] details[data-tienda]>summary{min-height:0}
+@media(max-width:640px){[data-vista="pueblo"] .camp-pueblo-sitio [data-zona="tiendas"]{margin-inline:0;padding:.25rem 0}}

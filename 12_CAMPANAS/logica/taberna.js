@@ -5,9 +5,24 @@
  * el hueco se cubre al empezar la siguiente misión, eligiendo en «Quién juega» (07_JUGAR).
  */
 
+import { nombreObjeto } from './nombre_objeto.js';
+
 const ESTADO_CAIDO = 'caido';
 const ESTADO_ACTIVO = 'activo';
 const ESTADO_RETIRADO = 'retirado';
+
+const nombrePieza = (pieza, catalogo) => nombreObjeto(pieza?.ref, catalogo);
+
+export function fichaTaberna(heroeLibro = {}, personaje = {}, catalogo = {}) {
+  const equipo = Array.isArray(personaje?.equipo) ? personaje.equipo : [];
+  const conCantidad = (pieza) => { const nombre = nombrePieza(pieza, catalogo); const n = Number.isFinite(pieza?.cantidad) ? pieza.cantidad : 1; return n > 1 ? `${nombre} ×${n}` : nombre; };
+  return {
+    lleva: equipo.filter((p) => p?.equipado === true).map(conCantidad),
+    guarda: equipo.filter((p) => p?.equipado !== true).map(conCantidad),
+    historia: (Array.isArray(personaje?.misiones_hechas) ? personaje.misiones_hechas : []).map((m) => ({ mision: m?.mision, resultado: m?.resultado, oro: m?.oro_ganado ?? 0 })),
+    caida: heroeLibro?.estado === ESTADO_CAIDO ? { mision: heroeLibro?.caida?.mision, titulo: heroeLibro?.caida?.titulo } : null,
+  };
+}
 
 /**
  * @param {object} libro - Libro de campaña ({ heroes: [{ personaje, estado, caida, retiro }] }).

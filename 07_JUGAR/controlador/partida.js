@@ -19,6 +19,7 @@ import { completarCatalogo, propuestaInicial, sumarLosQueSeUnen, validarJugadore
 import { ponerImagenesVivas } from './catalogo_vivo.js';
 import { esDibujoPropio } from '../../05_NUCLEO/src/imagenes_propias.js';
 import { resultadoParaCampana } from './campana.js';
+import { magiaGuardada } from './magia_guardada.js';
 import { suelosVisibles, losetasVisibles, fondoDeEscena, FONDOS_GENERALES } from './suelos.js';
 import {
   crearSobre,
@@ -324,6 +325,58 @@ export function crearControlador(deps = {}) {
     return controladorPersonajes?.catalogo?.() ?? null;
   }
 
+  function asignarMagiaGuardadaEnPartida(partida, docs) {
+    if (!partida?.campana || partida.estado?.turno?.fase !== 'preparacion'
+      || typeof motor.repartoDeMagia !== 'function' || typeof motor.aplicarEnPartida !== 'function') {
+      return { partida, cambiada: false };
+    }
+    const porId = new Map((docs ?? []).map((pj) => [pj?.id, pj]));
+    const catalogo = partida.estado?.datos?.catalogo ?? {};
+    let actual = partida;
+    let cambiada = false;
+
+    for (const figuraInicial of partida.estado?.figuras ?? []) {
+      const figura = (actual.estado?.figuras ?? []).find((item) => item?.id === figuraInicial?.id);
+      if (!figura || figura.bando !== 'heroe') continue;
+      const pj = porId.get(figura.personaje);
+      if (!Array.isArray(pj?.hechizos) || pj.hechizos.length === 0) continue;
+
+      let reparto;
+      try { reparto = motor.repartoDeMagia(actual.estado); } catch (_) { continue; }
+      const heroe = reparto?.heroes?.find((item) => item.heroe === figura.id);
+      if (!heroe || heroe.completo) continue;
+
+      const guardada = magiaGuardada(pj, catalogo, figura.ref);
+      const gruposDisponibles = new Set((heroe.grupos ?? []).filter((g) => g.elegible === true).map((g) => g.id));
+      const sueltosDisponibles = new Set((heroe.sueltos ?? []).filter((h) => h.elegible === true).map((h) => h.id));
+      const grupos = guardada.grupos
+        .filter((grupo) => gruposDisponibles.has(grupo))
+        .slice(0, heroe.faltan?.grupos ?? 0);
+      const hechizos = guardada.hechizos
+        .filter((ref) => sueltosDisponibles.has(ref))
+        .slice(0, heroe.faltan?.sueltos ?? 0);
+      if (grupos.length === 0 && hechizos.length === 0) continue;
+
+      const accion = {
+        tipo: 'asignar_hechizos',
+        actor: 'jugador',
+        heroe: figura.id,
+        ...(grupos.length ? { grupos } : {}),
+        ...(hechizos.length ? { hechizos } : {}),
+      };
+      try {
+        const resultado = motor.aplicarEnPartida(actual, accion);
+        const eventos = resultado?.eventos ?? [];
+        const rechazada = eventos.length === 1 && eventos[0]?.tipo === 'accion_rechazada';
+        if (!rechazada && resultado?.partida) {
+          actual = resultado.partida;
+          cambiada = true;
+        }
+      } catch (_) { /* si el motor no acepta la selección guardada, se elige a mano */ }
+    }
+    return { partida: actual, cambiada };
+  }
+
   async function documentosPersonajes() {
     if (!almacen) return [];
     let ids = [];
@@ -590,11 +643,21 @@ export function crearControlador(deps = {}) {
     }
 
     const estadoInicial = motor.nuevaPartida(opcionesNueva);
+    if (campana?.libro && typeof motor.repartoDeMagia === 'function') {
+      try {
+        const idsConCupo = new Set((motor.repartoDeMagia(estadoInicial)?.heroes ?? []).map((heroe) => heroe.heroe));
+        const hojasPorId = new Map(personajesLista.map((pj) => [pj.id, pj]));
+        for (const figura of estadoInicial.figuras ?? []) {
+          const hoja = hojasPorId.get(figura?.personaje);
+          if (idsConCupo.has(figura?.id) && Array.isArray(hoja?.hechizos) && hoja.hechizos.length > 0) figura.hechizos = [];
+        }
+      } catch (_) { /* si no se puede reconocer el cupo, se conserva el arranque anterior */ }
+    }
 
     const partidaId = id ?? nuevoId();
     const idsPersonajes = personajesLista.map((p) => p.id);
 
-    const partidaObj = motor.crearPartida(estadoInicial, {
+    let partidaObj = motor.crearPartida(estadoInicial, {
       partida: partidaId,
       paquete: paqueteEntrada.id,
       personajes: idsPersonajes,
@@ -613,6 +676,8 @@ export function crearControlador(deps = {}) {
         heroes: personajesLista.map((p) => p?.nombre).filter(Boolean),
         fecha: fechaCreacion,
       });
+
+    partidaObj = asignarMagiaGuardadaEnPartida(partidaObj, personajesLista).partida;
 
     for (const pj of personajesNuevos) {
       if (almacen) {
@@ -851,6 +916,12 @@ export function crearControlador(deps = {}) {
     paqueteActual = paq;
     personajesActuales = pjs;
     pilaRehacer = [];
+
+    const magiaRestaurada = asignarMagiaGuardadaEnPartida(partidaActual, personajesActuales);
+    partidaActual = magiaRestaurada.partida;
+    if (magiaRestaurada.cambiada && almacen) {
+      try { await almacen.guardar('partidas', partidaActual.id, structuredClone(partidaActual)); } catch (_) { /* se puede seguir y guardar después */ }
+    }
 
     if (bus) {
       emitirBus('estado_cambiado', structuredClone(partidaActual.estado));
@@ -1962,6 +2033,20 @@ export function crearControlador(deps = {}) {
     }
   }
 
+  function heroesConMagiaGuardada() {
+    if (!partidaActual?.campana || !partidaActual.estado) return [];
+    const catalogo = partidaActual.estado.datos?.catalogo ?? {};
+    const porId = new Map(personajesActuales.map((pj) => [pj?.id, pj]));
+    const candidatos = new Set(repartoDeMagia().heroes.map((heroe) => heroe.heroe));
+    const resultado = [];
+    for (const figura of partidaActual.estado.figuras ?? []) {
+      if (!candidatos.has(figura?.id)) continue;
+      const guardada = magiaGuardada(porId.get(figura.personaje), catalogo, figura.ref);
+      if (guardada.grupos.length > 0 || guardada.hechizos.length > 0) resultado.push(figura.id);
+    }
+    return resultado;
+  }
+
   function usosHechizo(actor) {
     if (!partidaActual?.estado || typeof motor.usosDeHechizo !== 'function') {
       return [];
@@ -2269,6 +2354,7 @@ export function crearControlador(deps = {}) {
     analisisAtaque,
     armasDelHeroe,
     repartoDeMagia,
+    heroesConMagiaGuardada,
     usosHechizo,
     usosHabilidad,
     motivoNoAlcanzable: motivoNoAlcanzableMetodo,

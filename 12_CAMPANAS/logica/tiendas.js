@@ -39,10 +39,17 @@ function inventario(personaje) {
 
 export function hayTiendas(catalogo) { return Object.values(catalogo?.equipo ?? {}).some(esVendible); }
 
-export function listarTiendas(catalogo, datos = {}) {
+export function seVendeEn(entrada, campana) {
+  return entrada?.ambito_venta !== 'campana'
+    || (typeof campana === 'string' && Array.isArray(entrada.campanas) && entrada.campanas.includes(campana));
+}
+
+export function listarTiendas(catalogo, datos = {}, opciones = {}) {
   const mapa = new Map();
+  const filtrarCampana = Object.prototype.hasOwnProperty.call(opciones, 'campana');
   for (const [ref, e] of Object.entries(catalogo?.equipo ?? {})) {
     if (!esVendible(e) || (Array.isArray(e.sistemas) && !e.sistemas.includes('deshero'))) continue;
+    if (filtrarCampana && !seVendeEn(e, opciones.campana)) continue;
     const tienda = String(e.tienda); const categoria = String(e.categoria ?? '');
     if (!categoria) continue;
     if (!mapa.has(tienda)) mapa.set(tienda, new Map());
@@ -119,8 +126,10 @@ export function simularCesta(personaje, cesta, catalogo) {
     nuevos: [...d.keys()].filter((ref) => !a.has(ref)).sort(), quitados: [...a.keys()].filter((ref) => !d.has(ref)).sort() };
 }
 
-export function aplicarCesta(personaje, cesta, catalogo, { fecha } = {}) {
+export function aplicarCesta(personaje, cesta, catalogo, { fecha, campana } = {}) {
   const c = normalizar(cesta); if (cestaEstaVacia(c)) return { ok: false, motivo: 'cesta_vacia', texto: 'La cesta está vacía.' };
+  const filtrarCampana = Object.prototype.hasOwnProperty.call(arguments[3] ?? {}, 'campana');
+  if (filtrarCampana && Object.keys(c.compras).some((ref) => !seVendeEn(catalogo?.equipo?.[ref], campana))) return fallo('articulo_no_disponible');
   const b = calcularCesta(personaje, c, catalogo);
   if (!b.alcanza) return { ok: false, motivo: 'oro_insuficiente', texto: `Te faltan ${b.falta} monedas de oro.` };
   let p = structuredClone(personaje); const eventos = [];

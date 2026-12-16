@@ -13,6 +13,9 @@
     "colocable_en_mapa"
    ],
    "tipos": {
+    "ambito_venta": "str",
+    "campanas": "list",
+    "campanas[]": "str",
     "colocable_en_mapa": "bool",
     "texto_carta": [
      "str",
@@ -70,6 +73,7 @@
     "temas[]": "str"
    },
    "enums": {
+    "ambito_venta": ["tipo", "campana"],
     "categoria": [
      "mobiliario",
      "puerta",
@@ -261,6 +265,18 @@
    }
   ],
   "ayuda_jugador": {
+   "ambito_venta": {
+    "etiqueta": "Dónde se vende",
+    "ayuda": "«Artículo tipo» se vende en las tiendas del pueblo de todas las campañas. «De campaña» solo se vende en el pueblo de las campañas que se indican debajo.",
+    "opciones": {
+     "tipo": "Artículo tipo (en todos los pueblos)",
+     "campana": "De campaña (solo en su campaña)"
+    }
+   },
+   "campanas": {
+    "etiqueta": "Solo en las campañas",
+    "ayuda": "Si el artículo es de campaña, las campañas en cuyo pueblo se puede comprar. Si es un artículo tipo, se deja vacío."
+   },
    "id": {
     "etiqueta": "Código interno",
     "ayuda": "Nombre corto, sin espacios ni tildes, con el que la app reconoce esta pieza. No se puede repetir."

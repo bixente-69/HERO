@@ -1081,7 +1081,7 @@ export function crearControladorCampanas({
       }
 
       const fecha = obtenerFecha();
-      const resCesta = aplicarCesta(p, cesta, catalogo, { fecha });
+      const resCesta = aplicarCesta(p, cesta, catalogo, { fecha, campana: l.campana_id });
       if (!resCesta.ok) {
         return { ok: false, motivo: resCesta.motivo, texto: resCesta.texto };
       }

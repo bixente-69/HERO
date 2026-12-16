@@ -12,6 +12,11 @@ export function resultadoParaCampana({ situacion, estado, personajes, paquete, c
     const recompensa = fin.recompensa?.por_personaje?.[personaje] ?? {};
     const desglose = recompensa.desglose ?? {};
     const equipo = Array.isArray(figura.equipo) ? figura.equipo : [];
+    const hechizosElegidos = [];
+    for (const item of figura.hechizos ?? []) {
+      const ref = typeof item === 'string' ? item : item?.ref;
+      if (typeof ref === 'string' && ref.length > 0 && !hechizosElegidos.includes(ref)) hechizosElegidos.push(ref);
+    }
     return {
       personaje,
       figura: figura.id,
@@ -24,6 +29,7 @@ export function resultadoParaCampana({ situacion, estado, personajes, paquete, c
       oro_hallado: desglose.oro_hallado ?? 0,
       oro_final: desglose.oro_final ?? 0,
       objetos_hallados: clon(desglose.objetos_hallados ?? []),
+      hechizos_elegidos: hechizosElegidos,
     };
   });
   const arrastraDe = paquete?.plan?.app?.campana?.arco?.arrastra_de;

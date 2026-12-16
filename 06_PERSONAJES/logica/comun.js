@@ -2,8 +2,8 @@ import { clonar } from './util.js';
 import { efectosEquipo } from '../calculo/recalcular.js';
 import { equiparAlAnadir } from '../calculo/equipo.js';
 
-export const OPS_ESCRIBEN = ['crear', 'ajustar', 'anotar_tesoro', 'equipar', 'comprar', 'vender', 'ajustar_oro', 'anotar_mision', 'aplicar_recompensa', 'fijar_equipo', 'restaurar', 'marcar_muerto', 'renombrar', 'borrar', 'borrar_historial'];
-export const OPS_BLOQUEA_MUERTO = ['ajustar', 'anotar_tesoro', 'equipar', 'comprar', 'vender', 'ajustar_oro', 'anotar_mision', 'aplicar_recompensa', 'fijar_equipo', 'restaurar', 'marcar_muerto'];
+export const OPS_ESCRIBEN = ['crear', 'ajustar', 'anotar_tesoro', 'equipar', 'comprar', 'vender', 'ajustar_oro', 'anotar_mision', 'aplicar_recompensa', 'fijar_equipo', 'fijar_hechizos', 'restaurar', 'marcar_muerto', 'renombrar', 'borrar', 'borrar_historial'];
+export const OPS_BLOQUEA_MUERTO = ['ajustar', 'anotar_tesoro', 'equipar', 'comprar', 'vender', 'ajustar_oro', 'anotar_mision', 'aplicar_recompensa', 'fijar_equipo', 'fijar_hechizos', 'restaurar', 'marcar_muerto'];
 const OPS = new Set([...OPS_ESCRIBEN, 'sugerir_recompensa', 'exportar', 'importar']);
 const RESULTADOS = new Set(['victoria', 'derrota', 'abandono']);
 

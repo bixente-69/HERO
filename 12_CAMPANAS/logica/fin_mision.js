@@ -212,6 +212,28 @@ export function aplicarFinDeMision({ libro, personajes = [], premios = [], catal
       let pj = docsMap.get(heroPayload.personaje);
       if (!pj) continue;
 
+      // La primera elección de magia de la campaña queda fijada en la hoja.
+      const hechizosRecibidos = Array.isArray(heroPayload.hechizos_elegidos) ? heroPayload.hechizos_elegidos : [];
+      const hechizosElegidos = [...new Set(hechizosRecibidos
+        .filter((ref) => typeof ref === 'string' && ref.length > 0))];
+      if (hechizosElegidos.length > 0 && (!Array.isArray(pj.hechizos) || pj.hechizos.length === 0)) {
+        const resHechizos = aplicarOp(
+          pj,
+          { tipo: 'fijar_hechizos', hechizos: hechizosElegidos },
+          catalogo,
+          { fecha }
+        );
+        if (rechazoDe(resHechizos)) {
+          return {
+            ok: false,
+            motivo: rechazoDe(resHechizos),
+            texto: 'Error al guardar los hechizos elegidos por el personaje.',
+          };
+        }
+        pj = resHechizos.personaje;
+        eventos.push(...(resHechizos.eventos ?? []));
+      }
+
       // 2a. fijar_equipo
       const resFijar = aplicarOp(
         pj,

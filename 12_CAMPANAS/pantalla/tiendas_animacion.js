@@ -10,6 +10,12 @@ export function animarVenta(doc, nodos = {}, datos = {}) {
   const final = Number(datos.oroDespues ?? 0);
   const inicial = Number(datos.oroAntes ?? final);
   const reducir = doc?.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+  if (datos.articulo) {
+    const objeto = doc.createElement(datos.articulo.url ? 'img' : 'span'); objeto.setAttribute('data-efecto', 'objeto-vuela'); objeto.className = 'tiendas-objeto-vuela';
+    if (datos.articulo.url) { objeto.setAttribute('src', datos.articulo.url); objeto.setAttribute('alt', datos.articulo.nombre || 'Objeto comprado'); objeto.addEventListener('error', () => { objeto.removeAttribute?.('src'); objeto.textContent = datos.articulo.nombre || 'Objeto'; }); } else objeto.textContent = datos.articulo.nombre || 'Objeto';
+    const base = seccion?.getBoundingClientRect?.() ?? { left: 0, top: 0 }; const desde = nodos.origenObjeto?.getBoundingClientRect?.() ?? { left: 0, top: 0 }; const hasta = nodos.destinoObjeto?.getBoundingClientRect?.() ?? { left: 0, top: 0 };
+    objeto.setAttribute('style', `--x:${desde.left - base.left}px;--y:${desde.top - base.top}px;--dx:${hasta.left - desde.left}px;--dy:${hasta.top - desde.top}px`); if (reducir) objeto.setAttribute('data-reducido', 'si'); seccion?.append?.(objeto); esperar(doc, reducir ? 40 : 800, () => objeto?.remove?.());
+  }
   const raf = doc?.defaultView?.requestAnimationFrame;
   const poner = (valor, termina = false) => {
     if (!oro) return;
@@ -18,7 +24,9 @@ export function animarVenta(doc, nodos = {}, datos = {}) {
   };
   if (reducir || typeof raf !== 'function') {
     poner(final, true); seccion?.removeAttribute?.('data-animacion');
-    return Promise.resolve();
+    // El DOM minimo de pruebas no ofrece requestAnimationFrame: se deja un instante
+    // observable, sin retrasar la actualizacion final de la cesta.
+    return datos.articulo && !reducir ? new Promise((resolve) => esperar(doc, 8, resolve)) : Promise.resolve();
   }
   const vuelo = doc.createElement('div'); vuelo.className = 'tiendas-monedas-vuelo'; seccion?.append?.(vuelo);
   const cajaSeccion = seccion?.getBoundingClientRect?.() ?? { left: 0, top: 0 };

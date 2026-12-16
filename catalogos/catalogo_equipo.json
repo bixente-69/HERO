@@ -14,6 +14,9 @@
         "expansion"
       ],
       "tipos": {
+        "ambito_venta": "str",
+        "campanas": "list",
+        "campanas[]": "str",
         "coste_oro": [
           "int",
           "null"
@@ -63,6 +66,7 @@
         "destinatarios[]": "str"
       },
       "enums": {
+        "ambito_venta": ["tipo", "campana"],
         "categoria": [
           "arma",
           "armadura",
@@ -197,6 +201,18 @@
       }
     ],
     "ayuda_jugador": {
+      "ambito_venta": {
+        "etiqueta": "Dónde se vende",
+        "ayuda": "«Artículo tipo» se vende en las tiendas del pueblo de todas las campañas. «De campaña» solo se vende en el pueblo de las campañas que se indican debajo.",
+        "opciones": {
+          "tipo": "Artículo tipo (en todos los pueblos)",
+          "campana": "De campaña (solo en su campaña)"
+        }
+      },
+      "campanas": {
+        "etiqueta": "Solo en las campañas",
+        "ayuda": "Si el artículo es de campaña, las campañas en cuyo pueblo se puede comprar. Si es un artículo tipo, se deja vacío."
+      },
       "id": {
         "etiqueta": "Código interno",
         "ayuda": "Nombre corto, sin espacios ni tildes, con el que la app reconoce esta pieza. No se puede repetir."
@@ -411,6 +427,7 @@
       "miniatura": "miniaturas/brazaletes.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 550,
       "ataque_dados": null,
       "defensa_dados": 1,
@@ -457,6 +474,7 @@
       "miniatura": "miniaturas/hacha_batalla.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 450,
       "ataque_dados": 4,
       "defensa_dados": null,
@@ -514,6 +532,7 @@
       "miniatura": "miniaturas/escudo.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 150,
       "ataque_dados": null,
       "defensa_dados": 1,
@@ -576,6 +595,7 @@
       "miniatura": "miniaturas/yelmo.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 125,
       "ataque_dados": null,
       "defensa_dados": 1,
@@ -634,6 +654,7 @@
       "miniatura": "miniaturas/agua_bendita.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 400,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -690,6 +711,7 @@
       "miniatura": "miniaturas/hacha_enana.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 200,
       "ataque_dados": 2,
       "defensa_dados": null,
@@ -776,6 +798,7 @@
       "miniatura": "miniaturas/daga.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 25,
       "ataque_dados": 1,
       "defensa_dados": null,
@@ -842,6 +865,7 @@
       "miniatura": "miniaturas/espada_ancha.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 250,
       "ataque_dados": 3,
       "defensa_dados": null,
@@ -888,6 +912,7 @@
       "miniatura": "miniaturas/ballesta.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 350,
       "ataque_dados": 3,
       "defensa_dados": null,
@@ -957,6 +982,7 @@
       "miniatura": "miniaturas/cota_malla.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 500,
       "ataque_dados": null,
       "defensa_dados": 1,
@@ -1013,6 +1039,7 @@
       "miniatura": "miniaturas/espada_larga.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 350,
       "ataque_dados": 3,
       "defensa_dados": null,
@@ -1073,6 +1100,7 @@
       "miniatura": "miniaturas/conjunto_herramientas.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 250,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -1115,6 +1143,7 @@
       "miniatura": "miniaturas/baston.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 100,
       "ataque_dados": 1,
       "defensa_dados": null,
@@ -1170,6 +1199,7 @@
       "miniatura": "miniaturas/espada_corta.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 150,
       "ataque_dados": 2,
       "defensa_dados": null,
@@ -1221,6 +1251,7 @@
       "miniatura": "miniaturas/pocion_velocidad.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "tipo",
       "coste_oro": 200,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -1270,6 +1301,7 @@
       "miniatura": "miniaturas/coraza.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 850,
       "ataque_dados": null,
       "defensa_dados": 2,
@@ -1326,6 +1358,10 @@
       "miniatura": "miniaturas/antidoto_venenos.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "retorno"
+      ],
       "coste_oro": 300,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -1418,6 +1454,10 @@
       "miniatura": "miniaturas/pocion_destreza.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "retorno"
+      ],
       "coste_oro": 100,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -1516,6 +1556,10 @@
       "miniatura": "miniaturas/pocion_batalla.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "retorno"
+      ],
       "coste_oro": 200,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -1615,6 +1659,10 @@
       "miniatura": "miniaturas/pocion_restauracion.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "retorno"
+      ],
       "coste_oro": 500,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -1729,6 +1777,7 @@
       "miniatura": "miniaturas/escudo_vikingo.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 500,
       "ataque_dados": null,
       "defensa_dados": 1,
@@ -1774,6 +1823,7 @@
       "miniatura": "miniaturas/hacha_mano_vikinga.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 250,
       "ataque_dados": 1,
       "defensa_dados": null,
@@ -1818,6 +1868,7 @@
       "miniatura": "miniaturas/hacha_ligera_enana.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 200,
       "ataque_dados": 2,
       "defensa_dados": null,
@@ -1858,6 +1909,7 @@
       "miniatura": "miniaturas/hacha_ligera_enano.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 200,
       "ataque_dados": 2,
       "defensa_dados": null,
@@ -1898,6 +1950,7 @@
       "miniatura": "miniaturas/liquido_corrosivo.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 50,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -1945,6 +1998,7 @@
       "miniatura": "miniaturas/martillo_sagrado.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 450,
       "ataque_dados": 1,
       "defensa_dados": null,
@@ -2315,6 +2369,7 @@
       "miniatura": "miniaturas/bandolera.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "tipo",
       "coste_oro": 300,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -2365,6 +2420,10 @@
       "miniatura": "miniaturas/pocion_combate_luna.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "luna"
+      ],
       "coste_oro": 200,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -2409,6 +2468,10 @@
       "miniatura": "miniaturas/pocion_furia_combate_luna.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "luna"
+      ],
       "coste_oro": 400,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -2558,6 +2621,10 @@
       "miniatura": "miniaturas/pocion_destreza_luna.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "luna"
+      ],
       "coste_oro": 100,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -2655,6 +2722,10 @@
       "miniatura": "miniaturas/pocion_piel_congelada_luna.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "luna"
+      ],
       "coste_oro": 300,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -2706,6 +2777,10 @@
       "miniatura": "miniaturas/grog_ogro_luna.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "luna"
+      ],
       "coste_oro": 20,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -2801,6 +2876,10 @@
       "miniatura": "miniaturas/pocion_curacion_luna.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "luna"
+      ],
       "coste_oro": 500,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -2859,6 +2938,10 @@
       "miniatura": "miniaturas/pocion_fuerza_gelida_luna.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "luna"
+      ],
       "coste_oro": 200,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -2906,6 +2989,10 @@
       "miniatura": "miniaturas/pocion_curacion_menor_luna.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "luna"
+      ],
       "coste_oro": 200,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -3049,6 +3136,10 @@
       "miniatura": "miniaturas/pocion_recuerdo_luna.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "luna"
+      ],
       "coste_oro": 400,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -3096,6 +3187,10 @@
       "miniatura": "miniaturas/pocion_restablecimiento_luna.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "luna"
+      ],
       "coste_oro": 300,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -3156,6 +3251,10 @@
       "miniatura": "miniaturas/pocion_velocidad_luna.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "luna"
+      ],
       "coste_oro": 200,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -3249,6 +3348,10 @@
       "miniatura": "miniaturas/pocion_restauracion_superior_luna.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "luna"
+      ],
       "coste_oro": 800,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -3299,6 +3402,10 @@
       "miniatura": "miniaturas/pocion_vision_luna.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "luna"
+      ],
       "coste_oro": 500,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -3494,6 +3601,10 @@
       "miniatura": "miniaturas/abrojos_luna.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "campana",
+      "campanas": [
+        "luna"
+      ],
       "coste_oro": 100,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -3543,6 +3654,10 @@
       "miniatura": "miniaturas/estuche_reactivos_luna.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "campana",
+      "campanas": [
+        "luna"
+      ],
       "coste_oro": 400,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -3587,6 +3702,10 @@
       "miniatura": "miniaturas/bomba_humo_luna.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "campana",
+      "campanas": [
+        "luna"
+      ],
       "coste_oro": 100,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -3631,6 +3750,10 @@
       "miniatura": "miniaturas/pocion_recuerdo_maga.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "maga"
+      ],
       "coste_oro": 400,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -3682,6 +3805,10 @@
       "miniatura": "miniaturas/pocion_velocidad_maga.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "maga"
+      ],
       "coste_oro": 500,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -3735,6 +3862,10 @@
       "miniatura": "miniaturas/pocion_restauracion_superior_maga.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "maga"
+      ],
       "coste_oro": 800,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -3785,6 +3916,10 @@
       "miniatura": "miniaturas/pocion_vision_maga.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "maga"
+      ],
       "coste_oro": 500,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -3870,6 +4005,10 @@
       "nombre_en_carta": "Brazaletes de la Llama",
       "etiqueta_carta": "Armadura",
       "tienda": "armeria",
+      "ambito_venta": "campana",
+      "campanas": [
+        "neef_online"
+      ],
       "coste_oro": 550,
       "pieza": "brazos",
       "combinable_con": [
@@ -4031,6 +4170,10 @@
       "miniatura": "miniaturas/pocion_furia_batalla_horror.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "horror"
+      ],
       "coste_oro": 400,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -4098,6 +4241,10 @@
       "miniatura": "miniaturas/pocion_fuerza_gelida_horror.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "horror"
+      ],
       "coste_oro": 200,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -4164,6 +4311,10 @@
       "miniatura": "miniaturas/pocion_piel_congelada_horror.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "horror"
+      ],
       "coste_oro": 300,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -4234,6 +4385,10 @@
       "miniatura": "miniaturas/pocion_rejuvenecimiento_horror.png",
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "horror"
+      ],
       "coste_oro": 500,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -4302,6 +4457,10 @@
       "miniatura": "miniaturas/varita.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "campana",
+      "campanas": [
+        "telor"
+      ],
       "coste_oro": 125,
       "ataque_dados": 2,
       "defensa_dados": null,
@@ -4350,6 +4509,10 @@
       "miniatura": "miniaturas/estoque.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "campana",
+      "campanas": [
+        "tormento"
+      ],
       "coste_oro": 250,
       "ataque_dados": 2,
       "defensa_dados": null,
@@ -4431,6 +4594,10 @@
       "fuente": "Lectura por IA (agy) del libro de la historia (camp_hq_profecia_de_telor); ver usos_en_historias",
       "fiabilidad": "lectura_ia_libro",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "telor"
+      ],
       "coste_oro": 200,
       "uso": "una_vez",
       "momento": "cualquier_momento",
@@ -4500,6 +4667,10 @@
       "fuente": "Lectura por IA (agy) del libro de la historia (camp_hq_profecia_de_telor); ver usos_en_historias",
       "fiabilidad": "lectura_ia_libro",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "telor"
+      ],
       "coste_oro": 400,
       "uso": "una_vez",
       "momento": "cualquier_momento",
@@ -4560,6 +4731,10 @@
       "fuente": "Lectura por IA (agy) del libro de la historia (camp_hq_tormento_reina_espiritus); ver usos_en_historias",
       "fiabilidad": "texto_carta_mythic",
       "tienda": "armeria",
+      "ambito_venta": "campana",
+      "campanas": [
+        "tormento"
+      ],
       "coste_oro": 300,
       "cantidad": null,
       "ataque_dados": 2,
@@ -4597,6 +4772,10 @@
       "miniatura": "miniaturas/escudo_fenix.png",
       "miniatura_estado": "adaptada",
       "tienda": "armeria",
+      "ambito_venta": "campana",
+      "campanas": [
+        "misiones_online"
+      ],
       "coste_oro": 150,
       "ataque_dados": null,
       "defensa_dados": 1,
@@ -4664,6 +4843,10 @@
       ],
       "categoria": "pocion",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "junglas_de_delthrak"
+      ],
       "coste_oro": 400,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -4710,6 +4893,10 @@
       ],
       "categoria": "pocion",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "junglas_de_delthrak"
+      ],
       "coste_oro": 100,
       "ataque_dados": null,
       "defensa_dados": null,
@@ -4752,6 +4939,10 @@
       "nombre": "Poción de Sangre de Serpiente",
       "categoria": "pocion",
       "tienda": "alquimista",
+      "ambito_venta": "campana",
+      "campanas": [
+        "junglas_de_delthrak"
+      ],
       "coste_oro": 50,
       "ataque_dados": null,
       "defensa_dados": null,

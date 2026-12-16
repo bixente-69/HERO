@@ -89,6 +89,9 @@ export function construirModeloMagia(reparto, seleccion = {}, opciones = {}) {
   const nombreEscuela = typeof opciones?.nombreEscuela === 'function'
     ? opciones.nombreEscuela
     : ((id) => t(`escuela_${id}`, {}, capitalizarInicial(id)));
+  let idsMagiaCampana = [];
+  try { idsMagiaCampana = opciones?.controlador?.heroesConMagiaGuardada?.() ?? []; } catch (_) {}
+  const magiaDeCampana = new Set(Array.isArray(idsMagiaCampana) ? idsMagiaCampana : []);
 
   // Mapa para resolver nombres de héroes por heroe, id o ref
   const mapaNombresHeroes = new Map();
@@ -352,6 +355,7 @@ export function construirModeloMagia(reparto, seleccion = {}, opciones = {}) {
       heroe: heroeId,
       nombre: heroeNombre,
       completo: esCompleto,
+      magiaDeCampana: magiaDeCampana.has(heroeId),
       cupoTexto,
       grupos: gruposModelo,
       sueltos: sueltosModelo,
@@ -419,6 +423,16 @@ export function dibujarPreparacionMagia(doc, modelo, callbacks = {}) {
     divHeroe.append(pCupo);
 
     if (heroe.completo) {
+      if (heroe.magiaDeCampana) {
+        const pCampana = doc.createElement('p');
+        pCampana.setAttribute('data-valor', 'magia-campana');
+        pCampana.textContent = t(
+          'magia_guardada_campana',
+          { nombre: heroe.nombre },
+          `${heroe.nombre} ya sabe sus hechizos de la campaña.`
+        );
+        divHeroe.append(pCampana);
+      }
       const pElegida = doc.createElement('p');
       pElegida.setAttribute('data-valor', 'magia-elegida');
       pElegida.textContent = `Hechizos: ${heroe.elegidos.join(', ')}`;

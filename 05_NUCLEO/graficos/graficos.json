@@ -267,6 +267,19 @@
           "descripcion": "bolsa de cuero atada con monedas asomando",
           "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-27; original en graficos/_originales/iconos/icono_bolsa_oro__original.png",
           "tam_final": "256x256"
+        },
+        "icono.lapida": {
+          "archivo": "icono_lapida.png",
+          "estado": "listo",
+          "fallback": "lápida y «RIP» dibujados con CSS",
+          "usado_en": [
+            "pueblo: Taberna, héroes caídos (P3)"
+          ],
+          "prompt": "PROMPTS_PUEBLO.md",
+          "descripcion": "lápida de piedra con musgo y una espada (sin letras: el RIP lo pone la app)",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-12-16; original en graficos/_originales/iconos/icono_lapida__original.png",
+          "tam_px": 512,
+          "tam_final": "512x512"
         }
       }
     },
@@ -678,6 +691,54 @@
           "prompt": "PROMPTS_TIENDAS.md",
           "descripcion": "botica del alquimista: frascos, calderos, hierbas y libros",
           "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-11-27; original en graficos/_originales/tiendas/tienda_alquimista__original.png",
+          "tam_final": "960x640"
+        },
+        "tienda.armeria.2": {
+          "archivo": "tienda_armeria_2.jpg",
+          "estado": "listo",
+          "fallback": "otra variante",
+          "usado_en": [
+            "pueblo: Armería, variante al azar (P3)"
+          ],
+          "prompt": "PROMPTS_PUEBLO.md",
+          "descripcion": "herrería con fragua y yunque",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-12-16; original en graficos/_originales/tiendas/tienda_armeria_2__original.png",
+          "tam_final": "960x640"
+        },
+        "tienda.armeria.3": {
+          "archivo": "tienda_armeria_3.jpg",
+          "estado": "listo",
+          "fallback": "otra variante",
+          "usado_en": [
+            "pueblo: Armería, variante al azar (P3)"
+          ],
+          "prompt": "PROMPTS_PUEBLO.md",
+          "descripcion": "armería de la guardia con armaduras en fila",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-12-16; original en graficos/_originales/tiendas/tienda_armeria_3__original.png",
+          "tam_final": "960x640"
+        },
+        "tienda.alquimista.2": {
+          "archivo": "tienda_alquimista_2.jpg",
+          "estado": "listo",
+          "fallback": "otra variante",
+          "usado_en": [
+            "pueblo: Choza del alquimista, variante al azar (P3)"
+          ],
+          "prompt": "PROMPTS_PUEBLO.md",
+          "descripcion": "choza de bosque con raíces y setas",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-12-16; original en graficos/_originales/tiendas/tienda_alquimista_2__original.png",
+          "tam_final": "960x640"
+        },
+        "tienda.alquimista.3": {
+          "archivo": "tienda_alquimista_3.jpg",
+          "estado": "listo",
+          "fallback": "otra variante",
+          "usado_en": [
+            "pueblo: Choza del alquimista, variante al azar (P3)"
+          ],
+          "prompt": "PROMPTS_PUEBLO.md",
+          "descripcion": "torre con alambiques y luz azul",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-12-16; original en graficos/_originales/tiendas/tienda_alquimista_3__original.png",
           "tam_final": "960x640"
         }
       }
@@ -2139,6 +2200,112 @@
           "descripcion": "una guerrera le tiende un escudo a un enano en una sala de mazmorra; el objeto entregado brilla",
           "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-12-13; original en graficos/_originales/trampas/interaccion_dar_objeto__original.png",
           "tam_final": "960x640"
+        }
+      }
+    },
+    "pueblo": {
+      "carpeta": "pueblo",
+      "tam_px": [
+        1280,
+        853
+      ],
+      "formato": "JPG horizontal 3:2, ilustración con su propio fondo; se pide a 1536x1024. VARIANTES: nombre base y .2, .3 … .8; la app elige una al azar en cada visita al pueblo (P3). Para añadir otra, una entrada más con el número siguiente.",
+      "entradas": {
+        "pueblo.exterior": {
+          "archivo": "pueblo_exterior_1.jpg",
+          "estado": "listo",
+          "fallback": "fondo oscuro liso con el nombre del pueblo",
+          "usado_en": [
+            "pueblo: fondo de la plaza (P3)"
+          ],
+          "prompt": "PROMPTS_PUEBLO.md",
+          "descripcion": "aldea amurallada de día, plaza con pozo",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-12-16; original en graficos/_originales/pueblo/pueblo_exterior_1__original.png",
+          "tam_final": "1280x853"
+        },
+        "pueblo.exterior.2": {
+          "archivo": "pueblo_exterior_2.jpg",
+          "estado": "listo",
+          "fallback": "otra variante o fondo oscuro",
+          "usado_en": [
+            "pueblo: fondo de la plaza (P3)"
+          ],
+          "prompt": "PROMPTS_PUEBLO.md",
+          "descripcion": "calle del pueblo al anochecer con faroles",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-12-16; original en graficos/_originales/pueblo/pueblo_exterior_2__original.png",
+          "tam_final": "1280x853"
+        },
+        "pueblo.exterior.3": {
+          "archivo": "pueblo_exterior_3.jpg",
+          "estado": "listo",
+          "fallback": "otra variante o fondo oscuro",
+          "usado_en": [
+            "pueblo: fondo de la plaza (P3)"
+          ],
+          "prompt": "PROMPTS_PUEBLO.md",
+          "descripcion": "pueblo de montaña nevado",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-12-16; original en graficos/_originales/pueblo/pueblo_exterior_3__original.png",
+          "tam_final": "1280x853"
+        },
+        "pueblo.exterior.4": {
+          "archivo": "pueblo_exterior_4.jpg",
+          "estado": "listo",
+          "fallback": "otra variante o fondo oscuro",
+          "usado_en": [
+            "pueblo: fondo de la plaza (P3)"
+          ],
+          "prompt": "PROMPTS_PUEBLO.md",
+          "descripcion": "aldea de madera junto al río y el bosque",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-12-16; original en graficos/_originales/pueblo/pueblo_exterior_4__original.png",
+          "tam_final": "1280x853"
+        },
+        "taberna.interior": {
+          "archivo": "taberna_interior_1.jpg",
+          "estado": "listo",
+          "fallback": "cabecera de color liso",
+          "usado_en": [
+            "pueblo: Taberna (P3)"
+          ],
+          "prompt": "PROMPTS_PUEBLO.md",
+          "descripcion": "taberna vacía de La Cripta (reutilizada)",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-12-16; original en graficos/_originales/pueblo/taberna_interior_1__original.jpg",
+          "tam_final": "1280x853"
+        },
+        "taberna.interior.2": {
+          "archivo": "taberna_interior_2.jpg",
+          "estado": "listo",
+          "fallback": "otra variante",
+          "usado_en": [
+            "pueblo: Taberna (P3)"
+          ],
+          "prompt": "PROMPTS_PUEBLO.md",
+          "descripcion": "taberna con chimenea, barriles y jamones",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-12-16; original en graficos/_originales/pueblo/taberna_interior_2__original.png",
+          "tam_final": "1280x853"
+        },
+        "taberna.interior.3": {
+          "archivo": "taberna_interior_3.jpg",
+          "estado": "listo",
+          "fallback": "otra variante",
+          "usado_en": [
+            "pueblo: Taberna (P3)"
+          ],
+          "prompt": "PROMPTS_PUEBLO.md",
+          "descripcion": "sótano abovedado con velas",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-12-16; original en graficos/_originales/pueblo/taberna_interior_3__original.png",
+          "tam_final": "1280x853"
+        },
+        "taberna.interior.4": {
+          "archivo": "taberna_interior_4.jpg",
+          "estado": "listo",
+          "fallback": "otra variante",
+          "usado_en": [
+            "pueblo: Taberna (P3)"
+          ],
+          "prompt": "PROMPTS_PUEBLO.md",
+          "descripcion": "posada de madera con galería",
+          "fuente": "imagen generada por IA externa y aportada por el usuario el 2026-12-16; original en graficos/_originales/pueblo/taberna_interior_4__original.png",
+          "tam_final": "1280x853"
         }
       }
     }
