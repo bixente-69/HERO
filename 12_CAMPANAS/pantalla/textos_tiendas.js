@@ -47,6 +47,8 @@ export const TXT_TIENDAS = {
   seVendePor: (n) => `Te dan ${monedas(typeof n === 'number' ? n : 0)}`,
   anadirVenta: 'Vender',
   quitarVenta: 'No vender',
+  deshacerVenta: 'Deshacer',
+  deshacerVentaTitulo: 'Devolver a tu inventario',
 
   // Cesta
   cesta: 'Tu cesta',

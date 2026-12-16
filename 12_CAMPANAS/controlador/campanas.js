@@ -649,13 +649,36 @@ export function crearControladorCampanas({
       const l = await obtenerLibro(libroId);
       if (!l) return { ok: false, texto: 'No se encontró el libro de campaña.' };
       if (l.fase === 'jugando') return { ok: false, texto: 'Primero reinicia o termina la misión en curso.' };
-      if (!heroeSinEstrenar(l, personajeId)) return { ok: false, texto: 'Este héroe ya ha jugado en la campaña.' };
+      const entrada = (l.heroes ?? []).find((h) => h?.personaje === personajeId);
+      if (!entrada || entrada.estado !== ESTADOS_HEROE.ACTIVO) {
+        return { ok: false, texto: 'Este héroe ya no está en la campaña.' };
+      }
       const p = await almacen?.cargar?.('personajes', personajeId);
       const nombre = p?.nombre || 'Héroe';
+      const fecha = obtenerFecha();
+      // 15/12/2026 (pueblo y tiendas, fase 1): quien ya jugó no se borra; se RETIRA del libro
+      // (deja de ir a misiones, pueblo y tiendas, y no cuenta como caído). Caso real: dos Syrus desde la M6.
+      if (!heroeSinEstrenar(l, personajeId)) {
+        const jugadas = (l.misiones ?? [])
+          .filter((m) => m?.anotada === true && (m.participantes ?? []).includes(personajeId))
+          .map((m) => m.orden).filter((n) => Number.isInteger(n) && n >= 1);
+        const ultima = jugadas.length ? Math.max(...jugadas) : (Number.isInteger(l.actual) && l.actual > 1 ? l.actual - 1 : null);
+        const nuevo = structuredClone(l);
+        nuevo.modificado = fecha;
+        const h = nuevo.heroes.find((x) => x?.personaje === personajeId);
+        h.estado = ESTADOS_HEROE.RETIRADO;
+        h.retiro = { mision: ultima, fecha };
+        nuevo.historial = [...(nuevo.historial ?? []), { fecha, tipo: 'heroe_retirado', nota: `${nombre} se retira de la campaña.` }];
+        // Su hoja pasa a «retirado» para que «¿Quién juega?» no la vuelva a proponer.
+        if (p && typeof p === 'object') await almacen?.guardar?.('personajes', personajeId, { ...p, estado: 'retirado', modificado: fecha });
+        await almacen?.guardar?.('campanas', libroId, nuevo);
+        await guardarEnDisco(nuevo);
+        return { ok: true, libro: nuevo, retirado: true };
+      }
       const nuevo = structuredClone(l);
+      nuevo.modificado = fecha;
       nuevo.heroes = (nuevo.heroes ?? []).filter((h) => h?.personaje !== personajeId);
-      nuevo.modificado = obtenerFecha();
-      nuevo.historial = [...(nuevo.historial ?? []), { fecha: nuevo.modificado, tipo: 'heroe_quitado', nota: `${nombre} sale de la campaña.` }];
+      nuevo.historial = [...(nuevo.historial ?? []), { fecha, tipo: 'heroe_quitado', nota: `${nombre} sale de la campaña.` }];
       await almacen?.borrar?.('personajes', personajeId);
       await almacen?.guardar?.('campanas', libroId, nuevo);
       await guardarEnDisco(nuevo);

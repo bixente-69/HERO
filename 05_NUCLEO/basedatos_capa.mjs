@@ -1,7 +1,8 @@
 // Acceso a la capa del usuario (DATOS/catalogo_usuario) y utilidades compartidas.
 import { createHash } from 'node:crypto';
-import { copyFile, mkdir, readFile, readdir, realpath, rename, stat, unlink, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, realpath, stat, unlink, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { renombrarConReintentos } from './renombrar_seguro.mjs';
 
 const PATRON_CATALOGO_CON_ANTERIOR = /^catalogo_[a-z0-9_]+\.json(?:\.anterior)?$/iu;
 const PATRON_IMAGENES_PROPIAS = /^imagenes_propias\.json(?:\.anterior)?$/iu;
@@ -39,7 +40,7 @@ export async function leerCapa(carpetaCapa, catalogo) {
 export async function escribirAtomico(ruta, texto) {
   const tmp = `${ruta}.tmp`;
   await writeFile(tmp, texto, 'utf8');
-  await rename(tmp, ruta);
+  await renombrarConReintentos(tmp, ruta);
 }
 
 /** Copia el fichero actual a <ruta>.anterior de forma atómica (un nivel). */
@@ -47,7 +48,7 @@ export async function copiaAnterior(ruta) {
   try {
     const tmp = `${ruta}.anterior.tmp`;
     await copyFile(ruta, tmp);
-    await rename(tmp, `${ruta}.anterior`);
+    await renombrarConReintentos(tmp, `${ruta}.anterior`);
   } catch (e) {
     if (e?.code !== 'ENOENT') throw e;
   }

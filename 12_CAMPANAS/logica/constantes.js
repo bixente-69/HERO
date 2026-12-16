@@ -33,6 +33,7 @@ export const FASES = Object.freeze(fases);
 export const ESTADOS_HEROE = Object.freeze({
   ACTIVO: 'activo',
   CAIDO: 'caido',
+  RETIRADO: 'retirado',
 });
 
 export const ESTADOS_MISION = Object.freeze({

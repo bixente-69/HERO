@@ -7,9 +7,10 @@
 
 const ESTADO_CAIDO = 'caido';
 const ESTADO_ACTIVO = 'activo';
+const ESTADO_RETIRADO = 'retirado';
 
 /**
- * @param {object} libro - Libro de campaña ({ heroes: [{ personaje, estado, caida }] }).
+ * @param {object} libro - Libro de campaña ({ heroes: [{ personaje, estado, caida, retiro }] }).
  * @param {object[]} personajes - Documentos de personajes (para el nombre).
  * @returns {{ heroes: object[], caidos: number, hayHueco: boolean, texto: string }}
  */
@@ -18,15 +19,29 @@ export function resumenTaberna(libro, personajes = []) {
   const heroes = (Array.isArray(libro?.heroes) ? libro.heroes : []).map((h) => {
     const pj = lista.find((p) => p?.id === h.personaje);
     const nombre = typeof pj?.nombre === 'string' && pj.nombre ? pj.nombre : h.personaje;
-    const caido = h.estado === ESTADO_CAIDO;
-    const donde = h.caida?.titulo ? ` en «${h.caida.titulo}»` : '';
+    if (h.estado === ESTADO_CAIDO) {
+      const donde = h.caida?.titulo ? ` en «${h.caida.titulo}»` : '';
+      return {
+        id: h.personaje,
+        nombre,
+        estado: ESTADO_CAIDO,
+        texto: `${nombre} cayó${donde} y no puede seguir.`,
+      };
+    }
+    if (h.estado === ESTADO_RETIRADO) {
+      const tras = Number.isFinite(h.retiro?.mision) ? ` tras la misión ${h.retiro.mision}` : '';
+      return {
+        id: h.personaje,
+        nombre,
+        estado: ESTADO_RETIRADO,
+        texto: `${nombre} se retiró de la campaña${tras}.`,
+      };
+    }
     return {
       id: h.personaje,
       nombre,
-      estado: caido ? ESTADO_CAIDO : ESTADO_ACTIVO,
-      texto: caido
-        ? `${nombre} cayó${donde} y no puede seguir.`
-        : `${nombre} sigue en la campaña.`,
+      estado: ESTADO_ACTIVO,
+      texto: `${nombre} sigue en la campaña.`,
     };
   });
   const caidos = heroes.filter((h) => h.estado === ESTADO_CAIDO).length;

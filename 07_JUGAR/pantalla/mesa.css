@@ -602,6 +602,11 @@
     font-size: 12px !important;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
   }
+  /* B7 15/12/2026: el contador de movimiento (con «Ir aquí») iba a la misma altura que la pastilla del objetivo y
+     esta tapaba el botón de confirmar (lo vio el bot de A8b a 375 px). Baja justo por debajo de la pastilla. */
+  [data-jugar="raiz"][data-mesa="true"] .mapa-chip-movimiento {
+    top: 52px;
+  }
   [data-jugar="raiz"][data-mesa="true"] .cabecera-botones {
     gap: 4px !important;
     margin-left: auto;

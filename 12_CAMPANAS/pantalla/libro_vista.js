@@ -531,8 +531,9 @@ export function dibujarLibro(raiz, contexto = {}) {
       sinHeroesP.textContent = TX.libro.sinHeroes;
       heroesSec.append(sinHeroesP);
     } else {
-      const activos = heroesLista.filter((h) => h && h.estado !== 'caido');
+      const activos = heroesLista.filter((h) => h && h.estado === 'activo');
       const caidos = heroesLista.filter((h) => h && h.estado === 'caido');
+      const retirados = heroesLista.filter((h) => h && h.estado === 'retirado');
 
       if (activos.length > 0) {
         const rejillaActivos = doc.createElement('div');
@@ -604,13 +605,14 @@ export function dibujarLibro(raiz, contexto = {}) {
           });
 
           tarjeta.append(btnVerHeroe);
-          if (libroDoc.fase !== 'jugando' && heroeSinEstrenar(libroDoc, h.personaje)) {
+          const sinEstrenar = heroeSinEstrenar(libroDoc, h.personaje);
+          if (libroDoc.fase !== 'jugando') { // 15/12/2026: también quien ya jugó (se retira, no se borra)
             const quitar = doc.createElement('button'); quitar.setAttribute('type', 'button'); quitar.setAttribute('data-accion', 'quitar-heroe'); quitar.className = 'btn btn-secundario'; quitar.textContent = TX.libro.quitarHeroe;
             quitar.addEventListener('click', async () => { confirmarQuitar = h.personaje; await render(); }); tarjeta.append(quitar);
             if (confirmarQuitar === h.personaje) {
               const dialogo = doc.createElement('div'); dialogo.setAttribute('data-zona', 'confirmar-quitar'); dialogo.setAttribute('role', 'alertdialog');
               const q = doc.createElement('h3'); q.textContent = TX.libro.quitarPregunta(nombreHeroe);
-              const original = doc.createElement('p'); original.textContent = TX.libro.quitarOriginal(nombreHeroe);
+              const original = doc.createElement('p'); original.textContent = sinEstrenar ? TX.libro.quitarOriginal(nombreHeroe) : TX.libro.quitarJugado(nombreHeroe);
               const si = doc.createElement('button'); si.setAttribute('type', 'button'); si.setAttribute('data-accion', 'quitar-si'); si.className = 'btn btn-principal'; si.textContent = TX.libro.quitarSi;
               si.addEventListener('click', async () => { const res = await contexto?.controlador?.quitarHeroe?.(libroDoc.id, h.personaje); confirmarQuitar = null; if (!res?.ok) avisoLocal = { tipo: 'error', texto: res?.texto || 'No se pudo quitar al héroe.' }; await render(); });
               const volver = doc.createElement('button'); volver.setAttribute('type', 'button'); volver.setAttribute('data-accion', 'quitar-volver'); volver.className = 'btn btn-secundario'; volver.textContent = TX.libro.quitarVolver;
@@ -691,6 +693,74 @@ export function dibujarLibro(raiz, contexto = {}) {
 
         secCaidos.append(rejillaCaidos);
         heroesSec.append(secCaidos);
+      }
+
+      // Retirados aparte
+      if (retirados.length > 0) {
+        const secRetirados = doc.createElement('div');
+        secRetirados.setAttribute('data-zona', 'heroes-retirados');
+        secRetirados.className = 'seccion-caidos';
+
+        const h3Retirados = doc.createElement('h3');
+        h3Retirados.textContent = TX.libro.heroesRetiradosTitulo;
+        secRetirados.append(h3Retirados);
+
+        const rejillaRetirados = doc.createElement('div');
+        rejillaRetirados.setAttribute('data-lista', 'heroes-retirados');
+        rejillaRetirados.className = 'heroes-grid';
+
+        for (const h of retirados) {
+          const pjDoc = personajesDocs.find((p) => p && p.id === h.personaje) || {};
+          const nombreHeroe = pjDoc.nombre || humanizarTexto(h.personaje);
+          const miniaturaRef = pjDoc.imagenes?.miniatura || pjDoc.miniatura || h.personaje;
+          const urlImg = resolverUrlMiniatura(miniaturaRef, contexto);
+
+          const tarjeta = doc.createElement('article');
+          tarjeta.setAttribute('data-heroe-id', h.personaje);
+          tarjeta.setAttribute('data-estado', 'retirado');
+          tarjeta.className = 'heroe-tarjeta heroe-caido';
+
+          const filaAvatar = doc.createElement('div');
+          filaAvatar.className = 'heroe-fila-avatar';
+
+          const respaldo = doc.createElement('div');
+          respaldo.setAttribute('data-miniatura', 'respaldo');
+          respaldo.className = 'carta-respaldo';
+          respaldo.textContent = nombreHeroe.slice(0, 2).toUpperCase() || 'H';
+
+          if (urlImg) {
+            respaldo.hidden = true;
+            const img = doc.createElement('img');
+            img.setAttribute('src', urlImg);
+            img.setAttribute('alt', `Miniatura de ${nombreHeroe}`);
+            img.setAttribute('data-miniatura', 'imagen');
+            img.className = 'avatar-miniatura';
+            img.addEventListener('error', () => {
+              img.hidden = true;
+              respaldo.hidden = false;
+            });
+            filaAvatar.append(img, respaldo);
+          } else {
+            filaAvatar.append(respaldo);
+          }
+
+          const infoDiv = doc.createElement('div');
+          const nomH3 = doc.createElement('h3');
+          nomH3.textContent = nombreHeroe;
+          infoDiv.append(nomH3);
+          filaAvatar.append(infoDiv);
+          tarjeta.append(filaAvatar);
+
+          const avisoRetiradoP = doc.createElement('p');
+          avisoRetiradoP.className = 'campana-tarjeta-meta';
+          avisoRetiradoP.textContent = TX.libro.retiradoTrasMision(h.retiro?.mision);
+          tarjeta.append(avisoRetiradoP);
+
+          rejillaRetirados.append(tarjeta);
+        }
+
+        secRetirados.append(rejillaRetirados);
+        heroesSec.append(secRetirados);
       }
     }
 

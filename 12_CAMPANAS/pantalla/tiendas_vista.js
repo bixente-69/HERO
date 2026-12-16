@@ -29,6 +29,8 @@ export function dibujarTiendas(doc, opciones = {}) {
   const seccionesAbiertas = new Set();
   const primeraSeccion = tiendas[0]?.secciones?.[0];
   if (primeraSeccion) seccionesAbiertas.add(`${tiendas[0].id}:${primeraSeccion.categoria}`);
+  const tiendasAbiertas = new Set(tiendas[0] ? [tiendas[0].id] : []);
+  let venderAbierto = false;
   const elemento = doc.createElement('section'); elemento.setAttribute('data-zona', 'tiendas'); elemento.className = 'tiendas';
   elemento.removeAttribute('data-animacion');
   const mini = (ref) => opciones.urlMiniatura?.(ref) ?? urlsKit.miniatura(String(ref ?? '').replace(/^miniaturas\//, '').replace(/\.png$/i, ''));
@@ -87,8 +89,12 @@ export function dibujarTiendas(doc, opciones = {}) {
 
     const cuerpo = doc.createElement('div'); cuerpo.className = 'tiendas-columnas';
     const catalogoZona = doc.createElement('div'); catalogoZona.setAttribute('data-zona', 'tiendas-catalogo');
-    tiendas.forEach((t, indice) => {
-      const det = doc.createElement('details'); det.setAttribute('data-tienda', t.id); if (indice === 0) { det.open = true; det.setAttribute('open', ''); }
+    tiendas.forEach((t) => {
+      const det = doc.createElement('details'); det.setAttribute('data-tienda', t.id);
+      const tiendaAbierta = tiendasAbiertas.has(t.id);
+      det.open = tiendaAbierta;
+      if (tiendaAbierta) det.setAttribute('open', ''); else det.removeAttribute('open');
+      det.addEventListener('toggle', () => { if (det.open) tiendasAbiertas.add(t.id); else tiendasAbiertas.delete(t.id); });
       const sum = doc.createElement('summary');
       const url = grafico(t.grafico || `tienda.${t.id}`);
       if (url) { const img = doc.createElement('img'); img.setAttribute('data-grafico', t.grafico || `tienda.${t.id}`); img.setAttribute('src', url); img.setAttribute('alt', ''); img.addEventListener('error', () => { img.hidden = true; }); sum.append(img); }
@@ -125,22 +131,28 @@ export function dibujarTiendas(doc, opciones = {}) {
       }
       catalogoZona.append(det);
     });
-    const disponibles = vendibles(pj, catalogo);
+    const disponibles = vendibles(pj, catalogo)
+      .map((a) => ({ ...a, enCesta: cesta.ventas?.[a.ref] ?? 0, queda: Math.max(0, numero(a.cantidad) - (cesta.ventas?.[a.ref] ?? 0)) }))
+      .filter((a) => a.queda > 0);
     const vender = doc.createElement('details'); vender.setAttribute('data-zona', 'tiendas-vender');
+    const abrirVender = venderAbierto || Object.values(cesta.ventas ?? {}).some((n) => n > 0);
+    vender.open = abrirVender;
+    if (abrirVender) vender.setAttribute('open', ''); else vender.removeAttribute('open');
+    vender.addEventListener('toggle', () => { venderAbierto = Boolean(vender.open); });
     const vs = doc.createElement('summary'); const urlBolsa = grafico('icono.bolsa_oro');
     if (urlBolsa) { const img = doc.createElement('img'); img.setAttribute('data-grafico', 'icono.bolsa_oro'); img.setAttribute('src', urlBolsa); img.setAttribute('alt', ''); img.addEventListener('error', () => { img.hidden = true; }); vs.append(img); }
     const textoVender = doc.createElement('strong'); textoVender.textContent = T.vender;
-    const cantidadVendibles = doc.createElement('span'); cantidadVendibles.setAttribute('data-campo', 'cantidad-vendibles'); cantidadVendibles.textContent = String(disponibles.reduce((total, a) => total + numero(a.cantidad), 0));
+    const cantidadVendibles = doc.createElement('span'); cantidadVendibles.setAttribute('data-campo', 'cantidad-vendibles'); cantidadVendibles.textContent = String(disponibles.reduce((total, a) => total + a.queda, 0));
     vs.append(textoVender, cantidadVendibles); vender.append(vs);
     if (!disponibles.length) { const p = doc.createElement('p'); p.textContent = T.vacioVender; vender.append(p); }
     else { const ul = doc.createElement('ul'); for (const a of disponibles) {
       const li = doc.createElement('li'); li.setAttribute('data-venta', a.ref); li.append(...imagenConRespaldo(doc, mini(a.miniatura || a.ref), a.nombre, 'data-miniatura'));
-      const info = doc.createElement('div'); info.className = 'ti-info'; const n = doc.createElement('strong'); n.textContent = a.nombre; const tiene = doc.createElement('span'); tiene.className = 'ti-descripcion'; tiene.textContent = T.tienes(a.cantidad);
+      const info = doc.createElement('div'); info.className = 'ti-info'; const n = doc.createElement('strong'); n.textContent = a.nombre; const tiene = doc.createElement('span'); tiene.className = 'ti-descripcion'; tiene.textContent = T.tienes(a.queda);
       const pr = doc.createElement('span'); pr.setAttribute('data-campo', 'precio-venta'); pr.setAttribute('data-valor', String(a.precio)); pr.textContent = String(a.precio); pr.append(moneda());
-      const cv = doc.createElement('span'); cv.setAttribute('data-campo', 'cantidad-venta'); cv.textContent = String(cesta.ventas?.[a.ref] ?? 0);
+      const cv = doc.createElement('span'); cv.setAttribute('data-campo', 'cantidad-venta'); cv.textContent = String(a.enCesta);
       info.append(n, pr, tiene); const acciones = doc.createElement('div'); acciones.className = 'ti-acciones';
-      if ((cesta.ventas?.[a.ref] ?? 0) > 0) acciones.append(boton('vender-menos', '−', () => { cesta = cambiarVenta(cesta, a.ref, -1, pj, catalogo); render(); }));
-      acciones.append(cv, boton('vender-mas', '＋', () => { cesta = cambiarVenta(cesta, a.ref, 1, pj, catalogo); render(); }, (cesta.ventas?.[a.ref] ?? 0) >= a.cantidad)); li.append(info, acciones);
+      if (a.enCesta > 0) acciones.append(boton('vender-menos', '−', () => { cesta = cambiarVenta(cesta, a.ref, -1, pj, catalogo); render(); }));
+      acciones.append(cv, boton('vender-mas', '＋', () => { cesta = cambiarVenta(cesta, a.ref, 1, pj, catalogo); render(); }, a.queda <= 0)); li.append(info, acciones);
       if (a.equipado) { const e = doc.createElement('em'); e.textContent = T.puesto; li.append(e); } ul.append(li);
     } vender.append(ul); }
     catalogoZona.append(vender); cuerpo.append(catalogoZona);
@@ -150,7 +162,18 @@ export function dibujarTiendas(doc, opciones = {}) {
     aside.append(dibujarCarta(doc, datosDeCarta(sim.personaje, catalogo), { urlImagen: urlImagenCatalogo }));
     const cambios = doc.createElement('div'); cambios.setAttribute('data-zona', 'cifras-cambian');
     for (const c of sim.cambios) { const d = doc.createElement('span'); d.setAttribute('data-cifra', c.clave); d.setAttribute('data-sentido', c.sentido); d.textContent = `${T.cifras[c.clave] || c.clave}: ${c.antes} → ${c.despues} ${c.sentido === 'sube' ? '▲' : '▼'}`; cambios.append(d); } aside.append(cambios);
-    const lineas = doc.createElement('ul'); for (const l of balance.lineas) { const li = doc.createElement('li'); li.setAttribute('data-linea', l.tipo); li.setAttribute('data-ref', l.ref); const ln = doc.createElement('span'); ln.className = 'ti-linea-nombre'; ln.textContent = `${l.nombre} ×${l.cantidad}`; const importe = doc.createElement('span'); importe.className = 'ti-linea-importe'; importe.textContent = `${l.tipo === 'compra' ? '−' : '+'}${l.total}`; li.append(ln, importe); lineas.append(li); } aside.append(lineas);
+    const lineas = doc.createElement('ul'); for (const l of balance.lineas) {
+      const li = doc.createElement('li'); li.setAttribute('data-linea', l.tipo); li.setAttribute('data-ref', l.ref);
+      const ln = doc.createElement('span'); ln.className = 'ti-linea-nombre'; ln.textContent = `${l.nombre} ×${l.cantidad}`;
+      const importe = doc.createElement('span'); importe.className = 'ti-linea-importe'; importe.textContent = `${l.tipo === 'compra' ? '−' : '+'}${l.total}`;
+      li.append(ln, importe);
+      if (l.tipo === 'venta') {
+        const deshacer = boton('deshacer-venta', T.deshacerVenta, () => { cesta = cambiarVenta(cesta, l.ref, -1, pj, catalogo); render(); }, false, T.deshacerVentaTitulo);
+        deshacer.setAttribute('data-ref', l.ref);
+        li.append(deshacer);
+      }
+      lineas.append(li);
+    } aside.append(lineas);
     const bal = doc.createElement('div'); bal.setAttribute('data-campo', 'balance'); bal.setAttribute('data-estado', balance.vacia ? 'vacia' : balance.alcanza ? 'alcanza' : 'falta'); bal.textContent = T.balance(balance.oroAntes, balance.oroDespues); bal.append(moneda()); aside.append(bal);
     const motivoCorto = balance.vacia ? T.cestaVacia : !balance.alcanza ? T.falta(balance.falta) : '';
     const motivo = doc.createElement('p'); motivo.setAttribute('data-campo', 'motivo-confirmar'); motivo.textContent = motivoCorto;
@@ -162,7 +185,9 @@ export function dibujarTiendas(doc, opciones = {}) {
       if (!res?.ok) { procesando = false; aviso = T.error(res?.texto); render(); return; }
       const nombres = (tipo) => balance.lineas.filter((l) => l.tipo === tipo).map((l) => l.nombre);
       aviso = T.hecho(nombres('compra'), nombres('venta'), res.resumen?.oroDespues ?? res.personaje?.oro);
-      cesta = cestaVacia(); personajes = res.personajes ?? personajes.map((p) => p.id === heroeId ? (res.personaje ?? p) : p);
+      // 15/12/2026: el controlador devuelve TODOS los héroes de la campaña (también caídos y repetidos); en la tienda
+      // solo siguen los que entraron (los activos que le pasó el pueblo). Antes aparecían caídos y Syrus repetidos.
+      cesta = cestaVacia(); personajes = personajes.map((p) => (Array.isArray(res.personajes) ? res.personajes.find((n) => n?.id === p.id) : null) ?? (p.id === heroeId ? (res.personaje ?? p) : p));
       await animarVenta(doc, { seccion: elemento, oro: oroElegido, origen, botones: [confirmar, confirmarRapido] }, { ...balance, oroDespues: res.resumen?.oroDespues ?? res.personaje?.oro, urlGrafico: opciones.urlGrafico });
       procesando = false; opciones.alActualizar?.(personajes); render();
     };

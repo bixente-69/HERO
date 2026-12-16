@@ -1156,7 +1156,7 @@
 
 [data-jugar="raiz"] [data-zona="franja-ultimo"] [data-accion="abrir-registro"] {
   flex-shrink: 0;
-  min-height: 36px;
+  min-height: 44px; /* B7 15/12/2026: 44 px como el resto de la partida (T1); el bot de A8n lo marcaba a 1100 px */
   padding: 4px 12px;
   font-size: 13px;
   font-weight: 600;

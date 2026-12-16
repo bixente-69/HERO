@@ -178,7 +178,7 @@ function primerTramoDeSalto(ctx, figura, ruta) {
   return tramo;
 }
 
-// 15/12/2026 (M06, Galaden; opción A de Bixente): si hay compañeros en las casillas de justo antes de la trampa, el héroe despega
+// 15/12/2026 (M06, Galaden; opción A del usuario): si hay compañeros en las casillas de justo antes de la trampa, el héroe despega
 // desde la última casilla LIBRE: los cruza junto con el tramo si sale bien y, si falla, se queda en esa casilla libre.
 function casillaOcupadaPorOtro(estado, figura, casilla) {
   return (estado.figuras ?? []).some(

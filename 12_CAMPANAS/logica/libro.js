@@ -211,8 +211,8 @@ export function validarLibro(doc) {
       if (h.copiado_de !== null && typeof h.copiado_de !== 'string') {
         defectos.push(`${ruta}.copiado_de: debe ser una cadena de texto`);
       }
-      if (!['activo', 'caido'].includes(h.estado)) {
-        defectos.push(`${ruta}.estado: debe ser 'activo' o 'caido'`);
+      if (!['activo', 'caido', 'retirado'].includes(h.estado)) {
+        defectos.push(`${ruta}.estado: debe ser 'activo', 'caido' o 'retirado'`);
       }
       if (h.caida !== null && h.caida !== undefined) {
         if (!esObjeto(h.caida)) {
@@ -223,6 +223,18 @@ export function validarLibro(doc) {
           }
           if (typeof h.caida.titulo !== 'string') {
             defectos.push(`${ruta}.caida.titulo: debe ser cadena`);
+          }
+        }
+      }
+      if (h.retiro !== null && h.retiro !== undefined) {
+        if (!esObjeto(h.retiro)) {
+          defectos.push(`${ruta}.retiro: debe ser un objeto válido`);
+        } else {
+          if (h.retiro.mision !== null && h.retiro.mision !== undefined && !esEnteroMin(h.retiro.mision, 1)) {
+            defectos.push(`${ruta}.retiro.mision: debe ser entero mayor o igual a 1`);
+          }
+          if (h.retiro.fecha !== null && h.retiro.fecha !== undefined && (typeof h.retiro.fecha !== 'string' || !FECHA_RE.test(h.retiro.fecha))) {
+            defectos.push(`${ruta}.retiro.fecha: fecha no válida`);
           }
         }
       }
