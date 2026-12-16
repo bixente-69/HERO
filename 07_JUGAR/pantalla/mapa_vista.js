@@ -1105,10 +1105,11 @@ export function dibujarZonaMapa(doc, {
     const bordeUpper = String(p.borde ?? 'N').toUpperCase();
     const bordeLower = bordeUpper.toLowerCase();
     elPuerta.setAttribute('data-borde', bordeUpper);
+    if (p.secreta === true) elPuerta.setAttribute('data-secreta', 'true');
     elPuerta.className = `elemento-mapa puerta borde-${bordeLower}`;
     elPuerta.setAttribute('style', `grid-column: ${coord.col}; grid-row: ${coord.fila};`);
 
-    const nombreIconoPuerta = p.estado === 'secreta' ? 'puerta_secreta' : 'puerta';
+    const nombreIconoPuerta = (p.estado === 'secreta' || p.secreta === true) ? 'puerta_secreta' : 'puerta';
     const urlPuerta = typeof opciones?.urlIcono === 'function' ? opciones.urlIcono(nombreIconoPuerta) : null;
     if (urlPuerta) {
       elPuerta.setAttribute('data-miniatura', 'icono');
@@ -2018,13 +2019,13 @@ export function dibujarZonaMapa(doc, {
     agregarItemLeyenda('vision_descubierto', t('vision_descubierto', {}, 'Descubierto'), 'muestra', 'muestra-vision-descubierto');
   }
 
-  const hayPuerta = (mapa.puertas ?? []).some((p) => p.visible && p.estado !== 'secreta');
+  const hayPuerta = (mapa.puertas ?? []).some((p) => p.visible && p.estado !== 'secreta' && p.secreta !== true);
   if (hayPuerta) {
     const urlP = typeof opciones?.urlIcono === 'function' ? opciones.urlIcono('puerta') : null;
     agregarItemLeyenda('puerta', t('puerta', {}, 'Puerta'), urlP ? 'icono' : 'simbolo', urlP || '🚪');
   }
 
-  const hayPuertaSecreta = (mapa.puertas ?? []).some((p) => p.visible && p.estado === 'secreta');
+  const hayPuertaSecreta = (mapa.puertas ?? []).some((p) => p.visible && (p.estado === 'secreta' || p.secreta === true));
   if (hayPuertaSecreta) {
     const urlPS = typeof opciones?.urlIcono === 'function' ? opciones.urlIcono('puerta_secreta') : null;
     agregarItemLeyenda('puerta_secreta', t('puerta_secreta', {}, 'Puerta secreta'), urlPS ? 'icono' : 'simbolo', urlPS || '🚪');

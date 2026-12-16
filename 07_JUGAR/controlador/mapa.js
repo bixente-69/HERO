@@ -310,6 +310,8 @@ export function modeloMapa(motor, estado, opciones = {}) {
       borde: puerta.borde,
       estado: puerta.estado,
       descubierta,
+      // 16/12/2026 (R3): la secreta hallada queda abierta, pero se sigue dibujando con su ficha (la losa abierta).
+      secreta: puerta.estado === 'secreta' || puerta.secreta === true,
       visible,
       cruza: [a ?? null, b],
     };

@@ -1,7 +1,7 @@
 import { bordePuerta, casillasOcupadas, hayParedEntre, puedePasar, salaDe } from '../geometria/geometria.js';
 import { estaRevelada } from '../geometria/niebla.js';
 import { ORDEN_DIRECCIONES, casillasDePieza, parseCasilla, vecina } from './coordenadas.js';
-import { abrirPuertaADistancia } from '../acciones/abrir_puerta.js';
+import { abrirPuertaADistancia, abrirSecretaHallada } from '../acciones/abrir_puerta.js';
 import { tirarDadoCombate, tirarDadoMovimiento } from './rng.js';
 import { tratarDanoRecibido } from './muerte.js';
 import { anotarOroHallado, anotarObjetoHallado } from './hallazgos.js';
@@ -322,8 +322,9 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
     for (const d of efecto.puertas ?? []) {
       const p = puertaPorDescriptor(ctx.estado, d);
       if (!p || p.estado === 'abierta') continue;
+      const eraSecreta = p.estado === 'secreta';
       delete p.sello; delete p.prueba;
-      abrirPuertaADistancia(ctx, 'sistema', p); abiertas.push(p.id);
+      abrirPuertaADistancia(ctx, 'sistema', p, { secreta: eraSecreta }); abiertas.push(p.id);
     }
     return abiertas.length ? [{ tipo: 'abrir_puertas', puertas: abiertas }] : [];
   }
@@ -488,7 +489,11 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
 function liberarSellos(ctx) {
   const muertos = new Set((ctx.eventos ?? []).filter((e) => e.tipo === 'figura_muerta').map((e) => ctx.estado.figuras.find((f) => f.id === e.figura)?.pos_inicial));
   for (const p of ctx.estado.tablero?.puertas ?? []) {
-    if (p.sello?.hasta?.startsWith('derrotar:') && muertos.has(p.sello.hasta.slice(9))) delete p.sello;
+    if (p.sello?.hasta?.startsWith('derrotar:') && muertos.has(p.sello.hasta.slice(9))) {
+      delete p.sello;
+      // 16/12/2026 (R3): una secreta ya hallada que estaba sellada se abre sola al quitarse el sello.
+      if (p.estado === 'secreta' && p.descubierta === true) abrirSecretaHallada(ctx, 'sistema', p);
+    }
   }
 }
 

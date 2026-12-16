@@ -1,3 +1,4 @@
+import { abrirSecretaHallada } from './abrir_puerta.js';
 import {
   comprobarBando,
   esActorEspecial,
@@ -89,6 +90,8 @@ export function aplicar(ctx, accion) {
       por: accion.actor,
     });
     p.descubierta = true;
+    // 16/12/2026 (R3, regla de la casa): hallada = abierta.
+    abrirSecretaHallada(ctx, accion.actor, p);
   }
 }
 

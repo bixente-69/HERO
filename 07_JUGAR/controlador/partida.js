@@ -892,6 +892,17 @@ export function crearControlador(deps = {}) {
         if (almacen) await almacen.guardar('partidas', partidaActual.id, structuredClone(partidaActual));
       }
     } catch (_) { /* sin misión a mano, la partida sigue como estaba */ }
+    // 16/12/2026 (R3, regla de la casa de Bixente): una puerta secreta hallada queda abierta. Las partidas guardadas antes
+    // con secretas halladas y aún cerradas se abren aquí y la partida se «rebasa» (como el arreglo de Melar de arriba).
+    try {
+      const r = motor.abrirSecretasHalladas?.(partidaActual.estado);
+      if (r?.abiertas > 0) {
+        partidaActual.estado = r.estado;
+        partidaActual.estado_inicial = structuredClone(r.estado);
+        partidaActual.base = partidaActual.registro?.length ?? 0;
+        if (almacen) await almacen.guardar('partidas', partidaActual.id, structuredClone(partidaActual));
+      }
+    } catch (_) { /* si falla, la partida sigue como estaba */ }
     // A8t: una partida guardada con un motor anterior puede no repetirse con las reglas de ahora («la acción 69 del registro fue rechazada al
     // repetirla» al deshacer): se comprueba una vez y, si no se repite, se «rebasa» (deshacer sigue desde aquí; lo anterior queda de historial)
     try {

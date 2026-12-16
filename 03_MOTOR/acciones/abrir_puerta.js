@@ -19,15 +19,16 @@ function puertaAdyacente(figura, puerta) {
   return b != null && (figura.pos === a || figura.pos === b);
 }
 
-export function abrirPuertaADistancia(ctx, actorId, puerta) {
+export function abrirPuertaADistancia(ctx, actorId, puerta, { secreta = false } = {}) {
   puerta.estado = 'abierta';
   puerta.descubierta = true;
+  if (secreta) puerta.secreta = true;
   ctx.emitir({
     tipo: 'puerta_abierta',
     actor: actorId,
     puerta: puerta.id,
     pos: puerta.pos,
-    secreta: false,
+    secreta,
   });
 
   const { a, b } = bordePuerta(puerta);
@@ -44,8 +45,9 @@ export function abrirPuertaADistancia(ctx, actorId, puerta) {
     }
   }
 
+  const motivo = secreta ? 'puerta_secreta' : 'puerta_abierta';
   if (salas.length > 0) {
-    revelar(ctx, { salas, por: actorId, motivo: 'puerta_abierta' });
+    revelar(ctx, { salas, por: actorId, motivo });
   }
 
   for (const casilla of pasillos) {
@@ -56,9 +58,41 @@ export function abrirPuertaADistancia(ctx, actorId, puerta) {
     revelar(ctx, {
       casillas: visiblesPasillo,
       por: actorId,
-      motivo: 'puerta_abierta',
+      motivo,
     });
   }
+}
+
+/**
+ * 16/12/2026 (regla de la casa de Bixente, R3): una puerta secreta HALLADA queda abierta en el acto
+ * («la losa se mueve y se abre»), sin el paso de abrirla. Se ve lo que hay a los dos lados, como al abrir una puerta.
+ * Si sigue sellada (p. ej. un sello de misión), se queda hallada pero cerrada hasta que se quite el sello.
+ */
+export function abrirSecretaHallada(ctx, actorId, puerta) {
+  if (!puerta || puerta.estado !== 'secreta' || puerta.sello) return false;
+  abrirPuertaADistancia(ctx, actorId, puerta, { secreta: true });
+  return true;
+}
+
+/**
+ * 16/12/2026 (R3): partidas guardadas antes de la regla. Devuelve una copia del estado con las secretas ya halladas
+ * (y sin sello) abiertas y lo de detrás a la vista; { estado, abiertas } (abiertas = 0: el mismo estado sin tocar).
+ */
+export function abrirSecretasHalladas(estado) {
+  const puertas = estado?.tablero?.puertas ?? [];
+  if (!puertas.some((p) => p?.estado === 'secreta' && p.descubierta === true && !p.sello)) return { estado, abiertas: 0 };
+  const copia = structuredClone(estado);
+  const ctx = {
+    estado: copia,
+    eventos: [],
+    emitir(ev) { this.eventos.push(ev); },
+    rechazar(motivo) { throw new Error(motivo); },
+  };
+  let abiertas = 0;
+  for (const p of copia.tablero.puertas) {
+    if (p?.estado === 'secreta' && p.descubierta === true && abrirSecretaHallada(ctx, 'sistema', p)) abiertas += 1;
+  }
+  return { estado: copia, abiertas };
 }
 
 export function aplicarApertura(ctx, accion, secreta) {
@@ -90,6 +124,7 @@ export function aplicarApertura(ctx, accion, secreta) {
   const ladoLejano = figura.pos === a ? b : a;
   puerta.estado = 'abierta';
   puerta.descubierta = true;
+  if (secreta) puerta.secreta = true;
   ctx.emitir({
     tipo: 'puerta_abierta',
     actor: accion.actor,
@@ -134,6 +169,8 @@ export function puertasAbribles(estado, actor, secreta) {
   }
   return (estado?.tablero?.puertas ?? []).filter((puerta) => {
     if (secreta ? puerta.estado !== 'secreta' : puerta.estado !== 'cerrada') return false;
+    // 16/12/2026: una secreta que nadie ha hallado no se ofrece (antes «…» la delataba si estabas pegado a ella).
+    if (secreta && puerta.descubierta !== true) return false;
     if (puerta.sello) return false;
     return puerta.id != null && puertaAdyacente(figura, puerta);
   });

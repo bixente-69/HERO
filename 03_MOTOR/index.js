@@ -31,3 +31,4 @@ export {
   calcularHallazgos,
   repartirOroHallado,
 } from './nucleo/hallazgos.js';
+export { abrirSecretasHalladas } from './acciones/abrir_puerta.js';
