@@ -217,6 +217,7 @@ export function empezarTurnoDe(ctx, id) {
   turno.accion_usada = false;
   turno.accion = null;
   turno.declaraciones = [];
+  delete turno.hechizos_turno;
   ctx.emitir({ tipo: 'turno_heroe_iniciado', heroe: id });
   if (entrada != null) ctx.emitir({ tipo: 'heroe_entra', heroe: id, pos: entrada });
 

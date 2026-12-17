@@ -92,6 +92,9 @@ export function textoDelPaso(paso = {}, frases = {}) {
     return f(frases, 'resultado_objetivo', 'Elige a {defensor}: {motivo}', { defensor: d, motivo: motivos[paso.criterio] || seguro(paso.criterio, 'es un objetivo válido').replace(/_/g, ' ') });
   }
   // Campo misión 4: interacción narrativa (coger/sacar el arcón)
+  if (paso.tipo === 'interaccion' && paso.momento === 'dar' && paso.motivo === 'no_puede_usarlo') {
+    return f(frases, 'resultado_dar_objeto_no_puede', '{atacante} no puede usar {objeto}: se lo da a {defensor}, que es el más cercano.', { atacante: a, defensor: d, objeto: nombreObjetoEscena(paso) });
+  }
   if (paso.tipo === 'interaccion' && paso.momento === 'dar') {
     return f(frases, 'resultado_dar_objeto', '{atacante} le da su {objeto} a {defensor}.', { atacante: a, defensor: d, objeto: nombreObjetoEscena(paso) });
   }

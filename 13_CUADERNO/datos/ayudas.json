@@ -1,0 +1,13 @@
+{
+ "formato": "deshero_ayudas",
+ "version": 1,
+ "pieza": "cuaderno",
+ "por_accion": {},
+ "por_atributo": {
+  "data-filtro=todo": "Enseña todas las reglas, de los dos juegos.",
+  "data-filtro=deshero": "Enseña solo lo que vale para DesHero.",
+  "data-filtro=herodes": "Enseña solo lo que vale para Herodes.",
+  "data-ir": "Lleva a esa parte del cuaderno.",
+  "data-campo=buscar-cuaderno": "Escribe una palabra (por ejemplo «foso» o «Brynn») y verás solo las partes que la nombran."
+ }
+}

@@ -17,6 +17,7 @@ import { caducar, gastarGuardados, refsGuardadosDeAtravesar } from './estados.js
 import { alEmitirEvento } from './rotura_estados.js';
 import { esAliadoDeMision, ACCIONES_DEL_ALIADO_DE_MISION } from './turno.js';
 import { evaluarMomentos } from './momentos.js';
+import { fotoEquipo, repartirInutilizables } from './reparto.js';
 
 // Registro de resolutores para pendientes (tiradas, elecciones, etc.)
 const resolutores = new Map();
@@ -193,6 +194,7 @@ export function aplicar(estado, accion) {
         ctx.rechazar('no_permitido_a_figura');
       }
     }
+    const equipoAntes = fotoEquipo(estadoTrabajo);
     manejador.aplicar(ctx, accion);
     if (
       movimientoAntes !== 'terminado'
@@ -208,6 +210,8 @@ export function aplicar(estado, accion) {
     }
     comprobarFin(ctx);
     evaluarMomentos(ctx);
+    // 16/12/2026: lo que un héroe acaba de conseguir y su clase no puede usar pasa al héroe más cercano que sí pueda.
+    repartirInutilizables(ctx, equipoAntes, accion);
     comprobarFin(ctx);
     if (
       misionAntes === 'en_curso'

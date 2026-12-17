@@ -1,6 +1,17 @@
 import { buscarEntrada, esPermanente } from './catalogo.js';
 import { clonar, esEntero } from '../logica/util.js';
 
+// 16/12/2026: un artefacto que es un arma («Arma: … tiras 3 Dados de Ataque», Espada de Rey) escribe su cifra en `bonus.ataque_dados`
+// (o `bonus.dados_ataque`). Esa cifra es el TOTAL del arma, como la de una espada de la tienda: no se suma a la carta.
+export function cifraDeArma(entrada) {
+  if (!entrada) return null;
+  if (entrada.categoria === 'arma' && esEntero(entrada.ataque_dados)) return entrada.ataque_dados;
+  if (esEntero(entrada.ataque_dados) && entrada.categoria !== 'armadura') return entrada.ataque_dados;
+  if (esEntero(entrada.bonus?.ataque_dados)) return entrada.bonus.ataque_dados;
+  if (esEntero(entrada.bonus?.dados_ataque)) return entrada.bonus.dados_ataque;
+  return null;
+}
+
 export function efectosEquipo(personaje, catalogo) {
   const objetos = [];
   let mejorArma = null;
@@ -10,8 +21,9 @@ export function efectosEquipo(personaje, catalogo) {
     const entrada = buscarEntrada(catalogo, objeto.ref);
     if (!entrada || !esPermanente(entrada)) continue;
     objetos.push({ ref: objeto.ref, entrada });
-    if (entrada.categoria === 'arma' && esEntero(entrada.ataque_dados) && entrada.ataque_dados > mejorAtaque) {
-      mejorAtaque = entrada.ataque_dados;
+    const cifra = cifraDeArma(entrada);
+    if (cifra !== null && cifra > mejorAtaque) {
+      mejorAtaque = cifra;
       mejorArma = objeto.ref;
     }
   }
@@ -27,6 +39,7 @@ export function recalcular(personaje, catalogo) {
   const ajuste = (k) => esEntero(ajustes[k]) ? ajustes[k] : 0;
   const bonus = (k) => objetos.reduce((total, { entrada }) => {
     if ((k === 'ataque_dados' || k === 'defensa_dados') && esEntero(entrada[k])) return total;
+    if (k === 'ataque_dados' && cifraDeArma(entrada) !== null) return total;
     return total + (esEntero(entrada.bonus?.[k]) ? entrada.bonus[k] : 0);
   }, 0);
   const sumaCampo = (k) => objetos.reduce((total, { entrada }) => total + (esEntero(entrada[k]) ? entrada[k] : 0), 0);
@@ -47,7 +60,7 @@ export function recalcular(personaje, catalogo) {
     actuales[k] = maximo;
   }
   const armas = objetos
-    .map(({ entrada }) => entrada.categoria === 'arma' && esEntero(entrada.ataque_dados) ? entrada.ataque_dados : null)
+    .map(({ entrada }) => cifraDeArma(entrada))
     .filter((v) => v !== null);
   const hayAtaque = Object.hasOwn(base, 'ataque_dados') || armas.length > 0
     || objetos.some(({ entrada }) => esEntero(entrada.penalizacion_ataque_dados) || esEntero(entrada.bonus?.ataque_dados));

@@ -109,6 +109,7 @@ function construirDatosCarta(resumen, modelo = {}, opciones = {}) {
     movimiento: resumen?.cifras?.movimiento_dados ?? 0,
     oro: resumen?.cifras?.oro ?? 0,
     equipados,
+    desglose: resumen?.desglose ?? null,
   };
 }
 

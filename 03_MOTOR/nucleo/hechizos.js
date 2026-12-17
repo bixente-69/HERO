@@ -370,7 +370,7 @@ export function puedeLanzar(estado, figura, id, opciones = {}) {
     return { ok: false, motivo: 'hechizo_ya_usado' };
   }
 
-  if (turno?.accion_usada === true) {
+  if (turno?.accion_usada === true && !segundoHechizoPermitido(estado, figura, id)) {
     return { ok: false, motivo: 'accion_ya_usada' };
   }
 
@@ -423,4 +423,37 @@ export function puedeLanzar(estado, figura, id, opciones = {}) {
   }
 
   return { ok: true };
+}
+
+// Varita de Celeridad (fase 1 de equipo, 16/12/2026): «permite a un Héroe lanzar dos Hechizos distintos en su turno en lugar de un
+// solo Hechizo». Basta con llevarla (artefacto permanente, `bonus.hechizos_por_turno`). El segundo hechizo solo vale si la acción
+// del turno ya se gastó lanzando UN hechizo, y tiene que ser otro distinto.
+export const VARITAS_DOS_HECHIZOS = ['varita_celeridad'];
+
+export function hechizosPorTurno(figura, catalogo = {}) {
+  let maximo = 1;
+  for (const pieza of Array.isArray(figura?.equipo) ? figura.equipo : []) {
+    const ref = typeof pieza === 'string' ? pieza : pieza?.ref;
+    if (!ref) continue;
+    const entrada = catalogo?.mobiliario_tesoros_elementos?.[ref] ?? catalogo?.equipo?.[ref] ?? catalogo?.artefactos?.[ref] ?? null;
+    const cifra = Number.isInteger(entrada?.bonus?.hechizos_por_turno) ? entrada.bonus.hechizos_por_turno
+      : (VARITAS_DOS_HECHIZOS.includes(ref) ? 2 : 1);
+    if (cifra > maximo) maximo = cifra;
+  }
+  return maximo;
+}
+
+export function hechizosDelTurno(estado, figura) {
+  const registro = estado?.turno?.hechizos_turno;
+  if (!registro || registro.actor !== figura?.id || registro.ronda !== estado?.turno?.ronda) return [];
+  return Array.isArray(registro.lista) ? registro.lista : [];
+}
+
+export function segundoHechizoPermitido(estado, figura, id) {
+  const turno = estado?.turno;
+  if (turno?.accion_usada !== true || turno?.accion !== 'lanzar_hechizo') return false;
+  if (figura?.bando !== 'heroe' && figura?.bando !== 'aliado') return false;
+  const previos = hechizosDelTurno(estado, figura);
+  if (previos.length === 0 || previos.length >= hechizosPorTurno(figura, estado?.datos?.catalogo ?? {})) return false;
+  return id == null || !previos.includes(id);
 }

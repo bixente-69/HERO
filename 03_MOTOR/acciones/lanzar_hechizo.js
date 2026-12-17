@@ -17,6 +17,8 @@ import {
   lineaDeVisionHechizo,
   objetivosValidos,
   puedeLanzar,
+  hechizosDelTurno,
+  segundoHechizoPermitido,
 } from '../nucleo/hechizos.js';
 
 export const tipo = 'lanzar_hechizo';
@@ -67,7 +69,8 @@ export function aplicar(ctx, accion) {
     ctx.rechazar('hechizo_ya_usado');
   }
 
-  if (turno?.accion_usada === true) {
+  const esSegundo = turno?.accion_usada === true && segundoHechizoPermitido(ctx.estado, lanzador, accion.hechizo);
+  if (turno?.accion_usada === true && !esSegundo) {
     ctx.rechazar('accion_ya_usada');
   }
 
@@ -179,7 +182,10 @@ export function aplicar(ctx, accion) {
     listaIds = heroesDeLaZona(ctx, lanzador.id);
   }
 
-  consumirAccion(ctx, 'lanzar_hechizo');
+  if (!esSegundo) consumirAccion(ctx, 'lanzar_hechizo');
+  if (lanzador.bando === 'heroe' || lanzador.bando === 'aliado') {
+    turno.hechizos_turno = { actor: lanzador.id, ronda: turno.ronda, lista: [...hechizosDelTurno(ctx.estado, lanzador), accion.hechizo] };
+  }
 
   const desde = accion.desde ?? infoHechizo.desde ?? 'carta';
   ctx.emitir({
@@ -261,7 +267,7 @@ export function plantillas(estado, actor) {
     || estado.fin != null
     || ['ganada', 'perdida', 'abandonada'].includes(estado.mision?.estado)
     || estado.pendiente != null
-    || estado.turno?.accion_usada === true
+    || (estado.turno?.accion_usada === true && !segundoHechizoPermitido(estado, figura, null))
   ) {
     return [];
   }

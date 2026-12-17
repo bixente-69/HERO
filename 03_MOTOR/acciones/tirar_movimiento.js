@@ -6,6 +6,7 @@ import { figuraPorId } from '../nucleo/estado.js';
 import { comprobarTurnoDeFigura, tirarOPedir } from '../nucleo/turno.js';
 import { estaInactiva, valorEfectivo } from '../nucleo/estados.js';
 import { dadosConCarga } from '../nucleo/carga.js';
+import { casillasExtraDeEquipo } from '../nucleo/equipo_pasivo.js';
 
 export const tipo = 'tirar_movimiento';
 export const tanda = 'A3b';
@@ -15,7 +16,9 @@ const DADOS_MOVIMIENTO_POR_DEFECTO = 2;
 function resolverMovimiento(ctx, actor, dados) {
   const casillas = dados
     .filter((item) => item.dado === 'movimiento')
-    .reduce((total, item) => total + Number(item.resultado), 0);
+    .reduce((total, item) => total + Number(item.resultado), 0)
+    // 16/12/2026: objetos que añaden casillas al movimiento (Raquetas de Nieve de Velocidad, Brazales de la Naturaleza: +2).
+    + casillasExtraDeEquipo(ctx.estado, figuraPorId(ctx.estado, actor));
   ctx.estado.turno.movimiento = {
     total: casillas,
     restante: casillas,

@@ -219,8 +219,56 @@ export function montarEntrada(contenedor, opciones = {}) {
                 cuerpo.append(bloqueTexto, btn);
             }
 
+            // Cuaderno de juego (13_CUADERNO): enlace a las reglas de ESTE juego, también si aún está en construcción.
+            if (juego.cuaderno && typeof juego.cuaderno === 'object' && juego.cuaderno.destino) {
+                const enlaceCuaderno = documento.createElement('a');
+                enlaceCuaderno.setAttribute('role', 'button');
+                fijarClase(enlaceCuaderno, 'btn-enlace enlace-cuaderno-juego');
+                enlaceCuaderno.setAttribute('data-accion', 'abrir-cuaderno');
+                enlaceCuaderno.setAttribute('data-juego', juego.id);
+                enlaceCuaderno.textContent = juego.cuaderno.texto || `Reglas de ${juego.nombre}`;
+                enlaceCuaderno.addEventListener('click', (evento) => {
+                    evento.preventDefault?.();
+                    resolverNavegacion(opciones.navegar, juego.cuaderno.destino);
+                });
+                cuerpo.append(enlaceCuaderno);
+            }
+
             article.append(cuerpo);
             grid.append(article);
+        }
+
+        // Cuaderno de juego (13_CUADERNO): visible en el primer menú, para los dos juegos. Datos en juegos.json → «cuaderno».
+        const datosCuaderno = Array.isArray(datos.juegos) ? null : datos.juegos?.cuaderno;
+        if (datosCuaderno && datosCuaderno.destino) {
+            const tarjetaCuaderno = documento.createElement('a');
+            tarjetaCuaderno.setAttribute('role', 'button');
+            fijarClase(tarjetaCuaderno, 'tarjeta-cuaderno');
+            tarjetaCuaderno.setAttribute('data-accion', 'abrir-cuaderno');
+            tarjetaCuaderno.setAttribute('data-juego', 'todos');
+            if (datosCuaderno.icono) {
+                const imgCuaderno = documento.createElement('img');
+                fijarClase(imgCuaderno, 'tarjeta-cuaderno-icono');
+                imgCuaderno.setAttribute('src', resolverIcono(datosCuaderno.icono));
+                imgCuaderno.setAttribute('width', '56');
+                imgCuaderno.setAttribute('height', '56');
+                imgCuaderno.setAttribute('alt', '');
+                imgCuaderno.setAttribute('aria-hidden', 'true');
+                tarjetaCuaderno.append(imgCuaderno);
+            }
+            const textosCuaderno = documento.createElement('span');
+            fijarClase(textosCuaderno, 'tarjeta-cuaderno-textos');
+            const tituloCuaderno = documento.createElement('strong');
+            tituloCuaderno.textContent = datosCuaderno.titulo || 'Cuaderno de juego';
+            const descCuaderno = documento.createElement('span');
+            descCuaderno.textContent = datosCuaderno.texto || '';
+            textosCuaderno.append(tituloCuaderno, descCuaderno);
+            tarjetaCuaderno.append(textosCuaderno);
+            tarjetaCuaderno.addEventListener('click', (evento) => {
+                evento.preventDefault?.();
+                resolverNavegacion(opciones.navegar, datosCuaderno.destino);
+            });
+            nodos.push(tarjetaCuaderno);
         }
 
         nodos.push(grid);

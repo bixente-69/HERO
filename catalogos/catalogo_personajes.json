@@ -722,7 +722,7 @@
    "stats_vigentes": "carta_impresa_2024",
    "habilidad": {
     "nombre": "Ráfaga Arcana",
-    "texto": "Gastando 2 PM, Vaerix hace un ataque mágico en línea recta hasta 3 casillas. Afecta al primer enemigo de la línea (recomendado, por equilibrio) o a todos (versión más potente)."
+    "texto": "Gastando 2 PM y su acción, Vaerix dispara por el aro de su Catalizador arcano un rayo de 2 dados contra un enemigo que pueda ver (mismas reglas que un disparo). El rayo sigue en línea recta más allá del objetivo hasta chocar con una pared, roca, puerta cerrada, mueble alto u otro héroe; todos los enemigos que atraviesa tiran su defensa contra la misma tirada de ataque."
    },
    "magia": "1 grupo completo de hechizos (3 hechizos, 1 uso cada uno por misión)",
    "equipo_deshero_2026": [

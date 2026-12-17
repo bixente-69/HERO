@@ -2,6 +2,20 @@ import { crearPersonaje } from './personaje.js';
 import { esDeReserva, origenDe } from './origen.js';
 import { validarPersonaje } from './validacion.js';
 import { objetoLlevable } from '../calculo/catalogo.js';
+import { desglose } from '../calculo/desglose.js';
+
+// 16/12/2026 (Bixente): para la carta, de dónde sale cada cifra (carta + equipo equipado).
+function desgloseCarta(personaje, catalogo) {
+  let completo = null;
+  try { completo = desglose(personaje, catalogo); } catch (_) { return null; }
+  const pasar = (clave) => {
+    const d = completo?.[clave];
+    if (!d || !Array.isArray(d.partes)) return null;
+    const [carta, ...resto] = d.partes;
+    return { base: carta?.valor ?? 0, total: d.total, partes: resto.filter((p) => p.valor !== 0) };
+  };
+  return { ataque: pasar('ataque_dados'), defensa: pasar('defensa_dados'), movimiento: pasar('movimiento_dados') };
+}
 
 const enteroONull = (valor) => Number.isInteger(valor) ? valor : null;
 const textoNoVacio = (valor) => typeof valor === 'string' && valor.length > 0 ? valor : null;
@@ -52,6 +66,7 @@ export function resumenDe(personaje, catalogo) {
       };
     }),
     misiones: Array.isArray(personaje.misiones_hechas) ? personaje.misiones_hechas.length : 0,
+    desglose: desgloseCarta(personaje, catalogo),
     imagenes: {
       miniatura: miniaturaDe(heroe),
       miniatura_estado: heroe?.miniatura_estado ?? null,

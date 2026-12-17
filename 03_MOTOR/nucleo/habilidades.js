@@ -1,6 +1,7 @@
 import { figuraPorId, clonar } from './estado.js';
-import { contiguas, dadosEfectivos, iniciarAtaque } from './combate.js';
-import { parseCasilla, vecina, casillasDePieza } from './coordenadas.js';
+import { contiguas, dadosEfectivos, evaluarAlcanceAtaque, iniciarAtaque } from './combate.js';
+import { parseCasilla, vecina, casillasDePieza, nombreCasilla } from './coordenadas.js';
+import { casillasDelSegmento, lineaDeVision } from '../geometria/vision.js';
 import { infoGeometria, puedePasar } from '../geometria/geometria.js';
 import { resolverEntrada } from './efectos.js';
 
@@ -246,10 +247,101 @@ export function trazarLineaAtaque(estado, figura, efecto, direccion) {
   return { casillas, afectados, detenidoEn, motivoParada };
 }
 
+// Perfil de «disparo» para elegir el objetivo de un rayo: mismas reglas que una flecha (línea de visión estricta,
+// muebles altos y héroes la cortan, no pasa rozando una esquina).
+const PERFIL_DISPARO = { alcance: 'distancia' };
+
+/** ¿Puede `figura` apuntar a `objetivo` con un rayo (reglas de disparo)? */
+export function puedeApuntarRayo(estado, figura, objetivo) {
+  if (!figura?.pos || !objetivo?.pos || objetivo.vivo === false) return { ok: false, motivo: 'objetivo_invalido' };
+  if (objetivo.bando !== 'monstruo') return { ok: false, motivo: 'objetivo_invalido' };
+  const r = evaluarAlcanceAtaque(estado, figura, objetivo, PERFIL_DISPARO, 'distancia');
+  return r?.ok ? { ok: true } : { ok: false, motivo: r?.motivo ?? 'sin_linea_de_vision' };
+}
+
+function mcd(a, b) { return b === 0 ? Math.abs(a) : mcd(b, a % b); }
+
+/**
+ * Ráfaga Arcana (decisión de Bixente, 16/12/2026): rayo desde el lanzador hacia el objetivo elegido que sigue en línea recta
+ * más allá de él hasta chocar con pared, roca (casilla bloqueada), puerta cerrada, mueble alto u otro héroe/aliado, o el borde.
+ * Devuelve las casillas recorridas y los enemigos atravesados por orden.
+ */
+export function trazarRayo(estado, figura, objetivo) {
+  const info = infoGeometria(estado.datos.geometria);
+  const o = parseCasilla(figura.pos);
+  const t = parseCasilla(objetivo.pos);
+  const vacio = { casillas: [], afectados: [], detenidoEn: figura.pos, motivoParada: 'ninguno' };
+  if (!o || !t || (o.c === t.c && o.r === t.r)) return vacio;
+  const g = mcd(t.c - o.c, t.r - o.r) || 1;
+  const pc = (t.c - o.c) / g;
+  const pr = (t.r - o.r) / g;
+  let k = 1;
+  while (info.dentroDelTablero({ c: o.c + pc * (k + 1), r: o.r + pr * (k + 1) })) k++;
+  const fin = nombreCasilla(o.c + pc * k, o.r + pr * k);
+  const linea = casillasDelSegmento(figura.pos, fin).filter((c) => c !== figura.pos);
+  const casillas = [];
+  const afectados = [];
+  let detenidoEn = figura.pos;
+  let motivoParada = 'ninguno';
+  for (const casilla of linea) {
+    if (!lineaDeVision(estado, figura.pos, casilla, { ignorarFiguras: true }).visible) { motivoParada = 'pared'; break; }
+    if ((estado.tablero?.casillas_bloqueadas ?? []).some((pieza) => ocupa(pieza, casilla))) {
+      casillas.push(casilla); detenidoEn = casilla; motivoParada = 'casilla_bloqueada'; break;
+    }
+    if ((estado.tablero?.muebles ?? []).some((m) => ocupa(m, casilla) && (m.altura ?? 'alto') !== 'bajo')) {
+      casillas.push(casilla); detenidoEn = casilla; motivoParada = 'mueble_alto'; break;
+    }
+    const ocupantes = figurasEn(estado, casilla, figura.id);
+    if (ocupantes.some((f) => f.bando === 'heroe' || f.bando === 'aliado')) {
+      detenidoEn = casilla; motivoParada = 'figura'; break;
+    }
+    casillas.push(casilla);
+    detenidoEn = casilla;
+    for (const f of ocupantes) {
+      if (f.bando === 'monstruo' && !afectados.includes(f.id)) afectados.push(f.id);
+    }
+  }
+  return { casillas, afectados, detenidoEn, motivoParada };
+}
+
+function ejecutarRayo(ctx, figura, efecto, parametros) {
+  const objetivo = figuraPorId(ctx.estado, parametros.objetivo);
+  const apunta = puedeApuntarRayo(ctx.estado, figura, objetivo);
+  if (!apunta.ok) ctx.rechazar(apunta.motivo);
+  const { casillas, afectados, detenidoEn, motivoParada } = trazarRayo(ctx.estado, figura, objetivo);
+  // El objetivo elegido siempre va primero (una figura grande puede no quedar en el centro de la línea).
+  const orden = [objetivo.id, ...afectados.filter((id) => id !== objetivo.id)];
+  ctx.emitir({
+    tipo: 'proyectil_trazado',
+    actor: figura.id,
+    desde: figura.pos,
+    casillas,
+    motivo_parada: motivoParada,
+    detenido_en: detenidoEn,
+    afectados: orden,
+  });
+  const base = Number.isInteger(efecto.dados) ? efecto.dados : null;
+  const dadosAtaque = (base == null ? dadosEfectivos(ctx, figura, 'ataque') : dadosEfectivos(ctx, { ...figura, ataque_dados: base }, 'ataque')) ?? 2;
+  const pendientes = orden.slice(1).map((id) => {
+    const otro = figuraPorId(ctx.estado, id);
+    return { id, dadosDefensa: dadosEfectivos(ctx, otro, 'defensa') ?? 2 };
+  });
+  return iniciarAtaque(ctx, figura, objetivo, {
+    modalidad: 'distancia',
+    origen: 'habilidad',
+    dadosAtaque,
+    dadosDefensa: dadosEfectivos(ctx, objetivo, 'defensa') ?? 2,
+    pendientes,
+    tiradas: parametros.tiradas,
+    continuar: parametros.continuar,
+  });
+}
+
 /**
  * Ejecuta la primitiva `ataque_en_linea`.
  */
 export function ejecutarAtaqueEnLinea(ctx, figura, efecto, parametros = {}) {
+  if (efecto?.modo === 'rayo') return ejecutarRayo(ctx, figura, efecto, parametros);
   let direccion = parametros.direccion;
   const alcance = efecto.alcance == null ? Infinity : Math.max(0, Number(efecto.alcance) || 0);
 

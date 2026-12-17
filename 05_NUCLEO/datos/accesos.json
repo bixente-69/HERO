@@ -38,6 +38,7 @@
      "estado": "activo",
      "destino": "campanas"
     },
+    {"id":"cuaderno","titulo":"Cuaderno de juego","texto":"Cómo se juega y qué reglas valen ahora.","icono":"biblioteca","estado":"activo","destino":"cuaderno/deshero"},
     {
      "id": "campanas_fans",
      "titulo": "Campañas de fans",

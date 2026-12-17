@@ -1,0 +1,211 @@
+# Cuaderno de juego de HERO
+
+<!-- cuaderno: actualizado 2026-12-16 · app 0.33.0 -->
+
+Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
+
+Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y avisa: o está mal la app o está mal el cuaderno.
+
+## Novedades
+<!-- para: ambos -->
+
+- **16/12/2026 · versión 0.33.0** · Nace este cuaderno. Se abre desde el inicio de la app, tanto en DesHero como en Herodes.
+- **16/12/2026 · versión 0.33.0** · **Equipo (R7)**: la Ráfaga Arcana de Vaerix cambia (gasta la acción, se apunta como un disparo y atraviesa a todos los enemigos de la línea). El Catalizador arcano da 2 dados cuerpo a cuerpo y en diagonal. La Varita de Celeridad ya funciona. Si encuentras algo que no puedes usar, pasa solo al compañero más cercano que sí pueda. Los artefactos de ataque y defensa ya cuentan en partida, las armas con más dados contra un tipo de enemigo también, y las raquetas y los brazales dan casillas extra. La carta del héroe enseña de dónde sale cada cifra. **Las partidas ya empezadas siguen con las reglas de antes hasta la misión siguiente.**
+- **16/12/2026 · versión 0.32.1** · La puerta secreta que encuentras **queda abierta** en el acto (R6).
+- **15/12/2026** · En un foso ya abierto no se para nadie (R3). Figuras sin límite (R4). No se puede acabar dentro de la roca y, si te quedas encerrado, mueres de hambre a los 3 turnos (R5). Rozando la punta de una esquina se puede lanzar un hechizo, pero no disparar.
+- **13/12/2026** · Al saltar una trampa puedes **caer girando** (R2). El descanso del pueblo es **siempre**, ganes o pierdas.
+- **12/12/2026** · Saltar y desactivar trampas se hace con **dados de 6 caras** (R2).
+- **11/12/2026** · Nuevas reglas para cruzar y desactivar trampas a la vista (R2).
+
+## Los dos juegos
+<!-- para: ambos -->
+
+- **DesHero** = los héroes de *Descent* (Brynn, Kehli, Galaden, Syrus, Vaerix y Chance) recorren el tablero de *HeroQuest*. Se juega con las reglas de HeroQuest, más lo que cambia DesHero y las reglas de la casa. **Es el que ya se puede jugar.**
+- **Herodes** = los héroes de *HeroQuest* (Bárbaro, Enano, Elfo y Mago) juegan las campañas de *Descent*. **Todavía está en construcción**: su sección de este cuaderno cuenta lo que hay acordado.
+- Los dos juegos comparten catálogos, miniaturas y la forma de llevar al héroe; cambian el tablero y las reglas.
+
+## Qué hace la app y qué hacéis en la mesa
+<!-- para: ambos -->
+
+- **La app hace de Zargon**: lleva el mapa con niebla, los monstruos, las trampas, los tesoros, los sucesos de la misión y el turno de los monstruos.
+- **En la mesa** ponéis las miniaturas y movéis las figuras como dice la app. Los dados los puede tirar la app o los tiráis vosotros y los apuntáis (en **Ajustes**; se puede cambiar a mitad de partida).
+- **El héroe es del jugador**: su hoja está en «Mis héroes» y en una campaña se lleva el mismo héroe de una misión a otra. El equipo que lleva puesto se aplica solo a sus tiradas.
+- **Monstruos y personajes de la historia** los mueve la app. Los que os acompañan (por ejemplo, alguien a quien hay que escoltar) son **aliados**: los monstruos pueden atacarlos.
+- **Figuras sin límite (R4)**: si la misión pide otro orco, sale otro orco aunque en la caja no queden. En la mesa poned la miniatura que más se parezca; manda la carta de la app.
+
+## El turno
+<!-- para: deshero -->
+
+1. **Juegan los héroes**, uno detrás de otro.
+2. Cada héroe **se mueve y hace una acción**, o **hace la acción y luego se mueve**. No vale moverse un poco, actuar y seguir moviéndose (la única excepción es el Hacha de mano vikinga: se lanza a mitad del movimiento y luego sigues).
+3. **Acciones** (solo una por turno): atacar · lanzar un hechizo · buscar tesoro · buscar puertas secretas · buscar trampas · desactivar una trampa. En DesHero también: **usar una habilidad** que gaste acción, **usar un pergamino** (cuenta como lanzar un hechizo) y **descansar**.
+4. **Gratis** (no gastan acción): abrir una puerta, mirar, **beber una poción**, recoger cosas y dar un objeto. En la app están en el botón **«…»**.
+5. Cuando han jugado todos los héroes, **juega Zargon**: cada monstruo se mueve y ataca o lanza un hechizo.
+
+**Descansar** (regla de DesHero): gastas el turno entero sin moverte ni actuar y recuperas **1 PM** (punto de mente). Nunca pasas de tu máximo.
+
+## Moverse
+<!-- para: deshero -->
+
+- Tira **2 dados rojos** y súmalos: es el máximo de casillas. No hace falta gastarlas todas.
+- Solo en horizontal y vertical, **nunca en diagonal**.
+- No se atraviesan paredes ni monstruos. **Sí** se puede pasar por encima de otro héroe.
+- A las habitaciones solo se entra por las puertas.
+- Dos figuras no acaban en la misma casilla (salvo en la escalera).
+- **Los muebles cortan el paso** (R1): no se pisan ni se atraviesan. Las **casillas bloqueadas** (los trozos de pared sueltos), igual: cortan el paso y también las flechas y los hechizos.
+- **Kehli** puede atravesar a un enemigo con su Carga Imparable (ver «Los héroes de DesHero»).
+
+## Puertas, mirar y puertas secretas
+<!-- para: deshero -->
+
+- Abrir una puerta es gratis: te pones al lado y la abres. **Una puerta abierta no se vuelve a cerrar** (salvo que la misión diga otra cosa).
+- Al abrir una puerta aparece lo que hay en la habitación: monstruos, muebles y cofres. Las trampas y las puertas secretas **no** se ven hasta que alguien las busca.
+- Al mirar por un pasillo ves lo que está en línea recta hasta una pared o puerta cerrada. La niebla del mapa se aclara sola.
+- **Puerta secreta hallada = puerta abierta (R6)**: cuando un héroe la encuentra al buscar, la losa se mueve y queda abierta en el acto. Se puede cruzar sin gastar nada más y no se vuelve a cerrar. Los monstruos también pueden cruzarla. Si la misión dice que pasa algo «al abrir la puerta», pasa en cuanto se halla. Si está **sellada** (por ejemplo, la que pide una llave), se queda hallada y cerrada hasta que se quite el sello.
+
+## Buscar
+<!-- para: deshero -->
+
+- Buscar tesoro, trampas o puertas secretas **es tu acción** y solo se puede si **no hay monstruos a la vista**.
+- Se busca en la habitación o el tramo de pasillo donde estás.
+- El tesoro solo está en habitaciones, y **cada héroe lo busca una vez por habitación**.
+- Si buscas tesoro en un cofre o mueble con trampa **sin haber buscado trampas antes**, la trampa salta y se acaba tu turno.
+
+## Muebles
+<!-- para: deshero -->
+
+- **Cortan el paso** de héroes y monstruos (R1).
+- **Flechas, lanzas y armas arrojadizas (R1)**: un mueble **alto** (librería, chimenea, armario, estante de armas, estatuas…) las para; uno **bajo** (mesa, cofre, mesa del hechicero, banco del alquimista, trono, tumba, potro de tortura…) **no**: se dispara por encima.
+- **Hechizos**: igual. Un mueble alto corta la vista para lanzar un hechizo; uno bajo no.
+- Ningún hechizo deja atravesar muebles. «A través de la Roca» solo atraviesa **paredes**.
+
+## Trampas
+<!-- para: deshero -->
+
+- **Trampa oculta** (nadie la ha descubierto): salta al pisarla, te hace su daño y se acaba tu movimiento.
+- **Buscar trampas** las descubre y quedan **a la vista**.
+- **Cruzar trampas a la vista (R2)**: se cruzan moviendo **en línea recta** por encima; cada casilla de trampa cuesta 1 de movimiento. Antes de cruzar se tiran **dados de 6 caras**: 1 dado por una trampa, 3 dados por dos seguidas, 7 dados por tres seguidas (cada trampa más, el doble más uno). Hay que sacar **3 o más en todos** (un solo 1 o 2 y fallas). Con una trampa sueles pasar (2 de cada 3 veces); con dos, casi siempre fallas (3 de cada 10 pasas); con tres, es casi imposible.
+- **Al caer se puede girar (R2)**: la casilla donde aterrizas puede ser cualquiera libre junto a la última trampa, menos la de volver atrás, y sigues moviéndote desde ahí. No se puede girar de una trampa a otra.
+- **Si fallas (R2)**: pierdes **1 PC**, te quedas delante de la trampa y se acaba tu movimiento. Puedes volver a intentarlo otro turno.
+- **Desactivar (R2)**: parado delante de la trampa (o encima, si ya estabas), gastando tu acción. Varias trampas seguidas en esa dirección se desactivan a la vez, con los mismos dados que para cruzarlas. Con **Conjunto de Herramientas** hay que sacar 3 o más en todos; con la intuición del **Enano**, 2 o más (solo falla un 1). Si fallas no pasa nada malo: puedes reintentarlo con otra acción.
+- **Lanzas, dardos y dagas** que ya saltaron se quedan a la vista, en gris, y no vuelven a saltar. Los fosos y las trampas fijas siguen activos.
+- **Foso abierto (R3)**: en un foso que ya se abrió **no se para nadie**: ni acabas el movimiento dentro ni bajas a pelear desde ahí. Solo se salta, y la casilla de detrás tiene que estar libre. Si al otro lado hay un monstruo, busca otro camino o un arma de alcance. Caer en un foso **oculto** sigue igual: pierdes 1 PC, se acaba tu turno y desde dentro atacas y defiendes con 1 dado menos.
+- **Monstruos**: no les afectan las trampas, salvo los fosos a la vista y los bloques caídos, que rodean.
+
+## Combate
+<!-- para: deshero -->
+
+- **Cuerpo a cuerpo**: contra un enemigo pegado a ti. En diagonal solo con armas que lo permitan (Espada larga, Bastón, Catalizador arcano…) y si se ve la casilla.
+- **A distancia**: arco, armas arrojadizas, hechizos de ataque. Necesitas **ver** al objetivo: una línea recta sin paredes, puertas cerradas, figuras ni muebles altos por medio.
+- **Rozando la punta de una esquina** (la línea pasa justo por el pico de una pared): desde ahí se ve medio cuerpo del enemigo. Se puede **lanzar un hechizo**, pero **no disparar** (la app te dirá que es casi imposible).
+- **Dados de combate**: el que ataca tira sus dados; cada **calavera** es un golpe. El que defiende tira los suyos: el héroe para con **escudo blanco**, el monstruo con **escudo negro**. **Daño = calaveras − escudos** (mínimo 0).
+- **Tus dados** son los que salen en tu carta y en tu hoja: **ya incluyen el arma y la armadura que llevas puestas**. Un arma no se suma a otra: manda la mejor.
+- **Puntos de cuerpo (PC)**: si llegan a 0, el héroe muere, salvo que en ese momento beba una poción curativa o, si sabe un hechizo que cura y aún no ha hecho su acción, se lo lance a sí mismo.
+
+## Magia
+<!-- para: deshero -->
+
+- Hechizos de los cuatro grupos (Aire, Fuego, Agua y Tierra; 3 por grupo). **Cada hechizo se lanza una vez por misión** y gasta tu acción.
+- **Quién tiene magia en DesHero**: Syrus elige 3 grupos completos (9 hechizos), Vaerix 1 grupo (3 hechizos) y Galaden 1 hechizo suelto de Aire o Tierra. El resto, no, salvo que un objeto lo permita.
+- Hay que **ver** al objetivo (mira «Muebles» y «Combate»).
+- **A través de la Roca (R5)**: dura todo el movimiento y atraviesa paredes y puertas, pero **no puedes acabar dentro de la roca** (la app no te deja). Mientras está activo, el mapa te enseña lo que hay bajo la niebla hasta donde llega tu tirada, para que veas adónde vas.
+- **Encerrado (R5)**: si empiezas tu turno sin ningún camino a la entrada, la salida o la escalera (las puertas, también las secretas, cuentan como camino), tienes **3 turnos** para salir. Al empezar el cuarto, mueres de hambre.
+- **Pergaminos**: usarlos es como lanzar un hechizo, así que gastan tu acción.
+- **Niebla**: deja pasar por casillas con monstruos, sin ser visto, en el siguiente movimiento.
+
+## Los héroes de DesHero
+<!-- para: deshero -->
+
+Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míralas en **«Mis héroes»** o en la **Base de datos**. Aquí va lo que hace cada habilidad en la app.
+
+- **Brynn · Hoja del Destino**: si para **todo** el daño de un ataque, contraataca en el acto al mismo enemigo. No gasta acción.
+- **Kehli · Carga Imparable**: puede atravesar la casilla de un enemigo al moverse; lo empuja 1 casilla y le hace 1 de daño. No gasta acción.
+- **Galaden · Tiro Rápido**: si elimina a un enemigo, puede volver a atacar en el acto, al mismo o a otro.
+- **Syrus · Sanación Vital**: cura **2 PC** a un héroe que vea (o a sí mismo). **Gasta la acción.**
+- **Vaerix · Ráfaga Arcana (R7)**: cuesta **2 PM** y **gasta la acción**. Se apunta como un disparo (hay que ver al objetivo). El rayo sigue recto, más allá del objetivo, hasta chocar con una pared o la roca, y **todos** los enemigos de la línea defienden contra los mismos **2 dados**. Un compañero en la línea la corta: si está delante del objetivo no se puede apuntar; si está detrás, el rayo se para en él sin hacerle daño. Los muebles altos y las casillas bloqueadas también la paran.
+- **Chance · Golpe Relámpago**: si se ha movido **4 casillas o más** antes de atacar, hace un segundo ataque al mismo enemigo o a uno pegado.
+- **PM (puntos de mente)**: sirven para los hechizos y para las habilidades que cuestan PM. Se recuperan descansando (+1) o con una poción de mente (+2). Nunca se pasa del máximo.
+
+## Equipo, pociones y tesoros
+<!-- para: deshero -->
+
+- **Equipado o en la mochila**: en la hoja, borde rojo = lo llevas puesto y cuenta en las tiradas; borde punteado = lo llevas guardado y no cuenta (salvo los artefactos que suben PC o PM, que valen solo por llevarlos).
+- **Cada objeto, arma, armadura y hechizo hace exactamente lo que dice su carta**, también quién puede usarlo. Si no se puede, la app dice por qué (por ejemplo, el Mago no lleva armadura pesada).
+- **Beber una poción es gratis**; usar un pergamino gasta la acción.
+- **Dar un objeto** a otro héroe es gratis desde «…».
+- **Cartas de tesoro**: dan oro, pociones u objetos, pero casi la mitad traen peligros o monstruos errantes.
+- **La carta del héroe enseña de dónde sale cada cifra**: lo que pone su carta y lo que suma cada cosa que lleva.
+- **Artefactos de ataque y defensa (R7)**: los que suben los dados ahora **sí cuentan en partida**.
+- **Armas contra un tipo de enemigo (R7)**: si un arma da más dados contra cierto enemigo, la app los suma al atacarle.
+- **Casillas extra (R7)**: las raquetas y los brazales que dan movimiento lo suman siempre que los lleves. Las pociones que dan casillas, solo al beberlas.
+- **Catalizador arcano (R7)**: el arma de Vaerix. **2 dados cuerpo a cuerpo**, también en diagonal. No dispara: su ataque a distancia es la Ráfaga Arcana.
+- **Varita de Celeridad (R7)**: con ella puedes lanzar **un segundo hechizo, distinto del primero, en el mismo turno**. Basta con llevarla.
+- **Reparto automático (R7)**: si un héroe encuentra algo que **no puede usar**, la app se lo da al compañero **más cercano** que sí pueda, con un aviso y su escena. Si nadie puede, se lo queda.
+- **Partidas ya empezadas**: siguen con las reglas de equipo de antes hasta la misión siguiente.
+
+## Monstruos y Zargon
+<!-- para: deshero -->
+
+- Cada monstruo se mueve las casillas fijas de su carta (sin dados) y luego ataca o lanza un hechizo de Terror.
+- Un monstruo **no** abre puertas, no busca, no va en diagonal, no salta por encima de los héroes y no atraviesa paredes. Las trampas no le afectan (salvo los fosos a la vista, que rodea).
+- **Mandan las cartas**: las cifras de cada monstruo son las de su carta.
+- **No hay límite de figuras** (R4).
+
+## Fin de misión, muerte y campañas
+<!-- para: deshero -->
+
+- La misión se gana al **cumplir el objetivo** y **volver a la escalera** (salvo las misiones que digan otra cosa, por ejemplo las que acaban al derrotar al jefe).
+- Un héroe muerto queda fuera de esa misión. En la siguiente se puede seguir con un héroe nuevo.
+- **Campañas**: cada misión empieza con el héroe como acabó la anterior. Entre misiones se pasa por el **pueblo**, donde se compra equipo con el oro ganado.
+- **Descanso del pueblo, siempre**: tras cualquier final (victoria, derrota o abandono) el pueblo devuelve a los héroes sus PC, PM y hechizos. Las **recompensas**, en cambio, solo si se cumplió el objetivo principal.
+- **Guardar**: puedes guardar la partida y seguirla otro día desde «Continuar una partida guardada». Las de campaña dicen «Campaña: …» y «Misión N: …».
+
+## Herodes
+<!-- para: herodes -->
+
+**Todavía no se puede jugar en la app.** Esto es lo acordado para cuando esté (documento *HERODES RULES*, 08/01/2026):
+
+- Héroes de HeroQuest (Bárbaro, Enano, Elfo y Mago) jugando las campañas de *Descent*, con su tablero, sus dados y su app.
+- **Turno**: los héroes juegan en el orden que queráis; cada uno se mueve (fijo, según su carta, o tirando 2 dados de 6) y hace **una acción**.
+- **Combate con dados de Descent**: tiras tus dados de ataque, el objetivo tira los de defensa y el daño es daño menos bloqueos. Si un arma no dice nada de los *surges* (el símbolo especial de los dados de Descent), cada surge es +1 de daño.
+- **Pruebas** (investigar, forzar, trepar…): 2 dados negros de prueba; o, si no encaja, 1 dado de 6: de 4 a 6 sale bien.
+- **Magia**: Mago 3 grupos (9 hechizos), Elfo 1 grupo (3); cada hechizo una vez por misión.
+- **Recuperar**: descansar un turno entero = +1 PM; poción de mente +2 PM; poción curativa +2 PC.
+- **Habilidades**: Bárbaro, *Furia de Guerra* (una vez por misión repite 1 dado de ataque); Enano, *Manos de Taller* (repite 1 dado de prueba con mecanismos y trampas); Elfo, *Disparo Preciso* (+1 de daño a distancia si no se movió); Mago, *Canalizar* (convierte 1 surge en +1 de daño).
+- Las reglas de la casa de DesHero (R1–R6) están pensadas para el tablero de HeroQuest. **Falta decidir** cuáles valen también en Herodes.
+
+## Manejar la app
+<!-- para: ambos -->
+
+- **Abajo, en la partida**: **Mover**, **Acción** y **Terminar turno**. Lo gratis está en **«…»**.
+- **Teclado**: **Intro** o **Espacio** = continuar; **Esc** = volver. Los botones con **«←»** te llevan atrás.
+- **Actualizar**: si la app avisa de una versión nueva, pulsa «Actualizar» y se recarga sola.
+- **Este cuaderno**: está en la pantalla de inicio. Arriba tienes el buscador y los botones **Todo · DesHero · Herodes**.
+
+## Lo que la app aún no hace
+<!-- para: ambos -->
+
+- Algunas reglas especiales de misiones se resuelven **en la mesa**: la app lo avisa con «En la mesa».
+- **Trabados en combate** (no poder escapar fácil de un monstruo pegado): está guardado como idea, **sin hacer**. La app sigue el reglamento.
+- **Duda abierta de R1**: si los monstruos que disparan o lanzan hechizos de Terror siguen la misma regla de muebles altos y bajos.
+- **Herodes** entero.
+
+## Para quien mantiene la app (personas e IAs)
+<!-- para: ambos -->
+
+Este fichero es la **fuente única** del cuaderno: `DESHERO KIT\09 APP\13_CUADERNO\CUADERNO_DE_JUEGO.md`. La app lo enseña tal cual.
+
+**Cuando cambie una regla** (del juego o de cómo se maneja la app):
+1. Apuntar la decisión en `09 APP\00_PLAN_Y_MAPA\DECISIONES_USUARIO.md` (y, si es regla de la casa, en `DESHERO KIT\03_reglas\reglas_de_la_casa.md` con su número R).
+2. **Cambiar este cuaderno** en la sección que toque, en lenguaje de jugador, y añadir una línea arriba en «Novedades» con la fecha y la versión.
+3. Cambiar la fecha y la versión de la línea `cuaderno:` del principio.
+4. Pasar la prueba `13_CUADERNO\tests\cuaderno.test.mjs`: falla si una regla de la casa R no sale aquí o si la versión no es la de la app.
+
+**Dónde está cada cosa** (detalle técnico):
+- Reglas de la casa, con fecha y palabras del usuario: `DESHERO KIT\03_reglas\reglas_de_la_casa.md`.
+- Reglamento de HeroQuest por temas: `DESHERO KIT\03_reglas\por_temas\`; texto íntegro en `reglamento_literal\`.
+- Las 520 reglas que ejecuta el motor: `09 APP\02_REGLAS\reglas_ejecutables.md` y `reglas.json`.
+- Decisiones del usuario (numeradas): `09 APP\00_PLAN_Y_MAPA\DECISIONES_USUARIO.md`.
+- Documentos de cada juego: `DESHERO RULES.pdf` y `HERODES RULES.pdf` (carpeta del proyecto).
+- Héroes, monstruos, equipo, hechizos, trampas y muebles: `DESHERO KIT\05_catalogos\catalogo_*.json`.
+- Índice general del proyecto para IAs: `MAPA_IAS.md`.

@@ -1447,6 +1447,39 @@ export function crearControlador(deps = {}) {
           }
         }
       }
+      // 16/12/2026 (Bixente): una recompensa de fin de misión que la clase del héroe no puede usar pasa al siguiente héroe del orden de turno
+      // que sí pueda (no hay mapa para medir quién está más cerca). Si nadie puede, se la queda.
+      if (cerrada && !esPractica && typeof personajes.claseAdmite === 'function') {
+        const catRep = catalogoDeApp() ?? est.datos?.catalogo ?? {};
+        const ordenTurno = (est.turno?.orden ?? []).map((id) => heroes.find((f) => f.id === id)?.personaje).filter(Boolean);
+        const ordenPj = [...personajesActuales].sort((x, y) => {
+          const ix = ordenTurno.indexOf(x.id); const iy = ordenTurno.indexOf(y.id);
+          return (ix < 0 ? Infinity : ix) - (iy < 0 ? Infinity : iy);
+        });
+        for (const [i, pj] of ordenPj.entries()) {
+          const rec = por_personaje[pj.id];
+          if (!rec || !Array.isArray(rec.objetos)) continue;
+          const hallados = rec.desglose?.objetos_hallados ?? [];
+          rec.objetos = rec.objetos.filter((ref, k) => {
+            if (k >= rec.objetos.length - hallados.length && hallados.length > 0) return true; // lo hallado ya lo repartió la partida
+            let admite = true;
+            try { admite = personajes.claseAdmite(pj, ref, catRep); } catch (_) { admite = true; }
+            if (admite) return true;
+            for (let paso = 1; paso < ordenPj.length; paso++) {
+              const otro = ordenPj[(i + paso) % ordenPj.length];
+              const recOtro = por_personaje[otro.id];
+              if (!recOtro || recOtro.notas === 'cayó en la misión') continue;
+              let puede = false;
+              try { puede = personajes.claseAdmite(otro, ref, catRep); } catch (_) { puede = false; }
+              if (!puede) continue;
+              recOtro.objetos = [...(recOtro.objetos ?? []), ref];
+              (recOtro.recibidos ??= []).push({ objeto: ref, de: pj.id, motivo: 'no_puede_usarlo' });
+              return false;
+            }
+            return true;
+          });
+        }
+      }
 
       fin = {
         resultado,
@@ -1879,6 +1912,41 @@ export function crearControlador(deps = {}) {
     return ent?.miniatura ?? null;
   }
 
+  function desgloseDeFigura(f, dados) {
+    const base = f?.base && typeof f.base === 'object' ? f.base : null;
+    if (!base || f.bando !== 'heroe') return null;
+    const cifra = (v) => (Number.isInteger(v) ? v : null);
+    const resultado = {};
+    const cerrar = (clave, vBase, partes, total) => {
+      if (vBase == null || total == null) return;
+      const suma = vBase + partes.reduce((t, p) => t + p.valor, 0);
+      if (total !== suma) partes.push({ texto: 'efectos de la partida', valor: total - suma });
+      resultado[clave] = { base: vBase, total, partes: partes.filter((p) => p.valor !== 0) };
+    };
+    const equipados = (f.equipo ?? []).filter((it) => typeof it === 'object' && it?.equipado === true).map((it) => it.ref ?? it.id);
+    // Ataque: manda el arma empuñada si no es la inicial (su cifra es el total, no se suma a la carta).
+    const bA = cifra(base.ataque_dados ?? base.ataque);
+    const partesA = [];
+    if (bA != null && f.arma) {
+      const ea = entrada(f.arma);
+      const c = cifra(ea?.ataque_dados) ?? cifra(ea?.bonus?.ataque_dados) ?? cifra(ea?.bonus?.dados_ataque);
+      const inicial = Array.isArray(ea?.equipo_inicial_de) && ea.equipo_inicial_de.includes(f.ref);
+      if (c != null && !inicial && c !== bA) partesA.push({ texto: nombre(f.arma), valor: c - bA });
+    }
+    cerrar('ataque', bA, partesA, dados.ataque);
+    const bD = cifra(base.defensa_dados ?? base.defensa);
+    const partesD = [];
+    for (const ref of equipados) {
+      if (ref === f.arma) continue;
+      const e = entrada(ref);
+      const c = cifra(e?.defensa_dados) ?? cifra(e?.bonus?.defensa_dados);
+      if (c) partesD.push({ texto: nombre(ref), valor: c });
+    }
+    cerrar('defensa', bD, partesD, dados.defensa);
+    cerrar('movimiento', cifra(base.movimiento_dados ?? base.movimiento), [], dados.movimiento);
+    return resultado;
+  }
+
   function hoja(figuraId) {
     if (!partidaActual?.estado) return null;
     const f = motor.figuraPorId(partidaActual.estado, figuraId);
@@ -1950,6 +2018,8 @@ export function crearControlador(deps = {}) {
         restante,
       };
     });
+    // 16/12/2026 (Bixente): la carta enseña de dónde sale cada cifra (carta + lo que lleva equipado + efectos de la partida).
+    const desglose = desgloseDeFigura(f, dados);
     return {
       id: f.id,
       nombre: nom,
@@ -1959,6 +2029,7 @@ export function crearControlador(deps = {}) {
       pm,
       pm_max,
       dados,
+      desglose,
       equipo,
       hechizos,
       habilidades,

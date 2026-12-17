@@ -656,3 +656,8 @@ button[data-zona="carta-compacta"]:focus-visible {
   color: var(--cc-pm);
   font-weight: bold;
 }
+
+/* 16/12/2026: desglose de la cifra (carta + equipo + efectos) bajo el número de la carta viva */
+[data-zona="carta-viva"] .carta-desglose { display: block; font-size: 0.68em; line-height: 1.2; opacity: 0.85; margin-top: 2px; }
+[data-zona="carta-viva"] .carta-casilla-sube .carta-numero { color: #7fe08a; }
+[data-zona="carta-viva"] .carta-casilla-baja .carta-numero { color: #ff8a80; }

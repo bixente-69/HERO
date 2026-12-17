@@ -302,6 +302,7 @@ export function dibujarZonaHoja(doc, {
       movimiento: esAliado ? (h.dados?.movimiento || fig?.movimiento_dados || 2) : (h.dados?.movimiento ?? 0),
       oro: esAliado ? null : h.oro,
       equipados: esAliado ? [] : equipados,
+      desglose: esAliado ? null : (h.desglose ?? null),
     };
 
     const cartaCompacta = opciones.dibujarCartaCompacta(doc, datosCarta, {

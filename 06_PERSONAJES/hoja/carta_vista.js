@@ -16,6 +16,13 @@ function calcularIniciales(nombre = '') {
   return (palabras[0].charAt(0) + palabras[1].charAt(0)).toUpperCase();
 }
 
+// «carta 1 · +2 Espada de Rey · −1 efectos de la partida» (vacío si la cifra es la de la carta sin nada que explicar).
+export function textoDesglose(d) {
+  if (!d || !Array.isArray(d.partes) || d.partes.length === 0) return '';
+  const signo = (v) => (v > 0 ? `+${v}` : `−${Math.abs(v)}`);
+  return [`carta ${d.base}`, ...d.partes.map((p) => `${signo(p.valor)} ${p.texto}`)].join(' · ');
+}
+
 function calcularPorcentajeBarra(actual, maximo) {
   const act = Number(actual) || 0;
   const max = Number(maximo) || 0;
@@ -187,6 +194,18 @@ export function dibujarCarta(doc, datos = {}, opciones = {}) {
     val.textContent = String(campo.valor);
 
     casilla.append(eti, val);
+    // 16/12/2026 (Bixente): la carta es «viva»: si lo que lleva cambia una cifra, se ve de dónde sale (carta + objetos + efectos).
+    const texto = textoDesglose(datos.desglose?.[campo.clave]);
+    if (texto) {
+      const d = datos.desglose[campo.clave];
+      casilla.classList?.add?.(d.total > d.base ? 'carta-casilla-sube' : (d.total < d.base ? 'carta-casilla-baja' : 'carta-casilla-igual'));
+      const det = doc.createElement('span');
+      det.className = 'carta-desglose';
+      det.setAttribute('data-carta-desglose', campo.clave);
+      det.textContent = texto;
+      casilla.setAttribute('title', texto);
+      casilla.append(det);
+    }
     fila1.append(casilla);
   }
 

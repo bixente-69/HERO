@@ -185,7 +185,8 @@
     "movimiento": {"type": "object", "properties": {"total": {"anyOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]}, "restante": {"type": "integer", "minimum": 0}, "casillas_gastadas": {"type": "integer", "minimum": 0}, "estado": {"enum": ["sin_empezar", "en_curso", "terminado"]}}, "additionalProperties": false},
     "accion_usada": {"type": "boolean"},
     "accion": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
-    "declaraciones": {"type": "array", "items": {"type": "object", "required": ["tipo"], "properties": {"tipo": {"enum": ["desactivacion", "busqueda_tesoro", "busqueda_trampas", "busqueda_puertas_secretas"]}, "objetivo": {"$ref": "comun.schema.json#/$defs/ref_elemento"}}, "additionalProperties": false}}
+    "declaraciones": {"type": "array", "items": {"type": "object", "required": ["tipo"], "properties": {"tipo": {"enum": ["desactivacion", "busqueda_tesoro", "busqueda_trampas", "busqueda_puertas_secretas"]}, "objetivo": {"$ref": "comun.schema.json#/$defs/ref_elemento"}}, "additionalProperties": false}},
+    "hechizos_turno": {"type": "object", "required": ["actor", "ronda", "lista"], "properties": {"actor": {"$ref": "comun.schema.json#/$defs/id_local"}, "ronda": {"type": "integer", "minimum": 0}, "lista": {"type": "array", "items": {"type": "string", "minLength": 1}}}, "additionalProperties": false}
    },
    "additionalProperties": false
   },

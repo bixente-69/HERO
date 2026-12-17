@@ -341,6 +341,7 @@ function contextoPendiente(contexto) {
     golpes: contexto.golpes ?? 0,
   };
   if (contexto.continuar !== undefined) copia.continuar = clonar(contexto.continuar);
+  if (Array.isArray(contexto.pendientes) && contexto.pendientes.length > 0) copia.pendientes = clonar(contexto.pendientes);
   return copia;
 }
 
@@ -359,6 +360,11 @@ function resolverAtaque(ctx, contexto, dados) {
       escudos: 0,
       dano: 0,
     });
+    // Ráfaga Arcana (16/12/2026): sin calaveras no hay nada que defender para ninguno de los enemigos atravesados.
+    for (const otro of contexto.pendientes ?? []) {
+      ctx.emitir({ tipo: 'ataque_resuelto', actor: atacante.id, objetivo: otro.id, golpes: 0, escudos: 0, dano: 0 });
+    }
+    contexto.pendientes = [];
     finalizarAtaque(ctx, contexto);
     return { suspendido: false };
   }
@@ -391,8 +397,35 @@ function resolverDefensa(ctx, contexto, dados) {
     dano,
   });
   aplicarDanoDeAtaque(ctx, objetivo, atacante, dano, contexto.arma);
+  const siguiente = siguienteDefensor(ctx, contexto);
+  if (siguiente) return siguiente;
   finalizarAtaque(ctx, contexto);
   return { suspendido: false };
+}
+
+// Ráfaga Arcana (decisión de Bixente, 16/12/2026): un mismo ataque alcanza a varios enemigos en línea; cada uno tira su
+// defensa contra las mismas calaveras. `contexto.pendientes` = [{ id, dadosDefensa }] de los que faltan por defender.
+function siguienteDefensor(ctx, contexto) {
+  if (!Array.isArray(contexto.pendientes) || contexto.pendientes.length === 0) return null;
+  // Si el golpe anterior abrió otra pregunta (p. ej. una reacción a la muerte), la cadena se corta: no se pueden pedir dos tiradas a la vez.
+  if (ctx.estado.pendiente != null) { contexto.pendientes = []; return null; }
+  while (contexto.pendientes.length > 0) {
+    const { id, dadosDefensa } = contexto.pendientes.shift();
+    const otro = figuraPorId(ctx.estado, id);
+    if (!otro || otro.vivo === false || (otro.pc ?? 1) <= 0) continue;
+    contexto.objetivo = otro.id;
+    contexto.dadosDefensa = dadosDefensa;
+    if (dadosDefensa === 0) return resolverDefensa(ctx, contexto, []);
+    const tirada = tirarOPedir(ctx, {
+      actor: otro.id,
+      para: 'defensa',
+      dados: { combate: dadosDefensa },
+      contexto: contextoPendiente(contexto),
+    });
+    if (tirada == null) return { suspendido: true };
+    return resolverDefensa(ctx, contexto, tirada.dados);
+  }
+  return null;
 }
 
 export function iniciarAtaque(ctx, atacante, objetivo, opciones = {}) {
@@ -407,6 +440,7 @@ export function iniciarAtaque(ctx, atacante, objetivo, opciones = {}) {
     golpes: 0,
   };
   if (opciones.continuar !== undefined) contexto.continuar = clonar(opciones.continuar);
+  if (Array.isArray(opciones.pendientes) && opciones.pendientes.length > 0) contexto.pendientes = clonar(opciones.pendientes);
 
   const declarado = {
     tipo: 'ataque_declarado',

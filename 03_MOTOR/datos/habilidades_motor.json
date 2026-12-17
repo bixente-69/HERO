@@ -59,18 +59,24 @@
    "clase": "habilidad",
    "coste_pm": 2,
    "fiabilidad": "estructurado",
-   "gasta_accion": false,
+   "gasta_accion": true,
    "heroe": "vaerix",
    "id": "rafaga_arcana",
    "nombre": "Ráfaga Arcana",
    "momento": "turno_propio",
+   "objetivos": {
+    "tipo": "enemigo",
+    "alcance": "disparo"
+   },
    "efectos": [
     {
-     "afecta": "primero",
-     "alcance": 3,
-     "tipo": "ataque_en_linea"
+     "tipo": "ataque_en_linea",
+     "modo": "rayo",
+     "afecta": "todos",
+     "dados": 2
     }
-   ]
+   ],
+   "nota": "Decisión de Bixente (16/12/2026): rayo del Catalizador arcano. 2 PM y la acción; objetivo con las reglas de un disparo; sigue más allá del objetivo hasta pared, roca, puerta cerrada, mueble alto u otro héroe; todos los enemigos atravesados tiran defensa contra la misma tirada."
   },
   {
    "clase": "habilidad",
@@ -178,10 +184,12 @@
    "clase": "objeto",
    "id": "catalizador_arcano",
    "nombre": "Catalizador arcano",
-   "alcance": "distancia",
+   "alcance": "cuerpo_a_cuerpo",
+   "ataque_dados": 2,
+   "ataca_en_diagonal": true,
    "efectos": [
     {
-     "tipo": "distancia"
+     "tipo": "diagonal"
     }
    ]
   }

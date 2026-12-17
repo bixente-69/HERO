@@ -1,5 +1,5 @@
 import { esEntero } from '../logica/util.js';
-import { efectosEquipo, recalcular } from './recalcular.js';
+import { cifraDeArma, efectosEquipo, recalcular } from './recalcular.js';
 
 /**
  * Calcula el desglose detallado de cada característica visible (§11).
@@ -48,18 +48,16 @@ export function desglose(personaje, catalogo) {
         let mejorArmaContada = false;
         for (const { ref, entrada } of objetos) {
           let aportacion = 0;
-          if (!mejorArmaContada && ref === mejorArma && entrada.categoria === 'arma' && esEntero(entrada.ataque_dados)) {
-            const aumento = entrada.ataque_dados - vBase;
+          if (!mejorArmaContada && ref === mejorArma && cifraDeArma(entrada) !== null) {
+            const aumento = cifraDeArma(entrada) - vBase;
             if (aumento > 0) aportacion += aumento;
             mejorArmaContada = true;
           }
-          const bruto = Math.max(vBase, ...objetos.filter((o) => o.entrada.categoria === 'arma' && esEntero(o.entrada.ataque_dados)).map((o) => o.entrada.ataque_dados));
+          const bruto = Math.max(vBase, ...objetos.map((o) => cifraDeArma(o.entrada)).filter((v) => v !== null));
           if (esEntero(entrada.penalizacion_ataque_dados) && bruto >= 2) {
             aportacion -= entrada.penalizacion_ataque_dados;
           }
-          if (!esEntero(entrada.ataque_dados) && esEntero(entrada.bonus?.ataque_dados)) {
-            aportacion += entrada.bonus.ataque_dados;
-          }
+          // (los artefactos-arma ya se cuentan arriba como arma: su cifra es el total, no un extra)
           if (aportacion !== 0) {
             partes.push({ texto: entrada.nombre ?? ref, valor: aportacion });
           }

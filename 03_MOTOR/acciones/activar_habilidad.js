@@ -12,6 +12,7 @@ import {
   puedeActivar,
   ejecutarAtaqueEnLinea,
   ejecutarAtaqueAdicional,
+  puedeApuntarRayo,
 } from '../nucleo/habilidades.js';
 
 export const tipo = 'activar_habilidad';
@@ -36,6 +37,7 @@ export function aplicar(ctx, accion) {
 
   const entrada = puede.entrada;
   let targetFigura = null;
+  if (entrada.objetivos?.tipo === 'enemigo' && !accion.objetivo) ctx.rechazar('objetivo_invalido');
 
   if (accion.objetivo) {
     targetFigura = figuraPorId(ctx.estado, accion.objetivo);
@@ -47,6 +49,12 @@ export function aplicar(ctx, accion) {
       if (targetFigura.bando !== 'heroe' && targetFigura.bando !== 'aliado') {
         ctx.rechazar('objetivo_invalido');
       }
+    }
+
+    // Ráfaga Arcana (16/12/2026): se apunta a un enemigo con las reglas de un disparo.
+    if (entrada.objetivos?.tipo === 'enemigo' && entrada.objetivos?.alcance === 'disparo') {
+      const apunta = puedeApuntarRayo(ctx.estado, figura, targetFigura);
+      if (!apunta.ok) ctx.rechazar(apunta.motivo);
     }
 
     if (entrada.objetivos?.alcance === 'linea_de_vision') {
@@ -166,6 +174,13 @@ export function objetivos(estado, accion) {
   if (!figura || !accion?.habilidad) return [];
   const entrada = obtenerHabilidad(estado?.datos?.catalogo, accion.habilidad);
   if (!entrada) return [];
+
+  if (entrada.objetivos?.tipo === 'enemigo' && entrada.objetivos?.alcance === 'disparo') {
+    return (estado.figuras ?? [])
+      .filter((f) => f && f.bando === 'monstruo' && f.vivo !== false && f.pos && puedeApuntarRayo(estado, figura, f).ok)
+      .map((f) => f.id)
+      .sort();
+  }
 
   if (entrada.objetivos?.tipo === 'heroe') {
     return (estado.figuras ?? [])

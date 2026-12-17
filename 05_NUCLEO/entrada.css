@@ -728,3 +728,14 @@ button[data-accion="volver"]:focus-visible,
   outline: 3px solid var(--e-boton, #991b1b);
   outline-offset: 2px;
 }
+
+/* Cuaderno de juego (13_CUADERNO) en el primer menú: una franja ancha encima de los juegos y un enlace en cada juego. */
+.tarjeta-cuaderno { display: flex; align-items: center; gap: 14px; margin: 4px 0 16px; padding: 12px 16px; min-height: 56px;
+  border: 2px solid var(--e-boton); border-radius: 12px; background: var(--e-tarjeta); color: var(--e-texto);
+  text-decoration: none; cursor: pointer; }
+.tarjeta-cuaderno:hover, .tarjeta-cuaderno:focus-visible { background: var(--e-cinta); }
+.tarjeta-cuaderno-icono { width: 48px; height: 48px; flex: none; }
+.tarjeta-cuaderno-textos { display: flex; flex-direction: column; gap: 2px; }
+.tarjeta-cuaderno-textos strong { font-size: 1.15rem; }
+.tarjeta-cuaderno-textos span { color: var(--e-suave); }
+.enlace-cuaderno-juego { display: inline-block; margin-top: 10px; min-height: 44px; line-height: 44px; cursor: pointer; }

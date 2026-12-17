@@ -3,7 +3,7 @@
  "version": 1,
  "app": {
   "nombre": "HERO",
-  "version": "0.32.1"
+  "version": "0.33.0"
  },
  "contratos": [
   {
@@ -85,6 +85,11 @@
    "id": "catalogos",
    "version": 1,
    "descripcion": "Catálogos VIVOS (A10b): catalogoExtracto() -> {catalogo:{id:entrada}} con el kit y lo que el usuario edita; mismo objeto siempre y refrescar() lo actualiza en sitio"
+  },
+  {
+   "id": "cuaderno",
+   "version": 1,
+   "descripcion": "Cuaderno de juego (13_CUADERNO): iniciar(api), area=cuaderno, montar(raiz, ctx); fuente única CUADERNO_DE_JUEGO.md"
   }
  ],
  "modulos": [
@@ -255,6 +260,21 @@
     }
    ],
    "descripcion": "Generar una misión suelta desde la app (A9a): sorpréndeme y misión a mi gusto, vista previa y guardado."
+  },
+  {
+   "id": "cuaderno",
+   "ruta": "13_CUADERNO",
+   "version": "0.1.0",
+   "punto_entrada": "index.js",
+   "ayudas": "datos/ayudas.json",
+   "depende_de": [],
+   "cumple": [
+    {
+     "contrato": "cuaderno",
+     "version": 1
+    }
+   ],
+   "descripcion": "Cuaderno de juego: cómo se juega y qué reglas valen ahora (fuente única CUADERNO_DE_JUEGO.md). Se abre desde el paso 1 (DesHero y Herodes) y el paso 2 de DesHero."
   }
  ]
 }

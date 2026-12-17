@@ -1,3 +1,4 @@
+import { dadosContraObjetivo } from '../nucleo/equipo_pasivo.js';
 import {
   comprobarBando,
   esActorEspecial,
@@ -199,9 +200,13 @@ export function aplicar(ctx, accion) {
     }
   }
 
-  const dadosAtaque = origen === 'ataque_rapido' && typeof adicionalActivo?.dados === 'number'
+  const dadosAtaqueBase = origen === 'ataque_rapido' && typeof adicionalActivo?.dados === 'number'
     ? adicionalActivo.dados
     : dadosAtaquePorModalidad(ctx, atacante, alcance.modalidad);
+  // 16/12/2026: armas con más dados contra un tipo de enemigo (Filo del Espíritu 4 contra muertos vivientes, Lanza de dragón 4 contra
+  // dragones, Cuchillo Élfico +1 contra orcos, goblins y abominaciones…).
+  const dadosAtaque = dadosAtaqueBase == null ? dadosAtaqueBase
+    : dadosContraObjetivo(ctx.estado, atacante.arma ?? accion.arma ?? null, objetivo, dadosAtaqueBase);
   if (dadosAtaque == null || dadosAtaque <= 0) {
     ctx.rechazar('no_permitido_a_figura', 'sin cifra de ataque');
   }

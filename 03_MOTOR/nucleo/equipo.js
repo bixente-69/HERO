@@ -21,6 +21,9 @@ function valorAtaqueEntrada(entrada) {
   if (typeof entrada.ataque_dados === 'number') return entrada.ataque_dados;
   if (typeof entrada.stats?.ataque === 'number') return entrada.stats.ataque;
   if (typeof entrada.cifras?.ataque_dados === 'number') return entrada.cifras.ataque_dados;
+  // 16/12/2026: los artefactos escriben su cifra en `bonus` (Espada de Rey: bonus.ataque_dados 3), igual que lee la hoja de personaje.
+  if (typeof entrada.bonus?.ataque_dados === 'number') return entrada.bonus.ataque_dados;
+  if (typeof entrada.bonus?.dados_ataque === 'number') return entrada.bonus.dados_ataque;
   return 0;
 }
 
@@ -30,6 +33,8 @@ function valorDefensaEntrada(entrada) {
   if (typeof entrada.bonus === 'number') return entrada.bonus;
   if (typeof entrada.defensa_extra === 'number') return entrada.defensa_extra;
   if (typeof entrada.stats?.defensa === 'number') return entrada.stats.defensa;
+  // 16/12/2026: artefactos con `bonus.defensa_dados` (Armadura de Borin +2, Capa de Archimago +1…): en partida no sumaban nada.
+  if (typeof entrada.bonus?.defensa_dados === 'number') return entrada.bonus.defensa_dados;
   return 0;
 }
 

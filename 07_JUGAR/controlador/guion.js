@@ -139,6 +139,8 @@ export function construirGuion(eventos, lector) {
           defensor: combatiente(ev.a, pcA, pcA),
           objeto: ev.objeto ?? null,
           nombre_objeto: ev.objeto ? (lector.nombre?.(ev.objeto) ?? null) : null,
+          // 16/12/2026: reparto automático de lo que un héroe no puede usar → «X no puede usar…, se lo da a Y, el más cercano».
+          ...(ev.nota === 'no_puede_usarlo' ? { motivo: 'no_puede_usarlo' } : {}),
         });
         break;
       }
