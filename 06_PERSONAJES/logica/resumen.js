@@ -4,7 +4,7 @@ import { validarPersonaje } from './validacion.js';
 import { objetoLlevable } from '../calculo/catalogo.js';
 import { desglose } from '../calculo/desglose.js';
 
-// 16/12/2026 (Bixente): para la carta, de dónde sale cada cifra (carta + equipo equipado).
+// 16/12/2026: para la carta, de dónde sale cada cifra (carta + equipo equipado).
 function desgloseCarta(personaje, catalogo) {
   let completo = null;
   try { completo = desglose(personaje, catalogo); } catch (_) { return null; }

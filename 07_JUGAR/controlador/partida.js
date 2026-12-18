@@ -893,7 +893,7 @@ export function crearControlador(deps = {}) {
         if (almacen) await almacen.guardar('partidas', partidaActual.id, structuredClone(partidaActual));
       }
     } catch (_) { /* sin misión a mano, la partida sigue como estaba */ }
-    // 16/12/2026 (R3, regla de la casa de Bixente): una puerta secreta hallada queda abierta. Las partidas guardadas antes
+    // 16/12/2026 (R3, regla de la casa): una puerta secreta hallada queda abierta. Las partidas guardadas antes
     // con secretas halladas y aún cerradas se abren aquí y la partida se «rebasa» (como el arreglo de Melar de arriba).
     try {
       const r = motor.abrirSecretasHalladas?.(partidaActual.estado);
@@ -1459,7 +1459,7 @@ export function crearControlador(deps = {}) {
           }
         }
       }
-      // 16/12/2026 (Bixente): una recompensa de fin de misión que la clase del héroe no puede usar pasa al siguiente héroe del orden de turno
+      // 16/12/2026: una recompensa de fin de misión que la clase del héroe no puede usar pasa al siguiente héroe del orden de turno
       // que sí pueda (no hay mapa para medir quién está más cerca). Si nadie puede, se la queda.
       if (cerrada && !esPractica && typeof personajes.claseAdmite === 'function') {
         const catRep = catalogoDeApp() ?? est.datos?.catalogo ?? {};
@@ -2030,7 +2030,7 @@ export function crearControlador(deps = {}) {
         restante,
       };
     });
-    // 16/12/2026 (Bixente): la carta enseña de dónde sale cada cifra (carta + lo que lleva equipado + efectos de la partida).
+    // 16/12/2026: la carta enseña de dónde sale cada cifra (carta + lo que lleva equipado + efectos de la partida).
     const desglose = desgloseDeFigura(f, dados);
     return {
       id: f.id,
@@ -2507,6 +2507,18 @@ export function motivoNoAlcanzable(estado, posDestino, actorId, deps = {}) {
   if (vision === 'por_descubrir') {
     const msg = 'No puedes ir ahí.';
     return { tipo: 'por_descubrir', mensaje: msg, texto: msg, toString() { return this.mensaje; } };
+  }
+
+  // 18/12/2026 (R9, M10): un solo umbral por turno. Si ya saltó y pulsa detrás de otra puerta-umbral, se le dice por qué no.
+  if (est.turno?.actor === act && est.turno?.movimiento?.umbral_cruzado === true && typeof m.umbralesDe === 'function') {
+    const yo = (est.figuras ?? []).find((f) => f?.id === act);
+    const umbrales = m.umbralesDe(est);
+    const delante = [...umbrales.keys()].map((k) => k.split('|')).find(([a, b]) => b === posDestino && (a === yo?.pos
+      || (typeof m.casillasAlcanzables === 'function' && (m.casillasAlcanzables(est, act)?.casillas ?? []).some((c) => c?.pos === a))));
+    if (delante) {
+      const msg = 'Ya has saltado por un umbral este turno: solo se puede uno por turno.';
+      return { tipo: 'umbral_ya_cruzado', mensaje: msg, texto: msg, toString() { return this.mensaje; } };
+    }
   }
 
   // 2. Casilla ocupada por OTRA figura (descubierta)

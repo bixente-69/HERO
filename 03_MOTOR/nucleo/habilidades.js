@@ -262,7 +262,7 @@ export function puedeApuntarRayo(estado, figura, objetivo) {
 function mcd(a, b) { return b === 0 ? Math.abs(a) : mcd(b, a % b); }
 
 /**
- * Ráfaga Arcana (decisión de Bixente, 16/12/2026): rayo desde el lanzador hacia el objetivo elegido que sigue en línea recta
+ * Ráfaga Arcana (decisión del 16/12/2026): rayo desde el lanzador hacia el objetivo elegido que sigue en línea recta
  * más allá de él hasta chocar con pared, roca (casilla bloqueada), puerta cerrada, mueble alto u otro héroe/aliado, o el borde.
  * Devuelve las casillas recorridas y los enemigos atravesados por orden.
  */

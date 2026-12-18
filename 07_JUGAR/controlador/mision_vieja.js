@@ -42,7 +42,7 @@ function seRoboAlgunaCarta(registro) {
 
 /**
  * Completa en `estado` los sucesos y el mazo de tesoro que le falten. Devuelve la lista de lo que cambió
- * (['sucesos', 'mazo']), vacía si nada.
+ * (['sucesos', 'umbrales', 'mazo']), vacía si nada.
  */
 export function completarMisionVieja(estado, paqueteActual, registro = []) {
   const cambios = [];
@@ -55,6 +55,20 @@ export function completarMisionVieja(estado, paqueteActual, registro = []) {
     estado.mision.momentos = copia;
     estado.mision.momentos_hechos = copia.filter((m) => sucesoYaPasado(m, estado)).map((m) => m.id);
     cambios.push('sucesos');
+  }
+
+  // 18/12/2026 (R9, M10 «El Castillo Misterioso»): las partidas empezadas con los umbrales viejos (trasladaban al abrir la puerta
+  // y la cerraban) pasan a la regla de ahora: se salta al cruzar y se sigue moviendo. Se cambian solo esos sucesos, por su id.
+  if (Array.isArray(estado.mision?.momentos) && Array.isArray(momentos)) {
+    let n = 0;
+    estado.mision.momentos = estado.mision.momentos.map((viejo) => {
+      const nuevo = momentos.find((m) => m?.id === viejo?.id);
+      if (!nuevo || nuevo.cuando?.al_cruzar !== true || viejo.cuando?.al_cruzar === true) return viejo;
+      n += 1;
+      return structuredClone(nuevo);
+    });
+    // Las puertas que la regla vieja cerró se quedan cerradas: abrirlas es gratis y ya no traslada.
+    if (n > 0) cambios.push('umbrales');
   }
 
   const mazo = estado.mazos?.tesoro;

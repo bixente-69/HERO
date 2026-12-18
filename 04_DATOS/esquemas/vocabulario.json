@@ -259,7 +259,8 @@
                 "movimiento_realizado",
                 "movimiento_detenido",
                 "trampa_eliminada",
-                "trampa_esquivada"
+                "trampa_esquivada",
+                "puerta_cruzada"
             ],
             "alias_a1": [
                 "mover",
@@ -1746,6 +1747,14 @@
             "campos": {
                 "casilla!": "coordenada",
                 "trampa": "id_local"
+            }
+        },
+        "puerta_cruzada": {
+            "descripcion": "Una figura cruza una puerta-umbral (M10): el momento de la misión la traslada.",
+            "campos": {
+                "actor!": "id_local",
+                "puerta!": "id_local",
+                "en!": "coordenada"
             }
         },
         "traslado_por_tirada": {

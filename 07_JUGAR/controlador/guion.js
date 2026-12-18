@@ -16,6 +16,22 @@ const esFronteraDeHechizo = (e) => FRONTERA_HECHIZO.has(e.tipo) || String(e.tipo
 const esFronteraPruebaTrampa = (e) => e.tipo === 'movimiento_realizado' || e.tipo === 'ataque_declarado' || e.tipo === 'hechizo_lanzado' || e.tipo === 'monstruo_activado' || e.tipo === 'fase_cambiada' || String(e.tipo).startsWith('turno_');
 const esCambioPc = (e) => CAMBIO_PC.has(e.tipo);
 
+function datosRafaga(EV, i, actor) {
+  const anterior = (desde) => {
+    let k = desde;
+    while (k >= 0 && EV[k].tipo === 'penalizacion_aplicada') k -= 1;
+    return k;
+  };
+  let k = anterior(i - 1);
+  if (k < 0 || EV[k].tipo !== 'proyectil_trazado' || EV[k].actor !== actor) return null;
+  k = anterior(k - 1);
+  if (k < 0 || EV[k].tipo !== 'habilidad_activada' || EV[k].actor !== actor || EV[k].habilidad !== 'rafaga_arcana') return null;
+  k = anterior(k - 1);
+  const pm = EV[k];
+  if (k < 0 || pm.tipo !== 'pm_cambiados' || pm.figura !== actor || pm.motivo !== 'habilidad') return null;
+  return Number.isFinite(pm.pm_antes) && Number.isFinite(pm.pm_despues) && pm.pm_antes > pm.pm_despues ? pm : null;
+}
+
 /**
  * @param {Array<object>} eventos eventos del motor, en orden (el buffer de una o más acciones)
  * @param {{figura:(id:string)=>object|null, nombreHechizo?:(id:string)=>string}} lector lectura del estado FINAL
@@ -350,6 +366,7 @@ export function construirGuion(eventos, lector) {
       case 'ataque_declarado': {
         if (!enActivacion) grupo += 1;
         atacaronEnActivacion.add(ev.actor);
+        const normales = [];
         let j = -1;
         for (let k = i + 1; k < n; k++) {
           if (EV[k].tipo === 'ataque_resuelto' && EV[k].actor === ev.actor && EV[k].objetivo === ev.objetivo) { j = k; break; }
@@ -379,7 +396,7 @@ export function construirGuion(eventos, lector) {
 
         const pcAtacante = pcEn(ev.actor, i);
         const pcDefensorAntes = pcEn(ev.objetivo, i);
-        poner(i, 1, {
+        normales.push([1, {
           tipo: 'ataque',
           atacante: combatiente(ev.actor, pcAtacante, pcAtacante),
           defensor: combatiente(ev.objetivo, pcDefensorAntes, pcDefensorAntes),
@@ -390,13 +407,13 @@ export function construirGuion(eventos, lector) {
           golpes: resuelto.golpes,
           origen_dados: tirAtaque?.origen ?? 'app',
           penalizaciones: penalizaciones.map((p) => ({ ...p })),
-        });
+        }]);
 
         if (resuelto.golpes > 0) {
           const defensorFigura = lector.figura(ev.objetivo);
           const antes = dano ? dano.pc_antes : pcEn(ev.objetivo, j);
           const despues = dano ? dano.pc_despues : antes;
-          poner(i, 2, {
+          normales.push([2, {
             tipo: 'defensa',
             atacante: combatiente(ev.actor, pcAtacante, pcAtacante),
             defensor: combatiente(ev.objetivo, antes, despues),
@@ -411,7 +428,7 @@ export function construirGuion(eventos, lector) {
             origen_dados: tirDefensa?.origen ?? 'app',
             muere: cola.some((e) => e.tipo === 'figura_muerta' && e.figura === ev.objetivo),
             a_cero: cola.some((e) => e.tipo === 'heroe_a_cero' && e.figura === ev.objetivo),
-          });
+          }]);
         }
         // 18/12/2026 (R7, Ráfaga Arcana): el rayo hace UNA tirada de ataque y cada enemigo de la línea tira su defensa. El motor
         // resuelve a los demás atravesados sin otro «ataque_declarado»; se enseña una defensa más por cada uno, en la misma escena.
@@ -436,7 +453,7 @@ export function construirGuion(eventos, lector) {
           const fOtra = lector.figura(e.objetivo);
           const antesOtro = danoOtro ? danoOtro.pc_antes : pcEn(e.objetivo, k);
           const dadosOtra = Array.isArray(tirOtra?.dados) ? tirOtra.dados.map((d) => ({ ...d })) : [];
-          poner(i, orden, {
+          normales.push([orden, {
             tipo: 'defensa',
             atacante: combatiente(ev.actor, pcAtacante, pcAtacante),
             defensor: combatiente(e.objetivo, antesOtro, danoOtro ? danoOtro.pc_despues : antesOtro),
@@ -451,8 +468,49 @@ export function construirGuion(eventos, lector) {
             origen_dados: tirOtra?.origen ?? 'app',
             muere: colaOtra.some((x) => x.tipo === 'figura_muerta' && x.figura === e.objetivo),
             a_cero: colaOtra.some((x) => x.tipo === 'heroe_a_cero' && x.figura === e.objetivo),
-          });
+          }]);
           orden += 1;
+        }
+        // 18/12/2026 (escena de la Ráfaga): reúne el ataque y todas las defensas cuando los datos están completos.
+        const pmRafaga = datosRafaga(EV, i, ev.actor);
+        const ataque = normales[0][1];
+        const defensas = normales.slice(1).map(([, paso]) => paso);
+        const rafagaValida = pmRafaga && ataque.dados.length > 0 && defensas.every((paso) =>
+          (paso.dados.length > 0 || paso.defensor.defensa_dados === 0) &&
+          paso.defensor.pc_antes != null && paso.defensor.pc_despues != null
+        );
+        if (rafagaValida) {
+          poner(i, 1, {
+            tipo: 'rafaga',
+            habilidad: 'rafaga_arcana',
+            grafico: 'escena.rafaga_arcana',
+            atacante: {
+              ...combatiente(ev.actor, pcAtacante, pcAtacante),
+              pm_antes: pmRafaga.pm_antes,
+              pm_despues: pmRafaga.pm_despues,
+              pm_max: lector.figura(ev.actor)?.pm_max ?? null,
+            },
+            arma: ataque.arma,
+            modalidad: ataque.modalidad,
+            dados_n: ataque.dados_n,
+            dados: ataque.dados,
+            golpes: ataque.golpes,
+            origen_dados: ataque.origen_dados,
+            penalizaciones: ataque.penalizaciones,
+            enemigos: defensas.map((paso) => ({
+              figura: paso.defensor,
+              dados_n: paso.dados_n,
+              dados: paso.dados,
+              escudos: paso.escudos,
+              escudos_tipo: paso.escudos_tipo,
+              dano: paso.dano,
+              origen_dados: paso.origen_dados,
+              muere: paso.muere,
+              a_cero: paso.a_cero,
+            })),
+          });
+        } else {
+          for (const [o, p] of normales) poner(i, o, p);
         }
         break;
       }

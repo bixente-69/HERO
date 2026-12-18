@@ -61,6 +61,7 @@
     "ataque_resuelto",
     "dano_infligido",
     "bloque_caido",
+    "puerta_cruzada",
     "traslado_por_tirada",
     "dano_anulado",
     "pc_recuperados",
@@ -888,6 +889,21 @@
    },
    "then": {
     "$ref": "#/$defs/bloque_caido"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "puerta_cruzada"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/puerta_cruzada"
    }
   },
   {
@@ -3516,6 +3532,33 @@
     },
     "trampa": {
      "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "puerta_cruzada": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor",
+    "puerta",
+    "en"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "puerta_cruzada"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "puerta": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "en": {
+     "$ref": "comun.schema.json#/$defs/coordenada"
     },
     "nota": {
      "type": "string"

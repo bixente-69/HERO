@@ -25,7 +25,9 @@ function puertaPorDescriptor(estado, descriptor) {
 function eventoPuertaCoincide(estado, cuando, eventos) {
   const descriptores = cuando.cualquiera_de ?? (cuando.puerta ? [cuando.puerta] : []);
   const ids = new Set(descriptores.map((d) => puertaPorDescriptor(estado, d)?.id).filter(Boolean));
-  return eventos.some((e) => e.tipo === 'puerta_abierta' && ids.has(e.puerta));
+  // 18/12/2026 (M10): con «al_cruzar» el momento salta al cruzar la puerta (evento de mover), no al abrirla.
+  const tipo = cuando.al_cruzar === true ? 'puerta_cruzada' : 'puerta_abierta';
+  return eventos.some((e) => e.tipo === tipo && ids.has(e.puerta));
 }
 
 function heroesDentro(estado, momento) {
@@ -268,6 +270,8 @@ function volverATirar(ctx, ocupante, azar, origen, dados) {
     if (!destino || destino === origen) continue;
     const hasta = moverALibreCercana(ctx, ocupante, destino);
     if (hasta) ctx.emitir({ tipo: 'traslado_por_tirada', figura: ocupante.id, dados: tirada, total, hasta });
+    // 18/12/2026: como quien salta, el que sale despedido mira desde donde cae (si no, la sala seguía a oscuras hasta su turno).
+    if (hasta && (ocupante.bando === 'heroe' || ocupante.bando === 'aliado') && ctx.estado.datos?.geometria) mirarDesde(ctx, ocupante.id, hasta);
     return;
   }
   moverALibreCercana(ctx, ocupante, origen);
@@ -457,7 +461,8 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
     const desde = f.pos; f.pos = destino;
     // C1: solo se corta el movimiento si el turno sigue siendo de quien viaja. Si una trampa de la casilla (trampillas) ya le ha
     // pasado el turno al siguiente héroe, no hay que dejarle a ese el movimiento terminado (se quedaba sin poder tirar).
-    if (ctx.estado.turno.actor === f.id) { ctx.estado.turno.movimiento.estado = 'terminado'; ctx.estado.turno.movimiento.restante = 0; }
+    // 18/12/2026 (M10, regla de la casa): con «sigue_movimiento» el que salta conserva lo que le quedaba por mover.
+    if (ctx.estado.turno.actor === f.id && efecto.sigue_movimiento !== true) { ctx.estado.turno.movimiento.estado = 'terminado'; ctx.estado.turno.movimiento.restante = 0; }
     for (const otro of ctx.estado.mision?.momentos ?? []) if (otro.cuando?.tipo === 'llegar') recordarDentro(ctx.estado, otro);
     ctx.emitir({ tipo: 'figura_reubicada', figura: f.id, desde, hasta: destino, motivo: 'otro' });
     // 18/12/2026 (M10, Brynn atascado): quien llega mira desde la casilla de llegada, como al entrar andando. Si no, la sala

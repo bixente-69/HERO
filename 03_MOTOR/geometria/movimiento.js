@@ -17,6 +17,7 @@ import {
 } from './geometria.js';
 import { puedeAtravesar } from '../nucleo/estados.js';
 import { entradaCatalogo } from '../nucleo/estado.js';
+import { umbralesDe, umbralEntre, puedeCruzarUmbral } from './umbral.js';
 
 // ── Trampas a la vista (11/12/2026, reglas de la casa) ───────────────────────────────────────────────────────────────
 // · El alcance de un héroe SIGUE más allá de las trampas a la vista que se pueden saltar o esquivar (foso, lanza, dardo…):
@@ -223,7 +224,8 @@ export function evaluarRuta(estado, idFigura, ruta, opciones = {}) {
   }
 
   // 09/12/2026: con «A través de la Roca» no se deja terminar dentro de la roca (quedaría atrapado para siempre).
-  if (atravesar.paredes && casillasDeRoca(estado).has(ruta[ruta.length - 1])) {
+  const ultimoEsUmbral = ruta.length > 0 && umbralEntre(umbralesDe(estado), ruta.length > 1 ? ruta[ruta.length - 2] : figura.pos, ruta[ruta.length - 1]) != null;
+  if (atravesar.paredes && !ultimoEsUmbral && casillasDeRoca(estado).has(ruta[ruta.length - 1])) {
     return { ok: false, motivo: 'camino_bloqueado' };
   }
 
@@ -236,10 +238,24 @@ export function evaluarRuta(estado, idFigura, ruta, opciones = {}) {
   // 2 & 3. Recorrer paso a paso
   const casillasResultado = [];
   let costeTotal = 0;
+  // 18/12/2026 (M10): un umbral solo lo cruzan héroes/aliados, uno por turno, y es el último paso de la ruta.
+  const umbrales = umbralesDe(estado);
 
   for (let i = 0; i < ruta.length; i++) {
     const desde = i === 0 ? figura.pos : ruta[i - 1];
     const hacia = ruta[i];
+
+    // 18/12/2026 (M10): cruzar una puerta-umbral abierta es el último paso de la ruta y cuesta 1 casilla. Al otro lado suele
+    // haber roca: la figura no llega a pisarla, porque el umbral la traslada (mover se queda delante y anuncia el cruce).
+    const umbral = umbrales.size > 0 ? umbralEntre(umbrales, desde, hacia) : null;
+    if (umbral) {
+      if (!puedeCruzarUmbral(estado, figura) || i !== ruta.length - 1 || umbral.estado !== 'abierta') {
+        return { ok: false, motivo: 'camino_bloqueado' };
+      }
+      casillasResultado.push({ pos: hacia, atraviesa: [], umbral: umbral.id });
+      costeTotal += 1;
+      continue;
+    }
 
     // 2. Paso por paredes, puertas, muebles, casillas bloqueadas
     const paso = puedePasar(estado, desde, hacia, { figuras: false });
@@ -378,6 +394,9 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
   }
 
   const roca = atravesar.paredes ? casillasDeRoca(estado) : new Set();
+  // 18/12/2026 (M10): tras cruzar un umbral no se sigue (salta); los monstruos y quien ya cruzó uno este turno no lo cruzan.
+  const umbrales = umbralesDe(estado);
+  const cruzaUmbrales = umbrales.size > 0 && puedeCruzarUmbral(estado, figura);
 
   // Búsqueda por (coste, dados): a igual coste se prefiere la ruta con menos dados de salto.
   // Estado: casilla + (si está sobre un tramo de trampas) dirección y largo del tramo.
@@ -405,6 +424,23 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
       if (cur.tramo && dir !== cur.tramo.dir && (dir === OPUESTA[cur.tramo.dir] || trampaPorCasilla.has(sig))) continue;
       if (sig === orig) continue;
       if (fosos.has(sig)) continue;
+
+      // 18/12/2026 (M10): una puerta-umbral abierta se ofrece como destino (cruzarla = saltar) y ahí acaba esa ruta.
+      const umbral = umbrales.size > 0 ? umbralEntre(umbrales, cur.pos, sig) : null;
+      if (umbral) {
+        // Hay que poder pararse delante de la puerta: si ahí hay un compañero (o roca), no se cruza desde ahí.
+        if (!cruzaUmbrales || cur.tramo || umbral.estado !== 'abierta' || cur.cruza
+          || (cur.pos !== orig && (ocupacionFiguras.has(cur.pos) || roca.has(cur.pos)))) continue;
+        const k = `${sig}|umbral`;
+        const previo = mejor.get(k);
+        if (previo !== undefined && previo <= (cur.coste + 1) * 10000 + cur.dados) continue;
+        mejor.set(k, (cur.coste + 1) * 10000 + cur.dados);
+        const ruta = [...cur.ruta, sig];
+        const item = { pos: sig, coste: cur.coste + 1, ruta, umbral: umbral.id };
+        if (cur.saltos.length > 0) item.salto = { dados: cur.dados, tramos: [...cur.saltos] };
+        cola.push({ pos: sig, coste: cur.coste + 1, dados: cur.dados, prio: cur.dados, ruta, cruza: cur.cruza, tramo: null, saltos: cur.saltos, item, terminal: true });
+        continue;
+      }
 
       const paso = puedePasar(estado, cur.pos, sig, { figuras: false });
       if (!pasoPermitidoPorEstado(paso, atravesar)) continue;

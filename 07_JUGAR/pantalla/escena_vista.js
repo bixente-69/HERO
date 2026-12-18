@@ -1,5 +1,6 @@
 import { frasesActuales, segunTablero, t } from './textos.js';
 import { dibujarCartaEscena } from './carta_escena.js';
+import { dibujarRafaga } from './escena_rafaga.js';
 
 export const ICONOS_DADO = Object.freeze({
   calavera: '<svg viewBox="0 0 48 48" role="img" aria-label="calavera"><path fill="#1c1812" d="M24 5c-10 0-16 6.5-16 15 0 5.2 2.6 8.6 6 10.6V38h6v-3.5h2V38h4v-3.5h2V38h6v-7.4c3.4-2 6-5.4 6-10.6C40 11.5 34 5 24 5z"/><circle cx="17" cy="21" r="4.4" fill="#fffdf6"/><circle cx="31" cy="21" r="4.4" fill="#fffdf6"/><path fill="#fffdf6" d="M24 25l-3 6h6z"/></svg>',
@@ -57,7 +58,7 @@ export const ESCUELA_DEFECTO = Object.freeze({
 
 const CARAS = Object.keys(ICONOS_DADO);
 const ETIQUETAS = { calavera: 'calavera', escudo_blanco: 'escudo blanco', escudo_negro: 'escudo negro' };
-const TITULOS = { momento: 'HISTORIA', objetivo: 'ZARGON ELIGE OBJETIVO', inactivo: 'SIN ACCIÓN', movimiento: 'SE MUEVE', tirada_movimiento: 'MOVIMIENTO', ataque: 'ATAQUE', defensa: 'DEFENSA', hechizo: 'HECHIZO', resistencia: 'RESISTENCIA', efecto: 'EFECTO', prueba_trampa: 'PRUEBA', trampa: '¡TRAMPA!', interaccion: 'INTERACCIÓN' };
+const TITULOS = { rafaga: 'RÁFAGA ARCANA', momento: 'HISTORIA', objetivo: 'ZARGON ELIGE OBJETIVO', inactivo: 'SIN ACCIÓN', movimiento: 'SE MUEVE', tirada_movimiento: 'MOVIMIENTO', ataque: 'ATAQUE', defensa: 'DEFENSA', hechizo: 'HECHIZO', resistencia: 'RESISTENCIA', efecto: 'EFECTO', prueba_trampa: 'PRUEBA', trampa: '¡TRAMPA!', interaccion: 'INTERACCIÓN' };
 
 const MODALIDADES = Object.freeze({
   contacto: { grafico: 'icono.modo_contacto', etiqueta: 'Cuerpo a cuerpo' },
@@ -113,6 +114,7 @@ export function textoDelPaso(paso = {}, frases = {}) {
   }
   if (paso.tipo === 'ataque') return numero(paso.golpes) === 0 ? f(frases, 'resultado_falla', 'Sin golpes: el ataque falla') : (numero(paso.golpes) === 1 ? '1 golpe' : f(frases, 'resultado_golpes', '{n} golpes', { n: numero(paso.golpes) }));
   if (paso.tipo === 'defensa') return numero(paso.dano) === 0 ? f(frases, 'resultado_parado', 'Los escudos paran todos los golpes') : f(frases, 'resultado_dano', 'Daño: {n} PC', { n: numero(paso.dano) });
+  if (paso.tipo === 'rafaga') return numero(paso.golpes) === 0 ? f(frases, 'rafaga_sin_golpes', 'Sin golpes: la Ráfaga no hace daño') : f(frases, 'resultado_rafaga', '{atacante} lanza la Ráfaga Arcana', { atacante: a });
   if (paso.tipo === 'hechizo') return f(frases, 'resultado_hechizo', '{atacante} lanza {hechizo}', { atacante: a, hechizo: seguro(paso.nombre_hechizo || paso.hechizo, 'un hechizo').replace(/_/g, ' ') });
   if (paso.tipo === 'resistencia') {
     const n = numero(paso.dados_n, Array.isArray(paso.dados) ? paso.dados.length : 0);
@@ -885,6 +887,17 @@ export function crearCartaTrampa(doc, paso, opciones = {}) {
   return carta;
 }
 
+// La vida que baja (número rojo, sacudida y barra): la usan el combate de siempre y la Ráfaga Arcana.
+function bajarVida(def) {
+  if (!def || def.antes === def.despues) return;
+  def.pc.setAttribute('data-pc', def.despues);
+  def.pc.textContent = `PC ${def.despues}/${def.max}`;
+  def.barra.setAttribute('aria-valuenow', def.despues);
+  def.relleno.setAttribute('style', `width:${Math.max(0, Math.min(100, 100 * def.despues / def.max))}%`);
+  def.c.classList.add('golpeada');
+  def.delta.classList.add('ver');
+}
+
 export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
   if (!doc?.createElement || !paso || !TITULOS[paso.tipo]) throw new Error('Paso de escena no válido');
   const frases = opciones.frases || frasesActuales(), mov = paso.tipo === 'movimiento';
@@ -919,6 +932,18 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     boton.addEventListener('click', () => { if (!pulsado) { pulsado = true; callbacks.onContinuar?.(); } });
     contenido.append(boton); velo.append(contenido); raiz.append(imagen, velo);
     return raiz;
+  }
+  // 18/12/2026: la Ráfaga Arcana tiene su propia escena (imagen, rayo y monstruos uno a uno).
+  if (paso.tipo === 'rafaga') {
+    return dibujarRafaga(doc, paso, opciones, callbacks, {
+      el,
+      dado,
+      crearSvg: crearNodoSvg,
+      frase: (clave, defecto, datos) => f(frases, clave, defecto, datos),
+      dibujarCarta: (figura, raizRafaga) => dibujarCartaEscena(doc, figura, 'defensor', true, opciones, { tipo: 'defensa', raiz: raizRafaga, mostrarAntes: true }),
+      dibujarMini: (figura) => dibujarCartaEscena(doc, figura, 'defensor', false, opciones, {}).c.children[0]?.children?.[0] ?? null,
+      bajarVida,
+    });
   }
   if (paso.tipo === 'tirada_movimiento') {
     const valores = Array.isArray(paso.dados) ? paso.dados.map(Number).filter(Number.isFinite) : [];
@@ -1397,17 +1422,8 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
   marco.append(pie);
   raiz.append(marco, ...visores);
 
-  const pcFinal = () => {
-    if (!def || def.antes === def.despues) return;
-    def.pc.setAttribute('data-pc', def.despues);
-    def.pc.textContent = `PC ${def.despues}/${def.max}`;
-    def.barra.setAttribute('aria-valuenow', def.despues);
-    def.relleno.setAttribute('style', `width:${Math.max(0, Math.min(100, 100 * def.despues / def.max))}%`);
-    def.c.classList.add('golpeada');
-    def.delta.classList.add('ver');
-  };
   const terminar = () => {
-    pcFinal();
+    bajarVida(def);
     raiz.setAttribute('data-escena-estado', 'quieto');
     boton.disabled = false;
     boton.removeAttribute('disabled');

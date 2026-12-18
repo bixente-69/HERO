@@ -194,7 +194,7 @@ export function dibujarCarta(doc, datos = {}, opciones = {}) {
     val.textContent = String(campo.valor);
 
     casilla.append(eti, val);
-    // 16/12/2026 (Bixente): la carta es «viva»: si lo que lleva cambia una cifra, se ve de dónde sale (carta + objetos + efectos).
+    // 16/12/2026: la carta es «viva»: si lo que lleva cambia una cifra, se ve de dónde sale (carta + objetos + efectos).
     const texto = textoDesglose(datos.desglose?.[campo.clave]);
     if (texto) {
       const d = datos.desglose[campo.clave];

@@ -51,7 +51,7 @@
     "El botín de 5.000 monedas de oro de la casilla B es ilusorio y desaparece al terminar la misión.",
     "El mapa oficial de esta misión no incluye marcador para el número 10 (omisión del diseño original del libro).",
     "Fantasma de Ollar actúa únicamente como monstruo errante (no hay figura de jefe en el tablero).",
-    "Las puertas del castillo trasladan al abrirlas (en el libro, al cruzarlas) y se vuelven a cerrar solas; si en la casilla de llegada hay alguien, pierde 1 punto de Cuerpo y se aparta a la casilla libre más cercana (en el libro vuelve a tirar los dados)."
+    "Las puertas del castillo trasladan al CRUZARLAS, como en el libro (al abrirlas solo se abren y quedan abiertas); regla de la casa: quien salta conserva el movimiento que le quedaba; un solo umbral por figura y turno; los monstruos no cruzan umbrales. Si en la casilla de llegada hay alguien, pierde 1 punto de Cuerpo y vuelve a tirar los dados."
   ],
   "salida": null,
   "transporte": null,
@@ -203,7 +203,8 @@
         "puerta": {
           "at": "J3",
           "borde": "W"
-        }
+        },
+        "al_cruzar": true
       },
       "repite": true,
       "titulo": "¡El umbral os traslada!",
@@ -226,7 +227,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -241,7 +243,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -256,7 +259,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -271,7 +275,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -286,7 +291,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -301,7 +307,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -316,7 +323,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -331,7 +339,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -346,7 +355,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -361,7 +371,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -376,18 +387,10 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
-            }
-          ]
-        },
-        {
-          "tipo": "cerrar_puerta",
-          "puertas": [
-            {
-              "at": "J3",
-              "borde": "W"
             }
           ]
         }
@@ -400,7 +403,8 @@
         "puerta": {
           "at": "R3",
           "borde": "W"
-        }
+        },
+        "al_cruzar": true
       },
       "repite": true,
       "titulo": "¡El umbral os traslada!",
@@ -423,7 +427,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -438,7 +443,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -453,7 +459,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -468,7 +475,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -483,7 +491,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -498,7 +507,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -513,7 +523,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -528,7 +539,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -543,7 +555,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -558,7 +571,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -573,18 +587,10 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
-            }
-          ]
-        },
-        {
-          "tipo": "cerrar_puerta",
-          "puertas": [
-            {
-              "at": "R3",
-              "borde": "W"
             }
           ]
         }
@@ -597,7 +603,8 @@
         "puerta": {
           "at": "W6",
           "borde": "N"
-        }
+        },
+        "al_cruzar": true
       },
       "repite": true,
       "titulo": "¡El umbral os traslada!",
@@ -620,7 +627,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -635,7 +643,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -650,7 +659,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -665,7 +675,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -680,7 +691,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -695,7 +707,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -710,7 +723,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -725,7 +739,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -740,7 +755,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -755,7 +771,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -770,18 +787,10 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
-            }
-          ]
-        },
-        {
-          "tipo": "cerrar_puerta",
-          "puertas": [
-            {
-              "at": "W6",
-              "borde": "N"
             }
           ]
         }
@@ -794,7 +803,8 @@
         "puerta": {
           "at": "F7",
           "borde": "W"
-        }
+        },
+        "al_cruzar": true
       },
       "repite": true,
       "titulo": "¡El umbral os traslada!",
@@ -817,7 +827,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -832,7 +843,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -847,7 +859,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -862,7 +875,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -877,7 +891,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -892,7 +907,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -907,7 +923,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -922,7 +939,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -937,7 +955,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -952,7 +971,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -967,18 +987,10 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
-            }
-          ]
-        },
-        {
-          "tipo": "cerrar_puerta",
-          "puertas": [
-            {
-              "at": "F7",
-              "borde": "W"
             }
           ]
         }
@@ -991,7 +1003,8 @@
         "puerta": {
           "at": "Q10",
           "borde": "W"
-        }
+        },
+        "al_cruzar": true
       },
       "repite": true,
       "titulo": "¡El umbral os traslada!",
@@ -1014,7 +1027,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1029,7 +1043,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1044,7 +1059,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1059,7 +1075,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1074,7 +1091,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1089,7 +1107,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1104,7 +1123,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1119,7 +1139,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1134,7 +1155,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1149,7 +1171,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1164,18 +1187,10 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
-            }
-          ]
-        },
-        {
-          "tipo": "cerrar_puerta",
-          "puertas": [
-            {
-              "at": "Q10",
-              "borde": "W"
             }
           ]
         }
@@ -1188,7 +1203,8 @@
         "puerta": {
           "at": "H12",
           "borde": "W"
-        }
+        },
+        "al_cruzar": true
       },
       "repite": true,
       "titulo": "¡El umbral os traslada!",
@@ -1211,7 +1227,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1226,7 +1243,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1241,7 +1259,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1256,7 +1275,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1271,7 +1291,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1286,7 +1307,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1301,7 +1323,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1316,7 +1339,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1331,7 +1355,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1346,7 +1371,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1361,18 +1387,10 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
-            }
-          ]
-        },
-        {
-          "tipo": "cerrar_puerta",
-          "puertas": [
-            {
-              "at": "H12",
-              "borde": "W"
             }
           ]
         }
@@ -1385,7 +1403,8 @@
         "puerta": {
           "at": "E15",
           "borde": "N"
-        }
+        },
+        "al_cruzar": true
       },
       "repite": true,
       "titulo": "¡El umbral os traslada!",
@@ -1408,7 +1427,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1423,7 +1443,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1438,7 +1459,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1453,7 +1475,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1468,7 +1491,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1483,7 +1507,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1498,7 +1523,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1513,7 +1539,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1528,7 +1555,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1543,7 +1571,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1558,18 +1587,10 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
-            }
-          ]
-        },
-        {
-          "tipo": "cerrar_puerta",
-          "puertas": [
-            {
-              "at": "E15",
-              "borde": "N"
             }
           ]
         }
@@ -1582,7 +1603,8 @@
         "puerta": {
           "at": "W15",
           "borde": "N"
-        }
+        },
+        "al_cruzar": true
       },
       "repite": true,
       "titulo": "¡El umbral os traslada!",
@@ -1605,7 +1627,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1620,7 +1643,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1635,7 +1659,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1650,7 +1675,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1665,7 +1691,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1680,7 +1707,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1695,7 +1723,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1710,7 +1739,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1725,7 +1755,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1740,7 +1771,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1755,18 +1787,10 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
-            }
-          ]
-        },
-        {
-          "tipo": "cerrar_puerta",
-          "puertas": [
-            {
-              "at": "W15",
-              "borde": "N"
             }
           ]
         }
@@ -1779,7 +1803,8 @@
         "puerta": {
           "at": "J16",
           "borde": "W"
-        }
+        },
+        "al_cruzar": true
       },
       "repite": true,
       "titulo": "¡El umbral os traslada!",
@@ -1802,7 +1827,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1817,7 +1843,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1832,7 +1859,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1847,7 +1875,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1862,7 +1891,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1877,7 +1907,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1892,7 +1923,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1907,7 +1939,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1922,7 +1955,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1937,7 +1971,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -1952,18 +1987,10 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
-            }
-          ]
-        },
-        {
-          "tipo": "cerrar_puerta",
-          "puertas": [
-            {
-              "at": "J16",
-              "borde": "W"
             }
           ]
         }
@@ -1976,7 +2003,8 @@
         "puerta": {
           "at": "S17",
           "borde": "W"
-        }
+        },
+        "al_cruzar": true
       },
       "repite": true,
       "titulo": "¡El umbral os traslada!",
@@ -1999,7 +2027,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -2014,7 +2043,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -2029,7 +2059,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -2044,7 +2075,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -2059,7 +2091,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -2074,7 +2107,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -2089,7 +2123,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -2104,7 +2139,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -2119,7 +2155,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -2134,7 +2171,8 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
             },
@@ -2149,18 +2187,10 @@
                   "si_ocupada": {
                     "dano": 1,
                     "volver_a_tirar": true
-                  }
+                  },
+                  "sigue_movimiento": true
                 }
               ]
-            }
-          ]
-        },
-        {
-          "tipo": "cerrar_puerta",
-          "puertas": [
-            {
-              "at": "S17",
-              "borde": "W"
             }
           ]
         }

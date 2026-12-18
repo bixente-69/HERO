@@ -64,7 +64,7 @@ export function abrirPuertaADistancia(ctx, actorId, puerta, { secreta = false } 
 }
 
 /**
- * 16/12/2026 (regla de la casa de Bixente, R3): una puerta secreta HALLADA queda abierta en el acto
+ * 16/12/2026 (regla de la casa, R3): una puerta secreta HALLADA queda abierta en el acto
  * («la losa se mueve y se abre»), sin el paso de abrirla. Se ve lo que hay a los dos lados, como al abrir una puerta.
  * Si sigue sellada (p. ej. un sello de misión), se queda hallada pero cerrada hasta que se quite el sello.
  */

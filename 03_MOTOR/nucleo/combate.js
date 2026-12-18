@@ -423,7 +423,7 @@ function resolverDefensa(ctx, contexto, dados) {
   return { suspendido: false };
 }
 
-// Ráfaga Arcana (decisión de Bixente, 16/12/2026): un mismo ataque alcanza a varios enemigos en línea; cada uno tira su
+// Ráfaga Arcana (decisión del 16/12/2026): un mismo ataque alcanza a varios enemigos en línea; cada uno tira su
 // defensa contra las mismas calaveras. `contexto.pendientes` = [{ id, dadosDefensa }] de los que faltan por defender.
 function siguienteDefensor(ctx, contexto) {
   if (!Array.isArray(contexto.pendientes) || contexto.pendientes.length === 0) return null;

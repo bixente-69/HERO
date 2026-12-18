@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-18 · app 0.34.3 -->
+<!-- cuaderno: actualizado 2026-12-18 · app 0.34.4 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,9 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **18/12/2026 · versión 0.34.4** · **Umbrales del Castillo Misterioso (misión 10, R9)**: abrir la puerta ya no te lleva a ningún sitio; la puerta queda abierta y saltas al **cruzarla** (cuesta 1 casilla). Al llegar **sigues moviendo** lo que te quedaba. Solo un umbral por turno (si pulsas otro, la app te lo avisa), y los monstruos no los cruzan. Las partidas de esta misión ya empezadas pasan a la regla nueva al continuarlas.
+- **18/12/2026 · versión 0.34.4** · **Barra espaciadora**: continúa igual que Intro en toda la app.
+- **18/12/2026 · versión 0.34.4** · **Ráfaga Arcana de Vaerix**: tiene escena animada propia; los monstruos alcanzados se defienden uno a uno. Las reglas no cambian.
 - **18/12/2026 · versión 0.34.3** · **Salto de umbral (misión 10, El Castillo Misterioso)**: el héroe que salta por una puerta descubre la sala a la que llega, como al entrar andando. Antes podía quedarse atascado a oscuras. Si tu partida guardada se quedó así, al empezar el turno de ese héroe la sala se descubre sola.
 - **18/12/2026 · versión 0.34.2** · **Diagonal en esquinas (R8)**: se puede atacar en diagonal si se ve medio enemigo; si la esquina está cerrada por los dos lados, no.
 - **18/12/2026 · versión 0.34.1** · **Ráfaga Arcana arreglada**: al usarla eliges **a qué enemigo apuntas** (como un disparo) y la hoja dice a quién más alcanza el rayo. Antes pedía una dirección y salía «No hay un objetivo válido para esto ahora». **Partidas guardadas de antes del 17/12**: al continuarlas, el Catalizador arcano de Vaerix y la Ráfaga Arcana pasan a la regla de ahora (R7). Antes seguían con la vieja (disparo gratis y Ráfaga al primer enemigo) aunque la carta dijera otra cosa.
@@ -66,6 +69,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 - Al abrir una puerta aparece lo que hay en la habitación: monstruos, muebles y cofres. Las trampas y las puertas secretas **no** se ven hasta que alguien las busca.
 - Al mirar por un pasillo ves lo que está en línea recta hasta una pared o puerta cerrada. La niebla del mapa se aclara sola.
 - **Puerta secreta hallada = puerta abierta (R6)**: cuando un héroe la encuentra al buscar, la losa se mueve y queda abierta en el acto. Se puede cruzar sin gastar nada más y no se vuelve a cerrar. Los monstruos también pueden cruzarla. Si la misión dice que pasa algo «al abrir la puerta», pasa en cuanto se halla. Si está **sellada** (por ejemplo, la que pide una llave), se queda hallada y cerrada hasta que se quite el sello.
+- **Umbrales del Castillo Misterioso (misión 10, R9)**: las puertas del castillo se abren como cualquier otra y **quedan abiertas**, así que puedes abrírsela a un compañero. Quien la **cruza** (1 casilla; en el mapa, la casilla de detrás de la puerta) tira 2 dados rojos y salta a la casilla que toque. Al llegar **sigue moviendo** lo que le quedaba. Si en la casilla de llegada hay alguien, ese pierde 1 punto de Cuerpo y vuelve a tirar para irse a otra. **Solo un umbral por turno** y figura. Los monstruos **no** cruzan los umbrales.
 
 ## Buscar
 <!-- para: deshero -->

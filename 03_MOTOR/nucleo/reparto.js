@@ -1,4 +1,4 @@
-// reparto.js — Reparto automático de objetos que un héroe no puede usar (pedido de Bixente, 16/12/2026).
+// reparto.js — Reparto automático de objetos que un héroe no puede usar (pedido del 16/12/2026).
 // Si un héroe encuentra o recibe por la partida (tesoro, cofre, suelo, recompensa de mision...) un objeto que su clase no puede usar
 // (p. ej. la Armadura de Borin para el Mago), se lo da solo y gratis al héroe más cercano que sí pueda: el que esté a menos pasos
 // reales por el mapa (rodeando paredes, como el movimiento); si empatan, el que juega antes en el orden de turno. Si nadie puede,

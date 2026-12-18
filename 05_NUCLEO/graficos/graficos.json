@@ -929,6 +929,17 @@
           "archivo": "general_hambre.jpg",
           "estado": "listo"
         },
+        "escena.rafaga_arcana": {
+          "archivo": "rafaga_arcana.jpg",
+          "estado": "listo",
+          "fallback": "fondo oscuro",
+          "usado_en": [
+            "Jugar: escena de la Ráfaga Arcana"
+          ],
+          "descripcion": "Vaerix lanza el rayo con el Catalizador arcano (16:9, solo para esta escena)",
+          "fuente": "imagen aportada por el usuario el 2026-12-18",
+          "tam_final": "1600x900"
+        },
         "escena.kellar.portada": {
           "archivo": "kellar_portada.jpg",
           "estado": "listo"

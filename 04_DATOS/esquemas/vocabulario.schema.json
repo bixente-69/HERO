@@ -181,6 +181,7 @@
     "ataque_resuelto",
     "dano_infligido",
     "bloque_caido",
+    "puerta_cruzada",
     "traslado_por_tirada",
     "dano_anulado",
     "pc_recuperados",

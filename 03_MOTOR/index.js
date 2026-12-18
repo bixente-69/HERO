@@ -7,6 +7,7 @@ export { Rechazo, AccionNoImplementada, ResolutorNoImplementado, DocumentoInvali
 export { TIPOS_ACCION, MANEJADORES, tandaDe, registrarManejador } from './acciones/index.js';
 export { puedePasar, salaDe, casillasDeSala } from './geometria/geometria.js';
 export { casillasAlcanzables, evaluarRuta, destinosSalto } from './geometria/movimiento.js';
+export { umbralesDe, umbralEntre, puedeCruzarUmbral } from './geometria/umbral.js';
 export { lineaDeVision, casillasVisibles } from './geometria/vision.js';
 export { casillasReveladas, estaRevelada } from './geometria/niebla.js';
 export { nuevaPartida, mazosDePaquete } from './nueva_partida.js';

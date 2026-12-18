@@ -31,6 +31,7 @@ import { tieneAtravesarEnemigo } from '../nucleo/habilidades.js';
 import { tratarDanoRecibido } from '../nucleo/muerte.js';
 import { infoGeometria, puedePasar } from '../geometria/geometria.js';
 import { mirarDesde } from './mirar.js';
+import { cruceDeUmbral } from '../geometria/umbral.js';
 
 export const tipo = 'mover';
 export const tanda = 'A3b';
@@ -407,8 +408,32 @@ export function aplicar(ctx, accion) {
     if (analisis.error) ctx.rechazar(analisis.error);
   }
 
+  const cruce = cruceDeUmbral(ctx.estado, figura.pos, accion.ruta);
+  if (cruce.indice >= 0) {
+    cruzarUmbral(ctx, figura, accion.ruta, cruce.puerta);
+    return;
+  }
   ejecutarRuta(ctx, figura, accion.ruta);
   if (ctx.estado.pendiente == null) finalizarMovimientoConEstado(ctx, figura);
+}
+
+// 18/12/2026 (M10 «El Castillo Misterioso», regla de la casa): la puerta-umbral traslada al CRUZARLA, no al abrirla. Cruzarla es
+// siempre el último paso de la ruta (lo exige evaluarRuta): se anda hasta delante de la puerta, el cruce cuesta 1 casilla y se anuncia
+// con `puerta_cruzada`; el momento de la misión hace el salto y la figura conserva lo que le quede de movimiento. Al otro lado suele
+// haber roca, así que la figura no llega a pisarla. Queda apuntado que ya ha cruzado su umbral de este turno (solo uno por turno).
+function cruzarUmbral(ctx, figura, ruta, puerta) {
+  const delante = ruta.length > 1 ? ruta[ruta.length - 2] : figura.pos;
+  if (ruta.length > 1) {
+    ejecutarRuta(ctx, figura, ruta.slice(0, -1));
+    if (ctx.estado.pendiente != null) return;
+  }
+  const mov = ctx.estado.turno.movimiento;
+  if (figura.vivo !== false && figura.pc > 0 && figura.pos === delante && mov.estado !== 'terminado' && mov.restante > 0) {
+    gastarMovimiento(ctx, 1);
+    mov.umbral_cruzado = true;
+    ctx.emitir({ tipo: 'puerta_cruzada', actor: figura.id, puerta: puerta.id, en: figura.pos });
+  }
+  finalizarMovimientoConEstado(ctx, figura);
 }
 
 function estaEnCasillaBloqueada(estado, figura) {

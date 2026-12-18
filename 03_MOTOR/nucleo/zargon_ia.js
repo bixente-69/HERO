@@ -11,6 +11,7 @@ import { infoGeometria, puedePasar } from '../geometria/geometria.js';
 import { casillasAlcanzables, casillasFosoParaMonstruos } from '../geometria/movimiento.js';
 import { resolverEntrada } from './efectos.js';
 import { puedeLanzar, objetivosValidos } from './hechizos.js';
+import { umbralesDe, umbralEntre } from '../geometria/umbral.js';
 
 function esObjetivoPosible(figura) {
   // C1: a un prisionero que quieren coger vivo (Gothar) los monstruos no le atacan.
@@ -76,6 +77,8 @@ export function mapaDistancias(estado, idObjetivo) {
   for (const foso of casillasFosoParaMonstruos(estado)) bloqueadas[foso] = true;
   const distancias = {};
   const cola = [];
+  // 18/12/2026 (M10): los monstruos no cruzan las puertas-umbral (solo los héroes saltan por ellas).
+  const umbrales = umbralesDe(estado);
 
   for (const casilla of casillasDePieza(objetivo)) {
     if (!info.dentroDelTablero(casilla) || distancias[casilla] !== undefined) continue;
@@ -89,6 +92,7 @@ export function mapaDistancias(estado, idObjetivo) {
       const siguiente = vecina(actual, direccion);
       if (!siguiente || distancias[siguiente] !== undefined || bloqueadas[siguiente]) continue;
       if (!puedePasar(estado, actual, siguiente, { figuras: false }).permitido) continue;
+      if (umbrales.size > 0 && umbralEntre(umbrales, actual, siguiente)) continue;
       distancias[siguiente] = distancias[actual] + 1;
       cola.push(siguiente);
     }

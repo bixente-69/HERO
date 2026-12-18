@@ -1,5 +1,8 @@
 // Teclado global de la app (10/12/2026, pedido del usuario):
 //   Intro = continuar / aceptar      Esc = volver atrás / cancelar / cerrar
+//   Espacio (18/12/2026, decisión: «Espacio siempre continúa») = igual que Intro, pero SIEMPRE: aunque el foco
+//   esté en otro botón (Registro, Mover...) no lo vuelve a pulsar; pulsa el «Continuar» de la zona. Si no hay uno claro, no hace
+//   nada (ni repite el último botón ni desplaza la página). Casillas, opciones, deslizadores y desplegables siguen con su Espacio.
 // Se escucha en la VENTANA (fase de burbuja), así que llega DESPUÉS que cualquier tecla que ya maneje una pantalla
 // (documento o elementos). Si esa pantalla la ha usado (preventDefault), aquí no se hace nada: lo que ya existe manda.
 // Tampoco se hace nada cuando:
@@ -99,6 +102,31 @@ function esPulsable(el) {
         || el?.getAttribute?.('role') === 'button' || el?.getAttribute?.('role') === 'tab' || el?.getAttribute?.('role') === 'link';
 }
 
+function esTeclaEspacio(evento) {
+    return evento?.key === ' ' || evento?.key === 'Spacebar' || evento?.code === 'Space' || evento?.keyCode === 32;
+}
+
+// Espacio es de la app salvo donde escribe o marca algo: campos de texto, desplegables, casillas, opciones, deslizadores,
+// <summary> y pantallas con data-teclas="propias".
+function espacioEsNuestro(foco) {
+    if (foco?.closest?.('[data-teclas="propias"]')) return false;
+    if (esCampo(foco)) return false;
+    const tag = String(foco?.tagName || '').toLowerCase();
+    if (tag === 'summary') return false;
+    if (tag === 'input' && ['checkbox', 'radio', 'range', 'color', 'file'].includes(String(foco.getAttribute?.('type') || '').toLowerCase())) return false;
+    const rol = foco?.getAttribute?.('role');
+    return !['checkbox', 'radio', 'switch', 'slider', 'option', 'combobox', 'textbox', 'spinbutton'].includes(rol);
+}
+
+/** ¿Este Espacio lo consume la app (aunque no haya botón que pulsar)? También cuando ya lo usó una pantalla (p. ej. cerrar la
+ *  tirada de dados): así el keyup no vuelve a pulsar el botón con foco. Exportado para las pruebas. */
+export function espacioConsumido(evento, documento) {
+    if (!evento || !esTeclaEspacio(evento)) return false;
+    if (evento.ctrlKey || evento.altKey || evento.metaKey || evento.shiftKey || evento.isComposing) return false;
+    const foco = evento.target && evento.target.nodeType === 1 ? evento.target : documento.activeElement;
+    return espacioEsNuestro(foco);
+}
+
 /** Decide qué hacer con una tecla. Devuelve el botón a pulsar o null. Exportado para las pruebas. */
 export function botonParaTecla(evento, documento) {
     if (!evento || evento.defaultPrevented) return null;
@@ -106,10 +134,15 @@ export function botonParaTecla(evento, documento) {
     const tecla = evento.key || evento.code;
     const esIntro = tecla === 'Enter' || tecla === 'NumpadEnter' || evento.keyCode === 13;
     const esEsc = tecla === 'Escape' || tecla === 'Esc' || evento.keyCode === 27;
-    if (!esIntro && !esEsc) return null;
+    const esEspacio = esTeclaEspacio(evento);
+    if (!esIntro && !esEsc && !esEspacio) return null;
     const foco = evento.target && evento.target.nodeType === 1 ? evento.target : documento.activeElement;
     if (foco?.closest?.('[data-teclas="propias"]')) return null;
     const tag = String(foco?.tagName || '').toLowerCase();
+    if (esEspacio) {
+        if (evento.repeat || !espacioEsNuestro(foco)) return null;
+        return botonContinuar(documento);
+    }
     if (esIntro) {
         if (evento.repeat) return null;
         if (esCampo(foco)) return null;
@@ -129,13 +162,25 @@ export function instalarTeclas({ ventana, documento } = {}) {
     const doc = documento ?? ventana?.document;
     const destino = ventana ?? doc;
     if (!doc || typeof destino?.addEventListener !== 'function') return () => {};
+    // Espacio: el navegador pulsa el botón con foco al SOLTAR la tecla, así que si la app se quedó con el Espacio
+    // también se anula su keyup (si no, Espacio continuaría y además repetiría el último botón tocado).
+    let espacioTomado = false;
     const alTeclado = (evento) => {
         let boton = null;
         try { boton = botonParaTecla(evento, doc); } catch { boton = null; }
+        let consumido = false;
+        try { consumido = espacioConsumido(evento, doc); } catch { consumido = false; }
+        if (consumido) { espacioTomado = true; evento.preventDefault?.(); }
         if (!boton) return;
         evento.preventDefault?.();
         boton.click?.();
     };
+    const alSoltar = (evento) => {
+        if (!esTeclaEspacio(evento) || !espacioTomado) return;
+        espacioTomado = false;
+        evento.preventDefault?.();
+    };
     destino.addEventListener('keydown', alTeclado);
-    return () => destino.removeEventListener('keydown', alTeclado);
+    destino.addEventListener('keyup', alSoltar);
+    return () => { destino.removeEventListener('keydown', alTeclado); destino.removeEventListener('keyup', alSoltar); };
 }
