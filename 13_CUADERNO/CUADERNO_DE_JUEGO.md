@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-18 · app 0.34.0 -->
+<!-- cuaderno: actualizado 2026-12-18 · app 0.34.1 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **18/12/2026 · versión 0.34.1** · **Ráfaga Arcana arreglada**: al usarla eliges **a qué enemigo apuntas** (como un disparo) y la hoja dice a quién más alcanza el rayo. Antes pedía una dirección y salía «No hay un objetivo válido para esto ahora». **Partidas guardadas de antes del 17/12**: al continuarlas, el Catalizador arcano de Vaerix y la Ráfaga Arcana pasan a la regla de ahora (R7). Antes seguían con la vieja (disparo gratis y Ráfaga al primer enemigo) aunque la carta dijera otra cosa.
 - **18/12/2026 · versión 0.34.0** · **Pueblo**: en la Armería y en la Choza del alquimista, debajo de la carta del héroe, está todo lo que tiene; cada cosa se puede dejar **puesta** o **en la mochila**, y eso es lo que lleva al salir a la misión siguiente. La carta cambia al momento y dice qué cifra sube o baja. En la Taberna salen primero los héroes que siguen, y cada uno puede **dar un objeto a un compañero**. «Volver» (y Esc) dentro de un sitio del pueblo te devuelve a la plaza.
 - **16/12/2026 · versión 0.33.0** · Nace este cuaderno. Se abre desde el inicio de la app, tanto en DesHero como en Herodes.
 - **16/12/2026 · versión 0.33.0** · **Equipo (R7)**: la Ráfaga Arcana de Vaerix cambia (gasta la acción, se apunta como un disparo y atraviesa a todos los enemigos de la línea). El Catalizador arcano da 2 dados cuerpo a cuerpo y en diagonal. La Varita de Celeridad ya funciona. Si encuentras algo que no puedes usar, pasa solo al compañero más cercano que sí pueda. Los artefactos de ataque y defensa ya cuentan en partida, las armas con más dados contra un tipo de enemigo también, y las raquetas y los brazales dan casillas extra. La carta del héroe enseña de dónde sale cada cifra. **Las partidas ya empezadas siguen con las reglas de antes hasta la misión siguiente.**
@@ -142,7 +143,7 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 - **Catalizador arcano (R7)**: el arma de Vaerix. **2 dados cuerpo a cuerpo**, también en diagonal. No dispara: su ataque a distancia es la Ráfaga Arcana.
 - **Varita de Celeridad (R7)**: con ella puedes lanzar **un segundo hechizo, distinto del primero, en el mismo turno**. Basta con llevarla.
 - **Reparto automático (R7)**: si un héroe encuentra algo que **no puede usar**, la app se lo da al compañero **más cercano** que sí pueda, con un aviso y su escena. Si nadie puede, se lo queda.
-- **Partidas ya empezadas**: siguen con las reglas de equipo de antes hasta la misión siguiente.
+- **Partidas ya empezadas**: al continuarlas, el Catalizador arcano y la Ráfaga Arcana se ponen al día con la regla de ahora. Desde ese momento no se puede deshacer hacia atrás.
 
 ## Monstruos y Zargon
 <!-- para: deshero -->

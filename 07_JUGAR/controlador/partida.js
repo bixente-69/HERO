@@ -17,6 +17,7 @@ import { armarFigurasSinArma, armarPersonajeSinArma } from './arma_inicial.js';
 import { completarTransporte, transporteDePaquete } from './transporte.js';
 import { completarCatalogo, propuestaInicial, sumarLosQueSeUnen, validarJugadores } from './quien_juega.js';
 import { ponerImagenesVivas } from './catalogo_vivo.js';
+import { ponerReglasAlDia } from './reglas_al_dia.js';
 import { esDibujoPropio } from '../../05_NUCLEO/src/imagenes_propias.js';
 import { resultadoParaCampana } from './campana.js';
 import { magiaGuardada } from './magia_guardada.js';
@@ -899,6 +900,17 @@ export function crearControlador(deps = {}) {
       if (r?.abiertas > 0) {
         partidaActual.estado = r.estado;
         partidaActual.estado_inicial = structuredClone(r.estado);
+        partidaActual.base = partidaActual.registro?.length ?? 0;
+        if (almacen) await almacen.guardar('partidas', partidaActual.id, structuredClone(partidaActual));
+      }
+    } catch (_) { /* si falla, la partida sigue como estaba */ }
+    // 18/12/2026 (R7, regla de la casa «Actualizar al continuar»): las partidas empezadas antes de un cambio de regla de
+    // equipo o habilidad (Catalizador arcano y Ráfaga Arcana en la 0.33.0) se ponen al día con la regla actual y se «rebasan»
+    // como las de arriba: deshacer no vuelve a antes de este arreglo, porque el registro viejo se jugó con la regla anterior.
+    try {
+      const cambiadas = ponerReglasAlDia(partidaActual.estado?.datos?.catalogo, solapamiento, catalogoDeApp());
+      if (cambiadas.length > 0) {
+        partidaActual.estado_inicial = structuredClone(partidaActual.estado);
         partidaActual.base = partidaActual.registro?.length ?? 0;
         if (almacen) await almacen.guardar('partidas', partidaActual.id, structuredClone(partidaActual));
       }

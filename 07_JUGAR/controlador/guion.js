@@ -413,6 +413,47 @@ export function construirGuion(eventos, lector) {
             a_cero: cola.some((e) => e.tipo === 'heroe_a_cero' && e.figura === ev.objetivo),
           });
         }
+        // 18/12/2026 (R7, Ráfaga Arcana): el rayo hace UNA tirada de ataque y cada enemigo de la línea tira su defensa. El motor
+        // resuelve a los demás atravesados sin otro «ataque_declarado»; se enseña una defensa más por cada uno, en la misma escena.
+        let orden = 3;
+        let desdeK = j + 1;
+        for (let k = j + 1; k < n; k++) {
+          const e = EV[k];
+          if (e.tipo === 'ataque_declarado' || e.tipo === 'monstruo_activado' || e.tipo === 'fase_cambiada' || String(e.tipo).startsWith('turno_')) break;
+          if (e.tipo !== 'ataque_resuelto' || e.actor !== ev.actor || e.objetivo === ev.objetivo) continue;
+          let tirOtra = null;
+          for (let q = desdeK; q < k; q++) {
+            if (EV[q].tipo === 'tirada' && EV[q].para === 'defensa' && EV[q].actor === e.objetivo) tirOtra = EV[q];
+          }
+          const colaOtra = [];
+          for (let q = k + 1; q < n && COLA_DE_ATAQUE.has(EV[q].tipo); q++) {
+            colaOtra.push(EV[q]);
+            if (EV[q].tipo === 'dano_infligido') consumido.add(q);
+          }
+          desdeK = k + 1;
+          if (!(e.golpes > 0)) continue;
+          const danoOtro = colaOtra.find((x) => x.tipo === 'dano_infligido' && x.figura === e.objetivo && x.origen === 'ataque');
+          const fOtra = lector.figura(e.objetivo);
+          const antesOtro = danoOtro ? danoOtro.pc_antes : pcEn(e.objetivo, k);
+          const dadosOtra = Array.isArray(tirOtra?.dados) ? tirOtra.dados.map((d) => ({ ...d })) : [];
+          poner(i, orden, {
+            tipo: 'defensa',
+            atacante: combatiente(ev.actor, pcAtacante, pcAtacante),
+            defensor: combatiente(e.objetivo, antesOtro, danoOtro ? danoOtro.pc_despues : antesOtro),
+            arma: ev.arma ?? null,
+            modalidad: ev.modalidad,
+            dados_n: dadosOtra.length,
+            dados: dadosOtra,
+            golpes: e.golpes,
+            escudos: e.escudos,
+            escudos_tipo: fOtra && (fOtra.bando === 'heroe' || fOtra.bando === 'aliado') ? 'blanco' : 'negro',
+            dano: e.dano,
+            origen_dados: tirOtra?.origen ?? 'app',
+            muere: colaOtra.some((x) => x.tipo === 'figura_muerta' && x.figura === e.objetivo),
+            a_cero: colaOtra.some((x) => x.tipo === 'heroe_a_cero' && x.figura === e.objetivo),
+          });
+          orden += 1;
+        }
         break;
       }
 

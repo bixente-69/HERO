@@ -101,7 +101,8 @@ export function datosHojaUso(controlador, actorId, tipo, seleccion = {}) {
       objetivos = (analisisElegido.objetivos || []).map(o => ({
         id: o.id,
         nombre: o.nombre,
-        detalle: o.util === false ? 'No serviría de nada' : '',
+        detalle: o.util === false ? 'No serviría de nada'
+          : (Array.isArray(o.afectados) && o.afectados.length > 1 ? `Alcanza a ${o.afectados.join(', ')}` : ''),
         util: o.util !== false,
         aviso: o.util === false ? textoAvisoUso(analisisElegido, o) : '',
       }));

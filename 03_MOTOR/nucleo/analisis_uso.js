@@ -2,7 +2,7 @@
 // Funciones puras: no mutan el estado. Sin dependencias de node, Date, Math.random, setTimeout, fs, process, console.
 
 import { figuraPorId, entradaCatalogo } from './estado.js';
-import { habilidadesDe, obtenerHabilidad, puedeActivar, trazarLineaAtaque } from './habilidades.js';
+import { habilidadesDe, obtenerHabilidad, puedeActivar, trazarLineaAtaque, trazarRayo } from './habilidades.js';
 import { hechizoDeFigura, puedeLanzar, objetivosValidos, candidatosHechizo, PM_POR_HECHIZO, esPergamino } from './hechizos.js';
 import { resolverEntrada } from './efectos.js';
 import { objetivos as objetivosHabilidad } from '../acciones/activar_habilidad.js';
@@ -133,6 +133,26 @@ export function analisisHabilidad(estado, actorId, habilidadId) {
     }
     objetivos.sort((a, b) => (a.id < b.id ? -1 : (a.id > b.id ? 1 : 0)));
     hay_util = objetivos.some((o) => o.util === true);
+  } else if (efectoLinea && efectoLinea.modo === 'rayo') {
+    // 18/12/2026 (R7): la Ráfaga Arcana se apunta a un enemigo como un disparo (no por dirección). Antes la hoja ofrecía
+    // Norte/Este/Sur/Oeste y mandaba la acción sin objetivo: el motor la rechazaba con «No hay un objetivo válido».
+    forma_objetivo = 'figura';
+    for (const tid of objetivosHabilidad(estado, { actor: actor.id, habilidad: habilidadId })) {
+      const tf = figuraPorId(estado, tid);
+      if (!tf) continue;
+      const { afectados: atravesados } = trazarRayo(estado, actor, tf);
+      const orden = [tf.id, ...(atravesados ?? []).filter((id) => id !== tf.id)];
+      objetivos.push({
+        id: tf.id,
+        nombre: nombreDeFigura(estado, tf),
+        bando: tf.bando,
+        util: true,
+        aviso: null,
+        afectados: orden.map((id) => { const f = figuraPorId(estado, id); return f ? nombreDeFigura(estado, f) : id; }),
+      });
+    }
+    objetivos.sort((a, b) => (a.id < b.id ? -1 : (a.id > b.id ? 1 : 0)));
+    hay_util = objetivos.length > 0;
   } else if (efectoLinea) {
     forma_objetivo = 'direccion';
     for (const dir of DIRECCIONES_LINEA) {
