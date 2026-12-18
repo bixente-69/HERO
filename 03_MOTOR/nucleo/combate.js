@@ -1,4 +1,4 @@
-import { casillasDePieza, parseCasilla } from './coordenadas.js';
+import { casillasDePieza, nombreCasilla, parseCasilla } from './coordenadas.js';
 import { clonar, figuraPorId } from './estado.js';
 import { tirarOPedir } from './turno.js';
 import { puedePasar } from '../geometria/geometria.js';
@@ -219,6 +219,21 @@ function parejasDiagonales(a, b) {
   });
 }
 
+// Solo cuentan paredes y puertas cerradas (no figuras, muebles ni rocas) para saber si una esquina está abierta.
+function bordeSinPared(estado, desde, hacia) {
+  const r = puedePasar(estado, desde, hacia, { figuras: false });
+  return r.permitido || !['pared', 'puerta_cerrada', 'fuera_del_tablero', 'no_adyacente'].includes(r.motivo);
+}
+
+function esquinaAbierta(estado, desde, hacia) {
+  const a = parseCasilla(desde);
+  const b = parseCasilla(hacia);
+  if (!a || !b) return false;
+  return [nombreCasilla(b.c, a.r), nombreCasilla(a.c, b.r)].some((lado) => (
+    bordeSinPared(estado, desde, lado) && bordeSinPared(estado, lado, hacia)
+  ));
+}
+
 function piezaOcupaCasilla(pieza, casilla) {
   return pieza?.pos != null && casillasDePieza(pieza).includes(casilla);
 }
@@ -271,8 +286,13 @@ export function evaluarAlcanceAtaque(
   }
 
   if (modalidad === 'diagonal') {
-    const pareja = perfil.diagonal ? parejasDiagonales(atacante, objetivo)[0] : null;
-    if (!pareja) return { ok: false, motivo: 'no_adyacente', modalidad };
+    const parejas = perfil.diagonal ? parejasDiagonales(atacante, objetivo) : [];
+    if (parejas.length === 0) return { ok: false, motivo: 'no_adyacente', modalidad };
+    // 18/12/2026 (regla de la casa): en una esquina con pared se ve medio enemigo y se puede atacar en diagonal; si la esquina
+    // está cerrada por los dos lados (una pared tapa una mitad y otra la otra, p. ej. dos salas que se tocan por la punta)
+    // no se ve nada y no se puede. Vale si hay al menos un camino en «L» (dos pasos rectos) sin pared ni puerta cerrada.
+    const pareja = parejas.find(({ desde, hacia }) => esquinaAbierta(estado, desde, hacia));
+    if (!pareja) return { ok: false, motivo: 'sin_linea_de_vision', modalidad };
     return { ok: true, modalidad, ...pareja };
   }
 

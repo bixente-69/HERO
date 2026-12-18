@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-18 · app 0.34.1 -->
+<!-- cuaderno: actualizado 2026-12-18 · app 0.34.2 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **18/12/2026 · versión 0.34.2** · **Diagonal en esquinas (R8)**: se puede atacar en diagonal si se ve medio enemigo; si la esquina está cerrada por los dos lados, no.
 - **18/12/2026 · versión 0.34.1** · **Ráfaga Arcana arreglada**: al usarla eliges **a qué enemigo apuntas** (como un disparo) y la hoja dice a quién más alcanza el rayo. Antes pedía una dirección y salía «No hay un objetivo válido para esto ahora». **Partidas guardadas de antes del 17/12**: al continuarlas, el Catalizador arcano de Vaerix y la Ráfaga Arcana pasan a la regla de ahora (R7). Antes seguían con la vieja (disparo gratis y Ráfaga al primer enemigo) aunque la carta dijera otra cosa.
 - **18/12/2026 · versión 0.34.0** · **Pueblo**: en la Armería y en la Choza del alquimista, debajo de la carta del héroe, está todo lo que tiene; cada cosa se puede dejar **puesta** o **en la mochila**, y eso es lo que lleva al salir a la misión siguiente. La carta cambia al momento y dice qué cifra sube o baja. En la Taberna salen primero los héroes que siguen, y cada uno puede **dar un objeto a un compañero**. «Volver» (y Esc) dentro de un sitio del pueblo te devuelve a la plaza.
 - **16/12/2026 · versión 0.33.0** · Nace este cuaderno. Se abre desde el inicio de la app, tanto en DesHero como en Herodes.
@@ -97,7 +98,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Combate
 <!-- para: deshero -->
 
-- **Cuerpo a cuerpo**: contra un enemigo pegado a ti. En diagonal solo con armas que lo permitan (Espada larga, Bastón, Catalizador arcano…) y si se ve la casilla.
+- **Cuerpo a cuerpo**: contra un enemigo pegado a ti. En diagonal solo con armas que lo permitan (Espada larga, Bastón, Catalizador arcano…) y si se ve el enemigo: en una esquina con pared basta con ver medio enemigo; si la esquina está cerrada por los dos lados, o hay una pared recta en medio, no (R8).
 - **A distancia**: arco, armas arrojadizas, hechizos de ataque. Necesitas **ver** al objetivo: una línea recta sin paredes, puertas cerradas, figuras ni muebles altos por medio.
 - **Rozando la punta de una esquina** (la línea pasa justo por el pico de una pared): desde ahí se ve medio cuerpo del enemigo. Se puede **lanzar un hechizo**, pero **no disparar** (la app te dirá que es casi imposible).
 - **Dados de combate**: el que ataca tira sus dados; cada **calavera** es un golpe. El que defiende tira los suyos: el héroe para con **escudo blanco**, el monstruo con **escudo negro**. **Daño = calaveras − escudos** (mínimo 0).
