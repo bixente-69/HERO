@@ -1,5 +1,6 @@
 import { hayTiendas } from '../logica/pueblo.js';
 import { resumenTaberna, fichaTaberna } from '../logica/taberna.js';
+import { nombreObjeto } from '../logica/nombre_objeto.js';
 import { cuentasDelPueblo } from '../logica/cuentas.js';
 import { dibujarCarta } from '../../06_PERSONAJES/index.js';
 import { datosDeCarta, urlImagenCatalogo } from './datos_carta.js';
@@ -62,6 +63,11 @@ export function dibujarPueblo(raiz, contexto = {}) {
   let libroDoc = null; let campanaDoc = null; let personajes = []; let informe = [];
   let catalogo = null; let datos = {}; let procesando = false; let graficos = null;
   let entradaPueblo = []; let heroeReciente = null; let nodoCuentas = null;
+  let cesion = null; let mensajeCesion = ''; let procesandoCesion = false;
+  const baja = contexto.ctx?.registrarPasoAtras?.(() => {
+    if (sitio) { sitio = null; heroeReciente = null; render(); return true; }
+    return false;
+  });
 
   const ir = (area, sub) => { try { navegar(area, sub); } catch (_) { try { navegar(area, { sub }); } catch (_) {} } };
   const boton = (accion, texto, fn, clase = 'camp-pueblo-btn') => {
@@ -76,13 +82,18 @@ export function dibujarPueblo(raiz, contexto = {}) {
       if (!libroDoc || libroDoc.ok === false) throw new Error(libroDoc?.texto || TXB2.errorCargar);
       if (libroDoc.campana_id) { try { campanaDoc = await controlador.campana(libroDoc.campana_id); } catch (_) {} }
       const estadoPrevio = libroDoc.estado;
+      let personajesPueblo = [];
       if (libroDoc.fase === 'pueblo') {
         try {
           const res = await controlador.pueblo(libroId);
-          if (res?.ok) { libroDoc = res.libro ?? libroDoc; if (estadoPrevio === 'terminada') libroDoc.estado = 'terminada'; personajes = res.personajes ?? []; informe = res.informe ?? []; }
-          else personajes = await controlador.personajes(libroId);
-        } catch (_) { personajes = await controlador.personajes?.(libroId) ?? []; }
-      } else { try { personajes = await controlador.personajes?.(libroId) ?? []; } catch (_) { personajes = []; } }
+          if (res?.ok) { libroDoc = res.libro ?? libroDoc; if (estadoPrevio === 'terminada') libroDoc.estado = 'terminada'; personajesPueblo = res.personajes ?? []; informe = res.informe ?? []; }
+        } catch (_) {}
+      }
+      let todos = [];
+      try { todos = await controlador.personajes?.(libroId) ?? []; } catch (_) {}
+      const combinados = new Map((Array.isArray(todos) ? todos : []).filter((p) => p?.id).map((p) => [p.id, p]));
+      for (const p of Array.isArray(personajesPueblo) ? personajesPueblo : []) if (p?.id) combinados.set(p.id, p);
+      personajes = [...combinados.values()];
       if (!Array.isArray(personajes)) personajes = []; if (!Array.isArray(informe)) informe = [];
       const activosEntrada = new Set((libroDoc.heroes ?? []).filter((h) => h.estado === 'activo').map((h) => h.personaje ?? h.id));
       entradaPueblo = structuredClone(personajes.filter((p) => activosEntrada.has(p.id)));
@@ -107,6 +118,28 @@ export function dibujarPueblo(raiz, contexto = {}) {
     } catch (e) { procesando = false; error = e?.message || TXB2.errorAvanzar; render(); }
   }
 
+  function mezclarPersonajes(nuevos) {
+    const mapa = new Map(personajes.filter((p) => p?.id).map((p) => [p.id, p]));
+    for (const p of Array.isArray(nuevos) ? nuevos : []) if (p?.id) mapa.set(p.id, p);
+    personajes = [...mapa.values()];
+  }
+
+  async function confirmarCesion(deId, aId, ref) {
+    if (procesandoCesion) return;
+    procesandoCesion = true; mensajeCesion = ''; render();
+    try {
+      const res = await controlador.cederObjeto?.(libroId, deId, aId, ref);
+      if (res?.ok) {
+        const devueltos = Array.isArray(res.personajes) ? res.personajes : [res.de, res.a];
+        mezclarPersonajes(devueltos);
+      }
+      mensajeCesion = res?.texto || (res?.ok ? 'Objeto entregado.' : 'No se pudo entregar el objeto.');
+    } catch (_) {
+      mensajeCesion = 'No se pudo entregar el objeto.';
+    }
+    cesion = null; procesandoCesion = false; render();
+  }
+
   function dibujarInforme() {
     const details = doc.createElement('details'); details.open = true; details.setAttribute('open', ''); details.className = 'camp-pueblo-descanso';
     const sum = doc.createElement('summary'); sum.textContent = TXB2.seccionRecuperacion; details.append(sum);
@@ -122,14 +155,38 @@ export function dibujarPueblo(raiz, contexto = {}) {
   }
 
   function dibujarTaberna() {
-    const resumen = resumenTaberna(libroDoc, personajes); const sec = doc.createElement('section'); sec.setAttribute('data-zona', 'taberna'); sec.setAttribute('data-hueco', resumen.hayHueco ? 'si' : 'no'); sec.className = 'camp-pueblo-seccion-taberna';
+    const resumen = resumenTaberna(libroDoc, personajes, catalogo); const sec = doc.createElement('section'); sec.setAttribute('data-zona', 'taberna'); sec.setAttribute('data-hueco', resumen.hayHueco ? 'si' : 'no'); sec.className = 'camp-pueblo-seccion-taberna';
     const h2 = doc.createElement('h2'); h2.textContent = TXB2.seccionTaberna; const p = doc.createElement('p'); p.textContent = resumen.texto; const rejilla = doc.createElement('div'); rejilla.className = 'camp-taberna-cartas';
     for (const h of resumen.heroes) {
       const heroeLibro = (libroDoc.heroes ?? []).find((x) => (x.personaje ?? x.id) === h.id) ?? {}; const personaje = personajes.find((x) => x.id === h.id) ?? { id: h.id, nombre: h.nombre };
       const ficha = fichaTaberna(heroeLibro, personaje, catalogo); const art = doc.createElement('article'); art.setAttribute('data-zona', 'carta-taberna'); art.setAttribute('data-heroe', h.id || ''); art.setAttribute('data-estado', h.estado); art.className = `camp-taberna-carta${h.estado === 'activo' ? '' : ' camp-taberna-gris'}`;
       if (h.estado === 'activo') {
         const visual = doc.createElement('div'); visual.className = 'camp-taberna-carta-visual'; visual.append(dibujarCarta(doc, datosDeCarta(personaje, catalogo), { urlImagen: urlImagenCatalogo })); art.append(visual);
-        for (const texto of [h.texto, `Lleva: ${ficha.lleva.length ? ficha.lleva.join(', ') : 'Nada'}`, `Guarda: ${ficha.guarda.length ? ficha.guarda.join(', ') : 'Nada'}`]) { const linea = doc.createElement('p'); linea.textContent = texto; art.append(linea); }
+        const lineaEstado = doc.createElement('p'); lineaEstado.textContent = h.texto; art.append(lineaEstado);
+        const equipo = Array.isArray(personaje?.equipo) ? personaje.equipo : [];
+        for (const [titulo, llevaPuesto] of [['Lleva', true], ['Guarda', false]]) {
+          const piezas = equipo.filter((pieza) => (pieza?.equipado === true) === llevaPuesto);
+          const grupo = doc.createElement('div'); grupo.className = 'camp-taberna-equipo';
+          const encabezado = doc.createElement('p'); encabezado.textContent = `${titulo}: ${piezas.length ? '' : 'Nada'}`; grupo.append(encabezado);
+          for (const pieza of piezas) {
+            const fila = doc.createElement('div'); fila.className = 'camp-taberna-objeto';
+            const nombre = doc.createElement('span'); const cantidad = Number.isInteger(pieza?.cantidad) ? pieza.cantidad : 1;
+            nombre.textContent = `${nombreObjeto(pieza?.ref, catalogo)}${cantidad > 1 ? ` ×${cantidad}` : ''}`;
+            const dar = boton('ceder-objeto', 'Dar a un compañero', () => { cesion = { deId: h.id, ref: pieza.ref }; mensajeCesion = ''; render(); }, 'camp-pueblo-btn camp-taberna-dar');
+            dar.setAttribute('data-ref', pieza.ref); dar.disabled = procesandoCesion; fila.append(nombre, dar); grupo.append(fila);
+          }
+          art.append(grupo);
+        }
+        if (cesion?.deId === h.id) {
+          const elegir = doc.createElement('div'); elegir.setAttribute('data-zona', 'elegir-companero'); elegir.className = 'camp-taberna-elegir';
+          const pregunta = doc.createElement('p'); pregunta.textContent = '¿A quién se lo da?'; elegir.append(pregunta);
+          for (const companero of resumen.heroes.filter((otro) => otro.estado === 'activo' && otro.id !== h.id)) {
+            const destino = boton('ceder-a', companero.nombre, () => confirmarCesion(h.id, companero.id, cesion.ref), 'camp-pueblo-btn');
+            destino.setAttribute('data-heroe', companero.id); destino.disabled = procesandoCesion; elegir.append(destino);
+          }
+          const cancelar = boton('cancelar-cesion', 'Cancelar', () => { cesion = null; mensajeCesion = ''; render(); }, 'camp-pueblo-btn camp-pueblo-btn-volver');
+          cancelar.disabled = procesandoCesion; elegir.append(cancelar); art.append(elegir);
+        }
         const historia = doc.createElement('details'); historia.setAttribute('data-zona', 'historia-heroe'); const sum = doc.createElement('summary'); sum.textContent = 'Su historia'; historia.append(sum);
         for (const m of ficha.historia) { const linea = doc.createElement('p'); linea.textContent = `${m.mision || 'Misión'} · ${m.resultado || 'sin resultado'} · ${m.oro} de oro`; historia.append(linea); } art.append(historia);
       } else {
@@ -139,7 +196,9 @@ export function dibujarPueblo(raiz, contexto = {}) {
       }
       rejilla.append(art);
     }
-    sec.append(h2, p, rejilla); const orden = siguienteMision(libroDoc);
+    sec.append(h2, p);
+    if (mensajeCesion) { const aviso = doc.createElement('p'); aviso.setAttribute('data-zona', 'aviso-cesion'); aviso.setAttribute('role', 'status'); aviso.textContent = mensajeCesion; sec.append(aviso); }
+    sec.append(rejilla); const orden = siguienteMision(libroDoc);
     if (resumen.hayHueco && orden != null && libroDoc?.estado !== 'terminada') sec.append(boton('elegir-sustituto', TXB2.elegirSustituto, () => avanzar(false, `nueva/campana/${libroId}/${orden}`)));
     return sec;
   }
@@ -179,7 +238,7 @@ export function dibujarPueblo(raiz, contexto = {}) {
     const nombre = campanaDoc?.pueblo || NOMBRE_PUEBLO_POR_DEFECTO; const cab = cabeceraGrafica(graficos.pueblo, nombre, 'camp-pueblo-portada', 'fondo-pueblo');
     cab.h.setAttribute('data-campo', 'nombre-pueblo'); const sub = doc.createElement('p'); const siguiente = siguienteMision(libroDoc);
     sub.textContent = `${campanaDoc?.titulo || 'La campaña'} · ${siguiente == null ? 'la campaña ha terminado' : `descansáis antes de la misión ${siguiente}`}`; cab.capa.append(sub); plaza.append(cab.header);
-    const resumen = resumenTaberna(libroDoc, personajes); const grid = doc.createElement('div'); grid.className = 'camp-pueblo-sitios';
+    const resumen = resumenTaberna(libroDoc, personajes, catalogo); const grid = doc.createElement('div'); grid.className = 'camp-pueblo-sitios';
     for (const s of SITIOS) { const b = boton('entrar-sitio', '', () => { sitio = s.id; heroeReciente = null; render(); }, 'camp-pueblo-sitio-btn'); b.setAttribute('data-sitio', s.id); const img = imagen(doc, graficos[s.id], 'camp-pueblo-sitio-miniatura'); if (img) b.append(img); const nom = doc.createElement('strong'); nom.textContent = s.nombre; const linea = doc.createElement('span'); linea.textContent = s.linea; b.append(nom, linea); if (s.id === 'taberna' && resumen.hayHueco) { const aviso = doc.createElement('em'); aviso.textContent = 'Hay un hueco en el grupo'; b.append(aviso); } grid.append(b); }
     plaza.append(grid, dibujarInforme()); const acciones = doc.createElement('div'); acciones.className = 'camp-pueblo-acciones';
     const misiones = Array.isArray(libroDoc.misiones) ? libroDoc.misiones : []; const fin = libroDoc.estado === 'terminada' || (misiones.length > 0 && misiones.every((m) => m.estado === 'hecha')) || siguiente === null;
@@ -208,5 +267,5 @@ export function dibujarPueblo(raiz, contexto = {}) {
   }
 
   cargar();
-  return { desmontar() { desmontado = true; try { raiz.replaceChildren(); } catch (_) {} } };
+  return { desmontar() { desmontado = true; baja?.(); try { raiz.replaceChildren(); } catch (_) {} } };
 }

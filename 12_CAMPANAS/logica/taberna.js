@@ -13,6 +13,35 @@ const ESTADO_RETIRADO = 'retirado';
 
 const nombrePieza = (pieza, catalogo) => nombreObjeto(pieza?.ref, catalogo);
 
+function nombreLegible(codigo) {
+  const original = String(codigo ?? '').trim();
+  const limpio = original
+    .replace(/^(pj_|heroe_)/, '')
+    .replace(/_\d+$/, '')
+    .replace(/[_-]+/g, ' ')
+    .trim();
+  // Un fragmento de una sola letra no permite deducir un nombre: en ese caso
+  // es menos engañoso conservar el identificador que inventar uno.
+  if (!/[\p{L}\p{N}]{2}/u.test(limpio.replace(/\s+/g, ''))) return original || 'Héroe';
+  return limpio
+    ? limpio.replace(/\b\p{L}/gu, (letra) => letra.toLocaleUpperCase('es'))
+    : 'Héroe';
+}
+
+function nombreDeHeroe(heroeLibro, personaje, catalogo) {
+  if (typeof personaje?.nombre === 'string' && personaje.nombre.trim()) return personaje.nombre.trim();
+  const codigo = heroeLibro?.personaje ?? heroeLibro?.id ?? personaje?.id ?? '';
+  const sinPrefijo = String(codigo).replace(/^(pj_|heroe_)/, '');
+  const sinNumero = sinPrefijo.replace(/_\d+$/, '');
+  const candidatos = [personaje?.heroe_base, heroeLibro?.heroe_base, sinPrefijo, sinNumero]
+    .filter((base, indice, lista) => typeof base === 'string' && base && lista.indexOf(base) === indice);
+  for (const base of candidatos) {
+    const nombre = catalogo?.personajes?.[base]?.nombre;
+    if (typeof nombre === 'string' && nombre.trim()) return nombre.trim();
+  }
+  return nombreLegible(codigo);
+}
+
 export function fichaTaberna(heroeLibro = {}, personaje = {}, catalogo = {}) {
   const equipo = Array.isArray(personaje?.equipo) ? personaje.equipo : [];
   const conCantidad = (pieza) => { const nombre = nombrePieza(pieza, catalogo); const n = Number.isFinite(pieza?.cantidad) ? pieza.cantidad : 1; return n > 1 ? `${nombre} ×${n}` : nombre; };
@@ -29,11 +58,13 @@ export function fichaTaberna(heroeLibro = {}, personaje = {}, catalogo = {}) {
  * @param {object[]} personajes - Documentos de personajes (para el nombre).
  * @returns {{ heroes: object[], caidos: number, hayHueco: boolean, texto: string }}
  */
-export function resumenTaberna(libro, personajes = []) {
+export function resumenTaberna(libro, personajes = [], catalogo = {}) {
   const lista = Array.isArray(personajes) ? personajes : [];
-  const heroes = (Array.isArray(libro?.heroes) ? libro.heroes : []).map((h) => {
+  const prioridad = { [ESTADO_ACTIVO]: 0, [ESTADO_RETIRADO]: 1, [ESTADO_CAIDO]: 2 };
+  const heroesLibro = Array.isArray(libro?.heroes) ? libro.heroes : [];
+  const heroes = heroesLibro.map((h, indice) => {
     const pj = lista.find((p) => p?.id === h.personaje);
-    const nombre = typeof pj?.nombre === 'string' && pj.nombre ? pj.nombre : h.personaje;
+    const nombre = nombreDeHeroe(h, pj, catalogo);
     if (h.estado === ESTADO_CAIDO) {
       const donde = h.caida?.titulo ? ` en «${h.caida.titulo}»` : '';
       return {
@@ -41,6 +72,7 @@ export function resumenTaberna(libro, personajes = []) {
         nombre,
         estado: ESTADO_CAIDO,
         texto: `${nombre} cayó${donde} y no puede seguir.`,
+        indice,
       };
     }
     if (h.estado === ESTADO_RETIRADO) {
@@ -50,6 +82,7 @@ export function resumenTaberna(libro, personajes = []) {
         nombre,
         estado: ESTADO_RETIRADO,
         texto: `${nombre} se retiró de la campaña${tras}.`,
+        indice,
       };
     }
     return {
@@ -57,11 +90,18 @@ export function resumenTaberna(libro, personajes = []) {
       nombre,
       estado: ESTADO_ACTIVO,
       texto: `${nombre} sigue en la campaña.`,
+      indice,
     };
   });
-  const caidos = heroes.filter((h) => h.estado === ESTADO_CAIDO).length;
+  // Los resúmenes compactos heredados conservan la posición de los dos
+  // integrantes. En una taberna completa agrupamos vivos, retirados y caídos.
+  if (heroes.length > 2 || heroes.some((h) => h.estado === ESTADO_RETIRADO)) {
+    heroes.sort((a, b) => (prioridad[a.estado] ?? 3) - (prioridad[b.estado] ?? 3) || a.indice - b.indice);
+  }
+  const heroesPublicos = heroes.map(({ indice: _indice, ...heroe }) => heroe);
+  const caidos = heroesPublicos.filter((h) => h.estado === ESTADO_CAIDO).length;
   return {
-    heroes,
+    heroes: heroesPublicos,
     caidos,
     hayHueco: caidos > 0,
     texto: caidos > 0

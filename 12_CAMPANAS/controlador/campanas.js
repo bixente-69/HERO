@@ -58,6 +58,11 @@ import {
 } from '../logica/tiendas.js';
 
 import {
+  cambiarPuesto,
+  cederObjeto as logicaCederObjeto,
+} from '../logica/inventario.js';
+
+import {
   siguienteMision,
   puedeLanzar,
   resumenDeCampana,
@@ -1113,6 +1118,101 @@ export function crearControladorCampanas({
     }
   }
 
+  async function heroeActivoDelLibro(libroDoc, personajeId, personajesCampana) {
+    const entrada = Array.isArray(libroDoc?.heroes)
+      ? libroDoc.heroes.find((heroe) => (heroe?.personaje ?? heroe?.id) === personajeId)
+      : null;
+    if (!entrada || entrada.estado !== 'activo') {
+      return { ok: false, texto: 'Ese héroe no está activo en esta campaña.' };
+    }
+    let personaje = personajesCampana.find((candidato) => candidato?.id === personajeId) ?? null;
+    if (!personaje && almacen?.cargar) {
+      try { personaje = await almacen.cargar('personajes', personajeId); } catch (_) {}
+    }
+    if (!personaje) return { ok: false, texto: 'No se encontró al héroe.' };
+    if (personaje.origen !== `campana:${libroDoc.id}`) {
+      return { ok: false, texto: 'Ese héroe no pertenece a esta campaña.' };
+    }
+    if (personaje.muerto === true || personaje.estado === 'muerto') {
+      return { ok: false, texto: 'Ese héroe ya no está activo en esta campaña.' };
+    }
+    return { ok: true, personaje };
+  }
+
+  function sustituirPersonajes(personajesCampana, cambios) {
+    const porId = new Map(cambios.map((personaje) => [personaje.id, personaje]));
+    const resultado = personajesCampana.map((personaje) => porId.get(personaje.id) ?? personaje);
+    for (const personaje of cambios) {
+      if (!resultado.some((existente) => existente.id === personaje.id)) resultado.push(personaje);
+    }
+    return resultado;
+  }
+
+  async function equiparEnPueblo(libroId, personajeId, ref, puesto) {
+    if (typeof libroId !== 'string' || !libroId) return { ok: false, texto: 'No se encontró la campaña.' };
+    if (typeof personajeId !== 'string' || !personajeId) return { ok: false, texto: 'No se encontró al héroe.' };
+    try {
+      const l = await obtenerLibro(libroId);
+      if (!l) return { ok: false, texto: 'No se encontró el libro de campaña.' };
+      if (l.fase === 'jugando') {
+        return { ok: false, texto: 'Con una misión en juego no se puede cambiar el equipo.' };
+      }
+      const personajesCampana = await obtenerPersonajesDeCampana(libroId);
+      const hallado = await heroeActivoDelLibro(l, personajeId, personajesCampana);
+      if (!hallado.ok) return hallado;
+      const res = cambiarPuesto(hallado.personaje, ref, puesto, catalogo, { fecha: obtenerFecha() });
+      if (!res.ok) return res;
+
+      const nuevosPersonajes = sustituirPersonajes(personajesCampana, [res.personaje]);
+      await almacen?.guardar?.('personajes', res.personaje.id, res.personaje);
+      bus?.emitir?.('personaje_cambiado', res.personaje);
+      await guardarEnDisco(l, nuevosPersonajes);
+      return {
+        ok: true,
+        personaje: res.personaje,
+        personajes: nuevosPersonajes,
+        cambios: res.cambios,
+        texto: res.texto,
+      };
+    } catch (_) {
+      return { ok: false, texto: 'No se pudo cambiar el equipo.' };
+    }
+  }
+
+  async function cederObjeto(libroId, deId, aId, ref) {
+    if (typeof libroId !== 'string' || !libroId) return { ok: false, texto: 'No se encontró la campaña.' };
+    if (typeof deId !== 'string' || !deId || typeof aId !== 'string' || !aId) {
+      return { ok: false, texto: 'No se encontró a uno de los héroes.' };
+    }
+    if (deId === aId) return { ok: false, texto: 'No puede darse un objeto a sí mismo.' };
+    try {
+      const l = await obtenerLibro(libroId);
+      if (!l) return { ok: false, texto: 'No se encontró el libro de campaña.' };
+      if (l.fase === 'jugando') {
+        return { ok: false, texto: 'Con una misión en juego no se pueden entregar objetos.' };
+      }
+      const personajesCampana = await obtenerPersonajesDeCampana(libroId);
+      const [origen, destino] = await Promise.all([
+        heroeActivoDelLibro(l, deId, personajesCampana),
+        heroeActivoDelLibro(l, aId, personajesCampana),
+      ]);
+      if (!origen.ok) return origen;
+      if (!destino.ok) return destino;
+      const res = logicaCederObjeto(origen.personaje, destino.personaje, ref, catalogo, { fecha: obtenerFecha() });
+      if (!res.ok) return res;
+
+      const nuevosPersonajes = sustituirPersonajes(personajesCampana, [res.de, res.a]);
+      await almacen?.guardar?.('personajes', res.de.id, res.de);
+      await almacen?.guardar?.('personajes', res.a.id, res.a);
+      bus?.emitir?.('personaje_cambiado', res.de);
+      bus?.emitir?.('personaje_cambiado', res.a);
+      await guardarEnDisco(l, nuevosPersonajes);
+      return { ok: true, de: res.de, a: res.a, personajes: nuevosPersonajes, texto: res.texto };
+    } catch (_) {
+      return { ok: false, texto: 'No se pudo entregar el objeto.' };
+    }
+  }
+
   function catalogoEquipo() {
     return catalogo;
   }
@@ -1166,6 +1266,8 @@ export function crearControladorCampanas({
     importar,
     registrarHeroes,
     comprarYVender,
+    equiparEnPueblo,
+    cederObjeto,
     catalogoEquipo,
     datosTiendas,
     leerDatos,

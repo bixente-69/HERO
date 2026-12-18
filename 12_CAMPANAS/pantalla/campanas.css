@@ -712,3 +712,51 @@
   gap: 10px;
   align-items: center;
 }
+
+/* Entrega de objetos en la taberna */
+[data-campanas="raiz"] .camp-taberna-equipo {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+[data-campanas="raiz"] .camp-taberna-equipo > p {
+  margin: 0;
+  font-weight: 700;
+}
+
+[data-campanas="raiz"] .camp-taberna-objeto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--e-borde) 35%, transparent);
+}
+
+[data-campanas="raiz"] .camp-taberna-dar {
+  min-height: 36px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+[data-campanas="raiz"] .camp-taberna-elegir,
+[data-campanas="raiz"] [data-zona="aviso-cesion"] {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid var(--e-boton);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--e-boton) 8%, var(--e-tarjeta));
+}
+
+[data-campanas="raiz"] .camp-taberna-elegir {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+[data-campanas="raiz"] .camp-taberna-elegir > p {
+  flex-basis: 100%;
+  margin: 0;
+  font-weight: 700;
+}

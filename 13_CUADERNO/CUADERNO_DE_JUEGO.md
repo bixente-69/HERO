@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-16 · app 0.33.0 -->
+<!-- cuaderno: actualizado 2026-12-18 · app 0.34.0 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **18/12/2026 · versión 0.34.0** · **Pueblo**: en la Armería y en la Choza del alquimista, debajo de la carta del héroe, está todo lo que tiene; cada cosa se puede dejar **puesta** o **en la mochila**, y eso es lo que lleva al salir a la misión siguiente. La carta cambia al momento y dice qué cifra sube o baja. En la Taberna salen primero los héroes que siguen, y cada uno puede **dar un objeto a un compañero**. «Volver» (y Esc) dentro de un sitio del pueblo te devuelve a la plaza.
 - **16/12/2026 · versión 0.33.0** · Nace este cuaderno. Se abre desde el inicio de la app, tanto en DesHero como en Herodes.
 - **16/12/2026 · versión 0.33.0** · **Equipo (R7)**: la Ráfaga Arcana de Vaerix cambia (gasta la acción, se apunta como un disparo y atraviesa a todos los enemigos de la línea). El Catalizador arcano da 2 dados cuerpo a cuerpo y en diagonal. La Varita de Celeridad ya funciona. Si encuentras algo que no puedes usar, pasa solo al compañero más cercano que sí pueda. Los artefactos de ataque y defensa ya cuentan en partida, las armas con más dados contra un tipo de enemigo también, y las raquetas y los brazales dan casillas extra. La carta del héroe enseña de dónde sale cada cifra. **Las partidas ya empezadas siguen con las reglas de antes hasta la misión siguiente.**
 - **16/12/2026 · versión 0.32.1** · La puerta secreta que encuentras **queda abierta** en el acto (R6).
@@ -156,7 +157,7 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 
 - La misión se gana al **cumplir el objetivo** y **volver a la escalera** (salvo las misiones que digan otra cosa, por ejemplo las que acaban al derrotar al jefe).
 - Un héroe muerto queda fuera de esa misión. En la siguiente se puede seguir con un héroe nuevo.
-- **Campañas**: cada misión empieza con el héroe como acabó la anterior. Entre misiones se pasa por el **pueblo**, donde se compra equipo con el oro ganado.
+- **Campañas**: cada misión empieza con el héroe como acabó la anterior. Entre misiones se pasa por el **pueblo**, donde se compra equipo con el oro ganado. En la Armería y la Choza decides qué lleva **puesto** y qué va **en la mochila** (lo puesto es lo que usará en la misión siguiente); en la Taberna puedes pasar objetos de un héroe a otro.
 - **Descanso del pueblo, siempre**: tras cualquier final (victoria, derrota o abandono) el pueblo devuelve a los héroes sus PC, PM y hechizos. Las **recompensas**, en cambio, solo si se cumplió el objetivo principal.
 - **Guardar**: puedes guardar la partida y seguirla otro día desde «Continuar una partida guardada». Las de campaña dicen «Campaña: …» y «Misión N: …».
 

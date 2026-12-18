@@ -89,6 +89,16 @@ export const TXT_TIENDAS = {
   baja: (nombre, antes, despues) => `${nombre} baja de ${antes ?? 0} a ${despues ?? 0}`,
   sinCambios: 'Tu carta no cambia.',
 
+  // Inventario
+  inventario: 'Lo que tiene',
+  ayudaInventario: 'Lo que lleve puesto es lo que usará al salir a la próxima misión',
+  loLlevaPuesto: '✓ Lo lleva puesto',
+  enMochila: 'En la mochila',
+  quitarselo: 'Quitárselo',
+  ponerselo: 'Ponérselo',
+  equipoCambiado: 'Equipo actualizado.',
+  errorEquipo: 'No se pudo cambiar el equipo.',
+
   // Avisos
   hecho: (compras, ventas, oroFinal) => {
     const listaCompras = Array.isArray(compras) ? compras.filter(Boolean) : [];
