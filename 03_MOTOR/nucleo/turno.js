@@ -4,6 +4,7 @@ import { caducar, gastarGuardados } from './estados.js';
 import { romperSinMonstruosALaVista, tirarParaRomper } from './rotura_estados.js';
 import { casillaLibreDeEntrada, casillaLibreEnEscalera } from './escalera.js';
 import { comprobarEncierro } from './encierro.js';
+import { destaparSiOculto } from '../acciones/mirar.js';
 
 export const COSTE_SALTO = 2;
 export const PM_POR_DESCANSO = 1;
@@ -220,6 +221,8 @@ export function empezarTurnoDe(ctx, id) {
   delete turno.hechizos_turno;
   ctx.emitir({ tipo: 'turno_heroe_iniciado', heroe: id });
   if (entrada != null) ctx.emitir({ tipo: 'heroe_entra', heroe: id, pos: entrada });
+  // 18/12/2026: rescate de partidas guardadas con un héroe en casilla sin descubrir (salto de umbral M10 antes del arreglo).
+  destaparSiOculto(ctx, figura);
 
   // 09/12/2026: encerrado sin salida -> cuenta atrás de 3 turnos y muerte de hambre (ver encierro.js)
   if (comprobarEncierro(ctx, figura)) return;

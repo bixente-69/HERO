@@ -12,7 +12,7 @@ import {
   puertasVisibles,
   rayo,
 } from '../geometria/vision.js';
-import { revelar } from '../geometria/niebla.js';
+import { estaRevelada, revelar } from '../geometria/niebla.js';
 
 export const tipo = 'mirar';
 export const tanda = 'A3a';
@@ -107,6 +107,20 @@ export function mirarDesde(ctx, actor, desde) {
   }
   completarIdsBloqueadasVisibles(ctx.estado, visibles);
   revelar(ctx, { salas, casillas: visibles, por: actor, motivo: 'mirada' });
+}
+
+/**
+ * 18/12/2026 (M10, Brynn atascado tras el umbral): un héroe o aliado que está en una casilla aún sin descubrir
+ * (llegó por un traslado que no miró) mira desde ahí. Sin esto la pantalla no deja pulsar ninguna casilla para moverse.
+ * Devuelve true si ha mirado.
+ */
+export function destaparSiOculto(ctx, figura) {
+  if (!figura?.pos || figura.vivo === false) return false;
+  if (figura.bando !== 'heroe' && figura.bando !== 'aliado') return false;
+  if (!ctx?.estado?.datos?.geometria || !ctx.estado.tablero?.reveladas) return false;
+  if (estaRevelada(ctx.estado, figura.pos)) return false;
+  mirarDesde(ctx, figura.id, figura.pos);
+  return true;
 }
 
 export function aplicar(ctx, accion) {

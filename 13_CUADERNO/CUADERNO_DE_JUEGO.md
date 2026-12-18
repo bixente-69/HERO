@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-18 · app 0.34.2 -->
+<!-- cuaderno: actualizado 2026-12-18 · app 0.34.3 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **18/12/2026 · versión 0.34.3** · **Salto de umbral (misión 10, El Castillo Misterioso)**: el héroe que salta por una puerta descubre la sala a la que llega, como al entrar andando. Antes podía quedarse atascado a oscuras. Si tu partida guardada se quedó así, al empezar el turno de ese héroe la sala se descubre sola.
 - **18/12/2026 · versión 0.34.2** · **Diagonal en esquinas (R8)**: se puede atacar en diagonal si se ve medio enemigo; si la esquina está cerrada por los dos lados, no.
 - **18/12/2026 · versión 0.34.1** · **Ráfaga Arcana arreglada**: al usarla eliges **a qué enemigo apuntas** (como un disparo) y la hoja dice a quién más alcanza el rayo. Antes pedía una dirección y salía «No hay un objetivo válido para esto ahora». **Partidas guardadas de antes del 17/12**: al continuarlas, el Catalizador arcano de Vaerix y la Ráfaga Arcana pasan a la regla de ahora (R7). Antes seguían con la vieja (disparo gratis y Ráfaga al primer enemigo) aunque la carta dijera otra cosa.
 - **18/12/2026 · versión 0.34.0** · **Pueblo**: en la Armería y en la Choza del alquimista, debajo de la carta del héroe, está todo lo que tiene; cada cosa se puede dejar **puesta** o **en la mochila**, y eso es lo que lleva al salir a la misión siguiente. La carta cambia al momento y dice qué cifra sube o baja. En la Taberna salen primero los héroes que siguen, y cada uno puede **dar un objeto a un compañero**. «Volver» (y Esc) dentro de un sitio del pueblo te devuelve a la plaza.

@@ -2,6 +2,7 @@ import { bordePuerta, casillasOcupadas, hayParedEntre, puedePasar, salaDe } from
 import { estaRevelada } from '../geometria/niebla.js';
 import { ORDEN_DIRECCIONES, casillasDePieza, parseCasilla, vecina } from './coordenadas.js';
 import { abrirPuertaADistancia, abrirSecretaHallada } from '../acciones/abrir_puerta.js';
+import { mirarDesde } from '../acciones/mirar.js';
 import { tirarDadoCombate, tirarDadoMovimiento } from './rng.js';
 import { tratarDanoRecibido } from './muerte.js';
 import { anotarOroHallado, anotarObjetoHallado } from './hallazgos.js';
@@ -459,6 +460,9 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
     if (ctx.estado.turno.actor === f.id) { ctx.estado.turno.movimiento.estado = 'terminado'; ctx.estado.turno.movimiento.restante = 0; }
     for (const otro of ctx.estado.mision?.momentos ?? []) if (otro.cuando?.tipo === 'llegar') recordarDentro(ctx.estado, otro);
     ctx.emitir({ tipo: 'figura_reubicada', figura: f.id, desde, hasta: destino, motivo: 'otro' });
+    // 18/12/2026 (M10, Brynn atascado): quien llega mira desde la casilla de llegada, como al entrar andando. Si no, la sala
+    // se quedaba sin descubrir (monstruos y puertas ocultos) y la pantalla no dejaba pulsar ninguna casilla para moverse.
+    if ((f.bando === 'heroe' || f.bando === 'aliado') && ctx.estado.datos?.geometria) mirarDesde(ctx, f.id, destino);
     return [{ tipo: 'teletransporte', figura: f.id, a: destino }];
   }
   if (efecto.tipo === 'caer_bloque') return caerBloque(ctx, efecto.casilla);
