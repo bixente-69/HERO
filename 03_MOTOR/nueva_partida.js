@@ -320,6 +320,8 @@ export function nuevaPartida({ paquete, personajes, ajustes, semilla, aFiguraIni
   if (objetivoPaquete.donde !== undefined) objetivo.donde = clonar(objetivoPaquete.donde);
   // Campo misión 4: piezas que hay que llevar (arcones a la escalera); ver nucleo/carga.js.
   if (objetivoPaquete.transporte && typeof objetivoPaquete.transporte === 'object') objetivo.transporte = clonar(objetivoPaquete.transporte);
+  // M10: otra forma de ganar (volver todos con el oro de la mina); ver nucleo/botin.js.
+  if (objetivoPaquete.alternativa && typeof objetivoPaquete.alternativa === 'object') objetivo.alternativa = clonar(objetivoPaquete.alternativa);
 
   const crearSecundario = (entrada, indice) => {
     const secundario = { id: entrada.id ?? `s${indice + 1}`, tipo: entrada.tipo, cumplido: false };

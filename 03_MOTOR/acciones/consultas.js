@@ -3,7 +3,15 @@ import { figuraPorId, clonar, normalizarEstado } from '../nucleo/estado.js';
 import { AccionNoImplementada, ResolutorNoImplementado } from '../nucleo/errores.js';
 import { MANEJADORES, TIPOS_ACCION } from './index.js';
 import { ordenActivacion, elegirHechizoTerror } from '../nucleo/zargon_ia.js';
+import { botinImpideAtacar } from '../nucleo/botin.js';
+import { resolverEntrada } from '../nucleo/efectos.js';
 import { esAliadoDeMision, ACCIONES_DEL_ALIADO_DE_MISION } from '../nucleo/turno.js';
+
+function puertaParaGenio(estado, hechizo) {
+  const efectos = resolverEntrada(estado.datos?.catalogo ?? {}, hechizo)?.efectos ?? [];
+  if (!efectos.some((e) => e?.tipo === 'genio')) return null;
+  return (estado.tablero?.puertas ?? []).find((p) => p?.estado === 'cerrada' && p.id != null)?.id ?? null;
+}
 
 export function accionesPosibles(estado, actor) {
   if (!estado?.datos) return [];
@@ -33,6 +41,9 @@ export function accionesPosibles(estado, actor) {
           if (objs && objs.length > 0) {
             accionEnsayo = { ...accion, ...(armaEnsayo ? { arma: armaEnsayo } : {}), objetivo: objs[0] };
           }
+        } else if (tipo === 'lanzar_hechizo' && botinImpideAtacar(normalizado, figuraActor) && puertaParaGenio(normalizado, accion.hechizo)) {
+          // M10: quien carga el oro no puede atacar con el Genio, pero sí abrir una puerta con él.
+          accionEnsayo = { ...accion, parametros: { modo: 'puerta', puerta: puertaParaGenio(normalizado, accion.hechizo) } };
         } else if (tipo === 'lanzar_hechizo' && (accion.objetivos === undefined && accion.objetivo === undefined)) {
           const objs = manejador.objetivos?.(normalizado, accion);
           if (objs && objs.length > 0) {

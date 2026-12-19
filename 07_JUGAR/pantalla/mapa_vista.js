@@ -1433,6 +1433,19 @@ export function dibujarZonaMapa(doc, {
       elFig.append(marca);
     }
 
+    // M10 (19/12/2026): quien carga el oro de la mina lleva una moneda en la esquina de su ficha.
+    if (f.botin) {
+      elFig.setAttribute('data-botin', String(f.botin.id));
+      elFig.classList.add('con-carga');
+      const moneda = doc.createElement('span');
+      moneda.className = 'figura-botin';
+      moneda.setAttribute('data-valor', 'botin');
+      moneda.setAttribute('role', 'img');
+      moneda.setAttribute('aria-label', f.botin.marca);
+      moneda.setAttribute('title', f.botin.marca);
+      elFig.append(moneda);
+    }
+
     const w = f.w ?? f.ancho ?? 1;
     const h = f.h ?? f.alto ?? 1;
     const colSpan = w > 1 ? ` / span ${w}` : '';

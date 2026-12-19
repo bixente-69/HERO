@@ -500,6 +500,7 @@
 [data-jugar="raiz"] [data-icono="cerrar_puerta"]::before { content: "\1F512"; }
 [data-jugar="raiz"] [data-icono="beber_pocion"]::before { content: "\1F9EA"; }
 [data-jugar="raiz"] [data-icono="equipar"]::before { content: "\1F6E1\FE0F"; }
+[data-jugar="raiz"] [data-icono="soltar_botin"]::before { content: "\1FA99"; }
 [data-jugar="raiz"] [data-icono="dar_objeto"]::before { content: "\1F91D"; }
 [data-jugar="raiz"] [data-icono="recoger"]::before { content: "\1F932"; }
 [data-jugar="raiz"] [data-icono="asignar_hechizos"]::before { content: "\1F4D6"; }

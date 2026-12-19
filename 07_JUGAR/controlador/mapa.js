@@ -340,6 +340,8 @@ export function modeloMapa(motor, estado, opciones = {}) {
         miniatura_estado,
         etiqueta: f.id,
         // Campo misión 4: lleva una pieza de la misión (arcón)
+        // M10 (19/12/2026): lleva el oro de la mina
+        ...(f.botin ? { botin: { id: f.botin.id, marca: f.botin.marca ?? `Lleva ${f.botin.nombre}` } } : {}),
         ...(f.carga ? { carga: { id: f.carga.id, ref: f.carga.ref ?? null, dados: dadosDeCarga(estado) } } : {}),
       };
     });

@@ -2330,6 +2330,13 @@ export function crearControlador(deps = {}) {
       };
     };
     const principal = convertir(objetivo);
+    // M10: otra forma de ganar (volver todos a la escalera con el oro de la mina). Cuando alguien lo lleva, se dice quién.
+    const alt = objetivo.alternativa;
+    if (alt?.texto && (!principal.cumplido || objetivo.cumplido_por === 'alternativa')) {
+      const portador = (partidaActual?.estado?.figuras ?? []).find((f) => f?.bando === 'heroe' && f.vivo !== false && f.botin?.id === alt.botin);
+      const quien = portador ? (portador.nombre ?? (portador.ref ? nombre(portador.ref) : null) ?? portador.id) : null;
+      principal.alternativa = { texto: quien ? `${alt.texto_llevando ?? alt.texto} Lo carga ${quien}.` : alt.texto, llevando: Boolean(quien) };
+    }
     const pista = principal.cumplido ? null : pistaDeAtasco();
     if (pista) principal.pista = pista;
     return {

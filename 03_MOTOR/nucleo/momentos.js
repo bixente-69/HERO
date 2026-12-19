@@ -10,6 +10,7 @@ import { devolverEquipo, requisarEquipo } from './equipo.js';
 import { danoAnulado } from './inmunidad.js';
 import { entradaCatalogo } from './estado.js';
 import { perfilTrampa } from './trampas.js';
+import { botinCogido, heroeParaOfrecer, ofrecerBotin } from './botin.js';
 
 function salaDeMision(geometria, casilla) {
   const p = parseCasilla(casilla);
@@ -72,6 +73,7 @@ function hanPasadoTodos(estado, momento) {
 
 // El héroe que ha provocado el momento (no siempre es quien firma la acción).
 function disparadorDe(ctx, momento) {
+  if (momento.cuando?.tipo === 'ofrecer_botin') return heroeParaOfrecer(ctx.estado, momento, heroesDentro(ctx.estado, momento));
   if (momento.cuando?.tipo === 'llegar') {
     const nuevos = recienLlegados(ctx.estado, momento);
     return nuevos.includes(ctx.accion?.actor) ? ctx.accion.actor : (nuevos[0] ?? ctx.accion?.actor);
@@ -110,6 +112,12 @@ function seCumple(ctx, momento, eventos) {
       return sala != null && (cuando.casillas ?? []).some((c) => salaDe(ctx.estado.datos.geometria, c) === sala);
     }
     case 'objetivo_cumplido': return eventos.some((e) => e.tipo === 'objetivo_cumplido' && e.rol === 'principal');
+    // 19/12/2026 (M10, oro de Ollar): un héroe entra en la sala (andando o trasladado) y nadie lleva aún la carga.
+    case 'ofrecer_botin': return heroeParaOfrecer(ctx.estado, momento, heroesDentro(ctx.estado, momento)) != null;
+    // Final de la misión: con «resultado» solo en esos finales; con «con_botin» / «sin_botin», según si alguien llegó a cargarlo.
+    case 'fin_mision': return eventos.some((e) => e.tipo === 'mision_terminada' && (!cuando.resultado || cuando.resultado.includes(e.resultado)))
+      && (!cuando.con_botin || botinCogido(ctx.estado, cuando.con_botin))
+      && (!cuando.sin_botin || !botinCogido(ctx.estado, cuando.sin_botin));
     default: return false;
   }
 }
@@ -471,6 +479,7 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
     return [{ tipo: 'teletransporte', figura: f.id, a: destino }];
   }
   if (efecto.tipo === 'caer_bloque') return caerBloque(ctx, efecto.casilla);
+  if (efecto.tipo === 'ofrecer_botin') return disparador ? [ofrecerBotin(ctx, ctx._momentoEnCurso, efecto.botin, disparador)] : [];
   if (efecto.tipo === 'refuerzos') {
     const entrada = ctx.catalogo(efecto.kind); const stats = entrada?.stats ?? {};
     const cantidad = efecto.cantidad === '1d6' ? tirarDadoMovimiento(ctx.estado.rng).resultado : efecto.cantidad;
@@ -570,23 +579,38 @@ function despejarPuertas(ctx) {
   }
 }
 
+/** Sucesos del final cuando la misión acaba después de evaluar los demás (o en un rescate): no repite los ya ocurridos. */
+export function evaluarMomentosDeFin(ctx) {
+  evaluarLista(ctx, (ctx.estado.mision?.momentos ?? []).filter((m) => m?.cuando?.tipo === 'fin_mision'));
+}
+
 export function evaluarMomentos(ctx) {
   liberarSellos(ctx);
   avanzarPeligros(ctx);
   const lista = ctx.estado.mision?.momentos ?? [];
   if (!lista.length) { despejarPuertas(ctx); return; }
-  if (!Array.isArray(ctx.estado.mision.momentos_hechos)) ctx.estado.mision.momentos_hechos = [];
   apuntarPasaron(ctx.estado);
+  evaluarLista(ctx, lista);
+  apuntarPasaron(ctx.estado);
+  // Quien sale de una casilla vuelve a poder «llegar» a ella.
+  for (const momento of lista) if (momento.cuando?.tipo === 'llegar') recordarDentro(ctx.estado, momento);
+  despejarPuertas(ctx);
+}
+
+function evaluarLista(ctx, lista) {
+  if (!lista.length) return;
+  if (!Array.isArray(ctx.estado.mision.momentos_hechos)) ctx.estado.mision.momentos_hechos = [];
   if (!ctx._momentosEnEstaAccion) ctx._momentosEnEstaAccion = new Set();
   for (let pasada = 0; pasada < 20; pasada++) {
     let ocurrio = false;
     for (const momento of lista) {
       if (ctx._momentosEnEstaAccion.has(momento.id)) continue;
-      const repetible = momento.repite === true && ['turno_zargon', 'fin_turno_en', 'llegar', 'puerta'].includes(momento.cuando?.tipo);
+      const repetible = momento.repite === true && ['turno_zargon', 'fin_turno_en', 'llegar', 'puerta', 'ofrecer_botin'].includes(momento.cuando?.tipo);
       if (!repetible && ctx.estado.mision.momentos_hechos.includes(momento.id)) continue;
       if (!seCumple(ctx, momento, ctx.eventos)) continue;
       const disparador = disparadorDe(ctx, momento);
       ctx._focoMomento = momento.cuando?.si_vivo ?? null;
+      ctx._momentoEnCurso = momento.id;
       if (momento.cuando?.tipo === 'llegar') recordarDentro(ctx.estado, momento);
       const eventosEfecto = []; const emitirReal = ctx.emitir;
       ctx.emitir = (e) => eventosEfecto.push(e);
@@ -597,14 +621,11 @@ export function evaluarMomentos(ctx) {
       if (momento.solo_si_efecto === true && efectos.length === 0) continue;
       if (!ctx.estado.mision.momentos_hechos.includes(momento.id)) ctx.estado.mision.momentos_hechos.push(momento.id);
       const texto = [momento.texto ?? '', ...textosAzar].filter(Boolean).join('\n\n');
-      emitirReal({ tipo: 'momento', id: momento.id, titulo: momento.titulo ?? null, texto, mesa: momento.mesa ?? null, imagen: momento.imagen ?? null, efectos, dados });
+      emitirReal({ tipo: 'momento', id: momento.id, titulo: momento.titulo ?? null, texto, mesa: momento.mesa ?? null, imagen: momento.imagen ?? null,
+        ...(momento.imagen_final ? { imagen_final: momento.imagen_final } : {}), efectos, dados });
       for (const e of eventosEfecto) emitirReal(e);
       ocurrio = true;
     }
     if (!ocurrio) break;
   }
-  apuntarPasaron(ctx.estado);
-  // Quien sale de una casilla vuelve a poder «llegar» a ella.
-  for (const momento of lista) if (momento.cuando?.tipo === 'llegar') recordarDentro(ctx.estado, momento);
-  despejarPuertas(ctx);
 }

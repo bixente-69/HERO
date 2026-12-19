@@ -78,6 +78,7 @@ export function modeloObjetivo(paquete, mision, opciones = {}) {
     perder,
     resumen: estado?.principal?.resumen ?? null,
     pista: estado?.principal?.pista ?? null,
+    alternativa: estado?.principal?.alternativa ?? null,
     progreso: estado?.principal?.progreso ?? null,
     secundarios: estado?.secundarios ?? [],
     ...(aliado_turno ? { aliado_turno } : {}),
@@ -120,6 +121,13 @@ export function dibujarObjetivo(doc, modelo, opciones = {}) {
 
   if (modelo.resumen) {
     section.append(crearElemento('p', 'avance', `Avance: ${modelo.resumen}.`));
+  }
+
+  // M10: la otra forma de ganar («Lleva el oro a la escalera»)
+  if (modelo.alternativa?.texto) {
+    const alt = crearElemento('p', 'alternativa', modelo.alternativa.texto);
+    if (modelo.alternativa.llevando) alt.setAttribute('data-llevando', 'true');
+    section.append(alt);
   }
 
   // Campo misión 2: pista cuando ya no queda nada conocido por abrir y falta una puerta secreta

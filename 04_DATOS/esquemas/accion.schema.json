@@ -48,7 +48,8 @@
     "corregir",
     "deshacer",
     "ajustar_dados",
-    "salir_de_la_partida"
+    "salir_de_la_partida",
+    "soltar_botin"
    ]
   }
  },
@@ -636,6 +637,21 @@
    },
    "then": {
     "$ref": "#/$defs/salir_de_la_partida"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "soltar_botin"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/soltar_botin"
    }
   }
  ],
@@ -1672,6 +1688,25 @@
    "properties": {
     "tipo": {
      "const": "salir_de_la_partida"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "soltar_botin": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "actor"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "soltar_botin"
     },
     "actor": {
      "$ref": "comun.schema.json#/$defs/id_local"

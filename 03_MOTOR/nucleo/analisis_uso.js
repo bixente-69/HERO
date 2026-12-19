@@ -454,8 +454,11 @@ export function usosDeHechizo(estado, actorId) {
         trayectos: {},
         bloqueados: [],
       });
+      const ataque = puedeLanzar(estado, actor, hid, { modo: 'ataque' });
       resultado.push({
         ...base,
+        usable: ataque.ok,
+        motivo: ataque.ok ? null : ataque.motivo,
         id: `${hid}:ataque`,
         hechizo: hid,
         variante: 'ataque',

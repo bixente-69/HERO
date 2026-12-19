@@ -2436,7 +2436,22 @@ to {
   border-radius:9px; color:#211407; background:linear-gradient(#f7d986,#bd8128);
   font:800 17px/1 system-ui,sans-serif; box-shadow:0 6px 24px #000; cursor:pointer;
 }
+.momento-pregunta { margin:18px 0 0; color:#ffe09a; font:700 clamp(17px,3.6vw,21px)/1.3 Georgia,serif; }
+.momento-opciones { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:12px; }
+.momento-opciones .momento-continuar { margin-top:0; }
+.momento-opcion.secundaria { color:#ffe9b8; background:rgba(30,20,10,.88); }
+/* M10: el oro de Ollar se deshace en humo; la segunda imagen aparece encima en 3 s */
+.momento-imagen-final { position:absolute; inset:0; background-position:center; background-size:cover; animation:momento-fundido 3s ease-in-out .9s both; }
+@keyframes momento-fundido { from{opacity:0} to{opacity:1} }
+@media (prefers-reduced-motion:reduce) { .momento-imagen-final{animation:none} }
 .momento-continuar:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+@media (orientation:landscape) and (max-height:520px) {
+  .momento-contenido { padding-top:clamp(16px,14vh,64px); padding-bottom:16px; }
+  .momento-titulo { font-size:28px; }
+  .momento-texto { margin-top:8px; font-size:15px; line-height:1.35; }
+  .momento-pregunta { margin-top:8px; font-size:16px; }
+  .momento-opciones { margin-top:8px; }
+}
 @media (max-width:375px) { .momento-contenido{padding-left:16px;padding-right:16px}.momento-mesa{display:block}.momento-mesa-titulo{display:block;margin-bottom:5px} }
 
 /* 13/12/2026 · ENTREGA (Dar objeto): ilustración arriba en su fila, y entre las dos cartas el objeto cruza de una a otra */

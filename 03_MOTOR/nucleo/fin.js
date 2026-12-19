@@ -3,6 +3,7 @@ import { enDestinoDeSalida, heroeEnJuego } from './escalera.js';
 import { esObjetivoDeHallazgo, progresoDeObjetivo } from './objetivo.js';
 import { calcularHallazgos } from './hallazgos.js';
 import { entregarCargas } from './carga.js';
+import { cumplirAlternativa } from './botin.js';
 import { devolverEquipo } from './equipo.js';
 
 function ordenarIds(estado, lista) {
@@ -37,7 +38,10 @@ export function terminarMision(ctx, resultado, motivo) {
   };
   ctx.estado.mision.estado = mapaEstadoMision[resultado] ?? resultado;
 
-  for (const figura of ctx.estado.figuras ?? []) devolverEquipo(ctx, figura);
+  for (const figura of ctx.estado.figuras ?? []) {
+    devolverEquipo(ctx, figura);
+    if (figura?.botin) delete figura.botin; // nadie se lleva la carga a casa
+  }
 
   const heroes = (ctx.estado.figuras ?? []).filter((f) => f && f.bando === 'heroe');
   const vivos = heroes.filter((f) => f.vivo !== false);
@@ -197,7 +201,8 @@ export function comprobarFin(ctx) {
   // Comprobar si la acción cumplió el objetivo por artefacto u objeto (FIN-C07, hueco A3c-4)
   for (const objetivo of [mision?.objetivo, ...(mision?.secundarios ?? [])].filter(Boolean)) {
     // Un objetivo de transporte (arcones) se cumple al sacarlos, no al «encontrar» un objeto con nombre parecido.
-    if (objetivo.cumplido !== true && !objetivo.transporte && esObjetivoDeHallazgo(objetivo)) {
+    // Con «alternativa» (M10) tampoco: el oro de un tesoro cualquiera no es «la mina de oro» de la descripción.
+    if (objetivo.cumplido !== true && !objetivo.transporte && !objetivo.alternativa && esObjetivoDeHallazgo(objetivo)) {
       const descNorm = normalizarTexto(objetivo.descripcion);
       for (const ev of ctx.eventos ?? []) {
         if (ev?.tipo === 'tesoro_encontrado' || ev?.tipo === 'objeto_recogido') {
@@ -248,6 +253,9 @@ export function comprobarFin(ctx) {
     terminarMision(ctx, 'derrota', 'heroes_muertos');
     return;
   }
+
+  // M10 (19/12/2026): también se gana volviendo todos a la escalera si uno lleva el oro de la mina.
+  cumplirAlternativa(ctx);
 
   const enJuego = vivos.filter(heroeEnJuego);
   if (vivos.some((h) => h.fuera === 'salio') && enJuego.length === 0) {

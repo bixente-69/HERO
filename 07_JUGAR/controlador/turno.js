@@ -35,6 +35,7 @@ const TIPOS_GRATIS_ORDENADOS = [
   'equipar',
   'dar_objeto',
   'recoger',
+  'soltar_botin',
   'asignar_hechizos',
   'elegir_equipo',
 ];
@@ -253,7 +254,8 @@ export function construirModeloTurno(lista = [], situacion = {}, ayudas = {}) {
   // A8o (22/11/2026): si lo único que impide atacar es que el enemigo está en diagonal (arma sin diagonal), se dice
   // con su nombre y se da la salida, en vez del «no hay ningún enemigo al alcance» que desorientaba.
   const enDiagonal = Array.isArray(ayudas?.enemigosEnDiagonal) ? ayudas.enemigosEnDiagonal : [];
-  const pistaDiagonal = !habilitadaAtacar && !accionUsada && algunaArmaUsable && enDiagonal.length > 0;
+  const conBotin = itemsAtacar[0]?.motivo === 'botin_impide_atacar'; // carga el oro de la mina: eso manda sobre la pista
+  const pistaDiagonal = !conBotin && !habilitadaAtacar && !accionUsada && algunaArmaUsable && enDiagonal.length > 0;
   if (pistaDiagonal) motivoAtacar = 'enemigo_en_diagonal';
   const catAtacar = {
     clave: 'atacar',

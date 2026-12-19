@@ -83,6 +83,9 @@
     "objeto_recogido",
     "carga_cogida",
     "carga_soltada",
+    "botin_cogido",
+    "botin_rechazado",
+    "botin_soltado",
     "carga_entregada",
     "objeto_transferido",
     "equipo_cambiado",
@@ -1219,6 +1222,51 @@
    },
    "then": {
     "$ref": "#/$defs/carga_soltada"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "botin_cogido"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/botin_cogido"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "botin_rechazado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/botin_rechazado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "botin_soltado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/botin_soltado"
    }
   },
   {
@@ -2837,6 +2885,10 @@
       }
      ]
     },
+    "imagen_final": {
+     "type": "string",
+     "minLength": 1
+    },
     "efectos": {
      "type": "array",
      "items": {
@@ -3751,7 +3803,8 @@
      "enum": [
       "foso",
       "hechizo",
-      "efecto"
+      "efecto",
+      "botin"
      ]
     },
     "minimo": {
@@ -4078,6 +4131,92 @@
     },
     "pieza": {
      "$ref": "comun.schema.json#/$defs/texto"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "botin_cogido": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "botin_cogido"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "botin": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nombre": {
+     "$ref": "comun.schema.json#/$defs/texto"
+    },
+    "aviso": {
+     "type": "string",
+     "minLength": 1
+    },
+    "imagen": {
+     "type": "string",
+     "minLength": 1
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "botin_rechazado": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "botin_rechazado"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "botin": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nombre": {
+     "$ref": "comun.schema.json#/$defs/texto"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "botin_soltado": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "botin_soltado"
+    },
+    "actor": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "botin": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nombre": {
+     "$ref": "comun.schema.json#/$defs/texto"
+    },
+    "motivo": {
+     "enum": [
+      "soltado",
+      "muerte"
+     ]
     },
     "nota": {
      "type": "string"

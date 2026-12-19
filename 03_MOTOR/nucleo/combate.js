@@ -5,6 +5,7 @@ import { puedePasar } from '../geometria/geometria.js';
 import { casillasDelSegmento, lineaDeVision } from '../geometria/vision.js';
 import { tratarDanoRecibido } from './muerte.js';
 import { danoAnulado } from './inmunidad.js';
+import { defensaConBotin } from './botin.js';
 import { devolverEquipo, empunarArma, esArmaInicialDe, puedeEquipar } from './equipo.js';
 import {
   estaInactiva,
@@ -159,6 +160,13 @@ export function dadosEfectivos(ctx, figura, rol) {
     : `${rol}_dados`;
   const vigente = cifraVigente(ctx, figura, que);
   if (vigente == null) return null;
+  // 19/12/2026 (M10): quien carga el oro de la mina no puede defenderse (ni con armadura ni con hechizos de defensa).
+  const conBotin = que === 'defensa_dados' ? defensaConBotin(ctx.estado, figura) : null;
+  if (conBotin !== null) {
+    const quedan = Math.min(vigente, conBotin);
+    if (quedan < vigente) ctx.emitir({ tipo: 'penalizacion_aplicada', figura: figura.id, que, delta: quedan - vigente, motivo: 'botin', minimo: quedan });
+    return quedan;
+  }
   if (que === 'ataque_dados' && estaInactiva(ctx.estado, figura)) {
     ctx.rechazar('no_permitido_a_figura');
   }

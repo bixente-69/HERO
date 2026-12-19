@@ -1180,6 +1180,14 @@
           "archivo": "original_ulag.jpg",
           "estado": "listo"
         },
+        "escena.original.veta_ollar": {
+          "archivo": "original_veta_ollar.jpg",
+          "estado": "listo"
+        },
+        "escena.original.veta_ollar_humo": {
+          "archivo": "original_veta_ollar_humo.jpg",
+          "estado": "listo"
+        },
         "escena.original.wardoz": {
           "archivo": "original_wardoz.jpg",
           "estado": "listo"

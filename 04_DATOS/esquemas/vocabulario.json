@@ -38,6 +38,7 @@
         "declaracion_requerida": "Falta la declaración previa obligatoria («busco trampas», «voy a desactivar»…).",
         "no_permitido_a_figura": "Este tipo de figura no puede hacer esto (monstruos no abren puertas ni buscan, etc.).",
         "no_puede_equipar": "La clase o el equipo actual no permite ese objeto.",
+        "botin_impide_atacar": "El héroe carga con un botín de la misión (el oro de Ollar) y, con los dados en la app, no puede atacar.",
         "equipo_requisado": "El héroe no puede usar, equipar ni transferir equipo mientras esté requisado.",
         "arma_no_permitida": "La clase, exclusividad o equipo actual no permite usar esa arma.",
         "objetivo_no_afectado": "El efecto no actúa contra ese objetivo.",
@@ -91,7 +92,8 @@
         "duda_regla",
         "destino_salto",
         "aparicion",
-        "despertar"
+        "despertar",
+        "botin"
     ],
     "transversales": [
         "accion_rechazada",
@@ -974,6 +976,17 @@
                 "carga_entregada"
             ],
             "alias_a1": []
+        },
+        "soltar_botin": {
+            "descripcion": "El héroe suelta el botín pesado que cargó (el oro de Ollar): vuelve a su sala y se ofrece a quien entre. Es gratis.",
+            "actores": [
+                "heroe"
+            ],
+            "campos": {},
+            "emite": [
+                "botin_soltado"
+            ],
+            "alias_a1": []
         }
     },
     "operaciones_personaje": {
@@ -1590,7 +1603,7 @@
         },
         "momento": {
             "descripcion": "Momento de la historia resuelto por el motor.",
-            "campos": {"id!": "id_local", "titulo!": "cadena?", "texto!": "cadena", "mesa!": "cadena?", "imagen!": "cadena?", "efectos!": "[objeto]", "dados!": "[cualquiera]"}
+            "campos": {"id!": "id_local", "titulo!": "cadena?", "texto!": "cadena", "mesa!": "cadena?", "imagen!": "cadena?", "imagen_final": "cadena", "efectos!": "[objeto]", "dados!": "[cualquiera]"}
         },
         "avance": {
             "descripcion": "Un peligro de la historia avanza por su camino.",
@@ -1848,7 +1861,7 @@
                 "figura!": "id_local",
                 "que!": "ataque_dados|defensa_dados",
                 "delta!": "entero",
-                "motivo!": "foso|hechizo|efecto",
+                "motivo!": "foso|hechizo|efecto|botin",
                 "minimo": "natural"
             }
         },
@@ -1944,6 +1957,33 @@
                 "pos": "coordenada",
                 "motivo": "muerte|soltada",
                 "pieza": "texto"
+            }
+        },
+        "botin_cogido": {
+            "descripcion": "Un héroe acepta cargar con el botín que ofrece la misión (el oro de Ollar). «aviso»: la regla que se aplica a mano si los dados se tiran en la mesa.",
+            "campos": {
+                "actor!": "id_local",
+                "botin!": "id_local",
+                "nombre": "texto",
+                "aviso": "cadena",
+                "imagen": "cadena"
+            }
+        },
+        "botin_rechazado": {
+            "descripcion": "Un héroe deja el botín donde está: se ofrecerá al siguiente que entre.",
+            "campos": {
+                "actor!": "id_local",
+                "botin!": "id_local",
+                "nombre": "texto"
+            }
+        },
+        "botin_soltado": {
+            "descripcion": "El botín vuelve a su sala: lo suelta quien lo llevaba o se le cae al morir.",
+            "campos": {
+                "actor!": "id_local",
+                "botin!": "id_local",
+                "nombre": "texto",
+                "motivo": "soltado|muerte"
             }
         },
         "carga_entregada": {

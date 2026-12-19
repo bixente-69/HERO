@@ -1,4 +1,5 @@
 import { soltarAlMorir } from './carga.js';
+import { soltarBotin } from './botin.js';
 import { clonar } from './estado.js';
 import { terminarTurnoHeroe, consumirAccion } from './turno.js';
 import { zonaDeBusqueda } from './zona.js';
@@ -118,6 +119,7 @@ export function morir(ctx, figura, causa) {
   figura.vivo = false;
   // Campo misión 4: la pieza que llevaba (arcón) se queda en su casilla para que otro la coja.
   soltarAlMorir(ctx, figura);
+  soltarBotin(ctx, figura, 'muerte');
 
   let posesiones;
   if (Array.isArray(figura.posesiones)) {

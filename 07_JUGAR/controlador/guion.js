@@ -32,6 +32,14 @@ function datosRafaga(EV, i, actor) {
   return Number.isFinite(pm.pm_antes) && Number.isFinite(pm.pm_despues) && pm.pm_antes > pm.pm_despues ? pm : null;
 }
 
+/** Si el suceso pregunta algo a un héroe (cargar o dejar el oro), la escena enseña los botones de la respuesta. */
+function eleccionDeMomento(ev, lector) {
+  const oferta = (ev.efectos ?? []).find((e) => e?.tipo === 'ofrecer_botin');
+  if (!oferta) return {};
+  const nombre = lector.figura(oferta.heroe)?.nombre ?? 'El héroe';
+  return { eleccion: { para: 'botin', actor: oferta.heroe, pregunta: `${nombre}, ¿qué haces?`, opciones: structuredClone(oferta.opciones ?? []) } };
+}
+
 /**
  * @param {Array<object>} eventos eventos del motor, en orden (el buffer de una o más acciones)
  * @param {{figura:(id:string)=>object|null, nombreHechizo?:(id:string)=>string}} lector lectura del estado FINAL
@@ -80,8 +88,21 @@ export function construirGuion(eventos, lector) {
         poner(i, -1, {
           tipo: 'momento', momento_id: ev.id ?? '', titulo: ev.titulo,
           texto: ev.texto ?? '', mesa: ev.mesa ?? null, imagen: ev.imagen ?? null,
+          ...(ev.imagen_final ? { imagen_final: ev.imagen_final } : {}),
+          ...eleccionDeMomento(ev, lector),
           efectos: Array.isArray(ev.efectos) ? structuredClone(ev.efectos) : [],
           dados: Array.isArray(ev.dados) ? structuredClone(ev.dados) : [],
+        });
+        break;
+      }
+      // M10 (19/12/2026): al cargar el oro con los dados en la mesa, un aviso: la regla la aplican los jugadores.
+      case 'botin_cogido': {
+        if (!ev.aviso) break;
+        grupo += 1;
+        poner(i, -1, {
+          tipo: 'momento', momento_id: 'botin_aviso',
+          titulo: `${lector.figura(ev.actor)?.nombre ?? 'El héroe'} carga con ${ev.nombre ?? 'el botín'}`,
+          texto: 'Desde ahora va con las manos llenas.', mesa: ev.aviso, imagen: ev.imagen ?? null, efectos: [], dados: [],
         });
         break;
       }

@@ -7,6 +7,7 @@ import {
 import { clonar, entradaCatalogo, figuraPorId } from '../nucleo/estado.js';
 import { AccionNoImplementada } from '../nucleo/errores.js';
 import { comprobarTurnoDeFigura, consumirAccion } from '../nucleo/turno.js';
+import { MOTIVO_BOTIN, botinImpideAtacar } from '../nucleo/botin.js';
 import { empunarArma, puedeEquipar, recalcularDados } from '../nucleo/equipo.js';
 import { casillasDelSegmento } from '../geometria/vision.js';
 import {
@@ -77,6 +78,7 @@ function comprobarObjetivo(ctx, atacante, accion, origen) {
 }
 
 export function aplicar(ctx, accion) {
+  if (botinImpideAtacar(ctx.estado, figuraPorId(ctx.estado, accion.actor))) ctx.rechazar(MOTIVO_BOTIN);
   // El arnés histórico usa una acción sin el campo obligatorio `objetivo` para
   // detectar tandas aún ausentes. Las acciones válidas de atacar siempre lo traen.
   if (accion.objetivo === undefined) throw new AccionNoImplementada(tipo, tanda);
@@ -491,6 +493,7 @@ export function armaAlternativaConObjetivos(estado, actor) {
 
 export function plantillas(estado, actor) {
   if (!puedeRecibirPlantilla(estado, actor)) return [];
+  if (botinImpideAtacar(estado, figuraPorId(estado, actor))) return [{ tipo, actor }]; // sale bloqueada y dice por qué
   if (objetivos(estado, { actor }).length === 0 && armaAlternativaConObjetivos(estado, actor) == null) return [];
   return [{ tipo, actor }];
 }

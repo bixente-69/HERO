@@ -320,7 +320,13 @@
  "plan": {
   "objetivo": {
    "tipo": "limpiar",
-   "descripcion": "Derrotar a todos los monstruos o lograr que todos los héroes regresen a la escalera tras encontrar la mina de oro."
+   "descripcion": "Derrotar a todos los monstruos, o volver todos los héroes vivos a la escalera llevando el oro de la mina.",
+   "alternativa": {
+    "tipo": "salir_con_botin",
+    "botin": "oro_ollar",
+    "texto": "También ganáis así: encontrad la mina, cargad su oro y volved todos a la escalera.",
+    "texto_llevando": "Lleva el oro a la escalera: ganáis cuando estéis allí todos los héroes vivos."
+   }
   },
   "inicio": {
    "modo": "escalera",
@@ -574,28 +580,61 @@
    {
     "id": "m10_mina_oro",
     "cuando": {
-     "tipo": "descubrir",
+     "tipo": "ofrecer_botin",
      "casillas": [
       "P5"
-     ]
+     ],
+     "sala": true
     },
-    "repite": false,
-    "titulo": "La boca de la mina áurea",
-    "texto": "Al fin aparece el acceso secreto: montañas de monedas doradas relucen bajo un resplandor irreal en la entrada de la excavación.",
-    "mesa": "Quien entre aquí puede cargar con 5.000 monedas de oro, pero mientras las lleve no podrá atacar ni defenderse; si las suelta, desaparecen en la mina. No las anotéis aún en la hoja definitiva.",
-    "imagen": "escena.original.oro_ilusorio",
-    "efectos": []
+    "repite": true,
+    "titulo": "La veta áurea de Ollar",
+    "texto": "La mina existe: una veta de oro recorre la roca y tres cofres rebosan monedas y joyas. Puedes cargar con 5.000 monedas, pero mientras las lleves no podrás atacar ni lanzar hechizos de ataque, y te defenderás con 0 dados. Solo hay una carga para todo el grupo. Si la sueltas o caes, el oro vuelve a la mina.",
+    "mesa": null,
+    "imagen": "escena.original.veta_ollar",
+    "efectos": [
+     {
+      "tipo": "ofrecer_botin",
+      "botin": {
+       "id": "oro_ollar",
+       "nombre": "el oro de Ollar",
+       "marca": "Lleva el oro de Ollar: no ataca ni se defiende",
+       "sin_ataque": true,
+       "defensa_dados": 0,
+       "opcion_cargar": "Cargar las 5.000 monedas",
+       "opcion_dejar": "Dejarlas",
+       "aviso_mesa": "Como tiráis los dados en la mesa, esta regla la aplicáis vosotros: mientras lleve el oro, este héroe no ataca, no lanza hechizos de ataque y no tira dados de defensa (le entran todas las calaveras). No apuntéis las monedas en su hoja."
+      }
+     }
+    ]
    },
    {
     "id": "m10_oro_ilusorio",
     "cuando": {
-     "tipo": "objetivo_cumplido"
+     "tipo": "fin_mision",
+     "resultado": [
+      "victoria"
+     ],
+     "sin_botin": "oro_ollar"
     },
     "repite": false,
     "titulo": "Polvo entre los dedos",
-    "texto": "Al concluir el desafío del castillo, la inmensa fortuna recogida en la mina se disipa como humo dorado: todo aquel oro era un espejismo de Ollar sin valor alguno.",
+    "texto": "Al concluir el desafío del castillo, la inmensa fortuna de la mina se disipa como humo dorado: todo aquel oro era un espejismo de Ollar sin valor alguno.",
     "mesa": "Solo conserváis el Anillo del Retorno y los demás tesoros reales hallados durante la misión.",
     "imagen": "escena.original.oro_ilusorio",
+    "efectos": []
+   },
+   {
+    "id": "m10_oro_desvanecido",
+    "cuando": {
+     "tipo": "fin_mision",
+     "con_botin": "oro_ollar"
+    },
+    "repite": false,
+    "titulo": "Polvo entre los dedos",
+    "texto": "El oro que habéis cargado pierde su brillo. Monedas, joyas y cofres se deshacen en humo dorado ante vuestros ojos: todo era una ilusión de Ollar y no vale ni una moneda.",
+    "mesa": "Nadie apunta oro por la mina. Los demás tesoros que hayáis encontrado sí son reales.",
+    "imagen": "escena.original.veta_ollar",
+    "imagen_final": "escena.original.veta_ollar_humo",
     "efectos": []
    },
    {
@@ -2634,7 +2673,7 @@
    "A": "En esta estancia montan guardia dos Guerreros del Terror. Una vez que ambos centinelas resulten eliminados, el primer aventurero que efectúe una búsqueda de tesoros hallará entre sus pertenencias el artefacto Anillo del Retorno, cuyas propiedades detalla su carta.",
    "B": "Aquí se ubica el acceso a la veta áurea de Ollar. Quien entre en este espacio tiene la opción de cargar 5.000 piezas doradas; no obstante, tal carga le inhabilita para atacar o defenderse en combate. En caso de soltar dicha fortuna, esta se desvanece al instante hacia las entrañas de la mina. Al finalizar la partida, Zargon aclarará que toda esa masa de oro era un espejismo fraudulento sin cotización alguna."
   },
-  "reglas_especiales": "Cada vez que una figura cruza una puerta, interrumpe su movimiento habitual y tira 2 dados rojos para determinar la casilla numerada a la que se teletransporta. Si la casilla de destino ya se halla ocupada, aterriza encima de la criatura allí presente: dicha criatura encaja 1 punto corporal de daño; si no fallece, lanza de nuevo un par de dados rojos para reubicarse en otra posición (repitiendo si coincide el resultado), permaneciendo el invasor en la casilla original. Solo se autoriza cruzar un único umbral por turno y personaje. La partida concluye al eliminar a todos los monstruos o cuando los aventureros abandonan el castillo regresando a la escalera mediante un 2 o 12. Todo el oro retirado de la mina B resulta ser una ilusión ficticia desprovista de valor.",
+  "reglas_especiales": "Cada vez que una figura cruza una puerta, interrumpe su movimiento habitual y tira 2 dados rojos para determinar la casilla numerada a la que se teletransporta. Si la casilla de destino ya se halla ocupada, aterriza encima de la criatura allí presente: dicha criatura encaja 1 punto corporal de daño; si no fallece, lanza de nuevo un par de dados rojos para reubicarse en otra posición (repitiendo si coincide el resultado), permaneciendo el invasor en la casilla original. Solo se autoriza cruzar un único umbral por turno y personaje. La partida concluye al eliminar a todos los monstruos o cuando todos los aventureros vivos regresan a la escalera (mediante un 2 o 12) y uno de ellos lleva el oro de la mina. Todo el oro retirado de la mina B resulta ser una ilusión ficticia desprovista de valor.",
   "cierre": "Tras incontables saltos mágicos y enfrentamientos caóticos con las criaturas atrapadas en el tiempo, lográis desentrañar el umbral que conduce de vuelta a las escaleras. Aunque la enorme fortuna de la mina se desvanece convertida en polvo ilusorio entre vuestras manos, el auténtico tesoro reside en haber sobrevivido al dédalo de Ollar y portar el valioso Anillo del Retorno."
  },
  "avisos": [

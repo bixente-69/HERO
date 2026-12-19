@@ -1497,6 +1497,13 @@
   box-shadow: 0 1px 3px rgba(0,0,0,.5); z-index: 6; pointer-events: none;
   font-size: .8em; color: #7a4a12;
 }
+/* M10 (19/12/2026): moneda de oro en la ficha de quien carga el oro de Ollar */
+.figura .figura-botin {
+  position: absolute; left: -10%; bottom: -10%; width: 46%; aspect-ratio: 1; box-sizing: border-box;
+  border: 2px solid #6b4206; border-radius: 50%; z-index: 6; pointer-events: none;
+  background: radial-gradient(circle at 35% 30%, #fff6c2 0 12%, #ffd94a 30%, #d99a14 62%, #a96c08 100%);
+  box-shadow: inset 0 0 0 2px #ffe98a, 0 1px 4px rgba(0,0,0,.7), 0 0 8px rgba(255,200,40,.9);
+}
 .figura .figura-carga img { width: 100%; height: 100%; object-fit: contain; }
 .puerta-mision { z-index:12; align-self:center; justify-self:center; padding:2px 4px; max-width:100%; overflow:hidden; color:#fff5cb; background:#17100a; border:2px solid #d5a846; border-radius:3px; font:800 7px/1 system-ui,sans-serif; letter-spacing:.04em; box-shadow:0 0 8px rgba(255,173,48,.75); pointer-events:none; }
 .puerta-mision-salida { color:#dfffe4; border-color:#70c77b; box-shadow:0 0 8px rgba(80,210,100,.65); }

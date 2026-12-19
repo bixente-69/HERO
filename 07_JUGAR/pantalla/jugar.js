@@ -4272,6 +4272,17 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
             if (pasoEscena.id != null && vigente?.id !== pasoEscena.id) return null;
             return controlador.continuarEscena();
           }),
+          // M10: la escena pregunta (cargar o dejar el oro): se cierra y se responde de una vez. Si la pregunta ya no está
+          // abierta (se deshizo), solo se cierra.
+          onElegir: (opcionId) => ejecutarAccion(async () => {
+            const vigente = typeof controlador?.escena === 'function' ? controlador.escena() : null;
+            if (pasoEscena.id != null && vigente?.id !== pasoEscena.id) return;
+            await controlador.continuarEscena();
+            const abierta = controlador.situacion()?.pendiente;
+            if (abierta?.tipo === 'eleccion' && abierta.para === pasoEscena.eleccion?.para && abierta.actor === pasoEscena.eleccion?.actor) {
+              await controlador.eleccion(opcionId);
+            }
+          }),
         });
         if (pasoEscena.tipo !== 'movimiento') {
           for (const fragmento of fragmentos) fragmento.setAttribute?.('inert', '');

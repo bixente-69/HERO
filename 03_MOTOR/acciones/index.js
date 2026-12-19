@@ -39,6 +39,7 @@ import * as buscar_tesoro from './buscar_tesoro.js';
 import * as activar_habilidad from './activar_habilidad.js';
 import * as ajustar_dados from './ajustar_dados.js';
 import * as salir_de_la_partida from './salir_de_la_partida.js';
+import * as soltar_botin from './soltar_botin.js';
 
 /**
  * Los tipos de acción del vocabulario (04_DATOS/esquemas/vocabulario.json), en el mismo orden. Se copian aquí en vez de leer el JSON
@@ -84,6 +85,7 @@ export const TIPOS_ACCION = Object.freeze([
   'deshacer',
   'ajustar_dados',
   'salir_de_la_partida',
+  'soltar_botin',
 ]);
 
 /** Tabla de manejadores registrados por tipo de acción. Una acción del vocabulario sin manejador lanza AccionNoImplementada. */
@@ -127,6 +129,7 @@ export const MANEJADORES = {
   activar_habilidad,
   ajustar_dados,
   salir_de_la_partida,
+  soltar_botin,
 };
 
 export const RESOLUTORES = Object.fromEntries(

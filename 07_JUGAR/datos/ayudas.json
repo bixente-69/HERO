@@ -85,6 +85,7 @@
   "cerrar_puerta": "Cierra una puerta abierta junto al héroe para cortar el paso en el tablero.",
   "beber_pocion": "Elige una poción que lleve el héroe para beberla y aplicar su efecto al momento.",
   "dar_objeto": "Entrega una poción o cualquier objeto del héroe a otro compañero de la partida.",
+  "soltar_botin": "Deja el oro que llevas a cuestas. No gasta tu acción: vuelves a poder atacar y defenderte, y el oro regresa a la mina para quien entre.",
   "recoger": "Recoge un objeto o tesoro que haya quedado en el tablero al alcance del héroe.",
   "asignar_hechizos": "Reparte y elige los hechizos que llevará el héroe en esta misión.",
   "elegir_equipo": "Escoge el equipo con el que vas a jugar esta misión antes de empezar.",

@@ -914,6 +914,14 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
       imagen.style.backgroundImage = `url("${String(url).replace(/["\\]/g, '\\$&')}")`;
       imagen.setAttribute('data-con-imagen', 'true');
     }
+    // M10 (19/12/2026): la imagen se funde con una segunda (el tesoro de Ollar se deshace en humo). La animación va por CSS.
+    let urlFinal = null;
+    if (paso.imagen_final) { try { urlFinal = opciones.urlGrafico?.(paso.imagen_final) ?? null; } catch (_) {} }
+    if (urlFinal) {
+      const final = el(doc, 'div', 'momento-imagen-final', { 'data-zona': 'momento-imagen-final' });
+      final.style.backgroundImage = `url("${String(urlFinal).replace(/["\\]/g, '\\$&')}")`;
+      imagen.append(final);
+    }
     const velo = el(doc, 'div', 'momento-velo');
     const contenido = el(doc, 'div', 'momento-contenido');
     const ceja = el(doc, 'p', 'momento-ceja'); ceja.textContent = 'Crónica de la aventura';
@@ -925,6 +933,21 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
       const etiqueta = el(doc, 'strong', 'momento-mesa-titulo'); etiqueta.textContent = 'En la mesa';
       const instruccion = el(doc, 'span', 'momento-mesa-texto'); instruccion.textContent = seguro(paso.mesa);
       mesa.append(etiqueta, instruccion); contenido.append(mesa);
+    }
+    // Pregunta de la historia (cargar o dejar el oro): dos botones en vez de «Continuar»; Espacio e Intro no eligen por nadie.
+    if (paso.eleccion?.opciones?.length && callbacks.onElegir) {
+      raiz.setAttribute('data-eleccion', seguro(paso.eleccion.para));
+      const pregunta = el(doc, 'p', 'momento-pregunta'); pregunta.textContent = seguro(paso.eleccion.pregunta);
+      const fila = el(doc, 'div', 'momento-opciones', { role: 'group', 'aria-label': seguro(paso.eleccion.pregunta) });
+      let elegido = false;
+      paso.eleccion.opciones.forEach((opcion, k) => {
+        const b = el(doc, 'button', `momento-continuar momento-opcion${k ? ' secundaria' : ''}`, { type: 'button', 'data-accion': 'elegir-momento', 'data-opcion': opcion.id });
+        b.textContent = opcion.etiqueta || opcion.id;
+        b.addEventListener('click', () => { if (!elegido) { elegido = true; callbacks.onElegir(opcion.id); } });
+        fila.append(b);
+      });
+      contenido.append(pregunta, fila); velo.append(contenido); raiz.append(imagen, velo);
+      return raiz;
     }
     const boton = el(doc, 'button', 'momento-continuar', { type: 'button', 'data-accion': 'momento-continuar' });
     boton.textContent = opciones.etiquetaContinuar || 'Continuar';

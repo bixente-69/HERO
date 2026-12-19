@@ -16,7 +16,7 @@ import { comprobarFin } from './fin.js';
 import { caducar, gastarGuardados, refsGuardadosDeAtravesar } from './estados.js';
 import { alEmitirEvento } from './rotura_estados.js';
 import { esAliadoDeMision, ACCIONES_DEL_ALIADO_DE_MISION } from './turno.js';
-import { evaluarMomentos } from './momentos.js';
+import { evaluarMomentos, evaluarMomentosDeFin } from './momentos.js';
 import { fotoEquipo, repartirInutilizables } from './reparto.js';
 
 // Registro de resolutores para pendientes (tiradas, elecciones, etc.)
@@ -172,10 +172,13 @@ export function aplicar(estado, accion) {
           },
         });
         comprobarFin(ctx);
+        evaluarMomentos(ctx); // un suceso que esperaba a este rescate (la oferta del oro de Ollar) sale ya, no en la acción siguiente
+        comprobarFin(ctx);
         if (
           misionAntes === 'en_curso'
           && estadoTrabajo.mision?.estado !== 'en_curso'
         ) {
+          evaluarMomentosDeFin(ctx);
           caducar(ctx, 'mision');
         }
         if (eventos.length === 0) {
@@ -217,6 +220,7 @@ export function aplicar(estado, accion) {
       misionAntes === 'en_curso'
       && estadoTrabajo.mision?.estado !== 'en_curso'
     ) {
+      evaluarMomentosDeFin(ctx);
       caducar(ctx, 'mision');
     }
   } catch (err) {

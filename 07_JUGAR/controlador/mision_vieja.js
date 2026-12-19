@@ -28,6 +28,10 @@ function sucesoYaPasado(momento, estado) {
   return quitaMuebleQueNoEsta && traeMonstruoQueYaEsta;
 }
 
+function esDeBotin(momento) {
+  return ['ofrecer_botin', 'fin_mision'].includes(momento?.cuando?.tipo);
+}
+
 function cartasDeLaMision(paquete, estado) {
   const lista = paquete?.plan?.app?.mazos?.tesoro;
   if (!Array.isArray(lista)) return [];
@@ -42,7 +46,7 @@ function seRoboAlgunaCarta(registro) {
 
 /**
  * Completa en `estado` los sucesos y el mazo de tesoro que le falten. Devuelve la lista de lo que cambió
- * (['sucesos', 'umbrales', 'mazo']), vacía si nada.
+ * (['sucesos', 'umbrales', 'botin', 'mazo']), vacía si nada.
  */
 export function completarMisionVieja(estado, paqueteActual, registro = []) {
   const cambios = [];
@@ -69,6 +73,32 @@ export function completarMisionVieja(estado, paqueteActual, registro = []) {
     });
     // Las puertas que la regla vieja cerró se quedan cerradas: abrirlas es gratis y ya no traslada.
     if (n > 0) cambios.push('umbrales');
+  }
+
+  // 19/12/2026 (R10, M10): las partidas empezadas antes del oro de Ollar reciben sus sucesos (la oferta al entrar en la mina y los
+  // dos finales) y la otra forma de ganar. Se cambian por su id; los que no estaban se añaden. Los demás no se tocan.
+  if (Array.isArray(estado.mision?.momentos) && Array.isArray(momentos) && momentos.some(esDeBotin)) {
+    let n = 0;
+    for (const nuevo of momentos) {
+      if (!esDeBotin(nuevo)) continue;
+      const i = estado.mision.momentos.findIndex((m) => m?.id === nuevo.id);
+      if (i >= 0 && esDeBotin(estado.mision.momentos[i])) continue;
+      if (i >= 0) estado.mision.momentos[i] = structuredClone(nuevo);
+      else estado.mision.momentos.push(structuredClone(nuevo));
+      // La versión vieja pudo salir ya (al matar al último monstruo); la nueva es otra escena y tiene que poder salir al terminar.
+      if (Array.isArray(estado.mision.momentos_hechos)) estado.mision.momentos_hechos = estado.mision.momentos_hechos.filter((id) => id !== nuevo.id);
+      n += 1;
+    }
+    const objetivo = estado.mision.objetivo;
+    const actual = paqueteActual.plan?.objetivo;
+    if (objetivo && !objetivo.alternativa && actual?.alternativa) {
+      objetivo.alternativa = structuredClone(actual.alternativa);
+      if (actual.descripcion) objetivo.descripcion = actual.descripcion;
+      // Antes, encontrar oro en un tesoro cualquiera lo daba por cumplido con monstruos vivos: se vuelve a contar.
+      if (objetivo.cumplido === true && objetivo.progreso && objetivo.progreso.hecho < objetivo.progreso.total) objetivo.cumplido = false;
+      n += 1;
+    }
+    if (n > 0) cambios.push('botin');
   }
 
   const mazo = estado.mazos?.tesoro;

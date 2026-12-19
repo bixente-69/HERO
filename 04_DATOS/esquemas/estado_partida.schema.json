@@ -54,6 +54,8 @@
     "cumplido": {"type": "boolean"},
     "monstruos": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}},
     "transporte": {"type": "object", "description": "Piezas que la misión manda llevar (p. ej. arcones a la escalera). Ver 03_MOTOR/nucleo/carga.js.", "required": ["pieza"], "properties": {"pieza": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "nombre": {"type": "string"}, "nombre_plural": {"type": "string"}, "cantidad": {"type": "integer", "minimum": 1}, "destino": {"enum": ["escalera"]}, "dados_movimiento": {"type": "integer", "minimum": 0}, "sin_oro": {"type": "boolean"}}, "additionalProperties": false},
+    "alternativa": {"type": "object", "description": "Otra forma de ganar (M10: volver todos con el oro de Ollar). Ver 03_MOTOR/nucleo/botin.js.", "required": ["tipo", "botin"], "properties": {"tipo": {"enum": ["salir_con_botin"]}, "botin": {"$ref": "comun.schema.json#/$defs/id_local"}, "texto": {"type": "string"}, "texto_llevando": {"type": "string"}}, "additionalProperties": false},
+    "cumplido_por": {"enum": ["alternativa"]},
     "cogidas": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}},
     "entregadas": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}},
     "progreso": {"type": "object", "required": ["hecho", "total"], "properties": {"hecho": {"type": "integer", "minimum": 0}, "total": {"type": "integer", "minimum": 0}, "distancia": {"type": "integer", "minimum": 0}}, "additionalProperties": false}
@@ -73,6 +75,7 @@
     "momentos_hechos": {"type": "array", "items": {"type": "string"}},
     "fin_al_cumplir": {"type": "boolean"},
     "avances": {"type": "array", "items": {"type": "object"}}, "momentos_dentro": {"type": "object"}, "momentos_pasaron": {"type": "object"},
+    "botines": {"type": "object", "description": "Botín pesado que ofrece la misión (nucleo/botin.js): quién está en su sala, a quién falta ofrecérselo y si alguien lo cargó.", "additionalProperties": {"type": "object", "required": ["dentro", "cola", "cogido"], "properties": {"dentro": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}}, "cola": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}}, "cogido": {"type": "boolean"}}, "additionalProperties": false}},
     "trampas_buscadas_en": {"type": "array", "items": {"type": "string"}, "description": "Salas donde ya se han buscado trampas: las agujas de los cofres de los sucesos de misión no saltan (A1)."},
     "pago_por_baja": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}, "description": "Oro que gana el héroe que mata a un monstruo de cada tipo (A1, Bastión del Terror)."},
     "sin_busqueda": {"type": "array", "items": {"type": "object", "required": ["casillas", "que"], "properties": {"casillas": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/coordenada"}}, "que": {"type": "array", "items": {"enum": ["tesoro", "trampas", "puertas_secretas"]}}}, "additionalProperties": false}}
@@ -124,6 +127,7 @@
     "refuerzo": {"type": "boolean"},
     "fuera": {"enum": ["espera", "salio"]},
     "carga": {"type": "object", "description": "Pieza de la misión que lleva (nucleo/carga.js).", "required": ["id"], "properties": {"id": {"$ref": "comun.schema.json#/$defs/id_local"}, "ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}}, "additionalProperties": false},
+    "botin": {"type": "object", "description": "Botín pesado de la misión que carga (nucleo/botin.js).", "required": ["id", "nombre"], "properties": {"id": {"$ref": "comun.schema.json#/$defs/id_local"}, "nombre": {"type": "string"}, "marca": {"type": "string"}, "sin_ataque": {"type": "boolean"}, "defensa_dados": {"type": "integer", "minimum": 0}}, "additionalProperties": false},
     "cobra": {"type": "boolean"},
     "w": {"type": "integer", "minimum": 1},
     "h": {"type": "integer", "minimum": 1},
