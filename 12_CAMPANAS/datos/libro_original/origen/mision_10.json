@@ -161,7 +161,20 @@
    "w": 2,
    "h": 2
   },
-  "furniture": [],
+  "furniture": [
+   {
+    "kind": "cofre",
+    "at": "O5"
+   },
+   {
+    "kind": "cofre",
+    "at": "O6"
+   },
+   {
+    "kind": "cofre",
+    "at": "P6"
+   }
+  ],
   "traps": [],
   "blocked": [],
   "double_blocked": [],

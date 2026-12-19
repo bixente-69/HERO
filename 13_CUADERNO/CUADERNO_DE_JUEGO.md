@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-18 · app 0.34.4 -->
+<!-- cuaderno: actualizado 2026-12-19 · app 0.34.5 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **19/12/2026 · versión 0.34.5** · **Mina de oro del Castillo Misterioso (misión 10)**: en la sala de la mina ahora se ven tres cofres en el mapa. Son decorado: ocupan su casilla, pero no cambian lo que se encuentra allí. Salen en las partidas nuevas; las ya empezadas siguen sin ellos.
 - **18/12/2026 · versión 0.34.4** · **Umbrales del Castillo Misterioso (misión 10, R9)**: abrir la puerta ya no te lleva a ningún sitio; la puerta queda abierta y saltas al **cruzarla** (cuesta 1 casilla). Al llegar **sigues moviendo** lo que te quedaba. Solo un umbral por turno (si pulsas otro, la app te lo avisa), y los monstruos no los cruzan. Las partidas de esta misión ya empezadas pasan a la regla nueva al continuarlas.
 - **18/12/2026 · versión 0.34.4** · **Barra espaciadora**: continúa igual que Intro en toda la app.
 - **18/12/2026 · versión 0.34.4** · **Ráfaga Arcana de Vaerix**: tiene escena animada propia; los monstruos alcanzados se defienden uno a uno. Las reglas no cambian.
