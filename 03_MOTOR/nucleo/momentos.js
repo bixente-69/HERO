@@ -11,6 +11,7 @@ import { danoAnulado } from './inmunidad.js';
 import { entradaCatalogo } from './estado.js';
 import { perfilTrampa } from './trampas.js';
 import { botinCogido, heroeParaOfrecer, ofrecerBotin } from './botin.js';
+import { casillaLibreEnEscalera } from './escalera.js';
 
 function salaDeMision(geometria, casilla) {
   const p = parseCasilla(casilla);
@@ -87,9 +88,24 @@ function disparadorDe(ctx, momento) {
   return ctx.accion?.actor;
 }
 
+// 20/12/2026 (M10, R9): ¿han caído todos los monstruos? Cuentan los de la misión (los del objetivo «limpiar») y cualquier otro
+// monstruo que haya en el tablero, aunque siga sin descubrir. Sin ningún monstruo en la misión no se cumple nunca.
+export function monstruosDerrotados(estado) {
+  const figuras = estado?.figuras ?? [];
+  const objetivo = estado?.mision?.objetivo;
+  const ids = new Set(objetivo?.tipo === 'limpiar' && Array.isArray(objetivo.monstruos) ? objetivo.monstruos : []);
+  for (const f of figuras) if (f?.bando === 'monstruo') ids.add(f.id);
+  if (ids.size === 0) return false;
+  const porId = new Map(figuras.map((f) => [f?.id, f]));
+  return [...ids].every((id) => !porId.has(id) || porId.get(id)?.vivo === false);
+}
+
 function seCumple(ctx, momento, eventos) {
   const cuando = momento.cuando ?? {};
-  if (cuando.tras && !(ctx.estado.mision?.momentos_hechos ?? []).includes(cuando.tras)) return false;
+  const hechos = ctx.estado.mision?.momentos_hechos ?? [];
+  if (cuando.tras && !hechos.includes(cuando.tras)) return false;
+  // 20/12/2026 (M10): «salvo_tras» = este suceso deja de ocurrir en cuanto ha pasado ese otro (el umbral al azar, tras limpiar).
+  if (cuando.salvo_tras && hechos.includes(cuando.salvo_tras)) return false;
   const heroes = (ctx.estado.figuras ?? []).filter((f) => f?.bando === 'heroe' && f.vivo !== false && f.pos);
   switch (cuando.tipo) {
     case 'inicio': return eventos.some((e) => e.tipo === 'mision_iniciada');
@@ -112,6 +128,9 @@ function seCumple(ctx, momento, eventos) {
       return sala != null && (cuando.casillas ?? []).some((c) => salaDe(ctx.estado.datos.geometria, c) === sala);
     }
     case 'objetivo_cumplido': return eventos.some((e) => e.tipo === 'objetivo_cumplido' && e.rol === 'principal');
+    // 20/12/2026 (M10): cae el último monstruo. Se mira el tablero, no los sucesos de esta acción: así sale también al continuar una
+    // partida guardada en la que ya estaban todos muertos. Con la misión ya ganada o perdida no sale.
+    case 'monstruos_derrotados': return ctx.estado.mision?.estado === 'en_curso' && monstruosDerrotados(ctx.estado);
     // 19/12/2026 (M10, oro de Ollar): un héroe entra en la sala (andando o trasladado) y nadie lleva aún la carga.
     case 'ofrecer_botin': return heroeParaOfrecer(ctx.estado, momento, heroesDentro(ctx.estado, momento)) != null;
     // Final de la misión: con «resultado» solo en esos finales; con «con_botin» / «sin_botin», según si alguien llegó a cargarlo.
@@ -135,9 +154,10 @@ export function tesoroDeMomentoPendiente(estado, figura) {
   ) ?? null;
 }
 
+// «origen» puede ser una casilla o una lista (la escalera entera: se mide desde todas sus casillas a la vez).
 function casillasLibresCercanas(estado, origen) {
   const ocupadas = casillasOcupadas(estado);
-  const cola = [origen];
+  const cola = Array.isArray(origen) ? [...origen] : [origen];
   const vistas = new Set(cola);
   const salida = [];
   while (cola.length && salida.length < 100) {
@@ -305,6 +325,25 @@ function caerBloque(ctx, casilla) {
   return [{ tipo: 'caer_bloque', casilla }];
 }
 
+// 20/12/2026 (M10, R9): con «a: 'escalera'» el héroe aparece en una casilla libre de la escalera; si están todas ocupadas, en la libre
+// más cercana a ella. Nadie sale dañado ni apartado (no hay «si_ocupada»). Con «sigue_movimiento» conserva lo que le quedaba.
+function llevarAEscalera(ctx, efecto, disparador) {
+  const f = ctx.estado.figuras?.find((x) => x.id === disparador);
+  const escalera = ctx.estado.tablero?.escalera ? casillasDePieza(ctx.estado.tablero.escalera) : [];
+  if (!f || f.vivo === false || !f.pos || escalera.length === 0) return [];
+  const desde = f.pos;
+  const armadas = new Set((ctx.estado.tablero?.trampas ?? []).filter((t) => t?.desactivada !== true && t?.activada !== true).map((t) => t.pos));
+  const libres = casillasLibresCercanas(ctx.estado, escalera).filter((c) => c !== desde);
+  const destino = casillaLibreEnEscalera(ctx.estado, f) ?? libres.find((c) => !armadas.has(c)) ?? libres[0] ?? null;
+  if (!destino) return [];
+  f.pos = destino;
+  if (ctx.estado.turno?.actor === f.id && efecto.sigue_movimiento !== true) { ctx.estado.turno.movimiento.estado = 'terminado'; ctx.estado.turno.movimiento.restante = 0; }
+  for (const otro of ctx.estado.mision?.momentos ?? []) if (otro.cuando?.tipo === 'llegar') recordarDentro(ctx.estado, otro);
+  ctx.emitir({ tipo: 'figura_reubicada', figura: f.id, desde, hasta: destino, motivo: 'otro' });
+  if ((f.bando === 'heroe' || f.bando === 'aliado') && ctx.estado.datos?.geometria) mirarDesde(ctx, f.id, destino);
+  return [{ tipo: 'teletransporte', figura: f.id, a: destino }];
+}
+
 function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
   if (efecto.tipo === 'requisar_equipo') {
     const ids = [];
@@ -451,6 +490,7 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
     ctx._azarEnCurso = azarAntes;
     return [{ tipo: 'azar', total, texto: tramo.texto ?? '', efectos: aplicados }];
   }
+  if (efecto.tipo === 'teletransporte' && efecto.a === 'escalera') return llevarAEscalera(ctx, efecto, disparador);
   if (efecto.tipo === 'teletransporte') {
     const f = ctx.estado.figuras?.find((x) => x.id === disparador);
     // A1 (M10): con «si_ocupada», quien estaba en la casilla de llegada pierde cuerpo y se aparta a la libre más cercana.

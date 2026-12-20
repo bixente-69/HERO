@@ -641,6 +641,18 @@
     "efectos": []
    },
    {
+    "id": "m10_castillo_en_silencio",
+    "cuando": {
+     "tipo": "monstruos_derrotados"
+    },
+    "repite": false,
+    "titulo": "El castillo queda en silencio",
+    "texto": "Cae el último guardián y un silencio helado recorre la fortaleza. Los torbellinos de los umbrales se aquietan y su luz azulada apunta ahora a un solo lugar: la escalera por la que entrasteis. La magia de Ollar ya no os extravía: cualquier umbral que crucéis os llevará directos a la salida.",
+    "mesa": "Desde ahora, al cruzar cualquier umbral no tiréis los dos dados rojos: el héroe aparece en la escalera (o en la casilla libre más cercana a ella si está llena) y sigue moviendo lo que le quede.",
+    "imagen": "escena.original.portal",
+    "efectos": []
+   },
+   {
     "id": "m10_umbral_01",
     "cuando": {
      "tipo": "puerta",
@@ -648,7 +660,8 @@
       "at": "J3",
       "borde": "W"
      },
-     "al_cruzar": true
+     "al_cruzar": true,
+     "salvo_tras": "m10_castillo_en_silencio"
     },
     "repite": true,
     "titulo": "¡El umbral os traslada!",
@@ -848,7 +861,8 @@
       "at": "R3",
       "borde": "W"
      },
-     "al_cruzar": true
+     "al_cruzar": true,
+     "salvo_tras": "m10_castillo_en_silencio"
     },
     "repite": true,
     "titulo": "¡El umbral os traslada!",
@@ -1048,7 +1062,8 @@
       "at": "W6",
       "borde": "N"
      },
-     "al_cruzar": true
+     "al_cruzar": true,
+     "salvo_tras": "m10_castillo_en_silencio"
     },
     "repite": true,
     "titulo": "¡El umbral os traslada!",
@@ -1248,7 +1263,8 @@
       "at": "F7",
       "borde": "W"
      },
-     "al_cruzar": true
+     "al_cruzar": true,
+     "salvo_tras": "m10_castillo_en_silencio"
     },
     "repite": true,
     "titulo": "¡El umbral os traslada!",
@@ -1448,7 +1464,8 @@
       "at": "Q10",
       "borde": "W"
      },
-     "al_cruzar": true
+     "al_cruzar": true,
+     "salvo_tras": "m10_castillo_en_silencio"
     },
     "repite": true,
     "titulo": "¡El umbral os traslada!",
@@ -1648,7 +1665,8 @@
       "at": "H12",
       "borde": "W"
      },
-     "al_cruzar": true
+     "al_cruzar": true,
+     "salvo_tras": "m10_castillo_en_silencio"
     },
     "repite": true,
     "titulo": "¡El umbral os traslada!",
@@ -1848,7 +1866,8 @@
       "at": "E15",
       "borde": "N"
      },
-     "al_cruzar": true
+     "al_cruzar": true,
+     "salvo_tras": "m10_castillo_en_silencio"
     },
     "repite": true,
     "titulo": "¡El umbral os traslada!",
@@ -2048,7 +2067,8 @@
       "at": "W15",
       "borde": "N"
      },
-     "al_cruzar": true
+     "al_cruzar": true,
+     "salvo_tras": "m10_castillo_en_silencio"
     },
     "repite": true,
     "titulo": "¡El umbral os traslada!",
@@ -2248,7 +2268,8 @@
       "at": "J16",
       "borde": "W"
      },
-     "al_cruzar": true
+     "al_cruzar": true,
+     "salvo_tras": "m10_castillo_en_silencio"
     },
     "repite": true,
     "titulo": "¡El umbral os traslada!",
@@ -2448,7 +2469,8 @@
       "at": "S17",
       "borde": "W"
      },
-     "al_cruzar": true
+     "al_cruzar": true,
+     "salvo_tras": "m10_castillo_en_silencio"
     },
     "repite": true,
     "titulo": "¡El umbral os traslada!",
@@ -2637,6 +2659,68 @@
         ]
        }
       ]
+     }
+    ]
+   },
+   {
+    "id": "m10_atajo_escalera",
+    "cuando": {
+     "tipo": "puerta",
+     "cualquiera_de": [
+      {
+       "at": "J3",
+       "borde": "W"
+      },
+      {
+       "at": "R3",
+       "borde": "W"
+      },
+      {
+       "at": "W6",
+       "borde": "N"
+      },
+      {
+       "at": "F7",
+       "borde": "W"
+      },
+      {
+       "at": "Q10",
+       "borde": "W"
+      },
+      {
+       "at": "H12",
+       "borde": "W"
+      },
+      {
+       "at": "E15",
+       "borde": "N"
+      },
+      {
+       "at": "W15",
+       "borde": "N"
+      },
+      {
+       "at": "J16",
+       "borde": "W"
+      },
+      {
+       "at": "S17",
+       "borde": "W"
+      }
+     ],
+     "al_cruzar": true,
+     "tras": "m10_castillo_en_silencio"
+    },
+    "repite": true,
+    "titulo": "El umbral os lleva a la escalera",
+    "texto": "El torbellino ya no ruge: os envuelve con suavidad y os deposita en la cámara de la escalera, junto a la salida del castillo.",
+    "mesa": null,
+    "imagen": "escena.original.portal",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "escalera",
+      "sigue_movimiento": true
      }
     ]
    }

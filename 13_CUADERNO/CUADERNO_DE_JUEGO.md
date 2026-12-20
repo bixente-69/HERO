@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-20 · app 0.35.1 -->
+<!-- cuaderno: actualizado 2026-12-20 · app 0.35.2 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **20/12/2026 · versión 0.35.2** · **Castillo Misterioso (misión 10) limpio**: cuando cae el último monstruo sale un aviso, y desde entonces **cualquier umbral os lleva a la escalera**, sin tirar dados. Apareces en una casilla libre de la escalera (si está llena, en la más cercana, sin hacer daño a nadie) y sigues moviendo. Las partidas ya empezadas también lo tienen al continuarlas.
 - **20/12/2026 · versión 0.35.1** · **El oro de Ollar (misión 10, R10), ajustado**: quien lo lleva **solo puede moverse** (y abrir puertas): ni atacar, ni ningún hechizo, ni buscar, ni pociones, ni objetos. Ahora puede **pasárselo gratis a un compañero que tenga al lado**: el que lo recibe queda con las manos llenas y el que lo da vuelve a poder hacerlo todo. El oro se deshace en humo **solo si ganáis**. Si cae a 0 de Cuerpo con el oro, puede salvarse como cualquiera. Las partidas ya empezadas pasan a esta regla al continuarlas.
 - **19/12/2026 · versión 0.35.0** · **El oro de Ollar (misión 10, R10)**: al entrar en la mina, la app enseña el tesoro y pregunta si cargas con las 5.000 monedas o las dejas. Solo hay **una carga para todo el grupo**. Quien la lleva no ataca ni se defiende. **Volver todos a la escalera con el oro gana la misión**; volver sin él y con monstruos vivos, no. Las partidas de esta misión ya empezadas también lo tienen al continuarlas.
 - **19/12/2026 · versión 0.34.5** · **Mina de oro del Castillo Misterioso (misión 10)**: en la sala de la mina ahora se ven tres cofres en el mapa. Son decorado: ocupan su casilla, pero no cambian lo que se encuentra allí. Salen en las partidas nuevas; las ya empezadas siguen sin ellos.
@@ -81,7 +82,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
   - **Soltar el oro** es gratis (botón «…», en tu turno). Si lo sueltas o mueres, vuelve a la mina y se ofrece a quien entre.
   - **Se gana** matando a todos los monstruos y volviendo a la escalera, como siempre, **o** volviendo a la escalera todos los héroes vivos con el oro encima. Volver sin el oro y con monstruos vivos no gana.
   - Si ganáis y alguien llegó a cargarlo, al final el oro se deshace en humo: era una ilusión. Si perdéis o abandonáis, esa escena no sale.
-- **Umbrales del Castillo Misterioso (misión 10, R9)**: las puertas del castillo se abren como cualquier otra y **quedan abiertas**, así que puedes abrírsela a un compañero. Quien la **cruza** (1 casilla; en el mapa, la casilla de detrás de la puerta) tira 2 dados rojos y salta a la casilla que toque. Al llegar **sigue moviendo** lo que le quedaba. Si en la casilla de llegada hay alguien, ese pierde 1 punto de Cuerpo y vuelve a tirar para irse a otra. **Solo un umbral por turno** y figura. Los monstruos **no** cruzan los umbrales.
+- **Umbrales del Castillo Misterioso (misión 10, R9)**: las puertas del castillo se abren como cualquier otra y **quedan abiertas**, así que puedes abrírsela a un compañero. Quien la **cruza** (1 casilla; en el mapa, la casilla de detrás de la puerta) tira 2 dados rojos y salta a la casilla que toque. Al llegar **sigue moviendo** lo que le quedaba. Si en la casilla de llegada hay alguien, ese pierde 1 punto de Cuerpo y vuelve a tirar para irse a otra. **Solo un umbral por turno** y figura. Los monstruos **no** cruzan los umbrales. **Cuando no queda ningún monstruo** sale un aviso y desde entonces cualquier umbral os lleva directos a la escalera, sin dados (si está llena, a la casilla libre más cercana, sin daño).
 
 ## Buscar
 <!-- para: deshero -->

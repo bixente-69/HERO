@@ -62,7 +62,7 @@ function seRoboAlgunaCarta(registro) {
 
 /**
  * Completa en `estado` los sucesos y el mazo de tesoro que le falten. Devuelve la lista de lo que cambió
- * (['sucesos', 'umbrales', 'botin', 'mazo']), vacía si nada.
+ * (['sucesos', 'umbrales', 'botin', 'limpio', 'mazo']), vacía si nada.
  */
 export function completarMisionVieja(estado, paqueteActual, registro = []) {
   const cambios = [];
@@ -129,6 +129,31 @@ export function completarMisionVieja(estado, paqueteActual, registro = []) {
       n += 1;
     }
     if (n > 0) cambios.push('botin');
+  }
+
+  // 20/12/2026 (R9, M10): las partidas empezadas antes reciben el aviso de «todos los monstruos han caído» y, desde él, el umbral que
+  // lleva a la escalera; los umbrales al azar dejan de salir tras el aviso. Solo de viejo a nuevo (la copia guardada con la partida
+  // puede ser la vieja). Si al continuar ya no queda ningún monstruo, el aviso sale en la primera acción y el atajo vale ya.
+  if (Array.isArray(estado.mision?.momentos) && Array.isArray(momentos)) {
+    const avisos = new Set(momentos.filter((m) => m?.cuando?.tipo === 'monstruos_derrotados').map((m) => m.id));
+    const ligado = (m) => avisos.has(m?.id) || avisos.has(m?.cuando?.tras) || avisos.has(m?.cuando?.salvo_tras);
+    let n = 0;
+    momentos.forEach((nuevo, k) => {
+      if (!ligado(nuevo)) return;
+      const lista = estado.mision.momentos;
+      const i = lista.findIndex((m) => m?.id === nuevo.id);
+      if (i >= 0) {
+        if (!nuevo.cuando?.salvo_tras || lista[i].cuando?.salvo_tras) return;
+        lista[i] = structuredClone(nuevo);
+      } else {
+        // Se mete delante del primero de los que lo siguen en la misión nueva (el aviso tiene que ir antes que los umbrales).
+        const siguientes = new Set(momentos.slice(k + 1).map((m) => m?.id));
+        const j = lista.findIndex((m) => siguientes.has(m?.id));
+        lista.splice(j >= 0 ? j : lista.length, 0, structuredClone(nuevo));
+      }
+      n += 1;
+    });
+    if (n > 0) cambios.push('limpio');
   }
 
   const mazo = estado.mazos?.tesoro;
