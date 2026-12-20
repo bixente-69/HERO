@@ -6,7 +6,6 @@ import {
 import { entradaCatalogo, figuraPorId } from '../nucleo/estado.js';
 import { consumirAccion } from '../nucleo/turno.js';
 import { aplicarEfectos, heroesDeLaZona, resolverEntrada } from '../nucleo/efectos.js';
-import { MOTIVO_BOTIN, botinImpideAtacar, sonOfensivos } from '../nucleo/botin.js';
 import { resolverDespertar } from '../nucleo/rotura_estados.js';
 import { parseCasilla } from '../nucleo/coordenadas.js';
 import { salaDe } from '../geometria/geometria.js';
@@ -90,8 +89,6 @@ export function aplicar(ctx, accion) {
   const esGenio = efectosHechizo.some((e) => e?.tipo === 'genio');
   const hayObjetivos = accion.objetivos != null && (Array.isArray(accion.objetivos) ? accion.objetivos.length > 0 : true);
   const modoEfectivo = accion.parametros?.modo ?? (hayObjetivos ? 'ataque' : undefined);
-
-  if (botinImpideAtacar(ctx.estado, lanzador) && sonOfensivos(efectosHechizo, modoEfectivo)) ctx.rechazar(MOTIVO_BOTIN);
 
   if (esGenio && modoEfectivo !== 'puerta' && modoEfectivo !== 'ataque') {
     ctx.rechazar('objetivo_invalido');

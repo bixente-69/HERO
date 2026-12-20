@@ -4,7 +4,7 @@ import { parseCasilla, vecina, casillasDePieza, nombreCasilla } from './coordena
 import { casillasDelSegmento, lineaDeVision } from '../geometria/vision.js';
 import { infoGeometria, puedePasar } from '../geometria/geometria.js';
 import { resolverEntrada } from './efectos.js';
-import { MOTIVO_BOTIN, botinImpideAtacar, sonOfensivos } from './botin.js';
+import { MOTIVO_BOTIN, botinImpideActuar } from './botin.js';
 
 const DIRECCIONES_ORTOGONALES = ['N', 'E', 'S', 'W'];
 
@@ -99,7 +99,7 @@ export function puedeActivar(estado, figura, id, opciones = {}) {
   if (momento === 'pasiva') {
     return { ok: false, motivo: 'no_permitido_a_figura' };
   }
-  if (botinImpideAtacar(estado, figura) && sonOfensivos(entrada.efectos)) {
+  if (botinImpideActuar(estado, figura)) {
     return { ok: false, motivo: MOTIVO_BOTIN };
   }
 

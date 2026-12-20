@@ -4,7 +4,6 @@ import {
 } from '../nucleo/comprobaciones.js';
 import { comprobarTurnoDeFigura, consumirAccion } from '../nucleo/turno.js';
 import { aplicarEfectos, resolverEntrada } from '../nucleo/efectos.js';
-import { MOTIVO_BOTIN, botinImpideAtacar, sonOfensivos } from '../nucleo/botin.js';
 
 export const tipo = 'usar_objeto';
 export const tanda = 'A3d';
@@ -37,8 +36,6 @@ export function aplicar(ctx, accion) {
   if (!resuelta) {
     ctx.rechazar('objetivo_invalido');
   }
-
-  if (botinImpideAtacar(ctx.estado, figura) && sonOfensivos(resuelta.efectos, accion.parametros?.modo)) ctx.rechazar(MOTIVO_BOTIN);
 
   const gastaAccion = resuelta.gasta_accion !== false;
   if (gastaAccion) {

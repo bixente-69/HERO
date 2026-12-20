@@ -28,6 +28,7 @@
     "no_permitido_a_figura",
     "no_puede_equipar",
     "botin_impide_atacar",
+    "botin_nadie_al_lado",
     "equipo_requisado",
     "arma_no_permitida",
     "objetivo_no_afectado",
@@ -128,7 +129,8 @@
     "deshacer",
     "ajustar_dados",
     "salir_de_la_partida",
-    "soltar_botin"
+    "soltar_botin",
+    "pasar_botin"
    ]
   },
   "tipo_evento": {
@@ -209,6 +211,7 @@
     "botin_cogido",
     "botin_rechazado",
     "botin_soltado",
+    "botin_pasado",
     "carga_entregada",
     "objeto_transferido",
     "equipo_cambiado",

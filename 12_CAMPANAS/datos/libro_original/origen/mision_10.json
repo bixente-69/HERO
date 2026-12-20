@@ -588,7 +588,7 @@
     },
     "repite": true,
     "titulo": "La veta áurea de Ollar",
-    "texto": "La mina existe: una veta de oro recorre la roca y tres cofres rebosan monedas y joyas. Puedes cargar con 5.000 monedas, pero mientras las lleves no podrás atacar ni lanzar hechizos de ataque, y te defenderás con 0 dados. Solo hay una carga para todo el grupo. Si la sueltas o caes, el oro vuelve a la mina.",
+    "texto": "La mina existe: una veta de oro recorre la roca y tres cofres rebosan monedas y joyas. Puedes cargar con 5.000 monedas, pero mientras las lleves solo podrás moverte: ni atacar, ni lanzar hechizos, ni buscar, ni usar pociones u objetos, y te defenderás con 0 dados. Solo hay una carga para todo el grupo. Puedes pasársela a un compañero que tengas al lado. Si la sueltas o caes, el oro vuelve a la mina.",
     "mesa": null,
     "imagen": "escena.original.veta_ollar",
     "efectos": [
@@ -597,12 +597,12 @@
       "botin": {
        "id": "oro_ollar",
        "nombre": "el oro de Ollar",
-       "marca": "Lleva el oro de Ollar: no ataca ni se defiende",
-       "sin_ataque": true,
+       "marca": "Lleva el oro de Ollar: solo puede moverse y no se defiende",
+       "sin_accion": true,
        "defensa_dados": 0,
        "opcion_cargar": "Cargar las 5.000 monedas",
        "opcion_dejar": "Dejarlas",
-       "aviso_mesa": "Como tiráis los dados en la mesa, esta regla la aplicáis vosotros: mientras lleve el oro, este héroe no ataca, no lanza hechizos de ataque y no tira dados de defensa (le entran todas las calaveras). No apuntéis las monedas en su hoja."
+       "aviso_mesa": "Como tiráis los dados en la mesa, esta regla la aplicáis vosotros: mientras lleve el oro, este héroe solo puede moverse y abrir puertas. No ataca, no lanza ningún hechizo, no busca, no desactiva trampas, no bebe pociones, no usa objetos y no tira dados de defensa (le entran todas las calaveras). Si cae a 0 de Cuerpo, sí puede salvarse como cualquiera. Si suelta el oro o se lo pasa a un compañero que tenga al lado, vuelve a poder hacerlo todo, y las restricciones pasan a quien lo lleve. No apuntéis las monedas en su hoja."
       }
      }
     ]
@@ -627,6 +627,9 @@
     "id": "m10_oro_desvanecido",
     "cuando": {
      "tipo": "fin_mision",
+     "resultado": [
+      "victoria"
+     ],
      "con_botin": "oro_ollar"
     },
     "repite": false,

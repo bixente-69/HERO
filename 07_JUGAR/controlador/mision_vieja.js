@@ -32,6 +32,22 @@ function esDeBotin(momento) {
   return ['ofrecer_botin', 'fin_mision'].includes(momento?.cuando?.tipo);
 }
 
+/** Sucesos del oro tal como eran en la 0.35.0: la carga solo quitaba el ataque y el humo salía también al perder. */
+function esReglaVieja(momento) {
+  if (momento.cuando.tipo === 'fin_mision') return Boolean(momento.cuando.con_botin) && !momento.cuando.resultado;
+  return (momento.efectos ?? []).some((e) => e?.tipo === 'ofrecer_botin' && e.botin?.sin_ataque === true);
+}
+
+/** Quien ya llevaba la carga al guardar la partida la sigue llevando, con las restricciones de ahora. */
+function ponerAlDiaPortador(estado, momento) {
+  const botin = (momento.efectos ?? []).find((e) => e?.tipo === 'ofrecer_botin')?.botin;
+  for (const f of estado.figuras ?? []) {
+    if (!botin || f?.botin?.id !== botin.id) continue;
+    f.botin = { id: botin.id, nombre: botin.nombre };
+    for (const k of ['marca', 'sin_accion', 'defensa_dados']) if (botin[k] !== undefined) f.botin[k] = botin[k];
+  }
+}
+
 function cartasDeLaMision(paquete, estado) {
   const lista = paquete?.plan?.app?.mazos?.tesoro;
   if (!Array.isArray(lista)) return [];
@@ -82,11 +98,25 @@ export function completarMisionVieja(estado, paqueteActual, registro = []) {
     for (const nuevo of momentos) {
       if (!esDeBotin(nuevo)) continue;
       const i = estado.mision.momentos.findIndex((m) => m?.id === nuevo.id);
-      if (i >= 0 && esDeBotin(estado.mision.momentos[i])) continue;
+      if (i >= 0 && esDeBotin(estado.mision.momentos[i])) {
+        // 0.35.1: las empezadas con la 0.35.0 pasan a la regla de ahora (solo moverse; el humo, solo al ganar), sin repetir lo ya visto.
+        // Nunca al revés: al continuar se mira también la copia de la misión guardada con la partida, que puede ser la vieja.
+        if (!esReglaVieja(estado.mision.momentos[i]) || esReglaVieja(nuevo)) continue;
+        estado.mision.momentos[i] = structuredClone(nuevo);
+        ponerAlDiaPortador(estado, nuevo);
+        n += 1;
+        continue;
+      }
       if (i >= 0) estado.mision.momentos[i] = structuredClone(nuevo);
       else estado.mision.momentos.push(structuredClone(nuevo));
       // La versión vieja pudo salir ya (al matar al último monstruo); la nueva es otra escena y tiene que poder salir al terminar.
       if (Array.isArray(estado.mision.momentos_hechos)) estado.mision.momentos_hechos = estado.mision.momentos_hechos.filter((id) => id !== nuevo.id);
+      n += 1;
+    }
+    // Sin paquete nuevo a mano (misión suelta guardada con la 0.35.0) al menos el humo sale solo al ganar; la carga la entiende el motor.
+    for (const m of estado.mision.momentos) {
+      if (m?.cuando?.tipo !== 'fin_mision' || !esReglaVieja(m)) continue;
+      m.cuando.resultado = ['victoria'];
       n += 1;
     }
     const objetivo = estado.mision.objetivo;

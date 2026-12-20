@@ -35,6 +35,7 @@ const TIPOS_GRATIS_ORDENADOS = [
   'equipar',
   'dar_objeto',
   'recoger',
+  'pasar_botin',
   'soltar_botin',
   'asignar_hechizos',
   'elegir_equipo',
@@ -485,7 +486,8 @@ export function construirModeloTurno(lista = [], situacion = {}, ayudas = {}) {
       usada: accionUsada,
       habilitada: categoriasAccion.some((c) => c.habilitada),
       // 'diagonal' = nada se puede hacer porque el enemigo está en diagonal (la barra lo dice sin abrir el panel)
-      pista: pistaDiagonal && !categoriasAccion.some((c) => c.habilitada) ? 'diagonal' : null,
+      // 'botin' = lleva el oro de la mina: solo puede moverse
+      pista: categoriasAccion.some((c) => c.habilitada) ? null : (conBotin ? 'botin' : (pistaDiagonal ? 'diagonal' : null)),
       categorias: categoriasAccion,
     },
     gratis: {

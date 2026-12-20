@@ -562,7 +562,9 @@ export function dibujarZonaTurno(doc, params = {}) {
       : (modelo.accion?.habilitada === false
         ? (modelo.accion?.pista === 'diagonal'
           ? t('sub_accion_diagonal', {}, 'Enemigo en diagonal')
-          : t('sub_accion_bloqueada', {}, 'Sin opciones ahora'))
+          : modelo.accion?.pista === 'botin'
+            ? t('sub_accion_botin', {}, 'Llevas el oro')
+            : t('sub_accion_bloqueada', {}, 'Sin opciones ahora'))
         : t('sub_accion_elige'));
     btnAccion.append(spanSubAccion);
 
@@ -687,7 +689,8 @@ export function dibujarZonaTurno(doc, params = {}) {
       zonaParam.append(h3P);
 
       // 13/12/2026 · Dar objeto lucido: qué objeto se da, a quién (tarjeta con miniatura) y el héroe brilla en el tablero
-      const esDarObjeto = modoSeleccion.plantilla.tipo === 'dar_objeto';
+      const esPasarBotin = modoSeleccion.plantilla.tipo === 'pasar_botin'; // M10: el oro de Ollar, con las mismas tarjetas
+      const esDarObjeto = esPasarBotin || modoSeleccion.plantilla.tipo === 'dar_objeto';
       if (esDarObjeto) {
         zonaParam.setAttribute('data-modo', 'dar-objeto');
         const refObj = modoSeleccion.plantilla.objeto;
@@ -700,7 +703,9 @@ export function dibujarZonaTurno(doc, params = {}) {
         }
         const pAyuda = doc.createElement('p');
         pAyuda.className = 'dar-objeto-ayuda';
-        pAyuda.textContent = t('dar_objeto_ayuda', {}, '¿A quién se lo das? Pasa el ratón por encima para verlo en el tablero.');
+        pAyuda.textContent = esPasarBotin
+          ? t('pasar_botin_ayuda', {}, '¿A quién le pasas el oro? Mientras lo lleve, solo podrá moverse.')
+          : t('dar_objeto_ayuda', {}, '¿A quién se lo das? Pasa el ratón por encima para verlo en el tablero.');
         zonaParam.append(pAyuda);
       }
 

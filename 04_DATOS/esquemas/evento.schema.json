@@ -86,6 +86,7 @@
     "botin_cogido",
     "botin_rechazado",
     "botin_soltado",
+    "botin_pasado",
     "carga_entregada",
     "objeto_transferido",
     "equipo_cambiado",
@@ -1267,6 +1268,21 @@
    },
    "then": {
     "$ref": "#/$defs/botin_soltado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "botin_pasado"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/botin_pasado"
    }
   },
   {
@@ -4414,6 +4430,44 @@
       "soltado",
       "muerte"
      ]
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "botin_pasado": {
+   "type": "object",
+   "required": [
+    "tipo",
+    "de",
+    "a",
+    "botin"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "botin_pasado"
+    },
+    "de": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "a": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "botin": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "nombre": {
+     "$ref": "comun.schema.json#/$defs/texto"
+    },
+    "aviso": {
+     "type": "string",
+     "minLength": 1
+    },
+    "imagen": {
+     "type": "string",
+     "minLength": 1
     },
     "nota": {
      "type": "string"

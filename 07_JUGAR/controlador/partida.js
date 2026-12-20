@@ -1587,7 +1587,7 @@ export function crearControlador(deps = {}) {
       return null;
     }
 
-    if (tipo === 'dar_objeto') {
+    if (tipo === 'dar_objeto' || tipo === 'pasar_botin') {
       if (plantilla.a === undefined) {
         const opciones = motor.objetivosValidos(est, plantilla);
         if (opciones.length === 0) return null;

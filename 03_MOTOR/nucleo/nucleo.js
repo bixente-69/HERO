@@ -17,6 +17,7 @@ import { caducar, gastarGuardados, refsGuardadosDeAtravesar } from './estados.js
 import { alEmitirEvento } from './rotura_estados.js';
 import { esAliadoDeMision, ACCIONES_DEL_ALIADO_DE_MISION } from './turno.js';
 import { evaluarMomentos, evaluarMomentosDeFin } from './momentos.js';
+import { MOTIVO_BOTIN, accionBloqueadaPorBotin } from './botin.js';
 import { fotoEquipo, repartirInutilizables } from './reparto.js';
 
 // Registro de resolutores para pendientes (tiradas, elecciones, etc.)
@@ -197,6 +198,8 @@ export function aplicar(estado, accion) {
         ctx.rechazar('no_permitido_a_figura');
       }
     }
+    // 19/12/2026 (R10): quien lleva el oro de Ollar solo puede moverse, soltarlo o pasarlo.
+    if (accionBloqueadaPorBotin(estadoTrabajo, figuraActor, accion.tipo)) ctx.rechazar(MOTIVO_BOTIN);
     const equipoAntes = fotoEquipo(estadoTrabajo);
     manejador.aplicar(ctx, accion);
     if (

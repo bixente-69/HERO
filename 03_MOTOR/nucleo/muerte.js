@@ -13,6 +13,7 @@ import { anotarOroHallado } from './hallazgos.js';
  * (b) Hechizos en figura.hechizos no usados con efecto de curación sobre sí mismo o cualquier héroe,
  *     siempre que el héroe no haya actuado ya en su turno.
  * Devuelve un array de opciones { id } ordenadas por id.
+ * Quien carga el oro de Ollar (R10) también puede salvarse así: es su única excepción (decisión 172, 20/12/2026).
  */
 export function candidatosRescate(ctx, figura) {
   const candidatos = [];

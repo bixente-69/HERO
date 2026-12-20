@@ -37,6 +37,7 @@ const MAPA_GRUPOS = {
   dar_objeto: 'gratis',
   recoger: 'gratis',
   soltar_botin: 'gratis',
+  pasar_botin: 'gratis',
   asignar_hechizos: 'gratis',
   elegir_equipo: 'gratis',
 

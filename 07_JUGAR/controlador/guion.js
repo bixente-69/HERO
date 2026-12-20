@@ -95,13 +95,14 @@ export function construirGuion(eventos, lector) {
         });
         break;
       }
-      // M10 (19/12/2026): al cargar el oro con los dados en la mesa, un aviso: la regla la aplican los jugadores.
-      case 'botin_cogido': {
+      // M10 (19/12/2026): al cargar el oro (o recibirlo) con los dados en la mesa, un aviso: la regla la aplican los jugadores.
+      case 'botin_cogido':
+      case 'botin_pasado': {
         if (!ev.aviso) break;
         grupo += 1;
         poner(i, -1, {
           tipo: 'momento', momento_id: 'botin_aviso',
-          titulo: `${lector.figura(ev.actor)?.nombre ?? 'El héroe'} carga con ${ev.nombre ?? 'el botín'}`,
+          titulo: `${lector.figura(ev.a ?? ev.actor)?.nombre ?? 'El héroe'} carga con ${ev.nombre ?? 'el botín'}`,
           texto: 'Desde ahora va con las manos llenas.', mesa: ev.aviso, imagen: ev.imagen ?? null, efectos: [], dados: [],
         });
         break;

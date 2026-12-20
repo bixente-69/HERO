@@ -4,7 +4,7 @@ import { resolverEntrada } from './efectos.js';
 import { parseCasilla } from './coordenadas.js';
 import { salaDe } from '../geometria/geometria.js';
 import { estaInactiva } from './estados.js';
-import { MOTIVO_BOTIN, botinImpideAtacar, sonOfensivos } from './botin.js';
+import { MOTIVO_BOTIN, botinImpideActuar } from './botin.js';
 
 export const PM_POR_HECHIZO = 1;
 
@@ -367,6 +367,10 @@ export function puedeLanzar(estado, figura, id, opciones = {}) {
     return { ok: false, motivo: 'sin_hechizo' };
   }
 
+  if (botinImpideActuar(estado, figura)) {
+    return { ok: false, motivo: MOTIVO_BOTIN };
+  }
+
   if (hechizoFig.usado) {
     return { ok: false, motivo: 'hechizo_ya_usado' };
   }
@@ -381,10 +385,6 @@ export function puedeLanzar(estado, figura, id, opciones = {}) {
     if (figura.pm < coste) {
       return { ok: false, motivo: 'pm_insuficientes' };
     }
-  }
-
-  if (botinImpideAtacar(estado, figura) && sonOfensivos(resuelta?.efectos ?? entrada.efectos, opciones.modo)) {
-    return { ok: false, motivo: MOTIVO_BOTIN };
   }
 
   const config = resuelta?.objetivos ?? entrada.objetivos ?? {};
