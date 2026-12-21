@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-20 · app 0.35.2 -->
+<!-- cuaderno: actualizado 2026-12-21 · app 0.35.3 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **21/12/2026 · versión 0.35.3** · **Varita de Celeridad**: después del primer hechizo, el botón «Acción» dice **«Lanza otro hechizo»** (antes decía «Ya usada», aunque sí se podía). **Armadura de Borin**: si tu partida guardada es de antes del 17/12 y la llevabas puesta, sus 2 dados de defensa cuentan al continuarla. Cambiar de equipo con un hechizo activo (Piel de Roca…) ya no cuenta el hechizo dos veces.
 - **20/12/2026 · versión 0.35.2** · **Castillo Misterioso (misión 10) limpio**: cuando cae el último monstruo sale un aviso, y desde entonces **cualquier umbral os lleva a la escalera**, sin tirar dados. Apareces en una casilla libre de la escalera (si está llena, en la más cercana, sin hacer daño a nadie) y sigues moviendo. Las partidas ya empezadas también lo tienen al continuarlas.
 - **20/12/2026 · versión 0.35.1** · **El oro de Ollar (misión 10, R10), ajustado**: quien lo lleva **solo puede moverse** (y abrir puertas): ni atacar, ni ningún hechizo, ni buscar, ni pociones, ni objetos. Ahora puede **pasárselo gratis a un compañero que tenga al lado**: el que lo recibe queda con las manos llenas y el que lo da vuelve a poder hacerlo todo. El oro se deshace en humo **solo si ganáis**. Si cae a 0 de Cuerpo con el oro, puede salvarse como cualquiera. Las partidas ya empezadas pasan a esta regla al continuarlas.
 - **19/12/2026 · versión 0.35.0** · **El oro de Ollar (misión 10, R10)**: al entrar en la mina, la app enseña el tesoro y pregunta si cargas con las 5.000 monedas o las dejas. Solo hay **una carga para todo el grupo**. Quien la lleva no ataca ni se defiende. **Volver todos a la escalera con el oro gana la misión**; volver sin él y con monstruos vivos, no. Las partidas de esta misión ya empezadas también lo tienen al continuarlas.
@@ -160,7 +161,8 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 - **Armas contra un tipo de enemigo (R7)**: si un arma da más dados contra cierto enemigo, la app los suma al atacarle.
 - **Casillas extra (R7)**: las raquetas y los brazales que dan movimiento lo suman siempre que los lleves. Las pociones que dan casillas, solo al beberlas.
 - **Catalizador arcano (R7)**: el arma de Vaerix. **2 dados cuerpo a cuerpo**, también en diagonal. No dispara: su ataque a distancia es la Ráfaga Arcana.
-- **Varita de Celeridad (R7)**: con ella puedes lanzar **un segundo hechizo, distinto del primero, en el mismo turno**. Basta con llevarla.
+- **Varita de Celeridad (R7)**: con ella puedes lanzar **un segundo hechizo, distinto del primero, en el mismo turno**. Basta con llevarla. Cada hechizo cuesta sus puntos de Mente, y si la acción la gastas en otra cosa (atacar, buscar…) no hay hechizo extra.
+- **Armadura de Borin**: **2 dados de defensa más** mientras la lleves **puesta** (al encontrarla va a la mochila: pónsela, es gratis). No frena el movimiento, se puede llevar con yelmo y escudo, y el Mago no puede usarla.
 - **Reparto automático (R7)**: si un héroe encuentra algo que **no puede usar**, la app se lo da al compañero **más cercano** que sí pueda, con un aviso y su escena. Si nadie puede, se lo queda.
 - **Partidas ya empezadas**: al continuarlas, el Catalizador arcano y la Ráfaga Arcana se ponen al día con la regla de ahora. Desde ese momento no se puede deshacer hacia atrás.
 

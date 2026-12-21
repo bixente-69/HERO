@@ -557,8 +557,11 @@ export function dibujarZonaTurno(doc, params = {}) {
     spanSubAccion.setAttribute('data-valor', 'turno-sub');
     spanSubAccion.className = 'turno-sub';
     // «Elige una» solo si hay algo que elegir; si no, lo dice (el panel enseña el motivo de cada opción)
+    // 21/12/2026: con la Varita de Celeridad, gastada la acción en un hechizo aún queda otro: se dice en el botón (antes, «Ya usada»).
+    const quedaHechizo = modelo.accion?.usada
+      && (modelo.accion.categorias ?? []).some((c) => c.clave === 'lanzar_hechizo' && c.habilitada);
     spanSubAccion.textContent = modelo.accion?.usada
-      ? t('sub_accion_usada')
+      ? (quedaHechizo ? t('sub_accion_otro_hechizo', {}, 'Lanza otro hechizo') : t('sub_accion_usada'))
       : (modelo.accion?.habilitada === false
         ? (modelo.accion?.pista === 'diagonal'
           ? t('sub_accion_diagonal', {}, 'Enemigo en diagonal')

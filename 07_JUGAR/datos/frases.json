@@ -643,6 +643,7 @@
     "sub_mover_ninguno": "Sin movimiento",
     "sub_accion_elige": "Elige una",
     "sub_accion_usada": "Ya usada",
+    "sub_accion_otro_hechizo": "Lanza otro hechizo",
     "sub_accion_bloqueada": "Sin opciones ahora",
     "sub_accion_diagonal": "Enemigo en diagonal",
     "sub_accion_botin": "Llevas el oro",

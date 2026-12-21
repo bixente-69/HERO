@@ -33,3 +33,4 @@ export {
   repartirOroHallado,
 } from './nucleo/hallazgos.js';
 export { abrirSecretasHalladas } from './acciones/abrir_puerta.js';
+export { ponerArtefactosAlDia } from './nucleo/equipo.js';

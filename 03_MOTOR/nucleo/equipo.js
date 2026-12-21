@@ -1,5 +1,3 @@
-import { valorEfectivo } from './estados.js';
-
 export function buscarEnCatalogo(catalogo, id) {
   if (!catalogo || id == null) return null;
   if (catalogo[id] && typeof catalogo[id] === 'object' && !Array.isArray(catalogo[id])) {
@@ -366,6 +364,45 @@ export function devolverEquipo(ctx, figura) {
   return true;
 }
 
+// Cifra de ataque o defensa que un artefacto escribe solo en `bonus: {…}` (lo que el motor no sumaba antes de la 0.33.0).
+function soloSumaPorBonus(entrada) {
+  const b = entrada?.bonus;
+  if (!b || typeof b !== 'object') return false;
+  const cifra = [b.defensa_dados, b.ataque_dados, b.dados_ataque].some((v) => typeof v === 'number');
+  const propia = [entrada.ataque_dados, entrada.defensa_dados, entrada.defensa_extra, entrada.stats?.ataque, entrada.stats?.defensa,
+    entrada.cifras?.ataque_dados].some((v) => typeof v === 'number');
+  return cifra && !propia;
+}
+
+/**
+ * 21/12/2026: partidas guardadas antes de la 0.33.0 con un artefacto puesto (Armadura de Borin…) seguían con los dados sin sumar
+ * hasta que algo cambiara el equipo. Corrige, en sitio, solo a los héroes cuya cifra es justo la que daba el motor viejo (la del
+ * mismo equipo sin esos artefactos); cualquier otra cifra (p. ej. corregida a mano) se respeta. Devuelve los ids corregidos.
+ */
+export function ponerArtefactosAlDia(estado) {
+  const catalogo = estado?.datos?.catalogo ?? {};
+  const corregidos = [];
+  for (const figura of estado?.figuras ?? []) {
+    if (!esBaseDeCarta(figura) || figura.requisado) continue;
+    const artefactos = itemsEquipados(figura).filter((ref) => soloSumaPorBonus(buscarEnCatalogo(catalogo, ref)));
+    if (artefactos.length === 0) continue;
+    const sin = structuredClone(figura);
+    if (artefactos.includes(sin.arma)) sin.arma = null;
+    if (Array.isArray(sin.equipado)) sin.equipado = sin.equipado.filter((ref) => !artefactos.includes(ref));
+    for (const it of Array.isArray(sin.equipo) ? sin.equipo : []) {
+      if (it && typeof it === 'object' && artefactos.includes(it.ref ?? it.id)) it.equipado = false;
+    }
+    const viejo = dadosDeEquipo(catalogo, sin);
+    const nuevo = dadosDeEquipo(catalogo, figura);
+    let cambia = false;
+    for (const campo of ['ataque_dados', 'defensa_dados']) {
+      if (figura[campo] === viejo[campo] && viejo[campo] !== nuevo[campo]) { figura[campo] = nuevo[campo]; cambia = true; }
+    }
+    if (cambia) corregidos.push(figura.id);
+  }
+  return corregidos;
+}
+
 export function recalcularDados(ctx, figura) {
   if (!figura) return null;
   const catalogo = ctx.estado?.datos?.catalogo ?? {};
@@ -373,14 +410,14 @@ export function recalcularDados(ctx, figura) {
   asegurarBase(catalogo, figura);
 
   const baseEquipo = dadosDeEquipo(catalogo, figura);
-  const ataqueEfectivo = valorEfectivo(ctx.estado, figura, 'ataque_dados', baseEquipo.ataque_dados);
-  const defensaEfectivo = valorEfectivo(ctx.estado, figura, 'defensa_dados', baseEquipo.defensa_dados);
 
   const ataqueAntes = figura.ataque_dados;
   const defensaAntes = figura.defensa_dados;
 
-  figura.ataque_dados = ataqueEfectivo;
-  figura.defensa_dados = defensaEfectivo;
+  // 21/12/2026: se guarda la cifra SIN hechizos ni estados; esos se suman al tirar (`dadosEfectivos`). Antes, ponerse la Armadura de
+  // Borin con Piel de Roca activa contaba el hechizo dos veces y dejaba el dado de más para siempre.
+  figura.ataque_dados = baseEquipo.ataque_dados;
+  figura.defensa_dados = baseEquipo.defensa_dados;
 
   if ('equipado' in figura) {
     delete figura.equipado;

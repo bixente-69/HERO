@@ -915,6 +915,15 @@ export function crearControlador(deps = {}) {
         if (almacen) await almacen.guardar('partidas', partidaActual.id, structuredClone(partidaActual));
       }
     } catch (_) { /* si falla, la partida sigue como estaba */ }
+    // 21/12/2026: Armadura de Borin (y otros artefactos) puesta en una partida guardada antes de la 0.33.0: sus dados no contaban
+    // hasta tocar el equipo. Se corrige la cifra y la partida se «rebasa» como las de arriba.
+    try {
+      if ((motor.ponerArtefactosAlDia?.(partidaActual.estado) ?? []).length > 0) {
+        partidaActual.estado_inicial = structuredClone(partidaActual.estado);
+        partidaActual.base = partidaActual.registro?.length ?? 0;
+        if (almacen) await almacen.guardar('partidas', partidaActual.id, structuredClone(partidaActual));
+      }
+    } catch (_) { /* si falla, la partida sigue como estaba */ }
     // A8t: una partida guardada con un motor anterior puede no repetirse con las reglas de ahora («la acción 69 del registro fue rechazada al
     // repetirla» al deshacer): se comprueba una vez y, si no se repite, se «rebasa» (deshacer sigue desde aquí; lo anterior queda de historial)
     try {
