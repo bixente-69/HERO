@@ -6,7 +6,7 @@ import { casillasDelSegmento, lineaDeVision } from '../geometria/vision.js';
 import { tratarDanoRecibido } from './muerte.js';
 import { danoAnulado } from './inmunidad.js';
 import { defensaConBotin } from './botin.js';
-import { devolverEquipo, empunarArma, esArmaInicialDe, puedeEquipar } from './equipo.js';
+import { dadosAlLanzar, devolverEquipo, empunarArma, puedeEquipar, valorAtaqueEntrada } from './equipo.js';
 import {
   estaInactiva,
   minimoDeModificadores,
@@ -89,16 +89,14 @@ export function armaDeAtaque(ctx, figura, accion) {
 
     const esArrojadiza = perfil.arrojadiza === true;
 
-    if (estaEquipado) {
-      return solicitada;
-    }
-
     // Campo misión 2 (29/11/2026): un arma que se lleva encima pero no está empuñada (la espada que Galaden lleva a la espalda, la que le
     // acaban de dar al Bárbaro) se empuña al atacar con ella, si la clase puede usarla; antes se rechazaba y el arma «no servía».
+    // R13 (23/12/2026): también si consta equipada junto a la que está en la mano; si no, se tiraban los dados de la otra.
     if (ctx.estado && puedeEquipar(ctx.estado, figura, solicitada).ok) {
       empunarArma(ctx, figura, solicitada);
       return solicitada;
     }
+    if (estaEquipado) return solicitada;
 
     ctx.rechazar('no_puede_equipar');
   }
@@ -206,8 +204,14 @@ export function dadosAtaquePorModalidad(ctx, figura, modalidad) {
   // Campo misión 3 (29/11/2026): las cifras por modalidad de la carta (Galaden: 2 a distancia con SU arco) valen con el arma inicial;
   // con un arma comprada que trae su cifra (Ballesta: 3) manda la del arma, ya puesta en ataque_dados por recalcularDados.
   const entradaArma = figura?.arma ? (ctx?.catalogo?.('equipo', figura.arma) ?? ctx?.catalogo?.(figura.arma) ?? null) : null;
-  if (entradaArma && typeof entradaArma.ataque_dados === 'number' && entradaArma.ataque_dados > 0 && !esArmaInicialDe(entradaArma, figura)
-    && figura?.base && Number.isInteger(figura.base.pc_max)) {
+  // 23/12/2026 (R12): los artefactos escriben su cifra en `bonus` (Azote de Orcos 2, Filo del Espíritu 3): también manda la suya.
+  // 23/12/2026 (R13): y la espada corta inicial de Galaden (2). El «1 cuerpo a cuerpo» de su carta es sin un arma que traiga cifra.
+  const perfil = perfilArma(entradaArma);
+  if (modalidad === 'distancia' && perfil.arrojadiza && !perfil.distancia) {
+    const alLanzar = dadosAlLanzar(ctx?.estado?.datos?.catalogo ?? {}, figura);
+    if (alLanzar != null) return dadosEfectivos(ctx, { ...figura, ataque_dados: alLanzar }, 'ataque');
+  }
+  if (valorAtaqueEntrada(entradaArma) > 0 && figura?.base && Number.isInteger(figura.base.pc_max)) {
     return dadosEfectivos(ctx, figura, 'ataque');
   }
   const base = figura?.ataque_por_modalidad?.[modalidad];

@@ -3,6 +3,7 @@ import { esDeReserva, origenDe } from './origen.js';
 import { validarPersonaje } from './validacion.js';
 import { objetoLlevable } from '../calculo/catalogo.js';
 import { desglose } from '../calculo/desglose.js';
+import { textoAtaquePersonaje } from '../calculo/ataque_ficha.js';
 
 // 16/12/2026: para la carta, de dónde sale cada cifra (carta + equipo equipado).
 function desgloseCarta(personaje, catalogo) {
@@ -38,6 +39,7 @@ export function resumenDe(personaje, catalogo) {
     };
   };
   const piezas = (Array.isArray(personaje.equipo) ? personaje.equipo : []).map(pieza);
+  const ataqueTexto = textoAtaquePersonaje(personaje, catalogo);
   return {
     id: personaje.id,
     nombre: personaje.nombre,
@@ -51,6 +53,7 @@ export function resumenDe(personaje, catalogo) {
       pm: enteroONull(actuales.pm), pm_max: enteroONull(actuales.pm_max),
       ataque_dados: enteroONull(actuales.ataque_dados), defensa_dados: enteroONull(actuales.defensa_dados),
       movimiento_dados: enteroONull(actuales.movimiento_dados),
+      ...(ataqueTexto ? { ataque_texto: ataqueTexto } : {}),
       oro: Number.isInteger(personaje.oro) && personaje.oro >= 0 ? personaje.oro : 0,
     },
     piezas: [...piezas.filter((p) => p.equipado), ...piezas.filter((p) => !p.equipado)],

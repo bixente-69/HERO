@@ -261,6 +261,12 @@
   color: #ffffff;
 }
 
+/* R13: «2 a distancia · 1 cuerpo a cuerpo» no cabe con el tamaño de una cifra */
+[data-zona="carta-viva"] .carta-numero-texto {
+  font-size: 13px;
+  line-height: 1.2;
+}
+
 /* Fila 2: PC y PM con barras */
 [data-zona="carta-viva"] .carta-fila-barras {
   display: grid;

@@ -142,7 +142,7 @@ export function dibujarResumenHeroe(doc, resumen, opciones = {}) {
     eti.textContent = 'Ataque';
     const val = doc.createElement('span');
     val.className = 'h-resumen-cifra-val';
-    val.textContent = String(cifras.ataque_dados);
+    val.textContent = cifras.ataque_texto ?? String(cifras.ataque_dados);
     liAtq.append(eti, val);
     ulCifras.append(liAtq);
   }

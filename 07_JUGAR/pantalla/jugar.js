@@ -3129,7 +3129,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
               : (rg.reparto === 'equitativo' && nCobran > 1
                 ? `Oro: ${rg.oro} a repartir entre ${nCobran} (${Math.floor(rg.oro / nCobran)} cada uno)`
                 : `Oro: ${rg.oro}`);
-            const objG = Array.isArray(rg.objetos) && rg.objetos.length > 0 ? `Objetos: ${rg.objetos.join(', ')}` : '';
+            const objG = Array.isArray(rg.objetos) && rg.objetos.length > 0 ? `${typeof controlador?.campana === 'function' && controlador.campana() ? 'Objetos para un héroe (lo elegís al anotar en el libro)' : 'Objetos'}: ${rg.objetos.map((ref) => resolverNombreActor(ref, controlador) || ref).join(', ')}` : '';
             const notasG = rg.notas ? `Notas: ${rg.notas}` : '';
             pGeneral.textContent = [oroG, objG, notasG].filter(Boolean).join(' · ');
             if (pGeneral.textContent) zonaRec.append(pGeneral);

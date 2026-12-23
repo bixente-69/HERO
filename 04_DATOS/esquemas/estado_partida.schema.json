@@ -74,6 +74,7 @@
     "momentos": {"type": "array", "items": {"type": "object"}},
     "momentos_hechos": {"type": "array", "items": {"type": "string"}},
     "fin_al_cumplir": {"type": "boolean"},
+    "salida_directa": {"type": "boolean", "description": "false = en esta misión no se puede salir a distancia (R11); hay que llegar andando."},
     "avances": {"type": "array", "items": {"type": "object"}}, "momentos_dentro": {"type": "object"}, "momentos_pasaron": {"type": "object"},
     "botines": {"type": "object", "description": "Botín pesado que ofrece la misión (nucleo/botin.js): quién está en su sala, a quién falta ofrecérselo y si alguien lo cargó.", "additionalProperties": {"type": "object", "required": ["dentro", "cola", "cogido"], "properties": {"dentro": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}}, "cola": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_local"}}, "cogido": {"type": "boolean"}}, "additionalProperties": false}},
     "trampas_buscadas_en": {"type": "array", "items": {"type": "string"}, "description": "Salas donde ya se han buscado trampas: las agujas de los cofres de los sucesos de misión no saltan (A1)."},
@@ -190,6 +191,7 @@
     "accion_usada": {"type": "boolean"},
     "accion": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
     "declaraciones": {"type": "array", "items": {"type": "object", "required": ["tipo"], "properties": {"tipo": {"enum": ["desactivacion", "busqueda_tesoro", "busqueda_trampas", "busqueda_puertas_secretas"]}, "objetivo": {"$ref": "comun.schema.json#/$defs/ref_elemento"}}, "additionalProperties": false}},
+    "doble_ataque": {"type": "object", "required": ["actor", "arma", "casillas"], "properties": {"actor": {"$ref": "comun.schema.json#/$defs/id_local"}, "arma": {"type": "string", "minLength": 1}, "casillas": {"type": "integer", "minimum": 0}}, "additionalProperties": false},
     "hechizos_turno": {"type": "object", "required": ["actor", "ronda", "lista"], "properties": {"actor": {"$ref": "comun.schema.json#/$defs/id_local"}, "ronda": {"type": "integer", "minimum": 0}, "lista": {"type": "array", "items": {"type": "string", "minLength": 1}}}, "additionalProperties": false}
    },
    "additionalProperties": false

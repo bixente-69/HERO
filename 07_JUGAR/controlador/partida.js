@@ -5,6 +5,7 @@
 
 import * as motorPorDefecto from '../../03_MOTOR/index.js';
 import * as personajesPorDefecto from '../../06_PERSONAJES/index.js';
+import { textoAtaqueFicha } from '../../06_PERSONAJES/calculo/ataque_ficha.js';
 import { paqueteParaMotor } from './catalogo.js';
 import { completarMisionVieja } from './mision_vieja.js';
 import { describirPendiente, respuestaTirada, respuestaEleccion } from './pendientes.js';
@@ -19,7 +20,7 @@ import { completarCatalogo, propuestaInicial, sumarLosQueSeUnen, validarJugadore
 import { ponerImagenesVivas } from './catalogo_vivo.js';
 import { ponerReglasAlDia } from './reglas_al_dia.js';
 import { esDibujoPropio } from '../../05_NUCLEO/src/imagenes_propias.js';
-import { resultadoParaCampana } from './campana.js';
+import { premiosPorEntregar, resultadoParaCampana } from './campana.js';
 import { magiaGuardada } from './magia_guardada.js';
 import { suelosVisibles, losetasVisibles, fondoDeEscena, FONDOS_GENERALES } from './suelos.js';
 import {
@@ -1434,10 +1435,18 @@ export function crearControlador(deps = {}) {
       ];
 
       const esPractica = partidaActual.practica === true;
-      const general = esPractica ? null : (finEstado.recompensa_sugerida ?? null);
+      // 23/12/2026 (R12): sin lo que la misión ya entregó jugando; en campaña, lo que queda se da a UN héroe al anotar en el libro.
+      const general = esPractica || !finEstado.recompensa_sugerida ? null : structuredClone(finEstado.recompensa_sugerida);
+      if (Array.isArray(general?.objetos)) {
+        general.objetos = premiosPorEntregar(general.objetos, est.mision?.momentos);
+        if (general.objetos.length === 0) delete general.objetos;
+      }
       const por_personaje = {};
       if (cerrada && !esPractica) {
         const resumen = motor.resumenMision(est);
+        if (resumen?.recompensa_sugerida) {
+          resumen.recompensa_sugerida = { ...resumen.recompensa_sugerida, objetos: partidaActual.campana ? [] : (general?.objetos ?? []) };
+        }
         const por_heroe = general?.por_heroe ?? null;
         for (const pj of personajesActuales) {
           const figura = heroes.find((f) => f.personaje === pj.id || f.id === pj.id);
@@ -1984,6 +1993,12 @@ export function crearControlador(deps = {}) {
       defensa: f.defensa_dados ?? ent?.stats?.defensa ?? 0,
       movimiento: f.movimiento_dados ?? f.movimiento ?? ent?.stats?.movimiento ?? 0,
     };
+    // R13 (23/12/2026): Galaden con el arco en la mano enseña las dos cifras (lejos y de cerca).
+    if (f.ataque_por_modalidad && !f.requisado && typeof motor.armasDelHeroe === 'function') {
+      const llevadas = motor.armasDelHeroe(partidaActual.estado, f.id).filter((a) => a.usable).map((a) => a.ref);
+      const texto = textoAtaqueFicha(f.ataque_por_modalidad, f.arma, llevadas, entrada);
+      if (texto) dados.ataque_texto = texto;
+    }
     const equipo = (f.equipo ?? []).map((it) => {
       const ref = typeof it === 'string' ? it : (it.ref ?? it.id);
       return {

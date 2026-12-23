@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-21 · app 0.35.3 -->
+<!-- cuaderno: actualizado 2026-12-23 · app 0.37.0 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,9 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **23/12/2026 · versión 0.37.0** · **Cada arma tira sus dados (R13)**: al **lanzar** una Daga, un Hacha o una Lanza se tiran los dados **del arma**, no los del héroe. **Galaden** con la **Espada Corta** tira **2** (antes 1), y con el arco su ficha dice «2 a distancia · 1 cuerpo a cuerpo».
+- **23/12/2026 · versión 0.37.0** · **Artefactos de los jefes (R12)**: el Bastión del Terror (misión 11) anunciaba la espada **Azote de Orcos** pero no se la daba a nadie. Ahora se la queda **quien da el golpe final**; la Capa de Archimago de Grak (misión 6) va al Mago, y el Anillo de Hechizos (misión 14) lo repartís al terminar. **Azote de Orcos ataca dos veces a los orcos**. Si tu partida del Bastión está guardada y sin cerrar, la espada aparece al continuarla.
+- **23/12/2026 · versión 0.36.0** · **Salir sin tirar más dados (R11)**: con el objetivo cumplido y el camino de vuelta despejado, un héroe puede **salir de la partida desde donde esté** (botón «Salir de la partida», en el menú «Gratis»). Cobra su parte y los demás siguen jugando. Si el botón no sale, es que algo lo impide… y la app no dice qué. Condiciones, en «Fin de misión».
 - **21/12/2026 · versión 0.35.3** · **Varita de Celeridad**: después del primer hechizo, el botón «Acción» dice **«Lanza otro hechizo»** (antes decía «Ya usada», aunque sí se podía). **Armadura de Borin**: si tu partida guardada es de antes del 17/12 y la llevabas puesta, sus 2 dados de defensa cuentan al continuarla. Cambiar de equipo con un hechizo activo (Piel de Roca…) ya no cuenta el hechizo dos veces.
 - **20/12/2026 · versión 0.35.2** · **Castillo Misterioso (misión 10) limpio**: cuando cae el último monstruo sale un aviso, y desde entonces **cualquier umbral os lleva a la escalera**, sin tirar dados. Apareces en una casilla libre de la escalera (si está llena, en la más cercana, sin hacer daño a nadie) y sigues moviendo. Las partidas ya empezadas también lo tienen al continuarlas.
 - **20/12/2026 · versión 0.35.1** · **El oro de Ollar (misión 10, R10), ajustado**: quien lo lleva **solo puede moverse** (y abrir puertas): ni atacar, ni ningún hechizo, ni buscar, ni pociones, ni objetos. Ahora puede **pasárselo gratis a un compañero que tenga al lado**: el que lo recibe queda con las manos llenas y el que lo da vuelve a poder hacerlo todo. El oro se deshace en humo **solo si ganáis**. Si cae a 0 de Cuerpo con el oro, puede salvarse como cualquiera. Las partidas ya empezadas pasan a esta regla al continuarlas.
@@ -118,6 +121,8 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 <!-- para: deshero -->
 
 - **Cuerpo a cuerpo**: contra un enemigo pegado a ti. En diagonal solo con armas que lo permitan (Espada larga, Bastón, Catalizador arcano…) y si se ve el enemigo: en una esquina con pared basta con ver medio enemigo; si la esquina está cerrada por los dos lados, o hay una pared recta en medio, no (R8).
+- **Armas lanzadas (R13)**: se tiran los dados de la carta del arma: **Daga 1, Hacha Enana 2, Hacha de mano vikinga 1, Lanza 2**, la lance quien la lance. El arma se pierde al lanzarla.
+- **Galaden (R13)**: 2 dados con el arco. De cerca, los del arma que use (Espada Corta 2, Daga 1); la app cambia sola a esa arma si el enemigo está pegado.
 - **A distancia**: arco, armas arrojadizas, hechizos de ataque. Necesitas **ver** al objetivo: una línea recta sin paredes, puertas cerradas, figuras ni muebles altos por medio.
 - **Rozando la punta de una esquina** (la línea pasa justo por el pico de una pared): desde ahí se ve medio cuerpo del enemigo. Se puede **lanzar un hechizo**, pero **no disparar** (la app te dirá que es casi imposible).
 - **Dados de combate**: el que ataca tira sus dados; cada **calavera** es un golpe. El que defiende tira los suyos: el héroe para con **escudo blanco**, el monstruo con **escudo negro**. **Daño = calaveras − escudos** (mínimo 0).
@@ -159,6 +164,8 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 - **La carta del héroe enseña de dónde sale cada cifra**: lo que pone su carta y lo que suma cada cosa que lleva.
 - **Artefactos de ataque y defensa (R7)**: los que suben los dados ahora **sí cuentan en partida**.
 - **Armas contra un tipo de enemigo (R7)**: si un arma da más dados contra cierto enemigo, la app los suma al atacarle.
+- **Artefactos de los jefes (R12)**: el arma u objeto de un jefe es para el héroe que da el **golpe final**. Si su clase no puede usarlo, pasa solo al héroe más cercano que sí pueda.
+- **Azote de Orcos (R12)**: 2 dados, no la usa el Mago. Si atacas con ella a un **orco**, puedes atacar **otra vez** en el mismo turno, a ese o a otro orco que tengas al lado, sin moverte entre los dos golpes. El botón «Acción» dice «Ataca otra vez».
 - **Casillas extra (R7)**: las raquetas y los brazales que dan movimiento lo suman siempre que los lleves. Las pociones que dan casillas, solo al beberlas.
 - **Catalizador arcano (R7)**: el arma de Vaerix. **2 dados cuerpo a cuerpo**, también en diagonal. No dispara: su ataque a distancia es la Ráfaga Arcana.
 - **Varita de Celeridad (R7)**: con ella puedes lanzar **un segundo hechizo, distinto del primero, en el mismo turno**. Basta con llevarla. Cada hechizo cuesta sus puntos de Mente, y si la acción la gastas en otra cosa (atacar, buscar…) no hay hechizo extra.
@@ -178,6 +185,13 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 <!-- para: deshero -->
 
 - La misión se gana al **cumplir el objetivo** y **volver a la escalera** (salvo las misiones que digan otra cosa, por ejemplo las que acaban al derrotar al jefe).
+- **Salir sin tirar más dados (R11)**: con el objetivo principal cumplido, en su turno, un héroe puede salir de la partida desde donde esté si podría volver andando sin peligro:
+  - hay camino hasta la escalera o la salida, ya descubiertas, por casillas descubiertas y puertas abiertas;
+  - ese camino no tiene trampas activas (ni a la vista **ni ocultas**) ni casillas que hacen daño al pasar; si hay otro camino limpio, vale;
+  - no queda ningún monstruo descubierto vivo en todo el tablero.
+- Sale **solo ese héroe** y cobra; los demás pueden seguir buscando tesoros o abriendo salas. Quien sale no vuelve a entrar.
+- Si el botón «Salir de la partida» no aparece, no se puede salir desde ahí. La app no explica por qué: puede haber una trampa escondida. En la escalera o la salida se puede salir siempre.
+- No vale en las misiones de **huir**, ni en las que llegan enemigos sin parar, ni en **Barak Tor** (misión 12).
 - Un héroe muerto queda fuera de esa misión. En la siguiente se puede seguir con un héroe nuevo.
 - **Campañas**: cada misión empieza con el héroe como acabó la anterior. Entre misiones se pasa por el **pueblo**, donde se compra equipo con el oro ganado. En la Armería y la Choza decides qué lleva **puesto** y qué va **en la mochila** (lo puesto es lo que usará en la misión siguiente); en la Taberna puedes pasar objetos de un héroe a otro.
 - **Descanso del pueblo, siempre**: tras cualquier final (victoria, derrota o abandono) el pueblo devuelve a los héroes sus PC, PM y hechizos. Las **recompensas**, en cambio, solo si se cumplió el objetivo principal.

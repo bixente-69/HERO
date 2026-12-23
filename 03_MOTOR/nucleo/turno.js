@@ -219,6 +219,7 @@ export function empezarTurnoDe(ctx, id) {
   turno.accion = null;
   turno.declaraciones = [];
   delete turno.hechizos_turno;
+  delete turno.doble_ataque;
   ctx.emitir({ tipo: 'turno_heroe_iniciado', heroe: id });
   if (entrada != null) ctx.emitir({ tipo: 'heroe_entra', heroe: id, pos: entrada });
   // 18/12/2026: rescate de partidas guardadas con un héroe en casilla sin descubrir (salto de umbral M10 antes del arreglo).

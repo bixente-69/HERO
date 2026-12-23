@@ -20,6 +20,7 @@ import {
   dibujarHistorial,
   dibujarAcciones
 } from './secciones_vista.js';
+import { textoAtaquePersonaje } from '../calculo/ataque_ficha.js';
 
 function buscarEn(nodo, attr, val) {
   if (!nodo) return null;
@@ -488,6 +489,7 @@ export function montarHoja(raiz, { controlador, ctx, urlImagen, ficheros } = {})
       const pmVal = actuales.pm ?? activo.pm ?? 0, pmMaxVal = actuales.pm_max ?? base.pm_max ?? activo.pm_max ?? 0;
       const oroVal = activo.oro ?? actuales.oro ?? 0;
       const atqVal = actuales.ataque_dados ?? base.ataque_dados ?? activo.ataque_dados ?? 0;
+      const atqTexto = textoAtaquePersonaje(activo, catalogo);
       const defVal = actuales.defensa_dados ?? base.defensa_dados ?? activo.defensa_dados ?? 0;
       const movVal = actuales.movimiento_dados ?? base.movimiento_dados ?? activo.movimiento_dados ?? 0;
 
@@ -535,7 +537,7 @@ export function montarHoja(raiz, { controlador, ctx, urlImagen, ficheros } = {})
         carta: entradaHeroe?.carta, carta_estado: entradaHeroe?.carta_estado,
         miniatura: entradaHeroe?.miniatura, miniatura_estado: entradaHeroe?.miniatura_estado,
         habilidad: entradaHeroe?.habilidad, pc: pcVal, pc_max: pcMaxVal, pm: pmVal, pm_max: pmMaxVal,
-        ataque: atqVal, defensa: defVal, movimiento: movVal, oro: oroVal, equipados: equipadosNombres
+        ataque: atqVal, ataque_texto: atqTexto, defensa: defVal, movimiento: movVal, oro: oroVal, equipados: equipadosNombres
       };
 
       colCarta.append(dibujarCarta(doc, datosCarta, {
@@ -565,7 +567,7 @@ export function montarHoja(raiz, { controlador, ctx, urlImagen, ficheros } = {})
       const desgloseData = typeof controlador.desglose === 'function' ? controlador.desglose() : {};
       colSecciones.append(dibujarDados(
         doc,
-        { ataque: atqVal, defensa: defVal, movimiento: movVal, desgloseAbierto, desglose: desgloseData },
+        { ataque: atqVal, ataque_texto: atqTexto, defensa: defVal, movimiento: movVal, desgloseAbierto, desglose: desgloseData },
         { onToggleDesglose() { desgloseAbierto = !desgloseAbierto; render(); } }
       ));
 

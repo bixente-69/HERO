@@ -36,6 +36,34 @@ export function dadosContraObjetivo(estado, armaRef, objetivo, dados) {
   return resultado;
 }
 
+/** Tipo de enemigo contra el que el arma ataca dos veces («Azote de Orcos»: orcos), o null. */
+function tipoDeDobleAtaque(estado, armaRef) {
+  const efectos = armaRef ? buscarEnCatalogo(estado?.datos?.catalogo ?? {}, armaRef)?.efectos : null;
+  for (const e of Array.isArray(efectos) ? efectos : []) {
+    const m = /^doble_ataque_contra_(.+)$/.exec(typeof e === 'string' ? e : '');
+    if (m) return m[1];
+  }
+  return null;
+}
+
+/** ¿Este ataque da derecho a repetir (o es el que se repite)? El arma ataca dos veces contra ese enemigo. */
+export function atacaDosVeces(estado, armaRef, objetivo) {
+  const tipo = objetivo?.bando === 'monstruo' ? tipoDeDobleAtaque(estado, armaRef) : null;
+  return tipo != null && esDeTipo(estado, objetivo, tipo);
+}
+
+/**
+ * R12 (23/12/2026): segundo ataque del turno con «Azote de Orcos». Devuelve el arma con la que toca repetir, o null. El primero tuvo
+ * que ser con ella y contra un orco (`turno.doble_ataque`), y no vale moverse entre los dos: la acción no se parte.
+ */
+export function armaDelSegundoAtaque(estado, figura) {
+  const turno = estado?.turno;
+  const d = turno?.doble_ataque;
+  if (!d || !figura || d.actor !== figura.id || turno.actor !== figura.id || turno.accion_usada !== true || turno.accion !== 'atacar') return null;
+  if ((turno.movimiento?.casillas_gastadas ?? 0) !== d.casillas) return null;
+  return (figura.equipo ?? []).some((it) => refDe(it) === d.arma) ? d.arma : null;
+}
+
 /** Casillas extra de movimiento por lo que lleva (no hace falta equiparlo: es calzado/brazales que se llevan puestos). */
 export function casillasExtraDeEquipo(estado, figura) {
   let extra = 0;

@@ -85,7 +85,18 @@ function disparadorDe(ctx, momento) {
       && casillas.includes(ctx.estado.figuras?.find((f) => f.id === x.heroe)?.pos));
     return e?.heroe ?? ctx.accion?.actor;
   }
+  if (momento.cuando?.tipo === 'derrotar') return heroeQueDerroto(ctx, momento) ?? ctx.accion?.actor;
   return ctx.accion?.actor;
+}
+
+// 23/12/2026 (R12): el que dio el golpe final. Con dados de mesa la acción la firma «jugador», así que no vale mirar quién actúa. Si no
+// lo mató un héroe vivo (una trampa, un aliado, otro monstruo), el que juega el turno; si no, el primer héroe vivo del orden de turno.
+function heroeQueDerroto(ctx, momento) {
+  const figuras = ctx.estado.figuras ?? [];
+  const heroeVivo = (id) => figuras.some((f) => f?.id === id && f.bando === 'heroe' && f.vivo !== false && f.pos);
+  const muerta = ctx.eventos.find((e) => e.tipo === 'figura_muerta' && figuras.find((f) => f.id === e.figura)?.pos_inicial === momento.cuando.en);
+  const candidatos = [ctx._matadores?.[muerta?.figura], ctx.accion?.actor, ctx.estado.turno?.actor, ...(ctx.estado.turno?.orden ?? [])];
+  return candidatos.find(heroeVivo) ?? null;
 }
 
 // 20/12/2026 (M10, R9): ¿han caído todos los monstruos? Cuentan los de la misión (los del objetivo «limpiar») y cualquier otro

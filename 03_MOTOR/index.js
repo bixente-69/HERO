@@ -23,6 +23,7 @@ export { esAliadoDeMision, ACCIONES_DEL_ALIADO_DE_MISION, ordenEfectivo, siguien
 export { OBJETIVOS_QUE_FALLAN_SI_MUERE_EL_ALIADO, OBJETIVOS_QUE_CUMPLE_EL_ALIADO } from './nucleo/fin.js';
 export { progresoDeObjetivo, esObjetivoDeHallazgo, TIPOS_DE_OBJETIVO_INTERPRETADOS, LOS_SECUNDARIOS_CONDICIONAN_LA_VICTORIA } from './nucleo/objetivo.js';
 export { heroeEnJuego, casillasDeEscalera, enEscalera, casillaLibreEnEscalera } from './nucleo/escalera.js';
+export { puedeSalirDirecto } from './nucleo/salida_directa.js';
 export {
   anotarOroHallado,
   anotarObjetoHallado,

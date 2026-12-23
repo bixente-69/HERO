@@ -494,6 +494,7 @@
    "puertas_falsas",
    "jefe_vulnerable_solo_a_objeto"
   ],
+  "salida_directa": false,
   "momentos": [
    {
     "id": "m12_puertas_falsas",

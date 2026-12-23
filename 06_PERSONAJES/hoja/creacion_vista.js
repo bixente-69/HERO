@@ -151,6 +151,7 @@ export function dibujarPanelCreacion(doc, datos = {}, manejadores = {}) {
       pm: resumenHeroe?.cifras?.pm ?? 0,
       pm_max: resumenHeroe?.cifras?.pm_max ?? 0,
       ataque: resumenHeroe?.cifras?.ataque_dados ?? 0,
+      ataque_texto: resumenHeroe?.cifras?.ataque_texto ?? null,
       defensa: resumenHeroe?.cifras?.defensa_dados ?? 0,
       movimiento: resumenHeroe?.cifras?.movimiento_dados ?? 0,
       oro: resumenHeroe?.cifras?.oro ?? 0,

@@ -3,7 +3,7 @@ import {
   obtenerFiguraActor,
 } from '../nucleo/comprobaciones.js';
 import { comprobarTurnoDeFigura } from '../nucleo/turno.js';
-import { asegurarBase, buscarEnCatalogo, itemsEquipados, puedeEquipar, recalcularDados } from '../nucleo/equipo.js';
+import { asegurarBase, buscarEnCatalogo, esEntradaDeArma, itemsEquipados, puedeEquipar, recalcularDados } from '../nucleo/equipo.js';
 
 export const tipo = 'equipar';
 export const tanda = 'A3d';
@@ -74,7 +74,7 @@ export function aplicar(ctx, accion) {
   }
 
   const entrada = buscarEnCatalogo(catalogo, objetoId);
-  const esArma = entrada?.categoria === 'arma' || entrada?.tipo === 'arma';
+  const esArma = esEntradaDeArma(entrada);
 
   if (esArma) {
     if (figura.arma && figura.arma !== objetoId) {

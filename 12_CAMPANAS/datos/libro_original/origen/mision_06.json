@@ -547,9 +547,16 @@
     "repite": false,
     "titulo": "¡Cae el hechicero Grak!",
     "texto": "Grak se derrumba sobre las losas y su bastón rueda por el suelo. Sobre su armadura aún brilla la Capa de Archimago, un trofeo preciado para Syrus.",
-    "mesa": "Al morir Grak, Syrus (el mago) puede reclamar la Capa de Archimago.",
+    "mesa": "La Capa de Archimago solo la puede llevar el Mago: si no fue él quien derrotó a Grak, se le entrega sola.",
     "imagen": "escena.general.batalla",
-    "efectos": []
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "objetos": [
+       "capa_archimago"
+      ]
+     }
+    ]
    }
   ],
   "imagenes": {

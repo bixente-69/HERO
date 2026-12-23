@@ -59,6 +59,7 @@
     "victoria": null,
     "derrota": null
   },
+  "salida_directa": false,
   "momentos": [
     {
       "id": "m12_puertas_falsas",

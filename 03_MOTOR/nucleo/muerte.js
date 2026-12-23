@@ -186,6 +186,8 @@ export function tratarDanoRecibido(ctx, figura, info = {}) {
   if (figura.bando === 'monstruo' || figura.bando === 'pnj') {
     figura.vivo = false;
     figura.pos = null;
+    // 23/12/2026 (M11, M06): quién dio el golpe final, para los sucesos «derrotar» que entregan un artefacto (solo dura esta acción).
+    if (info.atacante != null) (ctx._matadores ??= {})[figura.id] = info.atacante;
     ctx.emitir({
       tipo: 'figura_muerta',
       figura: figura.id,

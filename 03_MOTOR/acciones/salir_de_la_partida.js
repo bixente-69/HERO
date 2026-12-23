@@ -1,5 +1,6 @@
 import { figuraPorId } from '../nucleo/estado.js';
 import { enDestinoDeSalida } from '../nucleo/escalera.js';
+import { puedeSalirDirecto } from '../nucleo/salida_directa.js';
 import { terminarTurnoHeroe } from '../nucleo/turno.js';
 
 export const tipo = 'salir_de_la_partida';
@@ -16,7 +17,8 @@ export function aplicar(ctx, accion) {
   if (!figura || ctx.estado.turno.actor !== figura.id) ctx.rechazar('no_es_su_turno');
   if (figura.bando !== 'heroe') ctx.rechazar('no_permitido_a_figura');
   if (figura.vivo === false) ctx.rechazar('figura_muerta');
-  if (!enDestinoDeSalida(ctx.estado, figura)) ctx.rechazar('fuera_de_alcance');
+  // 23/12/2026 (R11): desde la escalera o la salida, siempre; desde lejos, con el objetivo cumplido y un camino sin peligro.
+  if (!enDestinoDeSalida(ctx.estado, figura) && !puedeSalirDirecto(ctx.estado, figura)) ctx.rechazar('fuera_de_alcance');
 
   const cobra = ctx.estado.mision?.objetivo?.cumplido === true;
   figura.fuera = 'salio';

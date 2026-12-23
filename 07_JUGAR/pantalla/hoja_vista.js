@@ -298,6 +298,7 @@ export function dibujarZonaHoja(doc, {
       pm: esAliado ? null : h.pm,
       pm_max: esAliado ? null : h.pm_max,
       ataque: h.dados?.ataque ?? 0,
+      ...(h.dados?.ataque_texto ? { ataque_texto: h.dados.ataque_texto } : {}),
       defensa: h.dados?.defensa ?? 0,
       movimiento: esAliado ? (h.dados?.movimiento || fig?.movimiento_dados || 2) : (h.dados?.movimiento ?? 0),
       oro: esAliado ? null : h.oro,

@@ -11,6 +11,7 @@ import { normalizarEstado, entradaCatalogo } from './estado.js';
 import { comprobarPartidaTerminada, comprobarPendiente } from './comprobaciones.js';
 import { tirar, pedirTirada } from './tiradas.js';
 import { TIPOS_ACCION, MANEJADORES, RESOLUTORES, tandaDe } from '../acciones/index.js';
+import { calcularHallazgos } from './hallazgos.js';
 import { tratarDanoRecibido, resolverRescate } from './muerte.js';
 import { comprobarFin } from './fin.js';
 import { caducar, gastarGuardados, refsGuardadosDeAtravesar } from './estados.js';
@@ -219,6 +220,10 @@ export function aplicar(estado, accion) {
     // 16/12/2026: lo que un héroe acaba de conseguir y su clase no puede usar pasa al héroe más cercano que sí pueda.
     repartirInutilizables(ctx, equipoAntes, accion);
     comprobarFin(ctx);
+    // 23/12/2026: si el golpe que entrega un artefacto acaba también la misión, el recuento final ya estaba hecho sin él.
+    if (misionAntes === 'en_curso' && estadoTrabajo.fin && !estadoTrabajo.fin.cerrada) {
+      Object.assign(estadoTrabajo.fin, calcularHallazgos(estadoTrabajo));
+    }
     if (
       misionAntes === 'en_curso'
       && estadoTrabajo.mision?.estado !== 'en_curso'

@@ -421,6 +421,7 @@ export function nuevaPartida({ paquete, personajes, ajustes, semilla, aFiguraIni
         : {}),
       ...(secundarios !== null ? { secundarios } : {}),
       ...(paquete.plan?.fin_al_cumplir === true ? { fin_al_cumplir: true } : {}),
+      ...(paquete.plan?.salida_directa === false ? { salida_directa: false } : {}),
     },
     datos: {
       geometria: quitarMuros(clonar(paquete.tablero), paquete.plan?.sin_muros),

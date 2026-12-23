@@ -333,7 +333,7 @@ export function dibujarDados(doc, datos = {}, manejadores = {}) {
   dAtaque.append(lblAtq);
   const valAtq = doc.createElement('span');
   valAtq.setAttribute('data-valor', 'ataque_dados');
-  valAtq.textContent = String(atqVal);
+  valAtq.textContent = datos.ataque_texto ?? String(atqVal);
   dAtaque.append(valAtq);
   filaDados.append(dAtaque);
 

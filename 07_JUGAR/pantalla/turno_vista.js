@@ -8,7 +8,7 @@
  * Pura en DOM mínimo, sin innerHTML, sin dependencias externas.
  */
 
-import { t, etiquetaAccion, textoMotivo, segunTablero, textoSalidaConfirmacion } from './textos.js';
+import { t, etiquetaAccion, textoMotivo, textoSalidaConfirmacion } from './textos.js';
 import { parseCoord, rectanguloDeEnfoque } from './mapa_vista.js';
 import { dibujarHojaElegir, prepararDatosAtaque, crearContenedorMiniaturaObjetivo } from './hoja_elegir_vista.js';
 import { datosHojaUso, explicarMotivoUso } from './uso_vista.js';
@@ -386,16 +386,7 @@ function crearZonaMas(doc, modelo, confirmandoAbandonar, confirmandoSalir, callb
       etiqueta.className = 'baldosa-etiqueta';
       etiqueta.textContent = 'Salir de la partida';
       cuerpo.append(etiqueta);
-      if (!modelo.salir.habilitada) {
-        btnSalir.disabled = true;
-        btnSalir.setAttribute('disabled', '');
-        const motivo = doc.createElement('span');
-        motivo.className = 'motivo-bloqueo';
-        motivo.textContent = modelo.salir.motivo === 'fuera_de_alcance'
-          ? segunTablero('Solo se puede salir desde la escalera')
-          : textoMotivo(modelo.salir.motivo);
-        cuerpo.append(motivo);
-      } else btnSalir.addEventListener('click', () => callbacks?.onSalir?.());
+      btnSalir.addEventListener('click', () => callbacks?.onSalir?.());
       btnSalir.append(cuerpo);
       contSalir.append(btnSalir);
       zonaMas.append(contSalir);
@@ -560,8 +551,11 @@ export function dibujarZonaTurno(doc, params = {}) {
     // 21/12/2026: con la Varita de Celeridad, gastada la acción en un hechizo aún queda otro: se dice en el botón (antes, «Ya usada»).
     const quedaHechizo = modelo.accion?.usada
       && (modelo.accion.categorias ?? []).some((c) => c.clave === 'lanzar_hechizo' && c.habilitada);
+    // 23/12/2026 (R12): lo mismo con «Azote de Orcos», que ataca dos veces a los orcos.
+    const quedaAtaque = modelo.accion?.usada
+      && (modelo.accion.categorias ?? []).some((c) => c.clave === 'atacar' && c.habilitada);
     spanSubAccion.textContent = modelo.accion?.usada
-      ? (quedaHechizo ? t('sub_accion_otro_hechizo', {}, 'Lanza otro hechizo') : t('sub_accion_usada'))
+      ? (quedaAtaque ? t('sub_accion_otro_ataque', {}, 'Ataca otra vez') : quedaHechizo ? t('sub_accion_otro_hechizo', {}, 'Lanza otro hechizo') : t('sub_accion_usada'))
       : (modelo.accion?.habilitada === false
         ? (modelo.accion?.pista === 'diagonal'
           ? t('sub_accion_diagonal', {}, 'Enemigo en diagonal')

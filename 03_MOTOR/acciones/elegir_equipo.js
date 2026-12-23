@@ -1,5 +1,5 @@
 import { figuraPorId } from '../nucleo/estado.js';
-import { buscarEnCatalogo, itemsEquipados, puedeEquipar, recalcularDados } from '../nucleo/equipo.js';
+import { buscarEnCatalogo, esEntradaDeArma, itemsEquipados, puedeEquipar, recalcularDados } from '../nucleo/equipo.js';
 
 export const tipo = 'elegir_equipo';
 export const tanda = 'A3d';
@@ -59,7 +59,7 @@ export function aplicar(ctx, accion) {
 
   for (const objId of objetos) {
     const entrada = buscarEnCatalogo(catalogo, objId);
-    const esArma = entrada?.categoria === 'arma' || entrada?.tipo === 'arma';
+    const esArma = esEntradaDeArma(entrada);
     if (esArma) {
       heroe.arma = objId;
     }

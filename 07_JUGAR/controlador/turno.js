@@ -229,7 +229,8 @@ export function construirModeloTurno(lista = [], situacion = {}, ayudas = {}) {
       break;
     }
   }
-  const salir = salirItem ? { ...salirItem } : null;
+  // 23/12/2026 (R11): si no se puede salir ahora, la opción no aparece ni se explica (delataría una trampa oculta).
+  const salir = salirItem?.habilitada ? { ...salirItem } : null;
 
   // Clasificación de categorías de ACCIÓN (§3)
   const accionUsada = Boolean(situacion.turno?.accion_usada ?? situacion.accion_usada);

@@ -107,9 +107,16 @@
       "repite": false,
       "titulo": "La hoja mágica",
       "texto": "El capitán cae sobre las losas y su arma tintinea con un fulgor azulado. Es Azote de Orcos, una espada forjada para partir las filas pieles verdes.",
-      "mesa": "El héroe que dio el golpe definitivo puede reclamar la carta de artefacto Azote de Orcos.",
+      "mesa": "Azote de Orcos es para el héroe que dio el golpe definitivo: ya la lleva en su equipo. El Mago no puede usarla: si fue él, pasa al héroe más cercano.",
       "imagen": "escena.general.tesoro",
-      "efectos": []
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "objetos": [
+            "azote_orcos"
+          ]
+        }
+      ]
     },
     {
       "id": "m11_armeria",

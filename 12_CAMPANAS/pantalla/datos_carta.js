@@ -12,7 +12,12 @@ export function urlImagenCatalogo(ruta) {
 export function datosDeCarta(personaje = {}, catalogo = {}) {
   const actual = personaje?.caracteristicas?.actuales ?? {};
   let desglose = null;
-  try { desglose = resumenDe(personaje, catalogo)?.desglose ?? null; } catch (_) {}
+  let ataqueTexto = null;
+  try {
+    const resumen = resumenDe(personaje, catalogo);
+    desglose = resumen?.desglose ?? null;
+    ataqueTexto = resumen?.cifras?.ataque_texto ?? null;
+  } catch (_) {}
   const heroe = catalogo?.personajes?.[personaje?.heroe_base] ?? {};
   const equipados = (personaje?.equipo ?? [])
     .filter((pieza) => pieza?.equipado)
@@ -27,6 +32,7 @@ export function datosDeCarta(personaje = {}, catalogo = {}) {
     pc: actual.pc ?? 0, pc_max: actual.pc_max ?? 0,
     pm: actual.pm ?? 0, pm_max: actual.pm_max ?? 0,
     ataque: desglose?.ataque?.total ?? actual.ataque_dados ?? 0,
+    ...(ataqueTexto ? { ataque_texto: ataqueTexto } : {}),
     defensa: desglose?.defensa?.total ?? actual.defensa_dados ?? 0,
     movimiento: desglose?.movimiento?.total ?? actual.movimiento_dados ?? 0,
     oro: personaje?.oro ?? 0, equipados, desglose,

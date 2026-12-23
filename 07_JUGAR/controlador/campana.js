@@ -1,5 +1,23 @@
 const clon = (valor) => structuredClone(valor);
 
+function objetosDeEfectos(nodo, salida) {
+  if (Array.isArray(nodo)) nodo.forEach((x) => objetosDeEfectos(x, salida));
+  else if (nodo && typeof nodo === 'object') {
+    if (nodo.tipo === 'tesoro') for (const ref of nodo.objetos ?? []) salida.add(ref);
+    Object.values(nodo).forEach((x) => objetosDeEfectos(x, salida));
+  }
+  return salida;
+}
+
+/**
+ * 23/12/2026 (R12): objetos de la recompensa que quedan por entregar al terminar. Los que la misión ya da jugando (en un cofre o a quien
+ * derrota al jefe) los tiene quien los consiguió, o nadie si no se encontraron: no se dan otra vez.
+ */
+export function premiosPorEntregar(objetos, momentos) {
+  const jugando = objetosDeEfectos((momentos ?? []).map((m) => m?.efectos ?? []), new Set());
+  return (objetos ?? []).filter((ref) => !jugando.has(ref));
+}
+
 /** Construye el contrato que 12_CAMPANAS anota en el libro al cerrar una misión. */
 export function resultadoParaCampana({ situacion, estado, personajes, paquete, campana }) {
   const fin = situacion?.fin ?? {};
@@ -35,17 +53,21 @@ export function resultadoParaCampana({ situacion, estado, personajes, paquete, c
   const arrastraDe = paquete?.plan?.app?.campana?.arco?.arrastra_de;
   const arrastraDeLista = Array.isArray(arrastraDe) ? arrastraDe : [];
   const arrastraDeSet = new Set(arrastraDeLista);
-  const objetosGenerales = fin.recompensa?.general?.objetos ?? [];
+  const objetosGenerales = premiosPorEntregar(fin.recompensa?.general?.objetos, estado?.mision?.momentos ?? paquete?.plan?.momentos);
   const arrastra = paquete?.plan?.recompensa?.arrastra ?? [];
   const catalogoEquipo = paquete?.catalogo?.equipo ?? {};
+  // 23/12/2026: los artefactos (Anillo de Hechizos…) no están en `equipo` y acababan apuntados como «pista», sin dárselos a nadie.
+  const tesoros = paquete?.catalogo?.mobiliario_tesoros_elementos ?? {};
+  const esPremio = (ref) => Object.hasOwn(catalogoEquipo, ref)
+    || (Object.hasOwn(tesoros, ref) && tesoros[ref]?.subtipo === 'artefacto' && tesoros[ref]?.colocable_en_mapa === false);
   const entregados = resultado === 'victoria'
     ? [...new Set([...objetosGenerales.filter((ref) => !arrastraDeSet.has(ref)), ...arrastra])]
     : [];
   const premios = resultado === 'victoria'
-    ? entregados.filter((ref) => Object.hasOwn(catalogoEquipo, ref))
+    ? entregados.filter(esPremio)
     : [];
   const pistas = resultado === 'victoria'
-    ? entregados.filter((ref) => !Object.hasOwn(catalogoEquipo, ref))
+    ? entregados.filter((ref) => !esPremio(ref))
     : [];
   return {
     tipo: 'campana_mision_cerrada',

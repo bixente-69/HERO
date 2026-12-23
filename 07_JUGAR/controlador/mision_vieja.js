@@ -6,6 +6,9 @@
  * de la misión. Módulo puro: solo toca el estado que se le pasa.
  */
 
+import { calcularHallazgos } from '../../03_MOTOR/nucleo/hallazgos.js';
+import { claseNoPuedeUsar, fotoEquipo, heroeMasCercanoQuePuede } from '../../03_MOTOR/nucleo/reparto.js';
+
 function casillasDeMuebles(estado) {
   return new Set((estado?.tablero?.muebles ?? []).map((m) => m?.pos).filter(Boolean));
 }
@@ -48,6 +51,76 @@ function ponerAlDiaPortador(estado, momento) {
   }
 }
 
+const objetosQueDa = (m) => (m?.efectos ?? []).filter((e) => e?.tipo === 'tesoro').flatMap((e) => e.objetos ?? []);
+
+/** Héroe que dio el golpe final al monstruo que empezó en `casilla`, según el registro de la partida; null si no se sabe. */
+function quienDerroto(estado, registro, casilla) {
+  const figuras = estado.figuras ?? [];
+  const victima = figuras.find((f) => f?.pos_inicial === casilla)?.id;
+  const heroe = (id) => (figuras.some((f) => f?.id === id && f.bando === 'heroe') ? id : null);
+  for (const r of [...(registro ?? [])].reverse()) {
+    const eventos = r?.eventos ?? [];
+    const i = eventos.findIndex((e) => e?.tipo === 'figura_muerta' && e.figura === victima);
+    if (!victima || i < 0) continue;
+    // La paga por la baja sale justo detrás de la muerte y dice a quién se le pagó.
+    const paga = eventos.slice(i + 1, i + 3).find((e) => e?.tipo === 'tesoro_encontrado' && e.hallazgo === 'oro');
+    const golpe = eventos.slice(0, i).reverse().find((e) => e?.tipo === 'dano_infligido' && e.figura === victima);
+    const porRef = figuras.filter((f) => f?.bando === 'heroe' && golpe?.fuente && f.ref === golpe.fuente);
+    return heroe(paga?.actor) ?? (porRef.length === 1 ? porRef[0].id : null) ?? heroe(r.accion?.actor);
+  }
+  return null;
+}
+
+/** Dónde estaba cada figura cuando cayó `victima`, según el registro: { id: casilla } (null = no estaba en el tablero). */
+function posicionesAlCaer(registro, victima) {
+  const pos = {};
+  let caida = false;
+  for (const r of registro ?? []) {
+    for (const e of r?.eventos ?? []) {
+      if (e?.tipo === 'figura_muerta' && e.figura === victima) caida = true;
+      if (caida) {
+        // De quien no se sabía nada, lo primero que hace después dice dónde estaba: `desde`, o fuera si es entonces cuando entra.
+        const id = e?.actor ?? e?.figura ?? e?.heroe;
+        if (e?.tipo === 'heroe_entra') pos[id] ??= null;
+        else if (['movimiento_realizado', 'figura_reubicada'].includes(e?.tipo) && pos[id] === undefined) pos[id] = e.desde;
+        continue;
+      }
+      if (e?.tipo === 'heroes_colocados') for (const p of e.posiciones ?? []) pos[p.figura] = p.pos;
+      else if (e?.tipo === 'heroe_entra') pos[e.heroe] = e.pos;
+      else if (e?.tipo === 'heroe_sale') pos[e.heroe] = null;
+      else if (e?.tipo === 'movimiento_realizado') pos[e.actor] = e.hasta;
+      else if (e?.tipo === 'salto_resuelto' && e.exito) pos[e.actor] = e.destino;
+      else if (e?.tipo === 'movimiento_detenido' && e.en) pos[e.actor] = e.en;
+      else if (['figura_reubicada', 'figura_empujada'].includes(e?.tipo)) pos[e.figura] = e.hasta;
+    }
+  }
+  return caida ? pos : {};
+}
+
+/**
+ * Entrega `refs` a quien le tocaba. Si no puede usarlos (o ya cayó), al héroe vivo más cercano que pueda, con la misma cuenta que R7 y
+ * con cada uno donde estaba al caer el jefe (al acabar la misión están todos en la escalera o fuera). Si nadie más puede, se lo queda él.
+ */
+function entregarTarde(estado, registro, id, casilla, refs) {
+  const figuras = estado.figuras ?? [];
+  const entonces = posicionesAlCaer(registro, figuras.find((f) => f?.pos_inicial === casilla)?.id);
+  const escena = { ...estado, figuras: figuras.map((f) => (f?.bando === 'heroe' && entonces[f.id] !== undefined ? { ...f, pos: entonces[f.id] } : f)) };
+  const orden = [id, ...(estado.turno?.orden ?? []), ...figuras.map((f) => f?.id)];
+  const vivos = orden.map((x) => figuras.find((f) => f?.id === x)).filter((f) => f?.bando === 'heroe' && f.vivo !== false);
+  const puede = (f, ref) => f && !claseNoPuedeUsar(estado, f, ref);
+  for (const ref of refs) {
+    const suyo = vivos.find((f) => f.id === id);
+    const cercano = puede(suyo, ref) ? null : heroeMasCercanoQuePuede(escena, escena.figuras.find((f) => f?.id === id), ref);
+    // Sin nadie en el tablero (todos fuera y sin registro de dónde estaban), el primero del orden de turno que pueda.
+    const f = puede(suyo, ref) ? suyo : (figuras.find((x) => cercano && x?.id === cercano.id) ?? vivos.find((x) => puede(x, ref)) ?? vivos[0]);
+    if (!f) continue;
+    f.equipo = [...(f.equipo ?? []), { ref, equipado: false }];
+    f.hallazgos ??= { oro: 0, objetos: [] };
+    f.hallazgos.objetos = [...(f.hallazgos.objetos ?? []), ref];
+  }
+  if (estado.fin) Object.assign(estado.fin, calcularHallazgos(estado));
+}
+
 function cartasDeLaMision(paquete, estado) {
   const lista = paquete?.plan?.app?.mazos?.tesoro;
   if (!Array.isArray(lista)) return [];
@@ -62,7 +135,7 @@ function seRoboAlgunaCarta(registro) {
 
 /**
  * Completa en `estado` los sucesos y el mazo de tesoro que le falten. Devuelve la lista de lo que cambió
- * (['sucesos', 'umbrales', 'botin', 'limpio', 'mazo']), vacía si nada.
+ * (['sucesos', 'umbrales', 'botin', 'limpio', 'salida', 'artefacto', 'mazo']), vacía si nada.
  */
 export function completarMisionVieja(estado, paqueteActual, registro = []) {
   const cambios = [];
@@ -154,6 +227,44 @@ export function completarMisionVieja(estado, paqueteActual, registro = []) {
       n += 1;
     });
     if (n > 0) cambios.push('limpio');
+  }
+
+  // 23/12/2026 (R11): las misiones donde hay que huir a pie (Barak Tor) lo dicen con `plan.salida_directa: false`.
+  if (estado.mision && paqueteActual.plan?.salida_directa === false && estado.mision.salida_directa !== false) {
+    estado.mision.salida_directa = false;
+    cambios.push('salida');
+  }
+
+  // 23/12/2026 (R12, M11 y M06): el artefacto del jefe derrotado solo se anunciaba. El suceso pasa a entregarlo y, si el jefe ya había
+  // caído (saliera entonces el suceso o no: antes del 13/12 las partidas no lo traían), se le da ahora a quien lo derrotó. Si no se sabe
+  // quién fue, el suceso se queda sin entregar nada y dado por hecho: el artefacto se elige al anotar la misión en el libro.
+  if (Array.isArray(estado.mision?.momentos) && Array.isArray(momentos) && estado.fin?.cerrada !== true) {
+    let n = 0;
+    estado.mision.momentos.forEach((viejo, i) => {
+      const nuevo = momentos.find((m) => m?.id === viejo?.id);
+      if (nuevo?.cuando?.tipo !== 'derrotar' || objetosQueDa(nuevo).length === 0) return;
+      const hechos = (estado.mision.momentos_hechos ??= []);
+      const hecho = hechos.includes(viejo.id);
+      const caido = hecho || (estado.figuras ?? []).find((f) => f?.pos_inicial === nuevo.cuando.en)?.vivo === false;
+      if (objetosQueDa(viejo).length > 0 && (hecho || !caido)) return;
+      if (caido) {
+        const refs = objetosQueDa(nuevo);
+        const llevan = Object.values(fotoEquipo(estado));
+        const faltan = refs.filter((ref) => !llevan.some((cuenta) => cuenta[ref] > 0)); // quien lo apuntó a mano ya lo tiene
+        const heroe = quienDerroto(estado, registro, nuevo.cuando.en);
+        if (!hecho) hechos.push(viejo.id);
+        if (!heroe && faltan.length > 0) {
+          if (hecho) return;
+          estado.mision.momentos[i] = { ...structuredClone(nuevo), efectos: nuevo.efectos.filter((e) => e?.tipo !== 'tesoro').map((e) => structuredClone(e)) };
+          n += 1;
+          return;
+        }
+        entregarTarde(estado, registro, heroe, nuevo.cuando.en, faltan);
+      }
+      estado.mision.momentos[i] = structuredClone(nuevo);
+      n += 1;
+    });
+    if (n > 0) cambios.push('artefacto');
   }
 
   const mazo = estado.mazos?.tesoro;

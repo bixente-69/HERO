@@ -14,7 +14,8 @@ export function buscarEnCatalogo(catalogo, id) {
   return null;
 }
 
-function valorAtaqueEntrada(entrada) {
+/** Dados de ataque que da el arma según su carta (0 si no trae cifra). */
+export function valorAtaqueEntrada(entrada) {
   if (!entrada) return 0;
   if (typeof entrada.ataque_dados === 'number') return entrada.ataque_dados;
   if (typeof entrada.stats?.ataque === 'number') return entrada.stats.ataque;
@@ -23,6 +24,13 @@ function valorAtaqueEntrada(entrada) {
   if (typeof entrada.bonus?.ataque_dados === 'number') return entrada.bonus.ataque_dados;
   if (typeof entrada.bonus?.dados_ataque === 'number') return entrada.bonus.dados_ataque;
   return 0;
+}
+
+/** ¿Se empuña como arma? Las del equipo y los artefactos con hueco «arma» y cifra de ataque (Azote de Orcos, Filo del Espíritu…). */
+export function esEntradaDeArma(entrada) {
+  if (!entrada) return false;
+  if (entrada.categoria === 'arma' || entrada.tipo === 'arma') return true;
+  return entrada.slot === 'arma' && valorAtaqueEntrada(entrada) > 0;
 }
 
 function valorDefensaEntrada(entrada) {
@@ -331,6 +339,22 @@ export function dadosDeEquipo(catalogo, figura) {
     ataque_dados: ataqueTotal,
     defensa_dados: defensaTotal,
   };
+}
+
+/**
+ * Dados al LANZAR un arma (R13, 23/12/2026): los de la carta del arma, no los del héroe, también si es su arma inicial (la daga de
+ * Vaerix: 1). El escudo pesado lastra igual que cuerpo a cuerpo. null si la carta no trae cifra (Líquido corrosivo, Daga Mágica
+ * Arrojadiza) o si quien lanza no es héroe ni aliado: ahí todo sigue como estaba.
+ */
+export function dadosAlLanzar(catalogo, figura) {
+  if (figura?.bando !== 'heroe' && figura?.bando !== 'aliado') return null;
+  const cifra = valorAtaqueEntrada(buscarEnCatalogo(catalogo, figura.arma));
+  if (!(cifra > 0)) return null;
+  let lastre = 0;
+  for (const eqId of itemsEquipados(figura)) {
+    if (eqId !== figura.arma) lastre += penalizacionAtaqueEntrada(buscarEnCatalogo(catalogo, eqId));
+  }
+  return cifra >= 2 && lastre > 0 ? Math.max(1, cifra - lastre) : cifra;
 }
 
 export function requisarEquipo(ctx, figura, dados = {}) {

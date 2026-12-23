@@ -17,6 +17,7 @@ export { buscarEntrada, esPermanente, cifrasDeCarta, objetoLlevable } from './ca
 export { slug, entero } from './logica/util.js';
 export { inversaDe } from './logica/historial.js';
 export { desglose } from './calculo/desglose.js';
+export { textoAtaqueFicha, textoAtaquePersonaje } from './calculo/ataque_ficha.js';
 export { FRACCION_VENTA, esVendible, precioDeVenta } from './logica/precios.js';
 // ---- hoja@1 (pieza visual y arranque; ver hoja/pieza.js) ----
 export { area, iniciar, montar, controladorActual } from './hoja/pieza.js';

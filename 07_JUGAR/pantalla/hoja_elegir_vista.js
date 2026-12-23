@@ -139,8 +139,11 @@ export function prepararDatosAtaque(controlador, actorId, plantilla = {}) {
     const modDefecto = modsArma[0];
     const numDados = arma.dados?.[modDefecto] ?? (Object.values(arma.dados ?? {})[0] ?? null);
     const textoDados = numDados != null ? `${numDados} ${numDados === 1 ? 'dado' : 'dados'}` : '';
+    // R13 (23/12/2026): si al lanzarla se tiran otros dados que en la mano, se dicen los dos.
+    const alLanzar = arma.dados?.arrojada;
+    const textoLanzar = alLanzar != null && alLanzar !== numDados ? `${alLanzar} al lanzarla` : '';
     const textoMod = modsArma.length === 1 ? traducirModalidad(modDefecto) : '';
-    const detalleTexto = [textoDados, textoMod].filter(Boolean).join(' · ');
+    const detalleTexto = [textoDados, textoLanzar, textoMod].filter(Boolean).join(' · ');
 
     const entradaArma = typeof controlador?.entrada === 'function' ? controlador.entrada(arma.ref) : null;
     // A8l (21/11/2026): si el catálogo (o la copia que lleva la partida guardada) no dice la miniatura, se prueba la de nombre `miniaturas/<ref>.png`; si no existe, el propio tile cae al respaldo.
@@ -197,7 +200,7 @@ export function prepararDatosAtaque(controlador, actorId, plantilla = {}) {
       const cH = parseCoord(o.hacia);
       if (cD && cH) dist = Math.max(Math.abs(cD.col - cH.col), Math.abs(cD.fila - cH.fila));
     }
-    const dadosMod = o.dados ?? (analisisAtq?.dados?.[o.modalidad] ?? '');
+    const dadosMod = o.dados ?? (analisisAtq?.dados?.[o.modalidad] ?? (o.modalidad === 'distancia' ? analisisAtq?.dados?.arrojada : null) ?? '');
     const textoDist = dist != null ? `${dist} cas.` : '';
     const textoDados = dadosMod ? `${dadosMod} ${dadosMod === 1 ? 'dado' : 'dados'}` : '';
     const detalle = [textoDist, textoDados].filter(Boolean).join(' · ');

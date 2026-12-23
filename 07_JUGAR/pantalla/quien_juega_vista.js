@@ -105,6 +105,7 @@ function construirDatosCarta(resumen, modelo = {}, opciones = {}) {
     pm: resumen?.cifras?.pm ?? 0,
     pm_max: resumen?.cifras?.pm_max ?? 0,
     ataque: resumen?.cifras?.ataque_dados ?? 0,
+    ...(resumen?.cifras?.ataque_texto ? { ataque_texto: resumen.cifras.ataque_texto } : {}),
     defensa: resumen?.cifras?.defensa_dados ?? 0,
     movimiento: resumen?.cifras?.movimiento_dados ?? 0,
     oro: resumen?.cifras?.oro ?? 0,

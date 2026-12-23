@@ -1,4 +1,4 @@
-import { dadosContraObjetivo } from '../nucleo/equipo_pasivo.js';
+import { armaDelSegundoAtaque, atacaDosVeces, dadosContraObjetivo } from '../nucleo/equipo_pasivo.js';
 import {
   comprobarBando,
   esActorEspecial,
@@ -8,7 +8,7 @@ import { clonar, entradaCatalogo, figuraPorId } from '../nucleo/estado.js';
 import { AccionNoImplementada } from '../nucleo/errores.js';
 import { comprobarTurnoDeFigura, consumirAccion } from '../nucleo/turno.js';
 import { botinImpideActuar } from '../nucleo/botin.js';
-import { empunarArma, puedeEquipar, recalcularDados } from '../nucleo/equipo.js';
+import { empunarArma, esEntradaDeArma, puedeEquipar, recalcularDados } from '../nucleo/equipo.js';
 import { casillasDelSegmento } from '../geometria/vision.js';
 import {
   armaDeAtaque,
@@ -132,8 +132,12 @@ export function aplicar(ctx, accion) {
     delete ctx.estado.turno.ataque_adicional;
   }
 
+  // R12 (23/12/2026): «Azote de Orcos» ataca dos veces contra un orco; el segundo ataque va con la misma arma y no gasta otra acción.
+  const armaSegundo = esAtaqueEspecial ? null : armaDelSegundoAtaque(ctx.estado, atacante);
   if (!esAtaqueEspecial && ctx.estado.turno.accion_usada) {
-    ctx.rechazar('accion_ya_usada');
+    const pedida = accion.arma ?? armaSegundo;
+    if (armaSegundo == null || pedida !== armaSegundo || !atacaDosVeces(ctx.estado, armaSegundo, objetivo)) ctx.rechazar('accion_ya_usada');
+    if (accion.arma == null) accion = { ...accion, arma: armaSegundo };
   }
 
   let arma = armaDeAtaque(ctx, atacante, accion);
@@ -172,6 +176,8 @@ export function aplicar(ctx, accion) {
   if (alcance.visibilidad) ctx.emitir(alcance.visibilidad);
 
   // Armas arrojadizas (A3c-6)
+  // R13 (23/12/2026): los dados se cuentan con el arma aún en la mano; antes se soltaba primero y se tiraban los del héroe.
+  let conElArma = atacante;
   if (alcance.modalidad === 'distancia' && arma != null) {
     const entradaEfectos = ctx.catalogo('efectos_motor', arma);
     const sePierde = entradaArma?.se_pierde_al_usar === true
@@ -181,6 +187,7 @@ export function aplicar(ctx, accion) {
       || entradaEfectos?.arrojadiza === true
       || entradaEfectos?.alcance === 'arrojadiza';
     if (sePierde) {
+      conElArma = { ...atacante, arma, equipo: clonar(atacante.equipo ?? []) };
       if (atacante.arma === arma) {
         atacante.arma = null;
       }
@@ -203,11 +210,11 @@ export function aplicar(ctx, accion) {
 
   const dadosAtaqueBase = origen === 'ataque_rapido' && typeof adicionalActivo?.dados === 'number'
     ? adicionalActivo.dados
-    : dadosAtaquePorModalidad(ctx, atacante, alcance.modalidad);
+    : dadosAtaquePorModalidad(ctx, conElArma, alcance.modalidad);
   // 16/12/2026: armas con más dados contra un tipo de enemigo (Filo del Espíritu 4 contra muertos vivientes, Lanza de dragón 4 contra
   // dragones, Cuchillo Élfico +1 contra orcos, goblins y abominaciones…).
   const dadosAtaque = dadosAtaqueBase == null ? dadosAtaqueBase
-    : dadosContraObjetivo(ctx.estado, atacante.arma ?? accion.arma ?? null, objetivo, dadosAtaqueBase);
+    : dadosContraObjetivo(ctx.estado, conElArma.arma ?? accion.arma ?? null, objetivo, dadosAtaqueBase);
   if (dadosAtaque == null || dadosAtaque <= 0) {
     ctx.rechazar('no_permitido_a_figura', 'sin cifra de ataque');
   }
@@ -216,7 +223,10 @@ export function aplicar(ctx, accion) {
     ctx.rechazar('objetivo_invalido', 'sin cifra de defensa');
   }
 
-  if (!esAtaqueEspecial) {
+  if (armaSegundo != null) {
+    delete ctx.estado.turno.doble_ataque;
+  } else if (!esAtaqueEspecial) {
+    delete ctx.estado.turno.doble_ataque;
     const conservaMovimiento = alcance.modalidad === 'distancia'
       && perfilArma(entradaArma).antesDeTerminarMovimiento
       && ctx.estado.turno?.movimiento?.estado === 'en_curso';
@@ -224,6 +234,9 @@ export function aplicar(ctx, accion) {
       ctx.estado.turno.accion_usada = true;
       ctx.estado.turno.accion = tipo;
     } else consumirAccion(ctx, tipo);
+    if (esHeroeOAliado(atacante) && atacaDosVeces(ctx.estado, arma, objetivo)) {
+      ctx.estado.turno.doble_ataque = { actor: atacante.id, arma, casillas: ctx.estado.turno.movimiento?.casillas_gastadas ?? 0 };
+    }
   }
 
   return iniciarAtaque(ctx, atacante, objetivo, {
@@ -253,7 +266,7 @@ function armasLlevadas(estado, figura, salvo) {
     const ref = typeof item === 'string' ? item : item?.ref ?? item?.id;
     if (!ref || ref === salvo || refs.includes(ref)) continue;
     const entrada = entradaCatalogo(estado, ref);
-    if (!(entrada?.categoria === 'arma' || entrada?.tipo === 'arma' || entrada?.de_serie === true)) continue;
+    if (!(esEntradaDeArma(entrada) || entrada?.de_serie === true)) continue;
     if (!puedeEquipar(estado, figura, ref).ok) continue;
     refs.push(ref);
   }
@@ -343,11 +356,15 @@ function analisisConArma(estado, atacante, arma, origen = 'normal') {
     const resuelta = modalidad === 'arrojada' ? 'distancia' : modalidad;
     try { dados[modalidad] = dadosAtaquePorModalidad(ctx, conArma, resuelta); } catch (_) {}
   }
+  const segundo = origen === 'normal' ? armaDelSegundoAtaque(estado, atacante) : null;
   const objetivosLista = (estado.figuras ?? []).filter((f) => f && f.id !== atacante.id && f.vivo !== false && f.pos && sonEnemigos(atacante, f)).map((objetivo) => {
     let alcance = evaluarAlcanceAtaque(estado, atacante, objetivo, entrada);
     let motivo = alcance.motivo ?? null;
     if (arma != null && esHeroeOAliado(atacante) && !puedeEquipar(estado, atacante, arma).ok) {
       alcance = { ...alcance, ok: false }; motivo = 'arma_no_permitida';
+    }
+    if (alcance.ok && segundo != null && (arma !== segundo || !atacaDosVeces(estado, segundo, objetivo))) {
+      alcance = { ...alcance, ok: false }; motivo = 'accion_ya_usada';
     }
     const camino = alcance.ok && alcance.modalidad === 'distancia'
       ? casillasDelSegmento(alcance.desde, alcance.hacia) : [];
@@ -373,7 +390,7 @@ export function armasDelHeroe(estado, actor) {
   for (const item of heroe.equipo ?? []) {
     const ref = typeof item === 'string' ? item : item?.ref ?? item?.id;
     const entrada = ref ? entradaCatalogo(estado, ref) : null;
-    if (ref && (entrada?.categoria === 'arma' || entrada?.tipo === 'arma' || entrada?.de_serie === true)) refs.add(ref);
+    if (ref && (esEntradaDeArma(entrada) || entrada?.de_serie === true)) refs.add(ref);
   }
   for (const [ref, entrada] of Object.entries(estado?.datos?.catalogo?.equipo ?? {})) {
     if (entrada?.de_serie === true && entrada?.equipo_inicial_de?.includes(heroe.ref)) refs.add(ref);
@@ -411,7 +428,9 @@ export function objetivos(estado, accionOActor) {
   if (esAtaqueAdicional) {
     if (!adicionalActivo || adicionalActivo.actor !== atacante.id) return [];
   }
-  const arma = armaSinRechazo(estado, atacante, accion);
+  const segundo = origen === 'normal' ? armaDelSegundoAtaque(estado, atacante) : null;
+  if (segundo != null && accion?.arma != null && accion.arma !== segundo) return [];
+  const arma = segundo ?? armaSinRechazo(estado, atacante, accion);
   if (arma === undefined) return [];
   const entradaArma = arma == null ? null : entradaCatalogo(estado, arma);
 
@@ -426,6 +445,7 @@ export function objetivos(estado, accionOActor) {
         || !sonEnemigos(atacante, objetivo)
         || cifraDeEstado(estado, objetivo, 'defensa') == null
         || !objetivoErranteValido(estado, atacante, objetivo, origen)
+        || (segundo != null && !atacaDosVeces(estado, segundo, objetivo))
       ) return false;
 
       if (origen === 'ataque_adicional' || origen === 'contraataque') {
@@ -449,7 +469,7 @@ export function objetivos(estado, accionOActor) {
         accion?.modalidad
       ).ok) return true;
       // Campo misión 2: sin arma pedida, vale cualquier arma llevada que llegue (atacar la empuña sola)
-      return accion?.arma == null && esHeroeOAliado(atacante) && origen !== 'ataque_rapido'
+      return segundo == null && accion?.arma == null && esHeroeOAliado(atacante) && origen !== 'ataque_rapido'
         && otraArmaQueLlega(estado, atacante, objetivo, arma, accion?.modalidad) != null;
     })
     .map((objetivo) => objetivo.id)
@@ -466,7 +486,7 @@ function puedeRecibirPlantilla(estado, actor) {
     || estado.fin != null
     || ['ganada', 'perdida', 'abandonada'].includes(estado.mision?.estado)
     || estado.pendiente != null
-    || estado.turno?.accion_usada === true
+    || (estado.turno?.accion_usada === true && armaDelSegundoAtaque(estado, figura) == null)
   ) return false;
 
   const dadosAtaque = cifraDeEstado(estado, figura, 'ataque');

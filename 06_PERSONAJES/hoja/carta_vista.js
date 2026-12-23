@@ -174,7 +174,7 @@ export function dibujarCarta(doc, datos = {}, opciones = {}) {
   fila1.className = 'carta-fila-basicos';
 
   const camposFila1 = [
-    { etiqueta: 'Ataque', valor: datos.ataque ?? 0, clave: 'ataque' },
+    { etiqueta: 'Ataque', valor: datos.ataque ?? 0, clave: 'ataque', texto: datos.ataque_texto ?? null },
     { etiqueta: 'Defensa', valor: datos.defensa ?? 0, clave: 'defensa' },
     { etiqueta: 'Movimiento', valor: datos.movimiento ?? 0, clave: 'movimiento' },
     { etiqueta: 'Oro', valor: datos.oro ?? 0, clave: 'oro' }
@@ -191,7 +191,8 @@ export function dibujarCarta(doc, datos = {}, opciones = {}) {
     const val = doc.createElement('span');
     val.className = 'carta-numero';
     val.setAttribute('data-carta-valor', campo.clave);
-    val.textContent = String(campo.valor);
+    if (campo.texto) val.className = 'carta-numero carta-numero-texto';
+    val.textContent = campo.texto ?? String(campo.valor);
 
     casilla.append(eti, val);
     // 16/12/2026: la carta es «viva»: si lo que lleva cambia una cifra, se ve de dónde sale (carta + objetos + efectos).
@@ -446,7 +447,7 @@ export function dibujarCartaCompacta(doc, datos = {}, opciones = {}) {
 
   const atqEl = doc.createElement('span');
   atqEl.className = 'carta-compacta-pill';
-  atqEl.textContent = `Ataque ${datos.ataque ?? 0}`;
+  atqEl.textContent = `Ataque ${datos.ataque_texto ?? datos.ataque ?? 0}`;
 
   const defEl = doc.createElement('span');
   defEl.className = 'carta-compacta-pill';
