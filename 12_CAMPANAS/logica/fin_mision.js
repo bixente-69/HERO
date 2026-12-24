@@ -10,6 +10,7 @@ import {
   motivoNoEquipable,
   buscarEntrada,
 } from '../../06_PERSONAJES/index.js';
+import { cabeSinQuitarNada } from '../../05_NUCLEO/src/huecos.js';
 import {
   ESTADOS,
   FASES,
@@ -19,6 +20,9 @@ import {
   TEXTOS_HISTORIAL,
 } from './constantes.js';
 
+
+/** Lo hallado llega de la partida sin decir si está puesto: es que está en la mochila (si no, la hoja supondría lo de antes de la misión). */
+const conPuestoClaro = (pieza) => (typeof pieza === 'string' ? { ref: pieza, equipado: false } : { ...pieza, equipado: pieza?.equipado === true });
 
 /**
  * Las operaciones de 06 rechazan con un evento `accion_rechazada` (y devuelven el personaje sin tocar),
@@ -98,14 +102,13 @@ export function propuestaDePremios({ libro, personajes = [], catalogo = {} } = {
     if (candidatos.length === 0) {
       premiosPropuestos.push({ objeto, para: null });
     } else {
-      // Preferencia: quienes además puedan equiparlo sin incompatibilidad
+      // Preferencia: quienes puedan ponérselo sin quitarse nada (R14: su hueco libre y sin choques)
       const puedenEquipar = candidatos.filter((id) => {
         const pj = docsMap.get(id);
         if (!pj) return false;
-        const simulado = structuredClone(pj);
-        simulado.equipo ??= [];
-        simulado.equipo.push({ ref: objeto, equipado: false });
-        return motivoNoEquipable(simulado, objeto, catalogo) === null;
+        const equipo = [...(pj.equipo ?? []), { ref: objeto, equipado: false }];
+        return motivoNoEquipable({ ...pj, equipo }, objeto, catalogo) === null
+          && cabeSinQuitarNada(equipo, objeto, (ref) => buscarEntrada(catalogo, ref));
       });
 
       const preferidos = puedenEquipar.length > 0 ? puedenEquipar : candidatos;
@@ -237,7 +240,7 @@ export function aplicarFinDeMision({ libro, personajes = [], premios = [], catal
       // 2a. fijar_equipo
       const resFijar = aplicarOp(
         pj,
-        { tipo: 'fijar_equipo', equipo: heroPayload.equipo_final ?? [] },
+        { tipo: 'fijar_equipo', equipo: (heroPayload.equipo_final ?? []).map(conPuestoClaro) },
         catalogo,
         { fecha }
       );

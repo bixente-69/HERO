@@ -31,6 +31,14 @@ export function inversaDe(entradaHistorial) {
 
   if (tipo === 'equipar') {
     if (typeof campo !== 'string' || typeof antes !== 'boolean') return null;
+    // R14: si al ponérselo algo pasó a la mochila, deshacer es volver a ponerse eso (lo otro se guarda solo). Con más de uno no basta una orden.
+    const guardado = /^a la mochila: ([a-z0-9_, ]+?)(?: \((anillo[12])\))?$/.exec(entradaHistorial.nota ?? '');
+    if (guardado) {
+      const refs = guardado[1].split(', ');
+      if (antes || refs.length !== 1) return null;
+      return { tipo: 'equipar', objeto: refs[0], equipado: true, ...(guardado[2] ? { hueco: guardado[2] } : {}) };
+    }
+    if (antes === despues) return null; // solo cambió un anillo de sitio: no hay nada que deshacer
     return {
       tipo: 'equipar',
       objeto: campo,

@@ -5,6 +5,7 @@
 
 import { dibujarCarta } from './carta_vista.js';
 import { dibujarSelectorPersonajes, dibujarPanelNuevo } from './selector_vista.js';
+import { crearEstadoHuecos, dibujarHojaEquipo } from './equipo_huecos.js';
 import { SIN_NOMBRE, SIN_NOMBRE_OBJETO } from './textos.js';
 import {
   dibujarCabeceraPersonaje,
@@ -106,6 +107,7 @@ export function montarHoja(raiz, { controlador, ctx, urlImagen, ficheros } = {})
   let crearNombre = '', crearJugador = '', crearHeroe = '';
   let nuevoNombreInput = '', cantidadOroInput = '10';
   let objetoSeleccionado = '';
+  const estadoHuecos = crearEstadoHuecos();
   let misionNombre = '', misionResultado = 'victoria', misionOro = '';
   let enfocarHeroe = false;
   let desplazarANuevoAlAbrir = false;
@@ -513,6 +515,26 @@ export function montarHoja(raiz, { controlador, ctx, urlImagen, ficheros } = {})
 
       if (esMuerto) card.append(dibujarFranjaMuerto(doc));
 
+      // Hoja de equipo: huecos, héroe en grises con sus cifras y mochila
+      if (!sinCat) {
+        const cambiar = (op) => {
+          const res = typeof controlador.pedir === 'function' ? controlador.pedir(op) : null;
+          if (res?.aceptada === false) render();
+        };
+        card.append(dibujarHojaEquipo(
+          doc,
+          {
+            personaje: activo, catalogo, estado: estadoHuecos, urlImagen: resolverUrlImagen,
+            bloqueo: esMuerto ? 'Ha muerto: ya no puede cambiar su equipo.' : '',
+            aviso: aviso?.tipo === 'error' ? aviso.texto : '',
+          },
+          {
+            onPoner(objeto, hueco) { cambiar({ tipo: 'equipar', objeto, equipado: true, ...(hueco ? { hueco } : {}) }); },
+            onQuitar(objeto) { cambiar({ tipo: 'equipar', objeto, equipado: false }); },
+          }
+        ));
+      }
+
       // Estructura de cuerpo para la carta y secciones
       const cuerpo = doc.createElement('div');
       cuerpo.className = 'cuerpo-personaje';
@@ -612,6 +634,7 @@ export function montarHoja(raiz, { controlador, ctx, urlImagen, ficheros } = {})
         doc,
         {
           controlador,
+          conHuecos: !sinCat,
           equipo: activo.equipo,
           catalogo,
           sinCatalogo: sinCat,
@@ -649,7 +672,7 @@ export function montarHoja(raiz, { controlador, ctx, urlImagen, ficheros } = {})
       ));
 
       // Hechizos y Habilidades
-      const nodoHechizos = dibujarHechizos(doc, { hechizos: activo.hechizos });
+      const nodoHechizos = sinCat ? dibujarHechizos(doc, { hechizos: activo.hechizos }) : null; // con catálogo salen en la mochila, con dibujo y efecto
       if (nodoHechizos) colSecciones.append(nodoHechizos);
       const nodoHabilidades = dibujarHabilidades(doc, { habilidades: activo.habilidades });
       if (nodoHabilidades) colSecciones.append(nodoHabilidades);
@@ -809,6 +832,7 @@ export function montarHoja(raiz, { controlador, ctx, urlImagen, ficheros } = {})
     else if (mostrarPanelFicheros) cerrarPanelFicheros();
     else if (importarAbierto) importarAbierto = false;
     else if (listaAbierta) listaAbierta = false;
+    else if (estadoHuecos.sel || estadoHuecos.hueco) { estadoHuecos.sel = null; estadoHuecos.hueco = null; }
     else if (desgloseAbierto) desgloseAbierto = false;
     else return false;
     render();

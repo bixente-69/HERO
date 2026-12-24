@@ -1,5 +1,7 @@
 import { esEntero } from '../logica/util.js';
-import { cifraDeArma, efectosEquipo, recalcular } from './recalcular.js';
+import { puntosQueDa } from '../../05_NUCLEO/src/huecos.js';
+import { ataquesDeFicha, efectosEquipo } from './ataque_ficha.js';
+import { recalcular } from './recalcular.js';
 
 /**
  * Calcula el desglose detallado de cada característica visible (§11).
@@ -41,26 +43,20 @@ export function desglose(personaje, catalogo) {
         partes.push({ texto: 'Recorte', valor: total - suma });
       }
     } else {
+      if (clave === 'ataque_dados') {
+        // La cifra única es la del arma en la mano (ver `recalcular`): sus partes son las de `ataquesDeFicha`.
+        const { cerca, lejos } = ataquesDeFicha(personaje, catalogo);
+        const ataque = lejos && objetos.find((o) => o.ref === mejorArma)?.hueco === 'lejos' ? lejos : cerca;
+        resultado[clave] = { total, partes: [{ texto: 'Carta', valor: ataque.base }, ...ataque.partes] };
+        continue;
+      }
       const vBase = numeroBase(clave);
       partes.push({ texto: 'Carta', valor: vBase });
 
-      if (clave === 'ataque_dados') {
-        let mejorArmaContada = false;
+      if (clave === 'pc_max' || clave === 'pm_max') {
         for (const { ref, entrada } of objetos) {
-          let aportacion = 0;
-          if (!mejorArmaContada && ref === mejorArma && cifraDeArma(entrada) !== null) {
-            const aumento = cifraDeArma(entrada) - vBase;
-            if (aumento > 0) aportacion += aumento;
-            mejorArmaContada = true;
-          }
-          const bruto = Math.max(vBase, ...objetos.map((o) => cifraDeArma(o.entrada)).filter((v) => v !== null));
-          if (esEntero(entrada.penalizacion_ataque_dados) && bruto >= 2) {
-            aportacion -= entrada.penalizacion_ataque_dados;
-          }
-          // (los artefactos-arma ya se cuentan arriba como arma: su cifra es el total, no un extra)
-          if (aportacion !== 0) {
-            partes.push({ texto: entrada.nombre ?? ref, valor: aportacion });
-          }
+          const valor = puntosQueDa(entrada, ref)[clave.slice(0, -4)];
+          if (valor !== 0) partes.push({ texto: entrada.nombre ?? ref, valor });
         }
       } else if (clave === 'defensa_dados') {
         for (const { ref, entrada } of objetos) {
@@ -90,7 +86,10 @@ export function desglose(personaje, catalogo) {
 
       const suma = partes.reduce((acc, p) => acc + p.valor, 0);
       if (total !== suma) {
-        partes.push({ texto: 'Recorte', valor: total - suma });
+        // El tope de dados de movimiento lo pone un objeto (la Coraza): se dice cuál.
+        const tope = clave === 'movimiento_dados' && total < suma
+          ? objetos.find(({ entrada }) => entrada.dados_movimiento_max === total) : null;
+        partes.push({ texto: tope ? (tope.entrada.nombre ?? tope.ref) : 'Recorte', valor: total - suma });
       }
     }
 

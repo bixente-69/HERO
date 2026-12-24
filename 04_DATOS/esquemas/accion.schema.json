@@ -1323,6 +1323,12 @@
     "equipado": {
      "type": "boolean"
     },
+    "hueco": {
+     "enum": [
+      "anillo1",
+      "anillo2"
+     ]
+    },
     "nota": {
      "type": "string"
     }

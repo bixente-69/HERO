@@ -1,10 +1,9 @@
-import { dibujarCarta } from '../../06_PERSONAJES/index.js';
+import { dibujarCarta, crearEstadoHuecos, dibujarHojaEquipo, ponerHuecosAlDia } from '../../06_PERSONAJES/index.js';
 import { urlsKit } from '../../05_NUCLEO/src/urls_kit.js';
 import { listarTiendas, puedeUsar, vendibles, cestaVacia, cambiarCompra, cambiarVenta, calcularCesta, simularCesta } from '../logica/tiendas.js';
 import { datosDeCarta, urlImagenCatalogo } from './datos_carta.js';
 import { TXT_TIENDAS as T } from './textos_tiendas.js';
 import { animarVenta } from './tiendas_animacion.js';
-import { inventarioDeHeroe } from '../logica/inventario.js';
 
 const numero = (v) => Number.isFinite(v) ? v : 0;
 const iniciales = (s) => String(s || 'H').split(/\s+/).slice(0, 2).map((x) => x[0]).join('').toUpperCase();
@@ -30,7 +29,7 @@ export function dibujarTiendas(doc, opciones = {}) {
   let personajes = Array.isArray(opciones.personajes) ? opciones.personajes : [];
   let heroeId = personajes[0]?.id ?? '';
   let cesta = cestaVacia(); let procesando = false; let aviso = '';
-  let procesandoEquipo = false; let cambioEquipo = null; let avisoEquipo = '';
+  let procesandoEquipo = false; const estadoHuecos = crearEstadoHuecos();
   // Campo misión 3 (29/11/2026): las descripciones se cortaban a 3 líneas sin forma de leerlas; al tocarlas (o «ver más») se despliegan enteras
   const desplegadas = new Set();
   const seccionesAbiertas = new Set();
@@ -47,7 +46,8 @@ export function dibujarTiendas(doc, opciones = {}) {
     if (url) { const img = doc.createElement('img'); img.setAttribute('data-grafico', 'icono.moneda'); img.setAttribute('src', url); img.setAttribute('alt', 'monedas'); return img; }
     const s = doc.createElement('span'); s.className = 'tiendas-moneda-css'; s.textContent = '●'; return s;
   };
-  const actual = () => personajes.find((p) => p.id === heroeId) ?? personajes[0];
+  // R14: un héroe de antes se enseña ya ordenado; se guarda así en cuanto cambia algo o sale a la misión
+  const actual = () => ponerHuecosAlDia(personajes.find((p) => p.id === heroeId) ?? personajes[0], catalogo).personaje;
 
   function descripcionPlegable(ref, texto) {
     const p = doc.createElement('p'); p.className = 'ti-descripcion'; p.textContent = texto;
@@ -75,24 +75,25 @@ export function dibujarTiendas(doc, opciones = {}) {
     if (titulo) b.setAttribute('title', titulo); b.addEventListener('click', fn); return b;
   }
 
-  async function cambiarEquipo(ref, estabaPuesto) {
+  async function cambiarEquipo(ref, estabaPuesto, hueco) {
     if (procesandoEquipo || procesando) return;
-    procesandoEquipo = true; cambioEquipo = null; avisoEquipo = ''; render();
+    let fallo = '';
+    procesandoEquipo = true; render();
     try {
-      const res = await controlador.equiparEnPueblo?.(opciones.libroId, heroeId, ref, !estabaPuesto);
+      const res = await controlador.equiparEnPueblo?.(opciones.libroId, heroeId, ref, !estabaPuesto, hueco);
       if (!res?.ok) {
-        avisoEquipo = res?.texto || T.errorEquipo;
+        fallo = res?.texto || T.errorEquipo;
       } else {
         personajes = personajes.map((personaje) => (
           (Array.isArray(res.personajes) ? res.personajes.find((nuevo) => nuevo?.id === personaje.id) : null)
           ?? (personaje.id === heroeId ? (res.personaje ?? personaje) : personaje)
         ));
-        cambioEquipo = { cambios: Array.isArray(res.cambios) ? res.cambios : [], texto: res.texto || T.equipoCambiado };
         opciones.alActualizar?.(personajes);
       }
     } catch (_) {
-      avisoEquipo = T.errorEquipo;
+      fallo = T.errorEquipo;
     }
+    if (fallo) { estadoHuecos.antes = null; estadoHuecos.texto = fallo; }
     procesandoEquipo = false; render();
   }
 
@@ -106,7 +107,7 @@ export function dibujarTiendas(doc, opciones = {}) {
     const heroes = doc.createElement('div'); heroes.setAttribute('data-zona', 'tiendas-heroes');
     let oroElegido = null;
     for (const h of personajes) {
-      const b = boton('elegir-heroe', '', () => { if (h.id !== heroeId) { heroeId = h.id; cesta = cestaVacia(); aviso = ''; cambioEquipo = null; avisoEquipo = ''; render(); } });
+      const b = boton('elegir-heroe', '', () => { if (h.id !== heroeId) { heroeId = h.id; cesta = cestaVacia(); aviso = ''; render(); } });
       b.setAttribute('data-heroe', h.id); b.setAttribute('aria-pressed', h.id === heroeId ? 'true' : 'false');
       const nom = doc.createElement('strong'); nom.textContent = h.nombre || 'Héroe';
       const oro = doc.createElement('span'); oro.setAttribute('data-campo', 'oro-heroe'); oro.setAttribute('data-valor', String(numero(h.oro))); oro.textContent = String(numero(h.oro));
@@ -196,28 +197,14 @@ export function dibujarTiendas(doc, opciones = {}) {
     for (const c of sim.cambios) { const d = doc.createElement('span'); d.setAttribute('data-cifra', c.clave); d.setAttribute('data-sentido', c.sentido); d.textContent = `${T.cifras[c.clave] || c.clave}: ${c.antes} → ${c.despues} ${c.sentido === 'sube' ? '▲' : '▼'}`; cambios.append(d); } aside.append(cambios);
     const inventario = doc.createElement('section'); inventario.setAttribute('data-zona', 'inventario'); inventario.className = 'ti-inventario'; inventario.setAttribute('title', T.ayudaInventario);
     const tituloInventario = doc.createElement('h3'); tituloInventario.textContent = T.inventario; tituloInventario.setAttribute('title', T.ayudaInventario); inventario.append(tituloInventario);
-    for (const fila of inventarioDeHeroe(pj, catalogo)) {
-      const item = doc.createElement('div'); item.setAttribute('data-inventario', fila.ref); item.className = 'ti-inventario-fila';
-      const nombre = doc.createElement('strong'); nombre.textContent = `${fila.nombre}${fila.cantidad > 1 ? ` ×${fila.cantidad}` : ''}`;
-      const estadoPieza = doc.createElement('span'); estadoPieza.className = 'ti-inventario-estado'; estadoPieza.setAttribute('data-puesto', fila.puesto ? 'si' : 'no'); estadoPieza.textContent = fila.puesto ? T.loLlevaPuesto : T.enMochila;
-      item.append(nombre, estadoPieza);
-      if (fila.sePuedePoner) {
-        const accion = boton('poner-quitar', fila.puesto ? T.quitarselo : T.ponerselo, () => cambiarEquipo(fila.ref, fila.puesto), procesandoEquipo, T.ayudaInventario);
-        accion.setAttribute('data-ref', fila.ref); accion.setAttribute('data-puesto', fila.puesto ? 'si' : 'no'); item.append(accion);
-      }
-      inventario.append(item);
-    }
+    inventario.append(dibujarHojaEquipo(doc, {
+      personaje: pj, catalogo, estado: estadoHuecos, urlImagen: urlImagenCatalogo, compacta: true,
+      bloqueo: procesandoEquipo ? T.guardandoEquipo : '',
+    }, {
+      onPoner: (ref, hueco) => cambiarEquipo(ref, false, hueco),
+      onQuitar: (ref) => cambiarEquipo(ref, true),
+    }));
     aside.append(inventario);
-    if (cambioEquipo) {
-      const zonaCambio = doc.createElement('div'); zonaCambio.setAttribute('data-zona', 'cambio-equipo'); zonaCambio.setAttribute('role', 'status');
-      if (cambioEquipo.cambios.length) for (const cambio of cambioEquipo.cambios) {
-        const linea = doc.createElement('p'); linea.setAttribute('data-sentido', cambio.sentido);
-        linea.textContent = `${T.cifras[cambio.clave] || cambio.clave}: ${cambio.antes} → ${cambio.despues} ${cambio.sentido === 'sube' ? '▲' : '▼'} (${cambio.por})`;
-        zonaCambio.append(linea);
-      } else zonaCambio.textContent = cambioEquipo.texto;
-      aside.append(zonaCambio);
-    }
-    if (avisoEquipo) { const zonaAviso = doc.createElement('div'); zonaAviso.setAttribute('data-zona', 'aviso-equipo'); zonaAviso.setAttribute('role', 'status'); zonaAviso.textContent = avisoEquipo; aside.append(zonaAviso); }
     const lineas = doc.createElement('ul'); for (const l of balance.lineas) {
       const li = doc.createElement('li'); li.setAttribute('data-linea', l.tipo); li.setAttribute('data-ref', l.ref);
       const ln = doc.createElement('span'); ln.className = 'ti-linea-nombre'; ln.textContent = `${l.nombre} ×${l.cantidad}`;

@@ -1,44 +1,104 @@
-// 06_PERSONAJES · ataque_ficha.js
-// R13 (23/12/2026): la carta de Galaden da 2 dados con el arco y 1 con «enemigos adyacentes (daga)». Con el arco en la mano, la ficha
-// enseña las dos cifras; antes ponía solo «2» y de cerca se tiraban otros. Lógica pura, sin DOM.
+// 06_PERSONAJES · ataque_ficha.js — Lo que lleva puesto y los dados de ataque que da. Lógica pura, sin DOM.
+// R13 (23/12/2026): la ficha enseña las dos cifras, a distancia y de cerca. R14 (23/12/2026): cada una sale del arma puesta en su
+// hueco, con las partes que la forman, y son los dados que se tiran en la partida (03_MOTOR/nucleo/equipo.js, `dadosDeEquipo`).
 
+import { esDeUsoPermanente, esHuecoDeArma, huecoDe, piezasPuestas } from '../../05_NUCLEO/src/huecos.js';
+import { esEntero } from '../logica/util.js';
 import { buscarEntrada } from './catalogo.js';
-import { claseAdmite } from './equipo.js';
-import { cifraDeArma } from './recalcular.js';
 
-const deDistancia = (e) => e?.alcance === 'distancia' || e?.no_adyacente === true;
-const esArma = (e) => e?.categoria === 'arma' || e?.slot === 'arma';
-
-/**
- * Texto del ataque para la ficha, o null si basta con el número.
- * @param {object} porModalidad cifras de la carta { distancia, cuerpo_a_cuerpo }
- * @param {string|null} enMano arma empuñada
- * @param {string[]} llevadas armas que lleva y puede usar; de cerca se usa la primera por orden de id, igual que al atacar
- * @param {(ref: string) => object|null} buscar entrada del catálogo
- */
-export function textoAtaqueFicha(porModalidad, enMano, llevadas, buscar) {
-  const lejos = porModalidad?.distancia;
-  const carta = porModalidad?.cuerpo_a_cuerpo;
-  if (!Number.isInteger(lejos) || !Number.isInteger(carta) || !enMano) return null;
-  const arma = buscar(enMano);
-  if (!arma || !esArma(arma) || !deDistancia(arma) || cifraDeArma(arma) !== null) return null;
-  const otra = llevadas.filter((ref) => ref !== enMano).sort().map(buscar)
-    .find((e) => e && esArma(e) && !deDistancia(e) && cifraDeArma(e) > 0);
-  const cerca = otra ? cifraDeArma(otra) : carta;
-  return `${lejos} a distancia · ${cerca} cuerpo a cuerpo`;
+// 16/12/2026: un artefacto que es un arma («Arma: … tiras 3 Dados de Ataque», Espada de Rey) escribe su cifra en `bonus.ataque_dados`
+// (o `bonus.dados_ataque`). Esa cifra es el TOTAL del arma, como la de una espada de la tienda: no se suma a la carta.
+export function cifraDeArma(entrada) {
+  if (!entrada) return null;
+  if (entrada.categoria === 'arma' && esEntero(entrada.ataque_dados)) return entrada.ataque_dados;
+  if (esEntero(entrada.ataque_dados) && entrada.categoria !== 'armadura') return entrada.ataque_dados;
+  if (esEntero(entrada.bonus?.ataque_dados)) return entrada.bonus.ataque_dados;
+  if (esEntero(entrada.bonus?.dados_ataque)) return entrada.bonus.dados_ataque;
+  return null;
 }
 
-/** Lo mismo, a partir de la hoja del personaje: cuenta el arma de distancia que lleva puesta. */
+/** Cifra que la carta del héroe da para ese alcance, o null si no la trae. */
+function cartaPara(personaje, hueco) {
+  const base = personaje?.caracteristicas?.base ?? {};
+  const porModalidad = base.ataque_por_modalidad ?? personaje?.caracteristicas?.actuales?.ataque_por_modalidad;
+  const suya = porModalidad?.[hueco === 'lejos' ? 'distancia' : 'cuerpo_a_cuerpo'];
+  if (esEntero(suya)) return suya;
+  return hueco === 'lejos' ? null : (esEntero(base.ataque_dados) ? base.ataque_dados : 0);
+}
+
+/** Dados del arma en manos de este héroe, sin escudos ni ajustes. La inicial ya está contada en su carta. */
+export function dadosDelArma(personaje, entrada, hueco) {
+  const base = personaje?.caracteristicas?.base ?? {};
+  const deCarta = esEntero(base.ataque_dados) ? base.ataque_dados : 0;
+  const cifra = cifraDeArma(entrada);
+  if (cifra > 0) return Array.isArray(entrada.equipo_inicial_de) && entrada.equipo_inicial_de.includes(personaje?.heroe_base) ? deCarta : cifra;
+  return cartaPara(personaje, hueco) ?? deCarta;
+}
+
+const defensaDe = (e) => (esEntero(e?.defensa_dados) ? e.defensa_dados : (esEntero(e?.bonus?.defensa_dados) ? e.bonus.defensa_dados : 0));
+
+/** Con qué se queda al ordenar un hueco que tenía varios puestos: los dados de ataque del arma, los de defensa de lo demás. */
+export function dadosParaOrdenar(personaje) {
+  return (entrada, ref) => {
+    const hueco = huecoDe(entrada, ref);
+    return esHuecoDeArma(hueco) ? dadosDelArma(personaje, entrada, hueco) : defensaDe(entrada);
+  };
+}
+
+/**
+ * Lo puesto que cuenta: { objetos: [{ ref, entrada, hueco, sitio }], mejorArma }. `mejorArma` es el arma en la mano: la de serie del
+ * héroe si está puesta; si no, la de más dados.
+ */
+export function efectosEquipo(personaje, catalogo) {
+  const objetos = piezasPuestas(personaje?.equipo, (ref) => buscarEntrada(catalogo, ref))
+    .filter(({ entrada, hueco }) => esHuecoDeArma(hueco) || esDeUsoPermanente(entrada))
+    .map(({ ref, entrada, hueco, sitio }) => ({ ref, entrada, hueco, sitio }));
+  let mejorArma = null;
+  let mejorAtaque = -Infinity;
+  for (const { ref, entrada, hueco } of objetos) {
+    if (!esHuecoDeArma(hueco)) continue;
+    const deSerie = entrada.de_serie === true && entrada.equipo_inicial_de?.includes(personaje?.heroe_base);
+    const dados = deSerie ? Infinity : dadosDelArma(personaje, entrada, hueco);
+    if (dados > mejorAtaque) { mejorAtaque = dados; mejorArma = ref; }
+  }
+  return { objetos, mejorArma };
+}
+
+/**
+ * Ataque de la ficha, por alcance: { cerca: { base, total, partes: [{ texto, valor }] }, lejos: lo mismo o null }.
+ * `lejos` es null si no lleva puesta un arma de distancia (un arma de cerca que se puede lanzar no cuenta aquí).
+ * Siempre base + suma de partes = total, y total = los dados que se tiran.
+ */
+export function ataquesDeFicha(personaje, catalogo) {
+  const { objetos } = efectosEquipo(personaje, catalogo);
+  const ajuste = personaje?.caracteristicas?.ajustes?.ataque_dados;
+  const para = (hueco) => {
+    const arma = objetos.find((o) => o.hueco === hueco) ?? null;
+    if (hueco === 'lejos' && !arma) return null;
+    const conArma = arma ? dadosDelArma(personaje, arma.entrada, hueco) : cartaPara(personaje, hueco);
+    const base = cartaPara(personaje, hueco) ?? conArma;
+    const partes = [];
+    let total = conArma;
+    if (arma && conArma !== base) partes.push({ texto: arma.entrada.nombre ?? arma.ref, valor: conArma - base });
+    // Un escudo pesado solo lastra armas de 2 dados o más (carta del Escudo Vikingo).
+    if (conArma >= 2) {
+      for (const { ref, entrada, hueco: h } of objetos) {
+        if (esHuecoDeArma(h) || !esEntero(entrada.penalizacion_ataque_dados)) continue;
+        const resta = Math.min(total - 1, Math.abs(entrada.penalizacion_ataque_dados));
+        if (resta > 0) { partes.push({ texto: entrada.nombre ?? ref, valor: -resta }); total -= resta; }
+      }
+    }
+    if (esEntero(ajuste) && ajuste !== 0) {
+      const valor = Math.max(-total, ajuste);
+      if (valor !== 0) { partes.push({ texto: 'Ajuste manual', valor }); total += valor; }
+    }
+    return { base, total, partes };
+  };
+  return { cerca: para('cerca'), lejos: para('lejos') };
+}
+
+/** Texto del ataque para la ficha («3 a distancia · 2 cuerpo a cuerpo»), o null si sin arma de distancia basta con el número. */
 export function textoAtaquePersonaje(personaje, catalogo) {
-  const equipo = Array.isArray(personaje?.equipo) ? personaje.equipo : [];
-  const buscar = (ref) => buscarEntrada(catalogo, ref);
-  const carac = personaje?.caracteristicas;
-  const porModalidad = carac?.actuales?.ataque_por_modalidad ?? carac?.base?.ataque_por_modalidad;
-  if (!porModalidad) return null;
-  const enMano = equipo.find((o) => {
-    const e = o?.equipado === true ? buscar(o.ref) : null;
-    return e && deDistancia(e) && cifraDeArma(e) === null;
-  })?.ref ?? null;
-  const llevadas = equipo.map((o) => o?.ref).filter((ref) => ref && claseAdmite(personaje, ref, catalogo));
-  return textoAtaqueFicha(porModalidad, enMano, llevadas, buscar);
+  const { cerca, lejos } = ataquesDeFicha(personaje, catalogo);
+  return lejos ? `${lejos.total} a distancia · ${cerca.total} cuerpo a cuerpo` : null;
 }

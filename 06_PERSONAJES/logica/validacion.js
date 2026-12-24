@@ -4,6 +4,7 @@ const SISTEMAS = new Set(['deshero', 'herodes', 'heroquest']);
 const ESTADOS = new Set(['activo', 'muerto', 'retirado']);
 const ORIGENES = new Set(['inicial', 'tesoro', 'compra', 'recompensa', 'otro']);
 const RESULTADOS = new Set(['victoria', 'derrota', 'abandono']);
+import { SITIOS_ANILLO } from '../../05_NUCLEO/src/huecos.js';
 import { ORIGEN_RE } from './origen.js';
 
 function objeto(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); }
@@ -34,7 +35,7 @@ function cifras(v, ruta, errores) {
 export function validarPersonaje(p) {
   const errores = [];
   if (!objeto(p)) return ['personaje: debe ser objeto'];
-  const permitidas = new Set(['formato', 'version', 'id', 'nombre', 'jugador', 'heroe_base', 'clase', 'origen', 'sistema', 'caracteristicas', 'equipo', 'hechizos', 'habilidades', 'oro', 'misiones_hechas', 'estado', 'notas', 'creado', 'modificado', 'historial']);
+  const permitidas = new Set(['formato', 'version', 'id', 'nombre', 'jugador', 'heroe_base', 'clase', 'origen', 'sistema', 'caracteristicas', 'equipo', 'huecos_al_dia', 'hechizos', 'habilidades', 'oro', 'misiones_hechas', 'estado', 'notas', 'creado', 'modificado', 'historial']);
   const obligatorias = ['formato', 'version', 'id', 'nombre', 'heroe_base', 'sistema', 'caracteristicas', 'estado', 'creado', 'historial'];
   clavesExtra(p, permitidas, 'personaje', errores);
   for (const k of obligatorias) if (!Object.hasOwn(p, k)) errores.push(`personaje.${k}: campo obligatorio`);
@@ -56,13 +57,15 @@ export function validarPersonaje(p) {
       else for (const [k, v] of Object.entries(p.caracteristicas.ajustes)) { id(k, `personaje.caracteristicas.ajustes.${k}`, errores); if (!Number.isInteger(v)) errores.push(`personaje.caracteristicas.ajustes.${k}: debe ser entero`); }
     }
   }
-  validarListaObjetos(p.equipo, 'personaje.equipo', new Set(['ref', 'equipado', 'cantidad', 'origen', 'nota']), ['ref'], errores, (v, ruta) => {
+  validarListaObjetos(p.equipo, 'personaje.equipo', new Set(['ref', 'equipado', 'hueco', 'cantidad', 'origen', 'nota']), ['ref'], errores, (v, ruta) => {
     id(v.ref, `${ruta}.ref`, errores);
     if (Object.hasOwn(v, 'equipado') && typeof v.equipado !== 'boolean') errores.push(`${ruta}.equipado: debe ser booleano`);
+    if (Object.hasOwn(v, 'hueco') && !SITIOS_ANILLO.includes(v.hueco)) errores.push(`${ruta}.hueco: valor no válido`);
     if (Object.hasOwn(v, 'cantidad')) enteroMin(v.cantidad, `${ruta}.cantidad`, errores, 1);
     if (Object.hasOwn(v, 'origen') && !ORIGENES.has(v.origen)) errores.push(`${ruta}.origen: valor no válido`);
     if (Object.hasOwn(v, 'nota')) texto(v.nota, `${ruta}.nota`, errores);
   });
+  if (Object.hasOwn(p, 'huecos_al_dia') && typeof p.huecos_al_dia !== 'boolean') errores.push('personaje.huecos_al_dia: debe ser booleano');
   validarListaObjetos(p.hechizos, 'personaje.hechizos', new Set(['ref', 'usado', 'grupo']), ['ref'], errores, (v, ruta) => {
     id(v.ref, `${ruta}.ref`, errores);
     if (Object.hasOwn(v, 'usado') && typeof v.usado !== 'boolean') errores.push(`${ruta}.usado: debe ser booleano`);

@@ -4,7 +4,7 @@
 // reales por el mapa (rodeando paredes, como el movimiento); si empatan, el que juega antes en el orden de turno. Si nadie puede,
 // se lo queda quien lo encontró. Se avisa con el evento `objeto_transferido` (nota «no_puede_usarlo»), que la app enseña con la escena
 // de entrega: «X no puede usar este objeto: se lo da a Y, que es el más cercano».
-import { buscarEnCatalogo, recalcularDados } from './equipo.js';
+import { ajustarMano, anunciarEquipo, buscarEnCatalogo, cabeSolo, itemsEquipados, ponerse, puedeEquipar, recalcularDados } from './equipo.js';
 import { anotarObjetoHallado, quitarObjetoHallado } from './hallazgos.js';
 import { casillasDePieza, vecina } from './coordenadas.js';
 import { infoGeometria, puedePasar } from '../geometria/geometria.js';
@@ -24,7 +24,8 @@ export function fotoEquipo(estado) {
   for (const f of estado?.figuras ?? []) {
     if (f?.bando !== 'heroe') continue;
     const cuenta = {};
-    for (const item of Array.isArray(f.equipo) ? f.equipo : []) {
+    // Lo requisado sigue siendo suyo: al devolvérselo no es «nuevo».
+    for (const item of [...(Array.isArray(f.equipo) ? f.equipo : []), ...(Array.isArray(f.requisado?.equipo) ? f.requisado.equipo : [])]) {
       const ref = refDe(item);
       if (!ref) continue;
       cuenta[ref] = (cuenta[ref] ?? 0) + (Number.isInteger(item?.cantidad) && item.cantidad > 0 ? item.cantidad : 1);
@@ -84,7 +85,9 @@ export function heroeMasCercanoQuePuede(estado, figura, ref) {
 }
 
 function quitarUno(figura, ref) {
-  const i = figura.equipo.findIndex((it) => refDe(it) === ref);
+  // si tiene dos, sale el de la mochila
+  let i = figura.equipo.findIndex((it) => refDe(it) === ref && it?.equipado !== true);
+  if (i < 0) i = figura.equipo.findIndex((it) => refDe(it) === ref);
   if (i < 0) return false;
   const item = figura.equipo[i];
   if (item && typeof item === 'object' && Number.isInteger(item.cantidad) && item.cantidad > 1) item.cantidad -= 1;
@@ -120,6 +123,40 @@ export function repartirInutilizables(ctx, fotoAntes, accion) {
         try { recalcularDados(ctx, figura); recalcularDados(ctx, destino); } catch (_) { /* figuras sin base: nada que recalcular */ }
         ctx.emitir({ tipo: 'objeto_transferido', de: figura.id, a: destino.id, objeto: ref, nota: 'no_puede_usarlo' });
       }
+    }
+  }
+}
+
+/** Lo que cada héroe lleva puesto y su arma en la mano, para saber si una acción lo ha cambiado. */
+export function fotoPuesto(estado) {
+  return Object.fromEntries((estado?.figuras ?? []).filter((f) => f?.bando === 'heroe').map((f) => [f.id, huellaPuesto(f)]));
+}
+const huellaPuesto = (f) => JSON.stringify([f.arma ?? null, [...itemsEquipados(f)].sort()]);
+
+/**
+ * R14 (23/12/2026), tras una acción: lo recién recibido se pone solo si su hueco está libre y no choca (nunca quita algo por su cuenta),
+ * y si se ha gastado, dado o perdido algo que llevaba puesto se le ajustan la mano y las cifras. Solo figuras ya puestas al día
+ * (`bonus_equipo`): una partida vieja repetida desde el principio tiene que dar lo mismo que dio.
+ */
+export function ponerLoRecibido(ctx, fotoAntes, puestoAntes, accion) {
+  const estado = ctx.estado;
+  const catalogo = estado?.datos?.catalogo ?? {};
+  const despues = fotoEquipo(estado);
+  for (const figura of estado.figuras ?? []) {
+    if (figura?.bando !== 'heroe' || !figura.bonus_equipo || figura.requisado || figura.vivo === false) continue;
+    if (!SIN_REPARTO.has(accion?.tipo) || accion.tipo === 'dar_objeto') {
+      const antes = fotoAntes?.[figura.id] ?? {};
+      for (const ref of Object.keys(despues[figura.id] ?? {})) {
+        if (despues[figura.id][ref] <= (antes[ref] ?? 0) || !puedeEquipar(estado, figura, ref).ok || !cabeSolo(catalogo, figura, ref)) continue;
+        const enMano = figura.arma ?? null;
+        ponerse(catalogo, figura, ref);
+        if (enMano) figura.arma = enMano; // recibir un arma no cambia la que tenía en la mano
+        anunciarEquipo(ctx, figura);
+      }
+    }
+    if (puestoAntes?.[figura.id] !== undefined && puestoAntes[figura.id] !== huellaPuesto(figura)) {
+      ajustarMano(catalogo, figura);
+      recalcularDados(ctx, figura);
     }
   }
 }

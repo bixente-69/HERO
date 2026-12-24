@@ -1,3 +1,8 @@
+import {
+  cabeSinQuitarNada, chocan, esHuecoDeArma, huecoDe, piezasPuestas, ponerEnHueco, ponerEquipoAlDia, puntosQueDa,
+  quitarDeHueco, refDePieza,
+} from '../../05_NUCLEO/src/huecos.js';
+
 export function buscarEnCatalogo(catalogo, id) {
   if (!catalogo || id == null) return null;
   if (catalogo[id] && typeof catalogo[id] === 'object' && !Array.isArray(catalogo[id])) {
@@ -76,30 +81,8 @@ export function itemsEquipados(figura) {
   return res;
 }
 
-function esEscudoItem(entrada, id) {
-  if (!entrada && !id) return false;
-  const strId = String(id ?? entrada?.id ?? '');
-  return (
-    entrada?.categoria === 'escudo'
-    || entrada?.tipo === 'escudo'
-    || entrada?.es_escudo === true
-    || strId === 'escudo'
-    || strId.startsWith('escudo_')
-  );
-}
-
-function esArmaDosManos(entrada) {
-  if (!entrada) return false;
-  return (
-    entrada.dos_manos === true
-    || entrada.no_escudo === true
-    || entrada.manos === 2
-    || (Array.isArray(entrada.incompatible_con) && entrada.incompatible_con.includes('escudo'))
-    || entrada.incompatible_con === 'escudo'
-  );
-}
-
-export function puedeEquipar(estado, figura, objeto) {
+/** ¿Su clase puede usar el objeto? (solo la carta: clases excluidas, exclusivas y «no usable por») */
+export function puedeUsar(estado, figura, objeto) {
   const objId = typeof objeto === 'string' ? objeto : (objeto?.ref ?? objeto?.id);
   if (!objId || typeof objId !== 'string') return { ok: false, motivo: 'no_puede_equipar' };
 
@@ -141,80 +124,101 @@ export function puedeEquipar(estado, figura, objeto) {
     return { ok: false, motivo: 'no_puede_equipar' };
   }
 
-  const equipados = itemsEquipados(figura);
-  const esEscudo = esEscudoItem(entrada, objId);
-  const esDosManos = esArmaDosManos(entrada);
-
-  // Dos manos / no escudo vs escudo
-  if (esDosManos) {
-    for (const eqId of equipados) {
-      if (eqId === objId) continue;
-      const eqEnt = buscarEnCatalogo(catalogo, eqId);
-      if (esEscudoItem(eqEnt, eqId)) {
-        return { ok: false, motivo: 'no_puede_equipar' };
-      }
-    }
-  }
-
-  if (esEscudo) {
-    if (figura?.arma && figura.arma !== objId) {
-      const entArma = buscarEnCatalogo(catalogo, figura.arma);
-      if (esArmaDosManos(entArma)) {
-        return { ok: false, motivo: 'no_puede_equipar' };
-      }
-    }
-    for (const eqId of equipados) {
-      if (eqId === objId) continue;
-      const eqEnt = buscarEnCatalogo(catalogo, eqId);
-      if (esArmaDosManos(eqEnt)) {
-        return { ok: false, motivo: 'no_puede_equipar' };
-      }
-    }
-  }
-
-  // incompatible_con
-  if (entrada.incompatible_con) {
-    const incomp = Array.isArray(entrada.incompatible_con) ? entrada.incompatible_con : [entrada.incompatible_con];
-    if (equipados.some((eqId) => eqId !== objId && incomp.includes(eqId))) {
-      return { ok: false, motivo: 'no_puede_equipar' };
-    }
-  }
-
-  for (const eqId of equipados) {
-    if (eqId === objId) continue;
-    const eqEnt = buscarEnCatalogo(catalogo, eqId);
-    if (eqEnt?.incompatible_con) {
-      const incomp = Array.isArray(eqEnt.incompatible_con) ? eqEnt.incompatible_con : [eqEnt.incompatible_con];
-      if (incomp.includes(objId)) {
-        return { ok: false, motivo: 'no_puede_equipar' };
-      }
-    }
-  }
-
-  // combinable_con: si ambas son armaduras y no son combinables entre sí
-  const esArmadura = entrada.categoria === 'armadura' || entrada.tipo === 'armadura';
-  if (Array.isArray(entrada.combinable_con)) {
-    for (const eqId of equipados) {
-      if (eqId === objId) continue;
-      const eqEnt = buscarEnCatalogo(catalogo, eqId);
-      const eqEsArmadura = eqEnt?.categoria === 'armadura' || eqEnt?.tipo === 'armadura';
-      if (eqEsArmadura && !entrada.combinable_con.includes(eqId)) {
-        return { ok: false, motivo: 'no_puede_equipar' };
-      }
-    }
-  }
-
-  for (const eqId of equipados) {
-    if (eqId === objId) continue;
-    const eqEnt = buscarEnCatalogo(catalogo, eqId);
-    if (Array.isArray(eqEnt?.combinable_con)) {
-      if (esArmadura && !eqEnt.combinable_con.includes(objId)) {
-        return { ok: false, motivo: 'no_puede_equipar' };
-      }
-    }
-  }
-
   return { ok: true };
+}
+
+/**
+ * ¿Se lo puede poner? Desde R14 (23/12/2026, un objeto por hueco) solo lo impide su clase o que sea algo que no se pone; lo que ocupe
+ * el hueco o choque por carta no impide nada: pasa a la mochila (`ponerse`).
+ */
+export function puedeEquipar(estado, figura, objeto) {
+  const puede = puedeUsar(estado, figura, objeto);
+  if (!puede.ok) return puede;
+  const ref = refDePieza(objeto);
+  return huecoDe(buscarEnCatalogo(estado?.datos?.catalogo ?? {}, ref), ref) === null ? { ok: false, motivo: 'no_puede_equipar' } : puede;
+}
+
+const buscarDe = (catalogo) => (ref) => buscarEnCatalogo(catalogo, ref);
+const huecoEn = (catalogo, ref) => (ref ? huecoDe(buscarEnCatalogo(catalogo, ref), ref) : null);
+
+/** Lo que la figura lleva puesto: [{ i, ref, entrada, hueco, sitio }]. */
+export function puestasDe(catalogo, figura) { return piezasPuestas(figura?.equipo, buscarDe(catalogo)); }
+
+/** El arma de la mano (y la lista vieja `equipado`) constan como puestas en `equipo`, que es donde se mira qué lleva puesto. */
+function anotarPuesto(catalogo, figura) {
+  const lista = Array.isArray(figura.equipo) ? figura.equipo : (figura.equipo = []);
+  for (const ref of new Set([...(Array.isArray(figura.equipado) ? figura.equipado : []), figura.arma])) {
+    if (!ref || huecoEn(catalogo, ref) === null) continue;
+    if (lista.some((it) => refDePieza(it) === ref && it?.equipado === true)) continue;
+    const i = lista.findIndex((it) => refDePieza(it) === ref);
+    if (i >= 0) lista[i] = { ...(typeof lista[i] === 'object' ? lista[i] : { ref }), equipado: true };
+  }
+  delete figura.equipado;
+}
+
+/** Si el arma de la mano ya no la lleva puesta, coge otra de las puestas: la de serie o, si no, la de más dados. */
+export function ajustarMano(catalogo, figura) {
+  const armas = puestasDe(catalogo, figura).filter((p) => esHuecoDeArma(p.hueco));
+  if (figura.arma && armas.some((p) => p.ref === figura.arma)) return;
+  const valor = (p) => (p.entrada.de_serie === true && esArmaInicialDe(p.entrada, figura) ? Infinity : dadosDelArma(catalogo, figura, p.ref));
+  figura.arma = armas.sort((a, b) => valor(b) - valor(a))[0]?.ref ?? null;
+}
+
+/** Se pone `ref` (que ya lleva encima); si es un arma, queda en la mano. Devuelve lo que ha pasado a la mochila. No recalcula. */
+export function ponerse(catalogo, figura, ref, sitio) {
+  anotarPuesto(catalogo, figura);
+  const { equipo, desplazados } = ponerEnHueco(figura.equipo, ref, buscarDe(catalogo), sitio);
+  figura.equipo = equipo;
+  if (esHuecoDeArma(huecoEn(catalogo, ref))) figura.arma = ref;
+  else if (desplazados.includes(figura.arma)) ajustarMano(catalogo, figura);
+  return desplazados;
+}
+
+/** Guarda `ref` en la mochila. Si era el arma de la mano, coge otra de las puestas. No recalcula. */
+export function quitarse(catalogo, figura, ref) {
+  anotarPuesto(catalogo, figura);
+  figura.equipo = quitarDeHueco(figura.equipo, ref);
+  if (figura.arma === ref) { figura.arma = null; ajustarMano(catalogo, figura); }
+}
+
+/** ¿Se pone solo al recibirlo? Solo si su hueco está libre y no choca con nada de lo puesto. */
+export function cabeSolo(catalogo, figura, ref) { return cabeSinQuitarNada(figura.equipo, ref, buscarDe(catalogo)); }
+
+/** ¿Ponerse esta arma obligaría a guardar algo que no es otra arma (un escudo)? */
+export function obligaAQuitar(catalogo, figura, ref) {
+  const entrada = buscarEnCatalogo(catalogo, ref);
+  return puestasDe(catalogo, figura).some((p) => p.ref !== ref && !esHuecoDeArma(p.hueco) && chocan({ ref, entrada }, p));
+}
+
+/** Copia de la figura con `ref` en la mano (o sin arma, con null) y sus dados: para contar o enseñar, sin tocar la partida. */
+export function conArmaEnMano(catalogo, figura, ref) {
+  if ((figura.arma ?? null) === ref) return figura;
+  const copia = { ...figura, equipo: structuredClone(figura.equipo ?? []) };
+  asegurarBase(catalogo, copia);
+  if (ref !== null && huecoEn(catalogo, ref) !== null) ponerse(catalogo, copia, ref);
+  copia.arma = ref;
+  return Object.assign(copia, dadosDeEquipo(catalogo, copia));
+}
+
+/** Recalcula y avisa del cambio de equipo una sola vez, diciendo qué ha pasado a la mochila. */
+export function anunciarEquipo(ctx, figura, desplazados = []) {
+  const antes = ctx.eventos?.length ?? 0;
+  recalcularDados(ctx, figura, desplazados);
+  if ((ctx.eventos ?? []).slice(antes).some((ev) => ev?.tipo === 'equipo_cambiado' && ev.figura === figura.id)) return;
+  emitirEquipo(ctx, figura, desplazados);
+}
+
+function emitirEquipo(ctx, figura, desplazados) {
+  const evento = {
+    tipo: 'equipo_cambiado',
+    figura: figura.id,
+    equipado: itemsEquipados(figura),
+    arma: figura.arma ?? null,
+    ataque_dados: figura.ataque_dados,
+    defensa_dados: figura.defensa_dados,
+  };
+  if (desplazados.length > 0) evento.desplazados = [...desplazados];
+  ctx.emitir(evento);
 }
 
 export function asegurarBase(catalogo, figura) {
@@ -250,41 +254,42 @@ function esBaseDeCarta(figura) {
 }
 
 /**
- * Empuña un arma que la figura lleva encima (campo misión 2, 29/11/2026): la equipa como `equipar` (deja la anterior en la mochila,
- * recalcula dados y emite `equipo_cambiado`). Lo usa `atacar` cuando se ataca con un arma llevada pero no empuñada: el reglamento
- * no pide gastar nada para cambiar de arma y antes la acción se rechazaba con `no_puede_equipar` (la espada prestada «no se podía usar»).
+ * Pasa a la mano un arma que la figura lleva encima (campo misión 2, 29/11/2026). El reglamento no pide gastar nada para cambiar de
+ * arma. Si ya la llevaba puesta en su hueco, la otra sigue puesta (R14: un arma de cerca y otra de lejos); si venía de la mochila, va a
+ * la mochila la que ocupaba su hueco.
  */
 export function empunarArma(ctx, figura, ref) {
   if (!figura || !ref) return;
-  const lista = Array.isArray(figura.equipo) ? figura.equipo : (figura.equipo = []);
-  const idDe = (it) => (typeof it === 'string' ? it : (it?.ref ?? it?.id));
-  asegurarBase(ctx.estado?.datos?.catalogo ?? {}, figura);
-  if (figura.arma && figura.arma !== ref) {
-    const idxVieja = lista.findIndex((it) => idDe(it) === figura.arma);
-    if (idxVieja >= 0) {
-      if (typeof lista[idxVieja] === 'object' && lista[idxVieja] !== null) lista[idxVieja].equipado = false;
-      else lista[idxVieja] = { ref: figura.arma, equipado: false };
-    }
-  }
+  const catalogo = ctx.estado?.datos?.catalogo ?? {};
+  asegurarBase(catalogo, figura);
+  const desplazados = huecoEn(catalogo, ref) === null ? [] : ponerse(catalogo, figura, ref);
   figura.arma = ref;
-  const idx = lista.findIndex((it) => idDe(it) === ref);
-  if (idx >= 0) {
-    if (typeof lista[idx] === 'object' && lista[idx] !== null) lista[idx].equipado = true;
-    else lista[idx] = { ref, equipado: true };
+  anunciarEquipo(ctx, figura, desplazados);
+}
+
+/**
+ * Dados del arma en manos de la figura, sin escudos ni ajustes. «Tu Fuerza de Ataque depende de tu Arma de Ataque» (reglas, campo
+ * misión 2): la cifra del arma es el TOTAL y no se suma a la carta. La inicial del héroe ya está contada en su carta (Brynn 4 con su
+ * Espada Larga). Con un arma sin cifra (el Arco de Galaden) o sin arma manda la carta, que puede traer una cifra de lejos y otra de cerca.
+ */
+function dadosDelArma(catalogo, figura, ref) {
+  const entrada = ref ? buscarEnCatalogo(catalogo, ref) : null;
+  const cifra = valorAtaqueEntrada(entrada);
+  const deCarta = figura?.base?.ataque_dados ?? figura?.base?.ataque ?? 0;
+  if (cifra > 0) return esArmaInicialDe(entrada, figura) ? deCarta : cifra;
+  const lejos = huecoDe(entrada, ref) === 'lejos' || entrada?.alcance === 'distancia';
+  return figura?.ataque_por_modalidad?.[lejos ? 'distancia' : 'cuerpo_a_cuerpo'] ?? deCarta;
+}
+
+/** Lo que quitan los escudos pesados puestos a un ataque de `dados` (solo desde 2 dados y nunca por debajo de 1) y el ajuste de la ficha. */
+export function conLastreYAjuste(catalogo, figura, dados) {
+  let lastre = 0;
+  for (const ref of itemsEquipados(figura)) {
+    const entrada = ref === figura.arma ? null : buscarEnCatalogo(catalogo, ref);
+    if (entrada && !esHuecoDeArma(huecoDe(entrada, ref))) lastre += penalizacionAtaqueEntrada(entrada);
   }
-  const antes = ctx.eventos?.length ?? 0;
-  recalcularDados(ctx, figura);
-  const yaEmitido = (ctx.eventos ?? []).slice(antes).some((ev) => ev?.tipo === 'equipo_cambiado' && ev.figura === figura.id);
-  if (!yaEmitido) {
-    ctx.emitir({
-      tipo: 'equipo_cambiado',
-      figura: figura.id,
-      equipado: itemsEquipados(figura),
-      arma: figura.arma ?? null,
-      ataque_dados: figura.ataque_dados,
-      defensa_dados: figura.defensa_dados,
-    });
-  }
+  const conLastre = dados >= 2 && lastre > 0 ? Math.max(1, dados - lastre) : dados;
+  return Math.max(0, conLastre + (esBaseDeCarta(figura) ? figura.base.ajuste_ataque ?? 0 : 0));
 }
 
 export function dadosDeEquipo(catalogo, figura) {
@@ -295,27 +300,18 @@ export function dadosDeEquipo(catalogo, figura) {
     };
   }
   const equipados = itemsEquipados(figura);
-  let ataqueArma = 0;
-  let armaInicial = false;
-  if (figura?.arma) {
-    const entArma = buscarEnCatalogo(catalogo, figura.arma);
-    ataqueArma = valorAtaqueEntrada(entArma);
-    armaInicial = esArmaInicialDe(entArma, figura);
-  }
+  const ataqueArma = figura?.arma ? valorAtaqueEntrada(buscarEnCatalogo(catalogo, figura.arma)) : 0;
 
   let defensaArmaduras = 0;
-  let penalizacionAtaque = 0;
   for (const eqId of equipados) {
     if (eqId === figura?.arma) continue;
     const ent = buscarEnCatalogo(catalogo, eqId);
-    if (!ent) continue;
+    if (!ent || esHuecoDeArma(huecoDe(ent, eqId))) continue; // la otra arma puesta no suma nada mientras no esté en la mano
     defensaArmaduras += valorDefensaEntrada(ent);
-    penalizacionAtaque += penalizacionAtaqueEntrada(ent);
   }
 
   let baseAtaque = 0;
   let baseDefensa = 2;
-  const baseDeCarta = esBaseDeCarta(figura);
   if (figura?.base && typeof figura.base === 'object') {
     baseAtaque = figura.base.ataque_dados ?? figura.base.ataque ?? 0;
     baseDefensa = figura.base.defensa_dados ?? figura.base.defensa ?? 0;
@@ -324,15 +320,8 @@ export function dadosDeEquipo(catalogo, figura) {
     baseDefensa = Math.max(0, (figura.defensa_dados ?? 2) - defensaArmaduras);
   }
 
-  // Campo misión 2 (29/11/2026): «Tu Fuerza de Ataque depende de tu Arma de Ataque» (03_reglas/por_temas/07_combate_y_dados.md) y las cartas
-  // de arma dicen «te otorga una fuerza de ataque de N dados»: la cifra del arma es el TOTAL, no se suma a la carta del héroe. El arma
-  // inicial del héroe ya está contada en la cifra de su carta (Brynn 4 con su Espada Larga): con ella, o sin arma, manda la carta.
-  // Solo cuando la base viene de la carta (héroes de la app); una base deducida a partir del arma sigue el cálculo antiguo (base + arma).
-  let ataqueTotal = baseAtaque + ataqueArma;
-  if (baseDeCarta && ataqueArma > 0) ataqueTotal = armaInicial ? baseAtaque : ataqueArma;
-  if (penalizacionAtaque > 0 && ataqueTotal >= 2) {
-    ataqueTotal = Math.max(1, ataqueTotal - penalizacionAtaque);
-  }
+  // Con la base de la carta (héroes de la app) manda el arma; una base deducida a partir del arma sigue el cálculo antiguo (base + arma).
+  const ataqueTotal = conLastreYAjuste(catalogo, figura, esBaseDeCarta(figura) ? dadosDelArma(catalogo, figura, figura.arma) : baseAtaque + ataqueArma);
   const defensaTotal = baseDefensa + defensaArmaduras;
 
   return {
@@ -350,11 +339,7 @@ export function dadosAlLanzar(catalogo, figura) {
   if (figura?.bando !== 'heroe' && figura?.bando !== 'aliado') return null;
   const cifra = valorAtaqueEntrada(buscarEnCatalogo(catalogo, figura.arma));
   if (!(cifra > 0)) return null;
-  let lastre = 0;
-  for (const eqId of itemsEquipados(figura)) {
-    if (eqId !== figura.arma) lastre += penalizacionAtaqueEntrada(buscarEnCatalogo(catalogo, eqId));
-  }
-  return cifra >= 2 && lastre > 0 ? Math.max(1, cifra - lastre) : cifra;
+  return conLastreYAjuste(catalogo, figura, cifra);
 }
 
 export function requisarEquipo(ctx, figura, dados = {}) {
@@ -427,7 +412,79 @@ export function ponerArtefactosAlDia(estado) {
   return corregidos;
 }
 
-export function recalcularDados(ctx, figura) {
+/**
+ * R14: los puntos de Cuerpo y Mente de lo puesto (`bonus_equipo` = lo que ya está sumado en los máximos). Quitarse algo baja el máximo
+ * y recorta lo actual, sin dejar nunca a 0 por eso; ponérselo sube el máximo y no cura. Con el equipo requisado no se toca: vuelve igual.
+ */
+function recalcularPuntos(catalogo, figura) {
+  if (!figura.bonus_equipo || figura.requisado) return false;
+  const suma = { pc: 0, pm: 0 };
+  for (const { ref, entrada } of puestasDe(catalogo, figura)) {
+    const p = puntosQueDa(entrada, ref);
+    suma.pc += p.pc; suma.pm += p.pm;
+  }
+  let cambia = false;
+  for (const k of ['pc', 'pm']) {
+    const delta = suma[k] - figura.bonus_equipo[k];
+    if (delta === 0 || !Number.isInteger(figura[`${k}_max`])) continue;
+    figura[`${k}_max`] = Math.max(0, figura[`${k}_max`] + delta);
+    if (figura[k] > figura[`${k}_max`]) figura[k] = Math.max(k === 'pc' ? 1 : 0, figura[`${k}_max`]);
+    cambia = true;
+  }
+  figura.bonus_equipo = suma;
+  return cambia;
+}
+
+/**
+ * Partidas de antes de R14: deja un objeto por hueco (el de más dados; a igualdad, el primero), se pone lo que daba Cuerpo o Mente desde
+ * la mochila si cabe, y marca la figura con `bonus_equipo`. La segunda vez no cambia nada. Devuelve [{ figura, guardados, puestos }].
+ */
+export function ponerHuecosAlDia(estado) {
+  const catalogo = estado?.datos?.catalogo ?? {};
+  const hechos = [];
+  for (const figura of estado?.figuras ?? []) {
+    if (figura?.bando !== 'heroe' || !esBaseDeCarta(figura) || figura.bonus_equipo) continue;
+    // Con el equipo requisado lo que hay que ordenar es lo guardado: al devolvérselo tiene que volver ya bien.
+    const lleva = figura.requisado
+      ? { ...figura, requisado: undefined, arma: figura.requisado.arma ?? null, equipo: figura.requisado.equipo ?? [], ataque_por_modalidad: figura.requisado.ataque_por_modalidad }
+      : figura;
+    const armaAntes = lleva.arma ?? null;
+    const antes = { pc: 0, pm: 0 };
+    anotarPuesto(catalogo, lleva);
+    for (const it of lleva.equipo) {
+      const entrada = buscarEnCatalogo(catalogo, refDePieza(it));
+      if (entrada?.subtipo !== 'artefacto' && it?.equipado !== true) continue;
+      const p = puntosQueDa(entrada, refDePieza(it));
+      antes.pc += p.pc; antes.pm += p.pm;
+    }
+    const { equipo, guardados, puestos } = ponerEquipoAlDia(lleva.equipo, buscarDe(catalogo), {
+      dados: (entrada, ref) => (esHuecoDeArma(huecoDe(entrada, ref)) ? dadosDelArma(catalogo, lleva, ref) : valorDefensaEntrada(entrada)),
+      admite: (_entrada, ref) => puedeUsar(estado, figura, ref).ok,
+    });
+    lleva.equipo = equipo;
+    if (!(armaAntes && huecoEn(catalogo, armaAntes) === null)) ajustarMano(catalogo, lleva);
+    const suma = { pc: 0, pm: 0 };
+    for (const { ref, entrada } of puestasDe(catalogo, lleva)) { const p = puntosQueDa(entrada, ref); suma.pc += p.pc; suma.pm += p.pm; }
+    for (const k of ['pc', 'pm']) {
+      const max = `${k}_max`;
+      if (!Number.isInteger(figura[max])) continue;
+      const yaContaba = Math.min(antes[k], Math.max(0, figura[max] - (figura.base[max] ?? figura[max])));
+      figura[max] = Math.max(0, figura[max] - yaContaba + suma[k]);
+      if (figura[k] > figura[max]) figura[k] = Math.max(k === 'pc' ? 1 : 0, figura[max]);
+    }
+    figura.bonus_equipo = suma;
+    if (figura.requisado) {
+      figura.requisado.equipo = lleva.equipo;
+      figura.requisado.arma = lleva.arma;
+    } else if (guardados.length > 0 || puestos.length > 0 || lleva.arma !== armaAntes) {
+      Object.assign(figura, dadosDeEquipo(catalogo, figura));
+    }
+    hechos.push({ figura: figura.id, guardados, puestos });
+  }
+  return hechos;
+}
+
+export function recalcularDados(ctx, figura, desplazados = []) {
   if (!figura) return null;
   const catalogo = ctx.estado?.datos?.catalogo ?? {};
 
@@ -446,23 +503,10 @@ export function recalcularDados(ctx, figura) {
   if ('equipado' in figura) {
     delete figura.equipado;
   }
+  const cambianPuntos = recalcularPuntos(catalogo, figura);
 
   const listaEquipados = itemsEquipados(figura);
-  const cambio = (
-    ataqueAntes !== figura.ataque_dados
-    || defensaAntes !== figura.defensa_dados
-  );
-
-  if (cambio) {
-    ctx.emitir({
-      tipo: 'equipo_cambiado',
-      figura: figura.id,
-      equipado: [...listaEquipados],
-      arma: figura.arma ?? null,
-      ataque_dados: figura.ataque_dados,
-      defensa_dados: figura.defensa_dados,
-    });
-  }
+  if (ataqueAntes !== figura.ataque_dados || defensaAntes !== figura.defensa_dados || cambianPuntos) emitirEquipo(ctx, figura, desplazados);
 
   return {
     ataque_dados: figura.ataque_dados,

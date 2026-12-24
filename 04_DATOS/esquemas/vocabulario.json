@@ -660,7 +660,7 @@
             ]
         },
         "equipar": {
-            "descripcion": "Equipa o desequipa un objeto que ya se posee; recalcula dados de ataque y defensa.",
+            "descripcion": "Se pone o se guarda un objeto que ya se posee (R14: uno por hueco, dos anillos; lo que ocupaba su hueco o choca pasa a la mochila); recalcula dados, Cuerpo y Mente. `hueco`: qué anillo se cambia.",
             "actores": [
                 "heroe",
                 "aliado",
@@ -668,7 +668,8 @@
             ],
             "campos": {
                 "objeto!": "id_catalogo",
-                "equipado": "bool"
+                "equipado": "bool",
+                "hueco": "anillo1|anillo2"
             },
             "emite": [
                 "equipo_cambiado"
@@ -1063,10 +1064,11 @@
             ]
         },
         "equipar": {
-            "descripcion": "Equipa o desequipa un objeto del inventario del personaje y recalcula sus características.",
+            "descripcion": "Se pone o se guarda un objeto del inventario del personaje (R14: uno por hueco, dos anillos; lo que ocupaba su hueco o choca pasa a la mochila) y recalcula sus características. `hueco`: qué anillo se cambia.",
             "campos": {
                 "objeto!": "id_catalogo",
-                "equipado": "bool"
+                "equipado": "bool",
+                "hueco": "anillo1|anillo2"
             },
             "emite": [
                 "equipo_cambiado"
@@ -1205,6 +1207,12 @@
                             },
                             "equipado": {
                                 "type": "boolean"
+                            },
+                            "hueco": {
+                                "enum": [
+                                    "anillo1",
+                                    "anillo2"
+                                ]
                             },
                             "cantidad": {
                                 "type": "integer",
@@ -2028,13 +2036,14 @@
             }
         },
         "equipo_cambiado": {
-            "descripcion": "Cambia el equipo o las cifras derivadas de una figura o personaje.",
+            "descripcion": "Cambia el equipo o las cifras derivadas de una figura o personaje. `desplazados`: lo que ha pasado a la mochila al ponerse otra cosa.",
             "campos": {
                 "figura": "id_local",
                 "equipado": "[id_catalogo]",
                 "arma": "id_catalogo?",
                 "ataque_dados": "natural",
-                "defensa_dados": "natural"
+                "defensa_dados": "natural",
+                "desplazados": "[id_catalogo]"
             }
         },
         "carta_robada": {

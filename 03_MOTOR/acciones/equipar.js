@@ -3,7 +3,7 @@ import {
   obtenerFiguraActor,
 } from '../nucleo/comprobaciones.js';
 import { comprobarTurnoDeFigura } from '../nucleo/turno.js';
-import { asegurarBase, buscarEnCatalogo, esEntradaDeArma, itemsEquipados, puedeEquipar, recalcularDados } from '../nucleo/equipo.js';
+import { anunciarEquipo, asegurarBase, buscarEnCatalogo, itemsEquipados, ponerse, puedeEquipar, quitarse } from '../nucleo/equipo.js';
 
 export const tipo = 'equipar';
 export const tanda = 'A3d';
@@ -32,8 +32,6 @@ export function aplicar(ctx, accion) {
     ctx.rechazar('objeto_no_poseido');
   }
 
-  const itemEnEquipo = equipoLista[indiceItem];
-
   const catalogo = ctx.estado?.datos?.catalogo ?? {};
   const teniaBaseDeclarada = figura.base && typeof figura.base === 'object';
   asegurarBase(catalogo, figura);
@@ -41,28 +39,8 @@ export function aplicar(ctx, accion) {
   const desequipar = accion.equipado === false;
 
   if (desequipar) {
-    if (figura.arma === objetoId) {
-      figura.arma = null;
-    }
-    if (typeof itemEnEquipo === 'object' && itemEnEquipo !== null) {
-      itemEnEquipo.equipado = false;
-    } else {
-      equipoLista[indiceItem] = { ref: objetoId, equipado: false };
-    }
-    if ('equipado' in figura) {
-      delete figura.equipado;
-    }
-    recalcularDados(ctx, figura);
-    if (!ctx.eventos.some((e) => e.tipo === 'equipo_cambiado')) {
-      ctx.emitir({
-        tipo: 'equipo_cambiado',
-        figura: figura.id,
-        equipado: itemsEquipados(figura),
-        arma: figura.arma ?? null,
-        ataque_dados: figura.ataque_dados,
-        defensa_dados: figura.defensa_dados,
-      });
-    }
+    quitarse(catalogo, figura, objetoId);
+    anunciarEquipo(ctx, figura);
     return;
   }
 
@@ -73,45 +51,8 @@ export function aplicar(ctx, accion) {
     ctx.rechazar(motivo);
   }
 
-  const entrada = buscarEnCatalogo(catalogo, objetoId);
-  const esArma = esEntradaDeArma(entrada);
-
-  if (esArma) {
-    if (figura.arma && figura.arma !== objetoId) {
-      const armaVieja = equipoLista.find((it) => (
-        (typeof it === 'string' ? it : (it?.ref ?? it?.id)) === figura.arma
-      ));
-      if (armaVieja && typeof armaVieja === 'object') {
-        armaVieja.equipado = false;
-      } else if (armaVieja) {
-        const idxVieja = equipoLista.indexOf(armaVieja);
-        if (idxVieja >= 0) equipoLista[idxVieja] = { ref: figura.arma, equipado: false };
-      }
-    }
-    figura.arma = objetoId;
-  }
-
-  if (typeof itemEnEquipo === 'object' && itemEnEquipo !== null) {
-    itemEnEquipo.equipado = true;
-  } else {
-    equipoLista[indiceItem] = { ref: objetoId, equipado: true };
-  }
-  if ('equipado' in figura) {
-    delete figura.equipado;
-  }
-
-  recalcularDados(ctx, figura);
-
-  if (!ctx.eventos.some((e) => e.tipo === 'equipo_cambiado')) {
-    ctx.emitir({
-      tipo: 'equipo_cambiado',
-      figura: figura.id,
-      equipado: itemsEquipados(figura),
-      arma: figura.arma ?? null,
-      ataque_dados: figura.ataque_dados,
-      defensa_dados: figura.defensa_dados,
-    });
-  }
+  // R14: lo que ocupaba su hueco, o choca por carta, pasa a la mochila y el evento lo dice.
+  anunciarEquipo(ctx, figura, ponerse(catalogo, figura, objetoId, accion.hueco));
 }
 
 export function plantillas(estado, actor) {

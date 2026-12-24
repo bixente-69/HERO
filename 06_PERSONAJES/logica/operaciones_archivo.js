@@ -1,5 +1,6 @@
 import { fechaDe, sinUndefined } from './comun.js';
 import { exportar as exportarArchivo, importar as importarArchivo } from './archivo.js';
+import { ponerHuecosAlDia } from './al_dia.js';
 import { sugerirRecompensa } from './recompensa.js';
 
 const sugerir_recompensa = (personaje, op, _catalogo, opts = {}) => {
@@ -48,7 +49,7 @@ const exportar = (personaje, _op, _catalogo, opts = {}) => {
   };
 };
 
-const importar = (_personaje, op, _catalogo, opts = {}) => {
+const importar = (_personaje, op, catalogo, opts = {}) => {
   const resultado = importarArchivo(op.archivo, {
     versionActual: opts.versionActual,
     migraciones: opts.migraciones,
@@ -61,7 +62,7 @@ const importar = (_personaje, op, _catalogo, opts = {}) => {
 
   return {
     final: true,
-    personaje: resultado.personaje,
+    personaje: ponerHuecosAlDia(resultado.personaje, catalogo).personaje,
     eventos: resultado.eventos,
   };
 };

@@ -19,7 +19,7 @@ import { alEmitirEvento } from './rotura_estados.js';
 import { esAliadoDeMision, ACCIONES_DEL_ALIADO_DE_MISION } from './turno.js';
 import { evaluarMomentos, evaluarMomentosDeFin } from './momentos.js';
 import { MOTIVO_BOTIN, accionBloqueadaPorBotin } from './botin.js';
-import { fotoEquipo, repartirInutilizables } from './reparto.js';
+import { fotoEquipo, fotoPuesto, ponerLoRecibido, repartirInutilizables } from './reparto.js';
 
 // Registro de resolutores para pendientes (tiradas, elecciones, etc.)
 const resolutores = new Map();
@@ -202,6 +202,7 @@ export function aplicar(estado, accion) {
     // 19/12/2026 (R10): quien lleva el oro de Ollar solo puede moverse, soltarlo o pasarlo.
     if (accionBloqueadaPorBotin(estadoTrabajo, figuraActor, accion.tipo)) ctx.rechazar(MOTIVO_BOTIN);
     const equipoAntes = fotoEquipo(estadoTrabajo);
+    const puestoAntes = fotoPuesto(estadoTrabajo);
     manejador.aplicar(ctx, accion);
     if (
       movimientoAntes !== 'terminado'
@@ -219,6 +220,8 @@ export function aplicar(estado, accion) {
     evaluarMomentos(ctx);
     // 16/12/2026: lo que un héroe acaba de conseguir y su clase no puede usar pasa al héroe más cercano que sí pueda.
     repartirInutilizables(ctx, equipoAntes, accion);
+    // 23/12/2026 (R14): lo que recibe se pone solo si su hueco está libre.
+    ponerLoRecibido(ctx, equipoAntes, puestoAntes, accion);
     comprobarFin(ctx);
     // 23/12/2026: si el golpe que entrega un artefacto acaba también la misión, el recuento final ya estaba hecho sin él.
     if (misionAntes === 'en_curso' && estadoTrabajo.fin && !estadoTrabajo.fin.cerrada) {

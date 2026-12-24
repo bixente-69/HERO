@@ -6,7 +6,7 @@ import { casillasDelSegmento, lineaDeVision } from '../geometria/vision.js';
 import { tratarDanoRecibido } from './muerte.js';
 import { danoAnulado } from './inmunidad.js';
 import { defensaConBotin } from './botin.js';
-import { dadosAlLanzar, devolverEquipo, empunarArma, puedeEquipar, valorAtaqueEntrada } from './equipo.js';
+import { conLastreYAjuste, dadosAlLanzar, devolverEquipo, puedeUsar, valorAtaqueEntrada } from './equipo.js';
 import {
   estaInactiva,
   minimoDeModificadores,
@@ -67,9 +67,11 @@ export function encontrarPiezaEquipo(figura, id) {
   return null;
 }
 
+/** Arma con la que se quiere atacar, ya comprobada. No la pasa a la mano: eso lo hace `atacar` cuando sabe que llega y que no se lanza. */
 export function armaDeAtaque(ctx, figura, accion) {
   // 13/12/2026: «desarmado» (ficha de la hoja de atacar) = sin arma.
-  const solicitada = accion?.arma === 'desarmado' ? null : accion?.arma;
+  if (accion?.arma === 'desarmado') return null;
+  const solicitada = accion?.arma;
   if (solicitada != null && figura?.requisado) ctx.rechazar('equipo_requisado');
   if (solicitada != null && solicitada !== figura?.arma) {
     const pieza = encontrarPiezaEquipo(figura, solicitada);
@@ -77,25 +79,11 @@ export function armaDeAtaque(ctx, figura, accion) {
       ctx.rechazar('objeto_no_poseido');
     }
 
-    const entrada = ctx.catalogo(solicitada)
-      ?? ctx.catalogo('equipo', solicitada)
-      ?? ctx.catalogo('tesoro', solicitada)
-      ?? ctx.catalogo('artefactos', solicitada)
-      ?? ctx.catalogo('efectos_motor', solicitada);
-    const perfil = perfilArma(entrada);
-
     const estaEquipado = (typeof pieza === 'object' && pieza.equipado === true)
       || (Array.isArray(figura?.equipado) && figura.equipado.includes(solicitada));
 
-    const esArrojadiza = perfil.arrojadiza === true;
-
-    // Campo misión 2 (29/11/2026): un arma que se lleva encima pero no está empuñada (la espada que Galaden lleva a la espalda, la que le
-    // acaban de dar al Bárbaro) se empuña al atacar con ella, si la clase puede usarla; antes se rechazaba y el arma «no servía».
-    // R13 (23/12/2026): también si consta equipada junto a la que está en la mano; si no, se tiraban los dados de la otra.
-    if (ctx.estado && puedeEquipar(ctx.estado, figura, solicitada).ok) {
-      empunarArma(ctx, figura, solicitada);
-      return solicitada;
-    }
+    // Campo misión 2 (29/11/2026): vale cualquier arma que lleve encima y su clase pueda usar, puesta o en la mochila.
+    if (ctx.estado && puedeUsar(ctx.estado, figura, solicitada).ok) return solicitada;
     if (estaEquipado) return solicitada;
 
     ctx.rechazar('no_puede_equipar');
@@ -214,9 +202,10 @@ export function dadosAtaquePorModalidad(ctx, figura, modalidad) {
   if (valorAtaqueEntrada(entradaArma) > 0 && figura?.base && Number.isInteger(figura.base.pc_max)) {
     return dadosEfectivos(ctx, figura, 'ataque');
   }
-  const base = figura?.ataque_por_modalidad?.[modalidad];
-  if (typeof base !== 'number') return dadosEfectivos(ctx, figura, 'ataque');
-  return dadosEfectivos(ctx, { ...figura, ataque_dados: base }, 'ataque');
+  const deCarta = figura?.ataque_por_modalidad?.[modalidad];
+  if (typeof deCarta !== 'number') return dadosEfectivos(ctx, figura, 'ataque');
+  // R14 (23/12/2026): el escudo pesado lastra también estas cifras (su carta no distingue), igual que enseña la ficha.
+  return dadosEfectivos(ctx, { ...figura, ataque_dados: conLastreYAjuste(ctx?.estado?.datos?.catalogo ?? {}, figura, deCarta) }, 'ataque');
 }
 
 function parejasOrtogonales(a, b) {

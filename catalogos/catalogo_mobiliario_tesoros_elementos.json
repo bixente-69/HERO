@@ -13,6 +13,7 @@
     "colocable_en_mapa"
    ],
    "tipos": {
+    "hueco": "str",
     "ambito_venta": "str",
     "campanas": "list",
     "campanas[]": "str",
@@ -73,6 +74,23 @@
     "temas[]": "str"
    },
    "enums": {
+    "hueco": [
+     "cabeza",
+     "cuello",
+     "hombros",
+     "capa",
+     "cuerpo",
+     "brazos",
+     "guantes",
+     "cintura",
+     "piernas",
+     "pies",
+     "anillo",
+     "cerca",
+     "escudo",
+     "lejos",
+     "ninguno"
+    ],
     "ambito_venta": ["tipo", "campana"],
     "categoria": [
      "mobiliario",
@@ -265,6 +283,27 @@
    }
   ],
   "ayuda_jugador": {
+   "hueco": {
+    "etiqueta": "Dónde se lleva puesto",
+    "ayuda": "Sitio del cuerpo donde se lleva este objeto. En cada sitio cabe uno (y dos anillos). Si lo dejas vacío, la app lo deduce por el tipo de objeto.",
+    "opciones": {
+     "cabeza": "Cabeza (casco, corona)",
+     "cuello": "Cuello (amuleto, talismán)",
+     "hombros": "Hombros",
+     "capa": "Capa",
+     "cuerpo": "Cuerpo (armadura, túnica)",
+     "brazos": "Brazos (brazales)",
+     "guantes": "Guantes",
+     "cintura": "Cintura (cinturón)",
+     "piernas": "Piernas (grebas)",
+     "pies": "Pies (botas)",
+     "anillo": "Anillo (caben dos)",
+     "cerca": "Arma de cerca",
+     "escudo": "Escudo",
+     "lejos": "Arma de distancia",
+     "ninguno": "No se lleva puesto"
+    }
+   },
    "ambito_venta": {
     "etiqueta": "Dónde se vende",
     "ayuda": "«Artículo tipo» se vende en las tiendas del pueblo de todas las campañas. «De campaña» solo se vende en el pueblo de las campañas que se indican debajo.",
@@ -1864,7 +1903,7 @@
    ],
    "miniatura_receta": {
     "herramienta": "crear_miniatura.py",
-    "imagen": "imagenes/equipo/arte_azote_orcos.png",
+    "imagen": "imagenes/equipo/arte_azote_orcos_ajustada.png",
     "estilo": "elemento",
     "w": 1,
     "h": 1,
@@ -7552,6 +7591,7 @@
   },
   {
    "id": "dagger_volkstein",
+   "hueco": "cerca",
    "nombre": "Dagger of Volkstein",
    "categoria": "tesoro",
    "subtipo": "artefacto",
@@ -8176,6 +8216,7 @@
   },
   {
    "id": "hacha_llameante",
+   "hueco": "cerca",
    "nombre": "Hacha Llameante",
    "categoria": "tesoro",
    "subtipo": "artefacto",
@@ -8302,6 +8343,7 @@
   },
   {
    "id": "filo_plateado",
+   "hueco": "cerca",
    "nombre": "Filo Plateado",
    "categoria": "tesoro",
    "subtipo": "artefacto",

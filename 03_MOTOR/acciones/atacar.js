@@ -8,7 +8,7 @@ import { clonar, entradaCatalogo, figuraPorId } from '../nucleo/estado.js';
 import { AccionNoImplementada } from '../nucleo/errores.js';
 import { comprobarTurnoDeFigura, consumirAccion } from '../nucleo/turno.js';
 import { botinImpideActuar } from '../nucleo/botin.js';
-import { empunarArma, esEntradaDeArma, puedeEquipar, recalcularDados } from '../nucleo/equipo.js';
+import { ajustarMano, conArmaEnMano, empunarArma, esEntradaDeArma, itemsEquipados, obligaAQuitar, puedeUsar, recalcularDados } from '../nucleo/equipo.js';
 import { casillasDelSegmento } from '../geometria/vision.js';
 import {
   armaDeAtaque,
@@ -148,7 +148,7 @@ export function aplicar(ctx, accion) {
       ?? ctx.catalogo('tesoro', arma)
       ?? ctx.catalogo('artefactos', arma)
       ?? ctx.catalogo('efectos_motor', arma));
-  if (arma != null && esHeroeOAliado(atacante) && !puedeEquipar(ctx.estado, atacante, arma).ok) {
+  if (arma != null && esHeroeOAliado(atacante) && !puedeUsar(ctx.estado, atacante, arma).ok) {
     ctx.rechazar(entradaArma?.origen != null ? 'arma_no_permitida' : 'no_puede_equipar');
   }
   if (origen === 'ataque_rapido') {
@@ -161,12 +161,13 @@ export function aplicar(ctx, accion) {
     entradaArma,
     accion.modalidad
   );
-  // Campo misión 2 (29/11/2026): si no se pide un arma concreta y la empuñada no llega (el arco de Galaden contra un monstruo
-  // adyacente), se usa otra arma que lleve encima y sí llegue (su espada corta), como haría el jugador en la mesa.
-  if (!alcance.ok && accion.arma == null && esHeroeOAliado(atacante) && origen !== 'ataque_rapido') {
+  // Campo misión 2 (29/11/2026): si no se pide un arma concreta y la de la mano no llega (el arco de Galaden contra un monstruo
+  // adyacente), se usa otra que sí llegue. R14: primero la otra que lleve puesta; si no, la de más dados de la mochila. Tampoco se lanza
+  // sola la de la mano (se perdería) si lleva puesta otra que llega sin perderla.
+  if (accion.arma == null && esHeroeOAliado(atacante) && origen !== 'ataque_rapido'
+    && (!alcance.ok || (accion.modalidad == null && sePierdeAlAtacar(ctx.estado, arma, alcance)))) {
     const otra = otraArmaQueLlega(ctx.estado, atacante, objetivo, arma, accion.modalidad);
-    if (otra) {
-      empunarArma(ctx, atacante, otra.ref);
+    if (otra && (!alcance.ok || (otra.puesta && !otra.sePierde))) {
       arma = otra.ref;
       entradaArma = otra.entrada;
       alcance = otra.alcance;
@@ -177,35 +178,27 @@ export function aplicar(ctx, accion) {
 
   // Armas arrojadizas (A3c-6)
   // R13 (23/12/2026): los dados se cuentan con el arma aún en la mano; antes se soltaba primero y se tiraban los del héroe.
+  // R14: lanzar un arma de la mochila no cambia lo que lleva puesto.
+  const catalogo = ctx.estado.datos?.catalogo ?? {};
   let conElArma = atacante;
-  if (alcance.modalidad === 'distancia' && arma != null) {
-    const entradaEfectos = ctx.catalogo('efectos_motor', arma);
-    const sePierde = entradaArma?.se_pierde_al_usar === true
-      || entradaEfectos?.se_pierde_al_usar === true
-      || entradaArma?.arrojadiza === true
-      || entradaArma?.alcance === 'arrojadiza'
-      || entradaEfectos?.arrojadiza === true
-      || entradaEfectos?.alcance === 'arrojadiza';
-    if (sePierde) {
-      conElArma = { ...atacante, arma, equipo: clonar(atacante.equipo ?? []) };
-      if (atacante.arma === arma) {
-        atacante.arma = null;
+  if (arma != null && sePierdeAlAtacar(ctx.estado, arma, alcance)) {
+    conElArma = { ...conArmaEnMano(catalogo, atacante, arma), equipo: clonar(atacante.equipo ?? []) };
+    if (Array.isArray(atacante.equipo)) {
+      const esEsa = (item) => (typeof item === 'string' ? item : item?.ref ?? item?.id) === arma;
+      let idx = atacante.equipo.findIndex((item) => esEsa(item) && item?.equipado !== true);
+      if (idx < 0) idx = atacante.equipo.findIndex(esEsa);
+      if (idx >= 0) {
+        const pieza = atacante.equipo[idx];
+        if (typeof pieza === 'object' && pieza?.cantidad > 1) pieza.cantidad -= 1;
+        else atacante.equipo.splice(idx, 1);
       }
-      if (Array.isArray(atacante.equipo)) {
-        const idx = atacante.equipo.findIndex((item) => (
-          (typeof item === 'string' ? item : item?.ref ?? item?.id) === arma
-        ));
-        if (idx >= 0) {
-          const pieza = atacante.equipo[idx];
-          if (typeof pieza === 'object' && pieza?.cantidad > 1) {
-            pieza.cantidad -= 1;
-          } else {
-            atacante.equipo.splice(idx, 1);
-          }
-        }
-      }
-      recalcularDados(ctx, atacante);
     }
+    if (atacante.arma === arma) ajustarMano(catalogo, atacante); // si le queda otra igual puesta, sigue en la mano
+    recalcularDados(ctx, atacante);
+  } else if (arma != null && arma !== atacante.arma) {
+    empunarArma(ctx, atacante, arma);
+  } else if (arma == null && atacante.arma && esHeroeOAliado(atacante) && Number.isInteger(atacante.base?.pc_max)) {
+    conElArma = conArmaEnMano(catalogo, atacante, null); // sin arma se tiran los de su carta, no los de la que tiene en la mano
   }
 
   const dadosAtaqueBase = origen === 'ataque_rapido' && typeof adicionalActivo?.dados === 'number'
@@ -267,20 +260,41 @@ function armasLlevadas(estado, figura, salvo) {
     if (!ref || ref === salvo || refs.includes(ref)) continue;
     const entrada = entradaCatalogo(estado, ref);
     if (!(esEntradaDeArma(entrada) || entrada?.de_serie === true)) continue;
-    if (!puedeEquipar(estado, figura, ref).ok) continue;
+    if (!puedeUsar(estado, figura, ref).ok) continue;
     refs.push(ref);
   }
   return refs.sort();
 }
 
-/** Primera arma llevada (orden por id) con la que el objetivo queda a su alcance; null si ninguna. */
+/** ¿Este ataque gasta el arma? (arrojadizas a distancia y las de un solo uso) */
+function sePierdeAlAtacar(estado, ref, alcance) {
+  if (ref == null || !alcance?.ok || alcance.modalidad !== 'distancia') return false;
+  return [entradaCatalogo(estado, ref), estado?.datos?.catalogo?.efectos_motor?.[ref]]
+    .some((e) => e?.se_pierde_al_usar === true || e?.arrojadiza === true || e?.alcance === 'arrojadiza');
+}
+
+/**
+ * Otra arma con la que el objetivo queda a su alcance, o null. R14: antes las puestas (mejor una que no se pierda) y luego las de la
+ * mochila, por dados; de la mochila no se saca sola una que obligue a guardar el escudo.
+ */
 function otraArmaQueLlega(estado, figura, objetivo, salvo, modalidad) {
+  const catalogo = estado?.datos?.catalogo ?? {};
+  const puestas = itemsEquipados(figura);
+  const validas = [];
   for (const ref of armasLlevadas(estado, figura, salvo)) {
     const entrada = entradaCatalogo(estado, ref);
     const alcance = evaluarAlcanceAtaque(estado, figura, objetivo, entrada, modalidad);
-    if (alcance.ok) return { ref, entrada, alcance };
+    const puesta = puestas.includes(ref);
+    if (!alcance.ok || (!puesta && obligaAQuitar(catalogo, figura, ref))) continue;
+    validas.push({ ref, entrada, alcance, puesta, sePierde: sePierdeAlAtacar(estado, ref, alcance), dados: dadosCon(estado, figura, ref, alcance.modalidad) });
   }
-  return null;
+  return validas.sort((a, b) => (b.puesta - a.puesta) || (a.puesta ? a.sePierde - b.sePierde : 0) || (b.dados - a.dados)
+    || (a.sePierde - b.sePierde) || a.ref.localeCompare(b.ref))[0] ?? null;
+}
+
+/** Dados que tiraría la figura con esa arma en la mano (0 si no se pueden contar). */
+function dadosCon(estado, figura, ref, modalidad) {
+  try { return dadosAtaquePorModalidad(contextoConsulta(estado), conArmaEnMano(estado?.datos?.catalogo ?? {}, figura, ref), modalidad) ?? 0; } catch (_) { return 0; }
 }
 
 function cifraDeEstado(estado, figura, rol) {
@@ -303,7 +317,7 @@ function armaSinRechazo(estado, figura, accion) {
     ));
     const estaEquipado = enEquipado || (typeof pieza === 'object' && pieza?.equipado === true);
     // Campo misión 2: un arma llevada (no empuñada) que la clase puede usar se empuña al atacar (ver armaDeAtaque)
-    if (!estaEquipado && !(pieza && puedeEquipar(estado, figura, accion.arma).ok)) return undefined;
+    if (!estaEquipado && !(pieza && puedeUsar(estado, figura, accion.arma).ok)) return undefined;
     return accion.arma;
   }
   return accion?.arma ?? figura?.arma ?? null;
@@ -343,13 +357,8 @@ function analisisConArma(estado, atacante, arma, origen = 'normal') {
   const ctx = contextoConsulta(estado);
   // Campo misión 2: con un arma llevada pero no empuñada, los dados que se enseñan son los que tendría al empuñarla (atacar la empuña)
   let conArma = atacante;
-  const llevada = arma != null && arma !== atacante.arma && esHeroeOAliado(atacante)
-    && (atacante.equipo ?? []).some((it) => (typeof it === 'string' ? it : it?.ref ?? it?.id) === arma);
-  if (llevada && puedeEquipar(estado, atacante, arma).ok) {
-    try {
-      conArma = clonar(atacante);
-      empunarArma({ ...ctx, eventos: [] }, conArma, arma);
-    } catch (_) { conArma = atacante; }
+  if (esHeroeOAliado(atacante) && !atacante.requisado && (arma != null ? puedeUsar(estado, atacante, arma).ok : Number.isInteger(atacante.base?.pc_max))) {
+    try { conArma = conArmaEnMano(estado?.datos?.catalogo ?? {}, atacante, arma ?? null); } catch (_) { conArma = atacante; }
   }
   const dados = {};
   for (const modalidad of modalidades) {
@@ -360,7 +369,7 @@ function analisisConArma(estado, atacante, arma, origen = 'normal') {
   const objetivosLista = (estado.figuras ?? []).filter((f) => f && f.id !== atacante.id && f.vivo !== false && f.pos && sonEnemigos(atacante, f)).map((objetivo) => {
     let alcance = evaluarAlcanceAtaque(estado, atacante, objetivo, entrada);
     let motivo = alcance.motivo ?? null;
-    if (arma != null && esHeroeOAliado(atacante) && !puedeEquipar(estado, atacante, arma).ok) {
+    if (arma != null && esHeroeOAliado(atacante) && !puedeUsar(estado, atacante, arma).ok) {
       alcance = { ...alcance, ok: false }; motivo = 'arma_no_permitida';
     }
     if (alcance.ok && segundo != null && (arma !== segundo || !atacaDosVeces(estado, segundo, objetivo))) {
@@ -395,10 +404,11 @@ export function armasDelHeroe(estado, actor) {
   for (const [ref, entrada] of Object.entries(estado?.datos?.catalogo?.equipo ?? {})) {
     if (entrada?.de_serie === true && entrada?.equipo_inicial_de?.includes(heroe.ref)) refs.add(ref);
   }
+  const puestas = itemsEquipados(heroe);
   return [...refs].sort().map((ref) => {
     const analisis = analisisConArma(estado, heroe, ref);
-    const puede = puedeEquipar(estado, heroe, ref);
-    return { ref, activa: heroe.arma === ref, usable: puede.ok, motivo: puede.ok ? null : 'arma_no_permitida', modalidades: analisis.modalidades, dados: analisis.dados };
+    const puede = puedeUsar(estado, heroe, ref);
+    return { ref, activa: heroe.arma === ref, puesta: puestas.includes(ref), usable: puede.ok, motivo: puede.ok ? null : 'arma_no_permitida', modalidades: analisis.modalidades, dados: analisis.dados };
   });
 }
 export function objetivos(estado, accionOActor) {
@@ -503,7 +513,8 @@ function puedeRecibirPlantilla(estado, actor) {
 export function armaAlternativaConObjetivos(estado, actor) {
   const heroe = figuraPorId(estado, actor);
   if (!heroe || !esHeroeOAliado(heroe)) return null;
-  for (const a of armasDelHeroe(estado, actor)) {
+  const mejor = (a) => Math.max(0, ...Object.values(a.dados).filter(Number.isFinite));
+  for (const a of armasDelHeroe(estado, actor).sort((x, y) => (y.puesta - x.puesta) || (mejor(y) - mejor(x)))) {
     if (!a.usable || a.ref === heroe.arma) continue;
     if (objetivos(estado, { actor, arma: a.ref }).length > 0) return a.ref;
   }

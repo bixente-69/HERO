@@ -26,8 +26,9 @@
    "additionalProperties": false,
    "description": "base = carta del héroe sin equipo; actuales = base + equipo + ajustes (lo que se ve y se usa al empezar una misión)."
   },
-  "equipo": {"type": "array", "items": {"type": "object", "required": ["ref"], "properties": {"ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "equipado": {"type": "boolean"}, "cantidad": {"type": "integer", "minimum": 1}, "origen": {"enum": ["inicial", "tesoro", "compra", "recompensa", "otro"]}, "nota": {"type": "string"}}, "additionalProperties": false}},
+  "equipo": {"type": "array", "items": {"type": "object", "required": ["ref"], "properties": {"ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "equipado": {"type": "boolean"}, "hueco": {"enum": ["anillo1", "anillo2"]}, "cantidad": {"type": "integer", "minimum": 1}, "origen": {"enum": ["inicial", "tesoro", "compra", "recompensa", "otro"]}, "nota": {"type": "string"}}, "additionalProperties": false}},
   "hechizos": {"type": "array", "items": {"type": "object", "required": ["ref"], "properties": {"ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "usado": {"type": "boolean"}, "grupo": {"$ref": "comun.schema.json#/$defs/id_grupo"}}, "additionalProperties": false}},
+  "huecos_al_dia": {"type": "boolean", "description": "Su equipo ya sigue la regla R14 (un objeto por hueco). Se pone una sola vez, al pasar la hoja a la norma nueva."},
   "habilidades": {"type": "array", "items": {"$ref": "comun.schema.json#/$defs/id_habilidad"}},
   "oro": {"type": "integer", "minimum": 0},
   "misiones_hechas": {"type": "array", "items": {"type": "object", "required": ["mision"], "properties": {"mision": {"type": "string", "minLength": 1}, "resultado": {"enum": ["victoria", "derrota", "abandono"]}, "fecha": {"$ref": "comun.schema.json#/$defs/fecha"}, "oro_ganado": {"type": "integer", "minimum": 0}}, "additionalProperties": false}},

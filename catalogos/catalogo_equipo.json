@@ -14,6 +14,7 @@
         "expansion"
       ],
       "tipos": {
+        "hueco": "str",
         "ambito_venta": "str",
         "campanas": "list",
         "campanas[]": "str",
@@ -66,6 +67,23 @@
         "destinatarios[]": "str"
       },
       "enums": {
+        "hueco": [
+          "cabeza",
+          "cuello",
+          "hombros",
+          "capa",
+          "cuerpo",
+          "brazos",
+          "guantes",
+          "cintura",
+          "piernas",
+          "pies",
+          "anillo",
+          "cerca",
+          "escudo",
+          "lejos",
+          "ninguno"
+        ],
         "ambito_venta": ["tipo", "campana"],
         "categoria": [
           "arma",
@@ -201,6 +219,27 @@
       }
     ],
     "ayuda_jugador": {
+      "hueco": {
+        "etiqueta": "Dónde se lleva puesto",
+        "ayuda": "Sitio del cuerpo donde se lleva este objeto. En cada sitio cabe uno (y dos anillos). Si lo dejas vacío, la app lo deduce por el tipo de objeto.",
+        "opciones": {
+          "cabeza": "Cabeza (casco, corona)",
+          "cuello": "Cuello (amuleto, talismán)",
+          "hombros": "Hombros",
+          "capa": "Capa",
+          "cuerpo": "Cuerpo (armadura, túnica)",
+          "brazos": "Brazos (brazales)",
+          "guantes": "Guantes",
+          "cintura": "Cintura (cinturón)",
+          "piernas": "Piernas (grebas)",
+          "pies": "Pies (botas)",
+          "anillo": "Anillo (caben dos)",
+          "cerca": "Arma de cerca",
+          "escudo": "Escudo",
+          "lejos": "Arma de distancia",
+          "ninguno": "No se lleva puesto"
+        }
+      },
       "ambito_venta": {
         "etiqueta": "Dónde se vende",
         "ayuda": "«Artículo tipo» se vende en las tiendas del pueblo de todas las campañas. «De campaña» solo se vende en el pueblo de las campañas que se indican debajo.",
@@ -2176,6 +2215,7 @@
         "deshero"
       ],
       "id": "capa_ligera",
+      "hueco": "capa",
       "nombre": "Capa ligera",
       "cantidad_en_caja": null,
       "fuente": "DESHERO RULES.pdf (08/01/2026), sección 8: cartas de héroe, equipo inicial",
@@ -2215,6 +2255,7 @@
         "deshero"
       ],
       "id": "tunica",
+      "hueco": "cuerpo",
       "nombre": "Túnica",
       "cantidad_en_caja": null,
       "fuente": "DESHERO RULES.pdf (08/01/2026), sección 8: cartas de héroe, equipo inicial",
@@ -2340,6 +2381,7 @@
         "deshero"
       ],
       "id": "capa_sigilo",
+      "hueco": "capa",
       "nombre": "Capa de sigilo",
       "cantidad_en_caja": null,
       "fuente": "DESHERO RULES.pdf (08/01/2026), sección 8: cartas de héroe, equipo inicial",
@@ -4024,6 +4066,7 @@
     },
     {
       "id": "brazales_lobo",
+      "hueco": "brazos",
       "nombre": "Brazales de lobo",
       "categoria": "armadura",
       "origen": "fan:neef",
@@ -4063,6 +4106,7 @@
     },
     {
       "id": "cota_malla_elfica_magica",
+      "hueco": "cuerpo",
       "nombre": "Cota de Malla Élfica Mágica",
       "categoria": "armadura",
       "origen": "heroquest",

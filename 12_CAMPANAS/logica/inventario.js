@@ -79,45 +79,32 @@ export function inventarioDeHeroe(personaje, catalogo) {
   return [...filas.values()];
 }
 
-function objetoQueDesbloquea(personaje, ref, catalogo) {
-  const puestos = (Array.isArray(personaje?.equipo) ? personaje.equipo : [])
-    .filter((pieza) => pieza?.equipado === true && pieza?.ref !== ref);
-  for (const puesto of puestos) {
-    const prueba = {
-      ...personaje,
-      equipo: personaje.equipo.map((pieza) => pieza === puesto ? { ...pieza, equipado: false } : { ...pieza }),
-    };
-    if (motivoNoEquipable(prueba, ref, catalogo) === null) return puesto.ref;
-  }
-  return null;
+/** «la Espada Corta, el Escudo y la Daga» */
+function enLista(refs, catalogo) {
+  const partes = refs.map((ref) => nombreObjeto(ref, catalogo)).map((n) => `${articulo(n)} ${n}`);
+  return partes.length > 1 ? `${partes.slice(0, -1).join(', ')} y ${partes.at(-1)}` : partes[0] ?? '';
 }
 
-export function cambiarPuesto(personaje, ref, puesto, catalogo, { fecha } = {}) {
+/**
+ * Pone o guarda un objeto. R14 (23/12/2026): lo que ocupaba su hueco, o choca por carta, pasa a la mochila (`desplazados`); solo se
+ * rechaza lo que no se pone o su clase no puede usar. `hueco` ('anillo1' | 'anillo2') dice qué anillo se cambia.
+ * @returns {{ ok: true, personaje, cambios, desplazados: string[], texto } | { ok: false, texto }}
+ */
+export function cambiarPuesto(personaje, ref, puesto, catalogo, { fecha, hueco } = {}) {
   const equipo = Array.isArray(personaje?.equipo) ? personaje.equipo : [];
   if (!equipo.some((pieza) => pieza?.ref === ref)) {
     return { ok: false, texto: 'No tiene ese objeto.' };
   }
 
   const nombre = nombreObjeto(ref, catalogo);
-  if (puesto === true) {
-    const motivo = motivoNoEquipable(personaje, ref, catalogo);
-    if (motivo !== null) {
-      const choque = objetoQueDesbloquea(personaje, ref, catalogo);
-      if (choque) {
-        const otro = nombreObjeto(choque, catalogo);
-        return {
-          ok: false,
-          texto: `No puede llevar a la vez ${articulo(nombre)} ${nombre} y ${articulo(otro)} ${otro}: quítale antes ${articulo(otro)} ${otro}.`,
-        };
-      }
-      return { ok: false, texto: `${nombreHeroe(personaje)} no puede usar ${nombre}.` };
-    }
+  if (puesto === true && motivoNoEquipable(personaje, ref, catalogo) !== null) {
+    return { ok: false, texto: `${nombreHeroe(personaje)} no puede usar ${nombre}.` };
   }
 
   const antes = cifras(personaje, catalogo);
   const resultado = aplicarOp(
     personaje,
-    { tipo: 'equipar', objeto: ref, equipado: puesto === true },
+    { tipo: 'equipar', objeto: ref, equipado: puesto === true, ...(hueco ? { hueco } : {}) },
     catalogo,
     { fecha },
   );
@@ -139,12 +126,15 @@ export function cambiarPuesto(personaje, ref, puesto, catalogo, { fecha } = {}) 
     }];
   });
 
+  const desplazados = resultado.desplazados ?? [];
+  const guarda = desplazados.length > 0 ? ` A la mochila: ${enLista(desplazados, catalogo)}.` : '';
   return {
     ok: true,
     personaje: resultado.personaje,
     cambios,
+    desplazados,
     texto: puesto === true
-      ? `Se pone ${articulo(nombre)} ${nombre}.`
+      ? `Se pone ${articulo(nombre)} ${nombre}.${guarda}`
       : `Guarda ${articulo(nombre)} ${nombre} en la mochila.`,
   };
 }

@@ -638,6 +638,24 @@
   gap: 10px;
 }
 
+[data-campanas="raiz"] .equipo-item-detalles .avatar-miniatura {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 8px;
+}
+
+@media (max-width: 520px) {
+  [data-campanas="raiz"] .lista-equipo li { flex-wrap: wrap; }
+  [data-campanas="raiz"] .equipo-item-detalles { flex: 1 1 100%; }
+}
+
+[data-campanas="raiz"] .equipo-item-carta {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
 [data-campanas="raiz"] .badge-equipado {
   background-color: #dbeafe;
   color: #1e40af;

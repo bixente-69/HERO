@@ -7,7 +7,8 @@
  */
 
 import { TX, humanizarTexto } from './textos.js';
-import { dibujarCarta, dibujarResumenHeroe } from '../../06_PERSONAJES/index.js';
+import { buscarEntrada, dibujarCarta, dibujarResumenHeroe, ponerHuecosAlDia } from '../../06_PERSONAJES/index.js';
+import { nombreObjeto } from '../logica/nombre_objeto.js';
 import { datosDeCarta, urlImagenCatalogo } from './datos_carta.js';
 import { urlsKit } from '../../05_NUCLEO/src/urls_kit.js';
 
@@ -117,7 +118,8 @@ export function dibujarHeroe(raiz, contexto = {}) {
 
     if (desmontado) return;
 
-    const pj = personajesDocs.find((p) => p && p.id === personajeId);
+    const catalogo = contexto?.controlador?.catalogoEquipo?.() ?? contexto?.catalogo ?? {};
+    const pj = ponerHuecosAlDia(personajesDocs.find((p) => p && p.id === personajeId), catalogo).personaje;
     if (!pj) {
       const errorNodo = doc.createElement('div');
       errorNodo.setAttribute('data-zona', 'error');
@@ -172,7 +174,6 @@ export function dibujarHeroe(raiz, contexto = {}) {
     cartaSec.setAttribute('data-zona', 'carta-grande');
     cartaSec.className = 'carta-contenedor-centrado';
 
-    const catalogo = contexto?.controlador?.catalogoEquipo?.() ?? contexto?.catalogo ?? {};
     const datosCarta = datosDeCarta(pj, catalogo);
 
     let ladoActual = 'anverso';
@@ -237,19 +238,22 @@ export function dibujarHeroe(raiz, contexto = {}) {
         const detFila = doc.createElement('div');
         detFila.className = 'equipo-item-detalles';
 
-        const miniaturaRef = eq.miniatura || eq.ref;
-        const urlImg = resolverUrlMiniatura(miniaturaRef, contexto);
+        const entrada = buscarEntrada(catalogo, eq.ref);
+        const nombre = eq.nombre || nombreObjeto(eq.ref, catalogo);
+        const urlImg = eq.miniatura || !entrada
+          ? resolverUrlMiniatura(eq.miniatura || eq.ref, contexto)
+          : urlImagenCatalogo(entrada.miniatura_estado === 'pendiente' ? null : entrada.miniatura);
 
         const respaldo = doc.createElement('div');
         respaldo.setAttribute('data-miniatura', 'respaldo');
         respaldo.className = 'avatar-miniatura carta-respaldo-miniatura';
-        respaldo.textContent = humanizarTexto(eq.ref || 'Item').slice(0, 2);
+        respaldo.textContent = nombre.slice(0, 2);
 
         if (urlImg) {
           respaldo.hidden = true;
           const img = doc.createElement('img');
           img.setAttribute('src', urlImg);
-          img.setAttribute('alt', `Miniatura de ${humanizarTexto(eq.ref || '')}`);
+          img.setAttribute('alt', '');
           img.setAttribute('data-miniatura', 'imagen');
           img.className = 'avatar-miniatura';
           img.addEventListener('error', () => {
@@ -261,9 +265,18 @@ export function dibujarHeroe(raiz, contexto = {}) {
           detFila.append(respaldo);
         }
 
-        const nombreEq = doc.createElement('span');
-        nombreEq.textContent = humanizarTexto(eq.nombre || eq.ref || 'Objeto');
-        detFila.append(nombreEq);
+        const textos = doc.createElement('div');
+        const nombreEq = doc.createElement('strong');
+        nombreEq.textContent = `${nombre}${eq.cantidad > 1 ? ` ×${eq.cantidad}` : ''}`;
+        textos.append(nombreEq);
+        const textoCarta = entrada?.texto_carta || entrada?.efecto || entrada?.descripcion;
+        if (textoCarta) {
+          const p = doc.createElement('p');
+          p.className = 'equipo-item-carta';
+          p.textContent = textoCarta;
+          textos.append(p);
+        }
+        detFila.append(textos);
 
         li.append(detFila);
 

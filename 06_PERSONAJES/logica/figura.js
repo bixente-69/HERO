@@ -1,7 +1,9 @@
 import { esEntero } from './util.js';
 import { validarPersonaje } from './validacion.js';
 import { buscarEntrada } from '../calculo/catalogo.js';
-import { efectosEquipo, recalcular } from '../calculo/recalcular.js';
+import { puntosQueDa } from '../../05_NUCLEO/src/huecos.js';
+import { efectosEquipo } from '../calculo/recalcular.js';
+import { ponerHuecosAlDia } from './al_dia.js';
 
 /**
  * Convierte un personaje guardado en la figura inicial del estado de partida (§7).
@@ -22,6 +24,9 @@ export function aFiguraInicial(personaje, idFigura, catalogo) {
     throw new Error(`Personaje no válido: ${errores.join(', ')}`);
   }
 
+  // Seguridad: un héroe de antes de R14 que llegue aquí sin pasar por su hoja (una campaña vieja) entra ya con un objeto por hueco.
+  personaje = ponerHuecosAlDia(personaje, catalogo).personaje;
+
   const heroe = buscarEntrada(catalogo, personaje.heroe_base);
   const w = esEntero(heroe?.w) ? heroe.w : 1;
   const h = esEntero(heroe?.h) ? heroe.h : 1;
@@ -36,11 +41,17 @@ export function aFiguraInicial(personaje, idFigura, catalogo) {
     }
   }
 
-  const { mejorArma } = efectosEquipo(personaje, catalogo);
+  // Los ajustes hechos a mano en la ficha también cuentan al recalcular los dados en plena partida (cambiar de arma, ponerse algo).
+  const ajustes = personaje.caracteristicas?.ajustes ?? {};
+  if (esEntero(ajustes.defensa_dados) && esEntero(base.defensa_dados)) base.defensa_dados = Math.max(0, base.defensa_dados + ajustes.defensa_dados);
+  if (esEntero(ajustes.ataque_dados) && ajustes.ataque_dados !== 0) base.ajuste_ataque = ajustes.ataque_dados;
+
+  const { mejorArma, objetos } = efectosEquipo(personaje, catalogo);
 
   const equipo = (personaje.equipo ?? []).map((item) => {
     const res = { ref: item.ref };
     if (typeof item.equipado === 'boolean') res.equipado = item.equipado;
+    if (typeof item.hueco === 'string') res.hueco = item.hueco;
     if (Number.isInteger(item.cantidad)) res.cantidad = item.cantidad;
     return res;
   });
@@ -76,28 +87,17 @@ export function aFiguraInicial(personaje, idFigura, catalogo) {
     }
   }
 
-  // 13/12/2026 (Melar): hojas anotadas antes de que contaran los artefactos llevados (Talismán +1 PM) traen el máximo viejo;
-  // si al recalcular sale más Cuerpo o Mente, se sube el máximo y lo actual en esa diferencia (nunca se baja nada).
-  try {
-    const recalc = recalcular(personaje, catalogo)?.caracteristicas?.actuales ?? {};
-    for (const [maxK, k] of [['pc_max', 'pc'], ['pm_max', 'pm']]) {
-      if (esEntero(recalc[maxK]) && esEntero(figura[maxK]) && recalc[maxK] > figura[maxK]) {
-        const extra = recalc[maxK] - figura[maxK];
-        figura[maxK] += extra;
-        if (esEntero(figura[k])) figura[k] += extra;
-      }
-    }
-  } catch (_) { /* una hoja rara se queda con sus cifras guardadas */ }
-
   const porModalidad = actuales.ataque_por_modalidad ?? baseOrigen.ataque_por_modalidad;
   if (porModalidad && typeof porModalidad === 'object') figura.ataque_por_modalidad = { ...porModalidad };
 
   figura.base = base;
-  const armaDeSerie = Object.entries(catalogo?.equipo ?? {}).find(([, entrada]) =>
-    entrada?.de_serie === true && entrada?.categoria === 'arma'
-    && entrada?.equipo_inicial_de?.includes(personaje.heroe_base))?.[0] ?? null;
-  figura.arma = armaDeSerie ?? mejorArma ?? null;
+  figura.arma = mejorArma ?? null; // R14: sale de lo puesto; la de serie, solo si la lleva puesta
   figura.equipo = equipo;
+  // Lo que ya suma lo puesto en los máximos: con esto el motor sabe qué quitar o añadir si cambia de equipo en plena misión.
+  figura.bonus_equipo = objetos.reduce((t, { ref, entrada }) => {
+    const p = puntosQueDa(entrada, ref);
+    return { pc: t.pc + p.pc, pm: t.pm + p.pm };
+  }, { pc: 0, pm: 0 });
   figura.hechizos = hechizos;
   figura.habilidades = habilidades;
   figura.estados = [];

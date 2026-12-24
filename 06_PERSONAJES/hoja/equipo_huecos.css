@@ -1,0 +1,135 @@
+/* 06_PERSONAJES · Hoja de equipo con huecos (23/12/2026). Pergamino siempre claro, como la carta, también con el tema oscuro. */
+.eh {
+  --eh-papel: #f1e3c4; --eh-panel: #fffaf0; --eh-tinta: #241b15; --eh-suave: #5f4e3a; --eh-borde: #735a3a;
+  --eh-filo: #d2b983; --eh-grana: #6d1230; --eh-oro: #c8912f; --eh-verde: #176b3a;
+  color: var(--eh-tinta); line-height: 1.4; box-sizing: border-box;
+}
+.eh *, .eh *::before { box-sizing: border-box; min-width: 0; }
+.eh:not(.eh-vuelo) { container-type: inline-size; margin: 0 0 1rem; }
+.eh-dentro { display: grid; gap: 10px; align-items: start; }
+.eh-hoja, .eh-mochila { padding: 12px; border-radius: 12px; background: var(--eh-papel); box-shadow: inset 0 0 0 3px var(--eh-filo); }
+.eh h4, .eh h5 { margin: 0; font-family: Georgia, 'Times New Roman', serif; line-height: 1.2; color: var(--eh-tinta); }
+.eh h4 { font-size: 1.3rem; }
+.eh h5 { margin-bottom: 8px; padding-bottom: 3px; border-bottom: 2px solid var(--eh-filo); font-size: 1.08rem; }
+.eh p { margin: 4px 0 8px; }
+
+/* Los botones de esta pieza no heredan el aspecto general de la hoja ni de la tienda */
+.eh button.eh-hueco, .eh button.eh-objeto {
+  display: block; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 10px; background: none; box-shadow: none; color: inherit;
+  font: inherit; font-size: 13px; line-height: 1.15; text-align: center; cursor: pointer;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+.eh button:focus-visible { outline: 3px solid #2456c4; outline-offset: 2px; }
+.eh button.eh-boton {
+  display: inline-block; min-width: 0; min-height: 44px; margin: 0; padding: 5px 13px; border: 2px solid var(--eh-borde); border-radius: 9px;
+  background: var(--eh-panel); color: var(--eh-tinta); font: inherit; font-weight: 600; cursor: pointer;
+}
+.eh button.eh-principal, .eh button.eh-boton[aria-pressed='true'] { border-color: var(--eh-grana); background: var(--eh-grana); color: #fff; }
+
+/* La hoja: huecos a los lados del héroe */
+.eh-cuerpo { --t: 54px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px; }
+.eh-columna { display: grid; gap: 7px; align-content: space-between; }
+.eh-columna .eh-hueco { width: calc(var(--t) + 8px); }
+.eh-armas { --t: 60px; display: flex; justify-content: space-evenly; margin-top: 10px; padding-top: 10px; border-top: 2px solid var(--eh-filo); }
+.eh-armas .eh-hueco { width: calc(var(--t) + 34px); }
+.eh-rotulo { display: block; overflow-wrap: break-word; }
+.eh-caja { display: grid; place-items: center; width: var(--t); height: var(--t); margin: 0 auto 3px; border: 2px dashed #9b8055; border-radius: 12px; background: #f8efd9; color: #8f7850; }
+[data-lleno='si'] > .eh-caja { border: 0; background: none; }
+.eh-tachado > .eh-caja { background: repeating-linear-gradient(45deg, #dcc89f 0 6px, #cdb688 6px 12px); }
+.eh-mini { display: grid; place-items: center; overflow: hidden; width: var(--t); height: var(--t); border: 3px solid var(--eh-grana); border-radius: 12px; background: var(--eh-panel); pointer-events: none; }
+/* Las miniaturas del catálogo ya traen su marco */
+.eh-mini.eh-con-dibujo { border: 0; background: none; }
+.eh-mini img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.eh-mini img[hidden], .eh-respaldo[hidden] { display: none; }
+.eh-respaldo { font: 700 1.1rem Georgia, serif; color: var(--eh-grana); }
+.eh-valido > .eh-caja, .eh-valido .eh-mini, .eh-mochila.eh-valido { box-shadow: 0 0 0 4px var(--eh-verde); }
+.eh-valido[data-lleno='no'] > .eh-caja { background: #dcefd9; }
+.eh-mochila.eh-valido .eh-mini { box-shadow: none; }
+.eh-marcado > .eh-caja, .eh-marcado .eh-mini { box-shadow: 0 0 0 4px var(--eh-oro); }
+.eh-marcado > .eh-caja > .eh-mini { box-shadow: none; }
+.eh-sobre > .eh-caja { transform: scale(1.1); }
+.eh-origen { opacity: .3; }
+.eh-arrastrando .eh-hueco, .eh-arrastrando .eh-objeto { cursor: grabbing; }
+.eh-vuelo { --t: 72px; position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; filter: drop-shadow(0 8px 8px #0008); }
+
+/* El héroe de su carta, en grises, y sus cifras */
+.eh-heroe { align-self: start; overflow: hidden; border: 4px double #45413c; border-radius: 12px; background: radial-gradient(circle at 50% 28%, #f1f0ee 0 25%, #c6c4c0 70%, #a3a09b); }
+.eh-retrato { position: relative; aspect-ratio: 500 / 434; }
+.eh-retrato img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.eh-retrato img[hidden], .eh-retrato-respaldo[hidden] { display: none; }
+.eh-retrato-respaldo { position: absolute; inset: 40% 4% auto; text-align: center; font: 700 1.6rem Georgia, serif; }
+.eh-cinta { position: absolute; left: 12%; right: 12%; top: 4%; padding: .18em 0; border: 2px solid #37332f; background: #e9e7e2; box-shadow: 0 4px 0 #6f6b65; text-align: center; font: 900 clamp(15px, 4cqi, 24px)/1.2 Georgia, serif; }
+.eh-cinta-letra { border-color: transparent; background: none; box-shadow: none; text-shadow: 0 0 3px #e9e7e2, 0 0 3px #e9e7e2, 0 0 5px #e9e7e2, 0 0 5px #e9e7e2; }
+.eh-cifras { margin: 0; border-top: 3px solid #37332f; background: #f8f7f4; }
+.eh-cifras > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; align-items: center; min-height: 44px; padding: 4px 8px; border-bottom: 1px solid #bdb9b2; }
+.eh-cifras > div:last-child { border: 0; }
+.eh-cifras dt { font-weight: 700; line-height: 1.2; }
+.eh-cifras dt span { display: block; font-size: 13px; font-weight: 400; color: #57514a; }
+.eh-cifras dd { margin: 0; font: 900 24px/1 Georgia, serif; font-variant-numeric: lining-nums; }
+.eh-cifras [data-sentido='sube'] { background: #dff0dc; }
+.eh-cifras [data-sentido='sube'] dd { color: var(--eh-verde); }
+.eh-cifras [data-sentido='baja'] { background: #f8dfd9; }
+.eh-cifras [data-sentido='baja'] dd { color: #a32014; }
+
+/* Aviso y ficha del objeto elegido */
+.eh-aviso { min-height: 44px; padding: 10px 14px; border-radius: 10px; background: #38242a; color: #fff3da; }
+.eh-aviso:empty { display: none; }
+.eh-pie[hidden] { display: none; }
+.eh-pista { color: var(--eh-suave); font-size: .92rem; }
+.eh-ficha { --t: 96px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin-top: 8px; padding: 12px; border: 2px solid var(--eh-filo); border-radius: 12px; background: var(--eh-panel); }
+.eh-no { color: var(--eh-grana); font-weight: 600; }
+.eh-botones, .eh-filtros { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* La mochila, por tipos */
+.eh-filtros { margin: 8px 0 10px; }
+.eh button.eh-boton span { font-weight: 400; font-variant-numeric: tabular-nums; }
+.eh-bolsa { --t: 64px; min-height: 80px; margin: 8px -4px 0; padding: 4px; }
+.eh-bolsa section + section { margin-top: 14px; }
+.eh-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 10px 6px; }
+.eh button.eh-objeto { display: grid; justify-items: center; align-content: start; gap: 4px; }
+.eh-vedado { opacity: .5; }
+.eh-gastado .eh-mini img { filter: grayscale(1) opacity(.45); }
+.eh-foto { position: relative; }
+.eh-cantidad { position: absolute; right: -5px; bottom: -4px; padding: 1px 6px; border-radius: 9px; background: var(--eh-grana); color: #fff; font-size: 13px; pointer-events: none; }
+
+/* Los 15 huecos seguidos (Armería) */
+.eh-todos { --t: 54px; display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px 4px; justify-items: center; }
+.eh-todos .eh-hueco { width: 62px; }
+
+@container (min-width: 480px) and (max-width: 699px), (min-width: 960px) {
+  .eh-cuerpo { --t: 66px; gap: 8px; }
+  .eh-armas { --t: 76px; }
+  .eh-cifras > div { padding-inline: 12px; }
+}
+/* Con sitio de sobra, la mochila va al lado de la hoja */
+@container (min-width: 700px) {
+  .eh-dentro { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 12px 14px; }
+  .eh-hoja { grid-row: 1 / 3; }
+  .eh-bolsa { max-height: 440px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--eh-borde) transparent; }
+}
+/* En estrecho, el aviso y la ficha del objeto acompañan abajo, para verlos junto a los huecos */
+@container (max-width: 699px) {
+  .eh-pie { order: 3; position: sticky; bottom: 6px; z-index: 4; border-radius: 12px; box-shadow: 0 4px 18px #0007; }
+  .eh-ficha { --t: 64px; margin-top: 0; border-radius: 0 0 12px 12px; }
+  .eh-aviso:not(:last-child) { border-radius: 12px 12px 0 0; }
+  .eh-aviso { min-height: 0; padding: 7px 12px; }
+  .eh-texto { max-height: 5.6em; overflow: auto; }
+  .eh-arrastrando .eh-pie { visibility: hidden; }
+}
+
+/* Iconos de los huecos vacíos */
+.eh-icono { display: block; width: 52%; height: 52%; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+[data-icono='cabeza'] { --i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.7%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M4 14V11a8 8 0 0 1 16 0v3l-3 4v-5h-3v6h-4v-6H7v5z%27/%3E%3C/svg%3E"); }
+[data-icono='cuello'] { --i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.7%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M5 3q7 16 14 0M12 12v2m-4 4a4 4 0 1 0 8 0 4 4 0 1 0-8 0%27/%3E%3C/svg%3E"); }
+[data-icono='hombros'] { --i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.7%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M2 16q0-9 8-10l1 6q-6 0-9 4zM22 16q0-9-8-10l-1 6q6 0 9 4z%27/%3E%3C/svg%3E"); }
+[data-icono='capa'] { --i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.7%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M9 3h6l5 17q-8 3-16 0zM9 3q3 4 6 0%27/%3E%3C/svg%3E"); }
+[data-icono='cuerpo'] { --i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.7%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M7 3q5 4 10 0l4 5-4 3v10H7V11L3 8z%27/%3E%3C/svg%3E"); }
+[data-icono='brazos'] { --i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.7%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M7 3l10 1-2 17H9zM8 9h8M9 15h7%27/%3E%3C/svg%3E"); }
+[data-icono='guantes'] { --i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.7%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M7 21v-7L4 10l2-1 2 2V4h2v5-6h2v6-5h2v5-4h2v10l-2 6z%27/%3E%3C/svg%3E"); }
+[data-icono='cintura'] { --i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.7%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M2 9h20v6H2zM9 7h6v10H9z%27/%3E%3C/svg%3E"); }
+[data-icono='piernas'] { --i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.7%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M6 3h12l-1 18h-4l-1-11-1 11H7z%27/%3E%3C/svg%3E"); }
+[data-icono='pies'] { --i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.7%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M8 3h6v11l7 3v4H7z%27/%3E%3C/svg%3E"); }
+[data-icono='anillo'] { --i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.7%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M12 9a6 6 0 1 0 .1 0M9 3h6l2 3-5 3-5-3z%27/%3E%3C/svg%3E"); }
+[data-icono='cerca'] { --i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.7%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M19 3l-1 5L9 17l-2-2 9-9zM5 13l6 6M7 17l-4 4%27/%3E%3C/svg%3E"); }
+[data-icono='lejos'] { --i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.7%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M6 3q14 9 0 18zM3 12h18M18 9l3 3-3 3%27/%3E%3C/svg%3E"); }
+[data-icono='escudo'] { --i: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.7%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M4 4q8-3 16 0 1 12-8 17Q3 16 4 4z%27/%3E%3C/svg%3E"); }

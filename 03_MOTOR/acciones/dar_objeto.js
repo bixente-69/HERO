@@ -5,7 +5,7 @@ import {
 import { figuraPorId } from '../nucleo/estado.js';
 import { contiguas } from '../nucleo/combate.js';
 import { zonaDeBusqueda } from '../nucleo/zona.js';
-import { asegurarBase, recalcularDados } from '../nucleo/equipo.js';
+import { asegurarBase, quitarse, recalcularDados } from '../nucleo/equipo.js';
 import {
   anotarObjetoHallado,
   quitarObjetoHallado,
@@ -53,9 +53,10 @@ export function aplicar(ctx, accion) {
   }
 
   const equipoGiver = Array.isArray(figura.equipo) ? figura.equipo : [];
-  const indiceItem = equipoGiver.findIndex((it) => (
-    (typeof it === 'string' ? it : (it?.ref ?? it?.id)) === objetoId
-  ));
+  const esEse = (it) => (typeof it === 'string' ? it : (it?.ref ?? it?.id)) === objetoId;
+  // Si tiene dos iguales, da el de la mochila y no el que lleva puesto.
+  let indiceItem = equipoGiver.findIndex((it) => esEse(it) && it?.equipado !== true);
+  if (indiceItem < 0) indiceItem = equipoGiver.findIndex(esEse);
   if (indiceItem < 0) {
     ctx.rechazar('objeto_no_poseido');
   }
@@ -69,20 +70,10 @@ export function aplicar(ctx, accion) {
   asegurarBase(catalogo, figura);
   asegurarBase(catalogo, destinatario);
 
-  // Desequipar si estaba equipado
-  if (figura.arma === objetoId) {
-    figura.arma = null;
-  }
-  if (typeof itemDar === 'object' && itemDar !== null) {
-    itemDar.equipado = false;
-  }
-  if ('equipado' in figura) {
-    delete figura.equipado;
-  }
-
   if (typeof itemDar === 'object' && typeof itemDar.cantidad === 'number' && itemDar.cantidad > 1) {
-    itemDar.cantidad -= 1;
+    itemDar.cantidad -= 1; // le queda otro: el que lleve puesto sigue puesto
   } else {
+    if (itemDar?.equipado === true || !equipoGiver.some((it, i) => i !== indiceItem && esEse(it))) quitarse(catalogo, figura, objetoId);
     figura.equipo.splice(indiceItem, 1);
   }
   recalcularDados(ctx, figura);

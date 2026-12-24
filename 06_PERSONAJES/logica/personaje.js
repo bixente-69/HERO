@@ -27,7 +27,7 @@ export function crearPersonaje({ heroe_base, nombre, jugador, catalogo, fecha, i
     nombre: nombre ?? heroe.nombre, jugador, heroe_base,
     clase: heroe.clase_hq ?? heroe.nombre, origen, sistema: sist,
     caracteristicas: { base: clonar(base), actuales: {}, ajustes: {} },
-    equipo: [], hechizos: [], habilidades: [], oro: 0, misiones_hechas: [],
+    equipo: [], huecos_al_dia: true, hechizos: [], habilidades: [], oro: 0, misiones_hechas: [],
     estado: 'activo', notas: nota, creado: fecha, modificado: fecha,
     historial: [{ fecha, tipo: 'crear', motivo: 'personaje nuevo desde el héroe base' }],
   });

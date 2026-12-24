@@ -1,4 +1,5 @@
 // equipo_pasivo.js — Efectos fijos del equipo que se aplican solos en la partida (fase 1 de «todo lo que se lleva cuenta», 16/12/2026).
+import { huecoDe } from '../../05_NUCLEO/src/huecos.js';
 import { buscarEnCatalogo } from './equipo.js';
 
 const sinTildes = (v) => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -64,12 +65,13 @@ export function armaDelSegundoAtaque(estado, figura) {
   return (figura.equipo ?? []).some((it) => refDe(it) === d.arma) ? d.arma : null;
 }
 
-/** Casillas extra de movimiento por lo que lleva (no hace falta equiparlo: es calzado/brazales que se llevan puestos). */
+/** Casillas extra de movimiento por lo que lleva puesto (R14); lo que no se pone cuenta desde la mochila, como siempre. */
 export function casillasExtraDeEquipo(estado, figura) {
   let extra = 0;
   for (const it of Array.isArray(figura?.equipo) ? figura.equipo : []) {
     const ent = buscarEnCatalogo(estado?.datos?.catalogo ?? {}, refDe(it));
     const b = ent?.bonus;
+    if (figura.bonus_equipo && it?.equipado !== true && huecoDe(ent, refDe(it)) !== null) continue;
     // Las pociones con casillas extra se aplican al beberlas, no por llevarlas.
     if (!b || ent?.categoria === 'pocion' || ent?.subtipo === 'pocion' || ent?.uso === 'consumible') continue;
     for (const k of ['casillas_movimiento', 'casillas_movimiento_extra']) if (Number.isInteger(b[k])) extra += b[k];

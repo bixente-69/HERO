@@ -1,6 +1,7 @@
 import { clonar } from './util.js';
 import { validarPersonaje } from './validacion.js';
 import { recalcular } from '../calculo/recalcular.js';
+import { conservarPuntos, ponerHuecosAlDia } from './al_dia.js';
 import { crearPersonaje } from './personaje.js';
 import { comprobarOp, OPS_BLOQUEA_MUERTO, rechazo, fechaDe, registrar, eventosDerivados, eventoEquipo, sinUndefined } from './comun.js';
 import { manejadoresEquipo } from './operaciones_equipo.js';
@@ -141,17 +142,27 @@ const borrarHistorial = (personaje, op, _catalogo, opts = {}) => {
 
 export const manejadoresSimples = { crear, ajustar, ajustar_oro: ajustarOro, anotar_mision: anotarMision, fijar_hechizos: fijarHechizos, restaurar, marcar_muerto: marcarMuerto, renombrar, borrar, borrar_historial: borrarHistorial };
 
+// Operaciones que tocan el equipo o las cifras: un héroe de antes de R14 se pone al día justo antes de aplicarlas.
+const NECESITAN_ALDIA = new Set(['ajustar', 'equipar', 'anotar_tesoro', 'comprar', 'vender', 'aplicar_recompensa', 'fijar_equipo', 'restaurar']);
+
+/** @returns {{ personaje, eventos, desplazados? }} `desplazados`: lo que ha pasado a la mochila al ponerse otra cosa (solo «equipar»). */
 export function aplicarOp(personaje, op, catalogo, opts = {}) {
   comprobarOp(op);
   if (!['crear', 'importar'].includes(op.tipo) && (!personaje || validarPersonaje(personaje).length > 0)) return rechazo(personaje, op, 'personaje_invalido');
   if (OPS_BLOQUEA_MUERTO.includes(op.tipo) && personaje.estado === 'muerto') return rechazo(personaje, op, 'personaje_muerto');
   const manejador = { ...manejadoresSimples, ...manejadoresEquipo, ...manejadoresArchivo }[op.tipo];
   if (!manejador) throw new Error(`operación sin manejador: ${op.tipo}`);
+  const original = personaje;
+  if (NECESITAN_ALDIA.has(op.tipo)) personaje = ponerHuecosAlDia(personaje, catalogo).personaje;
   const resultado = manejador(personaje, op, catalogo, opts);
-  if (resultado.rechazo) return rechazo(personaje, op, resultado.rechazo);
+  if (resultado.rechazo) return rechazo(original, op, resultado.rechazo);
   if (resultado.final) return { personaje: clonar(resultado.personaje), eventos: clonar(resultado.eventos) };
-  const despues = recalcular(resultado.personaje, catalogo);
+  const despues = resultado.equipo
+    ? conservarPuntos(recalcular(personaje, catalogo).caracteristicas.actuales, resultado.personaje, catalogo)
+    : recalcular(resultado.personaje, catalogo);
   const eventos = [...(resultado.eventos ?? []), ...eventosDerivados(personaje, despues, resultado.excluirDerivados ?? [])];
-  if (resultado.equipo) eventos.push(eventoEquipo(despues, catalogo));
-  return { personaje: registrar(despues, { tipo: op.tipo, ...(resultado.historial ?? {}) }, fechaDe(personaje, opts)), eventos };
+  if (resultado.equipo) eventos.push(eventoEquipo(despues, catalogo, resultado.desplazados));
+  const salida = { personaje: registrar(despues, { tipo: op.tipo, ...(resultado.historial ?? {}) }, fechaDe(personaje, opts)), eventos };
+  if (op.tipo === 'equipar') salida.desplazados = resultado.desplazados ?? [];
+  return salida;
 }

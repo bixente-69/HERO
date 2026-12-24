@@ -25,6 +25,7 @@
   margin: 0 auto;
   line-height: 1.5;
   overflow-x: hidden;
+  overflow-x: clip; /* «hidden» impide que la ficha del objeto se quede pegada abajo */
 }
 
 @media (prefers-color-scheme: dark) {

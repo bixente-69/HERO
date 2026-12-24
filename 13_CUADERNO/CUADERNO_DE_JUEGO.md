@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-23 · app 0.37.0 -->
+<!-- cuaderno: actualizado 2026-12-24 · app 0.38.0 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,9 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **24/12/2026 · versión 0.38.0** · **Hoja de equipo nueva**: cada cosa tiene su **hueco** alrededor del héroe y se pone **arrastrándola** (con el dedo, mantén pulsado un momento) o tocándola y pulsando «Ponérselo». Lo demás está en la **mochila**, ordenada por tipos. Está en «Mis héroes» y en las tiendas del pueblo.
+- **24/12/2026 · versión 0.38.0** · **Un objeto por hueco (R14)**: un arma de cerca, una a distancia, un escudo, un yelmo… y dos anillos. Al ponerte algo en un hueco ocupado, lo de antes **va solo a la mochila**. Vale igual en la hoja, en la tienda y en la partida. **Los anillos y el talismán ya solo cuentan puestos.** Tus héroes y partidas de antes se ordenan solos: en cada hueco queda lo de más dados y el resto pasa a la mochila. No se pierde nada.
+- **24/12/2026 · versión 0.38.0** · **Artefactos**: Azote de Orcos y los demás salen con su nombre, su dibujo y lo que hacen. Azote tiene dibujo propio, con dos cabezas de orco grabadas.
 - **23/12/2026 · versión 0.37.0** · **Cada arma tira sus dados (R13)**: al **lanzar** una Daga, un Hacha o una Lanza se tiran los dados **del arma**, no los del héroe. **Galaden** con la **Espada Corta** tira **2** (antes 1), y con el arco su ficha dice «2 a distancia · 1 cuerpo a cuerpo».
 - **23/12/2026 · versión 0.37.0** · **Artefactos de los jefes (R12)**: el Bastión del Terror (misión 11) anunciaba la espada **Azote de Orcos** pero no se la daba a nadie. Ahora se la queda **quien da el golpe final**; la Capa de Archimago de Grak (misión 6) va al Mago, y el Anillo de Hechizos (misión 14) lo repartís al terminar. **Azote de Orcos ataca dos veces a los orcos**. Si tu partida del Bastión está guardada y sin cerrar, la espada aparece al continuarla.
 - **23/12/2026 · versión 0.36.0** · **Salir sin tirar más dados (R11)**: con el objetivo cumplido y el camino de vuelta despejado, un héroe puede **salir de la partida desde donde esté** (botón «Salir de la partida», en el menú «Gratis»). Cobra su parte y los demás siguen jugando. Si el botón no sale, es que algo lo impide… y la app no dice qué. Condiciones, en «Fin de misión».
@@ -126,7 +129,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 - **A distancia**: arco, armas arrojadizas, hechizos de ataque. Necesitas **ver** al objetivo: una línea recta sin paredes, puertas cerradas, figuras ni muebles altos por medio.
 - **Rozando la punta de una esquina** (la línea pasa justo por el pico de una pared): desde ahí se ve medio cuerpo del enemigo. Se puede **lanzar un hechizo**, pero **no disparar** (la app te dirá que es casi imposible).
 - **Dados de combate**: el que ataca tira sus dados; cada **calavera** es un golpe. El que defiende tira los suyos: el héroe para con **escudo blanco**, el monstruo con **escudo negro**. **Daño = calaveras − escudos** (mínimo 0).
-- **Tus dados** son los que salen en tu carta y en tu hoja: **ya incluyen el arma y la armadura que llevas puestas**. Un arma no se suma a otra: manda la mejor.
+- **Tus dados** son los que salen en tu carta y en tu hoja: **ya incluyen el arma y la armadura que llevas puestas**. Un arma no se suma a otra: cuenta la que usas en ese ataque, la de cerca o la de distancia (R14).
 - **Puntos de cuerpo (PC)**: si llegan a 0, el héroe muere, salvo que en ese momento beba una poción curativa o, si sabe un hechizo que cura y aún no ha hecho su acción, se lo lance a sí mismo.
 
 ## Magia
@@ -156,7 +159,9 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 ## Equipo, pociones y tesoros
 <!-- para: deshero -->
 
-- **Equipado o en la mochila**: en la hoja, borde rojo = lo llevas puesto y cuenta en las tiradas; borde punteado = lo llevas guardado y no cuenta (salvo los artefactos que suben PC o PM, que valen solo por llevarlos).
+- **Puesto o en la mochila**: lo que está en un hueco lo llevas puesto y cuenta en las tiradas; lo de la mochila no cuenta, tampoco los anillos ni el talismán. Las excepciones son la Varita de Celeridad y las casillas extra, que valen con solo llevarlas.
+- **Un objeto por hueco (R14)**: cabeza, cuello, hombros, capa, cuerpo, brazos, guantes, cinturón, piernas, pies, dos anillos, arma de cerca, escudo y arma a distancia. Si el hueco está ocupado, lo de antes va a la mochila. **El Hacha de Batalla y el Bastón no dejan llevar escudo**, como dicen sus cartas. Hombros, guantes y piernas están vacíos: aún no hay objetos para ellos.
+- **Ponerse y quitarse cosas**: arrastra el objeto a su hueco (con el dedo, mantén pulsado un momento) o tócalo y pulsa «Ponérselo». Para quitarlo, arrástralo a la mochila o tócalo y pulsa «Quitárselo». Al tocar un hueco vacío sale lo que tienes para él. Quitarte algo que da Cuerpo o Mente baja tu máximo; volver a ponértelo no cura.
 - **Cada objeto, arma, armadura y hechizo hace exactamente lo que dice su carta**, también quién puede usarlo. Si no se puede, la app dice por qué (por ejemplo, el Mago no lleva armadura pesada).
 - **Beber una poción es gratis**; usar un pergamino gasta la acción.
 - **Dar un objeto** a otro héroe es gratis desde «…».
@@ -169,7 +174,7 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 - **Casillas extra (R7)**: las raquetas y los brazales que dan movimiento lo suman siempre que los lleves. Las pociones que dan casillas, solo al beberlas.
 - **Catalizador arcano (R7)**: el arma de Vaerix. **2 dados cuerpo a cuerpo**, también en diagonal. No dispara: su ataque a distancia es la Ráfaga Arcana.
 - **Varita de Celeridad (R7)**: con ella puedes lanzar **un segundo hechizo, distinto del primero, en el mismo turno**. Basta con llevarla. Cada hechizo cuesta sus puntos de Mente, y si la acción la gastas en otra cosa (atacar, buscar…) no hay hechizo extra.
-- **Armadura de Borin**: **2 dados de defensa más** mientras la lleves **puesta** (al encontrarla va a la mochila: pónsela, es gratis). No frena el movimiento, se puede llevar con yelmo y escudo, y el Mago no puede usarla.
+- **Armadura de Borin**: **2 dados de defensa más** mientras la lleves **puesta** (al encontrarla te la pones sola si no llevas otra armadura; si llevas, va a la mochila). No frena el movimiento, se puede llevar con yelmo y escudo, y el Mago no puede usarla.
 - **Reparto automático (R7)**: si un héroe encuentra algo que **no puede usar**, la app se lo da al compañero **más cercano** que sí pueda, con un aviso y su escena. Si nadie puede, se lo queda.
 - **Partidas ya empezadas**: al continuarlas, el Catalizador arcano y la Ráfaga Arcana se ponen al día con la regla de ahora. Desde ese momento no se puede deshacer hacia atrás.
 

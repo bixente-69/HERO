@@ -5,7 +5,8 @@
 
 import * as motorPorDefecto from '../../03_MOTOR/index.js';
 import * as personajesPorDefecto from '../../06_PERSONAJES/index.js';
-import { textoAtaqueFicha } from '../../06_PERSONAJES/calculo/ataque_ficha.js';
+import { ataquesDeFicha } from '../../06_PERSONAJES/calculo/ataque_ficha.js';
+import { esHuecoDeArma, huecoDe } from '../../05_NUCLEO/src/huecos.js';
 import { paqueteParaMotor } from './catalogo.js';
 import { completarMisionVieja } from './mision_vieja.js';
 import { describirPendiente, respuestaTirada, respuestaEleccion } from './pendientes.js';
@@ -920,6 +921,14 @@ export function crearControlador(deps = {}) {
     // hasta tocar el equipo. Se corrige la cifra y la partida se «rebasa» como las de arriba.
     try {
       if ((motor.ponerArtefactosAlDia?.(partidaActual.estado) ?? []).length > 0) {
+        partidaActual.estado_inicial = structuredClone(partidaActual.estado);
+        partidaActual.base = partidaActual.registro?.length ?? 0;
+        if (almacen) await almacen.guardar('partidas', partidaActual.id, structuredClone(partidaActual));
+      }
+    } catch (_) { /* si falla, la partida sigue como estaba */ }
+    // 23/12/2026 (R14, un objeto por hueco): los héroes de una partida empezada antes se ordenan una sola vez y se «rebasa» como arriba.
+    try {
+      if ((motor.ponerHuecosAlDia?.(partidaActual.estado) ?? []).length > 0) {
         partidaActual.estado_inicial = structuredClone(partidaActual.estado);
         partidaActual.base = partidaActual.registro?.length ?? 0;
         if (almacen) await almacen.guardar('partidas', partidaActual.id, structuredClone(partidaActual));
@@ -1942,6 +1951,17 @@ export function crearControlador(deps = {}) {
     return ent?.miniatura ?? null;
   }
 
+  /** Ataque de lejos y de cerca con lo que lleva puesto, con la misma cuenta que la ficha del héroe; null si no se puede contar. */
+  function ataquesDeFigura(f) {
+    if (f?.bando !== 'heroe' || !f.base || f.requisado) return null;
+    const base = { ...f.base, ...(f.ataque_por_modalidad ? { ataque_por_modalidad: f.ataque_por_modalidad } : {}) };
+    const equipo = (f.equipo ?? []).map((it) => (typeof it === 'string' ? { ref: it } : it));
+    try {
+      return ataquesDeFicha({ heroe_base: f.ref, equipo, caracteristicas: { base, ajustes: { ataque_dados: f.base.ajuste_ataque } } },
+        partidaActual.estado.datos?.catalogo ?? {});
+    } catch (_) { return null; }
+  }
+
   function desgloseDeFigura(f, dados) {
     const base = f?.base && typeof f.base === 'object' ? f.base : null;
     if (!base || f.bando !== 'heroe') return null;
@@ -1954,21 +1974,16 @@ export function crearControlador(deps = {}) {
       resultado[clave] = { base: vBase, total, partes: partes.filter((p) => p.valor !== 0) };
     };
     const equipados = (f.equipo ?? []).filter((it) => typeof it === 'object' && it?.equipado === true).map((it) => it.ref ?? it.id);
-    // Ataque: manda el arma empuñada si no es la inicial (su cifra es el total, no se suma a la carta).
-    const bA = cifra(base.ataque_dados ?? base.ataque);
-    const partesA = [];
-    if (bA != null && f.arma) {
-      const ea = entrada(f.arma);
-      const c = cifra(ea?.ataque_dados) ?? cifra(ea?.bonus?.ataque_dados) ?? cifra(ea?.bonus?.dados_ataque);
-      const inicial = Array.isArray(ea?.equipo_inicial_de) && ea.equipo_inicial_de.includes(f.ref);
-      if (c != null && !inicial && c !== bA) partesA.push({ texto: nombre(f.arma), valor: c - bA });
-    }
-    cerrar('ataque', bA, partesA, dados.ataque);
+    // Ataque: la cuenta de la ficha para el arma que tiene en la mano (R14).
+    const huecoMano = f.arma ? huecoDe(entrada(f.arma), f.arma) : 'cerca';
+    const deMano = esHuecoDeArma(huecoMano) ? ataquesDeFigura(f)?.[huecoMano] : null;
+    if (deMano) cerrar('ataque', deMano.base, deMano.partes.map((p) => ({ ...p })), dados.ataque);
+    else cerrar('ataque', cifra(base.ataque_dados ?? base.ataque), [], dados.ataque);
     const bD = cifra(base.defensa_dados ?? base.defensa);
     const partesD = [];
     for (const ref of equipados) {
-      if (ref === f.arma) continue;
       const e = entrada(ref);
+      if (ref === f.arma || esHuecoDeArma(huecoDe(e, ref))) continue;
       const c = cifra(e?.defensa_dados) ?? cifra(e?.bonus?.defensa_dados);
       if (c) partesD.push({ texto: nombre(ref), valor: c });
     }
@@ -1993,12 +2008,9 @@ export function crearControlador(deps = {}) {
       defensa: f.defensa_dados ?? ent?.stats?.defensa ?? 0,
       movimiento: f.movimiento_dados ?? f.movimiento ?? ent?.stats?.movimiento ?? 0,
     };
-    // R13 (23/12/2026): Galaden con el arco en la mano enseña las dos cifras (lejos y de cerca).
-    if (f.ataque_por_modalidad && !f.requisado && typeof motor.armasDelHeroe === 'function') {
-      const llevadas = motor.armasDelHeroe(partidaActual.estado, f.id).filter((a) => a.usable).map((a) => a.ref);
-      const texto = textoAtaqueFicha(f.ataque_por_modalidad, f.arma, llevadas, entrada);
-      if (texto) dados.ataque_texto = texto;
-    }
+    // R14 (23/12/2026): con un arma de distancia puesta se enseñan las dos cifras, la de lejos y la de cerca.
+    const ataques = ataquesDeFigura(f);
+    if (ataques?.lejos) dados.ataque_texto = `${ataques.lejos.total} a distancia · ${ataques.cerca.total} cuerpo a cuerpo`;
     const equipo = (f.equipo ?? []).map((it) => {
       const ref = typeof it === 'string' ? it : (it.ref ?? it.id);
       return {

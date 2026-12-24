@@ -4,6 +4,8 @@ import { motivoNoEquipable as calcularMotivoNoEquipable, claseAdmite } from '../
 import { validarPersonaje } from '../logica/validacion.js';
 import { importar } from '../logica/archivo.js';
 import { inversaDe } from '../logica/historial.js';
+import { ponerHuecosAlDia } from '../logica/al_dia.js';
+import { buscarEntrada } from '../calculo/catalogo.js';
 import { textoMotivo, avisoPersonajeDanado, SIN_NOMBRE_OBJETO } from './textos.js';
 import { listarReserva, resumenDe, resumenDeBase } from '../logica/resumen.js';
 
@@ -44,15 +46,29 @@ export async function crearControlador({ api, catalogo = {}, hoy = fechaHoy, enM
     pm_max: p.caracteristicas?.actuales?.pm_max,
   })).sort((a, b) => (a.nombre || a.id || '').localeCompare(b.nombre || b.id || '', 'es'));
 
+  // R14 (23/12/2026): los héroes guardados antes de «un objeto por hueco» se ponen al día una sola vez, al abrirlos, y se dice qué cambia.
+  const puestosAlDia = [];
+  const nombreDe = (ref) => buscarEntrada(catalogo, ref)?.nombre ?? 'un objeto';
   for (const id of await api.almacen.listar('personajes')) {
     const personaje = await api.almacen.cargar('personajes', id);
-    if (personaje && validarPersonaje(personaje).length === 0) guardarCache(personaje);
+    if (personaje && validarPersonaje(personaje).length === 0) {
+      const alDia = catalogoValido ? ponerHuecosAlDia(personaje, catalogo) : { personaje, cambia: false };
+      guardarCache(alDia.personaje);
+      if (alDia.cambia) puestosAlDia.push(alDia);
+    }
     else {
       const nombreDanado = typeof personaje?.nombre === 'string' && personaje.nombre.trim() ? personaje.nombre.trim() : null;
       avisoActual = { tipo: 'info', texto: avisoPersonajeDanado(nombreDanado) };
     }
   }
   if (!catalogoValido) avisoActual = { tipo: 'info', texto: 'Sin catálogo: no se puede crear ni equipar.' };
+
+  const avisosHuecos = puestosAlDia.filter((x) => x.guardados.length > 0 || x.puestos.length > 0).map((x) => [
+    `${x.personaje.nombre}:`,
+    x.guardados.length > 0 ? `a la mochila, ${x.guardados.map(nombreDe).join(', ')}` : null,
+    x.puestos.length > 0 ? `se pone ${x.puestos.map(nombreDe).join(', ')}` : null,
+  ].filter(Boolean).join(' '));
+  if (avisosHuecos.length > 0 && !avisoActual) avisoActual = { tipo: 'info', texto: `Ahora solo se lleva puesto un objeto en cada hueco (y dos anillos). ${avisosHuecos.join('. ')}.` };
 
   const emitirCambio = (personaje) => {
     emitiendoPropio = true;
@@ -142,6 +158,7 @@ export async function crearControlador({ api, catalogo = {}, hoy = fechaHoy, enM
     const encontrada = [...(lista ?? [])].reverse().find((e) => e?.tipo === 'recompensa_sugerida');
     if (encontrada) { recompensa = copia(encontrada); notificar(); }
   }));
+  for (const { personaje } of puestosAlDia) emitirCambio(personaje); // se guardan ya puestos al día
 
   return {
     lista: listaPersonajes,

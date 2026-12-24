@@ -1148,7 +1148,7 @@ export function crearControladorCampanas({
     return resultado;
   }
 
-  async function equiparEnPueblo(libroId, personajeId, ref, puesto) {
+  async function equiparEnPueblo(libroId, personajeId, ref, puesto, hueco) {
     if (typeof libroId !== 'string' || !libroId) return { ok: false, texto: 'No se encontró la campaña.' };
     if (typeof personajeId !== 'string' || !personajeId) return { ok: false, texto: 'No se encontró al héroe.' };
     try {
@@ -1160,7 +1160,7 @@ export function crearControladorCampanas({
       const personajesCampana = await obtenerPersonajesDeCampana(libroId);
       const hallado = await heroeActivoDelLibro(l, personajeId, personajesCampana);
       if (!hallado.ok) return hallado;
-      const res = cambiarPuesto(hallado.personaje, ref, puesto, catalogo, { fecha: obtenerFecha() });
+      const res = cambiarPuesto(hallado.personaje, ref, puesto, catalogo, { fecha: obtenerFecha(), ...(hueco ? { hueco } : {}) });
       if (!res.ok) return res;
 
       const nuevosPersonajes = sustituirPersonajes(personajesCampana, [res.personaje]);

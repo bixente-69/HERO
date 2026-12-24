@@ -4564,6 +4564,12 @@
      "type": "integer",
      "minimum": 0
     },
+    "desplazados": {
+     "type": "array",
+     "items": {
+      "$ref": "comun.schema.json#/$defs/id_catalogo"
+     }
+    },
     "nota": {
      "type": "string"
     }

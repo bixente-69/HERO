@@ -92,11 +92,7 @@ export const TXT_TIENDAS = {
   // Inventario
   inventario: 'Lo que tiene',
   ayudaInventario: 'Lo que lleve puesto es lo que usará al salir a la próxima misión',
-  loLlevaPuesto: '✓ Lo lleva puesto',
-  enMochila: 'En la mochila',
-  quitarselo: 'Quitárselo',
-  ponerselo: 'Ponérselo',
-  equipoCambiado: 'Equipo actualizado.',
+  guardandoEquipo: 'Un momento…',
   errorEquipo: 'No se pudo cambiar el equipo.',
 
   // Avisos

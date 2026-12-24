@@ -1,5 +1,7 @@
 import { buscarEntrada, objetoLlevable } from '../calculo/catalogo.js';
-import { motivoNoEquipable } from '../calculo/equipo.js';
+import { ordenarPuestos, quitarDeHueco } from '../../05_NUCLEO/src/huecos.js';
+import { dadosParaOrdenar } from '../calculo/ataque_ficha.js';
+import { motivoNoEquipable, ponerObjeto } from '../calculo/equipo.js';
 import { anadirEquipo, sinUndefined } from './comun.js';
 import { clonar } from './util.js';
 import { esVendible, precioDeVenta } from './precios.js';
@@ -20,11 +22,13 @@ const fijarEquipo = (personaje, op, catalogo, opts = {}) => {
     return sinUndefined({
       ref: dada.ref,
       equipado: dada.equipado ?? anterior?.equipado,
+      hueco: (dada.equipado ?? anterior?.equipado) === true ? (dada.hueco ?? anterior?.hueco) : undefined,
       cantidad: (dada.cantidad ?? 1) > 1 ? (dada.cantidad ?? 1) : undefined,
       origen: anterior?.origen ?? 'tesoro',
       nota: anterior?.nota,
     });
   });
+  copia.equipo = ordenarPuestos(copia.equipo, (ref) => buscarEntrada(catalogo, ref), dadosParaOrdenar(copia)).equipo;
   return { personaje: copia, historial: sinUndefined({ nota: op.nota }), eventos: [], equipo: true };
 };
 
@@ -51,17 +55,23 @@ const anotarTesoro = (personaje, op, catalogo) => {
 };
 
 const equipar = (personaje, op, catalogo) => {
-  const indice = (personaje.equipo ?? []).findIndex((objeto) => objeto.ref === op.objeto);
-  if (indice < 0) return { rechazo: 'objeto_no_poseido' };
+  const piezas = (personaje.equipo ?? []).filter((objeto) => objeto.ref === op.objeto);
+  if (piezas.length === 0) return { rechazo: 'objeto_no_poseido' };
   const despues = op.equipado !== false;
   if (despues) {
     const motivo = motivoNoEquipable(personaje, op.objeto, catalogo);
     if (motivo !== null) return { rechazo: motivo };
   }
-  const copia = clonar(personaje);
-  const antes = copia.equipo[indice].equipado === true;
-  copia.equipo[indice].equipado = despues;
-  return { personaje: copia, historial: { campo: op.objeto, antes, despues }, eventos: [], equipo: true };
+  const antes = piezas.some((pieza) => pieza.equipado === true);
+  if (!despues) {
+    const copia = { ...clonar(personaje), equipo: quitarDeHueco(personaje.equipo, op.objeto) };
+    return { personaje: copia, historial: { campo: op.objeto, antes, despues }, eventos: [], equipo: true };
+  }
+  const { personaje: copia, desplazados } = ponerObjeto(clonar(personaje), op.objeto, catalogo, op.hueco);
+  // Para «Deshacer»: lo que se ha guardado y, si es un anillo, en qué sitio estaba.
+  const sitio = copia.equipo.find((pieza) => pieza.ref === op.objeto && pieza.equipado === true)?.hueco;
+  const nota = desplazados.length > 0 ? `a la mochila: ${desplazados.join(', ')}${sitio ? ` (${sitio})` : ''}` : undefined;
+  return { personaje: copia, historial: sinUndefined({ campo: op.objeto, antes, despues, nota }), eventos: [], equipo: true, desplazados };
 };
 
 const comprar = (personaje, op, catalogo, opts) => {

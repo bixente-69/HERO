@@ -471,7 +471,7 @@ export function dibujarEquipo(doc, datos = {}, manejadores = {}) {
   secEquipo.className = 'sec-equipo';
 
   const hEquipo = doc.createElement('h3');
-  hEquipo.textContent = 'Equipo';
+  hEquipo.textContent = datos.conHuecos ? 'Añadir equipo' : 'Equipo';
   secEquipo.append(hEquipo);
 
   const ulEquipo = doc.createElement('ul');
@@ -549,7 +549,8 @@ export function dibujarEquipo(doc, datos = {}, manejadores = {}) {
     liEq.append(lblEq);
     ulEquipo.append(liEq);
   }
-  secEquipo.append(ulEquipo);
+  // 23/12/2026: con la hoja de huecos, lo que lleva y su mochila se ven allí; esta lista queda para cuando no hay catálogo
+  if (!datos.conHuecos) secEquipo.append(ulEquipo);
 
   // Panel Añadir objeto
   if (!datos.sinCatalogo) {

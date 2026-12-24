@@ -1,5 +1,5 @@
 import { figuraPorId } from '../nucleo/estado.js';
-import { buscarEnCatalogo, esEntradaDeArma, itemsEquipados, puedeEquipar, recalcularDados } from '../nucleo/equipo.js';
+import { anunciarEquipo, buscarEnCatalogo, ponerse, puedeEquipar } from '../nucleo/equipo.js';
 
 export const tipo = 'elegir_equipo';
 export const tanda = 'A3d';
@@ -57,17 +57,10 @@ export function aplicar(ctx, accion) {
     heroe.equipo = [];
   }
 
+  const desplazados = [];
   for (const objId of objetos) {
-    const entrada = buscarEnCatalogo(catalogo, objId);
-    const esArma = esEntradaDeArma(entrada);
-    if (esArma) {
-      heroe.arma = objId;
-    }
-    heroe.equipo.push({ ref: objId, equipado: true });
-  }
-
-  if ('equipado' in heroe) {
-    delete heroe.equipado;
+    heroe.equipo.push({ ref: objId, equipado: false });
+    desplazados.push(...ponerse(catalogo, heroe, objId)); // R14: uno por hueco, y lo que choque a la mochila
   }
 
   ctx.emitir({
@@ -76,18 +69,7 @@ export function aplicar(ctx, accion) {
     objetos: [...objetos],
   });
 
-  recalcularDados(ctx, heroe);
-
-  if (!ctx.eventos.some((e) => e.tipo === 'equipo_cambiado')) {
-    ctx.emitir({
-      tipo: 'equipo_cambiado',
-      figura: heroe.id,
-      equipado: itemsEquipados(heroe),
-      arma: heroe.arma ?? null,
-      ataque_dados: heroe.ataque_dados,
-      defensa_dados: heroe.defensa_dados,
-    });
-  }
+  anunciarEquipo(ctx, heroe, desplazados);
 }
 
 export function plantillas(estado, actor) {
