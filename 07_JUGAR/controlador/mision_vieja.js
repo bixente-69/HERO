@@ -134,8 +134,41 @@ function seRoboAlgunaCarta(registro) {
 }
 
 /**
+ * 24/12/2026 (0.38.2, M12): la partida copia la ficha de cada monstruo al empezar, y las empezadas con la misión o el motor de antes
+ * traen al Señor de los Brujos de la M14 (10 casillas, 5 dados y Tempestad). A los monstruos con cifras propias en la misión
+ * (`quest.monsters[].stats`) se les ponen esas cifras y solo los hechizos que les da. Lo ya jugado (Cuerpo, casilla, hechizos usados) no cambia.
+ */
+function ponerFichasDeLaMision(estado, paquete) {
+  const CIFRAS = { movimiento: 'movimiento', ataque: 'ataque_dados', defensa: 'defensa_dados' };
+  let n = 0;
+  for (const m of paquete.quest?.monsters ?? []) {
+    if (!m?.stats || typeof m.stats !== 'object') continue;
+    const f = (estado.figuras ?? []).find((x) => x?.bando === 'monstruo' && x.ref === m.kind && x.pos_inicial === m.at);
+    if (!f) continue;
+    for (const [cifra, clave] of Object.entries(CIFRAS)) {
+      if (typeof m.stats[cifra] !== 'number' || f[clave] === m.stats[cifra]) continue;
+      f[clave] = m.stats[cifra];
+      n += 1;
+    }
+    if (!Array.isArray(m.hechizos) || !Array.isArray(f.hechizos)) continue;
+    const quedan = m.hechizos.map((h) => h?.ref);
+    // Si un hechizo venía repetido se conserva el ya usado: no se le devuelve ninguno.
+    const orden = [...f.hechizos].sort((a, b) => Number(b?.usado === true) - Number(a?.usado === true));
+    const suyos = new Set(orden.filter((h) => {
+      const i = quedan.indexOf(h?.ref);
+      if (i >= 0) quedan.splice(i, 1);
+      return i >= 0;
+    }));
+    if (suyos.size === f.hechizos.length) continue;
+    f.hechizos = f.hechizos.filter((h) => suyos.has(h));
+    n += 1;
+  }
+  return n > 0;
+}
+
+/**
  * Completa en `estado` los sucesos y el mazo de tesoro que le falten. Devuelve la lista de lo que cambió
- * (['sucesos', 'umbrales', 'botin', 'limpio', 'salida', 'artefacto', 'mazo']), vacía si nada.
+ * (['sucesos', 'umbrales', 'botin', 'limpio', 'salida', 'artefacto', 'fichas', 'mazo']), vacía si nada.
  */
 export function completarMisionVieja(estado, paqueteActual, registro = []) {
   const cambios = [];
@@ -266,6 +299,8 @@ export function completarMisionVieja(estado, paqueteActual, registro = []) {
     });
     if (n > 0) cambios.push('artefacto');
   }
+
+  if (estado.fin?.cerrada !== true && ponerFichasDeLaMision(estado, paqueteActual)) cambios.push('fichas');
 
   const mazo = estado.mazos?.tesoro;
   const vacio = !mazo || ((mazo.robo ?? []).length === 0 && (mazo.descarte ?? []).length === 0);

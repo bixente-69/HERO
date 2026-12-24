@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-24 · app 0.38.1 -->
+<!-- cuaderno: actualizado 2026-12-24 · app 0.38.2 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **24/12/2026 · versión 0.38.2** · **Barak Tor ya empezada**: al continuar una partida de antes, el **Señor de los Brujos** pasa a **1 casilla**, **2 dados** y sus cuatro hechizos. Lo jugado no se pierde.
 - **24/12/2026 · versión 0.38.1** · **Barak Tor (misión 12)**: el **Señor de los Brujos** no aparece hasta que un héroe **entra** en su cripta. Avanza **1 casilla** por turno, ataca con **2 dados** y lanza cuatro hechizos: Invocar Muertos Vivientes, Miedo, Bola en Llamas y Dominación. Antes tenía las cifras de la misión 14. El **bloque** del pasadizo cae en cuanto ha pasado el último héroe, aunque nadie se pare allí. Solo vale en partidas nuevas de esta misión.
 - **24/12/2026 · versión 0.38.1** · **Hechizos de Terror que no funcionaban**, en todas las misiones: **Miedo** se puede romper al empezar tu turno, **Dominación** pone al héroe en manos de Zargon e **Invocar Muertos Vivientes** trae a sus esqueletos, zombis y momias. Cómo van, en «Monstruos y Zargon». Las partidas ya empezadas también lo tienen al continuarlas.
 - **24/12/2026 · versión 0.38.0** · **Hoja de equipo nueva**: cada cosa tiene su **hueco** alrededor del héroe y se pone **arrastrándola** (con el dedo, mantén pulsado un momento) o tocándola y pulsando «Ponérselo». Lo demás está en la **mochila**, ordenada por tipos. Está en «Mis héroes» y en las tiendas del pueblo.
