@@ -1,6 +1,7 @@
 // 07_JUGAR · punto de entrada de la pieza `jugar@1` (A7). El núcleo llama a iniciar(api) y, al abrir el área Jugar, a montar(raiz, ctx).
 // Esta pieza usa el motor REAL (api.proveedor('motor', 1)) y la lógica de personajes (api.proveedor('personaje', 1)); no calcula reglas.
 import { crearControlador } from './controlador/partida.js';
+import { crearVigilanteDeVersion } from './controlador/version_cargada.js';
 import { montarJugar } from './pantalla/jugar.js';
 import { configurar } from './pantalla/textos.js';
 import { formatearPartida, ordenarPartidas, configurarTitulos, tituloDeMision, humanizarId } from './controlador/lista_partidas.js';
@@ -12,6 +13,12 @@ let errorCarga = null;
 
 async function leerPorFetch(url) {
   const respuesta = await fetch(url);
+  if (!respuesta.ok) throw new Error(`No se pudo cargar ${url} (${respuesta.status}).`);
+  return respuesta.json();
+}
+/** Igual, pero preguntando siempre al servidor: para saber qué versión hay ahora mismo. */
+async function leerSinCache(url) {
+  const respuesta = await fetch(url, { cache: 'no-store' });
   if (!respuesta.ok) throw new Error(`No se pudo cargar ${url} (${respuesta.status}).`);
   return respuesta.json();
 }
@@ -41,6 +48,8 @@ export async function iniciar(api, opciones = {}) {
 async function arrancar(api, opciones) {
   try { await api?.graficos?.cargar?.(); } catch (_) {}
   const leer = opciones.leer ?? leerPorFetch;
+  const leerVersion = opciones.leer ?? leerSinCache;
+  const comprobarVersion = crearVigilanteDeVersion(() => leerVersion(aqui('../05_NUCLEO/datos/version.json')));
   const importar = opciones.importar ?? ((url) => import(url));
   const motor = opciones.motor ?? api?.proveedor?.('motor', 1) ?? await importar(aqui('../03_MOTOR/index.js'));
   const personajes = opciones.personajes ?? api?.proveedor?.('personaje', 1) ?? await importar(aqui('../06_PERSONAJES/index.js'));
@@ -65,6 +74,7 @@ async function arrancar(api, opciones) {
     ficheros: opciones.ficheros ?? api?.ficheros,
     ahora: opciones.ahora,
     nuevoId: opciones.nuevoId,
+    comprobarVersion,
     escenas: ajustes.escenas_combate !== false,
     catalogoApp: () => personajes?.controladorActual?.()?.catalogo?.() ?? null,
     // Campo misión 4: al continuar, completar el objetivo con lo que diga la misión de la campaña (arcones a la escalera)

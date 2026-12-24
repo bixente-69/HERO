@@ -4049,7 +4049,8 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
           }
         } else {
           if (estado === 'cerrada' || estado === 'secreta') {
-            avisoLocal = { tipo: 'info', texto: t('puerta_lejos', {}, 'La puerta está lejos') };
+            const sello = controlador?.selloDePuertaAlLado?.(id);
+            avisoLocal = { tipo: 'info', texto: sello ? textoMotivo('puerta_sellada', sello.motivo) : t('puerta_lejos', {}, 'La puerta está lejos') };
             render();
           }
         }

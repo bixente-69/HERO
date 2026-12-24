@@ -7,6 +7,7 @@ import * as motorPorDefecto from '../../03_MOTOR/index.js';
 import * as personajesPorDefecto from '../../06_PERSONAJES/index.js';
 import { ataquesDeFicha } from '../../06_PERSONAJES/calculo/ataque_ficha.js';
 import { esHuecoDeArma, huecoDe } from '../../05_NUCLEO/src/huecos.js';
+import { bordePuerta } from '../../03_MOTOR/geometria/geometria.js';
 import { paqueteParaMotor } from './catalogo.js';
 import { completarMisionVieja } from './mision_vieja.js';
 import { describirPendiente, respuestaTirada, respuestaEleccion } from './pendientes.js';
@@ -477,6 +478,7 @@ export function crearControlador(deps = {}) {
     if (!paqueteEntrada || typeof paqueteEntrada !== 'object') {
       throw new Error('Falta el paquete de misión para iniciar una partida nueva');
     }
+    await deps.comprobarVersion?.(); // app a medio actualizar: avisa antes de crear nada
 
     let paqueteResuelto = paqueteEntrada;
     let rutaJugadores = false;
@@ -1992,6 +1994,16 @@ export function crearControlador(deps = {}) {
     return resultado;
   }
 
+  /** Sello de la puerta que el héroe del turno tiene al lado: { motivo } con lo que dice la misión; null si no está al lado o no está sellada. */
+  function selloDePuertaAlLado(id) {
+    const estado = partidaActual?.estado;
+    const puerta = (estado?.tablero?.puertas ?? []).find((p) => String(p?.id) === String(id));
+    const pos = (estado?.figuras ?? []).find((f) => f?.id === estado?.turno?.actor)?.pos;
+    if (!puerta?.sello || !pos) return null;
+    const { a, b } = bordePuerta(puerta);
+    return pos === a || pos === b ? { motivo: puerta.sello.motivo ?? null } : null;
+  }
+
   function hoja(figuraId) {
     if (!partidaActual?.estado) return null;
     const f = motor.figuraPorId(partidaActual.estado, figuraId);
@@ -2484,6 +2496,7 @@ export function crearControlador(deps = {}) {
     figura,
     heroes,
     hoja,
+    selloDePuertaAlLado,
     nombre,
     miniatura,
     entrada,
