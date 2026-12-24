@@ -1,6 +1,6 @@
 import { figuraPorId } from './estado.js';
 import { debePedirTirada } from './tiradas.js';
-import { caducar, gastarGuardados } from './estados.js';
+import { caducar, estaDominada, gastarGuardados } from './estados.js';
 import { romperSinMonstruosALaVista, tirarParaRomper } from './rotura_estados.js';
 import { casillaLibreDeEntrada, casillaLibreEnEscalera } from './escalera.js';
 import { comprobarEncierro } from './encierro.js';
@@ -127,8 +127,38 @@ export function tirarOPedir(ctx, { actor, para, dados, aportadas, contexto }) {
   return { dados: resultado.dados };
 }
 
+/** Descanso: recupera PM_POR_DESCANSO sin pasar de su máximo. */
+export function recuperarPmPorDescanso(ctx, figura) {
+  const pmAntes = figura.pm ?? 0;
+  const pmMax = figura.pm_max ?? pmAntes;
+  const pmDespues = Math.min(pmMax, pmAntes + PM_POR_DESCANSO);
+  figura.pm = pmDespues;
+  const delta = pmDespues - pmAntes;
+  if (delta > 0) {
+    ctx.emitir({
+      tipo: 'pm_cambiados',
+      figura: figura.id,
+      delta,
+      pm_antes: pmAntes,
+      pm_despues: pmDespues,
+      motivo: 'descanso',
+    });
+  }
+}
+
+/**
+ * R15 (24/12/2026, decidido por el usuario): el dominado con 0 Puntos Mentales no tiene dados para librarse ni puede descansar. Terminar
+ * su turno le cuenta como descanso: así, al empezar el siguiente, ya tira 1 dado.
+ */
+function descansaPorDominio(estado, figura) {
+  return figura.pm === 0 && figura.vivo !== false
+    && estado.turno.accion_usada !== true && estado.turno.movimiento?.estado === 'sin_empezar'
+    && estaDominada(estado, figura);
+}
+
 export function terminarTurnoHeroe(ctx, figura, motivo) {
   const turno = ctx.estado.turno;
+  if (motivo === 'voluntario' && descansaPorDominio(ctx.estado, figura)) recuperarPmPorDescanso(ctx, figura);
   delete turno.ataque_adicional;
   // 09/12/2026: si acaba el turno a mitad de un movimiento hecho con «A través de la Roca», el hechizo se gasta.
   if (turno.movimiento?.estado === 'en_curso' && turno.movimiento.casillas_gastadas > 0) {

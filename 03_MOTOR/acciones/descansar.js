@@ -5,7 +5,7 @@ import {
 import {
   comprobarTurnoDeFigura,
   consumirAccion,
-  PM_POR_DESCANSO,
+  recuperarPmPorDescanso,
   terminarTurnoHeroe,
 } from '../nucleo/turno.js';
 
@@ -21,22 +21,7 @@ export function aplicar(ctx, accion) {
     ctx.rechazar('movimiento_terminado');
   }
 
-  const pmAntes = figura.pm ?? 0;
-  const pmMax = figura.pm_max ?? pmAntes;
-  const pmDespues = Math.min(pmMax, pmAntes + PM_POR_DESCANSO);
-  figura.pm = pmDespues;
-  const delta = pmDespues - pmAntes;
-  if (delta > 0) {
-    ctx.emitir({
-      tipo: 'pm_cambiados',
-      figura: figura.id,
-      delta,
-      pm_antes: pmAntes,
-      pm_despues: pmDespues,
-      motivo: 'descanso',
-    });
-  }
-
+  recuperarPmPorDescanso(ctx, figura);
   consumirAccion(ctx, tipo);
   ctx.estado.turno.movimiento.restante = 0;
   ctx.estado.turno.movimiento.estado = 'terminado';

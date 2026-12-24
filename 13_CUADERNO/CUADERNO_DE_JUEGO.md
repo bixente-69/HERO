@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-24 · app 0.38.4 -->
+<!-- cuaderno: actualizado 2026-12-24 · app 0.38.5 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **24/12/2026 · versión 0.38.5** · **Dominado con 0 Puntos Mentales**: terminar su turno le cuenta como **descanso** (recupera 1 PM), y al empezar el siguiente ya tira 1 dado para librarse. Antes no podía librarse nunca. También en partidas ya empezadas.
 - **24/12/2026 · versión 0.38.4** · **Monstruo errante**, en todas las misiones: al salir su carta aparece junto a ti el monstruo de la misión y **te ataca en el acto**. Antes la carta salía siempre vacía.
 - **24/12/2026 · versión 0.38.4** · **Mazo de tesoro completo**, en todas las misiones: 25 cartas en vez de 12, con 6 de Monstruo Errante, 4 de peligro y 3 Pociones Curativas. Buscar tesoro es más arriesgado.
 - **24/12/2026 · versión 0.38.4** · **Barak Tor (misión 12)**: ya no te paras en la esquina del bloque si te sobra movimiento. También en partidas ya empezadas.
@@ -197,7 +198,7 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 - **No hay límite de figuras** (R4).
 - **Librarse de un hechizo de Terror** (Dormir, Miedo, Dominación; R15): tiras 1 dado rojo por cada Punto Mental que te quede; con un 6 se rompe. Se tira al empezar cada turno tuyo. Contra Dormir y Dominación también se tira en el acto, al recibirlo; contra Miedo, no.
 - **Miedo**: atacas con 1 solo dado.
-- **Dominación**: en tu turno solo puedes terminarlo. En el turno de Zargon, después de sus monstruos, la app te mueve hacia el compañero más cercano con tus dados de movimiento y, si llegas a su lado, le atacas cuerpo a cuerpo con los tuyos. No pisas trampas, ni usas hechizos ni objetos. Empieza en el turno de Zargon siguiente al del hechizo.
+- **Dominación**: en tu turno solo puedes terminarlo. Si estás a **0 PM**, terminarlo te cuenta como descanso: recuperas 1 PM y en tu turno siguiente ya tiras 1 dado para librarte. En el turno de Zargon, después de sus monstruos, la app te mueve hacia el compañero más cercano con tus dados de movimiento y, si llegas a su lado, le atacas cuerpo a cuerpo con los tuyos. No pisas trampas, ni usas hechizos ni objetos. Empieza en el turno de Zargon siguiente al del hechizo.
 - **Invocar Muertos Vivientes**: Zargon tira 1 dado rojo. Con 1 o 2 salen 4 esqueletos; con 3 o 4, 3 esqueletos y 2 zombis; con 5 o 6, 2 zombis y 2 momias. Aparecen junto a quien lo lanza y actúan desde el turno de Zargon siguiente.
 
 ## Fin de misión, muerte y campañas
