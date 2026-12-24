@@ -319,7 +319,7 @@ function volverATirar(ctx, ocupante, azar, origen, dados) {
 // A1b (M12, nota C): cae el bloque de la trampa de esa casilla sin que nadie la pise; la casilla queda cerrada para siempre.
 function caerBloque(ctx, casilla) {
   const trampa = (ctx.estado.tablero?.trampas ?? []).find((t) => t?.pos === casilla && t.activada !== true
-    && perfilTrampa(entradaCatalogo(ctx.estado, t.ref)).bloquea);
+    && perfilTrampa(entradaCatalogo(ctx.estado, t.ref), t).bloquea);
   if (!trampa) return [];
   const entrada = entradaCatalogo(ctx.estado, trampa.ref);
   trampa.activada = true;

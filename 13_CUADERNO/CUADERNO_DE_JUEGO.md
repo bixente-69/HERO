@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-24 · app 0.38.3 -->
+<!-- cuaderno: actualizado 2026-12-24 · app 0.38.4 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,10 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **24/12/2026 · versión 0.38.4** · **Monstruo errante**, en todas las misiones: al salir su carta aparece junto a ti el monstruo de la misión y **te ataca en el acto**. Antes la carta salía siempre vacía.
+- **24/12/2026 · versión 0.38.4** · **Mazo de tesoro completo**, en todas las misiones: 25 cartas en vez de 12, con 6 de Monstruo Errante, 4 de peligro y 3 Pociones Curativas. Buscar tesoro es más arriesgado.
+- **24/12/2026 · versión 0.38.4** · **Barak Tor (misión 12)**: ya no te paras en la esquina del bloque si te sobra movimiento. También en partidas ya empezadas.
+- **24/12/2026 · versión 0.38.4** · **En busca del Filo del Espíritu (misión 13)**: los bloques son **derrumbes** que no cierran el paso (R16), y para ganar un héroe vivo tiene que **sacar la espada**. También en partidas ya empezadas.
 - **24/12/2026 · versión 0.38.3** · **Avisos más claros**: si tocas una **puerta sellada** que tienes al lado, la app dice por qué no se abre, en vez de «La puerta está lejos». Si HERO se actualiza mientras lo tienes abierto, te pide **cerrarlo y volver a abrirlo** antes de empezar una misión.
 - **24/12/2026 · versión 0.38.2** · **Barak Tor ya empezada**: al continuar una partida de antes, el **Señor de los Brujos** pasa a **1 casilla**, **2 dados** y sus cuatro hechizos. Lo jugado no se pierde.
 - **24/12/2026 · versión 0.38.1** · **Barak Tor (misión 12)**: el **Señor de los Brujos** no aparece hasta que un héroe **entra** en su cripta. Avanza **1 casilla** por turno, ataca con **2 dados** y lanza cuatro hechizos: Invocar Muertos Vivientes, Miedo, Bola en Llamas y Dominación. Antes tenía las cifras de la misión 14. El **bloque** del pasadizo cae en cuanto ha pasado el último héroe, aunque nadie se pare allí. Solo vale en partidas nuevas de esta misión.
@@ -122,6 +126,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 - **Desactivar (R2)**: parado delante de la trampa (o encima, si ya estabas), gastando tu acción. Varias trampas seguidas en esa dirección se desactivan a la vez, con los mismos dados que para cruzarlas. Con **Conjunto de Herramientas** hay que sacar 3 o más en todos; con la intuición del **Enano**, 2 o más (solo falla un 1). Si fallas no pasa nada malo: puedes reintentarlo con otra acción.
 - **Lanzas, dardos y dagas** que ya saltaron se quedan a la vista, en gris, y no vuelven a saltar. Los fosos y las trampas fijas siguen activos.
 - **Foso abierto (R3)**: en un foso que ya se abrió **no se para nadie**: ni acabas el movimiento dentro ni bajas a pelear desde ahí. Solo se salta, y la casilla de detrás tiene que estar libre. Si al otro lado hay un monstruo, busca otro camino o un arma de alcance. Caer en un foso **oculto** sigue igual: pierdes 1 PC, se acaba tu turno y desde dentro atacas y defiendes con 1 dado menos.
+- **Derrumbes (R16, solo misión 13)**: al pisar uno tiras **1 dado rojo**: con 4, 5 o 6 pierdes 1 PC; con el **Yelmo puesto**, solo con un 6. No corta tu movimiento, no cierra el paso y no se salta. Queda a la vista y se vuelve a tirar **cada vez** que alguien lo pisa. Si te deja a 0 y te salvas con una poción o un hechizo, sigues tu camino. A los monstruos no les afecta.
 - **Monstruos**: no les afectan las trampas, salvo los fosos a la vista y los bloques caídos, que rodean.
 
 ## Combate
@@ -169,7 +174,8 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 - **Cada objeto, arma, armadura y hechizo hace exactamente lo que dice su carta**, también quién puede usarlo. Si no se puede, la app dice por qué (por ejemplo, el Mago no lleva armadura pesada).
 - **Beber una poción es gratis**; usar un pergamino gasta la acción.
 - **Dar un objeto** a otro héroe es gratis desde «…».
-- **Cartas de tesoro**: dan oro, pociones u objetos, pero casi la mitad traen peligros o monstruos errantes.
+- **Cartas de tesoro**: dan oro, pociones u objetos, pero 10 de las 25 traen un peligro (4) o un monstruo errante (6). Esas vuelven al mazo y pueden salir otra vez.
+- **Monstruo errante**: aparece pegado a quien buscaba, el que diga la misión, y le ataca en el acto; te defiendes y sigues tu turno. Si no cabe pegado a ti, sale lo más cerca posible y no ataca hasta el turno de Zargon. En El Castillo Misterioso (misión 10) es el Fantasma de Ollar: se ríe y desaparece.
 - **La carta del héroe enseña de dónde sale cada cifra**: lo que pone su carta y lo que suma cada cosa que lleva.
 - **Artefactos de ataque y defensa (R7)**: los que suben los dados ahora **sí cuentan en partida**.
 - **Armas contra un tipo de enemigo (R7)**: si un arma da más dados contra cierto enemigo, la app los suma al atacarle.

@@ -4,6 +4,12 @@ import { elementoPorRef, entradaCatalogo, figuraPorId } from './estado.js';
 import { terminarTurnoHeroe, tirarOPedir } from './turno.js';
 import { puedePasar, salaDe } from '../geometria/geometria.js';
 import { revelar } from '../geometria/niebla.js';
+import { esDerrumbe, trampaEnEspera } from '../geometria/movimiento.js';
+import { itemsEquipados } from './equipo.js';
+
+// R16 (24/12/2026, M13): el derrumbe se tira con 1 dado rojo y hiere con 4 o más; con el Yelmo puesto, solo con un 6.
+export const DERRUMBE_HIERE = 4;
+export const DERRUMBE_HIERE_CON_YELMO = 6;
 
 function numeroNoNegativo(valor) {
   return typeof valor === 'number' && Number.isFinite(valor) && valor >= 0
@@ -11,7 +17,14 @@ function numeroNoNegativo(valor) {
     : 0;
 }
 
-export function perfilTrampa(entrada) {
+/** Perfil de la trampa según su carta; `trampa` (la del tablero) es necesaria si la misión le da una regla propia. */
+export function perfilTrampa(entrada, trampa = null) {
+  if (esDerrumbe(trampa)) {
+    return {
+      pcFijo: 0, dados: 0, terminaTurno: false, ficha: false, bloquea: false, desaparece: false,
+      desactivable: /^s[ií]/i.test(String(entrada?.desactivable ?? '')), saltable: 'no', efectoEnTexto: false, derrumbe: true,
+    };
+  }
   const pcFijo = numeroNoNegativo(entrada?.dano?.pc_fijo);
   const dados = numeroNoNegativo(entrada?.dano?.dados_combate);
   const textoSalto = String(entrada?.saltable ?? '');
@@ -115,7 +128,7 @@ function ponerPendienteDeBloque(ctx, figura, trampa) {
 
 export function concluirActivacion(ctx, figura, trampa, opciones = {}) {
   const entrada = entradaDeTrampa(ctx, trampa);
-  const perfil = perfilTrampa(entrada);
+  const perfil = perfilTrampa(entrada, trampa);
   const danoAplicado = numeroNoNegativo(opciones.danoAplicado);
   const detiene = perfil.ficha
     || perfil.bloquea
@@ -191,14 +204,30 @@ function textoDeTrampa(ctx, trampa, entrada) {
   ctx.emitir(evento);
 }
 
+/** Número desde el que un derrumbe hiere a esta figura. */
+export function derrumbeHiereDesde(figura) {
+  return itemsEquipados(figura).includes('yelmo') ? DERRUMBE_HIERE_CON_YELMO : DERRUMBE_HIERE;
+}
+
+function golpesDeTrampa(figura, trampa, dados) {
+  if (esDerrumbe(trampa)) {
+    const desde = derrumbeHiereDesde(figura);
+    return (dados ?? []).some((dado) => dado?.dado === 'movimiento' && Number(dado.resultado) >= desde) ? 1 : 0;
+  }
+  return (dados ?? []).filter((dado) => dado?.dado === 'combate' && dado.resultado === 'calavera').length;
+}
+
 export function resolverDadosTrampa(ctx, figura, trampa, dados, opciones = {}) {
-  const calaveras = (dados ?? []).filter(
-    (dado) => dado?.dado === 'combate' && dado.resultado === 'calavera'
-  ).length;
+  const calaveras = golpesDeTrampa(figura, trampa, dados);
   let danoAplicado = numeroNoNegativo(opciones.danoAplicado);
   if (calaveras > 0) {
     danoAplicado += aplicarDano(ctx, figura, calaveras, trampa);
     if (figura.pc === 0) {
+      // R16: el derrumbe no corta el turno; si se salva, sigue el camino que le quedaba (nucleo.js, seguirTrasDerrumbe).
+      const rescate = ctx.estado.pendiente;
+      if (esDerrumbe(trampa) && rescate?.para === 'salvar_heroe' && rescate.actor === figura.id) {
+        rescate.contexto = { ...rescate.contexto, ruta_derrumbe: [...(opciones.rutaRestante ?? [])] };
+      }
       return {
         detenido: opciones.detencionEmitida === true,
         suspendido: false,
@@ -220,9 +249,11 @@ export function resolverDadosTrampa(ctx, figura, trampa, dados, opciones = {}) {
 
 export function activarTrampa(ctx, figura, trampa, opciones = {}) {
   const entrada = entradaDeTrampa(ctx, trampa);
-  const perfil = perfilTrampa(entrada);
+  const perfil = perfilTrampa(entrada, trampa);
   const teniaFicha = trampa.ficha === true;
-  trampa.activada = true;
+  // El derrumbe no se gasta: queda a la vista y se vuelve a tirar cada vez que se pisa.
+  if (perfil.derrumbe) trampa.descubierta = true;
+  else trampa.activada = true;
   ctx.emitir({
     tipo: 'trampa_activada',
     trampa: trampa.id,
@@ -259,6 +290,17 @@ export function activarTrampa(ctx, figura, trampa, opciones = {}) {
         revelada: true,
       });
     }
+  }
+
+  if (perfil.derrumbe) {
+    const resultado = tirarOPedir(ctx, {
+      actor: figura.id,
+      para: 'trampa_dados',
+      dados: { movimiento: 1 },
+      contexto: contextoDeDados(trampa, perfil, opciones, 0, false),
+    });
+    if (!resultado) return { detenido: false, suspendido: true, continuar: false };
+    return resolverDadosTrampa(ctx, figura, trampa, resultado.dados, { causa: opciones.causa, rutaRestante: opciones.rutaRestante });
   }
 
   if (perfil.efectoEnTexto) textoDeTrampa(ctx, trampa, entrada);
@@ -397,7 +439,7 @@ export function repararBloquesCaidos(estado) {
   for (const trampa of trampas) {
     if (!trampa || trampa.activada !== true || trampa.pos == null) continue;
     const entrada = entradaCatalogo(estado, trampa.ref);
-    const perfil = perfilTrampa(entrada);
+    const perfil = perfilTrampa(entrada, trampa);
     if (!perfil.bloquea) continue;
     const id = `cb_${trampa.id}`;
     if (bloqueadas.some((item) => item?.id === id)) continue;
@@ -416,15 +458,9 @@ export function repararBloquesCaidos(estado) {
  */
 export function bloqueCaidoDe(estado, trampa) {
   if (!trampa || trampa.activada !== true || trampa.desactivada === true || trampa.id == null) return null;
-  if (!perfilTrampa(entradaCatalogo(estado, trampa.ref)).bloquea) return null;
+  if (!perfilTrampa(entradaCatalogo(estado, trampa.ref), trampa).bloquea) return null;
   const id = `cb_${trampa.id}`;
   return (estado?.tablero?.casillas_bloqueadas ?? []).find((cb) => cb?.id === id) ?? null;
 }
 
-/** A1b: true si la trampa espera a que un momento aún sin ocurrir la haga caer (efecto «caer_bloque» en su casilla). */
-export function trampaEnEspera(estado, trampa) {
-  if (!trampa || trampa.desactivada === true || trampa.activada === true) return false;
-  const hechos = estado?.mision?.momentos_hechos ?? [];
-  return (estado?.mision?.momentos ?? []).some((m) => !hechos.includes(m?.id)
-    && (m?.efectos ?? []).some((e) => e?.tipo === 'caer_bloque' && e.casilla === trampa.pos));
-}
+export { trampaEnEspera };

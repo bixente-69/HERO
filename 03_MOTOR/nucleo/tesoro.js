@@ -5,7 +5,8 @@ import { sacarNumero } from './rng.js';
 import { casillasDePieza } from './coordenadas.js';
 import { salaDe } from '../geometria/geometria.js';
 import { monstruosALaVista, zonaDeBusqueda } from './zona.js';
-import { aplicar as colocarMonstruo } from '../acciones/colocar_monstruo.js';
+import { aplicar as colocarMonstruo, objetivos as casillasParaColocar } from '../acciones/colocar_monstruo.js';
+import { atacarComoErrante } from '../acciones/atacar.js';
 import { tratarDanoRecibido } from './muerte.js';
 import { aplicarEfectos, resolverEntrada } from './efectos.js';
 import { anotarOroHallado, anotarObjetoHallado } from './hallazgos.js';
@@ -327,6 +328,17 @@ export function robarCarta(ctx, mazo = 'tesoro', actor = null) {
   return cartaId;
 }
 
+/** Peligros y monstruos errantes vuelven al mazo, que se baraja (TESORO-20). */
+function devolverAlMazo(ctx, id) {
+  const mazoTesoro = ctx.estado?.mazos?.tesoro;
+  if (!mazoTesoro) return;
+  mazoTesoro.robo = mazoTesoro.robo ?? [];
+  mazoTesoro.robo.push(id);
+  ctx.emitir({ tipo: 'carta_devuelta', mazo: 'tesoro', carta: id, barajado: true });
+  if (mazoTesoro.robo.length > 1) barajar(mazoTesoro.robo, ctx.rng);
+  ctx.emitir({ tipo: 'mazo_barajado', mazo: 'tesoro' });
+}
+
 /**
  * Interpreta y aplica la carta de tesoro o tesoro especial hallado por el actor:
  * - oro -> suma oro a la figura, emite tesoro_encontrado { actor, hallazgo: 'oro', objeto, cantidad }
@@ -334,7 +346,7 @@ export function robarCarta(ctx, mazo = 'tesoro', actor = null) {
  * - pergamino/hechizo -> entra en equipo del héroe, emite tesoro_encontrado { actor, hallazgo: 'pergamino', objeto }
  * - artefacto -> entra en equipo, emite tesoro_encontrado { actor, hallazgo: 'artefacto', objeto } y artefacto_identificado { objeto, poder }
  * - vacío / mazo vacío -> emite tesoro_encontrado { actor, hallazgo: 'vacio' }
- * - monstruo errante -> colocar_monstruo (motivo: 'errante', junto_a: actor)
+ * - monstruo errante -> colocar_monstruo (motivo: 'errante', junto_a: actor), ataque inmediato y carta de vuelta al mazo
  * - peligro -> texto_zona público + peligro_resuelto + daño/efectos + carta_devuelta + mazo_barajado
  */
 export function resolverCarta(ctx, actor, cartaId) {
@@ -484,32 +496,27 @@ export function resolverCarta(ctx, actor, cartaId) {
       ctx.estado.tablero?.monstruo_errante ??
       null;
 
-    if (!refMonstruo) {
-      ctx.emitir({
-        tipo: 'tesoro_encontrado',
-        actor,
-        hallazgo: 'vacio',
-        objeto: id,
-      });
-      const mazoTesoro = ctx.estado?.mazos?.tesoro;
-      if (mazoTesoro && Array.isArray(mazoTesoro.descarte)) {
-        mazoTesoro.descarte.push(id);
+    const ficha = refMonstruo ? ctx.catalogo(refMonstruo) : null;
+    const colocar = { tipo: 'colocar_monstruo', actor: 'sistema', motivo: 'errante', junto_a: actor, ref: refMonstruo };
+    const cabe = ficha != null && casillasParaColocar(ctx.estado, colocar).length > 0;
+
+    // TESORO-20: la carta vuelve siempre al mazo y puede salir otra vez en la misma misión.
+    devolverAlMazo(ctx, id);
+
+    if (!cabe) {
+      // Sin cifras no combate: solo se cuenta lo que dice la misión (M10, el Fantasma de Ollar se ríe y desaparece).
+      const cuento = ficha && !ficha.stats ? ficha.habilidad_texto : null;
+      if (cuento) {
+        ctx.emitir({ tipo: 'texto_zona', clase: 'carta', texto: cuento, publico: true, leido_por: actor, nota: 'monstruo_errante' });
       }
+      ctx.emitir({ tipo: 'tesoro_encontrado', actor, hallazgo: 'vacio', objeto: id });
       return { tipo: 'vacio' };
     }
 
-    colocarMonstruo(ctx, {
-      tipo: 'colocar_monstruo',
-      actor: 'sistema',
-      motivo: 'errante',
-      junto_a: actor,
-      ref: refMonstruo,
-    });
-
-    const mazoTesoro = ctx.estado?.mazos?.tesoro;
-    if (mazoTesoro && Array.isArray(mazoTesoro.descarte)) {
-      mazoTesoro.descarte.push(id);
-    }
+    colocarMonstruo(ctx, colocar);
+    const aparecido = [...ctx.eventos].reverse().find((e) => e.tipo === 'monstruo_aparece')?.monstruo;
+    const monstruo = ctx.estado.figuras.find((f) => f?.id === aparecido);
+    if (monstruo) atacarComoErrante(ctx, monstruo, figura);
     return { tipo: 'monstruo_errante', monstruo: refMonstruo };
   }
 
@@ -575,25 +582,7 @@ export function resolverCarta(ctx, actor, cartaId) {
       tratarDanoRecibido(ctx, figura, { origen: 'trampa', fuente: id });
     }
 
-    // Return card to deck and reshuffle
-    const mazoTesoro = ctx.estado?.mazos?.tesoro;
-    if (mazoTesoro) {
-      mazoTesoro.robo = mazoTesoro.robo ?? [];
-      mazoTesoro.robo.push(id);
-      ctx.emitir({
-        tipo: 'carta_devuelta',
-        mazo: 'tesoro',
-        carta: id,
-        barajado: true,
-      });
-      if (mazoTesoro.robo.length > 1) {
-        barajar(mazoTesoro.robo, ctx.rng);
-      }
-      ctx.emitir({
-        tipo: 'mazo_barajado',
-        mazo: 'tesoro',
-      });
-    }
+    devolverAlMazo(ctx, id);
     return { tipo: 'peligro' };
   }
 

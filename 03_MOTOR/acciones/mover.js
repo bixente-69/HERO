@@ -17,7 +17,7 @@ import {
   gastarMovimiento,
   tirarOPedir,
 } from '../nucleo/turno.js';
-import { casillasAlcanzables, evaluarRuta, tramosDeSalto, trampaALaVista, trampaSaltable, PASA_SALTO, todosLosDadosPasan } from '../geometria/movimiento.js';
+import { casillasAlcanzables, esDerrumbe, evaluarRuta, tramosDeSalto, trampaALaVista, trampaEnEspera, trampaSaltable, PASA_SALTO, todosLosDadosPasan } from '../geometria/movimiento.js';
 import { elementoPorRef } from '../nucleo/estado.js';
 import {
   caducar,
@@ -52,11 +52,20 @@ function terminaEnFosoAbierto(ctx, figura, ruta) {
   });
 }
 
+/**
+ * R16: un derrumbe no cierra el paso, tampoco con un compañero encima: se tira y se sigue. Para parar ahí un momento a tirar, el tramo
+ * se evalúa sin contar a quien está en esa casilla (la ruta entera ya se dio por buena con todos puestos).
+ */
+function estadoParaTirar(estado, figura, casilla, haySiguiente) {
+  if (!haySiguiente || !(estado.tablero.trampas ?? []).some((t) => t?.pos === casilla && esDerrumbe(t))) return estado;
+  return { ...estado, figuras: estado.figuras.filter((f) => f?.id === figura.id || !f?.pos || f.vivo === false || !casillasDePieza(f).includes(casilla)) };
+}
+
 function primeraTrampaActiva(estado, figura, ruta) {
   if (!esHeroeOAliado(figura)) return -1;
   const trampas = estado.tablero.trampas ?? [];
   return ruta.findIndex((casilla) => trampas.some(
-    (trampa) => trampa?.pos === casilla && trampa.desactivada !== true
+    (trampa) => trampa?.pos === casilla && trampa.desactivada !== true && !trampaEnEspera(estado, trampa)
   ));
 }
 
@@ -280,7 +289,8 @@ export function ejecutarRuta(ctx, figura, ruta, opciones = {}) {
   const indiceTrampa = primeraTrampaActiva(ctx.estado, figura, ruta);
   const recorrida = indiceTrampa >= 0 ? ruta.slice(0, indiceTrampa + 1) : [...ruta];
   const restante = indiceTrampa >= 0 ? ruta.slice(indiceTrampa + 1) : [];
-  const evaluacion = evaluarRutaConCarga(ctx.estado, figura.id, recorrida, Boolean(tieneCarga));
+  const paraTirar = estadoParaTirar(ctx.estado, figura, recorrida[recorrida.length - 1], restante.length > 0);
+  const evaluacion = evaluarRutaConCarga(paraTirar, figura.id, recorrida, Boolean(tieneCarga));
   if (!evaluacion.ok) ctx.rechazar(evaluacion.motivo, evaluacion.detalle);
 
   const desde = figura.pos;
@@ -395,7 +405,7 @@ export function aplicar(ctx, accion) {
   const seSalta = esHeroeOAliado(figura) && trampaALaVista(trampaEnIndice) && trampaSaltable(ctx.estado, trampaEnIndice);
   if (indiceTrampa >= 0 && indiceTrampa < accion.ruta.length - 1 && !seSalta) {
     const prefijo = evaluarRutaConCarga(
-      ctx.estado,
+      estadoParaTirar(ctx.estado, figura, accion.ruta[indiceTrampa], true),
       figura.id,
       accion.ruta.slice(0, indiceTrampa + 1),
       Boolean(tieneCarga)
@@ -456,6 +466,18 @@ function finalizarMovimientoConEstado(ctx, figura) {
   const movimiento = ctx.estado.turno?.movimiento;
   const terminado = !movimiento || movimiento.estado === 'terminado' || !(movimiento.restante > 0);
   gastarGuardados(ctx, figura, { conservarAtravesar: !terminado });
+}
+
+/**
+ * R16: quien se salva (poción o hechizo) de un derrumbe que lo dejó a 0 sigue la ruta que llevaba. Si algo nuevo la cierra, se queda
+ * donde está y puede moverse con lo que le quede.
+ */
+export function seguirRutaTrasRescate(ctx, figura, ruta) {
+  if (!Array.isArray(ruta) || ruta.length === 0) return;
+  const carga = tieneAtravesarEnemigo(ctx.estado.datos?.catalogo, figura);
+  if (!evaluarRutaConCarga(ctx.estado, figura.id, ruta, Boolean(carga)).ok) return;
+  ejecutarRuta(ctx, figura, ruta);
+  if (ctx.estado.pendiente == null) finalizarMovimientoConEstado(ctx, figura);
 }
 
 function resolverTrampaDados(ctx, { pendiente, dados }) {

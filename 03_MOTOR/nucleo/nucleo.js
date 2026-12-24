@@ -11,6 +11,7 @@ import { normalizarEstado, entradaCatalogo } from './estado.js';
 import { comprobarPartidaTerminada, comprobarPendiente } from './comprobaciones.js';
 import { tirar, pedirTirada } from './tiradas.js';
 import { TIPOS_ACCION, MANEJADORES, RESOLUTORES, tandaDe } from '../acciones/index.js';
+import { seguirRutaTrasRescate } from '../acciones/mover.js';
 import { calcularHallazgos } from './hallazgos.js';
 import { tratarDanoRecibido, resolverRescate } from './muerte.js';
 import { comprobarFin } from './fin.js';
@@ -48,6 +49,20 @@ export function ejecutarGancho(nombre, ctx, ...args) {
   for (const fn of lista) {
     fn(ctx, ...args);
   }
+}
+
+/** R16 (M13): tras el rescate de un héroe al que un derrumbe dejó a 0. Si la cura aún espera sus dados, la ruta espera con ella. */
+function seguirTrasDerrumbe(ctx, resuelto) {
+  const ruta = resuelto?.contexto?.ruta_derrumbe;
+  if (!Array.isArray(ruta)) return;
+  const pendiente = ctx.estado.pendiente;
+  if (pendiente) {
+    if (pendiente.actor === resuelto.actor && pendiente.para !== 'salvar_heroe') pendiente.contexto = { ...pendiente.contexto, ruta_derrumbe: ruta };
+    return;
+  }
+  const figura = ctx.estado.figuras?.find((f) => f?.id === resuelto.actor);
+  if (!figura || figura.vivo === false || !(figura.pc > 0) || ctx.estado.turno?.fase !== 'heroes' || ctx.estado.turno?.actor !== figura.id) return;
+  seguirRutaTrasRescate(ctx, figura, ruta);
 }
 
 registrarGancho('despuesDeDano', (ctx, figura, info) => tratarDanoRecibido(ctx, figura, info));
@@ -173,6 +188,7 @@ export function aplicar(estado, accion) {
             objetivos: accion.objetivos,
           },
         });
+        seguirTrasDerrumbe(ctx, pendiente);
         comprobarFin(ctx);
         evaluarMomentos(ctx); // un suceso que esperaba a este rescate (la oferta del oro de Ollar) sale ya, no en la acción siguiente
         comprobarFin(ctx);
@@ -204,7 +220,9 @@ export function aplicar(estado, accion) {
     if (accionBloqueadaPorDominio(estadoTrabajo, figuraActor, accion.tipo)) ctx.rechazar(MOTIVO_DOMINADO);
     const equipoAntes = fotoEquipo(estadoTrabajo);
     const puestoAntes = fotoPuesto(estadoTrabajo);
+    const pendienteAntes = estadoTrabajo.pendiente;
     manejador.aplicar(ctx, accion);
+    if (estadoTrabajo.pendiente !== pendienteAntes) seguirTrasDerrumbe(ctx, pendienteAntes);
     if (
       movimientoAntes !== 'terminado'
       && estadoTrabajo.turno?.movimiento?.estado === 'terminado'

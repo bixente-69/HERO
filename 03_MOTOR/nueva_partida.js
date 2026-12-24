@@ -24,7 +24,7 @@ function claveNombre(texto) {
   return String(texto ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
-function hechizosDeMonstruo(paquete, entrada) {
+export function hechizosDeMonstruo(paquete, entrada) {
   const fuente = paquete.catalogo?.hechizos;
   // El generador de paquetes (paquete_app.py) ya deja resueltos los ids en `hechizos_ids` (con repeticiones y los de la capa del usuario).
   if (Array.isArray(entrada?.hechizos_ids) && entrada.hechizos_ids.length) {
@@ -292,15 +292,42 @@ function casillasBloqueadas(quest) {
 }
 
 /**
+ * Monstruo errante de la misión (24/12/2026): { id } o null si la misión no dice cuál es o no está en su catálogo. Si la ficha no trae
+ * cifras pero la misión sí (como en `cifrasDeMonstruo`), van en `stats`. Sin cifras en ningún sitio no combate (el Fantasma de Ollar).
+ */
+export function erranteDePaquete(paquete) {
+  const dato = paquete?.plan?.monstruo_errante;
+  const id = typeof dato === 'string' ? dato : dato?.id;
+  const entrada = id ? buscarCatalogo(paquete.catalogo ?? {}, id) : null;
+  if (!entrada) return null;
+  const stats = esObjetoPlano(entrada.stats) ? null : cifrasDeMonstruo(paquete, id, entrada);
+  return stats ? { id, stats: clonar(stats) } : { id };
+}
+
+/**
+ * 24/12/2026 (0.38.4, decidido por el usuario): la misión dice qué cartas lleva el mazo y el catálogo cuántas hay de cada una
+ * (`cantidad`: 6 de Monstruo Errante, 3 de Poción Curativa…). Antes entraba una sola copia de cada. Si la misión ya repite una
+ * carta, manda lo que dice la misión.
+ */
+export function cartasDeTesoro(paquete) {
+  const lista = paquete?.plan?.app?.mazos?.tesoro;
+  if (!Array.isArray(lista)) return [];
+  const cartas = lista.filter((id) => typeof id === 'string' && id.length > 0);
+  return cartas.flatMap((id) => {
+    const cantidad = buscarCatalogo(paquete.catalogo ?? {}, id)?.cantidad;
+    const veces = Number.isInteger(cantidad) && cantidad > 1 && cartas.filter((x) => x === id).length === 1 ? cantidad : 1;
+    return Array(veces).fill(id);
+  });
+}
+
+/**
  * 13/12/2026: el mazo de tesoro de la misión (`plan.app.mazos.tesoro`) entra en la partida sin barajar; se baraja con la
  * semilla al robar la primera carta. Antes la partida empezaba con `mazos: {}` y «Buscar tesoro» siempre salía vacío.
  */
 export function mazosDePaquete(paquete) {
-  const lista = paquete?.plan?.app?.mazos?.tesoro;
-  if (!Array.isArray(lista)) return {};
-  const cartas = lista.filter((id) => typeof id === 'string' && id.length > 0);
+  const cartas = cartasDeTesoro(paquete);
   if (cartas.length === 0) return {};
-  return { tesoro: { robo: [...cartas], descarte: [], barajado: false } };
+  return { tesoro: { robo: cartas, descarte: [], barajado: false } };
 }
 
 export function nuevaPartida({ paquete, personajes, ajustes, semilla, aFiguraInicial } = {}) {
@@ -325,6 +352,9 @@ export function nuevaPartida({ paquete, personajes, ajustes, semilla, aFiguraIni
   if (objetivoPaquete.transporte && typeof objetivoPaquete.transporte === 'object') objetivo.transporte = clonar(objetivoPaquete.transporte);
   // M10: otra forma de ganar (volver todos con el oro de la mina); ver nucleo/botin.js.
   if (objetivoPaquete.alternativa && typeof objetivoPaquete.alternativa === 'object') objetivo.alternativa = clonar(objetivoPaquete.alternativa);
+
+  // M13 (24/12/2026): objeto que un héroe vivo tiene que sacar para ganar; ver nucleo/fin.js.
+  if (typeof objetivoPaquete.llevar === 'string') objetivo.llevar = objetivoPaquete.llevar;
 
   const crearSecundario = (entrada, indice) => {
     const secundario = { id: entrada.id ?? `s${indice + 1}`, tipo: entrada.tipo, cumplido: false };
@@ -363,6 +393,7 @@ export function nuevaPartida({ paquete, personajes, ajustes, semilla, aFiguraIni
     activada: false,
     ficha: false,
     desactivada: false,
+    ...(trampa.regla ? { regla: trampa.regla } : {}), // R16 (M13): la misión cambia la regla de la carta
   }));
 
   const tablero = {
@@ -399,6 +430,10 @@ export function nuevaPartida({ paquete, personajes, ajustes, semilla, aFiguraIni
     if (secundario.tipo === 'limpiar') secundario.monstruos = monstruosIniciales.map((f) => f.id);
   }
 
+  const errante = erranteDePaquete(paquete);
+  const catalogo = clonar(paquete.catalogo);
+  if (errante?.stats) buscarCatalogo(catalogo, errante.id).stats = errante.stats;
+
   const estado = {
     formato: 'deshero_estado',
     version: 1,
@@ -425,10 +460,11 @@ export function nuevaPartida({ paquete, personajes, ajustes, semilla, aFiguraIni
       ...(secundarios !== null ? { secundarios } : {}),
       ...(paquete.plan?.fin_al_cumplir === true ? { fin_al_cumplir: true } : {}),
       ...(paquete.plan?.salida_directa === false ? { salida_directa: false } : {}),
+      ...(errante ? { monstruo_errante: errante.id } : {}),
     },
     datos: {
       geometria: quitarMuros(clonar(paquete.tablero), paquete.plan?.sin_muros),
-      catalogo: clonar(paquete.catalogo),
+      catalogo,
       textos: datosTextos,
       ...(paquete.plan?.recompensa !== undefined && paquete.plan?.recompensa !== null
         ? { recompensa: clonar(paquete.plan.recompensa) }

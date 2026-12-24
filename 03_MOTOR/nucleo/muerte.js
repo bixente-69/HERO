@@ -2,6 +2,7 @@ import { soltarAlMorir } from './carga.js';
 import { soltarBotin } from './botin.js';
 import { clonar } from './estado.js';
 import { terminarTurnoHeroe, consumirAccion } from './turno.js';
+import { esDerrumbe } from '../geometria/movimiento.js';
 import { zonaDeBusqueda } from './zona.js';
 import { aplicarEfectos, resolverEntrada } from './efectos.js';
 import { comprobarFin } from './fin.js';
@@ -349,7 +350,7 @@ export function resolverRescate(ctx, { pendiente, accion }) {
       if (iPc >= 0) ctx.eventos.splice(iPc, 0, ctx.eventos.pop());
     }
 
-    if (pendiente.contexto?.trampa && ctx.estado.turno?.fase === 'heroes' && ctx.estado.turno?.actor === figura.id) {
+    if (pendiente.contexto?.trampa && !esDerrumbe(pendiente.contexto.trampa) && ctx.estado.turno?.fase === 'heroes' && ctx.estado.turno?.actor === figura.id) {
       terminarTurnoHeroe(ctx, figura, 'trampa');
     }
     return;
@@ -432,7 +433,7 @@ export function resolverRescate(ctx, { pendiente, accion }) {
       if (iPc >= 0) ctx.eventos.splice(iPc, 0, ctx.eventos.pop());
     }
 
-    if (pendiente.contexto?.trampa && ctx.estado.turno?.fase === 'heroes' && ctx.estado.turno?.actor === figura.id) {
+    if (pendiente.contexto?.trampa && !esDerrumbe(pendiente.contexto.trampa) && ctx.estado.turno?.fase === 'heroes' && ctx.estado.turno?.actor === figura.id) {
       terminarTurnoHeroe(ctx, figura, 'trampa');
     }
     return;

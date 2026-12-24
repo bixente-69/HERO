@@ -96,6 +96,26 @@ export function construirGuion(eventos, lector) {
         });
         break;
       }
+      // 24/12/2026: la carta de Monstruo Errante se cuenta antes de su ataque.
+      case 'monstruo_aparece': {
+        if (ev.motivo !== 'errante') break;
+        const quien = lector.figura(ev.junto_a)?.nombre ?? 'El héroe';
+        const cual = lector.figura(ev.monstruo)?.nombre ?? 'Un monstruo';
+        grupo += 1;
+        poner(i, -1, {
+          tipo: 'momento', momento_id: 'monstruo_errante', titulo: '¡Monstruo errante!',
+          texto: `${quien} buscaba tesoro y algo le acechaba: ${cual}. Si está pegado, ataca en el acto.`,
+          mesa: `Poned la figura (${cual}) en ${ev.pos}.`, imagen: 'escena.general.batalla', efectos: [], dados: [],
+        });
+        break;
+      }
+      case 'texto_zona': {
+        const titulo = { monstruo_errante: '¡Monstruo errante!', objeto_perdido: 'Falta algo' }[ev.nota];
+        if (!titulo) break;
+        grupo += 1;
+        poner(i, -1, { tipo: 'momento', momento_id: ev.nota, titulo, texto: ev.texto, mesa: null, imagen: null, efectos: [], dados: [] });
+        break;
+      }
       // M10 (19/12/2026): al cargar el oro (o recibirlo) con los dados en la mesa, un aviso: la regla la aplican los jugadores.
       case 'botin_cogido':
       case 'botin_pasado': {
@@ -374,6 +394,7 @@ export function construirGuion(eventos, lector) {
           causa: ev.causa ?? null,
           dados_n: dadosTrampa.length,
           dados: dadosTrampa,
+          ...(dadosTrampa.some((d) => d.dado === 'movimiento') ? { derrumbe: true } : {}), // R16: el único que se tira con el dado rojo
           golpes,
           esquivada,
           dano: sumaDano,

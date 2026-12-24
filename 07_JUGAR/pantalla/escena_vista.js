@@ -164,6 +164,10 @@ export function textoDelPaso(paso = {}, frases = {}) {
       ? f(frases, 'veredicto_desactivar_exito', '¡Trampa desactivada!')
       : f(frases, 'veredicto_desactivar_fallo', 'No lo consigues, pero la trampa no se dispara. Puedes volver a intentarlo con otra acción.');
   }
+  if (paso.tipo === 'trampa' && paso.derrumbe) {
+    if (paso.esquivada) return f(frases, 'derrumbe_esquivado', 'Los cascotes no te alcanzan. Puedes seguir moviéndote.');
+    return f(frases, 'derrumbe_dano', 'Te caen cascotes encima: pierdes {n} de Cuerpo. El paso sigue abierto.', { n: numero(paso.dano, 0) });
+  }
   if (paso.tipo === 'trampa') {
     if (paso.esquivada) {
       return f(frases, 'trampa_esquivada', '¡La esquivas! Ningún golpe.');
@@ -1386,14 +1390,16 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     } else {
       const clave = n === 1 ? 'tira_trampa_uno' : 'tira_trampa';
       const defecto = n === 1 ? 'Tira 1 dado de combate' : 'Tira {n} dados de combate';
-      tira.textContent = f(frases, clave, defecto, { n });
+      tira.textContent = paso.derrumbe
+        ? f(frases, 'tira_derrumbe', 'Tira 1 dado rojo: con 4 o más te dan los cascotes (con el Yelmo puesto, solo con 6)')
+        : f(frases, clave, defecto, { n });
       mesa.append(tira);
     }
 
     if (n > 0) {
       const zonaDados = el(doc, 'div', 'escena-dados', { 'data-escena': 'dados' });
       for (const dInfo of dados) {
-        const dNodo = dado(doc, dInfo, opciones);
+        const dNodo = paso.derrumbe ? dadoRojo(doc, numero(dInfo?.resultado, 1), paso.esquivada === true, opciones) : dado(doc, dInfo, opciones);
         if (anima && numero(tiempos.rodarMs) > 0) dNodo.classList.add('rodando');
         zonaDados.append(dNodo);
       }

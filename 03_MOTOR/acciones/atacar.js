@@ -243,6 +243,20 @@ export function aplicar(ctx, accion) {
   });
 }
 
+/**
+ * COMBATE-53 a 56: el monstruo errante recién salido ataca en el acto a quien buscaba, que se defiende. Si no cupo pegado a él, no
+ * ataca y actuará en el siguiente turno de Zargon (ZARGON-13). Devuelve si ha atacado.
+ */
+export function atacarComoErrante(ctx, monstruo, buscador) {
+  const alcance = evaluarAlcanceAtaque(ctx.estado, monstruo, buscador, null);
+  if (!alcance.ok) return false;
+  const dadosAtaque = dadosAtaquePorModalidad(ctx, monstruo, alcance.modalidad);
+  const dadosDefensa = dadosEfectivos(ctx, buscador, 'defensa');
+  if (!(dadosAtaque > 0) || dadosDefensa == null) return false;
+  iniciarAtaque(ctx, monstruo, buscador, { arma: null, modalidad: alcance.modalidad, origen: 'errante', dadosAtaque, dadosDefensa });
+  return true;
+}
+
 export const resolutores = {
   ataque(ctx, { pendiente, dados }) {
     return reanudarAtaque(ctx, pendiente, dados);

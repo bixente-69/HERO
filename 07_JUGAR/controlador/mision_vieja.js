@@ -7,6 +7,7 @@
  */
 
 import { calcularHallazgos } from '../../03_MOTOR/nucleo/hallazgos.js';
+import { cartasDeTesoro, erranteDePaquete } from '../../03_MOTOR/nueva_partida.js';
 import { claseNoPuedeUsar, fotoEquipo, heroeMasCercanoQuePuede } from '../../03_MOTOR/nucleo/reparto.js';
 
 function casillasDeMuebles(estado) {
@@ -122,11 +123,27 @@ function entregarTarde(estado, registro, id, casilla, refs) {
 }
 
 function cartasDeLaMision(paquete, estado) {
-  const lista = paquete?.plan?.app?.mazos?.tesoro;
-  if (!Array.isArray(lista)) return [];
   const catalogo = estado?.datos?.catalogo ?? {};
   const existe = (id) => Object.values(catalogo).some((col) => col && typeof col === 'object' && col[id]);
-  return lista.filter((id) => typeof id === 'string' && id && existe(id));
+  return cartasDeTesoro(paquete).filter(existe);
+}
+
+/**
+ * 24/12/2026 (0.38.4): los mazos empezados con una sola copia de cada carta reciben las que faltan; lo ya robado no vuelve. La carta de
+ * Monstruo Errante vuelve siempre al mazo: si hay más de una, el mazo ya se completó y no se toca.
+ */
+function completarCartas(mazo, cartas) {
+  const errante = 'tesoro_monstruo_errante';
+  const cuantas = (lista) => (lista ?? []).filter((id) => id === errante).length;
+  const tiene = cuantas(mazo.robo) + cuantas(mazo.descarte);
+  if (cuantas(cartas) <= 1 || tiene > 1) return false;
+  const extra = cartas.filter((id, i) => cartas.indexOf(id) !== i); // todas menos la primera de cada una
+  // La que ya había salido se quedaba en el descarte: vuelve al mazo, como ahora.
+  const salidas = (mazo.descarte ?? []).filter((id) => id === errante);
+  if (salidas.length > 0) mazo.descarte = mazo.descarte.filter((id) => id !== errante);
+  mazo.robo = [...(mazo.robo ?? []), ...salidas, ...extra];
+  mazo.barajado = false; // se baraja al robar la siguiente
+  return true;
 }
 
 function seRoboAlgunaCarta(registro) {
@@ -167,8 +184,48 @@ function ponerFichasDeLaMision(estado, paquete) {
 }
 
 /**
+ * 24/12/2026 (0.38.4, R16, M13): los bloques de las partidas empezadas antes pasan a ser derrumbes. Los que ya habían caído dejan de
+ * cerrar el paso. También se corrigen los textos de los sucesos que faltan por salir. Solo si la misión que llega ya trae la regla.
+ */
+function ponerDerrumbes(estado, paquete) {
+  const reglas = new Map((paquete.quest?.traps ?? []).filter((t) => t?.regla).map((t) => [t.at, t.regla]));
+  if (reglas.size === 0 || estado.pendiente?.contexto?.trampa != null) return false; // a media trampa: al continuar la próxima vez
+  let n = 0;
+  for (const t of estado.tablero?.trampas ?? []) {
+    if (!reglas.has(t?.pos) || t.regla) continue;
+    t.regla = reglas.get(t.pos);
+    if (t.activada) t.descubierta = true;
+    t.activada = false;
+    t.ficha = false;
+    const bloqueadas = estado.tablero.casillas_bloqueadas;
+    if (Array.isArray(bloqueadas)) estado.tablero.casillas_bloqueadas = bloqueadas.filter((c) => c?.id !== `cb_${t.id}`);
+    n += 1;
+  }
+  if (n === 0) return false;
+  for (const m of estado.mision?.momentos ?? []) {
+    const nuevo = (paquete.plan?.momentos ?? []).find((x) => x?.id === m?.id);
+    if (nuevo && !(estado.mision.momentos_hechos ?? []).includes(m.id)) Object.assign(m, { texto: nuevo.texto, mesa: nuevo.mesa });
+  }
+  return true;
+}
+
+/** 24/12/2026 (0.38.4): la partida no guardaba el monstruo errante de su misión y la carta salía siempre vacía. */
+function ponerErrante(estado, paquete) {
+  const errante = erranteDePaquete(paquete);
+  if (!errante || !estado.mision || estado.mision.monstruo_errante) return false;
+  const catalogo = estado.datos?.catalogo;
+  if (!catalogo) return false;
+  const coleccion = Object.keys(paquete.catalogo).filter((c) => c !== 'efectos_motor').sort().find((c) => paquete.catalogo[c]?.[errante.id]);
+  catalogo[coleccion] ??= {};
+  catalogo[coleccion][errante.id] ??= structuredClone(paquete.catalogo[coleccion][errante.id]);
+  if (errante.stats) catalogo[coleccion][errante.id].stats ??= errante.stats;
+  estado.mision.monstruo_errante = errante.id;
+  return true;
+}
+
+/**
  * Completa en `estado` los sucesos y el mazo de tesoro que le falten. Devuelve la lista de lo que cambió
- * (['sucesos', 'umbrales', 'botin', 'limpio', 'salida', 'artefacto', 'fichas', 'mazo']), vacía si nada.
+ * (['sucesos', 'umbrales', 'botin', 'limpio', 'salida', 'artefacto', 'fichas', 'derrumbes', 'llevar', 'errante', 'mazo', 'cartas']), vacía si nada.
  */
 export function completarMisionVieja(estado, paqueteActual, registro = []) {
   const cambios = [];
@@ -302,6 +359,17 @@ export function completarMisionVieja(estado, paqueteActual, registro = []) {
 
   if (estado.fin?.cerrada !== true && ponerFichasDeLaMision(estado, paqueteActual)) cambios.push('fichas');
 
+  if (!estado.fin) {
+    if (ponerDerrumbes(estado, paqueteActual)) cambios.push('derrumbes');
+    // M13: no se gana sin sacar la espada.
+    const llevar = paqueteActual.plan?.objetivo?.llevar;
+    if (llevar && estado.mision?.objetivo && !estado.mision.objetivo.llevar) {
+      estado.mision.objetivo.llevar = llevar;
+      cambios.push('llevar');
+    }
+    if (ponerErrante(estado, paqueteActual)) cambios.push('errante');
+  }
+
   const mazo = estado.mazos?.tesoro;
   const vacio = !mazo || ((mazo.robo ?? []).length === 0 && (mazo.descarte ?? []).length === 0);
   if (vacio && !seRoboAlgunaCarta(registro)) {
@@ -311,6 +379,6 @@ export function completarMisionVieja(estado, paqueteActual, registro = []) {
       estado.mazos.tesoro = { robo: cartas, descarte: [], barajado: false };
       cambios.push('mazo');
     }
-  }
+  } else if (mazo && !estado.fin && completarCartas(mazo, cartasDeLaMision(paqueteActual, estado))) cambios.push('cartas');
   return cambios;
 }

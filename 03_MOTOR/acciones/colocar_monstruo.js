@@ -5,6 +5,7 @@ import {
   parseCasilla,
   vecina,
 } from '../nucleo/coordenadas.js';
+import { hechizosDeMonstruo } from '../nueva_partida.js';
 import { infoGeometria, puedePasar, salaDe } from '../geometria/geometria.js';
 
 export const tipo = 'colocar_monstruo';
@@ -18,8 +19,9 @@ function enteroNoNegativo(valor) {
 
 function perfilEntrada(entrada) {
   if (!entrada || typeof entrada !== 'object') return null;
-  const stats = entrada.stats;
-  if (!stats || typeof stats !== 'object') return null;
+  if (!entrada.stats || typeof entrada.stats !== 'object') return null;
+  // Caballero No Muerto (Telor 12): «sin Puntos de Cuerpo» (cuerpo null en su ficha) cae al primer golpe.
+  const stats = entrada.stats.cuerpo === null ? { ...entrada.stats, cuerpo: 1 } : entrada.stats;
   if (entrada.w !== undefined && (!Number.isInteger(entrada.w) || entrada.w < 1)) return null;
   if (entrada.h !== undefined && (!Number.isInteger(entrada.h) || entrada.h < 1)) return null;
   if (![
@@ -190,7 +192,8 @@ function siguienteId(figuras) {
 
 function miniaturaDisponible(estado, ref, entrada) {
   const reutilizable = estado.figuras.find(
-    (figura) => figura?.ref === ref && figura.vivo === false
+    // 24/12/2026: no se reutiliza a los que la misión puso al empezar: cuentan para el objetivo y para sus sucesos.
+    (figura) => figura?.ref === ref && figura.vivo === false && figura.bando === 'monstruo' && figura.pos_inicial == null
   ) ?? null;
   return { reutilizable };
 }
@@ -249,6 +252,7 @@ export function aplicar(ctx, accion) {
     if (!enteroNoNegativo(monstruo.pc_max)) monstruo.pc_max = perfil.stats.cuerpo;
     monstruo.pc = monstruo.pc_max;
     monstruo.fichas_calavera = 0;
+    if (Array.isArray(monstruo.estados)) monstruo.estados = [];
   } else {
     monstruo = {
       id: siguienteId(ctx.estado.figuras),
@@ -267,6 +271,8 @@ export function aplicar(ctx, accion) {
       en_foso: false,
     };
     if (enteroNoNegativo(perfil.stats.mente)) monstruo.pm = perfil.stats.mente;
+    const hechizos = hechizosDeMonstruo({ catalogo: ctx.estado.datos?.catalogo }, entrada);
+    if (hechizos.length > 0) monstruo.hechizos = hechizos;
     ctx.estado.figuras.push(monstruo);
   }
 

@@ -52,8 +52,26 @@ export function trampaALaVista(trampa) {
     && (trampa.descubierta === true || trampa.ficha === true || trampa.activada === true));
 }
 
+/**
+ * R16 (24/12/2026, M13): bloque que en esta misión es un derrumbe del techo (`regla: 'derrumbe'`). No cierra el paso, no corta el
+ * movimiento y no se salta: se pisa y se tira (nucleo/trampas.js).
+ */
+export function esDerrumbe(trampa) {
+  return trampa?.regla === 'derrumbe';
+}
+
+/** A1b: true si la trampa espera a que un momento aún sin ocurrir la haga caer (efecto «caer_bloque» en su casilla).
+ * Mientras espera no salta al pisarla, así que tampoco corta el movimiento ni hay que saltarla (24/12/2026, M12, casilla A1). */
+export function trampaEnEspera(estado, trampa) {
+  if (!trampa || trampa.desactivada === true || trampa.activada === true) return false;
+  const hechos = estado?.mision?.momentos_hechos ?? [];
+  return (estado?.mision?.momentos ?? []).some((m) => !hechos.includes(m?.id)
+    && (m?.efectos ?? []).some((e) => e?.tipo === 'caer_bloque' && e.casilla === trampa.pos));
+}
+
 /** ¿Se puede saltar/esquivar esta trampa? (mismo criterio que perfilTrampa().saltable de nucleo/trampas.js) */
 export function trampaSaltable(estado, trampa) {
+  if (esDerrumbe(trampa)) return false;
   const entrada = entradaTrampa(estado, trampa);
   const texto = String(entrada?.saltable ?? '');
   if (/^no\b/i.test(texto)) return false;
@@ -96,7 +114,7 @@ function direccionPaso(desde, hacia) {
 export function tramosDeSalto(estado, figura, ruta) {
   const porCasilla = new Map();
   for (const t of estado?.tablero?.trampas ?? []) {
-    if (trampaALaVista(t) && !porCasilla.has(t.pos)) porCasilla.set(t.pos, t);
+    if (trampaALaVista(t) && !esDerrumbe(t) && !trampaEnEspera(estado, t) && !porCasilla.has(t.pos)) porCasilla.set(t.pos, t);
   }
   const tramos = [];
   let i = 0;
@@ -365,9 +383,14 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
   // 11/12/2026: las trampas a la vista que se pueden saltar/esquivar ya NO cortan el alcance: se cruzan en línea recta
   // (cuestan 1 casilla cada una; 13/12/2026: al salir se puede girar) y la casilla de destino lleva `salto` con los dados que habrá que tirar.
   const trampaPorCasilla = new Map();
+  const derrumbes = new Map(); // R16: a la vista, no cortan la ruta; a igual distancia se prefiere la que pisa menos
   if (esHeroeAliado) {
     for (const t of estado?.tablero?.trampas ?? []) {
-      if (trampaALaVista(t) && !trampaPorCasilla.has(t.pos)) trampaPorCasilla.set(t.pos, t);
+      if (esDerrumbe(t)) {
+        if (trampaALaVista(t)) derrumbes.set(t.pos, t);
+        continue;
+      }
+      if (trampaALaVista(t) && !trampaEnEspera(estado, t) && !trampaPorCasilla.has(t.pos)) trampaPorCasilla.set(t.pos, t);
     }
   }
   const fosos = figura.bando === 'monstruo' ? casillasFosoParaMonstruos(estado) : new Set();
@@ -402,7 +425,7 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
   // Estado: casilla + (si está sobre un tramo de trampas) dirección y largo del tramo.
   const clave = (pos, tramo) => (tramo ? `${pos}|${tramo.dir}|${tramo.trampas.length}` : pos);
   const mejor = new Map();
-  const cola = [{ pos: orig, coste: 0, dados: 0, prio: 0, ruta: [], cruza: false, tramo: null, saltos: [] }];
+  const cola = [{ pos: orig, coste: 0, dados: 0, prio: 0, ruta: [], cruza: false, tramo: null, saltos: [], pisa: 0 }];
   mejor.set(clave(orig, null), 0);
   const porPos = new Map();
 
@@ -433,12 +456,13 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
           || (cur.pos !== orig && (ocupacionFiguras.has(cur.pos) || roca.has(cur.pos)))) continue;
         const k = `${sig}|umbral`;
         const previo = mejor.get(k);
-        if (previo !== undefined && previo <= (cur.coste + 1) * 10000 + cur.dados) continue;
-        mejor.set(k, (cur.coste + 1) * 10000 + cur.dados);
+        if (previo !== undefined && previo <= (cur.coste + 1) * 10000 + cur.dados + cur.pisa) continue;
+        mejor.set(k, (cur.coste + 1) * 10000 + cur.dados + cur.pisa);
         const ruta = [...cur.ruta, sig];
         const item = { pos: sig, coste: cur.coste + 1, ruta, umbral: umbral.id };
         if (cur.saltos.length > 0) item.salto = { dados: cur.dados, tramos: [...cur.saltos] };
-        cola.push({ pos: sig, coste: cur.coste + 1, dados: cur.dados, prio: cur.dados, ruta, cruza: cur.cruza, tramo: null, saltos: cur.saltos, item, terminal: true });
+        if (cur.pisa > 0) item.derrumbes = cur.pisa;
+        cola.push({ pos: sig, coste: cur.coste + 1, dados: cur.dados, prio: cur.dados + cur.pisa, ruta, cruza: cur.cruza, tramo: null, saltos: cur.saltos, pisa: cur.pisa, item, terminal: true });
         continue;
       }
 
@@ -452,6 +476,7 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
       const nuevaRuta = [...cur.ruta, sig];
       const cruza = cur.cruza || !paso.permitido;
       const trampa = trampaPorCasilla.get(sig);
+      const pisa = cur.pisa + (derrumbes.has(sig) ? 1 : 0);
 
       // Al salir de un tramo de trampas, se cierra (se suman sus dados).
       let saltos = cur.saltos;
@@ -474,8 +499,8 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
 
       const k = clave(sig, tramo);
       const previo = mejor.get(k);
-      if (previo !== undefined && previo <= nuevoCoste * 10000 + dados) continue;
-      mejor.set(k, nuevoCoste * 10000 + dados);
+      if (previo !== undefined && previo <= nuevoCoste * 10000 + dados + pisa) continue;
+      mejor.set(k, nuevoCoste * 10000 + dados + pisa);
 
       // Destino posible (no ocupado por compañero ni roca); se guarda el mejor por casilla al sacarlo de la cola.
       let item = null;
@@ -484,6 +509,7 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
       if (!ocup && !roca.has(sig) && !fosoAbierto) {
         item = { pos: sig, coste: nuevoCoste, ruta: nuevaRuta };
         if (trampa) item.trampa = trampa.id;
+        if (pisa > 0) item.derrumbes = pisa;
         // Si termina SOBRE una trampa de un tramo, los dados son los de las anteriores del tramo.
         const saltosItem = [...saltos];
         if (tramo && tramo.trampas.length > 1) {
@@ -500,7 +526,7 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
       }
 
       cola.push({
-        pos: sig, coste: nuevoCoste, dados, prio: dados + (tramo ? dadosPorTrampas(tramo.trampas.length - 1) : 0), ruta: nuevaRuta, cruza, tramo, saltos, item, terminal: !seExpande,
+        pos: sig, coste: nuevoCoste, dados, prio: dados + pisa + (tramo ? dadosPorTrampas(tramo.trampas.length - 1) : 0), ruta: nuevaRuta, cruza, tramo, saltos, pisa, item, terminal: !seExpande,
       });
     }
   }

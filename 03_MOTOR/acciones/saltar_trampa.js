@@ -35,7 +35,7 @@ function esContigua(figura, trampa) {
 }
 
 function comprobarSaltable(ctx, trampa) {
-  const perfil = perfilTrampa(ctx.catalogo(trampa.ref));
+  const perfil = perfilTrampa(ctx.catalogo(trampa.ref), trampa);
   if (
     perfil.saltable === 'no'
     || (perfil.saltable === 'antes_de_activar' && trampa.activada === true)
@@ -151,7 +151,7 @@ export function objetivosAntiguos(estado, accion) {
   return (estado?.tablero?.trampas ?? [])
     .filter((trampa) => {
       if (trampa?.descubierta !== true) return false;
-      const perfil = perfilTrampa(entradaCatalogo(estado, trampa.ref));
+      const perfil = perfilTrampa(entradaCatalogo(estado, trampa.ref), trampa);
       if (perfil.saltable === 'no') return false;
       if (perfil.saltable === 'antes_de_activar' && trampa.activada === true) return false;
       return destinosSalto(estado, actor, trampa.id).length > 0;

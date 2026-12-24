@@ -2152,6 +2152,14 @@ export function dibujarZonaMapa(doc, {
         spanAvisoTrampa.textContent = t('mover_trampa_aviso', {}, '¡Atención! Casilla con trampa');
         chipMov.append(spanAvisoTrampa);
       }
+      // 24/12/2026 (R16, M13): la ruta pisa derrumbes que ya se ven
+      if (opcionDestino?.derrumbes > 0) {
+        const spanDerrumbe = doc.createElement('span');
+        spanDerrumbe.className = 'chip-aviso-trampa';
+        spanDerrumbe.setAttribute('data-valor', 'aviso-derrumbe');
+        spanDerrumbe.textContent = t('mover_derrumbe_aviso', { n: opcionDestino.derrumbes }, `Pasas por ${opcionDestino.derrumbes} derrumbe(s): 1 dado rojo en cada uno, con 4 o más pierdes 1 de Cuerpo (con Yelmo, solo con 6)`);
+        chipMov.append(spanDerrumbe);
+      }
       // 11/12/2026: destino al otro lado de trampas a la vista: avisa de la tirada de salto/esquive
       if (opcionDestino?.salto?.dados > 0) {
         const spanAvisoSalto = doc.createElement('span');

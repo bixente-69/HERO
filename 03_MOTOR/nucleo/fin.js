@@ -135,6 +135,24 @@ export const OBJETIVOS_QUE_FALLAN_SI_MUERE_EL_ALIADO = ['escoltar', 'rescatar'];
 export const DESTINO_DEL_ALIADO_POR_OBJETIVO = { escoltar: 'donde', rescatar: 'escalera' };
 export const OBJETIVOS_QUE_CUMPLE_EL_ALIADO = Object.keys(DESTINO_DEL_ALIADO_POR_OBJETIVO);
 
+/** M13 (24/12/2026): ¿un héroe vivo, dentro o ya fuera, tiene el objeto que hay que sacar? Sin `llevar`, siempre sí. */
+export function objetoASalvo(estado, objetivo) {
+  if (!objetivo?.llevar) return true;
+  return (estado?.figuras ?? []).some((f) => f?.bando === 'heroe' && f.vivo !== false
+    && (f.equipo ?? []).some((item) => (typeof item === 'string' ? item : item?.ref ?? item?.id) === objetivo.llevar));
+}
+
+/** Si el portador cae, el objetivo deja de estar cumplido hasta que otro héroe recoja el objeto. */
+function perderObjetoDelObjetivo(ctx, objetivo) {
+  if (objetivo.cumplido !== true || objetoASalvo(ctx.estado, objetivo)) return;
+  objetivo.cumplido = false;
+  const nombre = ctx.catalogo?.(objetivo.llevar)?.nombre ?? 'El objeto de la misión';
+  ctx.emitir({
+    tipo: 'texto_zona', clase: 'notas', publico: true, nota: 'objeto_perdido',
+    texto: `${nombre} ha quedado junto a quien lo llevaba. Recogedlo: sin él no se gana la misión.`,
+  });
+}
+
 function evaluarObjetivo(ctx, objetivo, rol, id, cumplidoAntes) {
   if (!objetivo) return;
   if (cumplidoAntes === undefined) cumplidoAntes = objetivo.cumplido === true;
@@ -237,6 +255,8 @@ export function comprobarFin(ctx) {
       }
     }
   }
+
+  if (mision?.objetivo) perderObjetoDelObjetivo(ctx, mision.objetivo);
 
   evaluarObjetivo(ctx, mision.objetivo, 'principal', undefined, cumplimientoAnterior.get(mision.objetivo));
   for (const secundario of mision.secundarios ?? []) {

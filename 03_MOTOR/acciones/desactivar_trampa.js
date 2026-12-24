@@ -151,7 +151,7 @@ export function tramoADesactivar(estado, figura, trampa) {
     if (!sig || !puedePasar(estado, casilla, sig, { figuras: false }).permitido) break;
     const otra = (estado?.tablero?.trampas ?? []).find((t) => t?.pos === sig && trampaALaVista(t));
     if (!otra || otra.mueble != null || otra.activada === true) break;
-    if (!perfilTrampa(entradaCatalogo(estado, otra.ref)).desactivable) break;
+    if (!perfilTrampa(entradaCatalogo(estado, otra.ref), otra).desactivable) break;
     ids.push(otra.id);
     casilla = sig;
   }
@@ -203,7 +203,7 @@ export function aplicar(ctx, accion) {
     despejarBloque(ctx, figura, trampa, bloque, conMedio);
     return;
   }
-  const perfil = perfilTrampa(ctx.catalogo(trampa.ref));
+  const perfil = perfilTrampa(ctx.catalogo(trampa.ref), trampa);
   if (!perfil.desactivable || trampa.activada === true || trampa.desactivada === true) {
     ctx.rechazar('trampa_no_desactivable');
   }
@@ -268,7 +268,7 @@ export function objetivos(estado, accion) {
   return (estado?.tablero?.trampas ?? [])
     .filter((trampa) => {
       if (trampa?.descubierta === true && bloqueCaidoDe(estado, trampa)) return true;
-      const perfil = perfilTrampa(entradaCatalogo(estado, trampa.ref));
+      const perfil = perfilTrampa(entradaCatalogo(estado, trampa.ref), trampa);
       return trampa?.descubierta === true
         && trampa.activada !== true
         && trampa.desactivada !== true

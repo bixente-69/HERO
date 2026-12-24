@@ -1791,27 +1791,33 @@
    },
    {
     "kind": "bloque",
-    "at": "A10"
+    "at": "A10",
+    "regla": "derrumbe"
    },
    {
     "kind": "bloque",
-    "at": "T10"
+    "at": "T10",
+    "regla": "derrumbe"
    },
    {
     "kind": "bloque",
-    "at": "J12"
+    "at": "J12",
+    "regla": "derrumbe"
    },
    {
     "kind": "bloque",
-    "at": "M15"
+    "at": "M15",
+    "regla": "derrumbe"
    },
    {
     "kind": "bloque",
-    "at": "N17"
+    "at": "N17",
+    "regla": "derrumbe"
    },
    {
     "kind": "bloque",
-    "at": "T18"
+    "at": "T18",
+    "regla": "derrumbe"
    }
   ],
   "blocked": [
@@ -1927,7 +1933,8 @@
   "objetivo": {
    "tipo": "hallazgo",
    "descripcion": "Hallar y poner a salvo la legendaria espada Filo del Espíritu.",
-   "donde": "X16"
+   "donde": "X16",
+   "llevar": "filo_espiritu"
   },
   "inicio": {
    "modo": "escalera",
@@ -1999,7 +2006,7 @@
     "repite": false,
     "titulo": "Bóvedas que se desmoronan",
     "texto": "Los pilares agrietados del santuario crujen sobre vuestras cabezas. Cada paso por las galerías en ruinas puede desprender cascotes del techo.",
-    "mesa": "No pongáis fichas de bloqueo por los bloques movedizos: no cierran el paso. Al caer en una, tirad 1 dado rojo: 4, 5 o 6 quita 1 punto corporal (con Yelmo, solo el 6). No afectan a monstruos.",
+    "mesa": "No pongáis fichas de bloqueo: los derrumbes no cierran el paso. Quien pise uno tira 1 dado rojo (lo pide la app): con 4, 5 o 6 pierde 1 punto corporal; con el Yelmo puesto, solo con 6. No afectan a los monstruos.",
     "imagen": "escena.original.bloque",
     "efectos": []
    },
@@ -2034,7 +2041,7 @@
     },
     "repite": false,
     "titulo": "Los guardianes del altar",
-    "texto": "La luz de la luna se filtra en el santuario interior, donde una momia, un Guerrero del Terror y cuatro esqueletos cierran el paso hacia el centro de la sala.",
+    "texto": "La luz de la luna se filtra en el santuario interior, donde un Guerrero del Terror y cuatro esqueletos cierran el paso hacia el centro de la sala.",
     "mesa": null,
     "imagen": "escena.general.batalla",
     "efectos": []
@@ -6203,9 +6210,7 @@
    }
   ]
  },
- "avisos": [
-  "Casillas de bloques movedizos con daño por tirada en lugar de bloqueo permanente → opción simple: nota de Zargon en mesa; los jugadores lanzan el dado rojo al pisar la casilla (daño con 4-6, o solo 6 con yelmo) sin colocar ficha física."
- ],
+ "avisos": [],
  "procedencia": {
   "generado": "2026-11-27",
   "motor": 1,
