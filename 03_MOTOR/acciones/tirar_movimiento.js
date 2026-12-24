@@ -4,7 +4,7 @@ import {
 } from '../nucleo/comprobaciones.js';
 import { figuraPorId } from '../nucleo/estado.js';
 import { comprobarTurnoDeFigura, tirarOPedir } from '../nucleo/turno.js';
-import { estaInactiva, valorEfectivo } from '../nucleo/estados.js';
+import { estaDominada, estaInactiva, valorEfectivo } from '../nucleo/estados.js';
 import { dadosConCarga } from '../nucleo/carga.js';
 import { casillasExtraDeEquipo } from '../nucleo/equipo_pasivo.js';
 
@@ -13,12 +13,26 @@ export const tanda = 'A3b';
 
 const DADOS_MOVIMIENTO_POR_DEFECTO = 2;
 
-function resolverMovimiento(ctx, actor, dados) {
-  const casillas = dados
+/** Dados rojos que tira esta figura para moverse, con sus efectos y lo que lleva a cuestas. */
+export function dadosDeMovimiento(estado, figura) {
+  const base = figura.movimiento_dados ?? DADOS_MOVIMIENTO_POR_DEFECTO;
+  const dadosEfectivos = Math.max(0, Math.trunc(valorEfectivo(estado, figura, 'movimiento_dados', base)));
+  // Campo misión 4: quien lleva una pieza de la misión (arcón) tira como mucho los dados que diga el transporte (1 dado rojo).
+  const conCarga = dadosConCarga(estado, figura);
+  return conCarga === null ? dadosEfectivos : Math.min(dadosEfectivos, conCarga);
+}
+
+/** Casillas que dan esos dados. */
+export function casillasDeLaTirada(estado, figura, dados) {
+  return dados
     .filter((item) => item.dado === 'movimiento')
     .reduce((total, item) => total + Number(item.resultado), 0)
     // 16/12/2026: objetos que añaden casillas al movimiento (Raquetas de Nieve de Velocidad, Brazales de la Naturaleza: +2).
-    + casillasExtraDeEquipo(ctx.estado, figuraPorId(ctx.estado, actor));
+    + casillasExtraDeEquipo(estado, figura);
+}
+
+function resolverMovimiento(ctx, actor, dados) {
+  const casillas = casillasDeLaTirada(ctx.estado, figuraPorId(ctx.estado, actor), dados);
   ctx.estado.turno.movimiento = {
     total: casillas,
     restante: casillas,
@@ -42,18 +56,10 @@ export function aplicar(ctx, accion) {
     ctx.rechazar('movimiento_terminado');
   }
 
-  const base = figura.movimiento_dados ?? DADOS_MOVIMIENTO_POR_DEFECTO;
-  const dadosEfectivos = Math.max(
-    0,
-    Math.trunc(valorEfectivo(ctx.estado, figura, 'movimiento_dados', base))
-  );
-  // Campo misión 4: quien lleva una pieza de la misión (arcón) tira como mucho los dados que diga el transporte (1 dado rojo).
-  const conCarga = dadosConCarga(ctx.estado, figura);
-  const dadosTirar = conCarga === null ? dadosEfectivos : Math.min(dadosEfectivos, conCarga);
   const resultado = tirarOPedir(ctx, {
     actor: figura.id,
     para: 'movimiento',
-    dados: { movimiento: dadosTirar },
+    dados: { movimiento: dadosDeMovimiento(ctx.estado, figura) },
     aportadas: accion.tiradas,
   });
   if (resultado) resolverMovimiento(ctx, figura.id, resultado.dados);
@@ -67,7 +73,7 @@ export const resolutores = { movimiento: resolverPendiente };
 
 export function plantillas(estado, actor) {
   const figura = figuraPorId(estado, actor);
-  if (!figura || estaInactiva(estado, figura)) {
+  if (!figura || estaInactiva(estado, figura) || estaDominada(estado, figura)) {
     return [];
   }
   const movimiento = estado?.turno?.movimiento;

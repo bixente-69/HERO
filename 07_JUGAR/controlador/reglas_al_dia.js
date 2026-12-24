@@ -10,7 +10,8 @@
 import { fusionarCatalogo } from './catalogo.js';
 
 // Entradas cuya regla cambió después de que hubiera partidas guardadas. Al cambiar otra regla, añadir aquí su id.
-export const REGLAS_AL_DIA = Object.freeze(['catalizador_arcano', 'rafaga_arcana']);
+export const REGLAS_AL_DIA = Object.freeze(['catalizador_arcano', 'rafaga_arcana',
+  'hechizo_miedo', 'hechizo_dominacion', 'hechizo_invocar_muertos_vivientes']);
 
 const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 

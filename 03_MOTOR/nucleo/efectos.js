@@ -10,6 +10,9 @@ import { tirarParaRomper } from './rotura_estados.js';
 import { dadosEfectivos, iniciarAtaque } from './combate.js';
 import { abrirPuertaADistancia } from '../acciones/abrir_puerta.js';
 import { zonaDeBusqueda } from './zona.js';
+import { casillasLibresCercanas } from './casillas_libres.js';
+import { estaRevelada } from '../geometria/niebla.js';
+import { casillasFosoParaMonstruos } from '../geometria/movimiento.js';
 
 const TIPOS_A3D_AJENOS = [
   'ataque_en_linea',
@@ -470,7 +473,16 @@ function aplicarEstado(ctx, datos, efecto) {
       duracion: duracionComoTexto(efecto.duracion),
       valores: { modificadores: clonar(efecto.modificadores ?? []) },
     });
+    // Dominación lanzada en el turno de Zargon: el héroe empieza a actuar para él en el turno siguiente.
+    if ((efecto.modificadores ?? []).some((m) => m?.dominado === true)) yaNoActuaEsteTurno(ctx, figura.id);
   }
+}
+
+function yaNoActuaEsteTurno(ctx, id) {
+  const turno = ctx.estado.turno;
+  if (turno?.fase !== 'zargon') return;
+  if (!Array.isArray(turno.monstruos_activados)) turno.monstruos_activados = [];
+  if (!turno.monstruos_activados.includes(id)) turno.monstruos_activados.push(id);
 }
 
 function ocupa(pieza, casilla) {
@@ -595,7 +607,42 @@ function posicionesInvocacion(datos, efecto) {
   return Array.isArray(valor) ? [...valor] : (valor == null ? [] : [valor]);
 }
 
+/** Casillas para lo invocado, de la más cercana al lanzador a la más lejana; antes las descubiertas, sin trampa armada ni foso abierto. */
+function casillasParaInvocar(ctx, lanzador) {
+  const { estado } = ctx;
+  if (!lanzador?.pos || !estado.datos?.geometria) return [];
+  const armadas = new Set((estado.tablero?.trampas ?? []).filter((t) => t?.desactivada !== true && t?.activada !== true).map((t) => t.pos));
+  const fosos = casillasFosoParaMonstruos(estado);
+  const buena = (c) => estaRevelada(estado, c) && !armadas.has(c) && !fosos.has(c);
+  const libres = casillasLibresCercanas(estado, lanzador.pos);
+  return [...libres.filter(buena), ...libres.filter((c) => !buena(c))];
+}
+
+/** Invocar Muertos Vivientes: `tabla` = [{ de, a, refs }]; se tira 1 dado rojo y aparecen junto al lanzador. */
+function invocarPorTabla(ctx, datos, efecto) {
+  const posibles = efecto.tabla.flatMap((tramo) => tramo.refs ?? []);
+  if (posibles.length === 0 || posibles.some((ref) => !ctx.catalogo(ref)?.stats)) {
+    emitirManual(ctx, datos, { tipo: 'manual', texto: efecto.texto });
+    return;
+  }
+  const tirada = ctx.tirar({ actor: datos.lanzador, para: 'otra', dados: { movimiento: 1 } });
+  const total = Number(tirada?.dados?.[0]?.resultado);
+  const refs = efecto.tabla.find((tramo) => total >= tramo.de && total <= tramo.a)?.refs ?? [];
+  const casillas = casillasParaInvocar(ctx, figuraPorId(ctx.estado, datos.lanzador));
+  refs.slice(0, casillas.length).forEach((ref, i) => {
+    colocarMonstruo(ctx, { tipo: 'colocar_monstruo', actor: 'sistema', ref, pos: casillas[i], motivo: 'refuerzo' });
+    const nuevo = (ctx.estado.figuras ?? []).find((f) => f?.pos === casillas[i] && f.ref === ref && f.vivo !== false);
+    if (!nuevo) return;
+    nuevo.oculto = false; // puede ser la figura de un caído que nunca se llegó a ver
+    yaNoActuaEsteTurno(ctx, nuevo.id);
+  });
+}
+
 function aplicarInvocacion(ctx, datos, efecto) {
+  if (Array.isArray(efecto.tabla)) {
+    invocarPorTabla(ctx, datos, efecto);
+    return;
+  }
   const refs = Array.isArray(efecto.refs) ? efecto.refs : [];
   const cantidad = Number.isInteger(efecto.cantidad) ? Math.max(0, efecto.cantidad) : refs.length;
   const posiciones = posicionesInvocacion(datos, efecto);
@@ -702,7 +749,8 @@ function ejecutarDesde(ctx, datos, indiceEfecto) {
   }
   if (efecto.tipo === 'estado') {
     aplicarEstado(ctx, datos, efecto);
-    if (Array.isArray(efecto.rompe_con) && efecto.rompe_con.includes('tirada_de_mente')) {
+    // Miedo «puede romperse en el siguiente turno»: con `rompe_desde` no hay tirada al recibirlo, solo al empezar sus turnos.
+    if (Array.isArray(efecto.rompe_con) && efecto.rompe_con.includes('tirada_de_mente') && efecto.rompe_desde !== 'siguiente_turno') {
       const ids = efecto.sobre === 'lanzador'
         ? [datos.lanzador]
         : efecto.sobre === 'heroes_de_la_zona'

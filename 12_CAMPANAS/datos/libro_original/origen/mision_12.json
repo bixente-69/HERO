@@ -331,7 +331,26 @@
    },
    {
     "kind": "senor_de_los_brujos",
-    "at": "C11"
+    "at": "C11",
+    "stats": {
+     "movimiento": 1,
+     "ataque": 2
+    },
+    "hechizos": [
+     {
+      "ref": "hechizo_invocar_muertos_vivientes"
+     },
+     {
+      "ref": "hechizo_miedo"
+     },
+     {
+      "ref": "hechizo_bola_en_llamas"
+     },
+     {
+      "ref": "hechizo_dominacion"
+     }
+    ],
+    "en_espera": true
    }
   ],
   "markers": [
@@ -542,7 +561,8 @@
      "casillas": [
       "B1",
       "C1"
-     ]
+     ],
+     "al_pasar": true
     },
     "repite": false,
     "titulo": "Techo resquebrajado",
@@ -559,7 +579,10 @@
       "B1",
       "C1"
      ],
-     "todos": true
+     "todos": true,
+     "vuelta": [
+      "A1"
+     ]
     },
     "repite": false,
     "titulo": "¡El bloque se desploma!",
@@ -634,7 +657,12 @@
     "texto": "Al pisar la cripta rompéis el sello arcano de su prisión. Entre humo verdoso se alza el Señor de los Brujos: ningún acero ni conjuro común puede herirlo; solo el Filo del Espíritu lo daña. ¡Huid!",
     "mesa": "Avanza 1 casilla por turno y ataca con 2 dados.",
     "imagen": "escena.original.senor_brujos",
-    "efectos": []
+    "efectos": [
+     {
+      "tipo": "despertar",
+      "figura": "C11"
+     }
+    ]
    },
    {
     "id": "m12_baculo_magico",

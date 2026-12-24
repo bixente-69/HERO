@@ -27,7 +27,7 @@
     "desactivacion": "desactivar la trampa",
     "trampa": "la trampa",
     "aparicion": "la aparición",
-    "otra": "despertarse"
+    "otra": "resolver el hechizo"
   },
   "que": {
     "tesoro": "tesoro",
@@ -278,6 +278,7 @@
     "sin_objetivo": "No tiene objetivos a su alcance.",
     "inmovil": "No se puede mover.",
     "hechizo_usado": "Ya ha usado su hechizo.",
+    "esta_dominado": "Está bajo el control de Zargon: este turno solo puedes terminarlo.",
     "botin_impide_atacar": "Llevas el oro: solo puedes moverte. Suéltalo o pásalo para hacer otra cosa.",
     "botin_nadie_al_lado": "No tienes a ningún compañero justo al lado para pasarle el oro.",
     "equipo_requisado": "Te han quitado el equipo: hasta recuperarlo no puedes usar armas, objetos, pociones ni hechizos.",
@@ -430,7 +431,7 @@
     "duda_regla": "Elige una opción para resolver la duda según las reglas.",
     "destino_salto": "Selecciona la casilla libre al otro lado de la trampa.",
     "aparicion": "Elige la casilla donde aparecerá la figura.",
-    "despertar": "Tira tus dados rojos para librarte del hechizo: con un 6 te despiertas."
+    "despertar": "Tira tus dados rojos para librarte del hechizo: con un 6 se rompe."
   },
   "acciones": {
     "iniciar_mision": "Iniciar misión",
@@ -536,6 +537,7 @@
     "estado_mod_fija": "{campo}: siempre {n}",
     "estado_mod_doble": "el doble de {campo}",
     "estado_mod_inactivo": "no puede actuar",
+    "estado_mod_dominado": "lo controla Zargon",
     "estado_mod_atravesar_paredes": "puede atravesar paredes",
     "estado_mod_atravesar_monstruos": "puede atravesar monstruos",
     "estado_mod_atravesar_mobiliario": "puede atravesar muebles",

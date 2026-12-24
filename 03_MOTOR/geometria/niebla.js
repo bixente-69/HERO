@@ -113,6 +113,7 @@ function colocarPiezas(ctx, nuevas, anteriores) {
     if (
       (figura?.bando === 'monstruo' || figura?.bando === 'aliado') &&
       figura.oculto === true &&
+      figura.en_espera !== true && // aún no ha aparecido: lo saca un suceso de la misión (efecto «despertar»)
       tocaNuevas(figura, nuevas)
     ) {
       figura.oculto = false;

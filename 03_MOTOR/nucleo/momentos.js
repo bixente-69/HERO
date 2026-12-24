@@ -12,6 +12,7 @@ import { entradaCatalogo } from './estado.js';
 import { perfilTrampa } from './trampas.js';
 import { botinCogido, heroeParaOfrecer, ofrecerBotin } from './botin.js';
 import { casillaLibreEnEscalera } from './escalera.js';
+import { casillasLibresCercanas } from './casillas_libres.js';
 
 function salaDeMision(geometria, casilla) {
   const p = parseCasilla(casilla);
@@ -53,22 +54,36 @@ function recordarDentro(estado, momento) {
   estado.mision.momentos_dentro = { ...mapa, [momento.id]: dentro };
 }
 
+/** Casillas pisadas por los héroes en esta acción, en orden: [{ heroe, casilla }]. */
+function pasosDeHeroes(ctx) {
+  const heroes = new Set((ctx.estado.figuras ?? []).filter((f) => f?.bando === 'heroe').map((f) => f.id));
+  return (ctx.eventos ?? []).filter((e) => e.tipo === 'movimiento_realizado' && heroes.has(e.actor))
+    .flatMap((e) => (e.ruta ?? []).map((casilla) => ({ heroe: e.actor, casilla })));
+}
+
 // A1b (M12): con «cuando.todos», cada héroe que pisa alguna de las casillas queda apuntado para siempre en
 // mision.momentos_pasaron; el momento ocurre cuando han pasado todos los héroes vivos que están en el tablero.
-function apuntarPasaron(estado) {
+// 24/12/2026: cuenta también quien pasa de largo sin pararse en ellas; quien vuelve atrás por una casilla de `cuando.vuelta` deja de
+// contar, y el que aún espera para entrar no ha pasado.
+function apuntarPasaron(ctx) {
+  const estado = ctx.estado;
   for (const momento of estado.mision?.momentos ?? []) {
     if (momento.cuando?.tipo !== 'llegar' || momento.cuando.todos !== true) continue;
-    const dentro = heroesDentro(estado, momento);
     const antes = estado.mision.momentos_pasaron?.[momento.id] ?? [];
-    const nuevos = dentro.filter((id) => !antes.includes(id));
-    if (nuevos.length === 0) continue;
-    estado.mision.momentos_pasaron = { ...(estado.mision.momentos_pasaron ?? {}), [momento.id]: [...antes, ...nuevos] };
+    const pasaron = new Set(antes);
+    for (const { heroe, casilla } of pasosDeHeroes(ctx)) {
+      if ((momento.cuando.vuelta ?? []).includes(casilla)) pasaron.delete(heroe);
+      else if ((momento.cuando.casillas ?? []).includes(casilla)) pasaron.add(heroe);
+    }
+    for (const id of heroesDentro(estado, momento)) pasaron.add(id);
+    if (pasaron.size === antes.length && antes.every((id) => pasaron.has(id))) continue;
+    estado.mision.momentos_pasaron = { ...(estado.mision.momentos_pasaron ?? {}), [momento.id]: [...pasaron] };
   }
 }
 
 function hanPasadoTodos(estado, momento) {
   const pasaron = estado.mision?.momentos_pasaron?.[momento.id] ?? [];
-  const vivos = (estado.figuras ?? []).filter((f) => f?.bando === 'heroe' && f.vivo !== false && f.pos);
+  const vivos = (estado.figuras ?? []).filter((f) => f?.bando === 'heroe' && f.vivo !== false && (f.pos || f.fuera === 'espera'));
   return vivos.length > 0 && vivos.every((f) => pasaron.includes(f.id));
 }
 
@@ -121,7 +136,11 @@ function seCumple(ctx, momento, eventos) {
   switch (cuando.tipo) {
     case 'inicio': return eventos.some((e) => e.tipo === 'mision_iniciada');
     case 'descubrir': return (cuando.casillas ?? []).some((c) => estaRevelada(ctx.estado, c));
-    case 'llegar': return cuando.todos === true ? hanPasadoTodos(ctx.estado, momento) : recienLlegados(ctx.estado, momento).length > 0;
+    case 'llegar':
+      if (cuando.todos === true) return hanPasadoTodos(ctx.estado, momento);
+      // «al_pasar»: basta con cruzar la casilla, aunque el movimiento acabe más allá.
+      return recienLlegados(ctx.estado, momento).length > 0
+        || (cuando.al_pasar === true && pasosDeHeroes(ctx).some(({ casilla }) => (cuando.casillas ?? []).includes(casilla)));
     case 'puerta': return eventoPuertaCoincide(ctx.estado, cuando, eventos);
     case 'coger_pieza': return eventos.some((e) => e.tipo === 'carga_cogida' && (!cuando.pieza || e.ref === cuando.pieza));
     case 'derrotar': return eventos.some((e) => e.tipo === 'figura_muerta' && (ctx.estado.figuras ?? []).find((f) => f.id === e.figura)?.pos_inicial === cuando.en);
@@ -163,25 +182,6 @@ export function tesoroDeMomentoPendiente(estado, figura) {
     && (momento.cuando.casillas ?? []).some((c) => salaDe(estado.datos.geometria, c) === sala)
     && (momento.efectos ?? []).some((e) => e?.tipo === 'tesoro')
   ) ?? null;
-}
-
-// «origen» puede ser una casilla o una lista (la escalera entera: se mide desde todas sus casillas a la vez).
-function casillasLibresCercanas(estado, origen) {
-  const ocupadas = casillasOcupadas(estado);
-  const cola = Array.isArray(origen) ? [...origen] : [origen];
-  const vistas = new Set(cola);
-  const salida = [];
-  while (cola.length && salida.length < 100) {
-    const actual = cola.shift();
-    if (!ocupadas.has(actual)) salida.push(actual);
-    for (const d of ORDEN_DIRECCIONES) {
-      const sig = vecina(actual, d);
-      if (!sig || vistas.has(sig)) continue;
-      if (!puedePasar(estado, actual, sig, { figuras: false }).permitido) continue;
-      vistas.add(sig); cola.push(sig);
-    }
-  }
-  return salida;
 }
 
 function objetivosDano(ctx, efecto, disparador) {
@@ -468,6 +468,15 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
     f.inmunidad = inmunidad;
     return [{ tipo: 'inmunidad', figura: f.id }];
   }
+  if (efecto.tipo === 'despertar') {
+    // 24/12/2026 (M12, nota D): el monstruo que esperaba (`en_espera` en la misión) aparece en su casilla y desde ahora actúa.
+    const f = (ctx.estado.figuras ?? []).find((x) => x?.pos_inicial === efecto.figura && x.en_espera === true && x.vivo !== false);
+    if (!f) return [];
+    delete f.en_espera;
+    f.oculto = false;
+    ctx.emitir({ tipo: 'elemento_colocado', clase: 'monstruo', id: f.id, ref: f.ref, pos: f.pos, w: f.w ?? 1, h: f.h ?? 1, motivo: 'aparicion' });
+    return [{ tipo: 'despertar', figura: f.id }];
+  }
   if (efecto.tipo === 'ajustar_figuras') {
     // A1 (M07): todos los monstruos de un tipo ganan (o pierden) dados, como los Guerreros del Terror de piedra.
     const ids = [];
@@ -640,9 +649,9 @@ export function evaluarMomentos(ctx) {
   avanzarPeligros(ctx);
   const lista = ctx.estado.mision?.momentos ?? [];
   if (!lista.length) { despejarPuertas(ctx); return; }
-  apuntarPasaron(ctx.estado);
+  apuntarPasaron(ctx);
   evaluarLista(ctx, lista);
-  apuntarPasaron(ctx.estado);
+  apuntarPasaron(ctx);
   // Quien sale de una casilla vuelve a poder «llegar» a ella.
   for (const momento of lista) if (momento.cuando?.tipo === 'llegar') recordarDentro(ctx.estado, momento);
   despejarPuertas(ctx);

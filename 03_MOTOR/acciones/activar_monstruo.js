@@ -3,6 +3,7 @@
 import { figuraPorId } from '../nucleo/estado.js';
 import { ordenActivacion } from '../nucleo/zargon_ia.js';
 import { activarMonstruo } from '../nucleo/zargon.js';
+import { estaDominada } from '../nucleo/estados.js';
 
 export const tipo = 'activar_monstruo';
 export const tanda = 'A3c';
@@ -25,12 +26,13 @@ export function aplicar(ctx, accion) {
     ctx.rechazar('no_encontrado');
   }
 
-  if (monstruo.bando === 'aliado') {
+  const dominada = estaDominada(ctx.estado, monstruo);
+  if (monstruo.bando === 'aliado' && !dominada) {
     ctx.rechazar('no_permitido_a_figura');
   }
 
   if (
-    monstruo.bando !== 'monstruo' ||
+    (monstruo.bando !== 'monstruo' && !dominada) ||
     monstruo.vivo === false ||
     !monstruo.pos ||
     monstruo.oculto === true

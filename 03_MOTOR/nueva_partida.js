@@ -222,10 +222,12 @@ function figurasDeMonstruos(paquete, indicesOmitidos = new Set()) {
     const ref = resolverKind(paquete, monstruo.kind, 'monstruo', monstruo.at);
     const entrada = buscarCatalogo(paquete.catalogo, ref);
     if (!entrada) throw new DocumentoInvalido(`No existe la entrada de catálogo '${ref}'`);
-    const stats = cifrasDeMonstruo(paquete, ref, entrada);
-    if (!stats) {
+    const ficha = cifrasDeMonstruo(paquete, ref, entrada);
+    if (!ficha) {
       throw new DocumentoInvalido(`La entrada de catálogo '${ref}' no tiene stats`);
     }
+    // 24/12/2026 (M12): la misión puede dar a un monstruo cifras propias, distintas de las de su ficha.
+    const stats = esObjetoPlano(monstruo.stats) ? { ...ficha, ...monstruo.stats } : ficha;
     const figura = {
       id: `m${indice + 1}`,
       bando: 'monstruo',
@@ -234,6 +236,7 @@ function figurasDeMonstruos(paquete, indicesOmitidos = new Set()) {
       pos_inicial: monstruo.at,
       oculto: true,
     };
+    if (monstruo.en_espera === true) figura.en_espera = true; // no está en el tablero hasta que un suceso lo despierta
     const jefe = paquete.plan?.jefe;
     if (jefe?.id === monstruo.kind && jefe?.at === monstruo.at) figura.jefe = true;
     // A7-5: una cifra desconocida (null) no se copia: la clave se omite en vez de dejar un null que incumple el esquema.

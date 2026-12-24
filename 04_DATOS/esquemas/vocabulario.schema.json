@@ -27,6 +27,7 @@
     "declaracion_requerida",
     "no_permitido_a_figura",
     "no_puede_equipar",
+    "esta_dominado",
     "botin_impide_atacar",
     "botin_nadie_al_lado",
     "equipo_requisado",

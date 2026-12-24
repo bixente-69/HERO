@@ -14,7 +14,7 @@ import { TIPOS_ACCION, MANEJADORES, RESOLUTORES, tandaDe } from '../acciones/ind
 import { calcularHallazgos } from './hallazgos.js';
 import { tratarDanoRecibido, resolverRescate } from './muerte.js';
 import { comprobarFin } from './fin.js';
-import { caducar, gastarGuardados, refsGuardadosDeAtravesar } from './estados.js';
+import { MOTIVO_DOMINADO, accionBloqueadaPorDominio, caducar, gastarGuardados, refsGuardadosDeAtravesar } from './estados.js';
 import { alEmitirEvento } from './rotura_estados.js';
 import { esAliadoDeMision, ACCIONES_DEL_ALIADO_DE_MISION } from './turno.js';
 import { evaluarMomentos, evaluarMomentosDeFin } from './momentos.js';
@@ -201,6 +201,7 @@ export function aplicar(estado, accion) {
     }
     // 19/12/2026 (R10): quien lleva el oro de Ollar solo puede moverse, soltarlo o pasarlo.
     if (accionBloqueadaPorBotin(estadoTrabajo, figuraActor, accion.tipo)) ctx.rechazar(MOTIVO_BOTIN);
+    if (accionBloqueadaPorDominio(estadoTrabajo, figuraActor, accion.tipo)) ctx.rechazar(MOTIVO_DOMINADO);
     const equipoAntes = fotoEquipo(estadoTrabajo);
     const puestoAntes = fotoPuesto(estadoTrabajo);
     manejador.aplicar(ctx, accion);

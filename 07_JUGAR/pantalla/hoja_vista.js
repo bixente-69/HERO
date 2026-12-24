@@ -78,6 +78,8 @@ export function dibujarEstadosActivos(doc, h) {
         if (!m || typeof m !== 'object') continue;
         if (m.inactivo === true) {
           frasesMod.push(t('estado_mod_inactivo', {}, 'no puede actuar'));
+        } else if (m.dominado === true) {
+          frasesMod.push(t('estado_mod_dominado', {}, 'lo controla Zargon'));
         } else if (m.atravesar && typeof m.atravesar === 'object') {
           for (const k of ['paredes', 'monstruos', 'mobiliario']) {
             if (m.atravesar[k] === true) {

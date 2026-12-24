@@ -161,6 +161,21 @@ export function estaInactiva(estado, figura) {
   return modificadoresDe(estado, figura).some((modificador) => modificador.inactivo === true);
 }
 
+export const MOTIVO_DOMINADO = 'esta_dominado';
+const ACCIONES_DE_DOMINADO = new Set(['terminar_turno', 'consultar', 'mirar']);
+
+/** Dominación: el héroe (o aliado) está en manos de Zargon, que lo mueve y ataca con él en su turno. */
+export function estaDominada(estado, figura) {
+  return (figura?.bando === 'heroe' || figura?.bando === 'aliado')
+    && modificadoresDe(estado, figura).some((modificador) => modificador.dominado === true);
+}
+
+/** En su propio turno, el dominado solo puede terminarlo (y dar los dados que se le pidan, como los de librarse del hechizo). */
+export function accionBloqueadaPorDominio(estado, figura, tipo) {
+  return estado?.turno?.fase === 'heroes' && estado.pendiente == null && estado.turno.actor === figura?.id
+    && !ACCIONES_DE_DOMINADO.has(tipo) && estaDominada(estado, figura);
+}
+
 function debeCaducar(duracion, momento) {
   if (momento === 'movimiento') return duracion === 'siguiente_movimiento';
   if (momento === 'turno') {

@@ -38,6 +38,7 @@
         "declaracion_requerida": "Falta la declaración previa obligatoria («busco trampas», «voy a desactivar»…).",
         "no_permitido_a_figura": "Este tipo de figura no puede hacer esto (monstruos no abren puertas ni buscan, etc.).",
         "no_puede_equipar": "La clase o el equipo actual no permite ese objeto.",
+        "esta_dominado": "El héroe está bajo el hechizo Dominación: en su turno no puede hacer nada salvo terminarlo.",
         "botin_impide_atacar": "El héroe carga con un botín de la misión (el oro de Ollar) y, con los dados en la app, solo puede moverse, soltarlo o pasarlo.",
         "botin_nadie_al_lado": "Quien lleva el botín quiere pasarlo y no tiene ningún héroe vivo en una casilla contigua (sin pared ni puerta cerrada en medio).",
         "equipo_requisado": "El héroe no puede usar, equipar ni transferir equipo mientras esté requisado.",

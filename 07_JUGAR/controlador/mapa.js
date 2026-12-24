@@ -319,7 +319,7 @@ export function modeloMapa(motor, estado, opciones = {}) {
 
   // 6. Figuras (solo vivo !== false, pos no nula y no oculto)
   const figuras = (estado?.figuras ?? [])
-    .filter((f) => f && f.vivo !== false && f.pos != null && (f.oculto !== true || enVistas(f)))
+    .filter((f) => f && f.vivo !== false && f.pos != null && (f.oculto !== true || (f.en_espera !== true && enVistas(f))))
     .map((f) => {
       const entrada = f.ref ? buscarEntradaCatalogo(catalogo, f.ref) : null;
       const nombre = entrada?.nombre ?? f.nombre ?? f.ref ?? f.id;

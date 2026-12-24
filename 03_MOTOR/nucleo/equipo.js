@@ -144,6 +144,9 @@ const huecoEn = (catalogo, ref) => (ref ? huecoDe(buscarEnCatalogo(catalogo, ref
 /** Lo que la figura lleva puesto: [{ i, ref, entrada, hueco, sitio }]. */
 export function puestasDe(catalogo, figura) { return piezasPuestas(figura?.equipo, buscarDe(catalogo)); }
 
+/** Refs de las armas que lleva puestas. */
+export function armasPuestas(catalogo, figura) { return puestasDe(catalogo, figura).filter((p) => esHuecoDeArma(p.hueco)).map((p) => p.ref); }
+
 /** El arma de la mano (y la lista vieja `equipado`) constan como puestas en `equipo`, que es donde se mira qué lleva puesto. */
 function anotarPuesto(catalogo, figura) {
   const lista = Array.isArray(figura.equipo) ? figura.equipo : (figura.equipo = []);

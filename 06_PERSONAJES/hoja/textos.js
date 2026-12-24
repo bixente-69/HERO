@@ -5,7 +5,7 @@ const MOTIVOS = {
   sin_movimiento: 'No queda movimiento.', ruta_invalida: 'La ruta no es válida.',
   camino_bloqueado: 'El camino está bloqueado.', casilla_ocupada: 'La casilla está ocupada.',
   entrada_sin_puerta: 'Hay que entrar por una puerta.', no_adyacente: 'El objetivo no está adyacente.',
-  fuera_de_alcance: 'El objetivo está fuera de alcance.', sin_linea_de_vision: 'No hay línea de visión.', botin_impide_atacar: 'Lleva el oro de Ollar: con las manos llenas solo puede moverse.', botin_nadie_al_lado: 'No tiene a ningún compañero justo al lado.', medio_cuerpo_tras_esquina: 'Tras la esquina solo le asoma medio cuerpo: el disparo es casi imposible.',
+  fuera_de_alcance: 'El objetivo está fuera de alcance.', sin_linea_de_vision: 'No hay línea de visión.', esta_dominado: 'Está bajo el control de Zargon.', botin_impide_atacar: 'Lleva el oro de Ollar: con las manos llenas solo puede moverse.', botin_nadie_al_lado: 'No tiene a ningún compañero justo al lado.', medio_cuerpo_tras_esquina: 'Tras la esquina solo le asoma medio cuerpo: el disparo es casi imposible.',
   puerta_sellada: 'La puerta está sellada.', monstruos_a_la_vista: 'Hay monstruos a la vista.', sala_ya_explorada: 'La sala ya se ha explorado.',
   fuera_de_sala: 'Hay que estar dentro de la sala.', declaracion_requerida: 'Falta la declaración previa.',
   no_permitido_a_figura: 'La figura no puede hacer eso.', no_puede_equipar: 'El personaje no puede equipar ese objeto.',

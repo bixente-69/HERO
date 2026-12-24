@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-24 · app 0.38.0 -->
+<!-- cuaderno: actualizado 2026-12-24 · app 0.38.1 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,8 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **24/12/2026 · versión 0.38.1** · **Barak Tor (misión 12)**: el **Señor de los Brujos** no aparece hasta que un héroe **entra** en su cripta. Avanza **1 casilla** por turno, ataca con **2 dados** y lanza cuatro hechizos: Invocar Muertos Vivientes, Miedo, Bola en Llamas y Dominación. Antes tenía las cifras de la misión 14. El **bloque** del pasadizo cae en cuanto ha pasado el último héroe, aunque nadie se pare allí. Solo vale en partidas nuevas de esta misión.
+- **24/12/2026 · versión 0.38.1** · **Hechizos de Terror que no funcionaban**, en todas las misiones: **Miedo** se puede romper al empezar tu turno, **Dominación** pone al héroe en manos de Zargon e **Invocar Muertos Vivientes** trae a sus esqueletos, zombis y momias. Cómo van, en «Monstruos y Zargon». Las partidas ya empezadas también lo tienen al continuarlas.
 - **24/12/2026 · versión 0.38.0** · **Hoja de equipo nueva**: cada cosa tiene su **hueco** alrededor del héroe y se pone **arrastrándola** (con el dedo, mantén pulsado un momento) o tocándola y pulsando «Ponérselo». Lo demás está en la **mochila**, ordenada por tipos. Está en «Mis héroes» y en las tiendas del pueblo.
 - **24/12/2026 · versión 0.38.0** · **Un objeto por hueco (R14)**: un arma de cerca, una a distancia, un escudo, un yelmo… y dos anillos. Al ponerte algo en un hueco ocupado, lo de antes **va solo a la mochila**. Vale igual en la hoja, en la tienda y en la partida. **Los anillos y el talismán ya solo cuentan puestos.** Tus héroes y partidas de antes se ordenan solos: en cada hueco queda lo de más dados y el resto pasa a la mochila. No se pierde nada.
 - **24/12/2026 · versión 0.38.0** · **Artefactos**: Azote de Orcos y los demás salen con su nombre, su dibujo y lo que hacen. Azote tiene dibujo propio, con dos cabezas de orco grabadas.
@@ -185,6 +187,10 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 - Un monstruo **no** abre puertas, no busca, no va en diagonal, no salta por encima de los héroes y no atraviesa paredes. Las trampas no le afectan (salvo los fosos a la vista, que rodea).
 - **Mandan las cartas**: las cifras de cada monstruo son las de su carta.
 - **No hay límite de figuras** (R4).
+- **Librarse de un hechizo de Terror** (Dormir, Miedo, Dominación; R15): tiras 1 dado rojo por cada Punto Mental que te quede; con un 6 se rompe. Se tira al empezar cada turno tuyo. Contra Dormir y Dominación también se tira en el acto, al recibirlo; contra Miedo, no.
+- **Miedo**: atacas con 1 solo dado.
+- **Dominación**: en tu turno solo puedes terminarlo. En el turno de Zargon, después de sus monstruos, la app te mueve hacia el compañero más cercano con tus dados de movimiento y, si llegas a su lado, le atacas cuerpo a cuerpo con los tuyos. No pisas trampas, ni usas hechizos ni objetos. Empieza en el turno de Zargon siguiente al del hechizo.
+- **Invocar Muertos Vivientes**: Zargon tira 1 dado rojo. Con 1 o 2 salen 4 esqueletos; con 3 o 4, 3 esqueletos y 2 zombis; con 5 o 6, 2 zombis y 2 momias. Aparecen junto a quien lo lanza y actúan desde el turno de Zargon siguiente.
 
 ## Fin de misión, muerte y campañas
 <!-- para: deshero -->

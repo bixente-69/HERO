@@ -11,7 +11,7 @@ import { infoGeometria, puedePasar, salaDe, casillasDeSala } from '../geometria/
 import { estaRevelada } from '../geometria/niebla.js';
 import { umbralesDe, umbralEntre, puedeCruzarUmbral } from '../geometria/umbral.js';
 import { casillasDeEscalera } from './escalera.js';
-import { estaInactiva } from './estados.js';
+import { estaDominada, estaInactiva } from './estados.js';
 
 const EFECTOS_PELIGROSOS = new Set(['dano', 'teletransporte', 'refuerzos', 'avance', 'caer_bloque', 'requisar_equipo']);
 
@@ -118,6 +118,6 @@ export function puedeSalirDirecto(estado, figura) {
   if (misionSinSalidaDirecta(estado)) return false;
   if (monstruoDescubiertoVivo(estado)) return false;
   if ((estado.mision.avances ?? []).some((a) => a?.terminado !== true)) return false;
-  if (estaInactiva(estado, figura) || (figura.estados ?? []).some((e) => e?.ref === 'atrapada')) return false;
+  if (estaInactiva(estado, figura) || estaDominada(estado, figura) || (figura.estados ?? []).some((e) => e?.ref === 'atrapada')) return false;
   return hayCaminoSeguro(estado, figura);
 }

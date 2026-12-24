@@ -1295,11 +1295,19 @@
    "clase": "hechizo",
    "efectos": [
     {
-     "texto": "Este Hechizo pone a cualquier Héroe bajo el control de Zargon. El Hechizo puede romperse de inmediato o en un turno posterior. El Héroe tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe. Sin embargo, hasta que el Hechizo se rompa, Zargon, en su turno, puede mover al Héroe como un Monstruo y atacar a otros Héroes.",
-     "tipo": "manual"
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "dominado": true
+      }
+     ],
+     "rompe_con": [
+      "tirada_de_mente"
+     ],
+     "tipo": "estado"
     }
    ],
-   "fiabilidad": "manual",
+   "fiabilidad": "estructurado",
    "id": "hechizo_dominacion",
    "objetivos": {
     "alcance": "linea_de_vision",
@@ -1871,11 +1879,38 @@
    "clase": "hechizo",
    "efectos": [
     {
-     "cantidad": 1,
-     "refs": [
-      "esqueleto",
-      "zombi",
-      "momia"
+     "tabla": [
+      {
+       "a": 2,
+       "de": 1,
+       "refs": [
+        "esqueleto",
+        "esqueleto",
+        "esqueleto",
+        "esqueleto"
+       ]
+      },
+      {
+       "a": 4,
+       "de": 3,
+       "refs": [
+        "esqueleto",
+        "esqueleto",
+        "esqueleto",
+        "zombi",
+        "zombi"
+       ]
+      },
+      {
+       "a": 6,
+       "de": 5,
+       "refs": [
+        "zombi",
+        "zombi",
+        "momia",
+        "momia"
+       ]
+      }
      ],
      "tipo": "invocar"
     }
@@ -2014,14 +2049,14 @@
        "valor": 1
       }
      ],
+     "rompe_con": [
+      "tirada_de_mente"
+     ],
+     "rompe_desde": "siguiente_turno",
      "tipo": "estado"
-    },
-    {
-     "texto": "El Hechizo puede romperse en el siguiente turno. El Héroe tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe.",
-     "tipo": "manual"
     }
    ],
-   "fiabilidad": "parcial",
+   "fiabilidad": "estructurado",
    "id": "hechizo_miedo",
    "objetivos": {
     "alcance": "linea_de_vision",

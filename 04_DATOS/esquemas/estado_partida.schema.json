@@ -125,7 +125,7 @@
     "personaje": {"$ref": "comun.schema.json#/$defs/id_local"},
     "pos": {"anyOf": [{"$ref": "comun.schema.json#/$defs/coordenada"}, {"type": "null"}]},
     "pos_inicial": {"$ref": "comun.schema.json#/$defs/coordenada"},
-    "refuerzo": {"type": "boolean"},
+    "refuerzo": {"type": "boolean"}, "en_espera": {"type": "boolean", "description": "Aún no ha aparecido: lo saca un suceso de la misión (efecto despertar)."},
     "fuera": {"enum": ["espera", "salio"]},
     "carga": {"type": "object", "description": "Pieza de la misión que lleva (nucleo/carga.js).", "required": ["id"], "properties": {"id": {"$ref": "comun.schema.json#/$defs/id_local"}, "ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}}, "additionalProperties": false},
     "botin": {"type": "object", "description": "Botín pesado de la misión que carga (nucleo/botin.js).", "required": ["id", "nombre"], "properties": {"id": {"$ref": "comun.schema.json#/$defs/id_local"}, "nombre": {"type": "string"}, "marca": {"type": "string"}, "sin_accion": {"type": "boolean"}, "sin_ataque": {"type": "boolean", "description": "Partidas guardadas con la 0.35.0; hoy es sin_accion."}, "defensa_dados": {"type": "integer", "minimum": 0}}, "additionalProperties": false},

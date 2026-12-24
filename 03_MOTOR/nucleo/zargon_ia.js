@@ -10,7 +10,8 @@ import { entradaCatalogo, figuraPorId } from './estado.js';
 import { infoGeometria, puedePasar } from '../geometria/geometria.js';
 import { casillasAlcanzables, casillasFosoParaMonstruos } from '../geometria/movimiento.js';
 import { resolverEntrada } from './efectos.js';
-import { puedeLanzar, objetivosValidos } from './hechizos.js';
+import { lineaDeVisionHechizo, puedeLanzar, objetivosValidos } from './hechizos.js';
+import { estaDominada, refsGuardadosDeAtravesar } from './estados.js';
 import { umbralesDe, umbralEntre } from '../geometria/umbral.js';
 
 function esObjetivoPosible(figura) {
@@ -27,6 +28,11 @@ function esMonstruoActivo(figura) {
     && figura.vivo !== false
     && figura.pos != null
     && figura.oculto !== true;
+}
+
+/** Héroes y aliados bajo Dominación: Zargon los mueve y ataca con ellos en su turno, después de sus monstruos. */
+export function dominadosActivos(estado) {
+  return (estado?.figuras ?? []).filter((f) => f?.vivo !== false && f?.pos != null && f.oculto !== true && estaDominada(estado, f));
 }
 
 export function objetivosPosibles(estado) {
@@ -177,7 +183,8 @@ export function ordenActivacion(estado) {
       indice: indices.get(monstruo),
     }))
     .sort((a, b) => compararDistancias(a.distancia, b.distancia) || a.indice - b.indice)
-    .map((item) => item.id);
+    .map((item) => item.id)
+    .concat(dominadosActivos(estado).map((f) => f.id).filter((id) => !activados.has(id)));
 }
 
 function movimientoDe(estado, figura) {
@@ -242,6 +249,25 @@ export function planDeMonstruo(estado, idMonstruo) {
   );
 }
 
+
+/**
+ * Qué hace Zargon con un dominado que puede mover `movimiento` casillas: lo mismo que haría un monstruo en su sitio, contra los demás
+ * héroes. Se calcula sobre una copia donde es un monstruo y las trampas armadas son casillas cerradas (no las pisa). Tampoco le gasta un
+ * hechizo guardado de atravesar (A través de la Roca, Velo de Niebla): sigue siendo del héroe.
+ */
+export function planDeDominado(estado, id, movimiento) {
+  const ocupadas = new Set((estado.figuras ?? []).filter((f) => f?.vivo !== false && f?.pos).map((f) => f.pos));
+  const trampas = (estado.tablero?.trampas ?? [])
+    .filter((t) => t?.pos && t.desactivada !== true && t.activada !== true && !ocupadas.has(t.pos))
+    .map((t) => ({ id: `no_${t.id}`, pos: t.pos }));
+  const deAtravesar = refsGuardadosDeAtravesar(estado, figuraPorId(estado, id));
+  const sinAtravesar = (f) => (f.estados ?? []).filter((activo) => !deAtravesar.has(activo?.ref));
+  return planDeMonstruo({
+    ...estado,
+    figuras: estado.figuras.map((f) => (f?.id === id ? { ...f, bando: 'monstruo', movimiento, estados: sinAtravesar(f) } : f)),
+    tablero: { ...estado.tablero, casillas_bloqueadas: [...(estado.tablero?.casillas_bloqueadas ?? []), ...trampas] },
+  }, id);
+}
 
 export function rutaDeApartarse(estado, idMonstruo) {
   const monstruo = figuraPorId(estado, idMonstruo);
@@ -352,6 +378,13 @@ export function elegirHechizoTerror(estado, monstruo) {
       (e) => e && (e.tipo === 'proyectil' || e.tipo === 'ataque_en_linea')
     );
     const esProyectilRecto = alcance === 'linea_recta' || Boolean(efectoProyectil);
+
+    // Invocar Muertos Vivientes no apunta a nadie: lo lanza en cuanto ve a un héroe.
+    if (config.tipo === 'lanzador' && (resuelta?.efectos ?? []).some((e) => e?.tipo === 'invocar')) {
+      const veHeroe = objetivosPosibles(estado).some((h) => lineaDeVisionHechizo(estado, fig.pos, h.pos).visible);
+      if (veHeroe) return { hechizo: ref, objetivos: [fig.id] };
+      continue;
+    }
 
     let validos = objetivosValidos(estado, fig, ref);
     if (esProyectilRecto) {

@@ -53,6 +53,7 @@ export function construirGuion(eventos, lector) {
   const salida = []; // { pos, orden, paso }
   let grupo = 0;
   let enActivacion = false;
+  let activado = null; // a quién mueve Zargon ahora
   let atacaronEnActivacion = new Set();
 
   // PC de una figura «en un punto» del buffer (regla de §3): último pc_despues anterior; si no, primer pc_antes posterior; si no, el del estado final.
@@ -142,6 +143,7 @@ export function construirGuion(eventos, lector) {
 
       case 'monstruo_activado':
         enActivacion = true;
+        activado = ev.monstruo;
         grupo += 1;
         atacaronEnActivacion = new Set();
         break;
@@ -198,7 +200,8 @@ export function construirGuion(eventos, lector) {
 
       case 'movimiento_realizado': {
         const f = lector.figura(ev.actor);
-        if (!f || f.bando !== 'monstruo') break; // los héroes se mueven tocando: sin paso
+        // Los héroes se mueven tocando (sin paso), salvo el dominado: lo mueve Zargon y se enseña como un monstruo.
+        if (!f || (f.bando !== 'monstruo' && activado !== ev.actor)) break;
         const pcA = pcEn(ev.actor, i);
         poner(i, 0, {
           tipo: 'movimiento',
