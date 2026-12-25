@@ -14,7 +14,8 @@ export const REGLAS_AL_DIA = Object.freeze(['catalizador_arcano', 'rafaga_arcana
   'hechizo_miedo', 'hechizo_dominacion', 'hechizo_invocar_muertos_vivientes']);
 
 // 25/12/2026: reglas que no existían cuando se guardó la partida. Se añaden si la partida tiene esa carta en su catálogo.
-export const REGLAS_NUEVAS = Object.freeze(['tesoro_pocion_curativa']);
+export const REGLAS_NUEVAS = Object.freeze(['tesoro_pocion_curativa', 'tesoro_pocion_fuerza',
+  'tesoro_pocion_defensa', 'tesoro_pocion_heroica', 'pocion_curativa']);
 
 const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 

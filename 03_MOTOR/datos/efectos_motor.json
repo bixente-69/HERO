@@ -4034,6 +4034,97 @@
    "clase": "objeto",
    "efectos": [
     {
+     "cantidad": 4,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "pocion_curativa",
+   "momento": "cualquier_momento",
+   "texto": "Puedes beberla en cualquier momento: restaura hasta 4 Puntos Corporales, sin superar tu número inicial. Un solo uso.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "defensa_dados",
+       "op": "suma",
+       "valor": 2
+      }
+     ],
+     "rompe_con": [
+      "defensa_propia"
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "tesoro_pocion_defensa",
+   "momento": "cualquier_momento",
+   "texto": "Puedes beberla en cualquier momento: tiras 2 Dados de Combate adicionales la próxima vez que te defiendas. Un solo uso.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "ataque_dados",
+       "op": "suma",
+       "valor": 2
+      }
+     ],
+     "rompe_con": [
+      "ataque_propio"
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "tesoro_pocion_fuerza",
+   "momento": "cualquier_momento",
+   "texto": "Puedes beberla en cualquier momento: tiras 2 Dados de Combate adicionales la próxima vez que ataques. Un solo uso.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "ataques",
+       "op": "suma",
+       "valor": 1
+      }
+     ],
+     "rompe_con": [
+      "ataque_propio"
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "tesoro_pocion_heroica",
+   "momento": "antes_de_atacar",
+   "texto": "Si la bebes antes de atacar, haces dos ataques en lugar de uno. Un solo uso.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
      "cantidad": {
       "dados": 1
      },

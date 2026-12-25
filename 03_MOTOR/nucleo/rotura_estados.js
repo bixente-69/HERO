@@ -6,6 +6,7 @@ import { motivosDeRotura, quitarEstado } from './estados.js';
 import { lineaDeVision } from '../geometria/vision.js';
 import { debePedirTirada } from './tiradas.js';
 import { finalizarAtaque } from './combate.js';
+import { daDosAtaques } from './equipo_pasivo.js';
 
 /**
  * Puntos mentales por defecto para figuras sin pm ni stats.mente.
@@ -37,7 +38,7 @@ export function menteDe(estado, figura) {
  * Emite un evento `efecto_terminado` por cada uno vía `quitarEstado`.
  * No hace nada si la figura es null o no tiene estados.
  */
-export function romperEstados(ctx, figura, motivo) {
+export function romperEstados(ctx, figura, motivo, conservar = () => false) {
   if (!figura || !Array.isArray(figura.estados) || figura.estados.length === 0 || !motivo) {
     return;
   }
@@ -46,7 +47,7 @@ export function romperEstados(ctx, figura, motivo) {
     const ref = activo?.ref;
     if (typeof ref === 'string' && !aQuitar.includes(ref)) {
       const motivos = motivosDeRotura(ctx.estado, ref);
-      if (motivos.includes(motivo)) {
+      if (motivos.includes(motivo) && !conservar(ref)) {
         aQuitar.push(ref);
       }
     }
@@ -109,6 +110,7 @@ export function romperSinMonstruosALaVista(ctx, figura) {
  * Se ejecuta tras emitir cada evento en ctx.emitir.
  * - si evento.tipo === 'ataque_declarado' -> romperEstados(ctx, figura del actor, 'ataque_propio')
  * - si evento.tipo === 'dano_infligido' y evento.cantidad > 0 -> romperEstados(ctx, figura, 'dano_corporal')
+ * - si evento.tipo === 'tirada' y evento.para === 'defensa' -> romperEstados(ctx, figura del actor, 'defensa_propia')
  * - otros eventos: nada.
  */
 export function alEmitirEvento(ctx, evento) {
@@ -121,8 +123,13 @@ export function alEmitirEvento(ctx, evento) {
     }
     if (typeof evento.actor === 'string') {
       const figura = figuraPorId(ctx.estado, evento.actor);
-      romperEstados(ctx, figura, 'ataque_propio');
+      romperEstados(ctx, figura, 'ataque_propio', (ref) => ctx.conservarDosAtaques === true && daDosAtaques(ctx.estado, ref));
     }
+    return;
+  }
+  // Poción de Defensa: vale para la próxima defensa; sus dados ya están en la tirada cuando se rompe.
+  if (evento.tipo === 'tirada' && evento.para === 'defensa') {
+    romperEstados(ctx, figuraPorId(ctx.estado, evento.actor), 'defensa_propia');
     return;
   }
   if (evento.tipo === 'dano_infligido' && Number(evento.cantidad) > 0) {

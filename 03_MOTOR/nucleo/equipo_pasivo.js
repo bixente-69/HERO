@@ -60,9 +60,28 @@ export function atacaDosVeces(estado, armaRef, objetivo) {
 export function armaDelSegundoAtaque(estado, figura) {
   const turno = estado?.turno;
   const d = turno?.doble_ataque;
-  if (!d || !figura || d.actor !== figura.id || turno.actor !== figura.id || turno.accion_usada !== true || turno.accion !== 'atacar') return null;
+  if (!d || d.libre || !figura || d.actor !== figura.id || turno.actor !== figura.id || turno.accion_usada !== true || turno.accion !== 'atacar') return null;
   if ((turno.movimiento?.casillas_gastadas ?? 0) !== d.casillas) return null;
   return (figura.equipo ?? []).some((it) => refDe(it) === d.arma) ? d.arma : null;
+}
+
+/** 25/12/2026: el estado (Poción Heroica) que le da dos ataques en vez de uno en su siguiente ataque, o null. */
+export function estadoDeDosAtaques(estado, figura) {
+  return (figura?.estados ?? []).map((s) => s?.ref).find((ref) => daDosAtaques(estado, ref)) ?? null;
+}
+
+/** ¿Este efecto (la Poción Heroica) da dos ataques en vez de uno? */
+export function daDosAtaques(estado, ref) {
+  return (estado?.datos?.catalogo?.efectos_motor?.[ref]?.efectos ?? []).some((e) => e?.tipo === 'estado'
+    && (e.modificadores ?? []).some((m) => m?.campo === 'ataques' && m.op === 'suma' && m.valor === 1));
+}
+
+/** Segundo ataque de la Poción Heroica: vale contra cualquiera y con cualquier arma, pero tampoco se puede mover entre los dos. */
+export function segundoAtaqueLibre(estado, figura) {
+  const turno = estado?.turno;
+  const d = turno?.doble_ataque;
+  return Boolean(d?.libre && !d.gastado && figura && d.actor === figura.id && turno.actor === figura.id && turno.accion_usada === true
+    && turno.accion === 'atacar' && (turno.movimiento?.casillas_gastadas ?? 0) === d.casillas);
 }
 
 /** Casillas extra de movimiento por lo que lleva puesto (R14); lo que no se pone cuenta desde la mochila, como siempre. */

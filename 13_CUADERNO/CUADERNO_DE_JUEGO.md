@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-25 · app 0.39.0 -->
+<!-- cuaderno: actualizado 2026-12-25 · app 0.39.1 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,8 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **25/12/2026 · versión 0.39.1** · **Las pociones de Fuerza, Defensa y Heroica** del mazo de tesoro ya se pueden beber y hacen lo que dice su carta (R18). La **Poción curativa** que dan las misiones también: cura hasta **4 puntos** (2 en la misión 5) y salva al caer a 0. Si llevas varias, cada botón de «Beber poción» dice cuál es. Vale en partidas ya empezadas.
+- **25/12/2026 · versión 0.39.1** · **Tres arreglos del equipo**: el segundo golpe de las **Dagas gemelas** ya no suma el Cinturón del Poder; si te quitan el equipo, la **Coraza** deja de frenarte hasta que la recuperes; y el movimiento que corrijáis a mano se respeta al continuar la partida.
 - **25/12/2026 · versión 0.39.0** · **Retorno a Barak Tor (misión 14)**: **ningún hechizo** afecta al **Señor de los Brujos**, tampoco Dormir ni Tempestad (igual en Barak Tor, misión 12), y ya lanza sus **dos** hechizos de Miedo. Empieza en la casilla del libro, junto al trono. Si el grupo entra **sin el Filo del Espíritu**, la espada os espera en la escalera (R17). Lo de los hechizos vale en partidas ya empezadas; la espada y la casilla, solo en las nuevas.
 - **25/12/2026 · versión 0.39.0** · **Las cosas de un héroe caído**, en todas las misiones: las puede recoger quien esté en su misma habitación **aunque haya monstruos a la vista** (R17). Antes había que limpiar la sala.
 - **25/12/2026 · versión 0.39.0** · **«Equipar» abre la hoja de equipo** en plena misión: la carta en el centro y los huecos a los lados. La **Coraza** ya cambia el movimiento al ponértela o quitártela, y el **Cinturón del Poder** da 1 dado más de cerca.
@@ -180,9 +182,11 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 - **Ponerse y quitarse cosas**: arrastra el objeto a su hueco (con el dedo, mantén pulsado un momento) o tócalo y pulsa «Ponérselo». Para quitarlo, arrástralo a la mochila o tócalo y pulsa «Quitárselo». Al tocar un hueco vacío sale lo que tienes para él. Quitarte algo que da Cuerpo o Mente baja tu máximo; volver a ponértelo no cura.
 - **Cambiar de equipo en plena misión**: en el turno del héroe, **⋯ → «Equipar»** abre esa misma hoja encima del tablero. Es **gratis** y no tiene límite, antes o después de actuar. Fuera de su turno no se puede.
 - **Coraza**: 2 dados de defensa más, pero solo **1 dado de movimiento** mientras la lleves puesta. Si te la pones o te la quitas en plena misión, cuenta desde tu siguiente tirada de movimiento.
-- **Cinturón del Poder**: **1 dado de ataque más** con un arma de cerca mientras lo lleves puesto. No suma al disparar, al lanzar ni sin arma. El Mago no puede llevarlo.
+- **Cinturón del Poder**: **1 dado de ataque más** con un arma de cerca mientras lo lleves puesto. No suma al disparar, al lanzar, sin arma ni en el segundo golpe de las Dagas gemelas. El Mago no puede llevarlo.
 - **Cada objeto, arma, armadura y hechizo hace exactamente lo que dice su carta**, también quién puede usarlo. Si no se puede, la app dice por qué (por ejemplo, el Mago no lleva armadura pesada).
 - **Beber una poción es gratis**; usar un pergamino gasta la acción.
+- **Pociones del mazo (R18)**: **Fuerza**, 2 dados más en tu próximo ataque (con las Dagas gemelas, solo en el primer golpe; igual el hechizo Valentía). **Defensa**, 2 dados más la próxima vez que tires defensa. **Heroica**, bébela antes de atacar y haces **dos ataques en lugar de uno**, sin moverte entre ellos; no se suma al Azote de Orcos ni a las Dagas gemelas. Fuerza y Defensa duran hasta que se gastan, aunque pase el turno.
+- **Poción curativa de las misiones (R18)**: recuperas hasta **4 puntos** de Cuerpo (2 en la misión 5), sin pasar de tu máximo, y te salva si caes a 0.
 - **Dar un objeto** a otro héroe es gratis desde «…».
 - **Cartas de tesoro**: dan oro, pociones u objetos, pero 10 de las 25 traen un peligro (4) o un monstruo errante (6). Esas vuelven al mazo y pueden salir otra vez.
 - **Monstruo errante**: aparece pegado a quien buscaba, el que diga la misión, y le ataca en el acto; te defiendes y sigues tu turno. Si no cabe pegado a ti, sale lo más cerca posible y no ataca hasta el turno de Zargon. En El Castillo Misterioso (misión 10) es el Fantasma de Ollar: se ríe y desaparece.

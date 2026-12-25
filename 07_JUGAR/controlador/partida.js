@@ -938,7 +938,7 @@ export function crearControlador(deps = {}) {
     } catch (_) { /* si falla, la partida sigue como estaba */ }
     // 25/12/2026: la Coraza puesta o quitada en plena misión no cambiaba los dados de movimiento. Se corrige y se «rebasa» como arriba.
     try {
-      if ((motor.ponerMovimientoAlDia?.(partidaActual.estado) ?? []).length > 0) {
+      if ((motor.ponerMovimientoAlDia?.(partidaActual.estado, partidaActual.registro) ?? []).length > 0) {
         partidaActual.estado_inicial = structuredClone(partidaActual.estado);
         partidaActual.base = partidaActual.registro?.length ?? 0;
         if (almacen) await almacen.guardar('partidas', partidaActual.id, structuredClone(partidaActual));

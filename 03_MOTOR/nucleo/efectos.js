@@ -819,11 +819,11 @@ export function aplicarEfectos(ctx, {
 }
 
 /**
- * 25/12/2026: la Poción Curativa del mazo de tesoro es una «carta» en el catálogo; lo que la hace poción es su regla en
- * efectos_motor. Solo valen las cartas que la tienen: las demás pociones del mazo siguen como estaban.
+ * 25/12/2026: las pociones del mazo son una «carta» en el catálogo, y la Poción curativa de las misiones un «tesoro»; lo que
+ * las hace poción es su regla en efectos_motor. Solo valen las que la tienen.
  */
 export function esCartaPocion(catalogo, id) {
-  return entradaDeCatalogo(catalogo ?? {}, id)?.categoria === 'carta' && catalogo.efectos_motor?.[id]?.categoria === 'pocion';
+  return (entradaDeCatalogo(catalogo ?? {}, id)?.categoria === 'carta' || id === 'pocion_curativa') && catalogo.efectos_motor?.[id]?.categoria === 'pocion';
 }
 
 /** Resolutor complementario de trampa_dados, despachado por acciones/mover.js. */

@@ -1,4 +1,4 @@
-import { armaDelSegundoAtaque, atacaDosVeces, dadosContraObjetivo } from '../nucleo/equipo_pasivo.js';
+import { armaDelSegundoAtaque, atacaDosVeces, dadosContraObjetivo, estadoDeDosAtaques, segundoAtaqueLibre } from '../nucleo/equipo_pasivo.js';
 import {
   comprobarBando,
   esActorEspecial,
@@ -15,6 +15,7 @@ import {
   contiguas,
   dadosEfectivos,
   dadosAtaquePorModalidad,
+  dadosDeEstados,
   evaluarAlcanceAtaque,
   perfilArma,
   iniciarAtaque,
@@ -134,7 +135,8 @@ export function aplicar(ctx, accion) {
 
   // R12 (23/12/2026): «Azote de Orcos» ataca dos veces contra un orco; el segundo ataque va con la misma arma y no gasta otra acción.
   const armaSegundo = esAtaqueEspecial ? null : armaDelSegundoAtaque(ctx.estado, atacante);
-  if (!esAtaqueEspecial && ctx.estado.turno.accion_usada) {
+  const segundoLibre = !esAtaqueEspecial && segundoAtaqueLibre(ctx.estado, atacante); // Poción Heroica
+  if (!esAtaqueEspecial && !segundoLibre && ctx.estado.turno.accion_usada) {
     const pedida = accion.arma ?? armaSegundo;
     if (armaSegundo == null || pedida !== armaSegundo || !atacaDosVeces(ctx.estado, armaSegundo, objetivo)) ctx.rechazar('accion_ya_usada');
     if (accion.arma == null) accion = { ...accion, arma: armaSegundo };
@@ -202,7 +204,7 @@ export function aplicar(ctx, accion) {
   }
 
   const dadosAtaqueBase = origen === 'ataque_rapido' && typeof adicionalActivo?.dados === 'number'
-    ? adicionalActivo.dados
+    ? adicionalActivo.dados + Math.max(0, dadosDeEstados(ctx.estado, atacante) - (adicionalActivo.de_estados ?? 0)) // Fuerza bebida entre los dos golpes
     : dadosAtaquePorModalidad(ctx, conElArma, alcance.modalidad);
   // 16/12/2026: armas con más dados contra un tipo de enemigo (Filo del Espíritu 4 contra muertos vivientes, Lanza de dragón 4 contra
   // dragones, Cuchillo Élfico +1 contra orcos, goblins y abominaciones…).
@@ -216,7 +218,9 @@ export function aplicar(ctx, accion) {
     ctx.rechazar('objetivo_invalido', 'sin cifra de defensa');
   }
 
-  if (armaSegundo != null) {
+  if (segundoLibre) {
+    ctx.estado.turno.doble_ataque = { ...ctx.estado.turno.doble_ataque, gastado: true };
+  } else if (armaSegundo != null) {
     delete ctx.estado.turno.doble_ataque;
   } else if (!esAtaqueEspecial) {
     delete ctx.estado.turno.doble_ataque;
@@ -227,7 +231,11 @@ export function aplicar(ctx, accion) {
       ctx.estado.turno.accion_usada = true;
       ctx.estado.turno.accion = tipo;
     } else consumirAccion(ctx, tipo);
-    if (esHeroeOAliado(atacante) && atacaDosVeces(ctx.estado, arma, objetivo)) {
+    // Poción Heroica: dos ataques «en lugar de uno»; sustituye al doble ataque de un arma
+    // (Azote de Orcos) y al golpe rápido (Dagas gemelas, en finalizarAtaque), no se suma a ellos.
+    if (esHeroeOAliado(atacante) && estadoDeDosAtaques(ctx.estado, atacante) != null) {
+      ctx.estado.turno.doble_ataque = { actor: atacante.id, libre: true, casillas: ctx.estado.turno.movimiento?.casillas_gastadas ?? 0 };
+    } else if (esHeroeOAliado(atacante) && atacaDosVeces(ctx.estado, arma, objetivo)) {
       ctx.estado.turno.doble_ataque = { actor: atacante.id, arma, casillas: ctx.estado.turno.movimiento?.casillas_gastadas ?? 0 };
     }
   }
@@ -510,7 +518,7 @@ function puedeRecibirPlantilla(estado, actor) {
     || estado.fin != null
     || ['ganada', 'perdida', 'abandonada'].includes(estado.mision?.estado)
     || estado.pendiente != null
-    || (estado.turno?.accion_usada === true && armaDelSegundoAtaque(estado, figura) == null)
+    || (estado.turno?.accion_usada === true && armaDelSegundoAtaque(estado, figura) == null && !segundoAtaqueLibre(estado, figura))
   ) return false;
 
   const dadosAtaque = cifraDeEstado(estado, figura, 'ataque');

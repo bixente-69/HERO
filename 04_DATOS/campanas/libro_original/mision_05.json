@@ -5034,6 +5034,15 @@
    },
    "pocion_curativa": {
     "id": "pocion_curativa",
+    "efecto_motor": {
+     "efectos": [
+      {
+       "cantidad": 2,
+       "recurso": "pc",
+       "tipo": "curar"
+      }
+     ]
+    },
     "nombre": "Poción curativa",
     "categoria": "tesoro",
     "subtipo": "poción",

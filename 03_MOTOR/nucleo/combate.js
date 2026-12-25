@@ -10,6 +10,7 @@ import { conLastreYAjuste, dadosAlLanzar, dadosExtraDeCerca, devolverEquipo, pue
 import {
   estaInactiva,
   minimoDeModificadores,
+  modificadoresDe,
   motivoDeModificadores,
   valorEfectivo,
 } from './estados.js';
@@ -363,6 +364,7 @@ function contextoPendiente(contexto) {
     dadosDefensa: contexto.dadosDefensa,
     golpes: contexto.golpes ?? 0,
   };
+  if (contexto.dadosGastados > 0) copia.dadosGastados = contexto.dadosGastados;
   if (contexto.continuar !== undefined) copia.continuar = clonar(contexto.continuar);
   if (Array.isArray(contexto.pendientes) && contexto.pendientes.length > 0) copia.pendientes = clonar(contexto.pendientes);
   return copia;
@@ -451,6 +453,11 @@ function siguienteDefensor(ctx, contexto) {
   return null;
 }
 
+/** Dados de ataque que suman ahora mismo los estados de la figura. */
+export function dadosDeEstados(estado, figura) {
+  return modificadoresDe(estado, figura).reduce((t, m) => t + (m.campo === 'ataque_dados' && m.op === 'suma' && typeof m.valor === 'number' ? m.valor : 0), 0);
+}
+
 export function iniciarAtaque(ctx, atacante, objetivo, opciones = {}) {
   const contexto = {
     atacante: atacante.id,
@@ -473,7 +480,14 @@ export function iniciarAtaque(ctx, atacante, objetivo, opciones = {}) {
     dados_ataque: contexto.dadosAtaque,
   };
   if (contexto.arma != null) declarado.arma = contexto.arma;
+  const deEstados = dadosDeEstados(ctx.estado, atacante);
+  // La Poción Heroica es para el ataque de la acción: uno especial (habilidad, contraataque) no la gasta.
+  ctx.conservarDosAtaques = contexto.origen !== 'normal';
   ctx.emitir(declarado);
+  delete ctx.conservarDosAtaques;
+  // Al declararlo se gastan los estados de «tu siguiente ataque» (Poción de Fuerza, Valentía): se apunta cuánto daban, para el golpe rápido.
+  const gastados = deEstados - dadosDeEstados(ctx.estado, atacante);
+  if (gastados > 0) contexto.dadosGastados = gastados;
 
   if (contexto.dadosAtaque === 0) return resolverAtaque(ctx, contexto, []);
   const tirada = tirarOPedir(ctx, {
@@ -550,8 +564,14 @@ export function finalizarAtaque(ctx, contexto) {
   if (contexto?.origen === 'normal') {
     const atacante = figuraPorId(ctx.estado, contexto.atacante);
     const entrada = contexto.arma == null ? null : ctx.catalogo(contexto.arma);
-    if (atacante?.vivo !== false && perfilArma(entrada).rapido) {
-      ctx.estado.turno.ataque_adicional = { actor: atacante.id, origen: 'ataque_rapido', objetivos_permitidos: 'cualquiera', arma: contexto.arma, dados: contexto.dadosAtaque };
+    if (atacante?.vivo !== false && perfilArma(entrada).rapido && ctx.estado.turno.doble_ataque?.libre !== true) {
+      // El Cinturón del Poder solo suma al primer golpe (R14): el rápido se tira sin ese dado, pero nunca por debajo de 1.
+      // Tampoco lleva los dados de una poción o hechizo que valía para un solo ataque.
+      const extra = dadosExtraDeCerca(ctx.estado.datos?.catalogo ?? {}, atacante) + (contexto.dadosGastados ?? 0);
+      const dados = Math.max(Math.min(1, contexto.dadosAtaque), contexto.dadosAtaque - extra);
+      ctx.estado.turno.ataque_adicional = { actor: atacante.id, origen: 'ataque_rapido', objetivos_permitidos: 'cualquiera', arma: contexto.arma, dados };
+      const deEstados = dadosDeEstados(ctx.estado, atacante); // ya van en `dados`: al atacar solo se suma lo que se añada después
+      if (deEstados !== 0) ctx.estado.turno.ataque_adicional.de_estados = deEstados;
       ctx.emitir({ tipo: 'ataque_adicional_concedido', actor: atacante.id, origen: 'ataque_rapido' });
     }
   }

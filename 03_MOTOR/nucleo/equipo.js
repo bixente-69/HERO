@@ -496,10 +496,10 @@ export function ponerHuecosAlDia(estado) {
 
 /**
  * Dados de movimiento con lo puesto: los de la carta, sin pasar del tope que marque una armadura (Coraza: 1). null si la figura no trae
- * la base de su carta: entonces no se toca.
+ * la base de su carta: entonces no se toca. Con el equipo requisado no lleva nada puesto: se mueve con los de su carta.
  */
 function dadosDeMovimiento(catalogo, figura) {
-  if (!esBaseDeCarta(figura) || !Number.isInteger(figura.base.movimiento_dados) || figura.requisado) return null;
+  if (!esBaseDeCarta(figura) || !Number.isInteger(figura.base.movimiento_dados)) return null;
   let suma = figura.base.movimiento_dados;
   let tope = Infinity;
   for (const { entrada } of puestasDe(catalogo, figura)) {
@@ -511,16 +511,18 @@ function dadosDeMovimiento(catalogo, figura) {
 
 /**
  * 25/12/2026: partidas guardadas en las que alguien se puso o se quitó la Coraza en plena misión y siguió con los dados de antes. Solo
- * toca a quien lleva encima algo con tope de movimiento y tiene justo la cifra equivocada. Devuelve los ids corregidos.
+ * toca a quien lleva encima algo con tope de movimiento (o se lo han requisado) y tiene justo la cifra equivocada. Si en el `registro`
+ * de la partida esa cifra se puso a mano, se respeta. Devuelve los ids corregidos.
  */
-export function ponerMovimientoAlDia(estado) {
+export function ponerMovimientoAlDia(estado, registro = []) {
   const catalogo = estado?.datos?.catalogo ?? {};
   const corregidos = [];
   for (const figura of estado?.figuras ?? []) {
     if (figura?.bando !== 'heroe') continue;
     const debe = dadosDeMovimiento(catalogo, figura);
     if (debe === null || figura.movimiento_dados === debe) continue;
-    const topes = (figura.equipo ?? []).map((it) => buscarEnCatalogo(catalogo, refDePieza(it))?.dados_movimiento_max).filter(Number.isInteger);
+    if (movimientoAMano(catalogo, registro, figura.id) === figura.movimiento_dados) continue;
+    const topes = [...(figura.equipo ?? []), ...(figura.requisado?.equipo ?? [])].map((it) => buscarEnCatalogo(catalogo, refDePieza(it))?.dados_movimiento_max).filter(Number.isInteger);
     const deMas = debe < figura.base.movimiento_dados && figura.movimiento_dados === figura.base.movimiento_dados;
     const deMenos = debe === figura.base.movimiento_dados && topes.includes(figura.movimiento_dados);
     if (!deMas && !deMenos) continue;
@@ -528,6 +530,18 @@ export function ponerMovimientoAlDia(estado) {
     corregidos.push(figura.id);
   }
   return corregidos;
+}
+
+/**
+ * Los últimos dados de movimiento que el jugador le puso a mano a esa figura; undefined si no lo ha hecho o si después se puso o se
+ * quitó algo con tope de movimiento (la Coraza): esa cifra ya no vale.
+ */
+function movimientoAMano(catalogo, registro, id) {
+  const acciones = (registro ?? []).map((e) => e?.accion);
+  const ultima = acciones.findLastIndex((a) => a?.tipo === 'corregir' && a.sobre?.clase === 'figura' && a.sobre.id === id
+    && Number.isInteger(a.cambios?.movimiento_dados));
+  const conTope = (a) => a?.tipo === 'equipar' && a.actor === id && Number.isInteger(buscarEnCatalogo(catalogo, a.objeto)?.dados_movimiento_max);
+  return ultima < 0 || acciones.slice(ultima + 1).some(conTope) ? undefined : acciones[ultima].cambios.movimiento_dados;
 }
 
 export function recalcularDados(ctx, figura, desplazados = []) {

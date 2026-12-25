@@ -98,6 +98,10 @@ export function construirTextoAccion(item, controlador) {
   } else if ((item.tipo === 'usar_objeto' || item.tipo === 'equipar' || item.tipo === 'dar_objeto') && item.objeto) {
     const nom = resolverNombreActor(item.objeto, controlador);
     texto += ` (${nom || String(item.objeto).replace(/_/g, ' ')})`;
+  } else if (item.tipo === 'beber_pocion' && item.pocion) {
+    // 25/12/2026: con dos pociones los botones salían iguales y no se sabía cuál era cada una.
+    const nom = resolverNombreActor(item.pocion, controlador);
+    texto += ` (${nom || String(item.pocion).replace(/_/g, ' ')})`;
   } else if (item.tipo === 'desactivar_trampa' && item.trampa) {
     if (controlador?.esBloqueCaido?.(item.trampa) === true) {
       // A8t (regla de la casa): un bloque ya caído no se desactiva, se despeja; el nombre ya está en la etiqueta

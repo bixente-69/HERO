@@ -8,6 +8,7 @@ import { contiguas } from '../nucleo/combate.js';
 import { lineaDeVision } from '../geometria/vision.js';
 import { aplicarEfectos, esCartaPocion, resolverEntrada } from '../nucleo/efectos.js';
 import { buscarEnCatalogo } from '../nucleo/equipo.js';
+import { daDosAtaques } from '../nucleo/equipo_pasivo.js';
 
 export const tipo = 'beber_pocion';
 export const tanda = 'A3d';
@@ -29,6 +30,9 @@ export function aplicar(ctx, accion) {
   if (momento !== 'cualquier_momento') {
     comprobarTurnoDeFigura(ctx, figura);
   }
+
+  // Poción Heroica, «si la bebes antes de atacar»: gastada la acción ya no se ofrece, y así no se pierde entre los dos ataques.
+  if (daDosAtaques(ctx.estado, pocionId) && ctx.estado.turno?.accion_usada === true) ctx.rechazar('accion_ya_usada');
 
   if (!pocionId || typeof pocionId !== 'string') {
     ctx.rechazar('objetivo_invalido');
@@ -118,6 +122,7 @@ export function plantillas(estado, actor) {
     const cat = resuelta?.entrada?.categoria ?? entrada?.categoria;
     const tip = resuelta?.entrada?.tipo ?? entrada?.tipo;
     if (cat === 'pocion' || tip === 'pocion' || esCartaPocion(catalogo, ref)) {
+      if (daDosAtaques(estado, ref) && estado.turno?.accion_usada === true) continue;
       plantillasLista.push({ tipo, actor, pocion: ref });
     }
   }
