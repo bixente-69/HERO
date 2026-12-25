@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-25 · app 0.39.2 -->
+<!-- cuaderno: actualizado 2026-12-25 · app 0.40.0 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **25/12/2026 · versión 0.40.0** · **Once cartas nuevas en el Alquimista** de todas las campañas (R19): seis entre pociones, frascos y un muñeco, y cinco **pergaminos** de un solo uso que puede leer cualquier héroe. Qué hace cada una, en «Equipo, pociones y tesoros».
 - **25/12/2026 · versión 0.39.2** · **Anillo de Hechizos** (premio de la misión 14): si lo llevas **puesto**, al empezar cada misión la app te pregunta qué hechizo guardas en él, y ese puedes lanzarlo **dos veces**, en turnos distintos (R20). En una misión ya empezada no pregunta: vale desde la siguiente.
 - **25/12/2026 · versión 0.39.2** · **Cuatro pociones que no hacían nada**: la **élfica de curación**, la **Heroica** de La Luna del Terror, la de **Calidez** y la de **Resistencia mágica** (R20). También en partidas ya empezadas.
 - **25/12/2026 · versión 0.39.2** · **La Profecía de Telor, misión 12**: al ganar hay un **Anillo de Fortaleza para cada héroe** que cobra; antes se daba uno solo. **El Laberinto de Melar (misión 5)**: la poción curativa cura 2 puntos también si la partida se empezó antes.
@@ -192,6 +193,15 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 - **Poción curativa de las misiones (R18)**: recuperas hasta **4 puntos** de Cuerpo (2 en la misión 5), sin pasar de tu máximo, y te salva si caes a 0.
 - **Más pociones (R20)**: **élfica de curación**, recuperas todo el Cuerpo; te salva si caes a 0. **Heroica** de La Luna del Terror, igual que la del mazo. **Calidez**, recuperas 1 punto, o 2 si la bebes **justo después** de que te haga daño el hielo (Escalofrío, una Bóveda de hielo o un Río helado), antes de moverte o hacer tu acción; te salva si caes a 0. **Resistencia mágica**, te quita el hechizo de Zargon que estés sufriendo; si no sufres ninguno, anula el próximo que te lance.
 - **Anillo de Hechizos (R20)**: con él puesto, al empezar la misión eliges uno de tus hechizos y puedes lanzarlo dos veces, en turnos distintos. Si te lo quitas, pierdes la segunda vez mientras no te lo vuelvas a poner. El segundo lanzamiento también cuesta su punto de Mente.
+- **Cartas nuevas del Alquimista (R19)**: se gastan al usarlas. Las que van sobre un objetivo lo comprueban antes, así que no se pierden por error.
+- **Muñeco de maldiciones (R19)**, 250 de oro, gratis: quita Miedo, Dormir o Dominación a ti o a un compañero pegado a ti. Si estás dormido o dominado, tiene que usarlo un compañero. Quita un solo hechizo: el que más estorba.
+- **Tónico de reflejos (R19)**, 200, gratis: después de ver tu tirada de defensa sumas 1 escudo, uno por ataque. No se bebe por adelantado: la app te lo ofrece cuando el golpe va a hacerte daño.
+- **Aceite de filo (R19)**, 300, gratis: tu arma de cerca tira 1 dado más mientras haya monstruos a la vista. No se acumula.
+- **Frasco aturdidor (R19)**, 200, gasta la acción: un monstruo que veas pierde su siguiente turno. No vale con jefes, ni dos veces con el mismo monstruo, ni con uno dormido o que ya va a perder el turno.
+- **Ácido de armaduras (R19)**, 150, gasta la acción: un monstruo que veas defiende con 1 dado menos hasta que muera. Siempre le queda 1 dado y no se acumula.
+- **Tinta delatora (R19)**, 100, gasta la acción: marcas a un monstruo que veas a 3 casillas o menos y el próximo héroe que lo ataque tira 1 dado más. Una marca por monstruo; se gasta aunque falle. Cuenta con un ataque normal, no con la Ráfaga Arcana.
+- **Pergaminos del Alquimista (R19)**: están en «Lanzar hechizo», gastan la acción y no cuestan Mente. **Paso brumoso** (200): apareces en una casilla descubierta y libre que veas, a 6 o menos. **Intercambio** (200): cambias tu sitio con otro héroe o con un monstruo de 1 casilla que no sea jefe; el monstruo se libra con 5 o 6 en 1 dado rojo; no vale si uno de los dos está en un foso. **Robar vida** (150): quitas 1 punto de Cuerpo a un monstruo que veas y recuperas 1; se libra con 5 o 6 y entonces no te curas. **Guarda de la muerte** (400): la próxima vez que ese héroe caiga a 0 se queda con 1, sin gastar poción. **Vínculo protector** (150): el siguiente daño de un compañero lo repartís entre los dos; si es impar, el punto de más es para quien leyó el pergamino. Acaba al empezar su turno siguiente.
+- **Quién es «jefe» (R19)**: el que marca la misión, los jefes secundarios y el Señor de los Brujos. Al Señor de los Brujos no le afecta ninguna de estas cartas.
 - **Dar un objeto** a otro héroe es gratis desde «…».
 - **Cartas de tesoro**: dan oro, pociones u objetos, pero 10 de las 25 traen un peligro (4) o un monstruo errante (6). Esas vuelven al mazo y pueden salir otra vez.
 - **Monstruo errante**: aparece pegado a quien buscaba, el que diga la misión, y le ataca en el acto; te defiendes y sigues tu turno. Si no cabe pegado a ti, sale lo más cerca posible y no ataca hasta el turno de Zargon. En El Castillo Misterioso (misión 10) es el Fantasma de Ollar: se ríe y desaparece.

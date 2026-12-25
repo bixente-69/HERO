@@ -4291,6 +4291,293 @@
    "fiabilidad": "manual",
    "id": "yelmo",
    "texto": "Armadura: Este Casco te otorga 1 Dado de Defensa adicional. No puede ser utilizada por el Mago."
+  },
+  {
+   "categoria": "objeto",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "tipo": "quitar_maldicion"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": false,
+   "id": "muneco_maldiciones",
+   "objetivos": {
+    "alcance": "pegado",
+    "con_maldicion": true,
+    "dirigido": true,
+    "tipo": "heroe"
+   },
+   "texto": "Quita Miedo, Dormir o Dominación a ti o a un compañero pegado a ti. Si estás dormido o dominado, tiene que usarlo un compañero. No gasta la acción. Se rompe al usarlo.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "tipo": "escudo_tras_defensa"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "tonico_reflejos",
+   "momento": "tras_tu_defensa",
+   "texto": "Después de ver tu tirada de defensa, sumas 1 escudo. Solo uno por ataque. La app te lo ofrece cuando un golpe va a hacerte daño.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "reactivo",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "siguiente_turno",
+     "modificadores": [
+      {
+       "inactivo": true
+      }
+     ],
+     "tipo": "estado",
+     "una_vez_por_figura": true
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "frasco_aturdidor",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "dirigido": true,
+    "sin_inactivos": true,
+    "sin_jefes": true,
+    "tipo": "monstruo",
+    "una_vez_por_figura": true
+   },
+   "texto": "Lánzalo a un monstruo que veas: pierde su siguiente turno. No vale con jefes ni dos veces con el mismo monstruo. Gasta la acción.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "reactivo",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "ataque_de_cerca": 1
+      }
+     ],
+     "rompe_con": [
+      "sin_monstruos_a_la_vista"
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": false,
+   "id": "aceite_filo",
+   "objetivos": {
+    "alcance": "lanzador",
+    "con_arma_de_cerca": true,
+    "con_monstruos_a_la_vista": true,
+    "dirigido": true,
+    "sin_repetir": true,
+    "tipo": "lanzador"
+   },
+   "texto": "Tu arma de cerca tira 1 dado más mientras haya monstruos a la vista. No gasta la acción. No se acumula.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "reactivo",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "mision",
+     "modificadores": [
+      {
+       "campo": "defensa_dados",
+       "minimo": 1,
+       "op": "resta_hasta",
+       "valor": 1
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "acido_armaduras",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "dirigido": true,
+    "sin_repetir": true,
+    "tipo": "monstruo"
+   },
+   "texto": "Lánzalo a un monstruo que veas: defiende con 1 dado menos hasta que muera. Siempre le queda al menos 1 dado. No se acumula. Gasta la acción.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "reactivo",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "mision",
+     "modificadores": [
+      {
+       "marca_ataque": 1
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "tinta_delatora",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "dirigido": true,
+    "distancia_max": 3,
+    "sin_repetir": true,
+    "tipo": "monstruo"
+   },
+   "texto": "Marca a un monstruo que veas a 3 casillas o menos: el próximo héroe que lo ataque tira 1 dado más. Una marca por monstruo; se gasta aunque el ataque falle. Gasta la acción.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pergamino",
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "alcance": 6,
+     "tipo": "paso_brumoso"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "pergamino_paso_brumoso",
+   "objetivos": {
+    "alcance": "lanzador",
+    "tipo": "lanzador"
+   },
+   "texto": "Apareces en una casilla descubierta y libre que veas, a 6 casillas o menos. No puedes aparecer sobre muebles ni fosos.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pergamino",
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "resistencia": {
+      "dados": 1,
+      "exitos": [
+       5,
+       6
+      ],
+      "resultado": "evita"
+     },
+     "tipo": "intercambio"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "pergamino_intercambio",
+   "objetivos": {
+    "fuera_de_foso": true,
+    "alcance": "linea_de_vision",
+    "incluye_lanzador": false,
+    "sin_jefes": true,
+    "tipo": "heroe_o_monstruo",
+    "una_casilla": true
+   },
+   "texto": "Cambias tu sitio con otro héroe o monstruo que veas. Solo monstruos de 1 casilla que no sean jefes. El monstruo se libra si saca 5 o 6 en 1 dado rojo. No vale si uno de los dos está en un foso.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pergamino",
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "resistencia": {
+      "dados": 1,
+      "exitos": [
+       5,
+       6
+      ],
+      "resultado": "evita"
+     },
+     "tipo": "dano"
+    },
+    {
+     "cantidad": 1,
+     "recurso": "pc",
+     "sobre": "lanzador",
+     "solo_si_dano": true,
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "pergamino_robar_vida",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "tipo": "monstruo"
+   },
+   "texto": "Quitas 1 punto de Cuerpo a un monstruo que veas y tú recuperas 1. Se libra si saca 5 o 6 en 1 dado rojo, y entonces no te curas.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pergamino",
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "mision",
+     "modificadores": [
+      {
+       "guarda_muerte": 1
+      }
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "pergamino_guarda_muerte",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "incluye_lanzador": true,
+    "sin_repetir": true,
+    "tipo": "heroe"
+   },
+   "texto": "Elige un héroe que veas o a ti mismo: la próxima vez que caiga a 0 puntos de Cuerpo se queda con 1. Actúa sola, antes de gastar una poción. Dura hasta el final de la misión.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pergamino",
+   "clase": "hechizo",
+   "efectos": [
+    {
+     "duracion": "mision",
+     "modificadores": [
+      {
+       "vinculo_protector": 1
+      }
+     ],
+     "recuerda_lanzador": true,
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "gasta_accion": true,
+   "id": "pergamino_vinculo_protector",
+   "objetivos": {
+    "alcance": "linea_de_vision",
+    "incluye_lanzador": false,
+    "sin_repetir": true,
+    "tipo": "heroe"
+   },
+   "texto": "Elige a un compañero que veas: el siguiente daño que reciba lo repartís entre los dos. Si es impar, el punto de más es para ti. Acaba al empezar tu turno siguiente.",
+   "uso": "una_vez"
   }
  ],
  "formato": "deshero_efectos_motor",

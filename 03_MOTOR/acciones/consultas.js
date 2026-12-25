@@ -38,6 +38,8 @@ export function accionesPosibles(estado, actor) {
           if (objs && objs.length > 0) {
             accionEnsayo = { ...accion, objetivos: [objs[0]] };
           }
+          const parametros = manejador.parametrosDeEnsayo?.(normalizado, accion);
+          if (parametros) accionEnsayo = { ...accionEnsayo, parametros };
         } else if ((tipo === 'dar_objeto' || tipo === 'pasar_botin') && accion.a === undefined) {
           const objs = manejador.objetivos?.(normalizado, accion);
           if (objs && objs.length > 0) {

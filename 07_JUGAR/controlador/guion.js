@@ -15,6 +15,9 @@ const FRONTERA_TRAMPA = new Set(['trampa_activada', 'movimiento_realizado', 'sal
 const esFronteraDeHechizo = (e) => FRONTERA_HECHIZO.has(e.tipo) || String(e.tipo).startsWith('turno_');
 const esFronteraPruebaTrampa = (e) => e.tipo === 'movimiento_realizado' || e.tipo === 'ataque_declarado' || e.tipo === 'hechizo_lanzado' || e.tipo === 'monstruo_activado' || e.tipo === 'fase_cambiada' || String(e.tipo).startsWith('turno_');
 const esCambioPc = (e) => CAMBIO_PC.has(e.tipo);
+// R19: daño que llega por un Vínculo protector y punto que salva la Guarda de la muerte. No son del golpe que se está contando: van en su propia escena.
+const esDelVinculo = (e) => e?.tipo === 'dano_infligido' && e.fuente === 'pergamino_vinculo_protector';
+const esDeLaGuarda = (EV, k) => EV[k]?.tipo === 'pc_recuperados' && EV[k - 1]?.tipo === 'muerte_evitada' && EV[k - 1].objeto === 'pergamino_guarda_muerte';
 
 function datosRafaga(EV, i, actor) {
   const anterior = (desde) => {
@@ -203,6 +206,25 @@ export function construirGuion(eventos, lector) {
           nombre_objeto: ev.objeto ? (lector.nombre?.(ev.objeto) ?? null) : null,
           // 16/12/2026: reparto automático de lo que un héroe no puede usar → «X no puede usar…, se lo da a Y, el más cercano».
           ...(ev.nota === 'no_puede_usarlo' ? { motivo: 'no_puede_usarlo' } : {}),
+        });
+        break;
+      }
+
+      // R19: usar un frasco, el aceite o el muñeco se cuenta con las cartas y el objeto en medio.
+      case 'efecto_aplicado': {
+        const uso = ev.origen ? lector.objetoDirigido?.(ev.origen) : null;
+        if (!uso?.actor || !lector.figura(uso.actor)) break;
+        const pcU = pcEn(uso.actor, i);
+        const pcO = pcEn(ev.sobre, i);
+        grupo += 1;
+        poner(i, 0, {
+          tipo: 'interaccion',
+          clave: 'usar_objeto',
+          momento: 'usar',
+          atacante: combatiente(uso.actor, pcU, pcU),
+          ...(ev.sobre !== uso.actor ? { defensor: combatiente(ev.sobre, pcO, pcO) } : {}),
+          objeto: ev.origen,
+          nombre_objeto: uso.nombre,
         });
         break;
       }
@@ -438,7 +460,7 @@ export function construirGuion(eventos, lector) {
         const cola = [];
         for (let k = j + 1; k < n && COLA_DE_ATAQUE.has(EV[k].tipo); k++) {
           cola.push(EV[k]);
-          if (EV[k].tipo === 'dano_infligido') consumido.add(k);
+          if (EV[k].tipo === 'dano_infligido' && !esDelVinculo(EV[k])) consumido.add(k);
         }
         const dano = cola.find((e) => e.tipo === 'dano_infligido' && e.figura === ev.objetivo && e.origen === 'ataque');
 
@@ -568,6 +590,7 @@ export function construirGuion(eventos, lector) {
         const recogidos = [];
         for (let k = i + 1; k < n && !esFronteraDeHechizo(EV[k]); k++) {
           const e = EV[k];
+          if (esDelVinculo(e) || esDeLaGuarda(EV, k)) continue;
           if ((esCambioPc(e) && e.origen === 'hechizo') || (e.tipo === 'pm_cambiados' && e.motivo === 'hechizo')) {
             recogidos.push(e);
             if (esCambioPc(e)) consumido.add(k);
@@ -581,7 +604,8 @@ export function construirGuion(eventos, lector) {
           return combatiente(id, v, v);
         });
         const pcL = pcEn(ev.actor, i);
-        const lanzador = combatiente(ev.actor, pcL, pcL);
+        const suyos = ids.includes(ev.actor) ? [] : recogidos.filter((e) => esCambioPc(e) && e.figura === ev.actor);
+        const lanzador = combatiente(ev.actor, pcL, suyos.at(-1)?.pc_despues ?? pcL); // Robar vida: quien lo lanza se cura
         const pm = recogidos.find((e) => e.tipo === 'pm_cambiados' && e.figura === ev.actor);
         if (pm) {
           lanzador.pm_antes = pm.pm_antes;
@@ -599,6 +623,8 @@ export function construirGuion(eventos, lector) {
           desde: ev.desde ?? null,
           dados: [],
         };
+        const pergamino = lector.pergamino?.(ev.hechizo);
+        if (pergamino) Object.assign(pasoHechizo, pergamino);
         if (ev.escuela != null) pasoHechizo.escuela = ev.escuela;
         else if (typeof lector.escuelaHechizo === 'function') pasoHechizo.escuela = lector.escuelaHechizo(ev.hechizo);
         if (ev.efecto != null) pasoHechizo.efecto = ev.efecto;
@@ -662,8 +688,8 @@ export function construirGuion(eventos, lector) {
       case 'dano_infligido':
       case 'pc_recuperados': {
         if (consumido.has(i)) break;
-        const esDano = ev.tipo === 'dano_infligido' && ORIGEN_DANO_SUELTO.has(ev.origen);
-        const esCura = ev.tipo === 'pc_recuperados' && ORIGEN_CURA_SUELTA.has(ev.origen);
+        const esDano = ev.tipo === 'dano_infligido' && (ORIGEN_DANO_SUELTO.has(ev.origen) || esDelVinculo(ev));
+        const esCura = ev.tipo === 'pc_recuperados' && (ORIGEN_CURA_SUELTA.has(ev.origen) || esDeLaGuarda(EV, i));
         if (!esDano && !esCura) break;
         if (!enActivacion) grupo += 1;
         // 25/12/2026: si la cura salió de un dado rojo (Poción Curativa), se enseña el dado junto a lo recuperado.
@@ -678,6 +704,7 @@ export function construirGuion(eventos, lector) {
           defensor: combatiente(ev.figura, ev.pc_antes, ev.pc_despues),
           origen: ev.origen,
           fuente: ev.fuente ?? null,
+          ...(esDelVinculo(ev) || esDeLaGuarda(EV, i) ? { causa: lector.nombreHechizo?.(ev.fuente ?? EV[i - 1].objeto) ?? null } : {}),
           cantidad: ev.cantidad,
           signo: esDano ? 'dano' : 'curacion',
         });

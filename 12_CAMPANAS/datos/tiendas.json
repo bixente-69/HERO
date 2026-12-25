@@ -10,7 +10,7 @@
     },
     "alquimista": {
       "nombre": "La Tienda del Alquimista",
-      "lema": "Pociones curativas, brebajes y reactivos para tus aventuras.",
+      "lema": "Pociones curativas, brebajes, frascos y pergaminos para tus aventuras.",
       "grafico": "tienda.alquimista",
       "orden": 2
     }
@@ -37,8 +37,12 @@
       "orden": 1
     },
     "reactivo": {
-      "nombre": "Reactivos",
+      "nombre": "Frascos y reactivos",
       "orden": 2
+    },
+    "pergamino": {
+      "nombre": "Pergaminos",
+      "orden": 3
     }
   }
 }

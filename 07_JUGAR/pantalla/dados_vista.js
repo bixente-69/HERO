@@ -179,6 +179,12 @@ export function dibujarZonaEleccion(doc, { sit, onElegir }) {
   const titulo = doc.createElement('h3');
   titulo.textContent = textoPendiente(sit?.pendiente?.para);
   cont.append(titulo);
+  if (sit?.pendiente?.aviso) {
+    const pAviso = doc.createElement('p');
+    pAviso.className = 'ayuda-dados';
+    pAviso.textContent = sit.pendiente.aviso;
+    cont.append(pAviso);
+  }
 
   const lista = doc.createElement('div');
   lista.className = 'lista-opciones-eleccion';

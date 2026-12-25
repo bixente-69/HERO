@@ -14,7 +14,7 @@ const CATEGORIAS_USO_VALIDAS = new Set(['objeto', 'herramienta', 'reactivo']);
 export function esObjetoDeUso(entrada) {
   if (!entrada || typeof entrada !== 'object') return false;
   const cat = entrada.categoria;
-  if (cat === 'arma' || cat === 'armadura' || cat === 'pocion') return false;
+  if (cat === 'arma' || cat === 'armadura' || cat === 'pocion' || cat === 'pergamino') return false;
   return cat === 'reactivo' || entrada.uso != null || entrada.se_pierde_al_usar === true;
 }
 
@@ -374,18 +374,23 @@ export function construirModeloTurno(lista = [], situacion = {}, ayudas = {}) {
     return true;
   });
 
-  const habilitadaUsar = itemsUsarFiltrados.some((it) => it.habilitada);
+  // R19: los objetos que no gastan la acción van con lo gratis, para que se encuentren también con la acción ya usada.
+  const esGratis = (it) => typeof ayudas?.gastaAccion === 'function' && ayudas.gastaAccion(it.objeto) === false;
+  const itemsUsarGratis = itemsUsarFiltrados.filter(esGratis);
+  const itemsUsarAccion = itemsUsarFiltrados.filter((it) => !esGratis(it));
+
+  const habilitadaUsar = itemsUsarAccion.some((it) => it.habilitada);
   const catUsarObjeto = {
     clave: 'usar_objeto',
     tipo: 'usar_objeto',
-    items: itemsUsarFiltrados,
+    items: itemsUsarAccion,
     habilitada: habilitadaUsar,
     motivo:
-      itemsUsarFiltrados.length === 0
+      itemsUsarAccion.length === 0
         ? 'sin_objetos_de_uso'
         : habilitadaUsar
         ? null
-        : (accionUsada ? 'accion_ya_usada' : (itemsUsarFiltrados[0]?.motivo ?? 'sin_objetos_de_uso')),
+        : (accionUsada ? 'accion_ya_usada' : (itemsUsarAccion[0]?.motivo ?? 'sin_objetos_de_uso')),
   };
 
   // 8. activar_habilidad (no fija: solo si hay items)
@@ -473,6 +478,16 @@ export function construirModeloTurno(lista = [], situacion = {}, ayudas = {}) {
         items: itemsG,
         habilitada: itemsG.some((it) => it.habilitada),
         motivo: itemsG.some((it) => it.habilitada) ? null : (itemsG[0]?.motivo ?? null),
+      });
+    }
+    if (tipoGratis === 'beber_pocion' && itemsUsarGratis.length > 0) {
+      const alguno = itemsUsarGratis.some((it) => it.habilitada);
+      categoriasGratis.push({
+        clave: 'usar_objeto_gratis',
+        tipo: 'usar_objeto',
+        items: itemsUsarGratis,
+        habilitada: alguno,
+        motivo: alguno ? null : (itemsUsarGratis[0]?.motivo ?? null),
       });
     }
   }

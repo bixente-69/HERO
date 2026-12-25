@@ -1,3 +1,4 @@
+import { repartirVinculo } from './vinculo.js';
 import { bordePuerta, casillasOcupadas, hayParedEntre, puedePasar, salaDe } from '../geometria/geometria.js';
 import { estaRevelada } from '../geometria/niebla.js';
 import { ORDEN_DIRECCIONES, casillasDePieza, parseCasilla, vecina } from './coordenadas.js';
@@ -299,8 +300,9 @@ function danarOcupante(ctx, ocupante, siOcupada) {
     if (anulado) ctx.emitir({ tipo: 'dano_anulado', figura: ocupante.id, cantidad: dano, motivo: anulado, fuente: 'momento' });
     else {
       const antes = ocupante.pc ?? 0;
-      ocupante.pc = Math.max(0, antes - dano);
-      ctx.emitir({ tipo: 'dano_infligido', figura: ocupante.id, cantidad: Math.min(dano, antes), origen: 'sistema', fuente: 'momento', pc_antes: antes, pc_despues: ocupante.pc });
+      const suyo = repartirVinculo(ctx, ocupante, dano);
+      ocupante.pc = Math.max(0, antes - suyo);
+      if (suyo > 0) ctx.emitir({ tipo: 'dano_infligido', figura: ocupante.id, cantidad: Math.min(suyo, antes), origen: 'sistema', fuente: 'momento', pc_antes: antes, pc_despues: ocupante.pc });
       if (ocupante.pc <= 0) devolverEquipo(ctx, ocupante);
       tratarDanoRecibido(ctx, ocupante, { origen: 'momento' });
     }
@@ -612,8 +614,9 @@ function avanzarPeligros(ctx) {
       if (h?.bando !== 'heroe' || h.vivo === false || !alcanzadas.has(h.pos) || avance.golpeados.includes(h.id)) continue;
       const dados = Array.from({ length: avance.dados }, () => tirarDadoCombate(ctx.estado.rng).resultado);
       const dano = dados.filter((d) => d === 'calavera').length; const antes = h.pc ?? 0;
-      h.pc = Math.max(0, antes - dano); avance.golpeados.push(h.id); golpeados.push({ heroe: h.id, dados, dano });
-      if (dano) { ctx.emitir({ tipo: 'dano_infligido', figura: h.id, cantidad: dano, origen: 'sistema', fuente: 'avance', pc_antes: antes, pc_despues: h.pc }); tratarDanoRecibido(ctx, h, { origen: 'momento' }); }
+      const suyo = repartirVinculo(ctx, h, dano);
+      h.pc = Math.max(0, antes - suyo); avance.golpeados.push(h.id); golpeados.push({ heroe: h.id, dados, dano });
+      if (suyo) { ctx.emitir({ tipo: 'dano_infligido', figura: h.id, cantidad: suyo, origen: 'sistema', fuente: 'avance', pc_antes: antes, pc_despues: h.pc }); tratarDanoRecibido(ctx, h, { origen: 'momento' }); }
     }
     if (avance.indice >= avance.camino.length - 1) avance.terminado = true;
     ctx.emitir({ tipo: 'avance', id: avance.id, dados: tirada, desde, hasta: avance.indice, casilla: avance.camino[avance.indice], golpeados, terminado: avance.terminado === true });

@@ -334,6 +334,12 @@
   z-index: 6;
 }
 
+[data-jugar="raiz"] .mapa-celda[data-elegida="true"] {
+  background-color: var(--m-elegible-borde) !important;
+  outline: 4px solid #ffffff;
+  z-index: 7;
+}
+
 /* 5. Elementos de la partida */
 [data-jugar="raiz"] .elemento-mapa {
   position: relative;

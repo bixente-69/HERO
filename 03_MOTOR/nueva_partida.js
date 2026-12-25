@@ -239,6 +239,7 @@ function figurasDeMonstruos(paquete, indicesOmitidos = new Set()) {
     if (monstruo.en_espera === true) figura.en_espera = true; // no está en el tablero hasta que un suceso lo despierta
     const jefe = paquete.plan?.jefe;
     if (jefe?.id === monstruo.kind && jefe?.at === monstruo.at) figura.jefe = true;
+    if ((paquete.plan?.jefes_extra ?? []).some((j) => j?.id === monstruo.kind && j?.at === monstruo.at)) figura.jefe_secundario = true; // R19
     // A7-5: una cifra desconocida (null) no se copia: la clave se omite en vez de dejar un null que incumple el esquema.
     const poner = (clave, valor) => {
       if (valor !== undefined && valor !== null) figura[clave] = clonar(valor);

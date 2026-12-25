@@ -1,6 +1,7 @@
 // tesoro.js — Lógica de mazos, cartas, peligros, artefactos y búsqueda de tesoro (A3d, W3).
 // Módulos ES puros sin dependencias de Node. Todo JSON serializable.
 
+import { repartirVinculo } from './vinculo.js';
 import { sacarNumero } from './rng.js';
 import { casillasDePieza } from './coordenadas.js';
 import { salaDe } from '../geometria/geometria.js';
@@ -566,7 +567,7 @@ export function resolverCarta(ctx, actor, cartaId) {
     } else {
       const cantidadDano = entrada?.dano_pc ?? entrada?.dano ?? 1;
       const pcAntes = Math.max(0, figura.pc ?? 0);
-      const aplicado = Math.min(pcAntes, Math.max(0, cantidadDano));
+      const aplicado = Math.min(pcAntes, repartirVinculo(ctx, figura, Math.max(0, cantidadDano)));
       figura.pc = pcAntes - aplicado;
       if (aplicado > 0) {
         ctx.emitir({

@@ -9,6 +9,7 @@ import { lineaDeVision } from '../geometria/vision.js';
 import { aplicarEfectos, esCartaPocion, resolverEntrada } from '../nucleo/efectos.js';
 import { buscarEnCatalogo } from '../nucleo/equipo.js';
 import { daDosAtaques } from '../nucleo/equipo_pasivo.js';
+import { soloTrasDefensa } from '../nucleo/tonico.js';
 
 export const tipo = 'beber_pocion';
 export const tanda = 'A3d';
@@ -36,6 +37,9 @@ export function aplicar(ctx, accion) {
 
   // Poción Heroica, «si la bebes antes de atacar»: gastada la acción ya no se ofrece, y así no se pierde entre los dos ataques.
   if (daDosAtaques(ctx.estado, pocionId) && ctx.estado.turno?.accion_usada === true) ctx.rechazar('accion_ya_usada');
+
+  // Tónico de reflejos: se ofrece solo, después de la tirada de defensa. Bebido por gusto se perdería.
+  if (soloTrasDefensa(ctx.estado, pocionId)) ctx.rechazar('fuera_de_fase');
 
   if (!pocionId || typeof pocionId !== 'string') {
     ctx.rechazar('objetivo_invalido');
@@ -126,6 +130,7 @@ export function plantillas(estado, actor) {
     const tip = resuelta?.entrada?.tipo ?? entrada?.tipo;
     if (cat === 'pocion' || tip === 'pocion' || esCartaPocion(catalogo, ref)) {
       if (daDosAtaques(estado, ref) && estado.turno?.accion_usada === true) continue;
+      if (soloTrasDefensa(estado, ref)) continue;
       plantillasLista.push({ tipo, actor, pocion: ref });
     }
   }

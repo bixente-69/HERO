@@ -96,7 +96,8 @@
         "aparicion",
         "despertar",
         "anillo_hechizos",
-        "botin"
+        "botin",
+        "tonico_reflejos"
     ],
     "transversales": [
         "accion_rechazada",
@@ -430,6 +431,7 @@
                 "hechizo!": "id_catalogo",
                 "objetivos": "[ref_elemento]",
                 "desde": "carta|pergamino|artefacto",
+                "parametros": "objeto",
                 "tiradas": "tiradas_dados"
             },
             "emite": [

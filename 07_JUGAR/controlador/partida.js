@@ -126,6 +126,15 @@ export function crearControlador(deps = {}) {
         const ent = ref && motor.entradaCatalogo ? motor.entradaCatalogo(estado, ref) : null;
         return ent?.nombre ?? null;
       },
+      // R19: lo que la escena enseña al leer un pergamino (su texto y su dibujo).
+      pergamino: (id) => {
+        const ent = id && motor.entradaCatalogo ? motor.entradaCatalogo(estado, id) : null;
+        return ent?.categoria === 'pergamino' ? { texto: ent.texto_carta ?? '', imagen: ent.miniatura ?? null } : null;
+      },
+      // R19: objeto que se usa sobre un objetivo (frascos, aceite, muñeco): quién lo usa y cómo se llama; null si no es de esos.
+      objetoDirigido: (id) => (estado?.datos?.catalogo?.efectos_motor?.[id]?.objetivos?.dirigido === true
+        ? { actor: estado?.turno?.actor ?? null, nombre: motor.entradaCatalogo?.(estado, id)?.nombre ?? null }
+        : null),
       nombreHechizo: (hid) => {
         const ent = hid && motor.entradaCatalogo ? motor.entradaCatalogo(estado, hid) : null;
         return ent?.nombre ?? String(hid);
@@ -138,13 +147,13 @@ export function crearControlador(deps = {}) {
       // A3g: un hechizo que cura enseña el efecto de curación (no el de su escuela: Agua Milagrosa es de «agua» y saldría hielo)
       efectoHechizo: (hid) => {
         const sol = estado?.datos?.catalogo?.efectos_motor?.[hid];
-        return (sol?.efectos ?? []).some((e) => e?.tipo === 'curar') ? 'curacion' : null;
+        return (sol?.efectos ?? []).some((e) => e?.tipo === 'curar') && !sol.efectos.some((e) => e?.tipo === 'dano') ? 'curacion' : null;
       },
       // A3g: datos de resistencia del hechizo de daño (dados, qué valores cuentan como éxito, qué pasa) para enseñar su tirada en la escena
       resistenciaHechizo: (hid) => {
         const sol = estado?.datos?.catalogo?.efectos_motor?.[hid];
-        const ef = (sol?.efectos ?? []).find((e) => e && e.resistencia && (e.tipo === 'dano' || e.tipo === 'proyectil'));
-        if (ef) return { cantidad: ef.cantidad ?? ef.dano ?? null, ...ef.resistencia };
+        const ef = (sol?.efectos ?? []).find((e) => e && e.resistencia && (e.tipo === 'dano' || e.tipo === 'proyectil' || e.tipo === 'intercambio'));
+        if (ef) return { cantidad: ef.cantidad ?? ef.dano ?? null, ...ef.resistencia, ...(ef.tipo === 'intercambio' ? { resultado: 'no_cambia' } : {}) };
         // Campo misión 2 (29/11/2026): Dormir y parecidos («el Monstruo tira 1 dado rojo por cada Punto Mental; si saca un 6, el hechizo
         // se rompe»): su tirada tampoco se veía. Se enseña como resistencia que rompe el efecto con un 6.
         const est = (sol?.efectos ?? []).find((e) => e && e.tipo === 'estado' && Array.isArray(e.rompe_con) && e.rompe_con.includes('tirada_de_mente'));
@@ -965,6 +974,12 @@ export function crearControlador(deps = {}) {
         }
       }
     } catch (_) { /* un catálogo raro no impide continuar */ }
+    // R19: si se cerró con la pregunta del Tónico abierta, el ataque a medias se recupera del registro para contarlo al contestar.
+    if (partidaActual.estado?.pendiente?.para === 'tonico_reflejos') {
+      const ultimos = (partidaActual.registro ?? []).flatMap((r) => r?.eventos ?? []);
+      const corte = ultimos.findLastIndex((e) => e?.tipo === 'ataque_declarado');
+      if (corte >= 0) bufferEventos = structuredClone(ultimos.slice(corte));
+    }
     paqueteActual = paq;
     personajesActuales = pjs;
     pilaRehacer = [];
@@ -1206,6 +1221,12 @@ export function crearControlador(deps = {}) {
 
       // §2: con dados pedidos a la mesa el buffer se conserva; en cualquier otro caso se construye el guion de lo acumulado.
       if (escenasHabilitadas && !esDeshacerORehacer && partidaActual.estado?.pendiente?.tipo !== 'tirada') {
+        // R19: mientras se pregunta por el Tónico, el ataque a medias se guarda para contarlo entero después; lo de antes sí se cuenta ya.
+        let porContar = [];
+        if (partidaActual.estado?.pendiente?.para === 'tonico_reflejos') {
+          const corte = bufferEventos.findLastIndex((e) => e?.tipo === 'ataque_declarado');
+          if (corte >= 0) porContar = bufferEventos.splice(corte);
+        }
         try {
           const nuevosPasos = construirGuion(bufferEventos, lectorEscena());
           if (Array.isArray(nuevosPasos) && nuevosPasos.length > 0) {
@@ -1224,7 +1245,7 @@ export function crearControlador(deps = {}) {
         } catch (err) {
           diagnosticosLista.push({ mensaje: 'error_guion', detalle: String(err?.message ?? err) });
         }
-        bufferEventos = [];
+        bufferEventos = porContar;
       }
 
       if (bus) {
@@ -1428,6 +1449,14 @@ export function crearControlador(deps = {}) {
     const esTerminada = est.fin != null || ['ganada', 'perdida', 'abandonada'].includes(est.mision?.estado);
     const fase = esTerminada ? 'terminada' : (est.turno?.fase ?? 'preparacion');
     const pendiente = describirPendiente(est);
+    if (pendiente?.para === 'tonico_reflejos') {
+      // R19: para decidir hay que saber qué ha pasado en el golpe que se está resolviendo.
+      const { atacante, golpes, escudos } = est.pendiente.contexto ?? {};
+      const f = motor.figuraPorId(est, atacante);
+      const quien = f?.nombre ?? (f?.ref ? nombre(f.ref) : null) ?? 'Tu enemigo';
+      const n = (v, uno, varios) => `${v} ${v === 1 ? uno : varios}`;
+      pendiente.aviso = `${quien} saca ${n(golpes ?? 0, 'calavera', 'calaveras')} y tu tirada de defensa ${escudos > 0 ? `para ${escudos}` : 'no para ninguna'}.`;
+    }
     const modo_dados = est.ajustes?.dados_heroes ?? 'mesa';
 
     let zargon = null;
@@ -1634,6 +1663,13 @@ export function crearControlador(deps = {}) {
     }
 
     if (tipo === 'usar_objeto') {
+      // R19: un frasco va a un solo objetivo; el que se aplica uno mismo no pregunta nada.
+      const dirigido = est.datos?.catalogo?.efectos_motor?.[plantilla.objeto]?.objetivos;
+      if (dirigido?.dirigido === true) {
+        if (dirigido.tipo === 'lanzador' || plantilla.objetivo !== undefined || plantilla.objetivos !== undefined) return null;
+        const opciones = motor.objetivosValidos(est, plantilla);
+        return opciones.length === 0 ? null : { campo: 'objetivos', opciones, multiple: false, uno: true };
+      }
       if (plantilla.objetivos === undefined && plantilla.objetivo === undefined) {
         const opciones = motor.objetivosValidos(est, plantilla);
         if (opciones.length === 0) return null;
@@ -1682,7 +1718,7 @@ export function crearControlador(deps = {}) {
       }
       throw new Error(`La plantilla de acción '${plantilla?.tipo}' no tiene ningún parámetro que completar`);
     }
-    const { campo, opciones, multiple } = param;
+    const { campo, opciones, multiple, uno } = param;
     let valorFinal;
 
     if (campo === 'ruta') {
@@ -1727,7 +1763,7 @@ export function crearControlador(deps = {}) {
     delete accion.motivo;
     delete accion.grupo;
     delete accion.parametro;
-    accion[campo] = valorFinal;
+    accion[campo] = uno === true ? [valorFinal] : valorFinal; // R19: un solo objetivo, pero la acción lleva lista
     return accion;
   }
 
@@ -2143,6 +2179,7 @@ export function crearControlador(deps = {}) {
     const ayudas = {
       categoriaDe: (ref) => entrada(ref)?.categoria,
       entradaDe: (ref) => entrada(ref),
+      gastaAccion: (ref) => partidaActual?.estado?.datos?.catalogo?.efectos_motor?.[ref]?.gasta_accion !== false,
       nombreDe: (ref) => {
         const f = partidaActual?.estado ? motor.figuraPorId(partidaActual.estado, ref) : null;
         if (f) return f.nombre ?? (f.ref ? nombre(f.ref) : null) ?? f.ref ?? f.id;

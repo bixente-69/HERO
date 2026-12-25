@@ -1498,6 +1498,11 @@ to {
   color: #8d6e63;
   text-transform: uppercase;
 }
+.carta-hechizo-dibujo {
+  height: 78px;
+  width: 100%;
+  object-fit: contain;
+}
 .carta-hechizo-texto {
   font-size: 10.5px;
   line-height: 1.25;

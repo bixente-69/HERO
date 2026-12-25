@@ -91,7 +91,8 @@
           "herramienta",
           "objeto",
           "pocion",
-          "reactivo"
+          "reactivo",
+          "pergamino"
         ],
         "juegos[]": [
           "deshero",
@@ -150,7 +151,7 @@
     "campos": {
       "id": "identificador único (snake_case; único entre TODOS los catálogos). Las variantes de expansión llevan sufijo _luna / _maga",
       "nombre": "nombre visible; entre paréntesis la expansión cuando el mismo nombre existe en varias",
-      "categoria": "arma | armadura | herramienta | objeto | pocion | reactivo",
+      "categoria": "arma | armadura | herramienta | objeto | pocion | reactivo | pergamino",
       "pieza": "armaduras: cuerpo | escudo | casco | brazos",
       "tienda": "armeria | alquimista | null (null = no se compra: se encuentra, se elabora o es equipo inicial)",
       "coste_oro": "precio en Monedas de Oro (null si no se vende)",
@@ -269,7 +270,8 @@
           "herramienta": "Herramienta",
           "objeto": "Objeto",
           "pocion": "Poción",
-          "reactivo": "Reactivo"
+          "reactivo": "Reactivo",
+          "pergamino": "Pergamino"
         }
       },
       "expansion": {
@@ -5108,6 +5110,462 @@
       "fuente_pdf": "HEROQUEST/MATERIAL OFICIAL/La Horda del Ogro/11.1-Libreto La Horda del Ogro HQ21 (Heval) (1).pdf",
       "miniatura": null,
       "miniatura_estado": "pendiente"
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/muneco_maldiciones.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "ambito_venta": "tipo",
+      "coste_oro": 250,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "muneco_maldiciones",
+      "nombre": "Muñeco de maldiciones",
+      "texto_carta": "Quita Miedo, Dormir o Dominación a ti o a un compañero pegado a ti. Si estás dormido o dominado, tiene que usarlo un compañero. No gasta la acción. Se rompe al usarlo.",
+      "etiqueta_carta": null,
+      "fuente": "Carta propia de HERO (25/12/2026, regla R19). Mecánica habitual en los juegos del género; nombre, texto e imagen propios.",
+      "fiabilidad": "documento_usuario",
+      "categoria": "objeto",
+      "cantidad_en_caja": null,
+      "uso": "una_vez",
+      "momento": "tu_turno",
+      "se_pierde_al_usar": true,
+      "gasta_accion": false,
+      "efectos": [
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_muneco_maldiciones.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 25/12/2026)"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/tonico_reflejos.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "ambito_venta": "tipo",
+      "coste_oro": 200,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "tonico_reflejos",
+      "nombre": "Tónico de reflejos",
+      "texto_carta": "Después de ver tu tirada de defensa, sumas 1 escudo. Solo uno por ataque. La app te lo ofrece cuando un golpe va a hacerte daño.",
+      "etiqueta_carta": null,
+      "fuente": "Carta propia de HERO (25/12/2026, regla R19). Mecánica habitual en los juegos del género; nombre, texto e imagen propios.",
+      "fiabilidad": "documento_usuario",
+      "categoria": "pocion",
+      "cantidad_en_caja": null,
+      "uso": "una_vez",
+      "momento": "tras_tu_defensa",
+      "se_pierde_al_usar": true,
+      "efectos": [
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_tonico_reflejos.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 25/12/2026)"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/frasco_aturdidor.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "ambito_venta": "tipo",
+      "coste_oro": 200,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "frasco_aturdidor",
+      "nombre": "Frasco aturdidor",
+      "texto_carta": "Lánzalo a un monstruo que veas: pierde su siguiente turno. No vale con jefes ni dos veces con el mismo monstruo. Gasta la acción.",
+      "etiqueta_carta": null,
+      "fuente": "Carta propia de HERO (25/12/2026, regla R19). Mecánica habitual en los juegos del género; nombre, texto e imagen propios.",
+      "fiabilidad": "documento_usuario",
+      "categoria": "reactivo",
+      "cantidad_en_caja": null,
+      "uso": "una_vez",
+      "momento": "tu_turno",
+      "se_pierde_al_usar": true,
+      "gasta_accion": true,
+      "efectos": [
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_frasco_aturdidor.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 25/12/2026)"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/aceite_filo.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "ambito_venta": "tipo",
+      "coste_oro": 300,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "aceite_filo",
+      "nombre": "Aceite de filo",
+      "texto_carta": "Tu arma de cerca tira 1 dado más mientras haya monstruos a la vista. No gasta la acción. No se acumula.",
+      "etiqueta_carta": null,
+      "fuente": "Carta propia de HERO (25/12/2026, regla R19). Mecánica habitual en los juegos del género; nombre, texto e imagen propios.",
+      "fiabilidad": "documento_usuario",
+      "categoria": "reactivo",
+      "cantidad_en_caja": null,
+      "uso": "una_vez",
+      "momento": "tu_turno",
+      "se_pierde_al_usar": true,
+      "gasta_accion": false,
+      "efectos": [
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_aceite_filo.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 25/12/2026)"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/acido_armaduras.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "ambito_venta": "tipo",
+      "coste_oro": 150,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "acido_armaduras",
+      "nombre": "Ácido de armaduras",
+      "texto_carta": "Lánzalo a un monstruo que veas: defiende con 1 dado menos hasta que muera. Siempre le queda al menos 1 dado. No se acumula. Gasta la acción.",
+      "etiqueta_carta": null,
+      "fuente": "Carta propia de HERO (25/12/2026, regla R19). Mecánica habitual en los juegos del género; nombre, texto e imagen propios.",
+      "fiabilidad": "documento_usuario",
+      "categoria": "reactivo",
+      "cantidad_en_caja": null,
+      "uso": "una_vez",
+      "momento": "tu_turno",
+      "se_pierde_al_usar": true,
+      "gasta_accion": true,
+      "efectos": [
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_acido_armaduras.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 25/12/2026)"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/tinta_delatora.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "ambito_venta": "tipo",
+      "coste_oro": 100,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "tinta_delatora",
+      "nombre": "Tinta delatora",
+      "texto_carta": "Marca a un monstruo que veas a 3 casillas o menos: el próximo héroe que lo ataque tira 1 dado más. Una marca por monstruo; se gasta aunque el ataque falle. Gasta la acción.",
+      "etiqueta_carta": null,
+      "fuente": "Carta propia de HERO (25/12/2026, regla R19). Mecánica habitual en los juegos del género; nombre, texto e imagen propios.",
+      "fiabilidad": "documento_usuario",
+      "categoria": "reactivo",
+      "cantidad_en_caja": null,
+      "uso": "una_vez",
+      "momento": "tu_turno",
+      "se_pierde_al_usar": true,
+      "gasta_accion": true,
+      "efectos": [
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_tinta_delatora.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 25/12/2026)"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pergamino_paso_brumoso.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "ambito_venta": "tipo",
+      "coste_oro": 200,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "pergamino_paso_brumoso",
+      "nombre": "Pergamino: Paso brumoso",
+      "texto_carta": "Apareces en una casilla descubierta y libre que veas, a 6 casillas o menos. No puedes aparecer sobre muebles ni fosos.",
+      "etiqueta_carta": null,
+      "fuente": "Carta propia de HERO (25/12/2026, regla R19). Mecánica habitual en los juegos del género; nombre, texto e imagen propios.",
+      "fiabilidad": "documento_usuario",
+      "categoria": "pergamino",
+      "cantidad_en_caja": null,
+      "uso": "una_vez",
+      "momento": "tu_turno",
+      "se_pierde_al_usar": true,
+      "efectos": [
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pergamino_paso_brumoso.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 25/12/2026)"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pergamino_intercambio.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "ambito_venta": "tipo",
+      "coste_oro": 200,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "pergamino_intercambio",
+      "nombre": "Pergamino: Intercambio",
+      "texto_carta": "Cambias tu sitio con otro héroe o monstruo que veas. Solo monstruos de 1 casilla que no sean jefes. El monstruo se libra si saca 5 o 6 en 1 dado rojo. No vale si uno de los dos está en un foso.",
+      "etiqueta_carta": null,
+      "fuente": "Carta propia de HERO (25/12/2026, regla R19). Mecánica habitual en los juegos del género; nombre, texto e imagen propios.",
+      "fiabilidad": "documento_usuario",
+      "categoria": "pergamino",
+      "cantidad_en_caja": null,
+      "uso": "una_vez",
+      "momento": "tu_turno",
+      "se_pierde_al_usar": true,
+      "efectos": [
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pergamino_intercambio.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 25/12/2026)"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pergamino_robar_vida.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "ambito_venta": "tipo",
+      "coste_oro": 150,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "pergamino_robar_vida",
+      "nombre": "Pergamino: Robar vida",
+      "texto_carta": "Quitas 1 punto de Cuerpo a un monstruo que veas y tú recuperas 1. Se libra si saca 5 o 6 en 1 dado rojo, y entonces no te curas.",
+      "etiqueta_carta": null,
+      "fuente": "Carta propia de HERO (25/12/2026, regla R19). Mecánica habitual en los juegos del género; nombre, texto e imagen propios.",
+      "fiabilidad": "documento_usuario",
+      "categoria": "pergamino",
+      "cantidad_en_caja": null,
+      "uso": "una_vez",
+      "momento": "tu_turno",
+      "se_pierde_al_usar": true,
+      "efectos": [
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pergamino_robar_vida.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 25/12/2026)"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pergamino_guarda_muerte.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "ambito_venta": "tipo",
+      "coste_oro": 400,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "pergamino_guarda_muerte",
+      "nombre": "Pergamino: Guarda de la muerte",
+      "texto_carta": "Elige un héroe que veas o a ti mismo: la próxima vez que caiga a 0 puntos de Cuerpo se queda con 1. Actúa sola, antes de gastar una poción. Dura hasta el final de la misión.",
+      "etiqueta_carta": null,
+      "fuente": "Carta propia de HERO (25/12/2026, regla R19). Mecánica habitual en los juegos del género; nombre, texto e imagen propios.",
+      "fiabilidad": "documento_usuario",
+      "categoria": "pergamino",
+      "cantidad_en_caja": null,
+      "uso": "una_vez",
+      "momento": "tu_turno",
+      "se_pierde_al_usar": true,
+      "efectos": [
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pergamino_guarda_muerte.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 25/12/2026)"
+      }
+    },
+    {
+      "origen": "propia",
+      "w": null,
+      "h": null,
+      "colocable_en_mapa": false,
+      "miniatura": "miniaturas/pergamino_vinculo_protector.png",
+      "miniatura_estado": "adaptada",
+      "tienda": "alquimista",
+      "ambito_venta": "tipo",
+      "coste_oro": 150,
+      "ataque_dados": null,
+      "defensa_dados": null,
+      "expansion": null,
+      "sistemas": [
+        "deshero"
+      ],
+      "id": "pergamino_vinculo_protector",
+      "nombre": "Pergamino: Vínculo protector",
+      "texto_carta": "Elige a un compañero que veas: el siguiente daño que reciba lo repartís entre los dos. Si es impar, el punto de más es para ti. Acaba al empezar tu turno siguiente.",
+      "etiqueta_carta": null,
+      "fuente": "Carta propia de HERO (25/12/2026, regla R19). Mecánica habitual en los juegos del género; nombre, texto e imagen propios.",
+      "fiabilidad": "documento_usuario",
+      "categoria": "pergamino",
+      "cantidad_en_caja": null,
+      "uso": "una_vez",
+      "momento": "tu_turno",
+      "se_pierde_al_usar": true,
+      "efectos": [
+        "consumible"
+      ],
+      "cantidad": null,
+      "miniatura_receta": {
+        "herramienta": "crear_miniatura.py",
+        "imagen": "imagenes/equipo/arte_pergamino_vinculo_protector.png",
+        "estilo": "elemento",
+        "w": 1,
+        "h": 1,
+        "recorte": null,
+        "fuente": "Ilustración generada por IA (Codex, 25/12/2026)"
+      }
     }
   ]
 }

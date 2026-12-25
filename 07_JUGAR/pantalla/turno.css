@@ -493,6 +493,7 @@
 [data-jugar="raiz"] [data-icono="buscar_puertas_secretas"]::before { content: "\1F5DD\FE0F"; }
 [data-jugar="raiz"] [data-icono="trampas"]::before { content: "\26A0\FE0F"; }
 [data-jugar="raiz"] [data-icono="usar_objeto"]::before { content: "\1F392"; }
+[data-jugar="raiz"] [data-icono="usar_objeto_gratis"]::before { content: "\1F392"; }
 [data-jugar="raiz"] [data-icono="activar_habilidad"]::before { content: "\1F3AF"; }
 [data-jugar="raiz"] [data-icono="descansar"]::before { content: "\1F6CF\FE0F"; }
 [data-jugar="raiz"] [data-icono="abrir_puerta"]::before { content: "\1F6AA"; }

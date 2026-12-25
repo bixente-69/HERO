@@ -3855,6 +3855,12 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
               inutiles: (du.objetivos ?? []).filter((o) => o?.util === false).map((o) => o.id),
             },
           };
+        } else if (du.formaObjetivo === 'casilla') {
+          modoMapaUso = {
+            plantilla: { tipo: 'uso', actor: modoUso.actor, objetivo: modoUso.objetivo ?? null, marcado: 'verde' },
+            parametro: { campo: 'casilla', tipo: 'casilla', opciones: (du.analisisElegido?.objetivos ?? []).map((o) => o.id) },
+            seleccionMultiple: [],
+          };
         }
       } catch (_) { /* sin marcas en el mapa: la lista de la hoja sigue valiendo */ }
     }
@@ -3925,6 +3931,14 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
             return controlador.eleccion(pos);
           });
   
+        } else if (tipo === 'parametro' && modoUso && !modoSeleccion) {
+          // R19 Paso brumoso: el primer toque elige la casilla y el segundo en la misma confirma
+          if (modoUso.objetivo === pos) {
+            confirmarUsoActual();
+            return;
+          }
+          modoUso = { ...modoUso, objetivo: pos };
+          render();
         } else if (tipo === 'parametro' && modoSeleccion) {
           limpiarAvisoMover();
           if (modoSeleccion.parametro.multiple) {
@@ -4280,7 +4294,8 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     if (pasoEscena) {
       try {
         const esUltimaDeZargon = pasoEscena.indice != null && pasoEscena.indice === pasoEscena.total
-          && typeof controlador?.cierreZargonPendiente === 'function' && controlador.cierreZargonPendiente();
+          && typeof controlador?.cierreZargonPendiente === 'function' && controlador.cierreZargonPendiente()
+          && sit?.pendiente == null; // si después hay que responder algo, el turno no se acaba aún
         const escenaVista = dibujarEscena(doc, pasoEscena, {
           ...opciones,
           ...(esUltimaDeZargon ? { etiquetaContinuar: t('zargon_siguiente_turno', {}, 'Siguiente turno') } : {}),

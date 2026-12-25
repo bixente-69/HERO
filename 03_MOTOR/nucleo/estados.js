@@ -96,6 +96,9 @@ export function valorEfectivo(estado, figura, campo, base) {
       }
     } else if (typeof modificador.valor !== 'number') {
       continue;
+    } else if (modificador.op === 'resta_hasta') { // Ácido de armaduras (R19): quita dados sin bajar de `minimo` ni subir a quien ya tiene menos
+      if (valor > (modificador.minimo ?? 0)) valor = Math.max(modificador.minimo ?? 0, valor - modificador.valor);
+      continue;
     } else if (modificador.op === 'fija') {
       valor = modificador.valor;
     } else if (modificador.op === 'suma') {

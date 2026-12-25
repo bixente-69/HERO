@@ -80,6 +80,12 @@ export function dibujarEstadosActivos(doc, h) {
           frasesMod.push(t('estado_mod_inactivo', {}, 'no puede actuar'));
         } else if (m.dominado === true) {
           frasesMod.push(t('estado_mod_dominado', {}, 'lo controla Zargon'));
+        } else if (m.ataque_de_cerca) {
+          frasesMod.push(t('estado_mod_ataque_de_cerca', {}, '+1 dado con el arma de cerca'));
+        } else if (m.guarda_muerte) {
+          frasesMod.push(t('estado_mod_guarda_muerte', {}, 'si cae a 0, se queda con 1 punto de Cuerpo'));
+        } else if (m.vinculo_protector) {
+          frasesMod.push(t('estado_mod_vinculo_protector', {}, 'el siguiente daño se reparte con quien leyó el pergamino'));
         } else if (m.atravesar && typeof m.atravesar === 'object') {
           for (const k of ['paredes', 'monstruos', 'mobiliario']) {
             if (m.atravesar[k] === true) {

@@ -34,7 +34,7 @@ export function huecoDe(entrada, ref) {
   if (entrada.hueco === 'ninguno') return null;
   const id = String(ref ?? entrada.id ?? '');
   if (Object.hasOwn(HUECO_DE_COPIAS_VIEJAS, id)) return HUECO_DE_COPIAS_VIEJAS[id];
-  if (entrada.categoria === 'pocion' || entrada.categoria === 'reactivo') return null;
+  if (entrada.categoria === 'pocion' || entrada.categoria === 'reactivo' || entrada.categoria === 'pergamino') return null;
   if (entrada.es_escudo === true || entrada.categoria === 'escudo' || entrada.tipo === 'escudo') return 'escudo';
   if (entrada.categoria === 'arma' || entrada.tipo === 'arma' || entrada.slot === 'arma') {
     if (entrada.uso === 'una_vez') return null; // Líquido corrosivo, Daga Mágica Arrojadiza: se gastan al usarlas
@@ -52,7 +52,7 @@ export const esHuecoDeArma = (hueco) => hueco === 'cerca' || hueco === 'lejos';
 
 /** Objeto que se conserva al usarlo (sus puntos de Cuerpo o Mente suben el máximo; los de un solo uso, no). */
 export function esDeUsoPermanente(entrada) {
-  return Boolean(entrada) && entrada.categoria !== 'pocion' && entrada.categoria !== 'reactivo'
+  return Boolean(entrada) && entrada.categoria !== 'pocion' && entrada.categoria !== 'reactivo' && entrada.categoria !== 'pergamino'
     && (entrada.uso === undefined || entrada.uso === null || entrada.uso === 'permanente');
 }
 

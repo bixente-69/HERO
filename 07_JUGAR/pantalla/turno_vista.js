@@ -188,6 +188,11 @@ export function crearGraficoModalidad(doc, modalidad, opciones = {}, textoMod = 
   return contenedor;
 }
 
+/** Lo que dice la carta de un objeto, o '' si no se sabe. */
+function textoDeObjeto(ref, controlador) {
+  try { return String(controlador?.entrada?.(ref)?.texto_carta ?? ''); } catch (_) { return ''; }
+}
+
 function obtenerTextoMotivoCategoria(cat, controlador = null, actor = null) {
   const motivo = cat?.motivo;
   if (cat?.clave === 'abandonar') {
@@ -710,6 +715,15 @@ export function dibujarZonaTurno(doc, params = {}) {
         zonaParam.append(pAyuda);
       }
 
+      if (modoSeleccion.plantilla.tipo === 'usar_objeto') {
+        const refUso = modoSeleccion.plantilla.objeto;
+        h3P.textContent = resolverNombreActor(refUso, controlador) || h3P.textContent;
+        const pUso = doc.createElement('p');
+        pUso.className = 'dar-objeto-ayuda';
+        pUso.textContent = textoDeObjeto(refUso, controlador);
+        if (pUso.textContent) zonaParam.append(pUso);
+      }
+
       const opcionesParam = modoSeleccion.parametro?.opciones ?? [];
 
       if (opcionesParam.length === 0) {
@@ -722,6 +736,8 @@ export function dibujarZonaTurno(doc, params = {}) {
 
         const esMultiple = Boolean(modoSeleccion.parametro?.multiple);
 
+        // Dos esqueletos se llaman igual: si el nombre se repite, se añade su casilla.
+        const nombres = opcionesParam.map((o) => (typeof o === 'string' ? resolverNombreActor(o, controlador) : null));
         for (const opt of opcionesParam) {
           const optId = typeof opt === 'string' ? opt : (opt.pos ?? opt.id);
           const btnOpt = doc.createElement('button');
@@ -732,6 +748,8 @@ export function dibujarZonaTurno(doc, params = {}) {
             etiquetaOpt = `${opt.pos} (${opt.coste})`;
           } else {
             etiquetaOpt = resolverNombreActor(optId, controlador);
+            const casilla = nombres.filter((n) => n === etiquetaOpt).length > 1 ? controlador?.figura?.(optId)?.pos : null;
+            if (casilla) etiquetaOpt = `${etiquetaOpt} (${casilla})`;
           }
           if (esDarObjeto) {
             pintarCompaneroDarObjeto(doc, btnOpt, optId, etiquetaOpt, modoSeleccion.plantilla.actor, controlador, opciones);
@@ -996,6 +1014,15 @@ export function dibujarZonaTurno(doc, params = {}) {
         spanTxt.className = 'baldosa-etiqueta';
         spanTxt.textContent = construirTextoAccion(item, controlador);
         divCuerpo.append(spanTxt);
+        // R19: sin su texto no se sabía qué hacía cada frasco antes de gastarlo
+        const textoObjeto = item.tipo === 'usar_objeto' ? textoDeObjeto(item.objeto, controlador) : '';
+        if (textoObjeto) {
+          const spanQueHace = doc.createElement('span');
+          spanQueHace.className = 'ayuda-descansar';
+          spanQueHace.setAttribute('data-valor', 'texto-objeto');
+          spanQueHace.textContent = textoObjeto;
+          divCuerpo.append(spanQueHace);
+        }
 
         if (!item.habilitada) {
           btnItem.disabled = true;

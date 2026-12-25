@@ -6,6 +6,7 @@ import { puedePasar, salaDe } from '../geometria/geometria.js';
 import { revelar } from '../geometria/niebla.js';
 import { esDerrumbe, trampaEnEspera } from '../geometria/movimiento.js';
 import { itemsEquipados } from './equipo.js';
+import { repartirVinculo } from './vinculo.js';
 
 // R16 (24/12/2026, M13): el derrumbe se tira con 1 dado rojo y hiere con 4 o más; con el Yelmo puesto, solo con un 6.
 export const DERRUMBE_HIERE = 4;
@@ -62,8 +63,10 @@ function entradaDeTrampa(ctx, trampa) {
 }
 
 export function aplicarDano(ctx, figura, n, trampa) {
-  const cantidad = numeroNoNegativo(n);
-  if (cantidad <= 0) return 0;
+  const total = numeroNoNegativo(n);
+  if (total <= 0) return 0;
+  const cantidad = repartirVinculo(ctx, figura, total);
+  if (cantidad <= 0) return total; // el vínculo se lo lleva entero, pero la trampa le ha dado: su turno acaba igual
   const pcAntes = numeroNoNegativo(figura.pc);
   const pcDespues = Math.max(0, pcAntes - cantidad);
   figura.pc = pcDespues;
@@ -80,7 +83,7 @@ export function aplicarDano(ctx, figura, n, trampa) {
     origen: 'trampa',
     trampa,
   });
-  return cantidad;
+  return total;
 }
 
 function detenerMovimiento(ctx, figura, perfil) {

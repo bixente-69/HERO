@@ -2,6 +2,7 @@ import { clonar, elementoPorRef, figuraPorId } from './estado.js';
 import { debePedirTirada } from './tiradas.js';
 import { tratarDanoRecibido } from './muerte.js';
 import { danoAnulado, frenaHechizo } from './inmunidad.js';
+import { repartirVinculo } from './vinculo.js';
 import { casillasDePieza, parseCasilla, vecina } from './coordenadas.js';
 import { infoGeometria, puedePasar } from '../geometria/geometria.js';
 import { aplicar as colocarMonstruo } from '../acciones/colocar_monstruo.js';
@@ -13,7 +14,9 @@ import { abrirPuertaADistancia } from '../acciones/abrir_puerta.js';
 import { zonaDeBusqueda } from './zona.js';
 import { casillasLibresCercanas } from './casillas_libres.js';
 import { estaRevelada } from '../geometria/niebla.js';
-import { casillasFosoParaMonstruos } from '../geometria/movimiento.js';
+import { casillasFosoParaMonstruos, trampaALaVista } from '../geometria/movimiento.js';
+import { casillasPasoBrumoso, maldicionDe } from './objetos_nuevos.js';
+import { mirarDesde } from '../acciones/mirar.js';
 
 const TIPOS_A3D_AJENOS = [
   'ataque_en_linea',
@@ -262,9 +265,10 @@ function infligirDano(ctx, objetivo, cantidad, datos) {
     return;
   }
   const pcAntes = Math.max(0, objetivo.pc ?? 0);
-  const aplicado = Math.min(pcAntes, Math.max(0, Math.trunc(cantidad)));
+  const aplicado = Math.min(pcAntes, repartirVinculo(ctx, objetivo, Math.max(0, Math.trunc(cantidad))));
   objetivo.pc = pcAntes - aplicado;
   if (aplicado > 0) {
+    datos.contexto.hizo_dano = true; // Robar vida solo cura si de verdad quitó un punto
     ctx.emitir({
       tipo: 'dano_infligido',
       figura: objetivo.id,
@@ -486,10 +490,12 @@ function aplicarEstado(ctx, datos, efecto) {
     if (datos.contexto?.origenId != null) nuevo.origen = datos.contexto.origenId;
     else nuevo.origen = datos.origenId;
     if (Number.isInteger(efecto.duracion?.turnos)) nuevo.restante = efecto.duracion.turnos;
+    if (efecto.recuerda_lanzador === true) nuevo.lanzador = datos.lanzador; // Vínculo protector: con quién se reparte el daño
     if (debeGuardarse(ctx.estado, figura, efecto.duracion)) nuevo.guardado = true;
     const indice = figura.estados.findIndex((estado) => estado?.ref === datos.origenId);
     if (indice >= 0) figura.estados[indice] = nuevo;
     else figura.estados.push(nuevo);
+    if (efecto.una_vez_por_figura === true) figura.ya_recibio = [...new Set([...(figura.ya_recibio ?? []), datos.origenId])];
     ctx.emitir({
       tipo: 'efecto_aplicado',
       sobre: figura.id,
@@ -738,6 +744,57 @@ function aplicarGenio(ctx, datos, efecto) {
   ctx.rechazar('objetivo_invalido');
 }
 
+/** Paso brumoso (R19): aparece en `parametros.casilla`. Una trampa que no se veía salta como si la hubiera pisado. */
+function aplicarPasoBrumoso(ctx, datos, efecto) {
+  const figura = figuraValida(ctx, datos.lanzador);
+  const destino = datos.parametros?.casilla;
+  if (!casillasPasoBrumoso(ctx.estado, figura, efecto.alcance).includes(destino)) ctx.rechazar('objetivo_invalido');
+  reubicar(ctx, figura, destino, false);
+  ctx.entrarEnCasilla(figura, destino, { causa: 'entrada' });
+}
+
+function reubicar(ctx, figura, hasta, enFoso) {
+  const desde = figura.pos;
+  figura.pos = hasta;
+  figura.en_foso = enFoso;
+  ctx.emitir({ tipo: 'figura_reubicada', figura: figura.id, desde, hasta, motivo: 'hechizo' });
+  if (figura.bando !== 'monstruo') mirarDesde(ctx, figura.id, hasta);
+}
+
+/** Intercambio (R19): el monstruo se libra con 5 o 6 en 1 dado rojo, que tira la app; un compañero no se resiste. */
+function aplicarIntercambio(ctx, datos, efecto) {
+  const lanzador = figuraValida(ctx, datos.lanzador);
+  const otro = figuraValida(ctx, datos.objetivos[0]);
+  if (otro.id === lanzador.id || !lanzador.pos || !otro.pos) ctx.rechazar('objetivo_invalido');
+  // Desde un foso no: los monstruos no saben salir de él y el que cayera dentro ya no se movería.
+  if (lanzador.en_foso === true || otro.en_foso === true) ctx.rechazar('objetivo_no_afectado');
+  if (otro.bando === 'monstruo') {
+    const tirada = ctx.tirar({ actor: otro.id, para: 'otra', dados: { movimiento: efecto.resistencia.dados } });
+    if (exitosResistencia(tirada.dados, efecto.resistencia) > 0) return;
+  }
+  const mio = lanzador.pos;
+  const suyo = otro.pos;
+  lanzador.pos = null; // que ninguno se tape a sí mismo al mirar
+  otro.pos = mio;
+  lanzador.pos = suyo;
+  ctx.emitir({ tipo: 'figura_reubicada', figura: lanzador.id, desde: mio, hasta: suyo, motivo: 'hechizo' });
+  ctx.emitir({ tipo: 'figura_reubicada', figura: otro.id, desde: suyo, hasta: mio, motivo: 'hechizo' });
+  mirarDesde(ctx, lanzador.id, lanzador.pos);
+  if (otro.bando !== 'monstruo') mirarDesde(ctx, otro.id, otro.pos);
+  // Un monstruo puede estar encima de una trampa que nadie ha visto: el héroe que llega la pisa. Lo que ya se ve no vuelve a saltar.
+  const trampa = (ctx.estado.tablero?.trampas ?? []).find((t) => t?.pos === lanzador.pos);
+  if (!trampaALaVista(trampa)) ctx.entrarEnCasilla(lanzador, lanzador.pos, { causa: 'entrada' });
+}
+
+/** Muñeco de maldiciones (R19): quita un solo hechizo, el que más estorba. */
+function quitarMaldicion(ctx, datos) {
+  const figura = figuraValida(ctx, datos.objetivos[0]);
+  const ref = maldicionDe(figura);
+  if (!ref) ctx.rechazar('objetivo_no_afectado');
+  quitarEstado(ctx, figura, ref);
+  ctx.emitir({ tipo: 'efecto_aplicado', sobre: figura.id, efecto: datos.origenId, origen: datos.origenId, valores: { quita: ref } });
+}
+
 function emitirManual(ctx, datos, efecto) {
   const sobre = datos.objetivos[0] ?? datos.lanzador;
   figuraValida(ctx, sobre);
@@ -774,6 +831,10 @@ function ejecutarDesde(ctx, datos, indiceEfecto) {
     return;
   }
   if (efecto.tipo === 'curar') {
+    if (efecto.solo_si_dano === true && datos.contexto.hizo_dano !== true) {
+      ejecutarDesde(ctx, datos, indiceEfecto + 1);
+      return;
+    }
     const ids = efecto.sobre === 'lanzador' ? [datos.lanzador] : datos.objetivos;
     procesarCuracion(ctx, datos, efecto, ids, 0, indiceEfecto + 1);
     return;
@@ -814,6 +875,9 @@ function ejecutarDesde(ctx, datos, indiceEfecto) {
     return;
   } else if (efecto.tipo === 'invocar') aplicarInvocacion(ctx, datos, efecto);
   else if (efecto.tipo === 'genio') aplicarGenio(ctx, datos, efecto);
+  else if (efecto.tipo === 'paso_brumoso') aplicarPasoBrumoso(ctx, datos, efecto);
+  else if (efecto.tipo === 'intercambio') aplicarIntercambio(ctx, datos, efecto);
+  else if (efecto.tipo === 'quitar_maldicion') quitarMaldicion(ctx, datos);
   else if (efecto.tipo === 'manual' || TIPOS_A3D_AJENOS.includes(efecto.tipo)) {
     emitirManual(ctx, datos, efecto);
   } else {

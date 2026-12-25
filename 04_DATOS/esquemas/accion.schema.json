@@ -1037,6 +1037,9 @@
       "artefacto"
      ]
     },
+    "parametros": {
+     "type": "object"
+    },
     "tiradas": {
      "$ref": "comun.schema.json#/$defs/tiradas_dados"
     },

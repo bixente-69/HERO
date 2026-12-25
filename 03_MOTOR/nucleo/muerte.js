@@ -8,6 +8,8 @@ import { aplicarEfectos, esCartaPocion, resolverEntrada } from './efectos.js';
 import { comprobarFin } from './fin.js';
 import { anotarOroHallado } from './hallazgos.js';
 import { hechizoDeFigura } from './hechizos.js';
+import { estadoCon } from './objetos_nuevos.js';
+import { quitarEstado } from './estados.js';
 
 /**
  * Calcula los candidatos de rescate para una figura de héroe a 0 PC:
@@ -215,6 +217,18 @@ function pagarBaja(ctx, figura, atacanteId) {
   ctx.emitir({ tipo: 'tesoro_encontrado', actor: heroe.id, hallazgo: 'oro', oro, objeto: 'oro', especial: true });
 }
 
+/** Guarda de la muerte (R19): actúa sola, antes de ofrecer la poción. Se queda con 1 punto y el hechizo se gasta. */
+function guardaDeLaMuerte(ctx, figura) {
+  if (figura.bando !== 'heroe' && figura.bando !== 'aliado') return false;
+  const activo = estadoCon(ctx.estado, figura, 'guarda_muerte');
+  if (!activo) return false;
+  figura.pc = 1;
+  ctx.emitir({ tipo: 'muerte_evitada', figura: figura.id, con: 'hechizo', objeto: activo.ref, pc_restaurados: 1 });
+  ctx.emitir({ tipo: 'pc_recuperados', figura: figura.id, cantidad: 1, pc_antes: 0, pc_despues: 1, origen: 'hechizo' });
+  quitarEstado(ctx, figura, activo.ref);
+  return true;
+}
+
 export function tratarDanoRecibido(ctx, figura, info = {}) {
   // Poción de Calidez: se recuerda si lo último que le ha hecho daño es el hielo (nucleo.js lo borra con su siguiente acción).
   if (figura?.bando === 'heroe') {
@@ -224,6 +238,7 @@ export function tratarDanoRecibido(ctx, figura, info = {}) {
   if (!figura || figura.vivo === false || figura.pc > 0) {
     return;
   }
+  if (guardaDeLaMuerte(ctx, figura)) return;
 
   const causa = info.origen ?? 'ataque';
 

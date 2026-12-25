@@ -26,6 +26,7 @@ import { estaDominada, estaInactiva } from './estados.js';
 import { armasPuestas, conArmaEnMano } from './equipo.js';
 import { casillasDeLaTirada, dadosDeMovimiento } from '../acciones/tirar_movimiento.js';
 import { tirarParaRomper } from './rotura_estados.js';
+import { aplicarDanoVinculo } from './vinculo.js';
 
 let enActivacionSincrona = false;
 
@@ -481,29 +482,36 @@ export function continuarActivacion(ctx, continuar) {
   ctx.estado.turno.actor = 'zargon';
 
   if (info.modo === 'ejecutar') {
-    const restantes = [...(info.restantes ?? [])];
-    while (restantes.length > 0) {
-      if (ctx.estado.fin != null) return;
-      const siguienteId = restantes.shift();
-      if (!puedeActivarse(ctx.estado, siguienteId)) continue;
-      const res = activarMonstruo(ctx, siguienteId, { modo: 'ejecutar', restantes });
-      if (res?.suspendido) {
-        return;
-      }
-    }
-    if (ctx.estado.fin == null) {
-      ctx.emitir({ tipo: 'turno_zargon_terminado', ronda: ctx.estado.turno.ronda });
-    }
+    activarPorOrden(ctx, [...(info.restantes ?? [])]);
   }
 }
 
 export function ejecutarZargon(ctx) {
   ctx.emitir({ tipo: 'turno_zargon_iniciado', ronda: ctx.estado.turno.ronda });
   if (ctx.evaluarMomentos) ctx.evaluarMomentos();
-  const orden = ordenActivacion(ctx.estado);
-  const restantes = [...orden];
-  while (restantes.length > 0) {
+  activarPorOrden(ctx, [...ordenActivacion(ctx.estado)]);
+}
+
+/**
+ * Vínculo protector (R19): la parte de quien leyó el pergamino se le quita antes de que actúe el siguiente monstruo.
+ * Devuelve true si eso deja una pregunta abierta (cómo se salva); al contestarla siguen los monstruos que faltan.
+ */
+function saldarVinculo(ctx, restantes) {
+  aplicarDanoVinculo(ctx);
+  const pendiente = ctx.estado.pendiente;
+  if (pendiente == null) return false;
+  pendiente.contexto = pendiente.contexto ?? {};
+  if (pendiente.contexto.continuar === undefined) {
+    pendiente.contexto.continuar = { zargon: { modo: 'ejecutar', monstruo: null, restantes: [...restantes], apartarse: false } };
+  }
+  return true;
+}
+
+function activarPorOrden(ctx, restantes) {
+  for (;;) {
     if (ctx.estado.fin != null) return;
+    if (saldarVinculo(ctx, restantes)) return;
+    if (restantes.length === 0) break;
     const siguienteId = restantes.shift();
     if (!puedeActivarse(ctx.estado, siguienteId)) continue;
     const res = activarMonstruo(ctx, siguienteId, { modo: 'ejecutar', restantes });

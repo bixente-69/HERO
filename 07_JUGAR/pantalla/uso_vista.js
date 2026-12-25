@@ -33,11 +33,16 @@ export function datosHojaUso(controlador, actorId, tipo, seleccion = {}) {
     analisisLista = [];
   }
 
+  // Un pergamino no tiene escuela ni gasta Mente: no se rellena el hueco con «Sin escuela · sin coste PM».
+  const detallePergamino = (escuela, coste) => (escuela
+    ? `Pergamino · ${escuela.charAt(0).toUpperCase() + escuela.slice(1)} · ${coste || 'sin coste'} PM`
+    : 'Pergamino · se gasta al leerlo');
+
   // Construir usos
   const usos = analisisLista.map(analisis => {
     const detalle = tipo === 'lanzar_hechizo'
       ? analisis.desde === 'pergamino'
-        ? `Pergamino · ${analisis.escuela ? analisis.escuela.charAt(0).toUpperCase() + analisis.escuela.slice(1) : 'Sin escuela'} · ${analisis.coste_pm || 'sin coste'} PM`
+        ? detallePergamino(analisis.escuela, analisis.coste_pm)
         : `${analisis.escuela ? analisis.escuela.charAt(0).toUpperCase() + analisis.escuela.slice(1) : 'Sin escuela'} · ${analisis.coste_pm || 'sin coste'} PM`
       : analisis.gasta_accion
         ? `Gasta la acción${analisis.coste_pm ? ` · ${analisis.coste_pm} PM` : ''}`
@@ -56,6 +61,7 @@ export function datosHojaUso(controlador, actorId, tipo, seleccion = {}) {
       habilitado: analisis.usable,
       motivo: analisis.usable ? null : explicarMotivoUso(analisis),
       icono,
+      ...(analisis.miniatura ? { miniatura: analisis.miniatura } : {}), // cada pergamino, con su dibujo
     };
   });
 
@@ -118,6 +124,18 @@ export function datosHojaUso(controlador, actorId, tipo, seleccion = {}) {
       
       objetivoElegido = seleccion.objetivo && objetivos.find(o => o.id === seleccion.objetivo)?.id || null;
     } 
+    else if (analisisElegido.forma_objetivo === 'casilla') {
+      // R19 Paso brumoso: las casillas se marcan en el mapa; en la lista solo sale la elegida.
+      const casillas = analisisElegido.objetivos ?? [];
+      objetivos = casillas.filter((o) => o.id === seleccion.objetivo)
+        .map((o) => ({ id: o.id, nombre: o.nombre, detalle: 'Aparecerás aquí', util: true, aviso: '' }));
+      objetivoElegido = objetivos[0]?.id ?? null;
+      if (objetivos.length === 0) {
+        textoSinObjetivos = casillas.length > 0
+          ? t('uso_toca_casilla', {}, 'Toca en el mapa la casilla donde quieres aparecer: están marcadas.')
+          : t('uso_sin_casillas', {}, 'No hay ninguna casilla libre a la vista a 6 o menos.');
+      }
+    }
     else if (analisisElegido.forma_objetivo === 'ninguno') {
       objetivos = [];
       sinObjetivo = {
@@ -191,6 +209,9 @@ export function accionDeUso(tipo, actorId, analisis, objetivoId) {
         accion.parametros = {};
       }
       accion.parametros.puerta = objetivoId;
+    } else if (analisis.forma_objetivo === 'casilla') {
+      if (!objetivoId) return null;
+      accion.parametros = { ...accion.parametros, casilla: objetivoId };
     } else if (analisis.forma_objetivo === 'figura' && objetivoId) {
       accion.objetivos = [objetivoId];
     }

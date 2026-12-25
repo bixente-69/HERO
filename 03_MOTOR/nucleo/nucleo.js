@@ -15,6 +15,8 @@ import { seguirRutaTrasRescate } from '../acciones/mover.js';
 import { calcularHallazgos } from './hallazgos.js';
 import { tratarDanoRecibido, resolverRescate } from './muerte.js';
 import { comprobarFin } from './fin.js';
+import { entrarEnCasilla } from './trampas.js';
+import { aplicarDanoVinculo } from './vinculo.js';
 import { MOTIVO_DOMINADO, accionBloqueadaPorDominio, caducar, gastarGuardados, refsGuardadosDeAtravesar } from './estados.js';
 import { alEmitirEvento } from './rotura_estados.js';
 import { esAliadoDeMision, ACCIONES_DEL_ALIADO_DE_MISION } from './turno.js';
@@ -146,6 +148,8 @@ export function aplicar(estado, accion) {
     ganchos,
   };
   ctx.evaluarMomentos = () => evaluarMomentos(ctx);
+  // Los efectos la piden por aquí: si efectos.js importara trampas.js, los módulos se cargarían en círculo.
+  ctx.entrarEnCasilla = (figura, casilla, opciones) => entrarEnCasilla(ctx, figura, casilla, opciones);
 
   // 5. Ejecutar manejador. El núcleo hace él mismo las dos comprobaciones comunes de CONTRATOS §2.7 y «partida terminada»,
   //    salvo que el manejador declare `exento = {pendiente: true, fin: true}` (consultar, corregir, deshacer, aportar_tirada, elegir).
@@ -193,8 +197,9 @@ export function aplicar(estado, accion) {
           },
         });
         seguirTrasDerrumbe(ctx, pendiente);
+        aplicarDanoVinculo(ctx);
         comprobarFin(ctx);
-        evaluarMomentos(ctx); // un suceso que esperaba a este rescate (la oferta del oro de Ollar) sale ya, no en la acción siguiente
+        evaluarMomentos(ctx); aplicarDanoVinculo(ctx); // un suceso que esperaba a este rescate (la oferta del oro de Ollar) sale ya, no en la acción siguiente
         comprobarFin(ctx);
         if (
           misionAntes === 'en_curso'
@@ -228,6 +233,7 @@ export function aplicar(estado, accion) {
     const pendienteAntes = estadoTrabajo.pendiente;
     manejador.aplicar(ctx, accion);
     if (estadoTrabajo.pendiente !== pendienteAntes) seguirTrasDerrumbe(ctx, pendienteAntes);
+    aplicarDanoVinculo(ctx);
     if (
       movimientoAntes !== 'terminado'
       && estadoTrabajo.turno?.movimiento?.estado === 'terminado'
@@ -242,6 +248,7 @@ export function aplicar(estado, accion) {
     }
     comprobarFin(ctx);
     evaluarMomentos(ctx);
+    aplicarDanoVinculo(ctx); // el daño de un suceso también se reparte ya
     // 16/12/2026: lo que un héroe acaba de conseguir y su clase no puede usar pasa al héroe más cercano que sí pueda.
     repartirInutilizables(ctx, equipoAntes, accion);
     // 23/12/2026 (R14): lo que recibe se pone solo si su hueco está libre.

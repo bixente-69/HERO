@@ -1075,6 +1075,7 @@ export function dibujarZonaMapa(doc, {
       });
     } else if (casillasParametroSet.has(c.pos)) {
       celda.setAttribute('data-elegible', 'true');
+      if (modoSeleccion?.plantilla?.objetivo === c.pos) celda.setAttribute('data-elegida', 'true');
       celda.addEventListener('click', () => {
         if (typeof onCeldaClick === 'function') {
           onCeldaClick(c.pos, 'parametro');

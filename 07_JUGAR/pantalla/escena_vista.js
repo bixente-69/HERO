@@ -99,6 +99,11 @@ export function textoDelPaso(paso = {}, frases = {}) {
   if (paso.tipo === 'interaccion' && paso.momento === 'dar') {
     return f(frases, 'resultado_dar_objeto', '{atacante} le da su {objeto} a {defensor}.', { atacante: a, defensor: d, objeto: nombreObjetoEscena(paso) });
   }
+  if (paso.tipo === 'interaccion' && paso.momento === 'usar') {
+    return paso.defensor
+      ? f(frases, 'resultado_usar_objeto', '{atacante} usa {objeto} con {defensor}.', { atacante: a, defensor: d, objeto: nombreObjetoEscena(paso) })
+      : f(frases, 'resultado_usar_objeto_solo', '{atacante} usa {objeto}.', { atacante: a, objeto: nombreObjetoEscena(paso) });
+  }
   if (paso.tipo === 'interaccion') {
     const pieza = seguro(paso.pieza, 'la pieza');
     return paso.momento === 'sacar'
@@ -142,6 +147,10 @@ export function textoDelPaso(paso = {}, frases = {}) {
       efectoTexto = (k > 0 || dano === 0)
         ? f(frases, 'resultado_resistencia_esquiva', '¡Lo esquiva! No recibe daño.', { defensor: d })
         : f(frases, 'resultado_resistencia_no_esquiva', 'No lo esquiva: recibe {dano} de daño.', { defensor: d, dano });
+    } else if (paso.resultado === 'no_cambia') {
+      efectoTexto = k > 0
+        ? f(frases, 'resultado_resistencia_no_cambia', 'Se libra: cada uno sigue en su sitio.', { defensor: d })
+        : f(frases, 'resultado_resistencia_cambia', 'No se libra: cambiáis de sitio.', { defensor: d });
     } else if (paso.resultado === 'rompe_efecto') {
       efectoTexto = k > 0
         ? f(frases, 'resultado_resistencia_rompe', '¡Rompe el hechizo!', { defensor: d })
@@ -192,6 +201,9 @@ export function textoDelPaso(paso = {}, frases = {}) {
     }
     return partes.length > 0 ? partes.join(' ') : f(frases, 'resultado_generico', 'Continúa la jugada');
   }
+  if (paso.tipo === 'efecto' && paso.causa) return paso.signo === 'curacion'
+    ? f(frases, 'resultado_guarda', '{causa}: {defensor} no cae y se queda con {n} PC', { causa: paso.causa, defensor: d, n: numero(paso.cantidad) })
+    : f(frases, 'resultado_vinculo', '{causa}: {defensor} recibe {n} PC del golpe de su compañero', { causa: paso.causa, defensor: d, n: numero(paso.cantidad) });
   if (paso.tipo === 'efecto') return paso.signo === 'curacion'
     ? f(frases, 'resultado_curacion', '{defensor} recupera {n} PC', { defensor: d, n: numero(paso.cantidad) })
     : f(frases, 'resultado_efecto_dano', '{defensor} pierde {n} PC', { defensor: d, n: numero(paso.cantidad) });
@@ -594,7 +606,7 @@ export function resolverEfectoHechizo(paso) {
   return escConfig.efecto;
 }
 
-export function crearCartaHechizo(doc, paso, escConfig) {
+export function crearCartaHechizo(doc, paso, escConfig, opciones = {}) {
   const cartaCont = el(doc, 'div', 'escena-carta-hechizo', {
     'data-escena': 'carta-hechizo',
   });
@@ -614,13 +626,17 @@ export function crearCartaHechizo(doc, paso, escConfig) {
     tit.textContent = nombreHechizo;
 
     const esc = el(doc, 'div', 'carta-hechizo-escuela');
-    esc.textContent = String(paso.escuela || escConfig.clave || 'Magia').replace(/_/g, ' ');
+    esc.textContent = String(paso.escuela || (paso.desde === 'pergamino' ? 'Un solo uso' : escConfig.clave) || 'Magia').replace(/_/g, ' ');
 
-    const textoDesc = String(paso.texto || paso.descripcion || '').slice(0, 120);
+    const textoDesc = String(paso.texto || paso.descripcion || '').slice(0, paso.desde === 'pergamino' ? 220 : 120);
     const txt = el(doc, 'div', 'carta-hechizo-texto');
     txt.textContent = textoDesc;
 
-    pergamino.append(tit, esc, txt);
+    pergamino.append(tit, esc);
+    let urlDibujo = null;
+    try { urlDibujo = paso.imagen ? opciones.urlMiniatura?.(paso.imagen) : null; } catch (_) {}
+    if (urlDibujo) pergamino.append(el(doc, 'img', 'carta-hechizo-dibujo', { src: urlDibujo, alt: '' }));
+    pergamino.append(txt);
 
     if (paso.coste != null) {
       const gema = el(doc, 'div', 'carta-hechizo-gema', {
@@ -659,7 +675,7 @@ export function crearPanelHechizo(doc, paso, opciones = {}) {
     'data-escena': 'hechizo-escuela',
     'data-escuela': escConfig.clave,
   });
-  pastillaEscuela.textContent = String(paso.escuela || escConfig.clave).replace(/_/g, ' ');
+  pastillaEscuela.textContent = String(paso.escuela || (paso.desde === 'pergamino' ? 'Pergamino' : escConfig.clave)).replace(/_/g, ' ');
   pastillas.append(pastillaEscuela);
 
   if (paso.area) {
@@ -671,7 +687,7 @@ export function crearPanelHechizo(doc, paso, opciones = {}) {
   }
   panel.append(pastillas);
 
-  panel.append(crearCartaHechizo(doc, paso, escConfig));
+  panel.append(crearCartaHechizo(doc, paso, escConfig, opciones));
 
   if (paso.area && Array.isArray(paso.objetivos) && paso.objetivos.length > 0) {
     const filaChips = el(doc, 'div', 'escena-objetivos-area', { 'data-escena': 'objetivos-area' });
@@ -1070,6 +1086,8 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     textoTitulo = f(frases, 'titulo_curacion', 'CURACIÓN');
   } else if (paso.tipo === 'interaccion' && paso.momento === 'dar') {
     textoTitulo = f(frases, 'titulo_entrega', 'ENTREGA');
+  } else if (paso.tipo === 'interaccion' && paso.momento === 'usar') {
+    textoTitulo = f(frases, 'titulo_usar_objeto', 'OBJETO');
   } else {
     textoTitulo = f(frases, paso.tipo, TITULOS[paso.tipo]);
   }
@@ -1102,7 +1120,7 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
       cartas.append(def.c);
       visores.push(def.visor);
     }
-    if (atacante && figuraDef && paso.tipo === 'interaccion' && paso.momento === 'dar') {
+    if (atacante && paso.tipo === 'interaccion' && ((figuraDef && paso.momento === 'dar') || paso.momento === 'usar')) {
       // 13/12/2026 · ENTREGA: entre las dos cartas no va «VS» sino el objeto, que cruza de una a otra
       const entrega = el(doc, 'span', 'escena-entrega', { 'data-escena': 'objeto-entregado' });
       let urlObj = null;
@@ -1113,9 +1131,11 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
       } catch (_) {}
       if (urlObj) entrega.append(el(doc, 'img', 'escena-entrega-img', { src: urlObj, alt: nombreObjetoEscena(paso) }));
       else entrega.append(el(doc, 'span', 'escena-entrega-icono', { 'aria-hidden': 'true' }));
-      const flecha = el(doc, 'span', 'escena-entrega-flecha', { 'aria-hidden': 'true' });
-      flecha.textContent = '➜';
-      entrega.append(flecha);
+      if (figuraDef) {
+        const flecha = el(doc, 'span', 'escena-entrega-flecha', { 'aria-hidden': 'true' });
+        flecha.textContent = '➜';
+        entrega.append(flecha);
+      }
       enMesa.push(entrega);
       def?.c?.setAttribute?.('data-recibe', 'true');
       raiz.setAttribute('data-momento', 'dar');
@@ -1263,7 +1283,9 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
   }
 
   const conDadoDeCura = paso.tipo === 'efecto' && paso.signo === 'curacion' && paso.dados?.length > 0;
-  const mesa = el(doc, 'div', conDadoDeCura ? 'escena-mesa mesa-cura' : 'escena-mesa', { 'data-escena': 'mesa' });
+  // R19: la Guarda y el Vínculo explican en la mesa qué ha pasado; como la cura con dado, la mesa va al lado de la carta.
+  const conTextoAlLado = conDadoDeCura || (paso.tipo === 'efecto' && Boolean(paso.causa));
+  const mesa = el(doc, 'div', conTextoAlLado ? 'escena-mesa mesa-cura' : 'escena-mesa', { 'data-escena': 'mesa' });
   for (const nodo of enMesa) mesa.append(nodo);
 
   // 1. Banner de arma

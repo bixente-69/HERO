@@ -8,6 +8,7 @@ import { resolverEntrada } from './efectos.js';
 import { objetivos as objetivosHabilidad } from '../acciones/activar_habilidad.js';
 import { lineaDeVision } from '../geometria/vision.js';
 import { bordePuerta } from '../geometria/geometria.js';
+import { casillasPasoBrumoso, pasoBrumosoDe } from './objetos_nuevos.js';
 
 const DIRECCIONES_LINEA = ['N', 'E', 'S', 'W'];
 const NOMBRES_DIRECCION = {
@@ -237,7 +238,7 @@ export function analisisHechizo(estado, actorId, hechizoId) {
   const resuelta = resolverEntrada(catalogo, hechizoId);
   const entrada = resuelta?.entrada ?? entradaCatalogo(estado, hechizoId);
   const nombre = nombreDeEntrada(hechizoId, entrada);
-  const texto = entrada?.texto ?? entrada?.efecto ?? '';
+  const texto = entrada?.texto ?? entrada?.efecto ?? entrada?.texto_carta ?? '';
   const escuela = entrada?.grupo ?? null;
   const costeBase = entrada ? Number(resuelta?.coste_pm ?? entrada.coste_pm ?? PM_POR_HECHIZO) || 0 : 0;
   const gasta_accion = true;
@@ -269,6 +270,12 @@ export function analisisHechizo(estado, actorId, hechizoId) {
     afecta = [];
     trayectos = {};
     bloqueados = [];
+  } else if (pasoBrumosoDe(estado, hechizoId)) {
+    // R19: Paso brumoso se apunta a una casilla del tablero.
+    forma_objetivo = 'casilla';
+    objetivos = casillasPasoBrumoso(estado, actor, pasoBrumosoDe(estado, hechizoId).alcance)
+      .map((c) => ({ id: c, nombre: `Casilla ${c}`, bando: 'casilla', util: true, aviso: null }));
+    hay_util = objetivos.length > 0;
   } else if (tipoObj === 'area' || tipoObj === 'lanzador') {
     forma_objetivo = 'ninguno';
     objetivos = [];
@@ -318,7 +325,7 @@ export function analisisHechizo(estado, actorId, hechizoId) {
       let util = true;
       let aviso = null;
 
-      if (efectoCurar) {
+      if (efectoCurar && !efectoDano) { // Robar vida hace daño y cura a quien lo lanza: el objetivo siempre sirve
         const recurso = efectoCurar.recurso === 'pm' ? 'pm' : 'pc';
         const maxVal = recurso === 'pm' ? (tf.pm_max ?? tf.pm ?? 0) : (tf.pc_max ?? tf.pc ?? 0);
         const actVal = recurso === 'pm' ? (tf.pm ?? 0) : (tf.pc ?? 0);
@@ -358,6 +365,7 @@ export function analisisHechizo(estado, actorId, hechizoId) {
     coste_pm,
     gasta_accion,
     desde,
+    ...(desde === 'pergamino' && entrada?.miniatura ? { miniatura: entrada.miniatura } : {}),
     pasiva,
     usable,
     motivo,

@@ -10,6 +10,9 @@ import { comprobarTurnoDeFigura, consumirAccion } from '../nucleo/turno.js';
 import { botinImpideActuar } from '../nucleo/botin.js';
 import { ajustarMano, conArmaEnMano, empunarArma, esEntradaDeArma, itemsEquipados, obligaAQuitar, puedeUsar, recalcularDados } from '../nucleo/equipo.js';
 import { casillasDelSegmento } from '../geometria/vision.js';
+import { estadoCon, sumaDeEstados } from '../nucleo/objetos_nuevos.js';
+import { quitarEstado } from '../nucleo/estados.js';
+import { resolverTonico } from '../nucleo/tonico.js';
 import {
   armaDeAtaque,
   contiguas,
@@ -208,8 +211,14 @@ export function aplicar(ctx, accion) {
     : dadosAtaquePorModalidad(ctx, conElArma, alcance.modalidad);
   // 16/12/2026: armas con más dados contra un tipo de enemigo (Filo del Espíritu 4 contra muertos vivientes, Lanza de dragón 4 contra
   // dragones, Cuchillo Élfico +1 contra orcos, goblins y abominaciones…).
-  const dadosAtaque = dadosAtaqueBase == null ? dadosAtaqueBase
+  const dadosDelArma = dadosAtaqueBase == null ? dadosAtaqueBase
     : dadosContraObjetivo(ctx.estado, conElArma.arma ?? accion.arma ?? null, objetivo, dadosAtaqueBase);
+  // R19: Aceite de filo (con un arma, de cerca o en diagonal) y Tinta delatora (el próximo héroe que ataque al marcado).
+  const marca = atacante.bando === 'heroe' && origen !== 'habilidad' ? estadoCon(ctx.estado, objetivo, 'marca_ataque') : null;
+  const dadosAparte = dadosDelArma > 0
+    ? dadosDeAceite(ctx.estado, atacante, arma, alcance.modalidad, origen) + (marca ? sumaDeEstados(ctx.estado, { estados: [marca] }, 'marca_ataque') : 0)
+    : 0;
+  const dadosAtaque = dadosDelArma == null ? dadosDelArma : dadosDelArma + dadosAparte;
   if (dadosAtaque == null || dadosAtaque <= 0) {
     ctx.rechazar('no_permitido_a_figura', 'sin cifra de ataque');
   }
@@ -217,6 +226,8 @@ export function aplicar(ctx, accion) {
   if (dadosDefensa == null) {
     ctx.rechazar('objetivo_invalido', 'sin cifra de defensa');
   }
+
+  if (marca) quitarEstado(ctx, objetivo, marca.ref); // se gasta aunque falle
 
   if (segundoLibre) {
     ctx.estado.turno.doble_ataque = { ...ctx.estado.turno.doble_ataque, gastado: true };
@@ -246,6 +257,7 @@ export function aplicar(ctx, accion) {
     origen,
     dadosAtaque,
     dadosDefensa,
+    dadosAparte,
     tiradas: accion.tiradas,
     continuar: accion.continuar,
   });
@@ -265,7 +277,13 @@ export function atacarComoErrante(ctx, monstruo, buscador) {
   return true;
 }
 
+function dadosDeAceite(estado, figura, arma, modalidad, origen = 'normal') {
+  if (arma == null || origen === 'habilidad' || (modalidad !== 'cuerpo_a_cuerpo' && modalidad !== 'diagonal')) return 0;
+  return sumaDeEstados(estado, figura, 'ataque_de_cerca');
+}
+
 export const resolutores = {
+  tonico_reflejos: resolverTonico,
   ataque(ctx, { pendiente, dados }) {
     return reanudarAtaque(ctx, pendiente, dados);
   },
@@ -386,6 +404,7 @@ function analisisConArma(estado, atacante, arma, origen = 'normal') {
   for (const modalidad of modalidades) {
     const resuelta = modalidad === 'arrojada' ? 'distancia' : modalidad;
     try { dados[modalidad] = dadosAtaquePorModalidad(ctx, conArma, resuelta); } catch (_) {}
+    if (dados[modalidad] > 0) dados[modalidad] += dadosDeAceite(estado, atacante, arma, resuelta, origen);
   }
   const segundo = origen === 'normal' ? armaDelSegundoAtaque(estado, atacante) : null;
   const objetivosLista = (estado.figuras ?? []).filter((f) => f && f.id !== atacante.id && f.vivo !== false && f.pos && sonEnemigos(atacante, f)).map((objetivo) => {

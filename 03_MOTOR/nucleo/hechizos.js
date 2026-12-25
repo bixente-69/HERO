@@ -6,6 +6,7 @@ import { parseCasilla } from './coordenadas.js';
 import { salaDe } from '../geometria/geometria.js';
 import { estaInactiva } from './estados.js';
 import { MOTIVO_BOTIN, botinImpideActuar } from './botin.js';
+import { limiteDeObjetivo } from './objetos_nuevos.js';
 
 export const PM_POR_HECHIZO = 1;
 
@@ -151,6 +152,7 @@ export function lineaDeVisionHechizo(estado, desde, hacia) {
 export function excluidoPorHechizo(estado, restricciones, figura, lanzadorId = null) {
   if (!figura) return false;
   if (Array.isArray(figura.inmunidad?.salvo_armas) && figura.id !== lanzadorId) return true;
+  if (limiteDeObjetivo(restricciones?.objetivos, restricciones?.id, figura)) return true; // R19: jefes, tamaño, sin repetir
   const noAfectaA = Array.isArray(restricciones?.no_afecta_a)
     ? restricciones.no_afecta_a
     : (restricciones?.no_afecta_a ? [restricciones.no_afecta_a] : []);
@@ -389,6 +391,7 @@ export function puedeLanzar(estado, figura, id, opciones = {}) {
   }
 
   const config = resuelta?.objetivos ?? entrada.objetivos ?? {};
+  if (config.fuera_de_foso === true && figura.en_foso === true) return { ok: false, motivo: 'objetivo_invalido' }; // R19: Intercambio
   const esProyectil = (resuelta?.efectos ?? []).some((e) => e.tipo === 'proyectil');
   const requiereObjetivos = config.tipo !== 'area' && entrada.objetivo !== 'area' && !esProyectil;
 

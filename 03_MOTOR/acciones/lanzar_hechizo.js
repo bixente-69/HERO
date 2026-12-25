@@ -10,6 +10,7 @@ import { resolverDespertar } from '../nucleo/rotura_estados.js';
 import { parseCasilla } from '../nucleo/coordenadas.js';
 import { salaDe } from '../geometria/geometria.js';
 import { estaInactiva } from '../nucleo/estados.js';
+import { casillasPasoBrumoso, pasoBrumosoDe } from '../nucleo/objetos_nuevos.js';
 import {
   PM_POR_HECHIZO,
   excluidoPorHechizo,
@@ -105,7 +106,8 @@ export function aplicar(ctx, accion) {
     ? []
     : (accion.objetivos != null
       ? (Array.isArray(accion.objetivos) ? accion.objetivos : [accion.objetivos])
-      : []);
+      // Un hechizo que solo va sobre quien lo lanza no pregunta el objetivo: es él mismo.
+      : (config.tipo === 'lanzador' ? [lanzador.id] : []));
 
   if (requiereObjetivos && objetivosEntrada.length === 0) {
     ctx.rechazar('objetivo_invalido');
@@ -210,14 +212,7 @@ export function aplicar(ctx, accion) {
     });
   }
 
-  aplicarEfectos(ctx, {
-    origenId: accion.hechizo,
-    lanzador: lanzador.id,
-    objetivos: listaIds,
-    parametros: accion.parametros ?? {},
-    contexto: { origen: 'hechizo' },
-  });
-
+  // El pergamino se gasta antes de hacer efecto: si al leerlo cae (Paso brumoso sobre una trampa oculta), ya no lo lleva encima.
   if (desde === 'pergamino') {
     if (Array.isArray(lanzador.equipo)) {
       const idx = lanzador.equipo.findIndex((item) => (
@@ -232,7 +227,17 @@ export function aplicar(ctx, accion) {
         }
       }
     }
-  } else {
+  }
+
+  aplicarEfectos(ctx, {
+    origenId: accion.hechizo,
+    lanzador: lanzador.id,
+    objetivos: listaIds,
+    parametros: accion.parametros ?? {},
+    contexto: { origen: 'hechizo' },
+  });
+
+  if (desde !== 'pergamino') {
     const usosPor = entrada.usos_por ?? 'mision';
     if (usosPor === 'mision') {
       const idx = (lanzador.hechizos ?? []).findIndex((h) => (
@@ -298,6 +303,13 @@ export function objetivos(estado, accion) {
   const figura = figuraPorId(estado, accion?.actor);
   if (!figura || !accion?.hechizo) return [];
   return objetivosValidos(estado, figura, accion.hechizo);
+}
+
+/** Paso brumoso: para saber si se puede leer ahora hace falta una casilla de destino. */
+export function parametrosDeEnsayo(estado, accion) {
+  const efecto = pasoBrumosoDe(estado, accion?.hechizo);
+  if (!efecto) return undefined;
+  return { casilla: casillasPasoBrumoso(estado, figuraPorId(estado, accion.actor), efecto.alcance)[0] };
 }
 
 export const resolutores = { despertar: resolverDespertar };

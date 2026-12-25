@@ -4,6 +4,8 @@ import { tirarOPedir } from './turno.js';
 import { puedePasar } from '../geometria/geometria.js';
 import { casillasDelSegmento, lineaDeVision } from '../geometria/vision.js';
 import { tratarDanoRecibido } from './muerte.js';
+import { repartirVinculo } from './vinculo.js';
+import { ofrecerTonico } from './tonico.js';
 import { danoAnulado } from './inmunidad.js';
 import { defensaConBotin } from './botin.js';
 import { conLastreYAjuste, dadosAlLanzar, dadosExtraDeCerca, devolverEquipo, puedeUsar, valorAtaqueEntrada } from './equipo.js';
@@ -365,6 +367,7 @@ function contextoPendiente(contexto) {
     golpes: contexto.golpes ?? 0,
   };
   if (contexto.dadosGastados > 0) copia.dadosGastados = contexto.dadosGastados;
+  if (contexto.dadosAparte > 0) copia.dadosAparte = contexto.dadosAparte;
   if (contexto.continuar !== undefined) copia.continuar = clonar(contexto.continuar);
   if (Array.isArray(contexto.pendientes) && contexto.pendientes.length > 0) copia.pendientes = clonar(contexto.pendientes);
   return copia;
@@ -412,6 +415,15 @@ function resolverDefensa(ctx, contexto, dados) {
 
   const caraEscudo = esHeroeOAliado(objetivo) ? 'escudo_blanco' : 'escudo_negro';
   const escudos = contar(dados, caraEscudo);
+  if (ofrecerTonico(ctx, objetivo, contextoPendiente(contexto), { escudos, dados: dados?.length ?? 0 })) return { suspendido: true };
+  return cerrarDefensa(ctx, contexto, escudos);
+}
+
+/** Defensa ya decidida (con el escudo del Tónico de reflejos si se usó): resultado, daño y lo que siga. */
+export function cerrarDefensa(ctx, contexto, escudos) {
+  const atacante = figuraPorId(ctx.estado, contexto.atacante);
+  const objetivo = figuraPorId(ctx.estado, contexto.objetivo);
+  if (!atacante || !objetivo) ctx.rechazar('no_encontrado');
   const dano = Math.max(0, contexto.golpes - escudos);
   ctx.emitir({
     tipo: 'ataque_resuelto',
@@ -469,6 +481,7 @@ export function iniciarAtaque(ctx, atacante, objetivo, opciones = {}) {
     dadosDefensa: opciones.dadosDefensa,
     golpes: 0,
   };
+  if (opciones.dadosAparte > 0) contexto.dadosAparte = opciones.dadosAparte;
   if (opciones.continuar !== undefined) contexto.continuar = clonar(opciones.continuar);
   if (Array.isArray(opciones.pendientes) && opciones.pendientes.length > 0) contexto.pendientes = clonar(opciones.pendientes);
 
@@ -518,7 +531,7 @@ export function aplicarDanoDeAtaque(ctx, objetivo, atacante, dano, arma) {
     return 0;
   }
   const pcAntes = typeof objetivo.pc === 'number' ? objetivo.pc : 0;
-  const cantidad = Math.min(Math.max(0, dano), pcAntes);
+  const cantidad = Math.min(repartirVinculo(ctx, objetivo, Math.max(0, dano)), pcAntes);
   if (cantidad > 0) {
     objetivo.pc = pcAntes - cantidad;
     const evento = {
@@ -567,7 +580,8 @@ export function finalizarAtaque(ctx, contexto) {
     if (atacante?.vivo !== false && perfilArma(entrada).rapido && ctx.estado.turno.doble_ataque?.libre !== true) {
       // El Cinturón del Poder solo suma al primer golpe (R14): el rápido se tira sin ese dado, pero nunca por debajo de 1.
       // Tampoco lleva los dados de una poción o hechizo que valía para un solo ataque.
-      const extra = dadosExtraDeCerca(ctx.estado.datos?.catalogo ?? {}, atacante) + (contexto.dadosGastados ?? 0);
+      const extra = dadosExtraDeCerca(ctx.estado.datos?.catalogo ?? {}, atacante) + (contexto.dadosGastados ?? 0)
+        + (contexto.dadosAparte ?? 0); // Aceite de filo y Tinta delatora: el segundo golpe vuelve a contar el suyo al declararse
       const dados = Math.max(Math.min(1, contexto.dadosAtaque), contexto.dadosAtaque - extra);
       ctx.estado.turno.ataque_adicional = { actor: atacante.id, origen: 'ataque_rapido', objetivos_permitidos: 'cualquiera', arma: contexto.arma, dados };
       const deEstados = dadosDeEstados(ctx.estado, atacante); // ya van en `dados`: al atacar solo se suma lo que se añada después
