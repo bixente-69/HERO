@@ -1873,3 +1873,16 @@
   font-size: 11px;
   color: var(--j-texto-suave, #6b7280);
 }
+
+/* «Equipar» (25/12/2026): la hoja de equipo encima del tablero */
+.equipar-partida { width: min(1120px, 96vw); max-width: none; max-height: 94dvh; margin: auto; padding: 0; border: 0; border-radius: 14px; background: #e4d2a8; color: #241b15; overflow: auto; overscroll-behavior: contain; }
+.equipar-partida::backdrop { background: #0a0709b3; }
+.equipar-partida > header { position: sticky; top: 0; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 8px 12px; background: #38242a; color: #fff3da; }
+.equipar-partida > header h3 { margin: 0; color: inherit; font: 700 1.25rem/1.2 Georgia, serif; }
+.equipar-partida > header p { margin: 0; }
+.equipar-partida > header button { min-height: 44px; padding: 5px 13px; border: 2px solid #d2b983; border-radius: 9px; background: #fffaf0; color: #241b15; font: inherit; font-weight: 600; cursor: pointer; }
+.equipar-partida > header button::before { content: '← '; }
+.equipar-partida > header button:focus-visible { outline: 3px solid #ffd777; outline-offset: 2px; }
+.equipar-partida > div { padding: 10px; }
+.equipar-partida .eh { margin: 0; }
+@media (max-width: 600px) { .equipar-partida { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; } .equipar-partida > div { padding: 6px; } }

@@ -80,7 +80,7 @@ export function resolverNombreActor(id, controlador) {
  * Helper para construir el texto descriptivo de una acción y sus variantes con parámetros.
  */
 export function construirTextoAccion(item, controlador) {
-  let texto = etiquetaAccion(item.tipo);
+  let texto = item.tipo === 'equipar' && item.equipado === false ? t('quitarse', {}, 'Quitarse') : etiquetaAccion(item.tipo);
   if (item.tipo === 'mirar' && item.direccion) {
     texto += ` (${item.direccion})`;
   } else if (item.tipo === 'abrir_puerta' && item.puerta) {

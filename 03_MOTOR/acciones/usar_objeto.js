@@ -3,7 +3,7 @@ import {
   obtenerFiguraActor,
 } from '../nucleo/comprobaciones.js';
 import { comprobarTurnoDeFigura, consumirAccion } from '../nucleo/turno.js';
-import { aplicarEfectos, resolverEntrada } from '../nucleo/efectos.js';
+import { aplicarEfectos, esCartaPocion, resolverEntrada } from '../nucleo/efectos.js';
 
 export const tipo = 'usar_objeto';
 export const tanda = 'A3d';
@@ -89,7 +89,7 @@ export function plantillas(estado, actor) {
   const plantillasLista = [];
   for (const it of figura.equipo) {
     const ref = typeof it === 'string' ? it : (it?.ref ?? it?.id);
-    if (ref) {
+    if (ref && !esCartaPocion(estado.datos?.catalogo, ref)) { // la poción del mazo se bebe gratis, no se «usa»
       plantillasLista.push({ tipo, actor, objeto: ref });
     }
   }

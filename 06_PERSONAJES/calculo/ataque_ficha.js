@@ -2,7 +2,7 @@
 // R13 (23/12/2026): la ficha enseña las dos cifras, a distancia y de cerca. R14 (23/12/2026): cada una sale del arma puesta en su
 // hueco, con las partes que la forman, y son los dados que se tiran en la partida (03_MOTOR/nucleo/equipo.js, `dadosDeEquipo`).
 
-import { esDeUsoPermanente, esHuecoDeArma, huecoDe, piezasPuestas } from '../../05_NUCLEO/src/huecos.js';
+import { dadosDeCercaQueDa, esDeUsoPermanente, esHuecoDeArma, huecoDe, piezasPuestas } from '../../05_NUCLEO/src/huecos.js';
 import { esEntero } from '../logica/util.js';
 import { buscarEntrada } from './catalogo.js';
 
@@ -86,6 +86,12 @@ export function ataquesDeFicha(personaje, catalogo) {
         if (esHuecoDeArma(h) || !esEntero(entrada.penalizacion_ataque_dados)) continue;
         const resta = Math.min(total - 1, Math.abs(entrada.penalizacion_ataque_dados));
         if (resta > 0) { partes.push({ texto: entrada.nombre ?? ref, valor: -resta }); total -= resta; }
+      }
+    }
+    if (arma && hueco === 'cerca') {
+      for (const { ref, entrada } of objetos) {
+        const valor = dadosDeCercaQueDa(entrada);
+        if (valor > 0) { partes.push({ texto: entrada.nombre ?? ref, valor }); total += valor; }
       }
     }
     if (esEntero(ajuste) && ajuste !== 0) {

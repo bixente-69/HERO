@@ -439,7 +439,7 @@ export function dibujarHojaEquipo(doc, datos = {}, manejadores = {}) {
         g.activo = true;
         g.vuelo = nodo('div', 'eh eh-vuelo');
         g.vuelo.append(imagen(ref));
-        doc.body.append(g.vuelo);
+        (raiz.closest?.('dialog') ?? doc.body).append(g.vuelo); // un diálogo abierto tapa todo lo que no esté dentro
         boton_.classList.add('eh-origen');
         raiz.classList.add('eh-arrastrando');
         for (const h of huecosDom) h.classList.toggle('eh-valido', cabe(ref, h.getAttribute('data-hueco')));
@@ -448,7 +448,7 @@ export function dibujarHojaEquipo(doc, datos = {}, manejadores = {}) {
         const paso = () => {
           if (!g.activo || arrastre.actual !== g) return;
           const v = g.y < 70 ? -9 : g.y > ventana.innerHeight - 70 ? 9 : 0;
-          if (v && !g.sobre?.getAttribute('data-hueco')) { ventana.scrollBy(0, v); colocar(); }
+          if (v && !g.sobre?.getAttribute('data-hueco')) { (raiz.closest?.('dialog') ?? ventana).scrollBy(0, v); colocar(); }
           ventana.requestAnimationFrame(paso);
         };
         ventana.requestAnimationFrame(paso);

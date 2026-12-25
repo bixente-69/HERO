@@ -7,6 +7,7 @@ import { tirarDadoCombate, tirarDadoMovimiento } from './rng.js';
 import { tratarDanoRecibido } from './muerte.js';
 import { anotarOroHallado, anotarObjetoHallado } from './hallazgos.js';
 import { devolverEquipo, requisarEquipo } from './equipo.js';
+import { claseNoPuedeUsar } from './reparto.js';
 import { danoAnulado } from './inmunidad.js';
 import { entradaCatalogo } from './estado.js';
 import { perfilTrampa } from './trampas.js';
@@ -87,8 +88,24 @@ function hanPasadoTodos(estado, momento) {
   return vivos.length > 0 && vivos.every((f) => pasaron.includes(f.id));
 }
 
+// 25/12/2026 (M14): «inicio» con «si_falta_objeto» = al empezar, solo si ningún héroe del grupo trae ese objeto. Lo recibe el primero
+// del orden de turno que pueda usarlo; si nadie puede, el primero.
+function nadieTiene(estado, ref) {
+  const refDe = (item) => (typeof item === 'string' ? item : (item?.ref ?? item?.id));
+  return !(estado.figuras ?? []).some((f) => f?.bando === 'heroe' && f.vivo !== false
+    && (f.arma === ref || [...(f.equipo ?? []), ...(f.requisado?.equipo ?? [])].some((item) => refDe(item) === ref)));
+}
+
+function heroeQueRecibe(estado, ref) {
+  const orden = estado.turno?.orden ?? [];
+  const heroes = (estado.figuras ?? []).filter((f) => f?.bando === 'heroe' && f.vivo !== false)
+    .sort((a, b) => orden.indexOf(a.id) - orden.indexOf(b.id));
+  return (heroes.find((f) => !claseNoPuedeUsar(estado, f, ref)) ?? heroes[0])?.id;
+}
+
 // El héroe que ha provocado el momento (no siempre es quien firma la acción).
 function disparadorDe(ctx, momento) {
+  if (momento.cuando?.tipo === 'inicio' && momento.cuando.si_falta_objeto) return heroeQueRecibe(ctx.estado, momento.cuando.si_falta_objeto);
   if (momento.cuando?.tipo === 'ofrecer_botin') return heroeParaOfrecer(ctx.estado, momento, heroesDentro(ctx.estado, momento));
   if (momento.cuando?.tipo === 'llegar') {
     const nuevos = recienLlegados(ctx.estado, momento);
@@ -134,7 +151,8 @@ function seCumple(ctx, momento, eventos) {
   if (cuando.salvo_tras && hechos.includes(cuando.salvo_tras)) return false;
   const heroes = (ctx.estado.figuras ?? []).filter((f) => f?.bando === 'heroe' && f.vivo !== false && f.pos);
   switch (cuando.tipo) {
-    case 'inicio': return eventos.some((e) => e.tipo === 'mision_iniciada');
+    case 'inicio': return eventos.some((e) => e.tipo === 'mision_iniciada')
+      && (!cuando.si_falta_objeto || nadieTiene(ctx.estado, cuando.si_falta_objeto));
     case 'descubrir': return (cuando.casillas ?? []).some((c) => estaRevelada(ctx.estado, c));
     case 'llegar':
       if (cuando.todos === true) return hanPasadoTodos(ctx.estado, momento);

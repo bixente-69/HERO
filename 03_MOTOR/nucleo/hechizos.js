@@ -107,16 +107,11 @@ export function esPergamino(catalogo, id) {
 export function hechizoDeFigura(figura, id, catalogo) {
   if (!figura || !id) return null;
 
-  for (const item of figura.hechizos ?? []) {
-    const ref = typeof item === 'string' ? item : item?.ref ?? item?.id;
-    if (ref === id) {
-      return {
-        ref,
-        usado: Boolean(item?.usado),
-        desde: 'carta',
-        registro: item,
-      };
-    }
+  // 25/12/2026 (M14): si tiene la misma carta repetida (los dos Miedo del brujo), cuenta la primera que quede sin usar.
+  const cartas = (figura.hechizos ?? []).filter((item) => (typeof item === 'string' ? item : item?.ref ?? item?.id) === id);
+  if (cartas.length > 0) {
+    const registro = cartas.find((item) => !item?.usado) ?? cartas[0];
+    return { ref: id, usado: Boolean(registro?.usado), desde: 'carta', registro };
   }
 
   for (let i = 0; i < (figura.equipo ?? []).length; i++) {
@@ -147,9 +142,12 @@ export function lineaDeVisionHechizo(estado, desde, hacia) {
  * Revisa ref, faccion, tipo de la figura y id, faccion, tipo, nombre de su ficha del catálogo,
  * normalizados sin tildes y en minúsculas.
  * Si contiene cualquiera de las cadenas de `no_afecta_a` (también normalizadas), devuelve true.
+ * También está excluida la figura a la que solo hieren ciertas armas (`inmunidad.salvo_armas`: el Señor de los Brujos):
+ * ningún hechizo le afecta, tampoco los que no hacen daño (Dormir, Tempestad). Los que se lanza a sí misma sí valen.
  */
-export function excluidoPorHechizo(estado, restricciones, figura) {
+export function excluidoPorHechizo(estado, restricciones, figura, lanzadorId = null) {
   if (!figura) return false;
+  if (Array.isArray(figura.inmunidad?.salvo_armas) && figura.id !== lanzadorId) return true;
   const noAfectaA = Array.isArray(restricciones?.no_afecta_a)
     ? restricciones.no_afecta_a
     : (restricciones?.no_afecta_a ? [restricciones.no_afecta_a] : []);
@@ -194,7 +192,7 @@ export function candidatosHechizo(estado, figura, id) {
   const candidatos = [];
   for (const otra of estado.figuras ?? []) {
     if (!otra || otra.vivo === false || !otra.pos || otra.oculto === true) continue;
-    if (excluidoPorHechizo(estado, restricciones, otra)) continue;
+    if (excluidoPorHechizo(estado, restricciones, otra, figura.id)) continue;
 
     if (otra.id === figura.id) {
       if (!incluyeLanzador && tipoObj !== 'lanzador') continue;

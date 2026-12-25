@@ -936,6 +936,14 @@ export function crearControlador(deps = {}) {
         if (almacen) await almacen.guardar('partidas', partidaActual.id, structuredClone(partidaActual));
       }
     } catch (_) { /* si falla, la partida sigue como estaba */ }
+    // 25/12/2026: la Coraza puesta o quitada en plena misión no cambiaba los dados de movimiento. Se corrige y se «rebasa» como arriba.
+    try {
+      if ((motor.ponerMovimientoAlDia?.(partidaActual.estado) ?? []).length > 0) {
+        partidaActual.estado_inicial = structuredClone(partidaActual.estado);
+        partidaActual.base = partidaActual.registro?.length ?? 0;
+        if (almacen) await almacen.guardar('partidas', partidaActual.id, structuredClone(partidaActual));
+      }
+    } catch (_) { /* si falla, la partida sigue como estaba */ }
     // A8t: una partida guardada con un motor anterior puede no repetirse con las reglas de ahora («la acción 69 del registro fue rechazada al
     // repetirla» al deshacer): se comprueba una vez y, si no se repite, se «rebasa» (deshacer sigue desde aquí; lo anterior queda de historial)
     try {
@@ -1990,7 +1998,9 @@ export function crearControlador(deps = {}) {
       if (c) partesD.push({ texto: nombre(ref), valor: c });
     }
     cerrar('defensa', bD, partesD, dados.defensa);
-    cerrar('movimiento', cifra(base.movimiento_dados ?? base.movimiento), [], dados.movimiento);
+    const bM = cifra(base.movimiento_dados ?? base.movimiento);
+    const frena = equipados.find((ref) => cifra(entrada(ref)?.dados_movimiento_max) != null && entrada(ref).dados_movimiento_max < bM);
+    cerrar('movimiento', bM, frena ? [{ texto: nombre(frena), valor: entrada(frena).dados_movimiento_max - bM }] : [], dados.movimiento);
     return resultado;
   }
 
@@ -2002,6 +2012,16 @@ export function crearControlador(deps = {}) {
     if (!puerta?.sello || !pos) return null;
     const { a, b } = bordePuerta(puerta);
     return pos === a || pos === b ? { motivo: puerta.sello.motivo ?? null } : null;
+  }
+
+  /** El héroe tal como está ahora en la partida, con la forma de su ficha, para la hoja de equipo (25/12/2026). null si no es un héroe. */
+  function personajeEnPartida(figuraId) {
+    const f = partidaActual?.estado ? motor.figuraPorId(partidaActual.estado, figuraId) : null;
+    if (f?.bando !== 'heroe' || f.requisado) return null;
+    const ficha = structuredClone(personajesActuales.find((p) => p.id === f.personaje) ?? {});
+    const equipo = (f.equipo ?? []).map((it) => (typeof it === 'string' ? { ref: it } : { ...it, ref: it.ref ?? it.id }));
+    const hechizos = (f.hechizos ?? []).map((h) => (typeof h === 'string' ? { ref: h } : { ...h, ref: h.ref ?? h.id }));
+    return { ...ficha, id: ficha.id ?? f.id, nombre: f.nombre ?? ficha.nombre ?? nombre(f.ref), heroe_base: ficha.heroe_base ?? f.ref, equipo, hechizos };
   }
 
   function hoja(figuraId) {
@@ -2497,6 +2517,7 @@ export function crearControlador(deps = {}) {
     heroes,
     hoja,
     selloDePuertaAlLado,
+    personajeEnPartida,
     nombre,
     miniatura,
     entrada,

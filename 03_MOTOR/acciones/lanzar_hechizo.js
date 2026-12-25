@@ -120,7 +120,7 @@ export function aplicar(ctx, accion) {
     }
 
     const restricciones = catalogo.efectos_motor?.[accion.hechizo] ?? entrada;
-    if (excluidoPorHechizo(ctx.estado, restricciones, obj)) {
+    if (excluidoPorHechizo(ctx.estado, restricciones, obj, lanzador.id)) {
       ctx.rechazar('objetivo_no_afectado');
     }
     const facciones = Array.isArray(restricciones?.faccion) ? restricciones.faccion : (restricciones?.faccion ? [restricciones.faccion] : []);
@@ -236,7 +236,7 @@ export function aplicar(ctx, accion) {
     const usosPor = entrada.usos_por ?? 'mision';
     if (usosPor === 'mision') {
       const idx = (lanzador.hechizos ?? []).findIndex((h) => (
-        (typeof h === 'string' ? h : h?.ref ?? h?.id) === accion.hechizo
+        (typeof h === 'string' ? h : h?.ref ?? h?.id) === accion.hechizo && !h?.usado
       ));
       if (idx >= 0) {
         const item = lanzador.hechizos[idx];

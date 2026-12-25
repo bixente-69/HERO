@@ -1894,7 +1894,7 @@
    },
    {
     "kind": "senor_de_los_brujos",
-    "at": "X5"
+    "at": "X4"
    }
   ],
   "markers": [
@@ -1975,6 +1975,26 @@
   ],
   "momentos": [
    {
+    "id": "m14_espada_recuperada",
+    "cuando": {
+     "tipo": "inicio",
+     "si_falta_objeto": "filo_espiritu"
+    },
+    "repite": false,
+    "titulo": "El Filo del Espíritu",
+    "texto": "Entrasteis sin la espada, pero ella os aguarda: clavada entre las losas de la escalera brilla el Filo del Espíritu. Sin él, nadie puede vencer al Señor de los Brujos.",
+    "mesa": "Solo sale si nadie del grupo trae la espada. La guarda el primer héroe que pueda empuñarla (el Mago no puede); equipadla antes de llegar al trono.",
+    "imagen": "escena.original.filo",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "objetos": [
+       "filo_espiritu"
+      ]
+     }
+    ]
+   },
+   {
     "id": "m14_tumba_vacia",
     "cuando": {
      "tipo": "descubrir",
@@ -2015,13 +2035,13 @@
     },
     "repite": false,
     "titulo": "El salón del trono",
-    "texto": "Llamas verdes bañan la inmensa cámara de arcos negros. Rodeado de momias, el Señor de los Brujos se yergue junto a su trono, mientras el Filo del Espíritu destella en vuestras manos.",
+    "texto": "Llamas verdes bañan la inmensa cámara de arcos negros. Rodeado de momias, el Señor de los Brujos se yergue junto a su trono. Solo el Filo del Espíritu puede poner fin a su reinado.",
     "mesa": "Solo el Filo del Espíritu puede dañarlo (Mov 10, Atq 5, Def 6, Cuerpo 4, Mente 6). Conoce Invocar Muertos Vivientes, Bola en Llamas, Dominación, Tempestad y dos usos de Miedo.",
     "imagen": "escena.original.trono",
     "efectos": [
      {
       "tipo": "inmunidad",
-      "figura": "X5",
+      "figura": "X4",
       "salvo_armas": [
        "filo_espiritu"
       ]
@@ -2059,7 +2079,7 @@
   "jefe": {
    "id": "senor_de_los_brujos",
    "figura": "senor_de_los_brujos",
-   "at": "X5",
+   "at": "X4",
    "stats_origen": "figura_base",
    "stats": {
     "movimiento": 10,

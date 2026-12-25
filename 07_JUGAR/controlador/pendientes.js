@@ -36,6 +36,8 @@ export function describirPendiente(estado) {
     return {
       tipo: 'tirada',
       para: p.para,
+      // la cura de una poción se tira con el mismo tipo de pendiente que las trampas: la pantalla necesita saber qué decir
+      ...(p.contexto?.continuar?.operacion === 'curar' ? { texto: 'cura_dados' } : {}),
       actor: p.actor,
       pide,
       total,

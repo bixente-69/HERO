@@ -66,6 +66,12 @@ export function puntosQueDa(entrada, ref) {
   };
 }
 
+/** Dados que un objeto PUESTO suma a los ataques con un arma de cerca (Cinturón del Poder). No valen al disparar, lanzar ni sin arma. */
+export function dadosDeCercaQueDa(entrada) {
+  const v = entrada?.bonus?.ataque_dados_extra;
+  return Number.isInteger(v) && v > 0 && esDeUsoPermanente(entrada) ? v : 0;
+}
+
 /** ¿El arma no deja llevar ningún escudo? (dos manos, o su carta prohíbe el escudo) */
 export function prohibeEscudo(entrada) {
   return entrada?.dos_manos === true || entrada?.no_escudo === true || entrada?.manos === 2

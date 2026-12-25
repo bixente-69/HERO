@@ -13,6 +13,9 @@ import { fusionarCatalogo } from './catalogo.js';
 export const REGLAS_AL_DIA = Object.freeze(['catalizador_arcano', 'rafaga_arcana',
   'hechizo_miedo', 'hechizo_dominacion', 'hechizo_invocar_muertos_vivientes']);
 
+// 25/12/2026: reglas que no existían cuando se guardó la partida. Se añaden si la partida tiene esa carta en su catálogo.
+export const REGLAS_NUEVAS = Object.freeze(['tesoro_pocion_curativa']);
+
 const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
 function igual(a, b) {
@@ -27,7 +30,7 @@ function igual(a, b) {
 
 /**
  * Pone al día, en sitio, las entradas `ids` de `catalogo` (el de estado.datos.catalogo de una partida guardada).
- * Solo toca entradas que la partida ya tenga (no añade objetos ni habilidades nuevos).
+ * Solo toca entradas que la partida ya tenga (no añade objetos ni habilidades nuevos) y añade las REGLAS_NUEVAS de sus cartas.
  * @returns {string[]} ids que han cambiado (vacío si no había nada que cambiar).
  */
 export function ponerReglasAlDia(catalogo, solapamiento, catalogoVivo, ids = REGLAS_AL_DIA) {
@@ -54,6 +57,13 @@ export function ponerReglasAlDia(catalogo, solapamiento, catalogoVivo, ids = REG
       efectosGuardados[id] = structuredClone(fresco.efectos_motor[id]);
       cambiadas.add(id);
     }
+  }
+  for (const id of REGLAS_NUEVAS) {
+    const laTiene = Object.entries(catalogo).some(([seccion, v]) => seccion !== 'efectos_motor' && esObjeto(v) && Object.hasOwn(v, id));
+    if (!laTiene || Object.hasOwn(efectosGuardados, id) || !esObjeto(fresco.efectos_motor?.[id])) continue;
+    if (!esObjeto(catalogo.efectos_motor)) catalogo.efectos_motor = efectosGuardados;
+    efectosGuardados[id] = structuredClone(fresco.efectos_motor[id]);
+    cambiadas.add(id);
   }
   return [...cambiadas];
 }

@@ -839,6 +839,17 @@ to {
   .escena-contenido:has(.escena-cartas > .escena-carta:only-child) .escena-mesa {
     display: none;
   }
+
+  /* 25/12/2026: la cura con dado rojo (Poción Curativa) enseña el dado y lo recuperado al lado de la carta. */
+  .escena-contenido:has(.mesa-cura) .escena-cartas > .escena-carta:only-child {
+    grid-area: atacante;
+    justify-self: end;
+  }
+
+  .escena-contenido:has(.escena-cartas > .escena-carta:only-child) .escena-mesa.mesa-cura {
+    display: flex;
+    justify-content: center;
+  }
 }
 
 @media (max-width: 430px) {

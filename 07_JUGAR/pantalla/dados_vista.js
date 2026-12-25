@@ -27,7 +27,7 @@ export function dibujarZonaDados(doc, {
   cont.setAttribute('data-para', sit?.pendiente?.para ?? '');
 
   const titulo = doc.createElement('h3');
-  titulo.textContent = textoPendiente(sit?.pendiente?.para);
+  titulo.textContent = textoPendiente(sit?.pendiente?.texto ?? sit?.pendiente?.para);
   cont.append(titulo);
 
   // Texto de ayuda con quién tira y cuántos dados

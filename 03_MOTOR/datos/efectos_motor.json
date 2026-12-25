@@ -4030,6 +4030,24 @@
    }
   },
   {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "cantidad": {
+      "dados": 1
+     },
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "tesoro_pocion_curativa",
+   "momento": "cualquier_momento",
+   "texto": "Puedes beberla en cualquier momento: restaura tantos Puntos Corporales como saques en 1 Dado Rojo, sin superar tu número inicial. Un solo uso.",
+   "uso": "una_vez"
+  },
+  {
    "clase": "habilidad",
    "efectos": [
     {

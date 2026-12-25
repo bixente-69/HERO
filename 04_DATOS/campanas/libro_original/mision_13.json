@@ -1778,6 +1778,12 @@
     "at": "D15",
     "w": 2,
     "h": 3
+   },
+   {
+    "kind": "estante_armas",
+    "at": "W15",
+    "w": 3,
+    "h": 1
    }
   ],
   "traps": [
@@ -2105,6 +2111,7 @@
    "claves_quest": {
     "furniture": {
      "cofre": "cofre",
+     "estante_armas": "estante_armas",
      "mesa": "mesa"
     },
     "monsters": {
@@ -4676,6 +4683,78 @@
      "Ficha de Escalera de Caracol"
     ]
    },
+   "estante_armas": {
+    "id": "estante_armas",
+    "nombre": "Estante de Armas",
+    "categoria": "mobiliario",
+    "w": 3,
+    "h": 1,
+    "cantidad": 1,
+    "en_caja_base": true,
+    "origen": "heroquest",
+    "colocable_en_mapa": true,
+    "bloquea_paso": true,
+    "miniatura": "miniaturas/estante_armas.png",
+    "miniatura_estado": "oficial_ficha",
+    "puede_tener_trampa": true,
+    "carta_mobiliario_2023": "Armería (equivalencia inferida)",
+    "fuente": "Reglamento HeroQuest 2021 p. 4 (cantidad); tamaño medido en el mapa de La Prueba y confirmado por el usuario con la Tumba (3x2)",
+    "notas": null,
+    "bloquea_proyectiles": true,
+    "bloquea_hechizos": true,
+    "altura": "alto",
+    "excepciones_paso": [],
+    "regla_casa": "R1 (12/10/2026): bloquea el paso y los proyectiles (flechas, lanzas, armas arrojadizas); algún hechizo permite atravesarlo. Ver 03_reglas/reglas_de_la_casa.md.",
+    "alias": [
+     "armería"
+    ],
+    "aparece_en": [
+     "camp_hq_cripta_oscuridad_perpetua",
+     "camp_hq_horror_congelado",
+     "camp_hq_tormento_reina_espiritus",
+     "cripta_m02_la_fuga",
+     "horror_m01_el_paso_de_xanon",
+     "horror_m03_el_rescate",
+     "horror_m06_el_camino_congelado",
+     "neef_m04_las_ruinas_de_way",
+     "neef_m12_el_misterio_del_lago_estrella",
+     "poltergeist_poltergeist",
+     "tormento_m01_ruinas_de_la_fortaleza_del_wyvern_planta",
+     "tormento_m03_la_tumba_de_nelath",
+     "tormento_m09_el_exilio_del_sabio"
+    ],
+    "usos_en_historias": [
+     {
+      "nombre": "armería",
+      "mision": "M04, M12, M13",
+      "que_es": "Pieza de mobiliario (estante de armas) colocada en mazmorras donde los héroes pueden encontrar armas o artefactos al buscar tesoro. También hace referencia a la fase entre misiones donde los héroes compran equipo con su oro.",
+      "efecto": "Al buscar tesoro en la habitación con la armería: en M04 se encuentra un Escudo que aún puede utilizarse; en M12 se encuentra el Filo Plateado; en M13 se encuentra una réplica del Filo Plateado valorada en 350 monedas de oro. Como regla entre misiones, permite gastar oro para comprar equipo tras la Misión 3 y antes de la Misión 4.",
+      "donde": "Habitación A de la Misión 4, habitación D de la Misión 12 y habitación B de la Misión 13; también disponible como tienda entre las misiones 3 y 4.",
+      "cifras": {
+       "oro_replica_m13": "350"
+      },
+      "paginas": "p04, p13, p29, p31, p37",
+      "nota_equivalencia": "Mismo elemento que esta entrada (variante de nombre en la historia)."
+     },
+     {
+      "nombre": "armería",
+      "mision": "poltergeist_poltergeist, neef_m04_las_ruinas_de_way, neef_m12_el_misterio_del_lago_estrella",
+      "que_es": "Mueble de armero o estante de armas que en la misión Poltergeist cobra vida como enemigo animado poseído por un espíritu maligno.",
+      "efecto": "Como mueble enemigo animado tiene Movimiento 3, Ataque Físico de 4 dados (Hacha de Batalla), Ataque a Distancia de 3 dados (Ballesta), Defensa de 3 dados, 3 Puntos de Cuerpo y ocupa 3 casillas. Si es reanimado por el hechizo Reanimar Mueble del Poltergeist (resultado de 11 en 2 dados rojos), tiene 1 Punto de Cuerpo y mueve inmediatamente.",
+      "donde": "En la posada de Corel, en la habitación norte del mapa de Poltergeist; también puede ser reanimado en la sala central por el Poltergeist.",
+      "cifras": {
+       "movimiento": 3,
+       "ataque_fisico": 4,
+       "ataque_distancia": 3,
+       "defensa": 3,
+       "puntos_de_cuerpo": 3,
+       "casillas_ocupadas": 3
+      },
+      "paginas": "p02, p04",
+      "nota_equivalencia": "En Poltergeist la armeria tambien aparece como mueble animado (enemigo)."
+     }
+    ]
+   },
    "filo_espiritu": {
     "id": "filo_espiritu",
     "nombre": "Filo del Espíritu",
@@ -6102,6 +6181,7 @@
   "espada_corta": "miniaturas/espada_corta.png",
   "espada_larga": "miniaturas/espada_larga.png",
   "esqueleto": "miniaturas/esqueleto.png",
+  "estante_armas": "miniaturas/estante_armas.png",
   "filo_espiritu": "miniaturas/filo_espiritu.png",
   "galaden": "miniaturas/galaden.png",
   "goblin": "miniaturas/goblin.png",

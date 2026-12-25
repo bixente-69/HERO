@@ -26,6 +26,8 @@ import {
   puedeAtravesar,
 } from '../nucleo/estados.js';
 import { resolverDadosEfecto } from '../nucleo/efectos.js';
+import { cerrarRescate } from '../nucleo/muerte.js';
+import { seguirTrasRescate } from './abandonar_mision.js';
 import { casillasDePieza, parseCasilla, vecina } from '../nucleo/coordenadas.js';
 import { tieneAtravesarEnemigo } from '../nucleo/habilidades.js';
 import { tratarDanoRecibido } from '../nucleo/muerte.js';
@@ -486,6 +488,11 @@ function resolverTrampaDados(ctx, { pendiente, dados }) {
     || pendiente?.contexto?.tipo === 'efecto_dados'
   ) {
     resolverDadosEfecto(ctx, { pendiente, dados });
+    const rescate = pendiente.contexto.rescate; // la cura que salva a un héroe a 0, tirada en la mesa
+    if (rescate && ctx.estado.pendiente == null) {
+      cerrarRescate(ctx, figuraPorId(ctx.estado, pendiente.actor), rescate);
+      seguirTrasRescate(ctx, rescate.contexto);
+    }
     return;
   }
   const figura = figuraPorId(ctx.estado, pendiente.actor);

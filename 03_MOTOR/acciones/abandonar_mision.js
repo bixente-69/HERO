@@ -8,9 +8,15 @@ export const tanda = 'A3c';
 
 function resolverSalvarHeroe(ctx, { pendiente, accion, dados }) {
   resolverRescate(ctx, { pendiente, accion, dados });
+  if (ctx.estado.pendiente?.contexto?.rescate) return; // falta el dado de la cura: se sigue al aportarlo (mover.js)
+  seguirTrasRescate(ctx, pendiente?.contexto);
+}
+
+/** Tras un rescate (o la muerte), sigue lo que se había parado: el turno de Zargon, si el golpe fue suyo. */
+export function seguirTrasRescate(ctx, contexto) {
   comprobarFin(ctx);
-  if (pendiente?.contexto?.continuar && ctx.estado.fin == null) {
-    finalizarAtaque(ctx, { continuar: pendiente.contexto.continuar });
+  if (contexto?.continuar && ctx.estado.fin == null) {
+    finalizarAtaque(ctx, { continuar: contexto.continuar });
   }
 }
 

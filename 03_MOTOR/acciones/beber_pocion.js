@@ -6,7 +6,7 @@ import { comprobarTurnoDeFigura } from '../nucleo/turno.js';
 import { clonar, figuraPorId } from '../nucleo/estado.js';
 import { contiguas } from '../nucleo/combate.js';
 import { lineaDeVision } from '../geometria/vision.js';
-import { aplicarEfectos, resolverEntrada } from '../nucleo/efectos.js';
+import { aplicarEfectos, esCartaPocion, resolverEntrada } from '../nucleo/efectos.js';
 import { buscarEnCatalogo } from '../nucleo/equipo.js';
 
 export const tipo = 'beber_pocion';
@@ -117,7 +117,7 @@ export function plantillas(estado, actor) {
     const entrada = buscarEnCatalogo(catalogo, ref);
     const cat = resuelta?.entrada?.categoria ?? entrada?.categoria;
     const tip = resuelta?.entrada?.tipo ?? entrada?.tipo;
-    if (cat === 'pocion' || tip === 'pocion') {
+    if (cat === 'pocion' || tip === 'pocion' || esCartaPocion(catalogo, ref)) {
       plantillasLista.push({ tipo, actor, pocion: ref });
     }
   }

@@ -6,6 +6,8 @@
  * de la misión. Módulo puro: solo toca el estado que se le pasa.
  */
 
+import { estaRevelada } from '../../03_MOTOR/geometria/niebla.js';
+import { casillasDePieza } from '../../03_MOTOR/nucleo/coordenadas.js';
 import { calcularHallazgos } from '../../03_MOTOR/nucleo/hallazgos.js';
 import { cartasDeTesoro, erranteDePaquete } from '../../03_MOTOR/nueva_partida.js';
 import { claseNoPuedeUsar, fotoEquipo, heroeMasCercanoQuePuede } from '../../03_MOTOR/nucleo/reparto.js';
@@ -223,9 +225,43 @@ function ponerErrante(estado, paquete) {
   return true;
 }
 
+// 25/12/2026 (0.38.8, M13): muebles puestos en una misión después de publicada, que también reciben las partidas empezadas.
+const MUEBLES_TARDIOS = { libro_original_mision_13: ['W15'] }; // el soporte de armas, pista de la sala del Filo del Espíritu
+
+/**
+ * Pone los muebles tardíos si nadie ha visto aún ninguna de sus casillas y no hay nada en ellas. En una sala ya descubierta no
+ * aparece un mueble de repente.
+ */
+function ponerMueblesTardios(estado, paquete) {
+  const muebles = estado.tablero?.muebles;
+  const catalogo = estado.datos?.catalogo;
+  if (!Array.isArray(muebles) || !catalogo) return false;
+  let n = 0;
+  for (const pos of MUEBLES_TARDIOS[estado.mision?.id] ?? []) {
+    const nuevo = (paquete.quest?.furniture ?? []).find((m) => m?.at === pos);
+    if (!nuevo) continue; // la copia de la misión guardada con la partida es la vieja
+    const ref = paquete.plan?.app?.claves_quest?.furniture?.[nuevo.kind] ?? nuevo.kind;
+    const entrada = paquete.catalogo?.mobiliario_tesoros_elementos?.[ref];
+    if (!entrada) continue;
+    const { w = 1, h = 1 } = nuevo;
+    const suyas = casillasDePieza({ pos, w, h });
+    const ocupadas = new Set([
+      ...casillasDeMuebles(estado),
+      ...(estado.figuras ?? []).filter((f) => f?.pos).flatMap((f) => casillasDePieza(f)),
+    ]);
+    if (suyas.some((c) => ocupadas.has(c) || estaRevelada(estado, c))) continue;
+    (catalogo.mobiliario_tesoros_elementos ??= {})[ref] ??= structuredClone(entrada);
+    let i = muebles.length + 1;
+    while (muebles.some((m) => m?.id === `mb${i}`)) i += 1;
+    muebles.push({ id: `mb${i}`, ref, pos, revelado: false, w, h, ...(entrada.altura ? { altura: entrada.altura } : {}) });
+    n += 1;
+  }
+  return n > 0;
+}
+
 /**
  * Completa en `estado` los sucesos y el mazo de tesoro que le falten. Devuelve la lista de lo que cambió
- * (['sucesos', 'umbrales', 'botin', 'limpio', 'salida', 'artefacto', 'fichas', 'derrumbes', 'llevar', 'errante', 'mazo', 'cartas']), vacía si nada.
+ * (['sucesos', 'umbrales', 'botin', 'limpio', 'salida', 'artefacto', 'fichas', 'derrumbes', 'llevar', 'errante', 'muebles', 'mazo', 'cartas']), vacía si nada.
  */
 export function completarMisionVieja(estado, paqueteActual, registro = []) {
   const cambios = [];
@@ -368,6 +404,7 @@ export function completarMisionVieja(estado, paqueteActual, registro = []) {
       cambios.push('llevar');
     }
     if (ponerErrante(estado, paqueteActual)) cambios.push('errante');
+    if (ponerMueblesTardios(estado, paqueteActual)) cambios.push('muebles');
   }
 
   const mazo = estado.mazos?.tesoro;

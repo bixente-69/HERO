@@ -1066,6 +1066,8 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
       : f(frases, 'titulo_desactivar', 'DESACTIVAR TRAMPA');
   } else if (paso.tipo === 'efecto' && paso.origen === 'trampa') {
     textoTitulo = 'TRAMPA';
+  } else if (paso.tipo === 'efecto' && paso.signo === 'curacion') {
+    textoTitulo = f(frases, 'titulo_curacion', 'CURACIÓN');
   } else if (paso.tipo === 'interaccion' && paso.momento === 'dar') {
     textoTitulo = f(frases, 'titulo_entrega', 'ENTREGA');
   } else {
@@ -1260,7 +1262,8 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     contenido.append(cartas);
   }
 
-  const mesa = el(doc, 'div', 'escena-mesa', { 'data-escena': 'mesa' });
+  const conDadoDeCura = paso.tipo === 'efecto' && paso.signo === 'curacion' && paso.dados?.length > 0;
+  const mesa = el(doc, 'div', conDadoDeCura ? 'escena-mesa mesa-cura' : 'escena-mesa', { 'data-escena': 'mesa' });
   for (const nodo of enMesa) mesa.append(nodo);
 
   // 1. Banner de arma
@@ -1409,7 +1412,8 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
 
   if (paso.tipo !== 'hechizo' && paso.tipo !== 'resistencia' && paso.tipo !== 'prueba_trampa' && paso.tipo !== 'trampa') {
     const zonaDados = el(doc, 'div', 'escena-dados', { 'data-escena': 'dados' });
-    const nodosDados = dados.map((x) => dado(doc, x, opciones));
+    // 25/12/2026: la cura de una poción sale de un dado rojo, no de los de combate
+    const nodosDados = dados.map((x) => (paso.tipo === 'efecto' ? dadoRojo(doc, numero(x?.resultado, 1), true, opciones) : dado(doc, x, opciones)));
     for (const n of nodosDados) {
       if (anima && numero(tiempos.rodarMs) > 0) n.classList.add('rodando');
       zonaDados.append(n);

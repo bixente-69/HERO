@@ -392,9 +392,12 @@ export function elegirHechizoTerror(estado, monstruo) {
       validos = validos.filter((id) => alcanzables.has(id));
     }
 
+    // 25/12/2026 (M14): no repite el hechizo sobre quien ya sufre sus efectos (el segundo Miedo se perdía en el mismo héroe).
+    const yaLoSufre = (f) => (f.estados ?? []).some((e) => (e?.origen ?? e?.ref ?? e?.id) === ref);
     const objetivosVivos = validos.filter((id) => {
       const objetivo = figuraPorId(estado, id);
       return objetivo
+        && !yaLoSufre(objetivo)
         && (objetivo.bando === 'heroe' || objetivo.bando === 'aliado')
         && objetivo.no_objetivo !== true
         && objetivo.vivo !== false

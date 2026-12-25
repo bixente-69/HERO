@@ -666,7 +666,13 @@ export function construirGuion(eventos, lector) {
         const esCura = ev.tipo === 'pc_recuperados' && ORIGEN_CURA_SUELTA.has(ev.origen);
         if (!esDano && !esCura) break;
         if (!enActivacion) grupo += 1;
+        // 25/12/2026: si la cura salió de un dado rojo (Poción Curativa), se enseña el dado junto a lo recuperado.
+        const previo = esCura ? EV[EV[i - 1]?.tipo === 'muerte_evitada' ? i - 2 : i - 1] : null;
+        const rojos = previo?.tipo === 'tirada' && previo.actor === ev.figura
+          ? (previo.dados ?? []).filter((d) => d?.dado === 'movimiento').map((d) => ({ ...d }))
+          : [];
         poner(i, 0, {
+          ...(rojos.length > 0 ? { dados: rojos } : {}),
           tipo: 'efecto',
           atacante: null,
           defensor: combatiente(ev.figura, ev.pc_antes, ev.pc_despues),

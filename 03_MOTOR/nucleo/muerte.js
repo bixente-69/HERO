@@ -4,7 +4,7 @@ import { clonar } from './estado.js';
 import { terminarTurnoHeroe, consumirAccion } from './turno.js';
 import { esDerrumbe } from '../geometria/movimiento.js';
 import { zonaDeBusqueda } from './zona.js';
-import { aplicarEfectos, resolverEntrada } from './efectos.js';
+import { aplicarEfectos, esCartaPocion, resolverEntrada } from './efectos.js';
 import { comprobarFin } from './fin.js';
 import { anotarOroHallado } from './hallazgos.js';
 
@@ -36,7 +36,8 @@ export function candidatosRescate(ctx, figura, { ignorarAccion = false } = {}) {
     const esPocion = entrada?.categoria === 'pocion'
       || entrada?.tipo === 'pocion'
       || resuelta?.entrada?.categoria === 'pocion'
-      || resuelta?.entrada?.tipo === 'pocion';
+      || resuelta?.entrada?.tipo === 'pocion'
+      || esCartaPocion(catalogo, ref);
 
     if (esPocion) {
       const tieneCurarPc = resuelta?.efectos?.some(
@@ -373,24 +374,12 @@ export function resolverRescate(ctx, { pendiente, accion }) {
       contexto: { origen: 'pocion' },
     });
 
-    const pcDespues = figura.pc ?? 0;
-    const pcRestaurados = pcDespues - pcAntes;
-
-    ctx.emitir({
-      tipo: 'muerte_evitada',
-      figura: figura.id,
-      con: 'pocion',
-      objeto: ref,
-      pc_restaurados: pcRestaurados,
-    });
-    { // muerte_evitada antes que pc_recuperados
-      const iPc = ctx.eventos.findIndex((e, i) => i >= posEventosRescate && e.tipo === 'pc_recuperados');
-      if (iPc >= 0) ctx.eventos.splice(iPc, 0, ctx.eventos.pop());
+    const rescate = { con: 'pocion', objeto: ref, pc_antes: pcAntes, contexto: pendiente.contexto ?? {} };
+    if (ctx.estado.pendiente) { // la cura espera el dado de la mesa: el rescate se cierra al aportarlo
+      ctx.estado.pendiente.contexto = { ...ctx.estado.pendiente.contexto, rescate: clonar(rescate) };
+      return;
     }
-
-    if (pendiente.contexto?.trampa && !esDerrumbe(pendiente.contexto.trampa) && ctx.estado.turno?.fase === 'heroes' && ctx.estado.turno?.actor === figura.id) {
-      terminarTurnoHeroe(ctx, figura, 'trampa');
-    }
+    cerrarRescate(ctx, figura, rescate, posEventosRescate);
     return;
   }
 
@@ -456,28 +445,35 @@ export function resolverRescate(ctx, { pendiente, accion }) {
       contexto: { origen: 'hechizo' },
     });
 
-    const pcDespues = figura.pc ?? 0;
-    const pcRestaurados = pcDespues - pcAntes;
-
-    ctx.emitir({
-      tipo: 'muerte_evitada',
-      figura: figura.id,
-      con: 'hechizo',
-      objeto: ref,
-      pc_restaurados: pcRestaurados,
-    });
-    { // muerte_evitada antes que pc_recuperados
-      const iPc = ctx.eventos.findIndex((e, i) => i >= posEventosRescate && e.tipo === 'pc_recuperados');
-      if (iPc >= 0) ctx.eventos.splice(iPc, 0, ctx.eventos.pop());
+    const rescate = { con: 'hechizo', objeto: ref, pc_antes: pcAntes, contexto: pendiente.contexto ?? {} };
+    if (ctx.estado.pendiente) { // la cura espera el dado de la mesa: el rescate se cierra al aportarlo
+      ctx.estado.pendiente.contexto = { ...ctx.estado.pendiente.contexto, rescate: clonar(rescate) };
+      return;
     }
-
-    if (pendiente.contexto?.trampa && !esDerrumbe(pendiente.contexto.trampa) && ctx.estado.turno?.fase === 'heroes' && ctx.estado.turno?.actor === figura.id) {
-      terminarTurnoHeroe(ctx, figura, 'trampa');
-    }
+    cerrarRescate(ctx, figura, rescate, posEventosRescate);
     return;
   }
 
   ctx.rechazar('objetivo_invalido');
+}
+
+/** Final de un rescate, con la cura ya aplicada: lo anuncia y, si fue una trampa en su turno (salvo un derrumbe), se lo termina. */
+export function cerrarRescate(ctx, figura, rescate, desde = 0) {
+  ctx.emitir({
+    tipo: 'muerte_evitada',
+    figura: figura.id,
+    con: rescate.con,
+    objeto: rescate.objeto,
+    pc_restaurados: (figura.pc ?? 0) - rescate.pc_antes,
+  });
+  // muerte_evitada antes que pc_recuperados
+  const iPc = ctx.eventos.findIndex((e, i) => i >= desde && e.tipo === 'pc_recuperados');
+  if (iPc >= 0) ctx.eventos.splice(iPc, 0, ctx.eventos.pop());
+
+  const trampa = rescate.contexto?.trampa;
+  if (trampa && !esDerrumbe(trampa) && ctx.estado.turno?.fase === 'heroes' && ctx.estado.turno?.actor === figura.id) {
+    terminarTurnoHeroe(ctx, figura, 'trampa');
+  }
 }
 
 /**

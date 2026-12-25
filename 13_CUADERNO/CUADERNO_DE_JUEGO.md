@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-25 · app 0.38.6 -->
+<!-- cuaderno: actualizado 2026-12-25 · app 0.39.0 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,11 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **25/12/2026 · versión 0.39.0** · **Retorno a Barak Tor (misión 14)**: **ningún hechizo** afecta al **Señor de los Brujos**, tampoco Dormir ni Tempestad (igual en Barak Tor, misión 12), y ya lanza sus **dos** hechizos de Miedo. Empieza en la casilla del libro, junto al trono. Si el grupo entra **sin el Filo del Espíritu**, la espada os espera en la escalera (R17). Lo de los hechizos vale en partidas ya empezadas; la espada y la casilla, solo en las nuevas.
+- **25/12/2026 · versión 0.39.0** · **Las cosas de un héroe caído**, en todas las misiones: las puede recoger quien esté en su misma habitación **aunque haya monstruos a la vista** (R17). Antes había que limpiar la sala.
+- **25/12/2026 · versión 0.39.0** · **«Equipar» abre la hoja de equipo** en plena misión: la carta en el centro y los huecos a los lados. La **Coraza** ya cambia el movimiento al ponértela o quitártela, y el **Cinturón del Poder** da 1 dado más de cerca.
+- **25/12/2026 · versión 0.39.0** · **En busca del Filo del Espíritu (misión 13)**: hay un **soporte de armas** al fondo de la sala de la espada, que señala dónde está.
+- **25/12/2026 · versión 0.38.7** · **La Poción Curativa del mazo de tesoro ya cura**: tiras **1 dado rojo** y recuperas ese número de puntos de Cuerpo, como dice su carta. Es gratis, se puede beber en cualquier momento y se ofrece al caer a 0. Antes no curaba nada. También en partidas ya empezadas.
 - **25/12/2026 · versión 0.38.6** · **«La cura en la mano»**: si un héroe muere **buscando tesoro** con un hechizo de curarse sin gastar, una escena le cuenta por qué no pudo lanzarlo. La regla no cambia: buscar tesoro gasta la acción, y sin acción solo salva una poción.
 - **24/12/2026 · versión 0.38.5** · **Dominado con 0 Puntos Mentales**: terminar su turno le cuenta como **descanso** (recupera 1 PM), y al empezar el siguiente ya tira 1 dado para librarse. Antes no podía librarse nunca. También en partidas ya empezadas.
 - **24/12/2026 · versión 0.38.4** · **Monstruo errante**, en todas las misiones: al salir su carta aparece junto a ti el monstruo de la misión y **te ataca en el acto**. Antes la carta salía siempre vacía.
@@ -173,6 +178,9 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 - **Puesto o en la mochila**: lo que está en un hueco lo llevas puesto y cuenta en las tiradas; lo de la mochila no cuenta, tampoco los anillos ni el talismán. Las excepciones son la Varita de Celeridad y las casillas extra, que valen con solo llevarlas.
 - **Un objeto por hueco (R14)**: cabeza, cuello, hombros, capa, cuerpo, brazos, guantes, cinturón, piernas, pies, dos anillos, arma de cerca, escudo y arma a distancia. Si el hueco está ocupado, lo de antes va a la mochila. **El Hacha de Batalla y el Bastón no dejan llevar escudo**, como dicen sus cartas. Hombros, guantes y piernas están vacíos: aún no hay objetos para ellos.
 - **Ponerse y quitarse cosas**: arrastra el objeto a su hueco (con el dedo, mantén pulsado un momento) o tócalo y pulsa «Ponérselo». Para quitarlo, arrástralo a la mochila o tócalo y pulsa «Quitárselo». Al tocar un hueco vacío sale lo que tienes para él. Quitarte algo que da Cuerpo o Mente baja tu máximo; volver a ponértelo no cura.
+- **Cambiar de equipo en plena misión**: en el turno del héroe, **⋯ → «Equipar»** abre esa misma hoja encima del tablero. Es **gratis** y no tiene límite, antes o después de actuar. Fuera de su turno no se puede.
+- **Coraza**: 2 dados de defensa más, pero solo **1 dado de movimiento** mientras la lleves puesta. Si te la pones o te la quitas en plena misión, cuenta desde tu siguiente tirada de movimiento.
+- **Cinturón del Poder**: **1 dado de ataque más** con un arma de cerca mientras lo lleves puesto. No suma al disparar, al lanzar ni sin arma. El Mago no puede llevarlo.
 - **Cada objeto, arma, armadura y hechizo hace exactamente lo que dice su carta**, también quién puede usarlo. Si no se puede, la app dice por qué (por ejemplo, el Mago no lleva armadura pesada).
 - **Beber una poción es gratis**; usar un pergamino gasta la acción.
 - **Dar un objeto** a otro héroe es gratis desde «…».
@@ -213,6 +221,8 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 - Sale **solo ese héroe** y cobra; los demás pueden seguir buscando tesoros o abriendo salas. Quien sale no vuelve a entrar.
 - Si el botón «Salir de la partida» no aparece, no se puede salir desde ahí. La app no explica por qué: puede haber una trampa escondida. En la escalera o la salida se puede salir siempre.
 - No vale en las misiones de **huir**, ni en las que llegan enemigos sin parar, ni en **Barak Tor** (misión 12).
+- **Las cosas del caído (R17)**: gratis, en su turno, un héroe que esté en la misma habitación puede recogerlas, aunque haya monstruos a la vista. Si no queda allí ningún héroe vivo y actúa un monstruo, se las queda él.
+- **Si se pierde el Filo del Espíritu (R17)**: al empezar **Retorno a Barak Tor** sin él, aparece en la escalera y lo guarda el primer héroe que pueda empuñarlo. El Mago no puede.
 - Un héroe muerto queda fuera de esa misión. En la siguiente se puede seguir con un héroe nuevo.
 - **Campañas**: cada misión empieza con el héroe como acabó la anterior. Entre misiones se pasa por el **pueblo**, donde se compra equipo con el oro ganado. En la Armería y la Choza decides qué lleva **puesto** y qué va **en la mochila** (lo puesto es lo que usará en la misión siguiente); en la Taberna puedes pasar objetos de un héroe a otro.
 - **Descanso del pueblo, siempre**: tras cualquier final (victoria, derrota o abandono) el pueblo devuelve a los héroes sus PC, PM y hechizos. Las **recompensas**, en cambio, solo si se cumplió el objetivo principal.
@@ -228,7 +238,7 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 - **Combate con dados de Descent**: tiras tus dados de ataque, el objetivo tira los de defensa y el daño es daño menos bloqueos. Si un arma no dice nada de los *surges* (el símbolo especial de los dados de Descent), cada surge es +1 de daño.
 - **Pruebas** (investigar, forzar, trepar…): 2 dados negros de prueba; o, si no encaja, 1 dado de 6: de 4 a 6 sale bien.
 - **Magia**: Mago 3 grupos (9 hechizos), Elfo 1 grupo (3); cada hechizo una vez por misión.
-- **Recuperar**: descansar un turno entero = +1 PM; poción de mente +2 PM; poción curativa +2 PC.
+- **Recuperar**: descansar un turno entero = +1 PM; poción de mente +2 PM; las pociones de curar, lo que diga cada una (la **Poción Curativa** del mazo de tesoro, **1 dado rojo**), sin pasar del máximo.
 - **Habilidades**: Bárbaro, *Furia de Guerra* (una vez por misión repite 1 dado de ataque); Enano, *Manos de Taller* (repite 1 dado de prueba con mecanismos y trampas); Elfo, *Disparo Preciso* (+1 de daño a distancia si no se movió); Mago, *Canalizar* (convierte 1 surge en +1 de daño).
 - Las reglas de la casa de DesHero (R1–R6) están pensadas para el tablero de HeroQuest. **Falta decidir** cuáles valen también en Herodes.
 

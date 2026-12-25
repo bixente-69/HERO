@@ -1,5 +1,5 @@
 import {
-  cabeSinQuitarNada, chocan, esHuecoDeArma, huecoDe, piezasPuestas, ponerEnHueco, ponerEquipoAlDia, puntosQueDa,
+  cabeSinQuitarNada, chocan, dadosDeCercaQueDa, esHuecoDeArma, huecoDe, piezasPuestas, ponerEnHueco, ponerEquipoAlDia, puntosQueDa,
   quitarDeHueco, refDePieza,
 } from '../../05_NUCLEO/src/huecos.js';
 
@@ -324,13 +324,20 @@ export function dadosDeEquipo(catalogo, figura) {
   }
 
   // Con la base de la carta (héroes de la app) manda el arma; una base deducida a partir del arma sigue el cálculo antiguo (base + arma).
-  const ataqueTotal = conLastreYAjuste(catalogo, figura, esBaseDeCarta(figura) ? dadosDelArma(catalogo, figura, figura.arma) : baseAtaque + ataqueArma);
+  const ataqueTotal = conLastreYAjuste(catalogo, figura, esBaseDeCarta(figura) ? dadosDelArma(catalogo, figura, figura.arma) : baseAtaque + ataqueArma)
+    + dadosExtraDeCerca(catalogo, figura);
   const defensaTotal = baseDefensa + defensaArmaduras;
 
   return {
     ataque_dados: ataqueTotal,
     defensa_dados: defensaTotal,
   };
+}
+
+/** Dados que suma lo puesto a un ataque con arma de cerca. Con el equipo requisado o sin arma en la mano, 0. */
+export function dadosExtraDeCerca(catalogo, figura) {
+  if (figura?.requisado || !figura?.arma || huecoDe(buscarEnCatalogo(catalogo, figura.arma), figura.arma) !== 'cerca') return 0;
+  return puestasDe(catalogo, figura).reduce((suma, { entrada }) => suma + dadosDeCercaQueDa(entrada), 0);
 }
 
 /**
@@ -487,6 +494,42 @@ export function ponerHuecosAlDia(estado) {
   return hechos;
 }
 
+/**
+ * Dados de movimiento con lo puesto: los de la carta, sin pasar del tope que marque una armadura (Coraza: 1). null si la figura no trae
+ * la base de su carta: entonces no se toca.
+ */
+function dadosDeMovimiento(catalogo, figura) {
+  if (!esBaseDeCarta(figura) || !Number.isInteger(figura.base.movimiento_dados) || figura.requisado) return null;
+  let suma = figura.base.movimiento_dados;
+  let tope = Infinity;
+  for (const { entrada } of puestasDe(catalogo, figura)) {
+    if (Number.isInteger(entrada?.bonus?.movimiento_dados)) suma += entrada.bonus.movimiento_dados;
+    if (Number.isInteger(entrada?.dados_movimiento_max)) tope = Math.min(tope, entrada.dados_movimiento_max);
+  }
+  return Math.max(0, Math.min(suma, tope));
+}
+
+/**
+ * 25/12/2026: partidas guardadas en las que alguien se puso o se quitó la Coraza en plena misión y siguió con los dados de antes. Solo
+ * toca a quien lleva encima algo con tope de movimiento y tiene justo la cifra equivocada. Devuelve los ids corregidos.
+ */
+export function ponerMovimientoAlDia(estado) {
+  const catalogo = estado?.datos?.catalogo ?? {};
+  const corregidos = [];
+  for (const figura of estado?.figuras ?? []) {
+    if (figura?.bando !== 'heroe') continue;
+    const debe = dadosDeMovimiento(catalogo, figura);
+    if (debe === null || figura.movimiento_dados === debe) continue;
+    const topes = (figura.equipo ?? []).map((it) => buscarEnCatalogo(catalogo, refDePieza(it))?.dados_movimiento_max).filter(Number.isInteger);
+    const deMas = debe < figura.base.movimiento_dados && figura.movimiento_dados === figura.base.movimiento_dados;
+    const deMenos = debe === figura.base.movimiento_dados && topes.includes(figura.movimiento_dados);
+    if (!deMas && !deMenos) continue;
+    figura.movimiento_dados = debe;
+    corregidos.push(figura.id);
+  }
+  return corregidos;
+}
+
 export function recalcularDados(ctx, figura, desplazados = []) {
   if (!figura) return null;
   const catalogo = ctx.estado?.datos?.catalogo ?? {};
@@ -507,6 +550,8 @@ export function recalcularDados(ctx, figura, desplazados = []) {
     delete figura.equipado;
   }
   const cambianPuntos = recalcularPuntos(catalogo, figura);
+  const movimiento = dadosDeMovimiento(catalogo, figura);
+  if (movimiento !== null) figura.movimiento_dados = movimiento;
 
   const listaEquipados = itemsEquipados(figura);
   if (ataqueAntes !== figura.ataque_dados || defensaAntes !== figura.defensa_dados || cambianPuntos) emitirEquipo(ctx, figura, desplazados);

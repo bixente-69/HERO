@@ -48,6 +48,14 @@
         "kind": "bloque",
         "regla": "derrumbe"
       }
+    },
+    {
+      "poner_mueble": {
+        "kind": "estante_armas",
+        "at": "W15",
+        "w": 3,
+        "h": 1
+      }
     }
   ],
   "imagenes": {

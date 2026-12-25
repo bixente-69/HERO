@@ -6,7 +6,7 @@ import { casillasDelSegmento, lineaDeVision } from '../geometria/vision.js';
 import { tratarDanoRecibido } from './muerte.js';
 import { danoAnulado } from './inmunidad.js';
 import { defensaConBotin } from './botin.js';
-import { conLastreYAjuste, dadosAlLanzar, devolverEquipo, puedeUsar, valorAtaqueEntrada } from './equipo.js';
+import { conLastreYAjuste, dadosAlLanzar, dadosExtraDeCerca, devolverEquipo, puedeUsar, valorAtaqueEntrada } from './equipo.js';
 import {
   estaInactiva,
   minimoDeModificadores,
@@ -205,7 +205,9 @@ export function dadosAtaquePorModalidad(ctx, figura, modalidad) {
   const deCarta = figura?.ataque_por_modalidad?.[modalidad];
   if (typeof deCarta !== 'number') return dadosEfectivos(ctx, figura, 'ataque');
   // R14 (23/12/2026): el escudo pesado lastra también estas cifras (su carta no distingue), igual que enseña la ficha.
-  return dadosEfectivos(ctx, { ...figura, ataque_dados: conLastreYAjuste(ctx?.estado?.datos?.catalogo ?? {}, figura, deCarta) }, 'ataque');
+  const catalogo = ctx?.estado?.datos?.catalogo ?? {};
+  const extra = modalidad === 'distancia' ? 0 : dadosExtraDeCerca(catalogo, figura);
+  return dadosEfectivos(ctx, { ...figura, ataque_dados: conLastreYAjuste(catalogo, figura, deCarta) + extra }, 'ataque');
 }
 
 function parejasOrtogonales(a, b) {

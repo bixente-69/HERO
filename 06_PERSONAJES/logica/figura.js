@@ -44,6 +44,7 @@ export function aFiguraInicial(personaje, idFigura, catalogo) {
   // Los ajustes hechos a mano en la ficha también cuentan al recalcular los dados en plena partida (cambiar de arma, ponerse algo).
   const ajustes = personaje.caracteristicas?.ajustes ?? {};
   if (esEntero(ajustes.defensa_dados) && esEntero(base.defensa_dados)) base.defensa_dados = Math.max(0, base.defensa_dados + ajustes.defensa_dados);
+  if (esEntero(ajustes.movimiento_dados) && esEntero(base.movimiento_dados)) base.movimiento_dados = Math.max(0, base.movimiento_dados + ajustes.movimiento_dados);
   if (esEntero(ajustes.ataque_dados) && ajustes.ataque_dados !== 0) base.ajuste_ataque = ajustes.ataque_dados;
 
   const { mejorArma, objetos } = efectosEquipo(personaje, catalogo);

@@ -11,6 +11,7 @@ import { dibujarZonaMapa, parseCoord } from './mapa_vista.js';
 import { dibujarZonaHoja } from './hoja_vista.js';
 import { dibujarZonaRegistro, dibujarFranjaUltimo } from './registro_vista.js';
 import { dibujarZonaTurno } from './turno_vista.js';
+import { abrirEquipar } from './equipar_vista.js';
 import { formatearPartida, traducirFase, tituloDeMision, humanizarId, titulosActuales, ordenarPartidas, formatearFechaAmigable } from '../controlador/lista_partidas.js';
 import { crearRespaldoFigura, rectanguloDeEnfoque } from './mapa_vista.js';
 import { frasesActuales } from './textos.js';
@@ -1361,6 +1362,27 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
   }
 
   // Función auxiliar para ejecutar acciones protegiendo el montaje y capturando errores
+  // 25/12/2026: «Equipar» abre la hoja de equipo con huecos. false si no se puede enseñar (un aliado): sale la lista de siempre.
+  let hojaEquipar = null;
+  function abrirHojaEquipar(actor) {
+    if (typeof doc.body?.append !== 'function' || !controlador?.personajeEnPartida?.(actor)) return false;
+    menuTurno = 'cerrado';
+    categoriaMenu = null;
+    render();
+    hojaEquipar?.cerrar();
+    hojaEquipar = abrirEquipar(doc, {
+      personaje: () => controlador.personajeEnPartida(actor),
+      figura: () => controlador.figura(actor),
+      catalogo: () => controlador.estado().datos.catalogo,
+      urlImagen: opciones?.urlMiniatura,
+      bloqueo: () => (controlador.situacion()?.turno?.actor === actor ? '' : t('equipar_fuera_de_turno', {}, 'Solo se cambia el equipo en su turno.')),
+      aplicar: (accion) => controlador.aplicar({ ...accion, actor }),
+      textoRechazo: (r) => textoMotivo(r?.rechazo, r?.detalle),
+      alCerrar: () => { hojaEquipar = null; if (montada) render(); },
+    });
+    return true;
+  }
+
   function ejecutarAccion(fn) {
     avisoRetorno = null;
     try {
@@ -3537,6 +3559,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
             render();
           },
           onCategoria: (clave) => {
+            if (clave === 'equipar' && abrirHojaEquipar(actId)) return;
             categoriaMenu = clave;
             render();
           },
@@ -3547,6 +3570,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
           onItem: (item) => {
             menuTurno = 'cerrado';
             categoriaMenu = null;
+            if (item?.tipo === 'equipar' && abrirHojaEquipar(actId)) return;
             if ((item?.tipo === 'lanzar_hechizo' || item?.tipo === 'activar_habilidad' || item?.tipo === 'lanzar_hechizo_categoria')) {
               modoUso = {
                 tipo: item.tipo === 'activar_habilidad' ? 'activar_habilidad' : 'lanzar_hechizo',
@@ -4358,6 +4382,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
   // Función de desmontaje
   function desmontar() {
     montada = false;
+    hojaEquipar?.cerrar();
     if (typeof bajaVolver === 'function') bajaVolver();
     if (typeof bajaRetener === 'function') bajaRetener();
     if (temporizadorAvisoInfo !== null) {

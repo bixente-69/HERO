@@ -4,7 +4,7 @@ import {
 } from '../nucleo/comprobaciones.js';
 import { comprobarTurnoDeFigura } from '../nucleo/turno.js';
 import { figuraPorId } from '../nucleo/estado.js';
-import { monstruosALaVista, zonaDeBusqueda } from '../nucleo/zona.js';
+import { zonaDeBusqueda } from '../nucleo/zona.js';
 import {
   anotarOroHallado,
   anotarObjetoHallado,
@@ -159,10 +159,7 @@ export function aplicar(ctx, accion) {
       ctx.rechazar('objetivo_invalido');
     }
 
-    if (monstruosALaVista(ctx.estado, figura).length > 0) {
-      ctx.rechazar('monstruos_a_la_vista');
-    }
-
+    // 25/12/2026 (M14): el libro (pág. 21) deja las cosas del caído a quien esté en su habitación, haya o no monstruos.
     if (accion.objeto) {
       if (!tieneObjetoMuerto(muerto, accion.objeto)) {
         ctx.rechazar('objeto_no_poseido');
@@ -248,7 +245,7 @@ export function aplicar(ctx, accion) {
   }
 
   if (indice < 0) {
-    // Si no hay en suelo pero hay un héroe muerto en la misma zona sin monstruos a la vista
+    // Si no hay en suelo pero hay un héroe muerto en la misma zona
     const muertoCercano = (ctx.estado.figuras ?? []).find((f) => (
       f
       && f.bando === 'heroe'
@@ -267,9 +264,6 @@ export function aplicar(ctx, accion) {
       )
     ));
     if (muertoCercano) {
-      if (monstruosALaVista(ctx.estado, figura).length > 0) {
-        ctx.rechazar('monstruos_a_la_vista');
-      }
       if (accion.objeto) {
         if (!tieneObjetoMuerto(muertoCercano, accion.objeto)) {
           ctx.rechazar('objeto_no_poseido');
