@@ -929,6 +929,10 @@
           "archivo": "general_hambre.jpg",
           "estado": "listo"
         },
+        "escena.general.cura_sin_usar": {
+          "archivo": "general_cura_sin_usar.jpg",
+          "estado": "listo"
+        },
         "escena.rafaga_arcana": {
           "archivo": "rafaga_arcana.jpg",
           "estado": "listo",

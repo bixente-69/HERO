@@ -16,7 +16,7 @@ import { anotarOroHallado } from './hallazgos.js';
  * Devuelve un array de opciones { id } ordenadas por id.
  * Quien carga el oro de Ollar (R10) también puede salvarse así: es su única excepción (decisión 172, 20/12/2026).
  */
-export function candidatosRescate(ctx, figura) {
+export function candidatosRescate(ctx, figura, { ignorarAccion = false } = {}) {
   const candidatos = [];
   const yaVistos = new Set();
   const catalogo = ctx.estado?.datos?.catalogo ?? {};
@@ -66,7 +66,7 @@ export function candidatosRescate(ctx, figura) {
   // (b) Hechizos
   const turno = ctx.estado?.turno ?? {};
   const yaActuo = turno.fase === 'heroes' && turno.actor === figura?.id && turno.accion_usada === true;
-  if (!yaActuo) {
+  if (!yaActuo || ignorarAccion) {
     for (const item of (figura?.hechizos ?? [])) {
       const ref = typeof item === 'string' ? item : (item?.ref ?? item?.id);
       const usado = typeof item === 'object' && item?.usado === true;
@@ -108,6 +108,42 @@ export function candidatosRescate(ctx, figura) {
 
   candidatos.sort((a, b) => a.id.localeCompare(b.id));
   return candidatos;
+}
+
+export const IMAGEN_CURA_SIN_USAR = 'escena.general.cura_sin_usar';
+
+/**
+ * 25/12/2026: quien muere buscando tesoro con un hechizo de curarse sin gastar no puede lanzarlo (ya usó su acción).
+ * La regla no cambia; esto devuelve el hechizo que llevaba para contárselo con una rima, o null si no es el caso.
+ */
+export function curaSinUsar(ctx, figura) {
+  const turno = ctx.estado?.turno ?? {};
+  if (figura?.bando !== 'heroe' || turno.fase !== 'heroes' || turno.actor !== figura.id) return null;
+  if (turno.accion_usada !== true || turno.accion !== 'buscar_tesoro') return null;
+  const opcion = candidatosRescate(ctx, figura, { ignorarAccion: true }).find((c) => c.id.startsWith('hechizo:'));
+  if (!opcion) return null;
+  const ref = opcion.id.slice('hechizo:'.length);
+  const entrada = resolverEntrada(ctx.estado?.datos?.catalogo ?? {}, ref)?.entrada ?? (ctx.catalogo ? ctx.catalogo(ref) : null);
+  return { ref, nombre: entrada?.nombre ?? 'El hechizo de curar' };
+}
+
+function contarCuraSinUsar(ctx, figura, cura, causa) {
+  // El motor no sabe cómo se llama el personaje: {heroe} lo rellena el guion (07_JUGAR/controlador/guion.js).
+  const culpable = causa === 'trampa' ? 'y hallaste en la trampa un final taciturno.' : 'y un monstruo te dio un final taciturno.';
+  ctx.emitir({
+    tipo: 'momento',
+    id: `cura_sin_usar_${figura.id}`,
+    titulo: 'La cura en la mano',
+    texto: `Buscando tesoros gastaste tu turno\n${culpable}\nMás te valía haberte recuperado:\nllevabas la cura y no la has usado.`,
+    mesa: `{heroe} muere. ${cura.nombre} no se puede lanzar: ya gastó su acción buscando tesoro.`,
+    imagen: IMAGEN_CURA_SIN_USAR,
+    efectos: [],
+    dados: [],
+  });
+  // Va justo detrás de la muerte: antes partiría la escena del golpe, y al final saldría ya en el turno de otro.
+  const momento = ctx.eventos.pop();
+  const iMuerte = ctx.eventos.findLastIndex((e) => e.tipo === 'figura_muerta' && e.figura === figura.id);
+  ctx.eventos.splice(iMuerte < 0 ? ctx.eventos.length : iMuerte + 1, 0, momento);
 }
 
 /**
@@ -217,7 +253,9 @@ export function tratarDanoRecibido(ctx, figura, info = {}) {
 
     const candidatos = candidatosRescate(ctx, figura);
     if (candidatos.length === 0) {
+      const cura = curaSinUsar(ctx, figura);
       morir(ctx, figura, causa);
+      if (cura) contarCuraSinUsar(ctx, figura, cura, causa);
       return;
     }
 

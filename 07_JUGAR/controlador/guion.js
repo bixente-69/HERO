@@ -86,9 +86,11 @@ export function construirGuion(eventos, lector) {
       case 'momento': {
         if (ev.titulo == null) break;
         grupo += 1;
+        // «La cura en la mano» (25/12/2026): el aviso vale para cualquier héroe; aquí se pone el nombre del que ha muerto.
+        const caido = String(ev.id ?? '').startsWith('cura_sin_usar_') ? (lector.figura(ev.id.slice('cura_sin_usar_'.length))?.nombre || 'El héroe') : null;
         poner(i, -1, {
           tipo: 'momento', momento_id: ev.id ?? '', titulo: ev.titulo,
-          texto: ev.texto ?? '', mesa: ev.mesa ?? null, imagen: ev.imagen ?? null,
+          texto: ev.texto ?? '', mesa: caido ? (ev.mesa ?? '').replace('{heroe}', () => caido) : (ev.mesa ?? null), imagen: ev.imagen ?? null,
           ...(ev.imagen_final ? { imagen_final: ev.imagen_final } : {}),
           ...eleccionDeMomento(ev, lector),
           efectos: Array.isArray(ev.efectos) ? structuredClone(ev.efectos) : [],

@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-24 · app 0.38.5 -->
+<!-- cuaderno: actualizado 2026-12-25 · app 0.38.6 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **25/12/2026 · versión 0.38.6** · **«La cura en la mano»**: si un héroe muere **buscando tesoro** con un hechizo de curarse sin gastar, una escena le cuenta por qué no pudo lanzarlo. La regla no cambia: buscar tesoro gasta la acción, y sin acción solo salva una poción.
 - **24/12/2026 · versión 0.38.5** · **Dominado con 0 Puntos Mentales**: terminar su turno le cuenta como **descanso** (recupera 1 PM), y al empezar el siguiente ya tira 1 dado para librarse. Antes no podía librarse nunca. También en partidas ya empezadas.
 - **24/12/2026 · versión 0.38.4** · **Monstruo errante**, en todas las misiones: al salir su carta aparece junto a ti el monstruo de la misión y **te ataca en el acto**. Antes la carta salía siempre vacía.
 - **24/12/2026 · versión 0.38.4** · **Mazo de tesoro completo**, en todas las misiones: 25 cartas en vez de 12, con 6 de Monstruo Errante, 4 de peligro y 3 Pociones Curativas. Buscar tesoro es más arriesgado.
@@ -140,7 +141,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 - **Rozando la punta de una esquina** (la línea pasa justo por el pico de una pared): desde ahí se ve medio cuerpo del enemigo. Se puede **lanzar un hechizo**, pero **no disparar** (la app te dirá que es casi imposible).
 - **Dados de combate**: el que ataca tira sus dados; cada **calavera** es un golpe. El que defiende tira los suyos: el héroe para con **escudo blanco**, el monstruo con **escudo negro**. **Daño = calaveras − escudos** (mínimo 0).
 - **Tus dados** son los que salen en tu carta y en tu hoja: **ya incluyen el arma y la armadura que llevas puestas**. Un arma no se suma a otra: cuenta la que usas en ese ataque, la de cerca o la de distancia (R14).
-- **Puntos de cuerpo (PC)**: si llegan a 0, el héroe muere, salvo que en ese momento beba una poción curativa o, si sabe un hechizo que cura y aún no ha hecho su acción, se lo lance a sí mismo.
+- **Puntos de cuerpo (PC)**: si llegan a 0, el héroe muere, salvo que en ese momento beba una poción curativa o, si sabe un hechizo que cura y aún no ha hecho su acción, se lo lance a sí mismo. **Ojo:** buscar tesoro gasta la acción; si vas justo de Cuerpo, cúrate antes de buscar.
 
 ## Magia
 <!-- para: deshero -->

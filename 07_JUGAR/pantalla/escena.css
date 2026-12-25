@@ -2424,6 +2424,14 @@ to {
 .momento-ceja { margin:0 0 8px; color:#e7bd65; text-transform:uppercase; letter-spacing:.2em; font:700 12px/1.2 system-ui,sans-serif; }
 .momento-titulo { margin:0; color:#ffe09a; font:700 clamp(32px,8vw,64px)/1.02 Georgia,serif; text-shadow:0 3px 14px #000; }
 .momento-texto { margin:16px auto 0; max-width:42rem; font:clamp(17px,3.8vw,22px)/1.55 Georgia,serif; text-wrap:balance; }
+.momento-historia[data-momento^="cura_sin_usar_"] .momento-texto { white-space:pre-line; }
+/* En el móvil de pie la imagen se encoge para que se vean la calavera, el papel y la mano; abajo se funde con el fondo. */
+@media (max-aspect-ratio:3/4) {
+  .momento-historia[data-momento^="cura_sin_usar_"] .momento-imagen {
+    background-size:auto 64%; background-position:58% top; background-repeat:no-repeat;
+    -webkit-mask-image:linear-gradient(#000 42%,transparent 63%); mask-image:linear-gradient(#000 42%,transparent 63%);
+  }
+}
 .momento-mesa {
   display:flex; gap:12px; align-items:flex-start; max-width:38rem; margin:18px auto 0;
   padding:14px 16px; text-align:left; border:1px solid rgba(231,189,101,.62); border-radius:12px;
