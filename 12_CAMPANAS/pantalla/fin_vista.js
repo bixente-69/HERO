@@ -145,6 +145,8 @@ export function dibujarFin(raiz, contexto = {}) {
         return;
       }
 
+      catalogo = controlador.catalogoEquipo?.() ?? {}; // para llamar a cada premio por su nombre («Anillo de Fortaleza»)
+
       if (libroDoc.campana_id) {
         try {
           campanaDoc = await controlador.campana(libroDoc.campana_id);

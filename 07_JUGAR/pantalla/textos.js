@@ -253,9 +253,9 @@ export function textoMotivo(motivo, detalle) {
   return 'No se puede hacer eso ahora.';
 }
 
-export function textoPendiente(para) {
+export function textoPendiente(para, heroe) {
   const texto = FRASES.pendientes?.[para];
-  if (typeof texto === 'string') return texto;
+  if (typeof texto === 'string') return texto.replace('{heroe}', () => heroe || 'este héroe');
   return para ? `Pendiente: ${String(para).replace(/_/g, ' ')}.` : 'Pendiente de resolver.';
 }
 

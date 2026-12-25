@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-25 · app 0.40.0 -->
+<!-- cuaderno: actualizado 2026-12-25 · app 0.40.1 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **25/12/2026 · versión 0.40.1** · **La tienda de la web vende lo mismo que la del PC**: en cada campaña salen solo los artículos de esa campaña. Antes la web los enseñaba todos juntos. Lo que ya hayáis comprado no se pierde. El **Escudo vikingo** suma **1 dado** de defensa: con los 2 del héroe son los 3 de su carta (la web sumaba 3, de más).
 - **25/12/2026 · versión 0.40.0** · **Once cartas nuevas en el Alquimista** de todas las campañas (R19): seis entre pociones, frascos y un muñeco, y cinco **pergaminos** de un solo uso que puede leer cualquier héroe. Qué hace cada una, en «Equipo, pociones y tesoros».
 - **25/12/2026 · versión 0.39.2** · **Anillo de Hechizos** (premio de la misión 14): si lo llevas **puesto**, al empezar cada misión la app te pregunta qué hechizo guardas en él, y ese puedes lanzarlo **dos veces**, en turnos distintos (R20). En una misión ya empezada no pregunta: vale desde la siguiente.
 - **25/12/2026 · versión 0.39.2** · **Cuatro pociones que no hacían nada**: la **élfica de curación**, la **Heroica** de La Luna del Terror, la de **Calidez** y la de **Resistencia mágica** (R20). También en partidas ya empezadas.

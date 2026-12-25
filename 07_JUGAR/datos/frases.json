@@ -431,7 +431,7 @@
     "trampa_dados": "Tira los dados correspondientes al efecto de la trampa.",
     "cura_dados": "Tira 1 dado rojo: recuperas ese número de puntos de Cuerpo, sin pasar de tu máximo.",
     "destino_tras_trampa": "Elige la casilla de destino tras caer en la trampa.",
-    "anillo_hechizos": "Anillo de Hechizos: ¿qué hechizo guardas en él? Podrás lanzarlo dos veces en esta misión, en turnos distintos.",
+    "anillo_hechizos": "Anillo de Hechizos de {heroe}: ¿qué hechizo guarda en él? Podrá lanzarlo dos veces en esta misión, en turnos distintos.",
     "salvar_heroe": "Usa una poción o hechizo de curación para evitar la muerte.",
     "objetivo": "Selecciona el objetivo para tu acción.",
     "habilidad": "Elige si deseas activar la habilidad o selecciona su efecto.",

@@ -2879,6 +2879,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     } else if (sit.pendiente?.tipo === 'eleccion') {
       const zonaElec = dibujarZonaEleccion(doc, {
         sit,
+        nombreActor: resolverNombreActor(sit.pendiente.actor, controlador),
         onElegir: (opcionId) => {
           ejecutarAccion(async () => {
             await controlador.eleccion(opcionId);

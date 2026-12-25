@@ -169,15 +169,15 @@ export function dibujarZonaDados(doc, {
 /**
  * Dibuja la zona de elección pendiente.
  * @param {object} doc - Documento DOM mínimo.
- * @param {object} params - { sit, onElegir }
+ * @param {object} params - { sit, nombreActor, onElegir }
  * @returns {object} Nodo data-zona="eleccion"
  */
-export function dibujarZonaEleccion(doc, { sit, onElegir }) {
+export function dibujarZonaEleccion(doc, { sit, nombreActor, onElegir }) {
   const cont = doc.createElement('div');
   cont.setAttribute('data-zona', 'eleccion');
 
   const titulo = doc.createElement('h3');
-  titulo.textContent = textoPendiente(sit?.pendiente?.para);
+  titulo.textContent = textoPendiente(sit?.pendiente?.para, nombreActor);
   cont.append(titulo);
   if (sit?.pendiente?.aviso) {
     const pAviso = doc.createElement('p');
