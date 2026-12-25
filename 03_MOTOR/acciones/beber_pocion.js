@@ -13,6 +13,9 @@ import { daDosAtaques } from '../nucleo/equipo_pasivo.js';
 export const tipo = 'beber_pocion';
 export const tanda = 'A3d';
 
+// La Poción de Calidez también se bebe cuando se quiera: tras un daño de hielo solo cura más.
+const MOMENTOS_LIBRES = ['cualquier_momento', 'despues_de_dano_de_hielo'];
+
 export function aplicar(ctx, accion) {
   const figura = obtenerFiguraActor(ctx);
   if (figura.vivo === false) {
@@ -27,7 +30,7 @@ export function aplicar(ctx, accion) {
   const resuelta = pocionId && typeof pocionId === 'string' ? resolverEntrada(catalogo, pocionId) : null;
   const momento = entradaCatalogo?.momento ?? resuelta?.entrada?.momento ?? resuelta?.momento;
 
-  if (momento !== 'cualquier_momento') {
+  if (!MOMENTOS_LIBRES.includes(momento)) {
     comprobarTurnoDeFigura(ctx, figura);
   }
 

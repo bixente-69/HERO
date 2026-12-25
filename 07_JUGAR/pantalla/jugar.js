@@ -3151,7 +3151,9 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
               : (rg.reparto === 'equitativo' && nCobran > 1
                 ? `Oro: ${rg.oro} a repartir entre ${nCobran} (${Math.floor(rg.oro / nCobran)} cada uno)`
                 : `Oro: ${rg.oro}`);
-            const objG = Array.isArray(rg.objetos) && rg.objetos.length > 0 ? `${typeof controlador?.campana === 'function' && controlador.campana() ? 'Objetos para un héroe (lo elegís al anotar en el libro)' : 'Objetos'}: ${rg.objetos.map((ref) => resolverNombreActor(ref, controlador) || ref).join(', ')}` : '';
+            const objetosG = Array.isArray(rg.objetos) ? [...new Set(rg.objetos)] : [];
+            const unoPorHeroe = objetosG.length < (rg.objetos?.length ?? 0); // el mismo repetido: Telor 12, un Anillo de Fortaleza para cada uno
+            const objG = objetosG.length > 0 ? `${typeof controlador?.campana === 'function' && controlador.campana() ? (unoPorHeroe ? 'Un objeto para cada héroe (se reparten al anotar en el libro)' : 'Objetos para un héroe (lo elegís al anotar en el libro)') : 'Objetos'}: ${objetosG.map((ref) => resolverNombreActor(ref, controlador) || ref).join(', ')}` : '';
             const notasG = rg.notas ? `Notas: ${rg.notas}` : '';
             pGeneral.textContent = [oroG, objG, notasG].filter(Boolean).join(' · ');
             if (pGeneral.textContent) zonaRec.append(pGeneral);

@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-25 · app 0.39.1 -->
+<!-- cuaderno: actualizado 2026-12-25 · app 0.39.2 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,9 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **25/12/2026 · versión 0.39.2** · **Anillo de Hechizos** (premio de la misión 14): si lo llevas **puesto**, al empezar cada misión la app te pregunta qué hechizo guardas en él, y ese puedes lanzarlo **dos veces**, en turnos distintos (R20). En una misión ya empezada no pregunta: vale desde la siguiente.
+- **25/12/2026 · versión 0.39.2** · **Cuatro pociones que no hacían nada**: la **élfica de curación**, la **Heroica** de La Luna del Terror, la de **Calidez** y la de **Resistencia mágica** (R20). También en partidas ya empezadas.
+- **25/12/2026 · versión 0.39.2** · **La Profecía de Telor, misión 12**: al ganar hay un **Anillo de Fortaleza para cada héroe** que cobra; antes se daba uno solo. **El Laberinto de Melar (misión 5)**: la poción curativa cura 2 puntos también si la partida se empezó antes.
 - **25/12/2026 · versión 0.39.1** · **Las pociones de Fuerza, Defensa y Heroica** del mazo de tesoro ya se pueden beber y hacen lo que dice su carta (R18). La **Poción curativa** que dan las misiones también: cura hasta **4 puntos** (2 en la misión 5) y salva al caer a 0. Si llevas varias, cada botón de «Beber poción» dice cuál es. Vale en partidas ya empezadas.
 - **25/12/2026 · versión 0.39.1** · **Tres arreglos del equipo**: el segundo golpe de las **Dagas gemelas** ya no suma el Cinturón del Poder; si te quitan el equipo, la **Coraza** deja de frenarte hasta que la recuperes; y el movimiento que corrijáis a mano se respeta al continuar la partida.
 - **25/12/2026 · versión 0.39.0** · **Retorno a Barak Tor (misión 14)**: **ningún hechizo** afecta al **Señor de los Brujos**, tampoco Dormir ni Tempestad (igual en Barak Tor, misión 12), y ya lanza sus **dos** hechizos de Miedo. Empieza en la casilla del libro, junto al trono. Si el grupo entra **sin el Filo del Espíritu**, la espada os espera en la escalera (R17). Lo de los hechizos vale en partidas ya empezadas; la espada y la casilla, solo en las nuevas.
@@ -187,6 +190,8 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 - **Beber una poción es gratis**; usar un pergamino gasta la acción.
 - **Pociones del mazo (R18)**: **Fuerza**, 2 dados más en tu próximo ataque (con las Dagas gemelas, solo en el primer golpe; igual el hechizo Valentía). **Defensa**, 2 dados más la próxima vez que tires defensa. **Heroica**, bébela antes de atacar y haces **dos ataques en lugar de uno**, sin moverte entre ellos; no se suma al Azote de Orcos ni a las Dagas gemelas. Fuerza y Defensa duran hasta que se gastan, aunque pase el turno.
 - **Poción curativa de las misiones (R18)**: recuperas hasta **4 puntos** de Cuerpo (2 en la misión 5), sin pasar de tu máximo, y te salva si caes a 0.
+- **Más pociones (R20)**: **élfica de curación**, recuperas todo el Cuerpo; te salva si caes a 0. **Heroica** de La Luna del Terror, igual que la del mazo. **Calidez**, recuperas 1 punto, o 2 si la bebes **justo después** de que te haga daño el hielo (Escalofrío, una Bóveda de hielo o un Río helado), antes de moverte o hacer tu acción; te salva si caes a 0. **Resistencia mágica**, te quita el hechizo de Zargon que estés sufriendo; si no sufres ninguno, anula el próximo que te lance.
+- **Anillo de Hechizos (R20)**: con él puesto, al empezar la misión eliges uno de tus hechizos y puedes lanzarlo dos veces, en turnos distintos. Si te lo quitas, pierdes la segunda vez mientras no te lo vuelvas a poner. El segundo lanzamiento también cuesta su punto de Mente.
 - **Dar un objeto** a otro héroe es gratis desde «…».
 - **Cartas de tesoro**: dan oro, pociones u objetos, pero 10 de las 25 traen un peligro (4) o un monstruo errante (6). Esas vuelven al mazo y pueden salir otra vez.
 - **Monstruo errante**: aparece pegado a quien buscaba, el que diga la misión, y le ataca en el acto; te defiendes y sigues tu turno. Si no cabe pegado a ti, sale lo más cerca posible y no ataca hasta el turno de Zargon. En El Castillo Misterioso (misión 10) es el Fantasma de Ollar: se ríe y desaparece.

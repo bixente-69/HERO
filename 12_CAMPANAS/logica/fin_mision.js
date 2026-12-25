@@ -81,6 +81,7 @@ export function propuestaDePremios({ libro, personajes = [], catalogo = {} } = {
   const premiosPropuestos = [];
 
   let turno = 0;
+  const conCopia = new Map(); // objeto repetido (uno para cada héroe) -> quienes ya tienen el suyo
 
   for (const objeto of payload.premios) {
     const entradaObj = buscarEntrada(catalogo, objeto);
@@ -98,6 +99,9 @@ export function propuestaDePremios({ libro, personajes = [], catalogo = {} } = {
     }
 
     elegibles[objeto] = structuredClone(candidatos);
+    const yaTienen = conCopia.get(objeto) ?? new Set();
+    conCopia.set(objeto, yaTienen);
+    candidatos = candidatos.filter((id) => !yaTienen.has(id));
 
     if (candidatos.length === 0) {
       premiosPropuestos.push({ objeto, para: null });
@@ -112,7 +116,8 @@ export function propuestaDePremios({ libro, personajes = [], catalogo = {} } = {
       });
 
       const preferidos = puedenEquipar.length > 0 ? puedenEquipar : candidatos;
-      const elegido = preferidos[turno % preferidos.length];
+      const elegido = preferidos[(yaTienen.size > 0 ? 0 : turno) % preferidos.length];
+      yaTienen.add(elegido);
       premiosPropuestos.push({ objeto, para: elegido });
       turno += 1;
     }
@@ -169,9 +174,13 @@ export function aplicarFinDeMision({ libro, personajes = [], premios = [], catal
   // Validación de premios si hubo victoria
   if (payload.resultado === RESULTADOS_MISION.VICTORIA && Array.isArray(payload.premios)) {
     const { elegibles: mapaElegibles } = propuestaDePremios({ libro, personajes, catalogo });
+    const vistas = new Map(); // cuántas copias de cada objeto se han comprobado ya
+    const repartidas = new Map(); // objeto -> héroes que ya tienen su copia
     for (const objRef of payload.premios) {
       const refSegura = typeof objRef === 'string' ? objRef : 'desconocido';
-      const asignacion = listaPremios.find((p) => p.objeto === objRef);
+      const copia = vistas.get(objRef) ?? 0;
+      vistas.set(objRef, copia + 1);
+      const asignacion = listaPremios.filter((p) => p.objeto === objRef)[copia];
       if (!asignacion) {
         return {
           ok: false,
@@ -180,7 +189,17 @@ export function aplicarFinDeMision({ libro, personajes = [], premios = [], catal
         };
       }
       const elegiblesObj = mapaElegibles[objRef] ?? [];
-      if (elegiblesObj.length > 0) {
+      const suyos = repartidas.get(objRef) ?? new Set();
+      repartidas.set(objRef, suyos);
+      if (asignacion.para && suyos.has(asignacion.para)) {
+        return {
+          ok: false,
+          motivo: 'premios_invalidos',
+          texto: `«${refSegura}» es uno para cada héroe: no se le pueden dar dos al mismo.`,
+        };
+      }
+      if (asignacion.para) suyos.add(asignacion.para);
+      if (elegiblesObj.length > copia) {
         if (!asignacion.para || !elegiblesActivos.has(asignacion.para)) {
           return {
             ok: false,
@@ -195,6 +214,10 @@ export function aplicarFinDeMision({ libro, personajes = [], premios = [], catal
           texto: `No hay héroes elegibles para recibir el objeto «${refSegura}».`,
         };
       }
+    }
+    // Ni un objeto de más: solo cuentan las asignaciones de lo que la misión da.
+    if (listaPremios.some((p) => p?.para && listaPremios.filter((q) => q?.para && q.objeto === p.objeto).length > (vistas.get(p.objeto) ?? 0))) {
+      return { ok: false, motivo: 'premios_invalidos', texto: 'Se están repartiendo más objetos de los que da la misión.' };
     }
   }
 

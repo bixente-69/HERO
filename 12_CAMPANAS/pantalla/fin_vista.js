@@ -41,6 +41,9 @@ export const TXB2 = {
   volverLibro: 'Volver al libro de campaña',
 };
 
+/** Cuántas copias del mismo premio hay antes de esa posición de la lista. */
+const copiasAntes = (premios, indice) => premios.slice(0, indice).filter((ref) => ref === premios[indice]).length;
+
 function asegurarEstilos(doc) {
   const head = doc?.head || doc?.defaultView?.document?.head || (typeof document !== 'undefined' ? document?.head : null);
   if (!head) return;
@@ -111,7 +114,7 @@ export function dibujarFin(raiz, contexto = {}) {
   let campanaDoc = null;
   let catalogo = {};
   let personajes = [];
-  const asignaciones = new Map();
+  let asignaciones = []; // una por premio, en el orden de payload.premios: puede haber varios iguales (uno para cada héroe)
   let elegiblesPorObjeto = {};
   let procesandoAnotar = false;
 
@@ -160,22 +163,18 @@ export function dibujarFin(raiz, contexto = {}) {
         try {
           const resProp = await controlador.propuestaDePremios(libroId);
           if (resProp?.ok && Array.isArray(resProp.premios)) {
-            for (const item of resProp.premios) {
-              if (item?.objeto) {
-                asignaciones.set(item.objeto, item.para ?? null);
-              }
-            }
+            const propuestos = [...resProp.premios];
+            asignaciones = payload.premios.map((obj) => {
+              const i = propuestos.findIndex((item) => item?.objeto === obj);
+              return i < 0 ? null : (propuestos.splice(i, 1)[0].para ?? null);
+            });
           }
           if (resProp?.elegibles) {
             elegiblesPorObjeto = resProp.elegibles;
           }
         } catch (_) {}
 
-        for (const obj of payload.premios) {
-          if (!asignaciones.has(obj)) {
-            asignaciones.set(obj, null);
-          }
-        }
+        if (asignaciones.length !== payload.premios.length) asignaciones = payload.premios.map(() => null);
       }
 
       estadoVista = 'listo';
@@ -199,9 +198,7 @@ export function dibujarFin(raiz, contexto = {}) {
       const payload = libroDoc?.resultado_pendiente;
       const premiosPayload = [];
       if (payload?.resultado === RESULTADOS_MISION.VICTORIA) {
-        for (const [objeto, para] of asignaciones.entries()) {
-          premiosPayload.push({ objeto, para });
-        }
+        (payload.premios ?? []).forEach((objeto, i) => premiosPayload.push({ objeto, para: asignaciones[i] ?? null }));
       }
 
       const res = await controlador.anotar(libroId, premiosPayload);
@@ -505,7 +502,7 @@ export function dibujarFin(raiz, contexto = {}) {
           .filter((h) => h.vivo === true && h.entro === true && h.cobra === true)
           .map((h) => h.personaje);
 
-        for (const objRef of listaPremios) {
+        listaPremios.forEach((objRef, indice) => {
           const li = doc.createElement('li');
           li.setAttribute('role', 'listitem');
           li.setAttribute('data-objeto', objRef || '');
@@ -528,7 +525,7 @@ export function dibujarFin(raiz, contexto = {}) {
 
           // Grupo de botones para asignar tocando al héroe
           const candidatos = elegiblesPorObjeto[objRef] ?? elegiblesDefault;
-          const asignadoActual = asignaciones.get(objRef);
+          const asignadoActual = asignaciones[indice] ?? null;
 
           const divAsignacion = doc.createElement('div');
           divAsignacion.setAttribute('role', 'radiogroup');
@@ -560,7 +557,10 @@ export function dibujarFin(raiz, contexto = {}) {
               btnHeroe.textContent = nom;
 
               btnHeroe.addEventListener('click', () => {
-                asignaciones.set(objRef, hId);
+                // Si ese héroe ya tenía otra copia del mismo objeto, se cambian: nadie se queda con dos.
+                const otra = asignaciones.findIndex((para, j) => j !== indice && listaPremios[j] === objRef && para === hId);
+                if (otra >= 0) asignaciones[otra] = asignadoActual;
+                asignaciones[indice] = hId;
                 render();
               });
 
@@ -570,7 +570,7 @@ export function dibujarFin(raiz, contexto = {}) {
 
           li.append(divAsignacion);
 
-          if (!asignadoActual && candidatos.length > 0) {
+          if (!asignadoActual && candidatos.length > copiasAntes(listaPremios, indice)) {
             const spanFalta = doc.createElement('span');
             spanFalta.setAttribute('data-campo', 'aviso-asignacion');
             spanFalta.className = 'camp-fin-falta-asignar';
@@ -579,7 +579,7 @@ export function dibujarFin(raiz, contexto = {}) {
           }
 
           ulPremios.append(li);
-        }
+        });
         secPremios.append(ulPremios);
       } else {
         const pSinPremios = doc.createElement('p');
@@ -598,11 +598,11 @@ export function dibujarFin(raiz, contexto = {}) {
     // Comprobación de si todo está asignado
     let todoAsignado = true;
     if (esVictoria && listaPremios.length > 0) {
-      for (const objRef of listaPremios) {
+      for (const [indice, objRef] of listaPremios.entries()) {
         const candidatos = elegiblesPorObjeto[objRef] ?? heroesPayload
           .filter((h) => h.vivo === true && h.entro === true && h.cobra === true)
           .map((h) => h.personaje);
-        if (candidatos.length > 0 && !asignaciones.get(objRef)) {
+        if (candidatos.length > copiasAntes(listaPremios, indice) && !asignaciones[indice]) {
           todoAsignado = false;
           break;
         }

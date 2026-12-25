@@ -60,8 +60,17 @@ export function resultadoParaCampana({ situacion, estado, personajes, paquete, c
   const tesoros = paquete?.catalogo?.mobiliario_tesoros_elementos ?? {};
   const esPremio = (ref) => Object.hasOwn(catalogoEquipo, ref)
     || (Object.hasOwn(tesoros, ref) && tesoros[ref]?.subtipo === 'artefacto' && tesoros[ref]?.colocable_en_mapa === false);
+  // 25/12/2026 (R20): si la misión da el mismo objeto a cada héroe (Telor 12, cuatro Anillos de Fortaleza), va uno por héroe que cobra;
+  // lo que se arrastra a la misión siguiente no se cuenta otra vez.
+  const cobradores = heroes.filter((h) => h.vivo && h.entro && h.cobra).length;
+  const copias = new Map();
+  const porMision = objetosGenerales.filter((ref) => {
+    if (arrastraDeSet.has(ref)) return false;
+    copias.set(ref, (copias.get(ref) ?? 0) + 1);
+    return copias.get(ref) <= Math.max(1, cobradores);
+  });
   const entregados = resultado === 'victoria'
-    ? [...new Set([...objetosGenerales.filter((ref) => !arrastraDeSet.has(ref)), ...arrastra])]
+    ? [...porMision, ...new Set(arrastra.filter((ref) => !copias.has(ref)))]
     : [];
   const premios = resultado === 'victoria'
     ? entregados.filter(esPremio)

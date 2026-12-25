@@ -1464,7 +1464,7 @@ export function crearControlador(deps = {}) {
       if (cerrada && !esPractica) {
         const resumen = motor.resumenMision(est);
         if (resumen?.recompensa_sugerida) {
-          resumen.recompensa_sugerida = { ...resumen.recompensa_sugerida, objetos: partidaActual.campana ? [] : (general?.objetos ?? []) };
+          resumen.recompensa_sugerida = { ...resumen.recompensa_sugerida, objetos: partidaActual.campana ? [] : [...new Set(general?.objetos ?? [])] }; // cada héroe recibe la lista: uno repetido (Telor 12) es uno para cada uno
         }
         const por_heroe = general?.por_heroe ?? null;
         for (const pj of personajesActuales) {

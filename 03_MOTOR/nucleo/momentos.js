@@ -220,6 +220,12 @@ function objetivosDano(ctx, efecto, disparador) {
   return actor ? [actor] : [];
 }
 
+/** ¿El suceso en curso es una Bóveda de hielo o un Río helado, los dos que nombra la carta de la Poción de Calidez? */
+function esDeHielo(ctx) {
+  const momento = (ctx.estado.mision?.momentos ?? []).find((m) => m?.id === ctx._momentoEnCurso);
+  return /^(b[óo]vedas? de hielo|r[íi]os? helados?)/i.test(momento?.titulo ?? '');
+}
+
 function aplicarDano(ctx, efecto, disparador, dadosTodos) {
   const hechos = [];
   for (const figura of objetivosDano(ctx, efecto, disparador)) {
@@ -242,7 +248,7 @@ function aplicarDano(ctx, efecto, disparador, dadosTodos) {
       else ctx.emitir({ tipo: 'pm_cambiados', figura: figura.id, delta: -dano, pm_antes: antes, pm_despues: figura.pm, motivo: 'correccion' });
       if (campo === 'pc') {
         if (figura.pc <= 0) devolverEquipo(ctx, figura);
-        tratarDanoRecibido(ctx, figura, { origen: 'momento' });
+        tratarDanoRecibido(ctx, figura, { origen: 'momento', hielo: esDeHielo(ctx) });
       }
     }
     hechos.push({ tipo: 'dano', figura: figura.id, cantidad: dano, cifra: efecto.cifra ?? 'cuerpo' });

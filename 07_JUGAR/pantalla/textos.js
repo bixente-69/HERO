@@ -207,6 +207,9 @@ export function frase(evento, resolverNombre) {
   const nombre = aTexto(evento?.nombre ?? evento?.heroe ?? evento?.actor ?? evento?.figura, resolverNombre, true, 'heroe');
   if (tipo === 'heroe_en_espera') return segunTablero(`${nombre} espera fuera: entrará por la escalera cuando haya sitio`);
   if (tipo === 'heroe_entra') return segunTablero(`${nombre} entra por la escalera`);
+  if (tipo === 'hechizos_asignados' && evento.nota === 'Anillo de Hechizos') {
+    return `${nombre} guarda ${aTexto(evento.hechizos?.[0], resolverNombre, true, 'hechizo')} en el Anillo de Hechizos: podrá lanzarlo dos veces en esta misión.`;
+  }
   if (tipo === 'heroe_sin_sitio') return segunTablero(`${nombre} espera sitio en la escalera`);
   if (tipo === 'prueba_de_puerta') return evento?.resultado ? `${nombre} fuerza la puerta atrancada y la abre` : `${nombre} no consigue mover la puerta atrancada`;
   if (tipo === 'heroe_sale') return `${nombre} sale de la partida ${evento?.cobra ? 'y cobra su parte' : 'sin recompensa'}`;

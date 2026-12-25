@@ -1,3 +1,4 @@
+import { llevaAnilloHechizos } from './anillo_hechizos.js';
 import { entradaCatalogo, figuraPorId } from './estado.js';
 import { lineaDeVision, casillasDelSegmento } from '../geometria/vision.js';
 import { resolverEntrada } from './efectos.js';
@@ -111,7 +112,9 @@ export function hechizoDeFigura(figura, id, catalogo) {
   const cartas = (figura.hechizos ?? []).filter((item) => (typeof item === 'string' ? item : item?.ref ?? item?.id) === id);
   if (cartas.length > 0) {
     const registro = cartas.find((item) => !item?.usado) ?? cartas[0];
-    return { ref: id, usado: Boolean(registro?.usado), desde: 'carta', registro };
+    // R20: la segunda carta de un héroe es la del Anillo de Hechizos: sin él puesto, no se puede lanzar otra vez.
+    const gastada = figura.bando === 'heroe' && cartas.some((item) => item?.usado) && !llevaAnilloHechizos(figura);
+    return { ref: id, usado: Boolean(registro?.usado) || gastada, desde: 'carta', registro };
   }
 
   for (let i = 0; i < (figura.equipo ?? []).length; i++) {

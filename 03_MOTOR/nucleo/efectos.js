@@ -1,12 +1,13 @@
 import { clonar, elementoPorRef, figuraPorId } from './estado.js';
 import { debePedirTirada } from './tiradas.js';
 import { tratarDanoRecibido } from './muerte.js';
-import { danoAnulado } from './inmunidad.js';
+import { danoAnulado, frenaHechizo } from './inmunidad.js';
 import { casillasDePieza, parseCasilla, vecina } from './coordenadas.js';
 import { infoGeometria, puedePasar } from '../geometria/geometria.js';
 import { aplicar as colocarMonstruo } from '../acciones/colocar_monstruo.js';
 import { debeGuardarse } from './guardados.js';
 import { tirarParaRomper } from './rotura_estados.js';
+import { quitarEstado } from './estados.js';
 import { dadosEfectivos, iniciarAtaque } from './combate.js';
 import { abrirPuertaADistancia } from '../acciones/abrir_puerta.js';
 import { zonaDeBusqueda } from './zona.js';
@@ -247,6 +248,9 @@ function danoTrasResistencia(cantidad, resistencia, exitos) {
   return base;
 }
 
+// Los dos hechizos que nombra la carta de la Poción de Calidez.
+const HECHIZOS_DE_HIELO = ['hechizo_escalofrio', 'hechizo_tormenta_de_hielo'];
+
 function infligirDano(ctx, objetivo, cantidad, datos) {
   // A1: inmunes (Balur y el fuego, el Señor de los Brujos) e invulnerables (brebaje púrpura) no pierden cuerpo.
   const esHechizo = typeof datos.origenId === 'string' && ctx.estado.datos?.catalogo?.hechizos?.[datos.origenId] != null;
@@ -274,6 +278,7 @@ function infligirDano(ctx, objetivo, cantidad, datos) {
   tratarDanoRecibido(ctx, objetivo, {
     origen: origenDano(datos.contexto),
     atacante: datos.lanzador,
+    hielo: aplicado > 0 ? HECHIZOS_DE_HIELO.includes(datos.origenId) : objetivo.dano_hielo === true,
   });
 }
 
@@ -409,11 +414,31 @@ function procesarCuracion(ctx, datos, efecto, ids, indice, siguienteEfecto) {
         0
       );
     } else {
-      cantidad = cantidadCuracion(efecto.cantidad, actual, maximo);
+      // Poción de Calidez: cura más si lo último que le ha hecho daño es el hielo (dano_hielo lo borra su siguiente acción).
+      const pedida = objetivo.dano_hielo === true && efecto.cantidad_tras_hielo != null ? efecto.cantidad_tras_hielo : efecto.cantidad;
+      cantidad = cantidadCuracion(pedida, actual, maximo);
     }
     aplicarCuracion(ctx, datos, efecto, objetivo, cantidad);
   }
   ejecutarDesde(ctx, datos, siguienteEfecto);
+}
+
+/** Quita de `ids` a quien frena este hechizo de Zargon con la Poción de Resistencia mágica, que se gasta. */
+function sinResistentes(ctx, datos, ids) {
+  if (figuraPorId(ctx.estado, datos.lanzador)?.bando !== 'monstruo' || !ctx.estado.datos?.catalogo?.hechizos?.[datos.origenId]) return ids;
+  return ids.filter((id) => {
+    const figura = figuraPorId(ctx.estado, id);
+    const pocion = frenaHechizo(ctx.estado, figura);
+    if (!pocion) return true;
+    ctx.emitir({ tipo: 'dano_anulado', figura: id, cantidad: 0, motivo: 'inmune', fuente: datos.origenId });
+    quitarEstado(ctx, figura, pocion);
+    return false;
+  });
+}
+
+/** Los héroes de la zona (Nube de Terror), sin quien acaba de frenar el hechizo con la Poción de Resistencia mágica. */
+function heroesAlcanzados(ctx, datos) {
+  return heroesDeLaZona(ctx, datos.lanzador).filter((id) => !datos.frenado?.includes(id));
 }
 
 function duracionComoTexto(duracion) {
@@ -452,7 +477,7 @@ function aplicarEstado(ctx, datos, efecto) {
   const ids = efecto.sobre === 'lanzador'
     ? [datos.lanzador]
     : efecto.sobre === 'heroes_de_la_zona'
-      ? heroesDeLaZona(ctx, datos.lanzador)
+      ? heroesAlcanzados(ctx, datos)
       : datos.objetivos;
   for (const id of ids) {
     const figura = figuraValida(ctx, id);
@@ -475,6 +500,12 @@ function aplicarEstado(ctx, datos, efecto) {
     });
     // Dominación lanzada en el turno de Zargon: el héroe empieza a actuar para él en el turno siguiente.
     if ((efecto.modificadores ?? []).some((m) => m?.dominado === true)) yaNoActuaEsteTurno(ctx, figura.id);
+    // Poción de Resistencia mágica: si ya sufre hechizos de Zargon, los anula y se gasta; si no, espera al próximo.
+    if ((efecto.modificadores ?? []).some((m) => m?.frena_hechizo === true)) {
+      const sufridos = figura.estados.map((e) => e?.ref).filter((ref) => ctx.estado.datos?.catalogo?.hechizos?.[ref]?.tipo === 'terror');
+      for (const ref of sufridos) quitarEstado(ctx, figura, ref);
+      if (sufridos.length > 0) quitarEstado(ctx, figura, datos.origenId);
+    }
   }
 }
 
@@ -754,7 +785,7 @@ function ejecutarDesde(ctx, datos, indiceEfecto) {
       const ids = efecto.sobre === 'lanzador'
         ? [datos.lanzador]
         : efecto.sobre === 'heroes_de_la_zona'
-          ? heroesDeLaZona(ctx, datos.lanzador)
+          ? heroesAlcanzados(ctx, datos)
           : datos.objetivos;
       for (let i = 0; i < ids.length; i++) {
         const id = ids[i];
@@ -767,7 +798,7 @@ function ejecutarDesde(ctx, datos, indiceEfecto) {
       }
     }
   } else if (efecto.tipo === 'proyectil') {
-    const afectados = trazarProyectil(ctx, datos, efecto);
+    const afectados = sinResistentes(ctx, datos, trazarProyectil(ctx, datos, efecto));
     procesarDanoObjetivos(
       ctx,
       datos,
@@ -815,15 +846,21 @@ export function aplicarEfectos(ctx, {
     parametros: clonar(parametros) ?? {},
     contexto: clonar(contexto) ?? {},
   };
+  if (ids.length > 0) {
+    datos.objetivos = sinResistentes(ctx, datos, ids);
+    datos.frenado = ids.filter((id) => !datos.objetivos.includes(id));
+    if (datos.objetivos.length === 0) return;
+  }
   ejecutarDesde(ctx, datos, 0);
 }
 
 /**
- * 25/12/2026: las pociones del mazo son una «carta» en el catálogo, y la Poción curativa de las misiones un «tesoro»; lo que
+ * 25/12/2026: las pociones del mazo son una «carta» en el catálogo, y la curativa y la élfica de las misiones, un «tesoro»; lo que
  * las hace poción es su regla en efectos_motor. Solo valen las que la tienen.
  */
+const POCIONES_DE_MISION = ['pocion_curativa', 'pocion_elfica_curacion'];
 export function esCartaPocion(catalogo, id) {
-  return (entradaDeCatalogo(catalogo ?? {}, id)?.categoria === 'carta' || id === 'pocion_curativa') && catalogo.efectos_motor?.[id]?.categoria === 'pocion';
+  return (entradaDeCatalogo(catalogo ?? {}, id)?.categoria === 'carta' || POCIONES_DE_MISION.includes(id)) && catalogo.efectos_motor?.[id]?.categoria === 'pocion';
 }
 
 /** Resolutor complementario de trampa_dados, despachado por acciones/mover.js. */

@@ -3,7 +3,13 @@
 // - inmune: `figura.inmunidad`, que pone un suceso de misión:
 //     { salvo_armas: [...] }      solo le hieren los ataques con esas armas (Señor de los Brujos y el Filo del Espíritu);
 //     { hechizos_grupo: [...] }   no le hacen daño los hechizos de esos grupos (Balur y los hechizos de fuego).
-import { modificadoresDe } from './estados.js';
+import { efectoEstadoPrincipal, modificadoresDe } from './estados.js';
+
+/** 25/12/2026 (R20): la poción (Resistencia mágica) que le hace inmune al próximo hechizo de Zargon, o null. */
+export function frenaHechizo(estado, figura) {
+  return (figura?.estados ?? []).map((e) => e?.ref)
+    .find((ref) => (efectoEstadoPrincipal(estado, ref)?.modificadores ?? []).some((m) => m?.frena_hechizo === true)) ?? null;
+}
 
 export function danoAnulado(estado, objetivo, { arma, hechizo } = {}) {
   if (!objetivo) return null;

@@ -11,11 +11,12 @@ import { fusionarCatalogo } from './catalogo.js';
 
 // Entradas cuya regla cambió después de que hubiera partidas guardadas. Al cambiar otra regla, añadir aquí su id.
 export const REGLAS_AL_DIA = Object.freeze(['catalizador_arcano', 'rafaga_arcana',
-  'hechizo_miedo', 'hechizo_dominacion', 'hechizo_invocar_muertos_vivientes']);
+  'hechizo_miedo', 'hechizo_dominacion', 'hechizo_invocar_muertos_vivientes', 'pocion_heroica_luna']);
 
 // 25/12/2026: reglas que no existían cuando se guardó la partida. Se añaden si la partida tiene esa carta en su catálogo.
 export const REGLAS_NUEVAS = Object.freeze(['tesoro_pocion_curativa', 'tesoro_pocion_fuerza',
-  'tesoro_pocion_defensa', 'tesoro_pocion_heroica', 'pocion_curativa']);
+  'tesoro_pocion_defensa', 'tesoro_pocion_heroica', 'pocion_curativa',
+  'pocion_elfica_curacion', 'tesoro_pocion_calidez_horror', 'tesoro_pocion_resistencia_magica_horror']);
 
 const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 

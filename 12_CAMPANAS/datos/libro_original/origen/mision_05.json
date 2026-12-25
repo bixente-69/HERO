@@ -1,4 +1,15 @@
 {
+ "cifras_de_mision": {
+  "pocion_curativa": {
+   "efectos": [
+    {
+     "cantidad": 2,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ]
+  }
+ },
  "formato": "deshero_mision",
  "version": 1,
  "sistema": "deshero",

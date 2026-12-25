@@ -19,8 +19,12 @@ import { MOTIVO_DOMINADO, accionBloqueadaPorDominio, caducar, gastarGuardados, r
 import { alEmitirEvento } from './rotura_estados.js';
 import { esAliadoDeMision, ACCIONES_DEL_ALIADO_DE_MISION } from './turno.js';
 import { evaluarMomentos, evaluarMomentosDeFin } from './momentos.js';
+import { preguntarAnillo } from './anillo_hechizos.js';
 import { MOTIVO_BOTIN, accionBloqueadaPorBotin } from './botin.js';
 import { fotoEquipo, fotoPuesto, ponerLoRecibido, repartirInutilizables } from './reparto.js';
+
+// Poción de Calidez, «inmediatamente después»: lo que el héroe puede hacer entre el daño de hielo y beberla.
+const NO_ENFRIA = ['beber_pocion', 'elegir', 'aportar_tirada', 'consultar', 'mirar', 'corregir', 'ajustar_dados', 'empezar_turno', 'tirar_movimiento'];
 
 // Registro de resolutores para pendientes (tiradas, elecciones, etc.)
 const resolutores = new Map();
@@ -218,6 +222,7 @@ export function aplicar(estado, accion) {
     // 19/12/2026 (R10): quien lleva el oro de Ollar solo puede moverse, soltarlo o pasarlo.
     if (accionBloqueadaPorBotin(estadoTrabajo, figuraActor, accion.tipo)) ctx.rechazar(MOTIVO_BOTIN);
     if (accionBloqueadaPorDominio(estadoTrabajo, figuraActor, accion.tipo)) ctx.rechazar(MOTIVO_DOMINADO);
+    if (figuraActor?.dano_hielo && !NO_ENFRIA.includes(accion.tipo)) delete figuraActor.dano_hielo;
     const equipoAntes = fotoEquipo(estadoTrabajo);
     const puestoAntes = fotoPuesto(estadoTrabajo);
     const pendienteAntes = estadoTrabajo.pendiente;
@@ -253,6 +258,8 @@ export function aplicar(estado, accion) {
       evaluarMomentosDeFin(ctx);
       caducar(ctx, 'mision');
     }
+    // R20: con la misión ya empezada y sus sucesos del comienzo contados, quien lleva el Anillo de Hechizos dice cuál guarda.
+    if (accion.tipo === 'iniciar_mision' && !estadoTrabajo.pendiente) preguntarAnillo(ctx);
   } catch (err) {
     if (err instanceof Rechazo) {
       const evRechazo = {

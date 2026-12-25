@@ -250,5 +250,16 @@
     "pasillo": [
       "escena.libro_original.suelo_pasillo"
     ]
+  },
+  "cifras_de_mision": {
+    "pocion_curativa": {
+      "efectos": [
+        {
+          "cantidad": 2,
+          "recurso": "pc",
+          "tipo": "curar"
+        }
+      ]
+    }
   }
 }

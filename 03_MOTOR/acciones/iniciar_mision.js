@@ -6,6 +6,7 @@ import { casillasVisibles } from '../geometria/vision.js';
 import { puedePasar, salaDe } from '../geometria/geometria.js';
 import { revelar } from '../geometria/niebla.js';
 import { repartoDeMagia } from '../nucleo/reparto_magia.js';
+import { resolverAnillo } from '../nucleo/anillo_hechizos.js';
 
 export const tipo = 'iniciar_mision';
 export const tanda = 'A3a';
@@ -201,6 +202,8 @@ export function aplicar(ctx, accion) {
     ctx.emitir({ tipo: 'turno_heroe_iniciado', heroe: primero.id });
   }
 }
+
+export const resolutores = { anillo_hechizos: resolverAnillo };
 
 export function plantillas() {
   return [{ tipo, actor: 'sistema' }];

@@ -7,6 +7,7 @@ import { zonaDeBusqueda } from './zona.js';
 import { aplicarEfectos, esCartaPocion, resolverEntrada } from './efectos.js';
 import { comprobarFin } from './fin.js';
 import { anotarOroHallado } from './hallazgos.js';
+import { hechizoDeFigura } from './hechizos.js';
 
 /**
  * Calcula los candidatos de rescate para una figura de héroe a 0 PC:
@@ -70,7 +71,7 @@ export function candidatosRescate(ctx, figura, { ignorarAccion = false } = {}) {
   if (!yaActuo || ignorarAccion) {
     for (const item of (figura?.hechizos ?? [])) {
       const ref = typeof item === 'string' ? item : (item?.ref ?? item?.id);
-      const usado = typeof item === 'object' && item?.usado === true;
+      const usado = (typeof item === 'object' && item?.usado === true) || hechizoDeFigura(figura, ref)?.usado === true;
       if (!ref || usado) continue;
 
       const optId = `hechizo:${ref}`;
@@ -215,6 +216,11 @@ function pagarBaja(ctx, figura, atacanteId) {
 }
 
 export function tratarDanoRecibido(ctx, figura, info = {}) {
+  // Poción de Calidez: se recuerda si lo último que le ha hecho daño es el hielo (nucleo.js lo borra con su siguiente acción).
+  if (figura?.bando === 'heroe') {
+    if (info.hielo === true) figura.dano_hielo = true;
+    else delete figura.dano_hielo;
+  }
   if (!figura || figura.vivo === false || figura.pc > 0) {
     return;
   }
@@ -391,7 +397,7 @@ export function resolverRescate(ctx, { pendiente, accion }) {
     for (let i = 0; i < hechizos.length; i++) {
       const it = hechizos[i];
       const r = typeof it === 'string' ? it : (it?.ref ?? it?.id);
-      if (r === ref) {
+      if (r === ref && !it?.usado) {
         if (typeof it === 'object' && it !== null) {
           it.usado = true;
         } else {

@@ -3626,11 +3626,21 @@
    "clase": "objeto",
    "efectos": [
     {
-     "texto": "Refuerza tu espíritu de combate, valiente Héroe.\nBebe esta Poción antes de atacar para hacer dos ataques con Arma en vez de uno.",
-     "tipo": "manual"
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "campo": "ataques",
+       "op": "suma",
+       "valor": 1
+      }
+     ],
+     "rompe_con": [
+      "ataque_propio"
+     ],
+     "tipo": "estado"
     }
    ],
-   "fiabilidad": "manual",
+   "fiabilidad": "estructurado",
    "id": "pocion_heroica_luna",
    "momento": "antes_de_atacar",
    "texto": "Refuerza tu espíritu de combate, valiente Héroe.\nBebe esta Poción antes de atacar para hacer dos ataques con Arma en vez de uno.",
@@ -4136,6 +4146,62 @@
    "id": "tesoro_pocion_curativa",
    "momento": "cualquier_momento",
    "texto": "Puedes beberla en cualquier momento: restaura tantos Puntos Corporales como saques en 1 Dado Rojo, sin superar tu número inicial. Un solo uso.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "cantidad": "hasta_max",
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "pocion_elfica_curacion",
+   "momento": "cualquier_momento",
+   "texto": "Puedes beberla en cualquier momento: restaura todos los Puntos Corporales perdidos. Un solo uso.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "cantidad": 1,
+     "cantidad_tras_hielo": 2,
+     "recurso": "pc",
+     "tipo": "curar"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "tesoro_pocion_calidez_horror",
+   "momento": "despues_de_dano_de_hielo",
+   "texto": "Puedes beberla en cualquier momento: restaura 1 Punto Corporal, o 2 si la bebes justo después de que te haya hecho daño el hielo (Escalofrío, Tormenta de Hielo, una Bóveda de hielo o un Río helado). Un solo uso.",
+   "uso": "una_vez"
+  },
+  {
+   "categoria": "pocion",
+   "clase": "objeto",
+   "efectos": [
+    {
+     "duracion": "hasta_romperse",
+     "modificadores": [
+      {
+       "frena_hechizo": true
+      }
+     ],
+     "rompe_con": [
+      "hechizo_recibido"
+     ],
+     "tipo": "estado"
+    }
+   ],
+   "fiabilidad": "estructurado",
+   "id": "tesoro_pocion_resistencia_magica_horror",
+   "momento": "cualquier_momento",
+   "texto": "Puedes beberla en cualquier momento: anula el hechizo de Zargon que estés sufriendo o, si no sufres ninguno, el próximo que te lance. Un solo uso, y solo para quien la bebe.",
    "uso": "una_vez"
   },
   {

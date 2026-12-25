@@ -281,7 +281,7 @@ export function plantillas(estado, actor) {
   const opcionesHechizos = [];
   for (const h of figura.hechizos ?? []) {
     const ref = typeof h === 'string' ? h : h?.ref ?? h?.id;
-    if (ref && !h?.usado && puedeLanzar(estado, figura, ref).ok) {
+    if (ref && !h?.usado && puedeLanzar(estado, figura, ref).ok && !(figura.bando === 'heroe' && opcionesHechizos.some((o) => o.hechizo === ref))) {
       opcionesHechizos.push({ tipo, actor, hechizo: ref });
     }
   }

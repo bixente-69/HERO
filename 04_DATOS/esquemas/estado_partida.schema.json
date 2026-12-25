@@ -154,6 +154,7 @@
     "estados": {"type": "array", "items": {"type": "object", "required": ["ref"], "properties": {"ref": {"$ref": "comun.schema.json#/$defs/id_catalogo"}, "origen": {"type": "string"}, "restante": {"type": "integer", "minimum": 0}, "guardado": {"type": "boolean"}}, "additionalProperties": false}},
     "oro": {"type": "integer", "minimum": 0},
     "vivo": {"type": "boolean"},
+    "dano_hielo": {"type": "boolean"},
     "en_foso": {"type": "boolean"},
     "oculto": {"type": "boolean"},
     "jefe": {"type": "boolean"},

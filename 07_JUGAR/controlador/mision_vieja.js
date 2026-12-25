@@ -260,8 +260,26 @@ function ponerMueblesTardios(estado, paquete) {
 }
 
 /**
+ * 25/12/2026 (R20, M05): un objeto que en esta misión hace otra cosa (la poción curativa de Melar cura 2 y no 4) trae su propia
+ * regla en el catálogo de la misión (`efecto_motor`). Las partidas empezadas antes no la tenían.
+ */
+function ponerCifrasDeLaMision(estado, paquete) {
+  let n = 0;
+  for (const [seccion, entradas] of Object.entries(estado.datos?.catalogo ?? {})) {
+    if (seccion === 'efectos_motor' || !entradas || typeof entradas !== 'object') continue;
+    for (const [ref, entrada] of Object.entries(entradas)) {
+      const propia = paquete.catalogo?.[seccion]?.[ref]?.efecto_motor;
+      if (!propia || !entrada || entrada.efecto_motor) continue;
+      entrada.efecto_motor = structuredClone(propia);
+      n += 1;
+    }
+  }
+  return n > 0;
+}
+
+/**
  * Completa en `estado` los sucesos y el mazo de tesoro que le falten. Devuelve la lista de lo que cambió
- * (['sucesos', 'umbrales', 'botin', 'limpio', 'salida', 'artefacto', 'fichas', 'derrumbes', 'llevar', 'errante', 'muebles', 'mazo', 'cartas']), vacía si nada.
+ * (['sucesos', 'umbrales', 'botin', 'limpio', 'salida', 'artefacto', 'fichas', 'derrumbes', 'llevar', 'errante', 'muebles', 'cifras', 'mazo', 'cartas']), vacía si nada.
  */
 export function completarMisionVieja(estado, paqueteActual, registro = []) {
   const cambios = [];
@@ -406,6 +424,8 @@ export function completarMisionVieja(estado, paqueteActual, registro = []) {
     if (ponerErrante(estado, paqueteActual)) cambios.push('errante');
     if (ponerMueblesTardios(estado, paqueteActual)) cambios.push('muebles');
   }
+
+  if (ponerCifrasDeLaMision(estado, paqueteActual)) cambios.push('cifras');
 
   const mazo = estado.mazos?.tesoro;
   const vacio = !mazo || ((mazo.robo ?? []).length === 0 && (mazo.descarte ?? []).length === 0);
