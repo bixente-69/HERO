@@ -1,10 +1,10 @@
 import { buscarEntrada, objetoLlevable } from '../calculo/catalogo.js';
 import { ordenarPuestos, quitarDeHueco } from '../../05_NUCLEO/src/huecos.js';
 import { dadosParaOrdenar } from '../calculo/ataque_ficha.js';
-import { motivoNoEquipable, ponerObjeto } from '../calculo/equipo.js';
+import { claseAdmite, motivoNoEquipable, ponerObjeto } from '../calculo/equipo.js';
 import { anadirEquipo, sinUndefined } from './comun.js';
 import { clonar } from './util.js';
-import { esVendible, precioDeVenta } from './precios.js';
+import { esVendible, precioDeVenta, seAprende } from './precios.js';
 
 const fijarEquipo = (personaje, op, catalogo, opts = {}) => {
   if (opts.en_mision === true) return { rechazo: 'fuera_de_fase' };
@@ -82,7 +82,10 @@ const comprar = (personaje, op, catalogo, opts) => {
     const entrada = buscarEntrada(catalogo, articulo.ref);
     if (!esVendible(entrada)) return { rechazo: 'articulo_no_disponible' };
     const cantidad = articulo.cantidad ?? 1;
-    lineas.push({ ref: articulo.ref, cantidad });
+    const aprende = seAprende(entrada);
+    if (aprende && !claseAdmite(personaje, articulo.ref, catalogo)) return { rechazo: 'no_puede_aprender' };
+    if (aprende && (cantidad > 1 || lineas.some((l) => l.ref === articulo.ref) || (personaje.hechizos ?? []).some((h) => h.ref === articulo.ref))) return { rechazo: 'ya_aprendido' };
+    lineas.push({ ref: articulo.ref, cantidad, aprende });
     coste += entrada.coste_oro * cantidad;
   }
   const antes = personaje.oro ?? 0;
@@ -92,7 +95,8 @@ const comprar = (personaje, op, catalogo, opts) => {
   copia.oro = antes - coste;
   const articulos = [];
   for (const linea of lineas) {
-    copia = anadirEquipo(copia, linea.ref, linea.cantidad, 'compra', catalogo);
+    if (linea.aprende) copia.hechizos = [...(copia.hechizos ?? []), { ref: linea.ref, usado: false }];
+    else copia = anadirEquipo(copia, linea.ref, linea.cantidad, 'compra', catalogo);
     for (let i = 0; i < linea.cantidad; i += 1) articulos.push(linea.ref);
   }
   return {

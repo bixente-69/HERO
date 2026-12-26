@@ -35,6 +35,8 @@ export const TXT_TIENDAS = {
   quitar: 'Quitar de la cesta',
   enLaCesta: (n) => `${n ?? 0} en la cesta`,
   noPuedeUsar: (heroe, articulo) => `${heroe || 'El héroe'} no puede usar ${articulo || 'este objeto'}.`,
+  cartasContadas: 'Jugamos con cartas físicas: la tienda solo vende las que tenemos',
+  quedan: (n) => (n > 0 ? (n === 1 ? 'Queda 1' : `Quedan ${n}`) : 'No quedan cartas'),
   sinArticulos: 'La tienda no tiene nada hoy.',
 
   // Vender

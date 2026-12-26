@@ -58,7 +58,7 @@ export function resumenDe(personaje, catalogo) {
     },
     piezas: [...piezas.filter((p) => p.equipado), ...piezas.filter((p) => !p.equipado)],
     hechizos: (Array.isArray(personaje.hechizos) ? personaje.hechizos : []).map((elemento) => {
-      const entrada = catalogo?.hechizos?.[elemento.ref];
+      const entrada = catalogo?.hechizos?.[elemento.ref] ?? catalogo?.equipo?.[elemento.ref]; // los aprendidos en la tienda están en `equipo`
       return {
         ref: elemento.ref,
         nombre: entrada?.nombre ?? elemento.ref,

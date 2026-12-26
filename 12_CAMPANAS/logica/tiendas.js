@@ -1,5 +1,5 @@
 /** Lógica pura de tiendas y cesta; el catálogo decide todo lo ofrecido. */
-import { aplicarOp, claseAdmite, esVendible, precioDeVenta, recalcular } from '../../06_PERSONAJES/index.js';
+import { aplicarOp, claseAdmite, seAprende, esVendible, precioDeVenta, recalcular } from '../../06_PERSONAJES/index.js';
 
 const CAMBIABLES = ['ataque', 'defensa', 'movimiento', 'pc', 'pm'];
 const titulo = (id) => { const s = String(id ?? '').replaceAll('_', ' '); return s ? s[0].toUpperCase() + s.slice(1) : ''; };
@@ -21,7 +21,7 @@ const TEXTOS = {
   articulo_no_disponible: 'El artículo no está disponible.', articulo_no_vendible: 'El artículo no se puede vender.',
   objeto_no_poseido: 'No tienes ese artículo o no tienes tantas unidades.', valor_fuera_de_rango: 'La cantidad indicada no es válida.',
   personaje_invalido: 'El personaje no es válido.', personaje_muerto: 'El personaje está muerto.',
-  fuera_de_fase: 'No se puede comerciar en esta fase.', oro_insuficiente: 'No hay oro suficiente.',
+  fuera_de_fase: 'No se puede comerciar en esta fase.', oro_insuficiente: 'No hay oro suficiente.', no_puede_aprender: 'Este héroe no puede aprender hechizos.', ya_aprendido: 'Este héroe ya se sabe ese hechizo.',
 };
 const fallo = (motivo) => ({ ok: false, motivo, texto: TEXTOS[motivo] ?? 'No se ha podido completar la operación.' });
 
@@ -36,6 +36,8 @@ function inventario(personaje) {
   for (const p of personaje?.equipo ?? []) if (typeof p?.ref === 'string') mapa.set(p.ref, (mapa.get(p.ref) ?? 0) + unidades(p));
   return mapa;
 }
+
+export { seAprende };
 
 export function hayTiendas(catalogo) { return Object.values(catalogo?.equipo ?? {}).some(esVendible); }
 
@@ -71,7 +73,11 @@ export function listarTiendas(catalogo, datos = {}, opciones = {}) {
 
 export function puedeUsar(personaje, ref, catalogo) {
   const e = catalogo?.equipo?.[ref];
+  if (seAprende(e) && (personaje?.hechizos ?? []).some((h) => h?.ref === ref)) {
+    return { puede: false, motivo: 'ya_aprendido', texto: `${personaje?.nombre || 'Este héroe'} ya se sabe este hechizo.` };
+  }
   if (!e || claseAdmite(personaje, ref, catalogo)) return { puede: true };
+  if (seAprende(e)) return { puede: false, motivo: 'clase', texto: `${personaje?.nombre || 'Este héroe'} no puede aprender hechizos.` };
   return { puede: false, motivo: 'clase', texto: `${personaje?.nombre || 'Este héroe'} no puede usar ${e.nombre || 'este artículo'}: su clase no lo permite.` };
 }
 

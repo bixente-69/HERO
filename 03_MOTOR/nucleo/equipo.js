@@ -81,6 +81,11 @@ export function itemsEquipados(figura) {
   return res;
 }
 
+/** «Personajes mágicos» de las cartas: quien tiene magia de serie o se sabe algún hechizo (igual que en la ficha, 06_PERSONAJES/calculo). */
+export function esPersonajeMagico(figura, heroe) {
+  return Boolean(heroe?.magia) || heroe?.hechizos_ids?.length > 0 || (Array.isArray(figura?.hechizos) && figura.hechizos.length > 0);
+}
+
 /** ¿Su clase puede usar el objeto? (solo la carta: clases excluidas, exclusivas y «no usable por») */
 export function puedeUsar(estado, figura, objeto) {
   const objId = typeof objeto === 'string' ? objeto : (objeto?.ref ?? objeto?.id);
@@ -94,6 +99,7 @@ export function puedeUsar(estado, figura, objeto) {
   const entHeroe = figura?.ref ? buscarEnCatalogo(catalogo, figura.ref) : null;
   const cEntHeroe = String(entHeroe?.clase ?? entHeroe?.id ?? '').toLowerCase();
   const clasesHeroe = [cHeroe, cEntHeroe].filter((c) => c.length > 0);
+  if (esPersonajeMagico(figura, entHeroe)) clasesHeroe.push('personajes_magicos');
 
   // Clases excluidas
   if (entrada.clases_excluidas) {

@@ -147,7 +147,7 @@ export const TX = Object.freeze({
       salio: 'Salió de la mazmorra',
       noEntro: 'No llegó a entrar',
     }),
-    avisoCaido: (n) => `Cayó en la misión ${n}: lo que llevaba se pierde`,
+    avisoCaido: (n) => `Cayó en la misión ${n}: lo que nadie recogió se queda atrás`,
     recompensaTitulo: 'Objetos de la recompensa',
     sinPremios: 'No hay objetos de recompensa en esta misión.',
     instruccionRecompensa: 'Toca el nombre del héroe que debe recibir cada objeto.',

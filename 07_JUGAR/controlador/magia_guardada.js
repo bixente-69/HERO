@@ -37,7 +37,7 @@ export function magiaGuardada(personaje, catalogo, heroeRef) {
   const vistos = new Set();
   for (const item of personaje.hechizos) {
     const ref = typeof item === 'string' ? item : item?.ref;
-    if (typeof ref !== 'string' || ref.length === 0 || vistos.has(ref)) continue;
+    if (typeof ref !== 'string' || ref.length === 0 || vistos.has(ref) || catalogo?.equipo?.[ref]?.se_aprende === true) continue;
     vistos.add(ref);
     refs.push(ref);
   }

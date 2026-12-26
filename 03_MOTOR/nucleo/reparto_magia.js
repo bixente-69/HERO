@@ -54,7 +54,8 @@ export function repartoDeMagia(estado) {
     const cupo = magiaDeHeroe(estado, figura);
     if (!cupo) continue;
 
-    const hechizosIds = hechizosDeFigura(figura).sort(compararCadenas);
+    // Los aprendidos en la tienda no ocupan el cupo de los de serie.
+    const hechizosIds = hechizosDeFigura(figura).filter((id) => entradaCatalogo(estado, id)?.se_aprende !== true).sort(compararCadenas);
     const gruposValidosHeroe = gruposDeHeroe(catalogo, figura.ref);
 
     const hechosGrupos = [];

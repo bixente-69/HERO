@@ -4446,6 +4446,7 @@
   {
    "categoria": "pergamino",
    "clase": "hechizo",
+   "coste_pm": 2,
    "efectos": [
     {
      "alcance": 6,
@@ -4459,12 +4460,13 @@
     "alcance": "lanzador",
     "tipo": "lanzador"
    },
-   "texto": "Apareces en una casilla descubierta y libre que veas, a 6 casillas o menos. No puedes aparecer sobre muebles ni fosos.",
+   "texto": "Apareces en una casilla descubierta y libre que veas, a 6 casillas o menos. No puedes aparecer sobre muebles ni trampas que se vean. Se aprende: una vez por misión, cuesta 2 de Mente.",
    "uso": "una_vez"
   },
   {
    "categoria": "pergamino",
    "clase": "hechizo",
+   "coste_pm": 2,
    "efectos": [
     {
      "resistencia": {
@@ -4489,12 +4491,13 @@
     "tipo": "heroe_o_monstruo",
     "una_casilla": true
    },
-   "texto": "Cambias tu sitio con otro héroe o monstruo que veas. Solo monstruos de 1 casilla que no sean jefes. El monstruo se libra si saca 5 o 6 en 1 dado rojo. No vale si uno de los dos está en un foso.",
+   "texto": "Cambias tu sitio con otro héroe o monstruo que veas. Solo monstruos de 1 casilla que no sean jefes. El monstruo se libra si saca 5 o 6 en 1 dado rojo. No vale si uno de los dos está en un foso. Se aprende: una vez por misión, cuesta 2 de Mente.",
    "uso": "una_vez"
   },
   {
    "categoria": "pergamino",
    "clase": "hechizo",
+   "coste_pm": 1,
    "efectos": [
     {
      "cantidad": 1,
@@ -4523,12 +4526,13 @@
     "alcance": "linea_de_vision",
     "tipo": "monstruo"
    },
-   "texto": "Quitas 1 punto de Cuerpo a un monstruo que veas y tú recuperas 1. Se libra si saca 5 o 6 en 1 dado rojo, y entonces no te curas.",
+   "texto": "Quitas 1 punto de Cuerpo a un monstruo que veas y tú recuperas 1. Se libra si saca 5 o 6 en 1 dado rojo, y entonces no te curas. Se aprende: una vez por misión, cuesta 1 de Mente.",
    "uso": "una_vez"
   },
   {
    "categoria": "pergamino",
    "clase": "hechizo",
+   "coste_pm": 3,
    "efectos": [
     {
      "duracion": "mision",
@@ -4549,12 +4553,13 @@
     "sin_repetir": true,
     "tipo": "heroe"
    },
-   "texto": "Elige un héroe que veas o a ti mismo: la próxima vez que caiga a 0 puntos de Cuerpo se queda con 1. Actúa sola, antes de gastar una poción. Dura hasta el final de la misión.",
+   "texto": "Elige un héroe que veas o a ti mismo: la próxima vez que caiga a 0 puntos de Cuerpo se queda con 1. Actúa sola, antes de gastar una poción. Dura hasta el final de la misión. Se aprende: una vez por misión, cuesta 3 de Mente.",
    "uso": "una_vez"
   },
   {
    "categoria": "pergamino",
    "clase": "hechizo",
+   "coste_pm": 1,
    "efectos": [
     {
      "duracion": "mision",
@@ -4576,7 +4581,7 @@
     "sin_repetir": true,
     "tipo": "heroe"
    },
-   "texto": "Elige a un compañero que veas: el siguiente daño que reciba lo repartís entre los dos. Si es impar, el punto de más es para ti. Acaba al empezar tu turno siguiente.",
+   "texto": "Elige a un compañero que veas: el siguiente daño que reciba lo repartís entre los dos. Si es impar, el punto de más es para ti. Acaba al empezar tu turno siguiente. Se aprende: una vez por misión, cuesta 1 de Mente.",
    "uso": "una_vez"
   }
  ],

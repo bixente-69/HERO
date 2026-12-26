@@ -84,7 +84,10 @@
           "lejos",
           "ninguno"
         ],
-        "ambito_venta": ["tipo", "campana"],
+        "ambito_venta": [
+          "tipo",
+          "campana"
+        ],
         "categoria": [
           "arma",
           "armadura",
@@ -306,7 +309,13 @@
       "origen": {
         "etiqueta": "Juego de origen",
         "ayuda": "Indica de qué juego procede la pieza. Ayuda a distinguir material de HeroQuest y de otros juegos.",
-        "opciones": {"propia": "Creación propia", "heroquest": "HeroQuest", "descent": "Descent", "mezo": "Mezo", "fan": "De aficionados"}
+        "opciones": {
+          "propia": "Creación propia",
+          "heroquest": "HeroQuest",
+          "descent": "Descent",
+          "mezo": "Mezo",
+          "fan": "De aficionados"
+        }
       },
       "texto_carta": {
         "etiqueta": "Reglas de la carta",
@@ -1838,7 +1847,8 @@
       "pieza": "escudo",
       "numero_carta": 74,
       "clases_excluidas": [
-        "mago"
+        "mago",
+        "personajes_magicos"
       ],
       "efectos": [
         "defensa_extra",
@@ -2060,7 +2070,7 @@
       "alcance": "cuerpo_a_cuerpo",
       "clases_exclusivas": [
         "mago",
-        "personajes magicos"
+        "personajes_magicos"
       ],
       "efectos": [
         "escudo_blanco_cuenta_como_calavera"
@@ -5371,7 +5381,7 @@
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
       "ambito_venta": "tipo",
-      "coste_oro": 200,
+      "coste_oro": 350,
       "ataque_dados": null,
       "defensa_dados": null,
       "expansion": null,
@@ -5380,18 +5390,21 @@
       ],
       "id": "pergamino_paso_brumoso",
       "nombre": "Pergamino: Paso brumoso",
-      "texto_carta": "Apareces en una casilla descubierta y libre que veas, a 6 casillas o menos. No puedes aparecer sobre muebles ni fosos.",
+      "texto_carta": "Apareces en una casilla descubierta y libre que veas, a 6 casillas o menos. No puedes aparecer sobre muebles ni trampas que se vean. Se aprende: una vez por misión, cuesta 2 de Mente.",
       "etiqueta_carta": null,
       "fuente": "Carta propia de HERO (25/12/2026, regla R19). Mecánica habitual en los juegos del género; nombre, texto e imagen propios.",
       "fiabilidad": "documento_usuario",
       "categoria": "pergamino",
       "cantidad_en_caja": null,
-      "uso": "una_vez",
+      "uso": "una_vez_por_mision",
+      "coste_pm": 2,
       "momento": "tu_turno",
-      "se_pierde_al_usar": true,
-      "efectos": [
-        "consumible"
+      "se_pierde_al_usar": false,
+      "se_aprende": true,
+      "clases_exclusivas": [
+        "personajes_magicos"
       ],
+      "efectos": [],
       "cantidad": null,
       "miniatura_receta": {
         "herramienta": "crear_miniatura.py",
@@ -5412,7 +5425,7 @@
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
       "ambito_venta": "tipo",
-      "coste_oro": 200,
+      "coste_oro": 300,
       "ataque_dados": null,
       "defensa_dados": null,
       "expansion": null,
@@ -5421,18 +5434,21 @@
       ],
       "id": "pergamino_intercambio",
       "nombre": "Pergamino: Intercambio",
-      "texto_carta": "Cambias tu sitio con otro héroe o monstruo que veas. Solo monstruos de 1 casilla que no sean jefes. El monstruo se libra si saca 5 o 6 en 1 dado rojo. No vale si uno de los dos está en un foso.",
+      "texto_carta": "Cambias tu sitio con otro héroe o monstruo que veas. Solo monstruos de 1 casilla que no sean jefes. El monstruo se libra si saca 5 o 6 en 1 dado rojo. No vale si uno de los dos está en un foso. Se aprende: una vez por misión, cuesta 2 de Mente.",
       "etiqueta_carta": null,
       "fuente": "Carta propia de HERO (25/12/2026, regla R19). Mecánica habitual en los juegos del género; nombre, texto e imagen propios.",
       "fiabilidad": "documento_usuario",
       "categoria": "pergamino",
       "cantidad_en_caja": null,
-      "uso": "una_vez",
+      "uso": "una_vez_por_mision",
+      "coste_pm": 2,
       "momento": "tu_turno",
-      "se_pierde_al_usar": true,
-      "efectos": [
-        "consumible"
+      "se_pierde_al_usar": false,
+      "se_aprende": true,
+      "clases_exclusivas": [
+        "personajes_magicos"
       ],
+      "efectos": [],
       "cantidad": null,
       "miniatura_receta": {
         "herramienta": "crear_miniatura.py",
@@ -5453,7 +5469,7 @@
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
       "ambito_venta": "tipo",
-      "coste_oro": 150,
+      "coste_oro": 250,
       "ataque_dados": null,
       "defensa_dados": null,
       "expansion": null,
@@ -5462,18 +5478,21 @@
       ],
       "id": "pergamino_robar_vida",
       "nombre": "Pergamino: Robar vida",
-      "texto_carta": "Quitas 1 punto de Cuerpo a un monstruo que veas y tú recuperas 1. Se libra si saca 5 o 6 en 1 dado rojo, y entonces no te curas.",
+      "texto_carta": "Quitas 1 punto de Cuerpo a un monstruo que veas y tú recuperas 1. Se libra si saca 5 o 6 en 1 dado rojo, y entonces no te curas. Se aprende: una vez por misión, cuesta 1 de Mente.",
       "etiqueta_carta": null,
       "fuente": "Carta propia de HERO (25/12/2026, regla R19). Mecánica habitual en los juegos del género; nombre, texto e imagen propios.",
       "fiabilidad": "documento_usuario",
       "categoria": "pergamino",
       "cantidad_en_caja": null,
-      "uso": "una_vez",
+      "uso": "una_vez_por_mision",
+      "coste_pm": 1,
       "momento": "tu_turno",
-      "se_pierde_al_usar": true,
-      "efectos": [
-        "consumible"
+      "se_pierde_al_usar": false,
+      "se_aprende": true,
+      "clases_exclusivas": [
+        "personajes_magicos"
       ],
+      "efectos": [],
       "cantidad": null,
       "miniatura_receta": {
         "herramienta": "crear_miniatura.py",
@@ -5494,7 +5513,7 @@
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
       "ambito_venta": "tipo",
-      "coste_oro": 400,
+      "coste_oro": 500,
       "ataque_dados": null,
       "defensa_dados": null,
       "expansion": null,
@@ -5503,18 +5522,21 @@
       ],
       "id": "pergamino_guarda_muerte",
       "nombre": "Pergamino: Guarda de la muerte",
-      "texto_carta": "Elige un héroe que veas o a ti mismo: la próxima vez que caiga a 0 puntos de Cuerpo se queda con 1. Actúa sola, antes de gastar una poción. Dura hasta el final de la misión.",
+      "texto_carta": "Elige un héroe que veas o a ti mismo: la próxima vez que caiga a 0 puntos de Cuerpo se queda con 1. Actúa sola, antes de gastar una poción. Dura hasta el final de la misión. Se aprende: una vez por misión, cuesta 3 de Mente.",
       "etiqueta_carta": null,
       "fuente": "Carta propia de HERO (25/12/2026, regla R19). Mecánica habitual en los juegos del género; nombre, texto e imagen propios.",
       "fiabilidad": "documento_usuario",
       "categoria": "pergamino",
       "cantidad_en_caja": null,
-      "uso": "una_vez",
+      "uso": "una_vez_por_mision",
+      "coste_pm": 3,
       "momento": "tu_turno",
-      "se_pierde_al_usar": true,
-      "efectos": [
-        "consumible"
+      "se_pierde_al_usar": false,
+      "se_aprende": true,
+      "clases_exclusivas": [
+        "personajes_magicos"
       ],
+      "efectos": [],
       "cantidad": null,
       "miniatura_receta": {
         "herramienta": "crear_miniatura.py",
@@ -5535,7 +5557,7 @@
       "miniatura_estado": "adaptada",
       "tienda": "alquimista",
       "ambito_venta": "tipo",
-      "coste_oro": 150,
+      "coste_oro": 250,
       "ataque_dados": null,
       "defensa_dados": null,
       "expansion": null,
@@ -5544,18 +5566,21 @@
       ],
       "id": "pergamino_vinculo_protector",
       "nombre": "Pergamino: Vínculo protector",
-      "texto_carta": "Elige a un compañero que veas: el siguiente daño que reciba lo repartís entre los dos. Si es impar, el punto de más es para ti. Acaba al empezar tu turno siguiente.",
+      "texto_carta": "Elige a un compañero que veas: el siguiente daño que reciba lo repartís entre los dos. Si es impar, el punto de más es para ti. Acaba al empezar tu turno siguiente. Se aprende: una vez por misión, cuesta 1 de Mente.",
       "etiqueta_carta": null,
       "fuente": "Carta propia de HERO (25/12/2026, regla R19). Mecánica habitual en los juegos del género; nombre, texto e imagen propios.",
       "fiabilidad": "documento_usuario",
       "categoria": "pergamino",
       "cantidad_en_caja": null,
-      "uso": "una_vez",
+      "uso": "una_vez_por_mision",
+      "coste_pm": 1,
       "momento": "tu_turno",
-      "se_pierde_al_usar": true,
-      "efectos": [
-        "consumible"
+      "se_pierde_al_usar": false,
+      "se_aprende": true,
+      "clases_exclusivas": [
+        "personajes_magicos"
       ],
+      "efectos": [],
       "cantidad": null,
       "miniatura_receta": {
         "herramienta": "crear_miniatura.py",

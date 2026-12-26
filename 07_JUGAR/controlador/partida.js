@@ -663,7 +663,11 @@ export function crearControlador(deps = {}) {
         const hojasPorId = new Map(personajesLista.map((pj) => [pj.id, pj]));
         for (const figura of estadoInicial.figuras ?? []) {
           const hoja = hojasPorId.get(figura?.personaje);
-          if (idsConCupo.has(figura?.id) && Array.isArray(hoja?.hechizos) && hoja.hechizos.length > 0) figura.hechizos = [];
+          if (idsConCupo.has(figura?.id) && Array.isArray(hoja?.hechizos) && hoja.hechizos.length > 0) {
+            // R22: los aprendidos en la tienda no se reparten, así que se quedan (y sin gastar).
+            figura.hechizos = (figura.hechizos ?? []).filter((h) => estadoInicial.datos?.catalogo?.equipo?.[h?.ref]?.se_aprende === true)
+              .map((h) => ({ ...h, usado: false }));
+          }
         }
       } catch (_) { /* si no se puede reconocer el cupo, se conserva el arranque anterior */ }
     }

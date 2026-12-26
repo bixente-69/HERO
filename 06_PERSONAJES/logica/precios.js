@@ -7,6 +7,11 @@ export function esVendible(entrada) {
     && entrada.tienda != null;
 }
 
+/** Hechizos de tienda: se aprenden al comprarlos (van a `hechizos`, no a la mochila), así que ni se venden ni se pasan. */
+export function seAprende(entrada) {
+  return entrada?.se_aprende === true;
+}
+
 export function precioDeVenta(entrada) {
   if (!esVendible(entrada)) return null;
   const { num, den } = FRACCION_VENTA;

@@ -9,6 +9,7 @@ import {
   claseAdmite,
   motivoNoEquipable,
   buscarEntrada,
+  seAprende,
 } from '../../06_PERSONAJES/index.js';
 import { cabeSinQuitarNada } from '../../05_NUCLEO/src/huecos.js';
 import {
@@ -242,7 +243,7 @@ export function aplicarFinDeMision({ libro, personajes = [], premios = [], catal
       const hechizosRecibidos = Array.isArray(heroPayload.hechizos_elegidos) ? heroPayload.hechizos_elegidos : [];
       const hechizosElegidos = [...new Set(hechizosRecibidos
         .filter((ref) => typeof ref === 'string' && ref.length > 0))];
-      if (hechizosElegidos.length > 0 && (!Array.isArray(pj.hechizos) || pj.hechizos.length === 0)) {
+      if (hechizosElegidos.length > 0 && !(pj.hechizos ?? []).some((h) => !seAprende(buscarEntrada(catalogo, h?.ref)))) { // los aprendidos en la tienda no son su elección
         const resHechizos = aplicarOp(
           pj,
           { tipo: 'fijar_hechizos', hechizos: hechizosElegidos },

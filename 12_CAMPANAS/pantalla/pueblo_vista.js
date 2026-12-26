@@ -253,7 +253,7 @@ export function dibujarPueblo(raiz, contexto = {}) {
     else {
       const ids = new Set((libroDoc.heroes ?? []).filter((h) => h.estado === 'activo').map((h) => h.personaje ?? h.id)); const activos = personajes.filter((p) => ids.has(p.id));
       nodoCuentas = dibujarLibroCuentas(); sec.append(nodoCuentas);
-      if (hayTiendas(catalogo) && activos.length) sec.append(dibujarTiendas(doc, { controlador, libroId, campana: libroDoc.campana_id, personajes: activos, catalogo, datos, soloTienda: sitio, urlGrafico, urlMiniatura: contexto.urlMiniatura ?? ctx?.urlMiniatura, alActualizar(actualizados) { const previos = personajes; personajes = personajes.map((p) => actualizados.find((n) => n.id === p.id) ?? p); heroeReciente = personajes.find((p) => JSON.stringify(p) !== JSON.stringify(previos.find((a) => a.id === p.id)))?.id ?? null; actualizarLibroCuentas(); } }).elemento);
+      if (hayTiendas(catalogo) && activos.length) sec.append(dibujarTiendas(doc, { controlador, libroId, libro: libroDoc, campana: libroDoc.campana_id, personajes: activos, catalogo, datos, soloTienda: sitio, urlGrafico, urlMiniatura: contexto.urlMiniatura ?? ctx?.urlMiniatura, alCambiarLibro(nuevo) { libroDoc = nuevo; }, alActualizar(actualizados) { const previos = personajes; personajes = personajes.map((p) => actualizados.find((n) => n.id === p.id) ?? p); heroeReciente = personajes.find((p) => JSON.stringify(p) !== JSON.stringify(previos.find((a) => a.id === p.id)))?.id ?? null; actualizarLibroCuentas(); } }).elemento);
       else sec.append(tiendasPronto());
     }
     cont.append(sec);

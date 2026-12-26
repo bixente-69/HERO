@@ -56,6 +56,7 @@ import {
 import {
   aplicarCesta,
 } from '../logica/tiendas.js';
+import { comprobarExistencias } from '../logica/existencias.js';
 
 import {
   cambiarPuesto,
@@ -1090,6 +1091,12 @@ export function crearControladorCampanas({
       if (!resCesta.ok) {
         return { ok: false, motivo: resCesta.motivo, texto: resCesta.texto };
       }
+      // Cartas contadas: si otro héroe se llevó la última, no se guarda nada.
+      const resCartas = comprobarExistencias(l, cesta, catalogo, pjs);
+      if (!resCartas.ok) {
+        const nombre = catalogo?.equipo?.[resCartas.ref]?.nombre ?? 'ese artículo';
+        return { ok: false, motivo: resCartas.motivo, texto: resCartas.quedan > 0 ? `De ${nombre} solo quedan ${resCartas.quedan} en la tienda.` : `No quedan cartas de ${nombre} en la tienda.` };
+      }
 
       const nuevoPersonaje = resCesta.personaje;
       const nuevosPersonajes = pjs.map((x) => (x.id === nuevoPersonaje.id ? nuevoPersonaje : x));
@@ -1115,6 +1122,20 @@ export function crearControladorCampanas({
       };
     } catch (err) {
       return { ok: false, texto: err?.message || 'No se pudo realizar la compra y venta en las tiendas.' };
+    }
+  }
+
+  /** Enciende o apaga «Jugamos con cartas físicas» en esta campaña. */
+  async function contarCartas(libroId, contar) {
+    try {
+      const l = await obtenerLibro(libroId);
+      if (!l) return { ok: false, texto: 'No se encontró el libro de campaña.' };
+      const nuevo = { ...l, cartas_contadas: contar === true };
+      await almacen?.guardar?.('campanas', libroId, nuevo);
+      await guardarEnDisco(nuevo);
+      return { ok: true, libro: nuevo };
+    } catch (_) {
+      return { ok: false, texto: 'No se pudo guardar el cambio.' };
     }
   }
 
@@ -1266,6 +1287,7 @@ export function crearControladorCampanas({
     importar,
     registrarHeroes,
     comprarYVender,
+    contarCartas,
     equiparEnPueblo,
     cederObjeto,
     catalogoEquipo,

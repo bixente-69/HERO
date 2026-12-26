@@ -4,7 +4,7 @@
 // reales por el mapa (rodeando paredes, como el movimiento); si empatan, el que juega antes en el orden de turno. Si nadie puede,
 // se lo queda quien lo encontró. Se avisa con el evento `objeto_transferido` (nota «no_puede_usarlo»), que la app enseña con la escena
 // de entrega: «X no puede usar este objeto: se lo da a Y, que es el más cercano».
-import { ajustarMano, anunciarEquipo, buscarEnCatalogo, cabeSolo, itemsEquipados, ponerse, puedeEquipar, recalcularDados } from './equipo.js';
+import { ajustarMano, anunciarEquipo, buscarEnCatalogo, cabeSolo, esPersonajeMagico, itemsEquipados, ponerse, puedeEquipar, recalcularDados } from './equipo.js';
 import { anotarObjetoHallado, quitarObjetoHallado } from './hallazgos.js';
 import { casillasDePieza, vecina } from './coordenadas.js';
 import { infoGeometria, puedePasar } from '../geometria/geometria.js';
@@ -38,7 +38,8 @@ export function fotoEquipo(estado) {
 function clasesDe(estado, figura) {
   const catalogo = estado?.datos?.catalogo ?? {};
   const ent = figura?.ref ? buscarEnCatalogo(catalogo, figura.ref) : null;
-  return new Set([figura?.clase, figura?.ref, ent?.clase, ent?.clase_hq, ent?.id, ent?.nombre].filter(Boolean).map(slug));
+  const magico = esPersonajeMagico(figura, ent) ? ['personajes_magicos'] : [];
+  return new Set([figura?.clase, figura?.ref, ent?.clase, ent?.clase_hq, ent?.id, ent?.nombre, ...magico].filter(Boolean).map(slug));
 }
 
 /** ¿La clase de `figura` tiene prohibido el objeto? (solo la carta: clases excluidas/exclusivas, «no usable por») */

@@ -23,7 +23,7 @@ export function dibujarCartaTexto(doc, modelo, opciones = {}) {
   const m = modelo || modeloCartaTexto();
   const carta = crear(doc, 'div', 'carta-texto', { 'data-carta': 'generada', 'data-carta-tipo': m.tipo, 'data-id': m.id, role: 'img', 'aria-label': `Carta de ${m.nombre}`, style: 'container-type:inline-size' });
   carta.append(manchas(doc, m.semilla)); const pergamino = crear(doc, 'div', 'ct-pergamino');
-  const titulo = crear(doc, 'strong', 'ct-titulo', { 'data-ct': 'titulo', style: `font-size:${Math.max(4.6, Math.min(8.5, 8.5 * 18 / Math.max(18, m.nombre.length)))}cqw` }); titulo.textContent = m.nombre;
+  const titulo = crear(doc, 'strong', 'ct-titulo', { 'data-ct': 'titulo', style: `font-size:${Math.max(4.6, Math.min(8.5, 8.5 * 16 / Math.max(16, m.nombre.length)))}cqw` }); titulo.textContent = m.nombre;
   const ventana = crear(doc, 'div', 'ct-ventana', { 'data-ct': 'ventana' }); let url = null;
   try { url = m.ventana?.ruta ? opciones.urlMiniatura?.(m.ventana.ruta) : null; } catch { url = null; }
   const esPropia = esDibujoPropio(m.ventana?.ruta);

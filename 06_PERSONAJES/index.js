@@ -20,7 +20,7 @@ export { inversaDe } from './logica/historial.js';
 export { desglose } from './calculo/desglose.js';
 export { ataquesDeFicha, textoAtaquePersonaje } from './calculo/ataque_ficha.js';
 export { HUECOS, SITIOS_ANILLO, huecoDe, piezasPuestas } from '../05_NUCLEO/src/huecos.js';
-export { FRACCION_VENTA, esVendible, precioDeVenta } from './logica/precios.js';
+export { FRACCION_VENTA, esVendible, precioDeVenta, seAprende } from './logica/precios.js';
 // ---- hoja@1 (pieza visual y arranque; ver hoja/pieza.js) ----
 export { area, iniciar, montar, controladorActual } from './hoja/pieza.js';
 export { montarHoja } from './hoja/hoja.js';

@@ -1,6 +1,7 @@
 import { dibujarCarta, crearEstadoHuecos, dibujarHojaEquipo, ponerHuecosAlDia } from '../../06_PERSONAJES/index.js';
 import { urlsKit } from '../../05_NUCLEO/src/urls_kit.js';
-import { listarTiendas, puedeUsar, vendibles, cestaVacia, cambiarCompra, cambiarVenta, calcularCesta, simularCesta } from '../logica/tiendas.js';
+import { listarTiendas, puedeUsar, seAprende, vendibles, cestaVacia, cambiarCompra, cambiarVenta, calcularCesta, simularCesta } from '../logica/tiendas.js';
+import { quedan } from '../logica/existencias.js';
 import { datosDeCarta, urlImagenCatalogo } from './datos_carta.js';
 import { TXT_TIENDAS as T } from './textos_tiendas.js';
 import { animarVenta } from './tiendas_animacion.js';
@@ -28,6 +29,7 @@ export function dibujarTiendas(doc, opciones = {}) {
     : todasLasTiendas;
   let personajes = Array.isArray(opciones.personajes) ? opciones.personajes : [];
   let heroeId = personajes[0]?.id ?? '';
+  let libro = opciones.libro ?? null; // con `cartas_contadas`, la tienda no vende más cartas de las que hay
   let cesta = cestaVacia(); let procesando = false; let aviso = '';
   let procesandoEquipo = false; const estadoHuecos = crearEstadoHuecos();
   // Campo misión 3 (29/11/2026): las descripciones se cortaban a 3 líneas sin forma de leerlas; al tocarlas (o «ver más») se despliegan enteras
@@ -102,6 +104,16 @@ export function dibujarTiendas(doc, opciones = {}) {
     elemento.replaceChildren();
     const cab = doc.createElement('header'); const h2 = doc.createElement('h2'); h2.textContent = T.titulo;
     const sub = doc.createElement('p'); sub.textContent = T.subtitulo; cab.append(h2, sub); elemento.append(cab);
+    if (libro && typeof controlador.contarCartas === 'function') {
+      const l = doc.createElement('label'); l.setAttribute('data-campo', 'cartas-contadas');
+      const c = doc.createElement('input'); c.type = 'checkbox'; c.setAttribute('type', 'checkbox'); c.checked = libro.cartas_contadas === true;
+      c.addEventListener('change', async () => {
+        const res = await controlador.contarCartas(opciones.libroId, c.checked);
+        if (res?.ok) { libro = res.libro; cesta = cestaVacia(); aviso = ''; opciones.alCambiarLibro?.(libro); } else aviso = T.error(res?.texto);
+        render();
+      });
+      const s = doc.createElement('span'); s.textContent = T.cartasContadas; l.append(c, s); cab.append(l);
+    }
     if (!pj) { const p = doc.createElement('p'); p.textContent = T.sinHeroes; elemento.append(p); return; }
 
     const heroes = doc.createElement('div'); heroes.setAttribute('data-zona', 'tiendas-heroes');
@@ -153,8 +165,10 @@ export function dibujarTiendas(doc, opciones = {}) {
           const n = doc.createElement('strong'); n.textContent = a.nombre; const desc = descripcionPlegable(a.ref, a.texto || '');
           const precio = doc.createElement('span'); precio.setAttribute('data-campo', 'precio'); precio.setAttribute('data-valor', String(a.precio)); precio.textContent = String(a.precio); precio.append(moneda());
           const cant = doc.createElement('span'); cant.setAttribute('data-campo', 'cantidad-compra'); cant.textContent = String(cesta.compras?.[a.ref] ?? 0);
-          const mas = boton('comprar-mas', '＋', () => { cesta = cambiarCompra(cesta, a.ref, 1); render(); }, !uso.puede, uso.texto || '');
-          info.append(n, precio, desc); const acciones = doc.createElement('div'); acciones.className = 'ti-acciones';
+          const hay = quedan(libro, a.ref, catalogo, personajes); const libres = hay === null ? Infinity : hay + (cesta.ventas?.[a.ref] ?? 0) - (cesta.compras?.[a.ref] ?? 0);
+          const mas = boton('comprar-mas', '＋', () => { cesta = cambiarCompra(cesta, a.ref, 1); render(); }, !uso.puede || libres <= 0 || (seAprende(catalogo?.equipo?.[a.ref]) && (cesta.compras?.[a.ref] ?? 0) > 0), uso.texto || (libres <= 0 ? T.quedan(0) : ''));
+          info.append(n, precio, desc);
+          if (hay !== null) { const q = doc.createElement('span'); q.setAttribute('data-campo', 'quedan'); q.textContent = T.quedan(Math.max(0, libres)); info.append(q); } const acciones = doc.createElement('div'); acciones.className = 'ti-acciones';
           if ((cesta.compras?.[a.ref] ?? 0) > 0) acciones.append(boton('comprar-menos', '−', () => { cesta = cambiarCompra(cesta, a.ref, -1); render(); }));
           acciones.append(cant, mas); li.append(info, acciones);
           if (!uso.puede) { const m = doc.createElement('p'); m.setAttribute('data-campo', 'motivo'); m.textContent = uso.texto || T.noPuedeUsar(pj.nombre, a.nombre); li.append(m); }
