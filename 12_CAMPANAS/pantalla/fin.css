@@ -800,3 +800,7 @@
 .camp-cuentas article p{margin:.1rem 0;font-size:.9rem}
 .camp-pueblo-sitio [data-zona="tiendas"] details[data-tienda]>summary{min-height:0}
 @media(max-width:640px){[data-vista="pueblo"] .camp-pueblo-sitio [data-zona="tiendas"]{margin-inline:0;padding:.25rem 0}}
+/* Epílogo: letra clara siempre sobre fondo oscuro, con o sin imagen y en modo claro u oscuro */
+.camp-final-seccion-epilogo[data-zona-imagen="epilogo-imagen"] { background-color:#17100a; }
+.camp-final-seccion-epilogo[data-zona-imagen="epilogo-imagen"] h2 { color:#ffe09a; font-size:clamp(22px,4vw,30px); }
+.camp-final-seccion-epilogo[data-zona-imagen="epilogo-imagen"] .camp-final-epilogo-texto { background-color:rgba(12,8,5,.8); border-left-color:#b8862b; color:#fff2d0; text-shadow:none; }

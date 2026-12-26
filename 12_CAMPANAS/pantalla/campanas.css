@@ -373,6 +373,8 @@
   font-style: italic;
   line-height: 1.6;
 }
+/* Prólogo sin imagen: la letra es clara, el fondo tiene que ser oscuro */
+[data-campanas="raiz"][data-vista="portada"] .campana-relato.campana-prologo-ilustrado { background-color: #17100a; }
 
 [data-campanas="raiz"] .lista-misiones {
   list-style: none;
