@@ -9,6 +9,9 @@ import { t, textoMotivo } from './textos.js';
 import { NOMBRES_SUELO } from '../controlador/suelos.js';
 import { esCartaPropia, esDibujoPropio } from '../../05_NUCLEO/src/imagenes_propias.js';
 
+/** Lo que tapan en el móvil la ventana de juego sin agrandar (abajo) y los botones de zoom (a la derecha), en px. */
+const TAPADO_MOVIL = Object.freeze({ abajo: 120, derecha: 64 });
+
 const RE_CASILLA = /^([A-Z])([1-9][0-9]?)$/;
 
 /**
@@ -469,8 +472,11 @@ export function dibujarZonaMapa(doc, {
 
     const vw = visor?.clientWidth;
     const vh = visor?.clientHeight;
-    const vwVal = typeof vw === 'number' && vw > 0 ? vw : 375;
-    const vhVal = typeof vh === 'number' && vh > 0 ? vh : 500;
+    // 27/12/2026: en el móvil la ventana de juego y los botones tapan dos lados: el héroe que anda no se queda debajo.
+    const anchoVisor = typeof vw === 'number' && vw > 0 ? vw : 375;
+    const tapado = anchoVisor < 720 && visor?.closest?.('[data-mesa="true"]') ? TAPADO_MOVIL : { abajo: 0, derecha: 0 };
+    const vwVal = Math.max(px, anchoVisor - tapado.derecha);
+    const vhVal = Math.max(px, (typeof vh === 'number' && vh > 0 ? vh : 500) - tapado.abajo);
 
     let sl = visor?.scrollLeft ?? 0;
     let st = visor?.scrollTop ?? 0;

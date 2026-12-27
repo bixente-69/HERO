@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-27 · app 0.41.14 -->
+<!-- cuaderno: actualizado 2026-12-27 · app 0.41.15 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,8 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **27/12/2026 · versión 0.41.15** · **Sin arma, un dado (R25)**: un héroe que ataca sin ninguna arma tira **1 dado**, sea quien sea. Antes tiraba los de su carta: Brynn sin arma tiraba 4, más que con una Espada Ancha. Aliados, mercenarios y monstruos siguen igual. Vale también en partidas ya empezadas; en ellas, lo jugado antes de actualizar puede que no se pueda deshacer.
+- **27/12/2026 · versión 0.41.15** · **Arreglos**: (1) En el **móvil**, con el tablero ampliado, ya se puede apartar la esquina de abajo de debajo de los botones: la puerta de salida de *La Torre de Kellar* 1 se ve y se toca. (2) En **«Solo pantalla»**, cambiar de ×1 a ×2 y volver en plena pausa ya no se come el tiempo de los dados. (3) El registro dice «no encuentra nada» en vez de «encuentra nada».
 - **27/12/2026 · versión 0.41.14** · **Las tiradas de los héroes, a la vista**: en «Solo pantalla», los dados que tira un héroe (atacar, defenderse, moverse, saltar o desactivar una trampa…) se quedan quietos al menos 3 segundos, y 2 con ×2. Además, mientras se tira la defensa siguen a la vista los dados del ataque, también los que fallaron, sean de un héroe o de un monstruo. El turno de Zargon va igual de rápido. No cambia ninguna regla y vale en partidas ya empezadas.
 - **27/12/2026 · versión 0.41.13** · **El registro cuenta lo que pasa**: (1) Si al buscar trampas o puertas secretas en una sala salta un suceso, el registro dice que el héroe **descubre algo**. Si no ve ninguna trampa, dice que la sala queda revisada; es la misma frase en todas las salas, así que no delata nada. (2) Ya no sale la línea «Historia:» vacía. (3) *Libro original* 11: cuando un héroe abre el cofre de la gárgola, los demás ya **roban su carta de tesoro** al buscar en esa sala. Lo primero y lo segundo valen también en partidas ya empezadas; lo del cofre, solo en partidas nuevas o al reiniciar la misión.
 - **27/12/2026 · versión 0.41.12** · **Con la puerta sellada no se sale**: en cuatro misiones (Cripta 5 y 10, Kellar 10 y Tormento 6) la puerta de salida está sellada hasta vencer a su guardián. Antes se podía salir igual, y hasta ganar. Ahora hay que vencerlo primero. En cuanto cae, la puerta queda libre. Abandonar la misión desde esa casilla sigue siendo posible. Vale en las tres formas de jugar y en partidas ya empezadas.
@@ -170,6 +172,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 <!-- para: deshero -->
 
 - **Cuerpo a cuerpo**: contra un enemigo pegado a ti. En diagonal solo con armas que lo permitan (Espada larga, Bastón, Catalizador arcano…) y si se ve el enemigo: en una esquina con pared basta con ver medio enemigo; si la esquina está cerrada por los dos lados, o hay una pared recta en medio, no (R8).
+- **Sin arma (R25)**: un héroe sin ninguna arma en la mano tira **1 dado**, sea quien sea. El dado de más de Brynn es solo de su Espada Larga inicial: con cualquier otra arma tira los del arma.
 - **Armas lanzadas (R13)**: se tiran los dados de la carta del arma: **Daga 1, Hacha Enana 2, Hacha de mano vikinga 1, Lanza 2**, la lance quien la lance. El arma se pierde al lanzarla.
 - **Galaden (R13)**: 2 dados con el arco. De cerca, los del arma que use (Espada Corta 2, Daga 1); la app cambia sola a esa arma si el enemigo está pegado.
 - **A distancia**: arco, armas arrojadizas, hechizos de ataque. Necesitas **ver** al objetivo: una línea recta sin paredes, puertas cerradas ni muebles altos por medio. Un **compañero** en medio corta el tiro. Un **enemigo** en medio, no: es un tiro difícil. A los hechizos los corta cualquier figura.

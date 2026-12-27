@@ -1,7 +1,7 @@
 {
   "version": 1,
   "descripcion": "PDF de cartas de HeroQuest de los que se recortan las cartas una a una (tajo A8k3). Los datos mandan: para una ampliacion nueva se anade una fuente aqui (o se usa --pdf) sin tocar el codigo.",
-  "raiz_pdf": "D:\\Nueva carpeta\\OneDrive\\PROYECTO JUEGOS DE MESA ROL\\HEROQUEST",
+  "raiz_pdf": "",
   "fuentes": [
     {
       "id": "base_cartas",

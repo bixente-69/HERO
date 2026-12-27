@@ -204,7 +204,7 @@ export function aplicar(ctx, accion) {
   } else if (arma != null && arma !== atacante.arma) {
     empunarArma(ctx, atacante, arma);
   } else if (arma == null && atacante.arma && esHeroeOAliado(atacante) && Number.isInteger(atacante.base?.pc_max)) {
-    conElArma = conArmaEnMano(catalogo, atacante, null); // sin arma se tiran los de su carta, no los de la que tiene en la mano
+    conElArma = conArmaEnMano(catalogo, atacante, null); // sin arma, 1 dado (R25) o los de su carta si es un aliado; no los de la que tiene en la mano
   }
 
   const dadosAtaqueBase = origen === 'ataque_rapido' && typeof adicionalActivo?.dados === 'number'

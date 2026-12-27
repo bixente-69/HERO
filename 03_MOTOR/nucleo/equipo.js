@@ -1,5 +1,5 @@
 import {
-  cabeSinQuitarNada, chocan, dadosDeCercaQueDa, esHuecoDeArma, huecoDe, piezasPuestas, ponerEnHueco, ponerEquipoAlDia, puntosQueDa,
+  DADOS_SIN_ARMA, cabeSinQuitarNada, chocan, dadosDeCercaQueDa, esHuecoDeArma, huecoDe, piezasPuestas, ponerEnHueco, ponerEquipoAlDia, puntosQueDa,
   quitarDeHueco, refDePieza,
 } from '../../05_NUCLEO/src/huecos.js';
 
@@ -279,9 +279,11 @@ export function empunarArma(ctx, figura, ref) {
 /**
  * Dados del arma en manos de la figura, sin escudos ni ajustes. «Tu Fuerza de Ataque depende de tu Arma de Ataque» (reglas, campo
  * misión 2): la cifra del arma es el TOTAL y no se suma a la carta. La inicial del héroe ya está contada en su carta (Brynn 4 con su
- * Espada Larga). Con un arma sin cifra (el Arco de Galaden) o sin arma manda la carta, que puede traer una cifra de lejos y otra de cerca.
+ * Espada Larga). Con un arma sin cifra (el Arco de Galaden) manda la carta, que puede traer una cifra de lejos y otra de cerca.
+ * R25 (27/12/2026): un héroe sin arma tira 1 dado, sea quien sea; aliados y mercenarios siguen con los de su carta.
  */
 function dadosDelArma(catalogo, figura, ref) {
+  if (!ref && figura?.bando === 'heroe') return DADOS_SIN_ARMA;
   const entrada = ref ? buscarEnCatalogo(catalogo, ref) : null;
   const cifra = valorAtaqueEntrada(entrada);
   const deCarta = figura?.base?.ataque_dados ?? figura?.base?.ataque ?? 0;
@@ -426,6 +428,27 @@ export function ponerArtefactosAlDia(estado) {
     if (cambia) corregidos.push(figura.id);
   }
   return corregidos;
+}
+
+/**
+ * R25 (27/12/2026): partidas guardadas con un héroe sin arma en la mano. Si lleva alguna puesta, la coge; si no, pasa de los dados de su
+ * carta a 1. Solo toca la cifra que daba el motor viejo: una corregida a mano se respeta. Devuelve los ids cambiados.
+ */
+export function ponerSinArmaAlDia(estado) {
+  const catalogo = estado?.datos?.catalogo ?? {};
+  const cambiados = [];
+  for (const figura of estado?.figuras ?? []) {
+    if (figura?.bando !== 'heroe' || !esBaseDeCarta(figura) || figura.arma || figura.requisado) continue;
+    if (figura.vivo === false || figura.fuera === 'salio') continue;
+    const deCarta = figura.base.ataque_dados ?? figura.base.ataque ?? 0;
+    const viejas = [deCarta, figura.ataque_por_modalidad?.cuerpo_a_cuerpo ?? deCarta].map((n) => conLastreYAjuste(catalogo, figura, n));
+    ajustarMano(catalogo, figura);
+    const nueva = dadosDeEquipo(catalogo, figura).ataque_dados;
+    const cambiaCifra = figura.ataque_dados !== nueva && viejas.includes(figura.ataque_dados);
+    if (cambiaCifra) figura.ataque_dados = nueva;
+    if (cambiaCifra || figura.arma) cambiados.push(figura.id);
+  }
+  return cambiados;
 }
 
 /**

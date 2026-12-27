@@ -83,6 +83,9 @@ export function crearReloj({ programar = setTimeout, cancelar = clearTimeout, ah
     /** Lo hace ya, aunque esté en pausa. */
     ya() { if (!fn) return; desarmar(); const f = fn; fn = null; f(); },
     vaciar(seguir = true) { desarmar(); clave = null; fn = null; if (seguir) parado = false; },
+    /** Fija lo que falta. En pausa puede quedar a 0 sin cerrarse hasta que se siga. */
+    poner(ms) { if (!fn) return; const andando = id != null; desarmar(); queda = ms; if (andando) armar(); },
+    get pendiente() { return fn != null; },
     get clave() { return clave; },
     get parado() { return parado; },
     get falta() { return Math.max(0, id != null ? queda - (ahora() - desde) : queda); },
@@ -107,6 +110,7 @@ export function crearZargonVivo({ doc, t, coordenada, programar, cancelar, ahora
   let paseo = null; // { clave, animacion, inicio de la animación }
   let tiro = null; // el aviso del tiro difícil que está en pantalla: { paso, nodo, acabar }
   let tirada = null; // el paso que se cuenta ahora, si los dados son de un héroe
+  let vistoDeMas = 0; // en pausa, lo que ya se han visto quietos esos dados por encima de lo que toca a la velocidad de ahora
   let dadosHasta = 0; // cuándo se paran los dados que están rodando
   let barra = null;
   let btnPausa = null; let btnVel = null; let texto = null; let btnSaltar = null;
@@ -148,10 +152,11 @@ export function crearZargonVivo({ doc, t, coordenada, programar, cancelar, ahora
     velocidad = velocidad === 'normal' ? 'rapida' : 'normal';
     // los dados que ya ruedan no corren más: el paso no se cierra hasta un poco después de que se paren
     const falta = reloj.falta;
-    if (tirada && falta > 0) {
+    if (tirada && reloj.pendiente) {
       // tirada de un héroe: lo que les quede por rodar, más el tiempo quieto de la velocidad nueva menos el que ya se ha visto
-      const visto = Math.max(0, quietosAntes - falta);
-      reloj.escalar((Math.max(0, falta - quietosAntes) + Math.max(0, quietos(velocidad) - visto)) / falta);
+      const queda = Math.max(0, falta - quietosAntes) + quietos(velocidad) - (Math.max(0, quietosAntes - falta) + vistoDeMas);
+      vistoDeMas = Math.max(0, -queda);
+      reloj.poner(Math.max(0, queda));
     } else reloj.escalar(factor() / antes, dadosHasta > ahora() ? dadosHasta - ahora() + 400 : 0);
     if (paseo?.animacion) paseo.animacion.playbackRate = (paseo.animacion.playbackRate || 1) * (antes / factor());
     acompasarTiro();
@@ -215,7 +220,7 @@ export function crearZargonVivo({ doc, t, coordenada, programar, cancelar, ahora
         if (ms != null) {
           // la velocidad pudo cambiar durante el aviso del tiro difícil
           const encargado = reloj.encargar(clave, duracionReal(paso, velocidad), alAcabar);
-          if (encargado) { dadosHasta = paso.dados?.length > 0 ? ahora() + RITMO.rodar * factor() : 0; tirada = tiraHeroe(paso) ? paso : null; }
+          if (encargado) { dadosHasta = paso.dados?.length > 0 ? ahora() + RITMO.rodar * factor() : 0; tirada = tiraHeroe(paso) ? paso : null; vistoDeMas = 0; }
           return encargado;
         }
         if (esNuevo) reloj.vaciar(false);
@@ -223,17 +228,17 @@ export function crearZargonVivo({ doc, t, coordenada, programar, cancelar, ahora
       };
       if (tiro && tiro.paso !== paso.id) tiro = null;
       if (!tiro) return contarPaso();
-      if (esNuevo) tirada = null; // mientras se lee el aviso no cuentan los dados
+      if (esNuevo) { tirada = null; dadosHasta = 0; } // mientras se lee el aviso no cuentan los dados
       const { acabar } = tiro;
       const nuevo = reloj.encargar(`tiro:${paso.id}`, RITMO.tiro * factor(), () => { tiro = null; acabar(); contarPaso(); });
       acompasarTiro();
       return nuevo;
     },
-    anunciar(clave, alAcabar, ms = RITMO.anuncio) { tirada = null; return reloj.encargar(`anuncio:${clave}`, ms * factor(), alAcabar); },
+    anunciar(clave, alAcabar, ms = RITMO.anuncio) { tirada = null; dadosHasta = 0; return reloj.encargar(`anuncio:${clave}`, ms * factor(), alAcabar); },
     /** ¿Es la primera vez que se dibuja este paso? (para no volver a tirar los dados en un repintado) */
     esNuevo: (paso) => ![`paso:${paso.id}`, `tiro:${paso.id}`].includes(reloj.clave),
     tiradaMovimientoMs: () => duracionTiradaMovimiento(velocidad),
     animacion: () => ({ get rodarMs() { return RITMO.rodar * factor(); }, get pcMs() { return RITMO.bajarVida * factor(); } }),
-    parar() { reloj.vaciar(); tiro = null; tirada = null; paseo?.animacion?.cancel?.(); paseo = null; },
+    parar() { reloj.vaciar(); tiro = null; tirada = null; dadosHasta = 0; paseo?.animacion?.cancel?.(); paseo = null; },
   };
 }

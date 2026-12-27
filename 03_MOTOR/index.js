@@ -35,4 +35,4 @@ export {
   repartirOroHallado,
 } from './nucleo/hallazgos.js';
 export { abrirSecretasHalladas } from './acciones/abrir_puerta.js';
-export { ponerArtefactosAlDia, ponerHuecosAlDia, ponerMovimientoAlDia } from './nucleo/equipo.js';
+export { ponerArtefactosAlDia, ponerHuecosAlDia, ponerMovimientoAlDia, ponerSinArmaAlDia } from './nucleo/equipo.js';

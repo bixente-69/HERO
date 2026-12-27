@@ -1314,7 +1314,7 @@
    ],
    "equipo_deshero_2026": [],
    "trasfondo": "Eres el Monje, estudiante de Técnicas de combate sin armas formadas en reverencia a los Elementos. Reniegas de usar Armaduras y Escudos, prefiriendo confiar en tu gallardía y agilidad. Solo puedes empuñar Dagas, Ballestas, Hachas de Mano, Espadas Cortas y Bastones. (Reverso de la carta.)",
-   "fuente": "HEROQUEST/MATERIAL OFICIAL/Hero Collection - Path of the Wandering Monk (Path of the Wandering Monk - Cartas.pdf y HQ21 Monjes ES v1.0); transcripción de agy en D:\\IA_REPARTO\\deshero\\t1_hechizos\\agy_monje\\out\\",
+   "fuente": "HEROQUEST/MATERIAL OFICIAL/Hero Collection - Path of the Wandering Monk (Path of the Wandering Monk - Cartas.pdf y HQ21 Monjes ES v1.0); transcripción de agy",
    "estado": "verificado",
    "sistemas": [
     "heroquest",
@@ -1421,7 +1421,7 @@
     "Bandolera (conjunto de herramientas del Pícaro; 300 monedas de oro)"
    ],
    "trasfondo": "Eres la Pícara, una escaramuzadora ágil mortal con cuchillas pequeñas, pero te falta la capacidad de usar Armaduras Metálicas y Escudos. Equipado con tu Bandolera de confianza, siempre estás preparada para el peligro. (Reverso de la carta femenina; la masculina cambia el género.)",
-   "fuente": "HEROQUEST/MATERIAL OFICIAL/Hero Collection - The Rogue Heir of Elethorn/PICARO HOJA Y AÑADIDOS.pdf; transcripción de agy en D:\\IA_REPARTO\\deshero\\t3_equipo\\agy\\out\\picaro_p0*.md",
+   "fuente": "HEROQUEST/MATERIAL OFICIAL/Hero Collection - The Rogue Heir of Elethorn/PICARO HOJA Y AÑADIDOS.pdf; transcripción de agy",
    "estado": "verificado",
    "sistemas": [
     "heroquest",
@@ -1526,7 +1526,7 @@
    ],
    "equipo_deshero_2026": [],
    "trasfondo": "Eres la Enana. Eres una gran guerrera y tienes la habilidad única de desarmar Trampas sin un Conjunto de Herramientas. Para conseguirlo, no puedes sacar un Escudo Negro en un Dado de Combate.",
-   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 23 y 24); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 23 y 24); transcripción de agy",
    "estado": "verificado",
    "sistemas": [
     "heroquest",
@@ -1612,7 +1612,7 @@
    ],
    "equipo_deshero_2026": [],
    "trasfondo": "Eres el Clérigo, Un guerrero creyente y experto contra los No Muertos (los Escudos Negros contarán como Calaveras cuando ataques a uno de ellos). Además dispones de varios Hechizos de Fé. Deberás poner ambos en disposición del grupo si quieres triunfar.",
-   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 27 y 28); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 27 y 28); transcripción de agy",
    "estado": "verificado",
    "sistemas": [
     "heroquest",
@@ -1735,7 +1735,7 @@
    ],
    "equipo_deshero_2026": [],
    "trasfondo": "Eres el Vikingo, Un maestro en la defensa, y hábil en las técnicas de combate. Deberás combinar ambas y escoger bien tu arma, debido a que cuando lleves equipado tu Escudo Vikingo, el ataque se verá lastrado con el valor del arma -1 Dado por su gran peso excepto en armas de 1 Dado de Ataque.",
-   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 27 y 28); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 27 y 28); transcripción de agy",
    "estado": "verificado",
    "sistemas": [
     "heroquest",
@@ -1842,7 +1842,7 @@
    ],
    "equipo_deshero_2026": [],
    "trasfondo": "Eres el Caballero, un valeroso guerrero, bien entrenado y bien armado, siempre dispuesto a defender a sus aliados del peligro. La Armadura no restringe tu velocidad de movimiento.",
-   "fuente": "HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR/Héroe y Monstruos. La Luna del Terror.pdf (pág. 1); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_hq\\out\\",
+   "fuente": "HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR/Héroe y Monstruos. La Luna del Terror.pdf (pág. 1); transcripción de agy",
    "estado": "verificado",
    "sistemas": [
     "heroquest",
@@ -1940,7 +1940,7 @@
    ],
    "equipo_deshero_2026": [],
    "trasfondo": "Eres el Elfo, un experto tanto de la magia como de la espada. Debes usar bien ambas si quieres triunfar. Tienes el poder de lanzar tres Hechizos Mágicos, todos relacionados con un elemento.",
-   "fuente": "HEROQUEST/MATERIAL OFICIAL/LA MAGA DEL ESPEJO/Heroe y Monstruos Maga.pdf (pág. 1); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_hq\\out\\",
+   "fuente": "HEROQUEST/MATERIAL OFICIAL/LA MAGA DEL ESPEJO/Heroe y Monstruos Maga.pdf (pág. 1); transcripción de agy",
    "estado": "verificado",
    "sistemas": [
     "heroquest",
@@ -2022,7 +2022,7 @@
     "heroquest",
     "deshero"
    ],
-   "fuente": "D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_hq\\out\\luna_p01.md (transcripción de agy)",
+   "fuente": " (transcripción de agy)",
    "estado": "verificado",
    "miniatura_receta": {
     "herramienta": "crear_miniatura.py",
@@ -2105,7 +2105,7 @@
     "heroquest",
     "deshero"
    ],
-   "fuente": "D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_hq\\out\\luna_p01.md (transcripción de agy)",
+   "fuente": " (transcripción de agy)",
    "estado": "verificado",
    "miniatura_receta": {
     "herramienta": "crear_miniatura.py",
@@ -2189,7 +2189,7 @@
     "heroquest",
     "deshero"
    ],
-   "fuente": "D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_hq\\out\\luna_p01.md (transcripción de agy)",
+   "fuente": " (transcripción de agy)",
    "estado": "verificado",
    "miniatura_receta": {
     "herramienta": "crear_miniatura.py",
@@ -2272,7 +2272,7 @@
     "heroquest",
     "deshero"
    ],
-   "fuente": "D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_hq\\out\\luna_p01.md (transcripción de agy)",
+   "fuente": " (transcripción de agy)",
    "estado": "verificado",
    "miniatura_receta": {
     "herramienta": "crear_miniatura.py",
@@ -2340,7 +2340,7 @@
     "heroquest",
     "deshero"
    ],
-   "fuente": "D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_hq\\out\\maga_p01.md (transcripción de agy)",
+   "fuente": " (transcripción de agy)",
    "estado": "verificado",
    "miniatura_receta": {
     "herramienta": "crear_miniatura.py",
@@ -2411,7 +2411,7 @@
     "heroquest",
     "deshero"
    ],
-   "fuente": "D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_hq\\out\\maga_p01.md (transcripción de agy)",
+   "fuente": " (transcripción de agy)",
    "estado": "verificado",
    "miniatura_receta": {
     "herramienta": "crear_miniatura.py",
@@ -2483,7 +2483,7 @@
     "heroquest",
     "deshero"
    ],
-   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy",
    "estado": "verificado",
    "miniatura_receta": {
     "herramienta": "crear_miniatura.py",
@@ -2553,7 +2553,7 @@
     "heroquest",
     "deshero"
    ],
-   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy",
    "estado": "verificado",
    "miniatura_receta": {
     "herramienta": "crear_miniatura.py",
@@ -2696,7 +2696,7 @@
     "heroquest",
     "deshero"
    ],
-   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy",
    "estado": "verificado",
    "miniatura_receta": {
     "herramienta": "crear_miniatura.py",
@@ -2766,7 +2766,7 @@
     "heroquest",
     "deshero"
    ],
-   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy",
    "estado": "verificado",
    "miniatura_receta": {
     "herramienta": "crear_miniatura.py",
@@ -2836,7 +2836,7 @@
     "heroquest",
     "deshero"
    ],
-   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy",
    "estado": "verificado",
    "miniatura_receta": {
     "herramienta": "crear_miniatura.py",
@@ -2906,7 +2906,7 @@
     "heroquest",
     "deshero"
    ],
-   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy",
    "estado": "verificado",
    "miniatura_receta": {
     "herramienta": "crear_miniatura.py",
@@ -2976,7 +2976,7 @@
     "heroquest",
     "deshero"
    ],
-   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy en D:\\IA_REPARTO\\deshero\\t9_personajes\\agy_mob\\out\\",
+   "fuente": "HEROQUEST/Mobiliario 1 (2)/Mobiliario 1 conjunta PDF SORIANO 100%.pdf (págs. 19-24); transcripción de agy",
    "estado": "verificado",
    "miniatura_receta": {
     "herramienta": "crear_miniatura.py",

@@ -625,6 +625,18 @@
   [data-jugar="raiz"] .ventana-juego {
     bottom: 0;
   }
+  /* 27/12/2026: la ventana tapaba las últimas filas y los botones de zoom la última columna: la puerta de salida de una esquina
+     (Kellar 1) no se veía ni se podía tocar. Con el tablero ampliado se deja sitio debajo y a la derecha para poder apartarla. */
+  [data-jugar="raiz"][data-mesa="true"] .mapa-rejilla:not([data-celda="todo"])::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% + 72px);
+    height: calc(100% + 50cqh);
+    z-index: -1;
+    pointer-events: none;
+  }
   /* sin icono en la fila 2 para que quepan los nombres enteros */
   [data-jugar="raiz"][data-mesa="true"] .vj-panel .opcion-turno::before {
     display: none;

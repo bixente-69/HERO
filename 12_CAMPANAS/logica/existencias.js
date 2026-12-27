@@ -1,5 +1,5 @@
 /**
- * Cartas contadas de las tiendas (regla de Bixente, 26/12/2026). Módulo puro.
+ * Cartas contadas de las tiendas (R22, 26/12/2026). Módulo puro.
  * Con `libro.cartas_contadas`, de cada carta hay las copias del mazo (`cantidad_en_caja`; sin número, 1) y no más. No hay contador:
  * quedan = copias + lo de serie de los héroes activos − lo que llevan. Así lo gastado y lo vendido vuelven a la tienda, y lo de un
  * caído también si nadie lo recoge. El equipo de serie va con la figura y no gasta carta.

@@ -2,7 +2,7 @@
 // R13 (23/12/2026): la ficha enseña las dos cifras, a distancia y de cerca. R14 (23/12/2026): cada una sale del arma puesta en su
 // hueco, con las partes que la forman, y son los dados que se tiran en la partida (03_MOTOR/nucleo/equipo.js, `dadosDeEquipo`).
 
-import { dadosDeCercaQueDa, esDeUsoPermanente, esHuecoDeArma, huecoDe, piezasPuestas } from '../../05_NUCLEO/src/huecos.js';
+import { DADOS_SIN_ARMA, dadosDeCercaQueDa, esDeUsoPermanente, esHuecoDeArma, huecoDe, piezasPuestas } from '../../05_NUCLEO/src/huecos.js';
 import { esEntero } from '../logica/util.js';
 import { buscarEntrada } from './catalogo.js';
 
@@ -67,7 +67,7 @@ export function efectosEquipo(personaje, catalogo) {
 /**
  * Ataque de la ficha, por alcance: { cerca: { base, total, partes: [{ texto, valor }] }, lejos: lo mismo o null }.
  * `lejos` es null si no lleva puesta un arma de distancia (un arma de cerca que se puede lanzar no cuenta aquí).
- * Siempre base + suma de partes = total, y total = los dados que se tiran.
+ * Siempre base + suma de partes = total, y total = los dados que se tiran. Sin arma de cerca, 1 dado (R25).
  */
 export function ataquesDeFicha(personaje, catalogo) {
   const { objetos } = efectosEquipo(personaje, catalogo);
@@ -75,11 +75,11 @@ export function ataquesDeFicha(personaje, catalogo) {
   const para = (hueco) => {
     const arma = objetos.find((o) => o.hueco === hueco) ?? null;
     if (hueco === 'lejos' && !arma) return null;
-    const conArma = arma ? dadosDelArma(personaje, arma.entrada, hueco) : cartaPara(personaje, hueco);
+    const conArma = arma ? dadosDelArma(personaje, arma.entrada, hueco) : DADOS_SIN_ARMA;
     const base = cartaPara(personaje, hueco) ?? conArma;
     const partes = [];
     let total = conArma;
-    if (arma && conArma !== base) partes.push({ texto: arma.entrada.nombre ?? arma.ref, valor: conArma - base });
+    if (conArma !== base) partes.push({ texto: arma ? arma.entrada.nombre ?? arma.ref : 'Sin arma', valor: conArma - base });
     // Un escudo pesado solo lastra armas de 2 dados o más (carta del Escudo Vikingo).
     if (conArma >= 2) {
       for (const { ref, entrada, hueco: h } of objetos) {

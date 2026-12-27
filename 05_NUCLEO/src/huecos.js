@@ -6,6 +6,9 @@
 export const HUECOS = Object.freeze(['cabeza', 'cuello', 'hombros', 'capa', 'cuerpo', 'brazos', 'guantes', 'cintura', 'piernas', 'pies', 'anillo', 'cerca', 'escudo', 'lejos']);
 export const SITIOS_ANILLO = Object.freeze(['anillo1', 'anillo2']);
 
+/** R25 (27/12/2026): dados de ataque de un héroe sin ningún arma en la mano. Los usan igual la ficha y el motor. */
+export const DADOS_SIN_ARMA = 1;
+
 const DE_PIEZA = {
   casco: 'cabeza', yelmo: 'cabeza', cabeza: 'cabeza', amuleto: 'cuello', cuello: 'cuello', hombros: 'hombros', hombreras: 'hombros',
   capa: 'capa', cuerpo: 'cuerpo', brazos: 'brazos', brazalete: 'brazos', brazaletes: 'brazos', guantes: 'guantes', cintura: 'cintura',

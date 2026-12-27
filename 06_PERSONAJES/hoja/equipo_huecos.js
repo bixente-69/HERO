@@ -1,5 +1,5 @@
 // 06_PERSONAJES · equipo_huecos.js
-// Hoja de equipo con huecos (23/12/2026, maqueta aprobada por Bixente): el héroe de su carta en grises, un hueco por tipo de
+// Hoja de equipo con huecos (23/12/2026, maqueta aprobada): el héroe de su carta en grises, un hueco por tipo de
 // objeto, las seis cifras con lo que las cambia y la mochila ordenada por tipos. Se arrastra (ratón, o dedo tras mantener pulsado)
 // o se toca el objeto y luego el hueco. La usan la hoja de Personajes y la Armería.
 // Solo dibuja y pide: qué cabe en cada hueco y qué se quita al ponerlo lo deciden 05_NUCLEO/src/huecos.js y la operación «equipar».

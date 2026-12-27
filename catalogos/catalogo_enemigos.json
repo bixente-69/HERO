@@ -2336,11 +2336,11 @@
     "cuerpo": 3,
     "mente": 3,
     "verificado": true,
-    "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip a D:\\IA_REPARTO\\juegos_mesa\\neef), Misión 1 «Prueba de resistencia», p. 7, nota D; cifras leídas de la tabla del PDF por posición de columna"
+    "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip), Misión 1 «Prueba de resistencia», p. 7, nota D; cifras leídas de la tabla del PDF por posición de columna"
    },
    "habilidad_texto": "Zargon controlará a Vareg como un monstruo normal. «La Abominación de esta habitación es Vareg, el líder de los monstruos de la mazmorra».",
    "estado": "verificado",
-   "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip a D:\\IA_REPARTO\\juegos_mesa\\neef), Misión 1 «Prueba de resistencia», p. 7, nota D; cifras leídas de la tabla del PDF por posición de columna",
+   "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip), Misión 1 «Prueba de resistencia», p. 7, nota D; cifras leídas de la tabla del PDF por posición de columna",
    "aparece_en": [
     "neef_m01_prueba_de_resistencia"
    ],
@@ -2370,7 +2370,7 @@
     "cuerpo": 3,
     "mente": 6,
     "verificado": true,
-    "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip a D:\\IA_REPARTO\\juegos_mesa\\neef), Misión 10 «El Mago de Fuego», p. 25; cifras leídas de la tabla del PDF por posición de columna"
+    "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip), Misión 10 «El Mago de Fuego», p. 25; cifras leídas de la tabla del PDF por posición de columna"
    },
    "fases": [
     {
@@ -2382,7 +2382,7 @@
       "cuerpo": 2,
       "mente": 4
      },
-     "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip a D:\\IA_REPARTO\\juegos_mesa\\neef), Misión 11, p. 27, nota B: «Bular está ya herido»; cifras leídas de la tabla del PDF por posición de columna"
+     "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip), Misión 11, p. 27, nota B: «Bular está ya herido»; cifras leídas de la tabla del PDF por posición de columna"
     }
    ],
    "hechizos": [
@@ -2390,7 +2390,7 @@
    ],
    "habilidad_texto": "Bular no debe moverse de la casilla frente al trono (misión 10). El Hacha Llameante no funciona contra Bular. Usa la figura del Brujo del Terror para Bular. En la misión 11 Bular utiliza la Magia de Fuego y puede usar la misma magia una y otra vez.",
    "estado": "verificado",
-   "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip a D:\\IA_REPARTO\\juegos_mesa\\neef), Misión 10 «El Mago de Fuego», p. 25; cifras leídas de la tabla del PDF por posición de columna",
+   "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip), Misión 10 «El Mago de Fuego», p. 25; cifras leídas de la tabla del PDF por posición de columna",
    "aparece_en": [
     "neef_m10_el_mago_de_fuego",
     "neef_m11_la_lucha_de_bular"
@@ -2424,7 +2424,7 @@
     "cuerpo": null,
     "mente": null,
     "verificado": true,
-    "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip a D:\\IA_REPARTO\\juegos_mesa\\neef), Misión 14 «La batalla final», p. 33 (Cuerpo y Mente = X: no se le puede dañar con magia); cifras leídas de la tabla del PDF por posición de columna"
+    "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip), Misión 14 «La batalla final», p. 33 (Cuerpo y Mente = X: no se le puede dañar con magia); cifras leídas de la tabla del PDF por posición de columna"
    },
    "ataques_por_turno": 2,
    "fases": [
@@ -2437,12 +2437,12 @@
       "cuerpo": null,
       "mente": null
      },
-     "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip a D:\\IA_REPARTO\\juegos_mesa\\neef), Misión 5, p. 15: la tabla solo trae Movimiento 2 y Ataque 2; «no puede ser dañado de ningún modo»; cifras leídas de la tabla del PDF por posición de columna"
+     "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip), Misión 5, p. 15: la tabla solo trae Movimiento 2 y Ataque 2; «no puede ser dañado de ningún modo»; cifras leídas de la tabla del PDF por posición de columna"
     }
    ],
    "habilidad_texto": "Misión 14: el Dios del Terror puede atacar dos veces por turno. La magia no le afecta. Misión 5: el Dios del Terror no puede ser dañado de ningún modo (la única salida es huir).",
    "estado": "verificado",
-   "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip a D:\\IA_REPARTO\\juegos_mesa\\neef), Misión 14 «La batalla final», p. 33 (Cuerpo y Mente = X: no se le puede dañar con magia); cifras leídas de la tabla del PDF por posición de columna",
+   "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip), Misión 14 «La batalla final», p. 33 (Cuerpo y Mente = X: no se le puede dañar con magia); cifras leídas de la tabla del PDF por posición de columna",
    "notas": "Cuerpo y Mente son X en el libro (invulnerable); se guardan como null. No confundir con los «Dioses» de Mezo (2×2).",
    "aparece_en": [
     "camp_neef_leyenda_de_la_isla_neef",
@@ -2475,11 +2475,11 @@
     "cuerpo": 2,
     "mente": 0,
     "verificado": true,
-    "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip a D:\\IA_REPARTO\\juegos_mesa\\neef), Misión 6 «El barco fantasma», p. 17, nota F; cifras leídas de la tabla del PDF por posición de columna"
+    "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip), Misión 6 «El barco fantasma», p. 17, nota F; cifras leídas de la tabla del PDF por posición de columna"
    },
    "habilidad_texto": "Usa la figura del Brujo del Terror para el capitán del barco fantasma. El héroe que lo derrote recibirá 150 monedas de oro.",
    "estado": "verificado",
-   "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip a D:\\IA_REPARTO\\juegos_mesa\\neef), Misión 6 «El barco fantasma», p. 17, nota F; cifras leídas de la tabla del PDF por posición de columna",
+   "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip), Misión 6 «El barco fantasma», p. 17, nota F; cifras leídas de la tabla del PDF por posición de columna",
    "aparece_en": [
     "neef_m06_el_barco_fantasma"
    ],
@@ -2514,7 +2514,7 @@
    "stats": null,
    "habilidad_texto": "Ginim tiene los mismos atributos que los mostrados en la carta de Monstruo de la Gárgola. Ondas sonoras: cada vez que empiece el turno de un héroe, éste deberá tirar un número de Dados de Combate igual a sus PM, y si no saca ningún Escudo Blanco, perderá 1 PC. Cuando Ginim sea derrotado, las extrañas ondas sonoras dejarán de sonar.",
    "estado": "sin_stats",
-   "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip a D:\\IA_REPARTO\\juegos_mesa\\neef), Misión 9 «El Valle del Espíritu», p. 23, nota D; cifras leídas de la tabla del PDF por posición de columna",
+   "fuente": "Libro «La leyenda de la isla Neef» V2.2 (fans, PDF ES con texto; extraído del zip), Misión 9 «El Valle del Espíritu», p. 23, nota D; cifras leídas de la tabla del PDF por posición de columna",
    "notas": "Sus cifras son las de la Gárgola de la caja base (entrada `gargola`, aún sin verificar con la carta).",
    "aparece_en": [
     "neef_m09_el_valle_del_espiritu"

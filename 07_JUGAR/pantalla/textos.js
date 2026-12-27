@@ -233,6 +233,7 @@ export function frase(evento, resolverNombre) {
     }
     return `${nombre} busca puertas secretas por toda la sala y no encuentra ninguna.`;
   }
+  if (tipo === 'tesoro_encontrado' && evento.hallazgo === 'vacio') return `${nombre} no encuentra nada.`;
   // 27/12/2026: momento sin título pero con texto muestra Historia: {texto}; sin ambos queda vacío.
   if (tipo === 'momento') {
     const titulo = typeof evento?.titulo === 'string' ? evento.titulo.trim() : '';

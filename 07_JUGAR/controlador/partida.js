@@ -975,6 +975,14 @@ export function crearControlador(deps = {}) {
         if (almacen) await almacen.guardar('partidas', partidaActual.id, structuredClone(partidaActual));
       }
     } catch (_) { /* si falla, la partida sigue como estaba */ }
+    // 27/12/2026 (R25): un héroe sin arma tira 1 dado, ya no los de su carta. Se corrige la cifra guardada y se «rebasa» como arriba.
+    try {
+      if ((motor.ponerSinArmaAlDia?.(partidaActual.estado) ?? []).length > 0) {
+        partidaActual.estado_inicial = structuredClone(partidaActual.estado);
+        partidaActual.base = partidaActual.registro?.length ?? 0;
+        if (almacen) await almacen.guardar('partidas', partidaActual.id, structuredClone(partidaActual));
+      }
+    } catch (_) { /* si falla, la partida sigue como estaba */ }
     // A8t: una partida guardada con un motor anterior puede no repetirse con las reglas de ahora («la acción 69 del registro fue rechazada al
     // repetirla» al deshacer): se comprueba una vez y, si no se repite, se «rebasa» (deshacer sigue desde aquí; lo anterior queda de historial)
     try {
