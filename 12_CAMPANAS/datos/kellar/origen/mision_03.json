@@ -189,11 +189,13 @@
   "traps": [
    {
     "kind": "foso",
-    "at": "Z4"
+    "at": "Z4",
+    "regla": "de_una_en_una"
    },
    {
     "kind": "lanza",
-    "at": "Z5"
+    "at": "Z5",
+    "regla": "de_una_en_una"
    },
    {
     "kind": "foso",
@@ -201,35 +203,43 @@
    },
    {
     "kind": "lanza",
-    "at": "Q11"
+    "at": "Q11",
+    "regla": "de_una_en_una"
    },
    {
     "kind": "lanza",
-    "at": "Z11"
+    "at": "Z11",
+    "regla": "de_una_en_una"
    },
    {
     "kind": "lanza",
-    "at": "Q12"
+    "at": "Q12",
+    "regla": "de_una_en_una"
    },
    {
     "kind": "lanza",
-    "at": "Q13"
+    "at": "Q13",
+    "regla": "de_una_en_una"
    },
    {
     "kind": "lanza",
-    "at": "Q19"
+    "at": "Q19",
+    "regla": "de_una_en_una"
    },
    {
     "kind": "lanza",
-    "at": "T19"
+    "at": "T19",
+    "regla": "de_una_en_una"
    },
    {
     "kind": "lanza",
-    "at": "U19"
+    "at": "U19",
+    "regla": "de_una_en_una"
    },
    {
     "kind": "foso",
-    "at": "V19"
+    "at": "V19",
+    "regla": "de_una_en_una"
    }
   ],
   "blocked": [
@@ -440,7 +450,7 @@
     "at": "C1",
     "clase": "nota",
     "contenido": {
-     "nota": "Al avanzar por la galería norte, una colosal esfera de roca cae del techo y rueda hacia la esquina oriental con la suma de dos dados rojos en cada turno de Zargon. "
+     "nota": "Cuando el último héroe deja atrás la marca A, una colosal esfera de roca cae del techo a su espalda y rueda hacia la esquina oriental con la suma de dos dados rojos en cada turno de Zargon. "
     }
    },
    {
@@ -518,6 +528,13 @@
     "cuando": {
      "tipo": "llegar",
      "casillas": [
+      "D1",
+      "E1",
+      "F1",
+      "G1",
+      "H1",
+      "I1",
+      "J1",
       "K1",
       "L1",
       "M1",
@@ -534,13 +551,20 @@
       "X1",
       "Y1",
       "Z1"
+     ],
+     "todos": true,
+     "vuelta": [
+      "A1",
+      "A2",
+      "B1",
+      "C1"
      ]
     },
     "repite": false,
     "titulo": "¡Gran Bola de Piedra!",
     "texto": "Un estruendo ensordecedor sacude la bóveda a vuestras espaldas: una mole esférica de granito se desprende del techo y rueda a toda velocidad por el corredor norte.",
     "mesa": null,
-    "imagen": "escena.kellar.alarma",
+    "imagen": "escena.kellar.bola_cae",
     "efectos": [
      {
       "tipo": "avance",
@@ -571,7 +595,8 @@
        "Z1"
       ],
       "dados_rojos": 2,
-      "dados": 5
+      "dados": 5,
+      "tapona": true
      }
     ]
    },
@@ -768,7 +793,7 @@
   "historia": "Una serie de galerías en espiral rodea el corazón rocoso de la montaña camino de la Gran Ciudadela. Los invasores han sembrado estos pasadizos de mecanismos traicioneros y un antiguo ingenio de piedra aguarda en lo alto para aplastar a cualquier intruso.",
   "pergamino": "Otra puerta de hierro se abre ante vosotros. Más allá descienden los corredores que rodean sin descanso el núcleo de la montaña hasta la Gran Ciudadela. Vuestra meta es encontrar la escalera de caracol que os llevará a las profundidades. Tened los sentidos alerta: las huestes orcas han plagado estos pasajes de trampas.",
   "notas": {
-   "A": "Al avanzar por la galería norte, una colosal esfera de roca cae del techo y rueda hacia la esquina oriental con la suma de dos dados rojos en cada turno de Zargon. Todo héroe alcanzado sufre cinco dados de combate sin defensa posible hasta que la bola se estrella al final del corredor. Esta trampa no puede buscarse ni desactivarse.",
+   "A": "Cuando el último héroe deja atrás la marca A, una colosal esfera de roca cae del techo a su espalda y rueda hacia la esquina oriental con la suma de dos dados rojos en cada turno de Zargon. Todo héroe alcanzado sufre cinco dados de combate sin defensa posible hasta que la bola se estrella al final del corredor y deja cerrado el paso para el resto de la misión. Esta trampa no puede buscarse ni desactivarse.",
    "B": "Las trampas dispuestas en los corredores sur, central y oriental están tan bien camufladas que al buscar solo se localiza la más cercana; una vez activada o desarmada, habrá que buscar de nuevo para detectar la siguiente.",
    "C": "Una puerta de madera colocada en la sala oriental sirve de señuelo para hacer creer al grupo que ha encontrado la salida.",
    "D": "La escalera de caracol en el corazón de la espiral marca el éxito de la travesía hacia la Gran Ciudadela."
@@ -776,10 +801,7 @@
   "reglas_especiales": "La Gran Bola de Piedra rueda por el pasillo norte persiguiendo a los héroes, una puerta falsa sirve de trampa psicológica en el sector este y la misión concluye al alcanzar la escalera de caracol.",
   "cierre": "Agotados pero enteros, los cuatro aventureros descienden por la escalera de caracol rumbo al corazón de los salones donde se alza la Gran Ciudadela."
  },
- "avisos": [
-  "La Gran Bola de Piedra desaparece al terminar su recorrido; en el libro deja cerrado el pasillo.",
-  "Las trampas seguidas de los pasillos se descubren al buscar trampas como las demás, no de una en una."
- ],
+ "avisos": [],
  "procedencia": {
   "generado": "2026-11-27",
   "motor": 1

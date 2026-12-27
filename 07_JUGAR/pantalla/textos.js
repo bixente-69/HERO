@@ -214,6 +214,10 @@ export function frase(evento, resolverNombre) {
     return `${nombre} guarda ${aTexto(evento.hechizos?.[0], resolverNombre, true, 'hechizo')} en el Anillo de Hechizos: podrá lanzarlo dos veces en esta misión.`;
   }
   if (tipo === 'heroe_sin_sitio') return segunTablero(`${nombre} espera sitio en la escalera`);
+  if (tipo === 'prueba_de_puerta' && evento?.salida) {
+    const saca = `saca ${(evento.dados ?? []).reduce((a, b) => a + b, 0)}`;
+    return evento.resultado ? `${nombre} ${saca} y abre la puerta de salida: queda abierta para todos` : `${nombre} ${saca} y no consigue abrir la puerta de salida: acaba su turno`;
+  }
   if (tipo === 'prueba_de_puerta') return evento?.resultado ? `${nombre} fuerza la puerta atrancada y la abre` : `${nombre} no consigue mover la puerta atrancada`;
   if (tipo === 'heroe_sale') return `${nombre} sale de la partida ${evento?.cobra ? 'y cobra su parte' : 'sin recompensa'}`;
   if (tipo === 'mision_terminada' && evento?.motivo === 'todos_salieron') return 'Todos los héroes han salido de la partida';

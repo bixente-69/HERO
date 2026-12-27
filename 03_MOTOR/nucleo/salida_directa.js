@@ -10,7 +10,7 @@ import { casillasDePieza, parseCasilla, vecina, ORDEN_DIRECCIONES } from './coor
 import { infoGeometria, puedePasar, salaDe, casillasDeSala } from '../geometria/geometria.js';
 import { estaRevelada } from '../geometria/niebla.js';
 import { umbralesDe, umbralEntre, puedeCruzarUmbral } from '../geometria/umbral.js';
-import { casillasDeEscalera, enSalida, selloDeSalida } from './escalera.js';
+import { casillasDeEscalera, cerrojoDeSalida, enCasillaDeSalida, enSalida, salidaCerrada, selloDeSalida, tiradaDeCerrojo } from './escalera.js';
 import { accionBloqueadaPorDominio, estaDominada, estaInactiva } from './estados.js';
 
 const EFECTOS_PELIGROSOS = new Set(['dano', 'teletransporte', 'refuerzos', 'avance', 'caer_bloque', 'requisar_equipo']);
@@ -76,7 +76,7 @@ export function hayCaminoSeguro(estado, figura) {
   const geom = estado?.datos?.geometria;
   if (!figura?.pos || !geom) return false;
   const info = infoGeometria(geom);
-  const salida = selloDeSalida(estado) ? null : estado.tablero?.salida?.pos; // sellada no es una salida
+  const salida = salidaCerrada(estado) ? null : estado.tablero?.salida?.pos; // sellada o por abrir no es una salida
   const destinos = new Set([...casillasDeEscalera(estado), ...(salida ? [salida] : [])].filter((c) => estaRevelada(estado, c)));
   if (destinos.size === 0) return false;
 
@@ -122,7 +122,10 @@ export function puedeSalirDirecto(estado, figura) {
   return hayCaminoSeguro(estado, figura);
 }
 
-/** ¿Hay que preguntar al héroe del turno si sale por la puerta de salida? { heroe, cobra } o null. No cambia el estado. */
+/**
+ * ¿Hay que preguntar al héroe del turno si sale por la puerta de salida? { heroe, cobra } o null. No cambia el estado.
+ * Si antes hay que abrirla con una tirada, trae además `abrir`: { puerta, dados, cifra, valor }, y la pregunta es si lo intenta.
+ */
 export function preguntaDeSalida(estado) {
   if (estado?.mision?.estado !== 'en_curso' || estado.fin != null) return null;
   if (estado.turno?.fase !== 'heroes' || estado.pendiente != null) return null;
@@ -130,6 +133,11 @@ export function preguntaDeSalida(estado) {
   if (!actorId) return null;
   const figura = (estado.figuras ?? []).find((f) => f?.id === actorId);
   if (!figura || figura.bando !== 'heroe' || figura.vivo === false) return null;
+  const cerrojo = cerrojoDeSalida(estado);
+  if (cerrojo && !selloDeSalida(estado) && enCasillaDeSalida(estado, figura)) {
+    if (estaInactiva(estado, figura) || accionBloqueadaPorDominio(estado, figura, 'abrir_puerta')) return null;
+    return { heroe: figura.id, cobra: estado.mision.objetivo?.cumplido === true, abrir: { puerta: cerrojo.id, ...tiradaDeCerrojo(cerrojo, figura) } };
+  }
   if (!enSalida(estado, figura)) return null; // sellada tampoco pregunta
   if (accionBloqueadaPorDominio(estado, figura, 'salir_de_la_partida')) return null;
   return { heroe: figura.id, cobra: estado.mision.objetivo?.cumplido === true };

@@ -976,6 +976,38 @@
           "archivo": "kellar_alarma.jpg",
           "estado": "listo"
         },
+        "escena.kellar.bola_cae": {
+          "archivo": "kellar_bola_cae.jpg",
+          "estado": "listo"
+        },
+        "escena.kellar.bola_rueda": {
+          "archivo": "kellar_bola_rueda.jpg",
+          "estado": "listo"
+        },
+        "escena.kellar.bola_choca": {
+          "archivo": "kellar_bola_choca.jpg",
+          "estado": "listo"
+        },
+        "escena.kellar.bola": {
+          "archivo": "kellar_bola.png",
+          "estado": "listo"
+        },
+        "escena.kellar.bola_vacia": {
+          "archivo": "kellar_bola_vacia.jpg",
+          "estado": "listo"
+        },
+        "escena.kellar.bola_suelta": {
+          "archivo": "kellar_bola_suelta.webp",
+          "estado": "listo"
+        },
+        "escena.kellar.bola_pasillo": {
+          "archivo": "kellar_bola_pasillo.jpg",
+          "estado": "listo"
+        },
+        "escena.kellar.bola_piedra": {
+          "archivo": "kellar_bola_piedra.webp",
+          "estado": "listo"
+        },
         "escena.kellar.guerra": {
           "archivo": "kellar_guerra.jpg",
           "estado": "listo"

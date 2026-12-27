@@ -15,7 +15,7 @@ import { abrirEquipar } from './equipar_vista.js';
 import { formatearPartida, traducirFase, tituloDeMision, humanizarId, titulosActuales, ordenarPartidas, formatearFechaAmigable } from '../controlador/lista_partidas.js';
 import { crearRespaldoFigura, rectanguloDeEnfoque } from './mapa_vista.js';
 import { frasesActuales } from './textos.js';
-import { dibujarEscena } from './escena_vista.js';
+import { dibujarEscena, reglaDePuerta } from './escena_vista.js';
 import { ajustesDeModo, seJuegaSoloEnPantalla } from '../controlador/solo_pantalla.js';
 import { crearZargonVivo, pasoEsperaToque, pasoSobreElMapa } from './zargon_vivo.js';
 import { dibujarHojaElegir, prepararDatosAtaque } from './hoja_elegir_vista.js';
@@ -831,11 +831,14 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     ) {
       return null;
     }
-    if (!salidaPedida && !(pregunta.cobra && salidaAvisada !== pregunta.clave)) {
+    if (!salidaPedida && !((pregunta.cobra || pregunta.abrir) && salidaAvisada !== pregunta.clave)) {
       return null;
     }
     const { cobra, nombre, secundariosPendientes, quedanOtros, clave } = pregunta;
-    const textoTitulo = t('salida_puerta_titulo', { nombre }, `¿Sale ${nombre} por la puerta?`);
+    const { abrir } = pregunta; // Kellar 9: antes de salir hay que abrirla con una tirada
+    const textoTitulo = abrir
+      ? t('abrir_salida_titulo', { nombre }, `¿Intenta ${nombre} abrir la puerta?`)
+      : t('salida_puerta_titulo', { nombre }, `¿Sale ${nombre} por la puerta?`);
     const fondo = doc.createElement('div');
     fondo.className = 'dialogo-guardar-fondo';
     const dlg = doc.createElement('div');
@@ -846,9 +849,15 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     const titulo = doc.createElement('h2');
     titulo.textContent = textoTitulo;
     const texto = doc.createElement('p');
-    texto.textContent = textoSalidaConfirmacion({ nombre, principalCumplido: cobra, secundariosPendientes });
+    texto.textContent = abrir
+      ? `${abrir.dados === 1 ? 'Tira 1 dado rojo' : `Tira ${abrir.dados} dados rojos`}. ${reglaDePuerta({ ...abrir, nombre })}`
+      : textoSalidaConfirmacion({ nombre, principalCumplido: cobra, secundariosPendientes });
     dlg.append(titulo, texto);
-    if (quedanOtros) {
+    if (abrir) {
+      const falla = doc.createElement('p');
+      falla.textContent = t('abrir_salida_falla', { nombre }, `Si no lo consigue, acaba su turno y podrá volver a probar en el siguiente. Si la abre, queda abierta para todos.`);
+      dlg.append(falla);
+    } else if (quedanOtros) {
       const otros = doc.createElement('p');
       otros.textContent = t(
         'salida_puerta_quedan',
@@ -859,15 +868,15 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     }
     const salir = doc.createElement('button');
     salir.setAttribute('data-accion', 'salida-puerta-salir');
-    if (cobra) salir.setAttribute('data-tecla', 'intro');
-    salir.textContent = t('salida_puerta_salir', {}, 'Salir por la puerta');
+    if (cobra || abrir) salir.setAttribute('data-tecla', 'intro');
+    salir.textContent = abrir ? t('abrir_salida_intentar', {}, 'Intentar abrirla') : t('salida_puerta_salir', {}, 'Salir por la puerta');
     salir.addEventListener('click', () => {
-      salidaAvisada = clave;
+      if (!abrir) salidaAvisada = clave; // si deshace la tirada, se le vuelve a preguntar
       salidaPedida = false;
       modoSeleccion = null;
       menuTurno = 'cerrado';
       categoriaMenu = null;
-      ejecutarAccion(() => controlador.salirDeLaPartida());
+      ejecutarAccion(() => (abrir ? controlador.abrirPuertaDeSalida() : controlador.salirDeLaPartida()));
     });
     const luego = doc.createElement('button');
     luego.setAttribute('data-accion', 'salida-puerta-luego');

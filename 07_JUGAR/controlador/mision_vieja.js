@@ -8,6 +8,7 @@
 
 import { estaRevelada } from '../../03_MOTOR/geometria/niebla.js';
 import { casillasDePieza } from '../../03_MOTOR/nucleo/coordenadas.js';
+import { puertaDeSalida } from '../../03_MOTOR/nucleo/escalera.js';
 import { calcularHallazgos } from '../../03_MOTOR/nucleo/hallazgos.js';
 import { cartasDeTesoro, erranteDePaquete } from '../../03_MOTOR/nueva_partida.js';
 import { claseNoPuedeUsar, fotoEquipo, heroeMasCercanoQuePuede } from '../../03_MOTOR/nucleo/reparto.js';
@@ -190,7 +191,7 @@ function ponerFichasDeLaMision(estado, paquete) {
  * cerrar el paso. También se corrigen los textos de los sucesos que faltan por salir. Solo si la misión que llega ya trae la regla.
  */
 function ponerDerrumbes(estado, paquete) {
-  const reglas = new Map((paquete.quest?.traps ?? []).filter((t) => t?.regla).map((t) => [t.at, t.regla]));
+  const reglas = new Map((paquete.quest?.traps ?? []).filter((t) => t?.regla === 'derrumbe').map((t) => [t.at, t.regla]));
   if (reglas.size === 0 || estado.pendiente?.contexto?.trampa != null) return false; // a media trampa: al continuar la próxima vez
   let n = 0;
   for (const t of estado.tablero?.trampas ?? []) {
@@ -209,6 +210,28 @@ function ponerDerrumbes(estado, paquete) {
     if (nuevo && !(estado.mision.momentos_hechos ?? []).includes(m.id)) Object.assign(m, { texto: nuevo.texto, mesa: nuevo.mesa });
   }
   return true;
+}
+
+/**
+ * 27/12/2026 (Kellar 3): las partidas ya empezadas reciben las trampas que salen de una en una y la bola que tapa la última casilla. Si la
+ * bola ya se estrelló, esa partida sigue con el pasillo abierto: no se cierra de repente detrás de nadie.
+ */
+function ponerBolaYSerie(estado, paquete) {
+  let n = 0;
+  const serie = new Set((paquete.quest?.traps ?? []).filter((t) => t?.regla === 'de_una_en_una').map((t) => t.at));
+  for (const t of estado.tablero?.trampas ?? []) if (serie.has(t?.pos) && !t.regla) { t.regla = 'de_una_en_una'; n += 1; }
+  const tapona = (m) => (m?.efectos ?? []).find((e) => e?.tipo === 'avance' && e.tapona === true);
+  for (const nuevo of paquete.plan?.momentos ?? []) {
+    if (!tapona(nuevo)) continue;
+    const viejo = (estado.mision?.momentos ?? []).find((m) => m?.id === nuevo.id);
+    const efecto = (viejo?.efectos ?? []).find((e) => e?.tipo === 'avance');
+    if (!efecto || efecto.tapona) continue;
+    efecto.tapona = true; n += 1;
+    // Ahora cae cuando el último héroe ha pasado, no cuando llega el primero. Si aún no había caído, nadie ha pasado de la mitad del pasillo.
+    Object.assign(viejo, { cuando: structuredClone(nuevo.cuando), imagen: nuevo.imagen });
+    for (const a of estado.mision.avances ?? []) if (!a.terminado && a.camino?.at(-1) === efecto.camino?.at(-1)) a.tapona = true;
+  }
+  return n > 0;
 }
 
 /** 24/12/2026 (0.38.4): la partida no guardaba el monstruo errante de su misión y la carta salía siempre vacía. */
@@ -278,8 +301,24 @@ function ponerCifrasDeLaMision(estado, paquete) {
 }
 
 /**
+ * 27/12/2026 (Kellar 9): la puerta de salida que se abre con una tirada. Las partidas empezadas antes ya guardan la tirada, pero sin todos
+ * los héroes que tiran distinto (el Enano y la Enana, además de Kehli); las más viejas no la guardan. Solo de viejo a nuevo.
+ */
+function ponerCerrojoDeSalida(estado, paquete) {
+  const puerta = puertaDeSalida(estado);
+  if (!puerta || puerta.estado === 'abierta') return false;
+  const nueva = (paquete.plan?.momentos ?? []).filter((m) => m?.cuando?.tipo === 'inicio').flatMap((m) => m.efectos ?? [])
+    .find((e) => e?.tipo === 'prueba_de_puerta' && (e.puertas ?? []).some((d) => d.at === puerta.pos && d.borde === puerta.borde));
+  if (!nueva) return false;
+  const tenia = puerta.prueba?.dados_por_heroe ?? {};
+  if (puerta.prueba && Object.keys(nueva.dados_por_heroe ?? {}).every((ref) => ref in tenia)) return false;
+  puerta.prueba = structuredClone(nueva);
+  return true;
+}
+
+/**
  * Completa en `estado` los sucesos y el mazo de tesoro que le falten. Devuelve la lista de lo que cambió
- * (['sucesos', 'umbrales', 'botin', 'limpio', 'salida', 'artefacto', 'fichas', 'derrumbes', 'llevar', 'errante', 'muebles', 'cifras', 'mazo', 'cartas']), vacía si nada.
+ * (['sucesos', 'umbrales', 'botin', 'limpio', 'salida', 'artefacto', 'fichas', 'derrumbes', 'bola', 'llevar', 'errante', 'muebles', 'cerrojo', 'cifras', 'mazo', 'cartas']), vacía si nada.
  */
 export function completarMisionVieja(estado, paqueteActual, registro = []) {
   const cambios = [];
@@ -415,6 +454,7 @@ export function completarMisionVieja(estado, paqueteActual, registro = []) {
 
   if (!estado.fin) {
     if (ponerDerrumbes(estado, paqueteActual)) cambios.push('derrumbes');
+    if (ponerBolaYSerie(estado, paqueteActual)) cambios.push('bola');
     // M13: no se gana sin sacar la espada.
     const llevar = paqueteActual.plan?.objetivo?.llevar;
     if (llevar && estado.mision?.objetivo && !estado.mision.objetivo.llevar) {
@@ -424,6 +464,8 @@ export function completarMisionVieja(estado, paqueteActual, registro = []) {
     if (ponerErrante(estado, paqueteActual)) cambios.push('errante');
     if (ponerMueblesTardios(estado, paqueteActual)) cambios.push('muebles');
   }
+
+  if (!estado.fin && ponerCerrojoDeSalida(estado, paqueteActual)) cambios.push('cerrojo');
 
   if (ponerCifrasDeLaMision(estado, paqueteActual)) cambios.push('cifras');
 

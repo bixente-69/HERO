@@ -8,7 +8,9 @@ import { bordePuerta, salaDe } from '../geometria/geometria.js';
 import { casillasVisibles } from '../geometria/vision.js';
 import { revelar } from '../geometria/niebla.js';
 import { esAliadoDeMision } from '../nucleo/turno.js';
-import { consumirAccion } from '../nucleo/turno.js';
+import { consumirAccion, terminarTurnoHeroe } from '../nucleo/turno.js';
+import { cerrojoDeSalida, enCasillaDeSalida, tiradaDeCerrojo } from '../nucleo/escalera.js';
+import { estaInactiva } from '../nucleo/estados.js';
 import { tirarDeSuceso } from '../nucleo/dados_suceso.js';
 
 export const tipo = 'abrir_puerta';
@@ -64,6 +66,30 @@ export function abrirPuertaADistancia(ctx, actorId, puerta, { secreta = false } 
 }
 
 /**
+ * 27/12/2026 (Kellar 9, la Puerta Oriental): la puerta de salida que se abre con una tirada. Quien está ante ella tira sus dados rojos y
+ * la abre si saca su cifra de ahora o menos; si todos los dados salen 1, siempre. Si falla, acaba su turno. No gasta la acción.
+ * Abierta, lo está para todos y toda la partida: desde ahí es una puerta de salida como las demás.
+ */
+function abrirCerrojoDeSalida(ctx, figura, puerta) {
+  if (figura.bando !== 'heroe' || estaInactiva(ctx.estado, figura)) ctx.rechazar('no_permitido_a_figura');
+  if (!enCasillaDeSalida(ctx.estado, figura)) ctx.rechazar('no_adyacente');
+  const { dados: cantidad, cifra, valor } = tiradaDeCerrojo(puerta, figura);
+  const unos = cantidad === 1 ? 'un 1 abre' : cantidad === 2 ? 'dos unos abren' : 'todo unos abre';
+  const dados = tirarDeSuceso(ctx, figura, 'movimiento', cantidad, {
+    titulo: valor > cantidad ? `Abrir la puerta de salida: hay que sacar ${valor} o menos` : `Abrir la puerta de salida: solo ${unos}`,
+  });
+  const resultado = dados.reduce((a, b) => a + b, 0) <= valor || dados.every((d) => d === 1);
+  ctx.emitir({ tipo: 'prueba_de_puerta', actor: figura.id, puerta: puerta.id, dados, cifra, valor, resultado, salida: true });
+  if (!resultado) {
+    terminarTurnoHeroe(ctx, figura, 'prueba_fallida');
+    return;
+  }
+  puerta.estado = 'abierta';
+  puerta.descubierta = true;
+  ctx.emitir({ tipo: 'puerta_abierta', actor: figura.id, puerta: puerta.id, pos: puerta.pos, secreta: false });
+}
+
+/**
  * 16/12/2026 (regla de la casa, R3): una puerta secreta HALLADA queda abierta en el acto
  * («la losa se mueve y se abre»), sin el paso de abrirla. Se ve lo que hay a los dos lados, como al abrir una puerta.
  * Si sigue sellada (p. ej. un sello de misión), se queda hallada pero cerrada hasta que se quite el sello.
@@ -108,10 +134,14 @@ export function aplicarApertura(ctx, accion, secreta) {
     ctx.rechazar('objetivo_invalido');
   }
   if (!secreta && puerta.estado !== 'cerrada') ctx.rechazar('objetivo_invalido');
+  if (!secreta && cerrojoDeSalida(ctx.estado) === puerta) {
+    abrirCerrojoDeSalida(ctx, figura, puerta);
+    return;
+  }
   if (!puertaAdyacente(figura, puerta)) ctx.rechazar('no_adyacente');
 
   if (puerta.prueba) {
-    const cantidad = (puerta.prueba.dados_rojos ?? 2) + (puerta.prueba.dados_por_heroe?.[figura.ref ?? figura.id] ?? 0);
+    const cantidad = puerta.prueba.dados_por_heroe?.[figura.ref ?? figura.id] ?? puerta.prueba.dados_rojos ?? 2;
     const dados = tirarDeSuceso(ctx, figura, 'movimiento', cantidad, { titulo: puerta.prueba.cifra === 'mente' ? 'La puerta pide una prueba de Mente' : 'La puerta pide una prueba de Cuerpo' });
     const cifra = puerta.prueba.cifra === 'mente' ? (figura.pm_inicial ?? figura.pm_max ?? figura.pm) : (figura.pc_inicial ?? figura.pc_max ?? figura.pc);
     const resultado = dados.reduce((a, b) => a + b, 0) <= cifra;
@@ -172,7 +202,9 @@ export function puertasAbribles(estado, actor, secreta) {
     // 16/12/2026: una secreta que nadie ha hallado no se ofrece (antes «…» la delataba si estabas pegado a ella).
     if (secreta && puerta.descubierta !== true) return false;
     if (puerta.sello) return false;
-    return puerta.id != null && puertaAdyacente(figura, puerta);
+    if (puerta.id == null) return false;
+    if (cerrojoDeSalida(estado) === puerta) return figura.bando === 'heroe' && enCasillaDeSalida(estado, figura);
+    return puertaAdyacente(figura, puerta);
   });
 }
 

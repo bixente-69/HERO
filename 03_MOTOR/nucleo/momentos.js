@@ -722,7 +722,7 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
   if (efecto.tipo === 'avance') {
     if (!Array.isArray(ctx.estado.mision.avances)) ctx.estado.mision.avances = [];
     const id = `avance_${ctx.estado.mision.avances.length + 1}`;
-    ctx.estado.mision.avances.push({ id, camino: structuredClone(efecto.camino ?? []), indice: 0, dados_rojos: efecto.dados_rojos ?? 2, dados: efecto.dados ?? 5, golpeados: [], titulo: sucesoEnCurso(ctx)?.titulo ?? null });
+    ctx.estado.mision.avances.push({ id, camino: structuredClone(efecto.camino ?? []), indice: 0, dados_rojos: efecto.dados_rojos ?? 2, dados: efecto.dados ?? 5, golpeados: [], titulo: sucesoEnCurso(ctx)?.titulo ?? null, ...(efecto.tapona === true ? { tapona: true } : {}) });
     return [{ tipo: 'avance', id }];
   }
   return [];
@@ -742,6 +742,53 @@ export function liberarSellos(ctx) {
   }
 }
 
+/** ¿Desde `casilla` se puede llegar a la salida de la misión? Las puertas normales se pueden abrir; las secretas sin hallar, no. */
+function llegaALaSalida(estado, casilla, tapada) {
+  const { escalera, salida } = estado.tablero ?? {};
+  const metas = new Set([...(escalera ? casillasDePieza(escalera) : []), ...(salida?.pos ? [salida.pos] : [])]);
+  if (!metas.size) return true;
+  const puertas = (estado.tablero.puertas ?? []).map((p) => (p.estado === 'cerrada' ? { ...p, estado: 'abierta' } : p));
+  const abierto = { ...estado, tablero: { ...estado.tablero, puertas } };
+  const vistas = new Set([casilla]); const cola = [casilla];
+  while (cola.length) {
+    const actual = cola.shift();
+    if (metas.has(actual)) return true;
+    for (const d of ORDEN_DIRECCIONES) {
+      const sig = vecina(actual, d);
+      if (!sig || sig === tapada || vistas.has(sig) || !puedePasar(abierto, actual, sig, { figuras: false }).permitido) continue;
+      vistas.add(sig); cola.push(sig);
+    }
+  }
+  return false;
+}
+
+/**
+ * 27/12/2026 (Kellar 3): la bola se estrella al final de su camino y tapa esa casilla para el resto de la misión (libro, nota A). Quien esté
+ * en ella pasa a la libre más cercana desde la que se llegue a la salida, mejor si no es del pasillo por el que vino la bola. A qué
+ * casilla se aparta es una regla de la casa: el libro no lo dice.
+ */
+function taponarConLaBola(ctx, avance) {
+  const { estado } = ctx;
+  const final = avance.camino.at(-1);
+  const pasillo = new Set(avance.camino);
+  const armadas = new Set((estado.tablero.trampas ?? []).filter((t) => t?.desactivada !== true && t?.activada !== true).map((t) => t.pos));
+  const apartados = [];
+  for (const f of estado.figuras ?? []) {
+    if (f?.vivo === false || f?.pos !== final) continue;
+    const libres = casillasLibresCercanas(estado, final).filter((c) => c !== final && llegaALaSalida(estado, c, final));
+    const pasos = (c) => { const a = parseCasilla(c); const b = parseCasilla(final); return Math.abs(a.c - b.c) + Math.abs(a.r - b.r); };
+    // casillasLibresCercanas ya viene por cercanía: a igual distancia, primero la que no es del pasillo
+    const orden = [...libres].sort((a, b) => pasos(a) - pasos(b) || Number(pasillo.has(a)) - Number(pasillo.has(b)));
+    const destino = orden.find((c) => !armadas.has(c)) ?? orden[0];
+    if (!destino) continue;
+    f.pos = destino;
+    apartados.push({ figura: f.id, desde: final, hasta: destino, mira: f.bando === 'heroe' || f.bando === 'aliado' });
+  }
+  estado.tablero.casillas_bloqueadas = estado.tablero.casillas_bloqueadas ?? [];
+  estado.tablero.casillas_bloqueadas.push({ id: `cb_${avance.id}`, pos: final, w: 1, h: 1, revelada: true });
+  return apartados;
+}
+
 function avanzarPeligros(ctx) {
   if (!(ctx.eventos ?? []).some((e) => e.tipo === 'turno_zargon_iniciado')) return;
   for (const avance of ctx.estado.mision?.avances ?? []) {
@@ -750,17 +797,21 @@ function avanzarPeligros(ctx) {
     const desde = avance.indice;
     avance.indice = Math.min(avance.camino.length - 1, avance.indice + tirada.reduce((a, b) => a + b, 0));
     const alcanzadas = new Set(avance.camino.slice(desde, avance.indice + 1));
-    const golpeados = [];
+    const golpeados = []; let apartados = [];
     for (const h of ctx.estado.figuras ?? []) {
       if (h?.bando !== 'heroe' || h.vivo === false || !alcanzadas.has(h.pos) || avance.golpeados.includes(h.id)) continue;
       const dados = tirarDeSuceso(ctx, h, 'combate', avance.dados, { titulo: avance.titulo ?? 'La gran bola de piedra', texto: `La gran bola os alcanza: {heroe:${h.id}} está en su camino.` });
       const dano = dados.filter((d) => d === 'calavera').length; const antes = h.pc ?? 0;
       const suyo = repartirVinculo(ctx, h, dano);
-      h.pc = Math.max(0, antes - suyo); avance.golpeados.push(h.id); golpeados.push({ heroe: h.id, dados, dano });
+      h.pc = Math.max(0, antes - suyo); avance.golpeados.push(h.id); golpeados.push({ heroe: h.id, dados, dano, casilla: h.pos, pc_antes: antes, pc_despues: h.pc });
       if (suyo) { ctx.emitir({ tipo: 'dano_infligido', figura: h.id, cantidad: suyo, origen: 'sistema', fuente: 'avance', pc_antes: antes, pc_despues: h.pc }); tratarDanoRecibido(ctx, h, { origen: 'momento' }); }
     }
-    if (avance.indice >= avance.camino.length - 1) avance.terminado = true;
+    if (avance.indice >= avance.camino.length - 1) { avance.terminado = true; if (avance.tapona) apartados = taponarConLaBola(ctx, avance); }
     ctx.emitir({ tipo: 'avance', id: avance.id, dados: tirada, desde, hasta: avance.indice, casilla: avance.camino[avance.indice], golpeados, terminado: avance.terminado === true });
+    for (const { figura, desde: de, hasta, mira } of apartados) {
+      ctx.emitir({ tipo: 'figura_reubicada', figura, desde: de, hasta, motivo: 'otro' });
+      if (mira && ctx.estado.datos?.geometria) mirarDesde(ctx, figura, hasta);
+    }
   }
 }
 

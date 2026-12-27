@@ -1671,3 +1671,7 @@
     box-shadow: 0 0 0 4px #f5b301, 0 0 18px 6px rgba(245, 179, 1, .85);
   }
 }
+
+/* 27/12/2026 · Kellar 3: la gran bola con su dibujo; al final se queda parada y tapa la casilla. */
+.peligro-rodante.con-imagen { background-color:transparent; background-position:center; background-size:cover; }
+.peligro-rodante.parada { border-color:#8d8376; box-shadow:0 0 8px rgba(0,0,0,.9); }

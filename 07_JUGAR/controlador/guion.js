@@ -101,6 +101,8 @@ export function construirGuion(eventos, lector, opciones = {}) {
           ...eleccionDeMomento(ev, lector),
           efectos: Array.isArray(ev.efectos) ? structuredClone(ev.efectos) : [],
           dados: Array.isArray(ev.dados) ? structuredClone(ev.dados) : [],
+          // 27/12/2026 (Kellar 3): la gran bola que se desprende del techo tiene su propia animación.
+          ...((ev.efectos ?? []).some((e) => e?.tipo === 'avance' && lector.avance?.(e.id)?.tapona) ? { bola: { fase: 'cae' } } : {}),
         });
         break;
       }
@@ -131,6 +133,20 @@ export function construirGuion(eventos, lector, opciones = {}) {
         const suma = ev.dados.reduce((a, b) => a + b, 0);
         const cifra = ev.cifra === 'mente' ? 'Mente' : 'Cuerpo';
         grupo += 1;
+        // 27/12/2026: la puerta de salida de Kellar 9 usa la escena de las pruebas (saltar, desactivar), con sus dados a la vista.
+        if (ev.salida === true) {
+          const pc = pcEn(ev.actor, i);
+          const suTirada = EV.slice(0, i).findLast((e) => e.tipo === 'tirada' && e.actor === ev.actor
+            && (e.dados ?? []).map((d) => d.resultado).join() === ev.dados.join());
+          poner(i, 0, {
+            tipo: 'prueba_trampa', prueba: 'puerta', atacante: combatiente(ev.actor, pc, pc), defensor: null,
+            trampa: { id: ev.puerta, ref: null, nombre: 'Puerta de salida', pos: null },
+            con: null, dados_n: ev.dados.length, dados: ev.dados.map((resultado) => ({ dado: 'movimiento', resultado })),
+            suma, cifra, valor: ev.valor, exitos_valores: ev.resultado ? [1, 2, 3, 4, 5, 6] : [], exito: Boolean(ev.resultado),
+            destino: null, gastadas: null, origen_dados: suTirada?.origen ?? 'app',
+          });
+          break;
+        }
         poner(i, -1, {
           tipo: 'momento', momento_id: 'puerta_atrancada',
           titulo: ev.resultado ? '¡La puerta cede!' : 'La puerta no se mueve',
@@ -147,11 +163,38 @@ export function construirGuion(eventos, lector, opciones = {}) {
           return g.dano > 0 ? `${nombre} pierde ${g.dano} de Cuerpo.` : `${nombre} se aparta a tiempo.`;
         });
         grupo += 1;
+        // 27/12/2026 (Kellar 3): la bola que tapa el pasillo tiene su escena animada y se queda en la última casilla.
+        const rodante = lector.avance?.(ev.id);
+        if (rodante?.tapona) {
+          const avanza = ev.hasta - ev.desde;
+          const aparta = [];
+          for (let j = i + 1; ev.terminado && EV[j]?.tipo === 'figura_reubicada' && EV[j].desde === ev.casilla; j += 1) aparta.push(EV[j]);
+          // El tablero no lleva letras ni números: a dónde se aparta cada uno se dice con palabras (regla de la casa, 27/12/2026).
+          const sitio = (e) => {
+            const [a, b] = [ev.casilla, e.hasta].map((c) => [String(c).charCodeAt(0), Number(String(c).slice(1))]);
+            if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) !== 1) return 'una casilla libre cercana (en el mapa de la app se ve cuál)';
+            return `la casilla libre de al lado, ${rodante.camino?.includes(e.hasta) ? 'en el pasillo por el que venía la bola' : 'pasada la esquina'}`;
+          };
+          const apartes = aparta.map((e) => `${lector.figura(e.figura)?.nombre ?? 'Una figura'} se aparta a ${sitio(e)}.`);
+          poner(i, -1, {
+            tipo: 'momento', momento_id: 'avance', titulo: ev.terminado ? 'La gran bola se estrella' : 'La gran bola sigue rodando',
+            texto: [avanza < rueda ? `Los dados dan ${rueda}, pero solo ${avanza === 1 ? 'queda 1 casilla' : `quedan ${avanza} casillas`} de corredor.` : `Rueda ${rueda} casillas por el corredor.`, ...golpes, ...apartes, ...(ev.terminado ? ['Choca contra el muro y cierra el paso.'] : [])].join(' '),
+            mesa: ev.terminado
+              ? ['Dejad la bola en la esquina del final del pasillo: queda cerrada el resto de la misión.', ...aparta.map((e) => `Moved a ${lector.figura(e.figura)?.nombre ?? 'la figura'} a ${sitio(e)}.`)].join(' ')
+              : `Moved la bola ${avanza} ${avanza === 1 ? 'casilla' : 'casillas'} por el pasillo.`,
+            solo_mesa: true, mesa_hace: 'app_y_figuras', imagen: 'escena.kellar.bola_rueda', efectos: [], dados: structuredClone(ev.dados ?? []),
+            bola: {
+              fase: 'rueda', dados: structuredClone(ev.dados ?? []), desde: rodante.camino?.[ev.desde], hasta: ev.casilla, camino: [...(rodante.camino ?? [])], terminado: ev.terminado === true,
+              golpeados: (ev.golpeados ?? []).map((g) => ({ ...structuredClone(g), figura: combatiente(g.heroe, g.pc_antes ?? null, g.pc_despues ?? null) })),
+            },
+          });
+          break;
+        }
         poner(i, -1, {
           tipo: 'momento', momento_id: 'avance',
           titulo: ev.terminado ? 'La gran bola se estrella' : 'La gran bola sigue rodando',
           texto: [`Rueda ${rueda} casillas por el corredor.`, ...golpes].join(' '),
-          mesa: ev.terminado ? 'Retirad la bola del tablero.' : `Moved la bola hasta la casilla marcada en el mapa${ev.casilla ? ` (${ev.casilla})` : ''}.`,
+          mesa: ev.terminado ? 'Retirad la bola del tablero.' : 'Moved la bola hasta la casilla marcada en el mapa.',
           imagen: 'escena.general.trampa', efectos: [], dados: structuredClone(ev.dados ?? []),
         });
         break;

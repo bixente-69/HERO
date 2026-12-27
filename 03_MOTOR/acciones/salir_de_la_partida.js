@@ -1,5 +1,5 @@
 import { figuraPorId } from '../nucleo/estado.js';
-import { enCasillaDeSalida, enDestinoDeSalida, selloDeSalida } from '../nucleo/escalera.js';
+import { cerrojoDeSalida, enCasillaDeSalida, enDestinoDeSalida, selloDeSalida } from '../nucleo/escalera.js';
 import { puedeSalirDirecto } from '../nucleo/salida_directa.js';
 import { terminarTurnoHeroe } from '../nucleo/turno.js';
 
@@ -22,6 +22,7 @@ export function aplicar(ctx, accion) {
     // 27/12/2026: ante la puerta sellada se dice por qué (hay que vencer antes a su guardián).
     const sello = enCasillaDeSalida(ctx.estado, figura) ? selloDeSalida(ctx.estado) : null;
     if (sello) ctx.rechazar('puerta_sellada', sello.motivo);
+    if (enCasillaDeSalida(ctx.estado, figura) && cerrojoDeSalida(ctx.estado)) ctx.rechazar('puerta_sellada', 'La puerta de salida está cerrada: antes hay que abrirla.');
     ctx.rechazar('fuera_de_alcance');
   }
 

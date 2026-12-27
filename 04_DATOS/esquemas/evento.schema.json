@@ -2432,7 +2432,8 @@
       "cofre_trampa",
       "muerte",
       "sin_acciones",
-      "salida"
+      "salida",
+      "prueba_fallida"
      ]
     },
     "nota": {
@@ -2935,6 +2936,9 @@
      "minimum": 0
     },
     "resultado": {
+     "type": "boolean"
+    },
+    "salida": {
      "type": "boolean"
     },
     "nota": {

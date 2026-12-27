@@ -387,6 +387,8 @@ export function modeloMapa(motor, estado, opciones = {}) {
   // 9. Casillas bloqueadas (solo revelada y no roca)
   const bloqueadas = (estado?.tablero?.casillas_bloqueadas ?? [])
     .filter((cb) => Boolean(cb?.revelada) && !esCasillaRoca(cb))
+    // donde se paró la gran bola se dibuja la propia bola (abajo, en «peligros»), no un bloque caído
+    .filter((cb) => !(estado?.mision?.avances ?? []).some((a) => a.tapona && a.terminado && cb.id === `cb_${a.id}`))
     .map((cb) => {
       const entrada = cb.ref ? buscarEntradaCatalogo(catalogo, cb.ref) : null;
       // sin id internos visibles: el bloque que cae de una trampa se llama `cb_<id de la trampa>`
@@ -442,8 +444,8 @@ export function modeloMapa(motor, estado, opciones = {}) {
     salida: estado?.tablero?.salida?.pos ? { ...estado.tablero.salida } : null,
     // C1: peligros que ruedan por un corredor (la gran bola de piedra).
     peligros: (estado?.mision?.avances ?? [])
-      .filter((a) => !a.terminado && a.camino?.[a.indice])
-      .map((a) => ({ id: a.id, pos: a.camino[a.indice] })),
+      .filter((a) => (!a.terminado || a.tapona) && a.camino?.[a.indice])
+      .map((a) => ({ id: a.id, pos: a.camino[a.indice], ...(a.terminado ? { parada: true } : {}) })),
     bloqueadas,
     vision_resumen: visionResumen,
   };

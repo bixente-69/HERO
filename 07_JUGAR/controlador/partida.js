@@ -109,6 +109,7 @@ export function crearControlador(deps = {}) {
     const figuras = estado?.figuras ?? [];
     return {
       dadosCarga: dadosDeCarga(estado),
+      avance: (id) => (estado?.mision?.avances ?? []).find((a) => a?.id === id) ?? null, // la gran bola de piedra
       figura: (id) => {
         const f = figuras.find((x) => x && x.id === id);
         if (!f) return null;
@@ -2317,11 +2318,18 @@ export function crearControlador(deps = {}) {
     return {
       heroe: p.heroe,
       cobra: p.cobra,
+      ...(p.abrir ? { abrir: p.abrir } : {}), // la puerta aún está cerrada: la pregunta es si intenta abrirla
       nombre: nom,
       secundariosPendientes,
       quedanOtros,
-      clave: `${partidaActual.id}|${ronda}|${p.heroe}`,
+      clave: `${partidaActual.id}|${ronda}|${p.heroe}${p.abrir ? '|abrir' : ''}`,
     };
+  }
+
+  /** El héroe del turno intenta abrir la puerta de salida con su tirada. */
+  function abrirPuertaDeSalida() {
+    const p = preguntaDeSalida();
+    return p?.abrir ? aplicar({ tipo: 'abrir_puerta', actor: p.heroe, puerta: p.abrir.puerta }) : null;
   }
 
   /** ¿La puerta con este id tiene la misma casilla y borde que la salida de la misión? */
@@ -2683,6 +2691,7 @@ export function crearControlador(deps = {}) {
     armasDelHeroe,
     segundoGolpe,
     preguntaDeSalida,
+    abrirPuertaDeSalida,
     esPuertaDeSalida,
     repartoDeMagia,
     heroesConMagiaGuardada,

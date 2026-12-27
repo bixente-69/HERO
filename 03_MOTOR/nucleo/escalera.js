@@ -30,14 +30,35 @@ export function selloDeSalida(estado) {
   return puertaDeSalida(estado)?.sello ?? null;
 }
 
+/** La puerta de salida que aún hay que abrir con una tirada (Kellar 9, la Puerta Oriental), o null si no la pide o ya está abierta. */
+export function cerrojoDeSalida(estado) {
+  const puerta = puertaDeSalida(estado);
+  return puerta?.prueba && puerta.estado !== 'abierta' ? puerta : null;
+}
+
+/** Por la puerta de salida no se puede salir todavía: está sellada o hay que abrirla con una tirada. */
+export function salidaCerrada(estado) {
+  return Boolean(selloDeSalida(estado) || cerrojoDeSalida(estado));
+}
+
+/** Lo que tira esa figura para abrir una puerta de salida con cerrojo y lo que tiene que sacar como mucho: su cifra de ahora mismo. */
+export function tiradaDeCerrojo(puerta, figura) {
+  const { prueba } = puerta;
+  return {
+    dados: prueba.dados_por_heroe?.[figura.ref ?? figura.id] ?? prueba.dados_rojos ?? 2,
+    cifra: prueba.cifra === 'mente' ? 'mente' : 'cuerpo',
+    valor: Math.max(0, (prueba.cifra === 'mente' ? figura.pm : figura.pc) ?? 0),
+  };
+}
+
 /** Está en la casilla de la puerta de salida, sellada o no: solo para la retirada (`abandonar_mision`) y para dar el motivo. */
 export function enCasillaDeSalida(estado, figura) {
   return figura?.pos != null && estado?.tablero?.salida?.pos === figura.pos;
 }
 
-/** Está en la puerta de salida y se puede salir por ella: con la puerta sellada no cuenta, ni para salir ni para ganar (27/12/2026). */
+/** Está en la puerta de salida y se puede salir por ella: con la puerta sellada o por abrir no cuenta, ni para salir ni para ganar (27/12/2026). */
 export function enSalida(estado, figura) {
-  return enCasillaDeSalida(estado, figura) && !selloDeSalida(estado);
+  return enCasillaDeSalida(estado, figura) && !salidaCerrada(estado);
 }
 
 export function enDestinoDeSalida(estado, figura) {

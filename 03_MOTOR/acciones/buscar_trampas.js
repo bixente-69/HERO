@@ -7,6 +7,7 @@ import {
   comprobarTurnoDeFigura,
   consumirAccion,
 } from '../nucleo/turno.js';
+import { compararCasillas, parseCasilla } from '../nucleo/coordenadas.js';
 import { salaDe } from '../geometria/geometria.js';
 import { lineaDeVision } from '../geometria/vision.js';
 import { enZona, monstruosALaVista, zonaDeBusqueda } from '../nucleo/zona.js';
@@ -14,6 +15,22 @@ import { busquedaProhibida } from './buscar_tesoro.js';
 
 export const tipo = 'buscar_trampas';
 export const tanda = 'A3b';
+
+/**
+ * 27/12/2026 (Kellar 3, nota B): las trampas con `regla: 'de_una_en_una'` se encuentran de una en una, la más cercana al que busca.
+ * Mientras haya una a la vista sin activar ni desarmar en la zona, no aparece otra. No se avisa: los héroes lo descubren por su cuenta.
+ */
+function deUnaEnUna(trampas, hallazgos, enLaZona, figura) {
+  const serie = (t) => t.regla === 'de_una_en_una';
+  const suyas = hallazgos.filter(serie);
+  if (!suyas.length) return hallazgos;
+  const otras = hallazgos.filter((t) => !serie(t));
+  if (trampas.some((t) => serie(t) && t.descubierta && !t.activada && !t.desactivada && enLaZona(t))) return otras;
+  const yo = parseCasilla(figura.pos);
+  const lejos = (t) => { const p = parseCasilla(t.pos); return Math.abs(p.c - yo.c) + Math.abs(p.r - yo.r); };
+  const [cercana] = [...suyas].sort((a, b) => lejos(a) - lejos(b) || compararCasillas(a.pos, b.pos));
+  return hallazgos.filter((t) => t === cercana || !serie(t));
+}
 
 export function aplicar(ctx, accion) {
   if (esActorEspecial(accion.actor)) {
@@ -45,8 +62,11 @@ export function aplicar(ctx, accion) {
 
   const zona = zonaDeBusqueda(ctx.estado, figura);
   const trampas = ctx.estado.tablero?.trampas ?? [];
-  const hallazgos = trampas.filter(
-    (t) => !t.descubierta && !t.desactivada && enZona(zona, ctx.estado, t)
+  const hallazgos = deUnaEnUna(
+    trampas,
+    trampas.filter((t) => !t.descubierta && !t.desactivada && enZona(zona, ctx.estado, t)),
+    (t) => enZona(zona, ctx.estado, t),
+    figura
   );
 
   if (hallazgos.length === 0 && zona.sala === null) {

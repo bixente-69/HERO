@@ -1196,8 +1196,11 @@ export function dibujarZonaMapa(doc, {
     nodo.className = 'elemento-mapa peligro-rodante';
     nodo.setAttribute('data-peligro', String(peligro.id));
     nodo.setAttribute('data-pos', peligro.pos);
-    nodo.setAttribute('aria-label', 'Gran bola de piedra');
-    nodo.setAttribute('title', 'La gran bola de piedra está aquí');
+    nodo.setAttribute('aria-label', peligro.parada ? 'Gran bola de piedra: tapa el paso' : 'Gran bola de piedra');
+    nodo.setAttribute('title', peligro.parada ? 'La gran bola de piedra se quedó aquí: no se puede pasar' : 'La gran bola de piedra está aquí');
+    if (peligro.parada) nodo.classList.add('parada');
+    let urlBola = null; try { urlBola = opciones?.urlGrafico?.('escena.kellar.bola') ?? null; } catch (_) {}
+    if (urlBola) { nodo.classList.add('con-imagen'); nodo.style.backgroundImage = `url("${String(urlBola).replace(/["\\]/g, '\\$&')}")`; }
     nodo.style.gridColumn = String(coord.col);
     nodo.style.gridRow = String(coord.fila);
     rejilla.append(nodo);

@@ -2795,3 +2795,140 @@ to {
   height:36px !important;
 }
 [data-zona="escena"] .escena-mesa:has(.escena-ataque-previo):has(.escena-duelo:nth-child(3)) .escena-duelos-grid { gap:4px; }
+
+/* 27/12/2026 · La gran bola de piedra de Kellar 3 (escena_bola.js). */
+.escena-bola { overflow:hidden auto; }
+.bola-caja { position:absolute; inset:0; overflow:hidden; }
+.bola-marco { position:absolute; inset:0; overflow:hidden; will-change:transform; }
+.escena-bola .bola-fondo { inset:-14px; }
+.escena-bola .bola-fondo-uno { animation:bola-acerca 14s ease-out both; }
+.escena-bola .bola-fondo-uno.por-capas { animation:none; }
+.escena-bola[data-bola="cae"] .bola-fondo-uno:not(.por-capas) { transform-origin:50% 30%; animation-duration:3.2s; }
+.escena-bola[data-bola="rueda"] .bola-fondo-uno { transition:opacity .7s ease-out; }
+.escena-bola[data-bola="rueda"]:not([data-fase="dados"]) .bola-fondo-uno { opacity:0; }
+.escena-bola .bola-fondo-sala { opacity:0; transform:scale(1.4); transform-origin:50% 100%; transition:opacity .7s ease-out; }
+.escena-bola[data-bola="rueda"]:not([data-fase="dados"]) .bola-fondo-sala { opacity:.5; }
+.bola-fondo-choque { opacity:0; transition:opacity .9s ease-out; }
+.escena-bola:is(.muro,[data-fase="fin"]) .bola-fondo-choque { opacity:1; }
+@keyframes bola-acerca { from{transform:scale(1)} to{transform:scale(1.09)} }
+.bola-lienzo { position:absolute; inset:0; width:100%; height:100%; }
+.escena-bola[data-bola="rueda"] .bola-lienzo { transition:opacity .7s ease-out; }
+.escena-bola[data-bola="rueda"]:is([data-fase="dados"],.muro) .bola-lienzo { opacity:0; }
+.escena-bola[data-bola="rueda"][data-fase="fin"]:has(.bola-fondo-choque) .bola-lienzo { display:none; }
+.bola-destello { position:absolute; inset:0; opacity:0; background:radial-gradient(circle at 58% 48%,#fff1d2,rgba(255,206,140,.55) 28%,rgba(255,180,100,0) 66%); pointer-events:none; }
+.escena-bola .momento-velo { display:block; min-height:100dvh; }
+.escena-bola:not([data-fase="fin"]) .momento-velo { background:none; }
+.escena-bola .momento-contenido { min-height:100dvh;
+  padding-top:max(16px,env(safe-area-inset-top));
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  }
+.bola-tirada { position:absolute;
+  top:max(14px,env(safe-area-inset-top));
+  left:0;
+  right:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  height:calc(20dvh - 14px);
+  transition:transform .6s ease-in-out;
+  }
+.escena-bola[data-fase="dados"] .bola-tirada { transform:translateY(46dvh) scale(1.25); }
+.bola-rojos { display:flex; gap:16px; }
+.escena-bola .bola-rojos .escena-dado { width:clamp(72px,14dvh,132px); height:clamp(72px,14dvh,132px); opacity:1; filter:drop-shadow(0 8px 10px #000); }
+.escena-bola .bola-rojos .escena-dado :is(img,svg) { width:100%; height:100%; object-fit:contain; }
+.escena-bola .bola-rojos .dado-rojo-check { display:none; }
+.escena-bola[data-fase="dados"] .bola-rojos .escena-dado { animation:bola-dado 1.05s cubic-bezier(.2,.8,.3,1.15) both; }
+.escena-bola[data-fase="dados"] .bola-rojos .escena-dado:nth-child(2) { animation-delay:.16s; }
+@keyframes bola-dado { from{transform:translate(-70vw,-12vh) rotate(-900deg)} 70%{transform:translate(0,0) rotate(20deg)} to{transform:none} }
+.bola-suma { margin:0; white-space:nowrap; font:800 clamp(22px,4.6vw,38px)/1.05 Georgia,serif; color:#ffe09a; text-shadow:0 3px 12px #000; }
+.escena-bola[data-fase="dados"] .bola-suma { animation:bola-sale .3s ease-out 1.15s both; }
+@keyframes bola-sale { from{opacity:0; transform:scale(.6)} to{opacity:1; transform:none} }
+.bola-letra { animation:bola-sube .5s ease-out both; }
+@keyframes bola-sube { from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none} }
+.bola-golpes { display:none; width:100%; }
+.escena-bola:is([data-fase="golpe"],[data-fase="fin"]) .bola-golpes { display:block; }
+.escena-bola:not([data-fase="fin"]) .bola-letra { display:none; }
+.escena-bola[data-fase="golpe"] .momento-contenido { justify-content:flex-start; padding-top:60dvh; }
+.escena-bola[data-fase="golpe"] .momento-continuar { margin-top:auto; }
+.bola-golpe { display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:center;
+  gap:4px 14px;
+  margin:0 auto 8px;
+  padding:10px 14px;
+  max-width:560px;
+  box-sizing:border-box;
+  border:1px solid rgba(231,189,101,.7);
+  border-radius:12px;
+  background:rgba(22,14,8,.92);
+  text-align:left;
+  }
+.bola-cara { grid-row:1 / 4; width:84px; height:104px; overflow:hidden; border-radius:8px; display:grid; place-items:center; }
+.bola-cara img { width:100%; height:100%; object-fit:cover; object-position:top; }
+.bola-cara:empty { display:none; }
+.bola-nombre { font:700 20px/1.2 Georgia,serif; color:#ffe09a; }
+.bola-dados { display:flex; flex-wrap:wrap; gap:6px; }
+.escena-bola .bola-dados .escena-dado { width:clamp(44px,12vw,64px); height:clamp(44px,12vw,64px); }
+.bola-dano { margin:0; white-space:nowrap; font:800 22px/1.2 system-ui,sans-serif; color:#ff7a5c; }
+.bola-dano.nada { color:#bfe6ae; }
+.escena-bola[data-fase="golpe"] .bola-golpe:not(.ver) { display:none; }
+.escena-bola[data-fase="golpe"] .bola-golpe.ver { animation:bola-sale .25s ease-out both; }
+.escena-bola[data-fase="golpe"] .bola-golpe:not(.tirados) .escena-dado { opacity:0; transform:translateY(-60px) rotate(-200deg); }
+.escena-bola[data-fase="golpe"] .bola-golpe .escena-dado { transition:transform .5s cubic-bezier(.2,.8,.3,1.2),opacity .15s; }
+.escena-bola[data-fase="golpe"] .bola-golpe .escena-dado:nth-child(n+3) { transition-delay:.12s; }
+.escena-bola[data-fase="golpe"] .bola-golpe:not(.resuelto) .bola-dano { visibility:hidden; }
+.escena-bola[data-fase="golpe"] .resuelto .bola-dano { animation:bola-sale .3s ease-out both; }
+.escena-bola[data-fase="fin"] .bola-golpe { grid-template-columns:auto minmax(0,auto) 1fr auto; padding:4px 12px; gap:2px 12px; margin-bottom:6px; }
+.escena-bola[data-fase="fin"] .bola-cara { width:34px; height:40px; grid-row:auto; }
+.escena-bola[data-fase="fin"] .bola-nombre { font-size:17px; }
+.escena-bola[data-fase="fin"] .bola-dano { text-align:right; font-size:17px; }
+.escena-bola[data-fase="fin"] .bola-dados { flex-wrap:nowrap; gap:3px; }
+.escena-bola[data-fase="fin"] .bola-dados .escena-dado { width:clamp(20px,5.4vw,34px); height:clamp(20px,5.4vw,34px); }
+.escena-bola[data-bola="rueda"] .momento-titulo { font-size:clamp(24px,5vw,40px); }
+.escena-bola[data-bola="rueda"] .momento-texto { margin-top:8px; font-size:clamp(16px,3vw,19px); line-height:1.4; }
+.escena-bola[data-bola="rueda"] .momento-ceja { display:none; }
+.escena-bola .momento-continuar { margin-top:14px;
+  flex:none;
+  min-width:min(260px,100%) !important;
+  min-height:52px !important;
+  color:#211407 !important;
+  font-weight:800 !important;
+  }
+.escena-bola:not([data-fase="fin"]) .momento-continuar { color:#ffe9b8 !important; background:rgba(30,20,10,.88) !important; }
+@media (max-width:480px) { .escena-bola .bola-dados { gap:4px;
+  }
+.escena-bola .bola-dados .escena-dado { width:42px;
+  height:42px;
+  }
+.bola-golpe { padding:10px;
+  gap:4px 10px;
+  }
+.bola-tirada { gap:12px;
+  }
+.bola-rojos { gap:10px;
+  }
+.escena-bola[data-fase="dados"] .bola-tirada { transform:translateY(46dvh);
+  }
+.escena-bola[data-fase="fin"] .bola-golpe { gap:2px 8px;
+  padding:4px 9px;
+  }
+.escena-bola[data-fase="fin"] :is(.bola-dano,.bola-nombre) { font-size:14px;
+  }
+.escena-bola[data-fase="fin"] .bola-dados .escena-dado { width:18px;
+  height:18px;
+  } }
+@media (max-height:520px) {
+  .bola-tirada { height:auto; justify-content:flex-start; padding-left:16px; z-index:1; }
+  .escena-bola[data-fase="dados"] .bola-tirada { transform:none; }
+  .escena-bola[data-bola="rueda"][data-fase="fin"] .bola-lienzo { opacity:.32; }
+  .escena-bola .bola-tirada { font-size:24px; }
+  .escena-bola[data-fase="golpe"] .momento-contenido { padding-top:46dvh; }
+  .escena-bola[data-fase="golpe"] .bola-golpe { margin-bottom:4px; padding:4px 12px; }
+  .escena-bola[data-fase="golpe"] .bola-cara { width:56px; height:70px; }
+  .escena-bola .bola-rojos .escena-dado { width:58px; height:58px; }
+}
+@media (prefers-reduced-motion:reduce) { .escena-bola *, .escena-bola { animation:none !important; transition:none !important; } }

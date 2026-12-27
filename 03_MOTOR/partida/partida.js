@@ -18,7 +18,8 @@ function fueRechazada(eventos) {
 // 5 (27/12/2026): con «Tablero y tiro yo» un suceso pide sus dados y quien lleva el oro de Ollar solo se mueve: un registro viejo no se repite igual.
 // 6 (27/12/2026): por la puerta de salida sellada no se sale ni se gana; quien ya salió así en una partida guardada no podría repetirse.
 // 7 (R25, 27/12/2026): un héroe sin arma tira 1 dado; un ataque antiguo sin arma, al repetirse, tiraría menos: esas partidas se rebasan.
-export const COMPAT_REPETICION = 7;
+// 8 (27/12/2026): la puerta de salida de Kellar 9 hay que abrirla con una tirada; quien ya salió por ella sin tirar no podría repetirse.
+export const COMPAT_REPETICION = 8;
 
 export function crearPartida(estado, ids = {}) {
   const inicial = normalizarEstado(estado);

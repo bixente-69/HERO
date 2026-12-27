@@ -72,7 +72,7 @@
   "pendientes": [
     "El cambiaformas (nota A en P15) reaparece una vez en la app como un orco al caer la abominación inicial; si en la mesa se desea jugar el ciclo completo sacando cartas del mazo de monstruos hasta repetir forma, ajústese manualmente.",
     "El ataque psíquico de Borokk (nota B) apunta automáticamente al héroe más cercano en cada turno de Zargon mientras siga vivo; la muerte definitiva al llegar a 0 Puntos Mentales (salvo Elixir de Vida) se controla en la mesa.",
-    "La prueba mental de la Puerta Oriental (nota D en M1 norte) compara la tirada contra los Puntos Mentales iniciales del héroe en lugar de los actuales."
+    "Regla de la casa en la Puerta Oriental (nota D en M1 norte): el primer héroe que acierta la tirada la abre para todos, y si todos los dados salen 1 se abre siempre; en el libro tira cada héroe."
   ],
   "fuente": {
     "pdf": "03.1 - La Torre De Kellar - Libro de Misiones.pdf",
@@ -101,7 +101,9 @@
           "cifra": "mente",
           "dados_rojos": 2,
           "dados_por_heroe": {
-            "kehli": 1
+            "kehli": 1,
+            "enano": 1,
+            "enana": 1
           }
         }
       ]

@@ -1,6 +1,7 @@
 import { frasesActuales, segunTablero, t } from './textos.js';
 import { dibujarCartaEscena } from './carta_escena.js';
 import { dibujarRafaga } from './escena_rafaga.js';
+import { dibujarBola } from './escena_bola.js';
 import { crearTiroDificil } from './escena_tiro.js';
 
 export const ICONOS_DADO = Object.freeze({
@@ -165,6 +166,7 @@ export function textoDelPaso(paso = {}, frases = {}) {
     return `${tiradaTexto} ${efectoTexto}`.trim();
   }
   if (paso.tipo === 'prueba_trampa') {
+    if (paso.prueba === 'puerta') return veredictoDePuerta(paso, frases);
     if (paso.prueba === 'salto') {
       return paso.exito
         ? f(frases, 'veredicto_salto_exito', '¡Saltas la trampa y aterrizas en {destino}!', { destino: seguro(paso.destino, 'el destino') })
@@ -849,6 +851,27 @@ export function familiaTrampa(ref) {
   return 'otra';
 }
 
+/** Qué hay que sacar para abrir la puerta de salida, en palabras de jugador. La usan la pregunta y la escena. */
+export function reglaDePuerta({ nombre, dados, cifra, valor }, frases = frasesActuales()) {
+  const mente = String(cifra).toLowerCase() === 'mente';
+  const unos = dados === 1 ? 'un 1' : dados === 2 ? 'dos unos' : 'todo unos';
+  if (valor <= dados) { // con tan pocos puntos, la única tirada que vale es todo unos
+    const tiene = valor === 1 ? (mente ? '1 Punto Mental' : '1 Punto de Cuerpo') : `${valor} ${mente ? 'Puntos Mentales' : 'Puntos de Cuerpo'}`;
+    return f(frases, 'regla_puerta_unos', 'Solo se abre con {unos}: {nombre} tiene ahora {tiene}.', { unos, nombre, tiene });
+  }
+  return f(frases, 'regla_puerta', 'Para abrirla hay que sacar {valor} o menos: los {suya} que tiene ahora {nombre}. Con {unos} se abre siempre.', { valor, suya: mente ? 'Puntos Mentales' : 'Puntos de Cuerpo', nombre, unos });
+}
+
+function veredictoDePuerta(paso, frases) {
+  const d = (paso.dados ?? []).map((x) => numero(x?.resultado ?? x));
+  const saca = d.length > 1 ? `${d.join(' + ')} = ${numero(paso.suma)}` : `Ha salido un ${numero(paso.suma)}`;
+  const falta = numero(paso.valor) > d.length ? `hacía falta ${numero(paso.valor)} o menos` : d.length === 1 ? 'hacía falta un 1' : 'hacían falta dos unos';
+  const cuenta = `${saca} (${falta})`;
+  return paso.exito
+    ? f(frases, 'veredicto_puerta_exito', '{cuenta}. ¡La puerta se abre! Queda abierta para todos.', { cuenta })
+    : f(frases, 'veredicto_puerta_fallo', '{cuenta}. La puerta no se abre y acaba el turno de {nombre}. Podrá volver a probar en el siguiente.', { cuenta, nombre: seguro(paso.atacante?.nombre, 'este héroe') });
+}
+
 export function crearCartaTrampa(doc, paso, opciones = {}) {
   const trampaInfo = paso.trampa || {};
   const ref = String(trampaInfo.ref || trampaInfo.tipo_trampa || '');
@@ -885,7 +908,8 @@ export function crearCartaTrampa(doc, paso, opciones = {}) {
   let url = null;
   try {
     // A8q: primero la ilustración de ESA trampa (`trampa.<id del catálogo>`), luego la de su FAMILIA, luego la de su tipo antiguo y por último la ficha.
-    url = (ref ? opciones.urlGrafico?.(`trampa.${ref}`) : null) ||
+    if (paso.prueba === 'puerta') url = opciones.urlGrafico?.('puerta.salida') || opciones.urlGrafico?.('escena.general.mazmorra') || null; // sin dibujo propio todavía: se usa la mazmorra
+    else url = (ref ? opciones.urlGrafico?.(`trampa.${ref}`) : null) ||
           opciones.urlGrafico?.(`trampa.${familiaTrampa(ref)}`) ||
           opciones.urlGrafico?.(`trampa.${tipoTrampa}`) ||
           (ref ? opciones.urlMiniatura?.(`miniaturas/${ref}.png`) : null) || null;
@@ -919,9 +943,33 @@ function bajarVida(def) {
   def.delta.classList.add('ver');
 }
 
+/** El recuadro «En la mesa» de un momento de la historia; null si no hay nada que decir. */
+function avisoDeMesa(doc, paso, opciones) {
+  if (!paso.mesa || (opciones.sinTablero && paso.solo_mesa)) return null; // «poned las fichas»: sin tablero no hace falta decirlo
+  const mesa = el(doc, 'aside', 'momento-mesa', { 'data-zona': 'momento-mesa' });
+  const etiqueta = el(doc, 'strong', 'momento-mesa-titulo'); etiqueta.textContent = opciones.sinTablero ? 'Tened en cuenta' : 'En la mesa';
+  const instruccion = el(doc, 'span', 'momento-mesa-texto'); instruccion.textContent = seguro(paso.mesa);
+  // Quién aplica lo que dice el aviso (27/12/2026). Sin marca, lo aplican los jugadores.
+  const hace = String(paso.mesa_hace ?? '').startsWith('app') ? 'app' : 'vosotros';
+  const quien = el(doc, 'span', `momento-mesa-quien es-${hace}`, { 'data-quien': hace });
+  quien.textContent = hace === 'vosotros' ? 'Os toca a vosotros'
+    : paso.mesa_hace === 'app_y_figuras' && !opciones.sinTablero ? 'Ya lo hace la app; vosotros, solo las figuras' : 'Ya lo hace la app';
+  mesa.append(etiqueta, quien, instruccion);
+  return mesa;
+}
+
 export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
   if (!doc?.createElement || !paso || !TITULOS[paso.tipo]) throw new Error('Paso de escena no válido');
   const frases = opciones.frases || frasesActuales(), mov = paso.tipo === 'movimiento';
+  // 27/12/2026: la gran bola de piedra de Kellar 3 se anima (dados, pasillo, golpes y choque).
+  if (paso.tipo === 'momento' && paso.bola) {
+    return dibujarBola(doc, paso, opciones, callbacks, {
+      el, dado, dadoRojo,
+      dibujarMini: (figura) => dibujarCartaEscena(doc, figura, 'defensor', false, opciones, {}).c.children[0]?.children?.[0] ?? null,
+      retrato: (figura) => opciones.urlMiniatura?.(opciones.entradaDe?.(figura.ref)?.miniatura) ?? null,
+      avisoDeMesa: () => avisoDeMesa(doc, paso, opciones),
+    });
+  }
   if (paso.tipo === 'momento') {
     const raiz = el(doc, 'section', 'momento-historia', {
       'data-zona': 'momento', 'data-momento': seguro(paso.momento_id), role: 'dialog',
@@ -949,17 +997,8 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     const titulo = el(doc, 'h2', 'momento-titulo', { id: 'momento-titulo' }); titulo.textContent = seguro(paso.titulo, 'Un giro inesperado');
     const texto = el(doc, 'p', 'momento-texto'); texto.textContent = seguro(paso.texto);
     contenido.append(ceja, titulo, texto);
-    if (paso.mesa && !(opciones.sinTablero && paso.solo_mesa)) { // «poned las fichas»: sin tablero no hace falta decirlo
-      const mesa = el(doc, 'aside', 'momento-mesa', { 'data-zona': 'momento-mesa' });
-      const etiqueta = el(doc, 'strong', 'momento-mesa-titulo'); etiqueta.textContent = opciones.sinTablero ? 'Tened en cuenta' : 'En la mesa';
-      const instruccion = el(doc, 'span', 'momento-mesa-texto'); instruccion.textContent = seguro(paso.mesa);
-      // Quién aplica lo que dice el aviso (27/12/2026). Sin marca, lo aplican los jugadores.
-      const hace = String(paso.mesa_hace ?? '').startsWith('app') ? 'app' : 'vosotros';
-      const quien = el(doc, 'span', `momento-mesa-quien es-${hace}`, { 'data-quien': hace });
-      quien.textContent = hace === 'vosotros' ? 'Os toca a vosotros'
-        : paso.mesa_hace === 'app_y_figuras' && !opciones.sinTablero ? 'Ya lo hace la app; vosotros, solo las figuras' : 'Ya lo hace la app';
-      mesa.append(etiqueta, quien, instruccion); contenido.append(mesa);
-    }
+    const aviso = avisoDeMesa(doc, paso, opciones);
+    if (aviso) contenido.append(aviso);
     // Pregunta de la historia (cargar o dejar el oro): dos botones en vez de «Continuar»; Espacio e Intro no eligen por nadie.
     if (paso.eleccion?.opciones?.length && callbacks.onElegir) {
       raiz.setAttribute('data-eleccion', seguro(paso.eleccion.para));
@@ -1083,7 +1122,7 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
   const titulo = el(doc, 'h2', 'escena-titulo', { id: 'escena-titulo', 'data-escena': 'titulo' });
   let textoTitulo;
   if (paso.tipo === 'prueba_trampa') {
-    textoTitulo = paso.prueba === 'salto'
+    textoTitulo = paso.prueba === 'puerta' ? f(frases, 'titulo_puerta', 'ABRIR LA PUERTA') : paso.prueba === 'salto'
       ? f(frases, 'titulo_salto', 'SALTO')
       : f(frases, 'titulo_desactivar', 'DESACTIVAR TRAMPA');
   } else if (paso.tipo === 'efecto' && paso.origen === 'trampa') {
@@ -1373,7 +1412,9 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
 
   if (paso.tipo === 'prueba_trampa') {
     const regla = el(doc, 'div', 'escena-regla', { 'data-escena': 'regla' });
-    if (paso.prueba === 'salto') {
+    if (paso.prueba === 'puerta') {
+      regla.textContent = reglaDePuerta({ nombre: seguro(paso.atacante?.nombre, 'El héroe'), dados: numero(paso.dados_n, dados.length), cifra: paso.cifra, valor: numero(paso.valor) }, frases);
+    } else if (paso.prueba === 'salto') {
       regla.textContent = f(frases, 'regla_salto', 'Salto o esquive: 1 dado de 6 caras por trampa, 3 por dos seguidas, 7 por tres…; hay que sacar 3 o más en todos.');
     } else if (paso.con === 'intuicion') {
       regla.textContent = f(frases, 'regla_desactivar_intuicion', 'Por intuición (sin herramientas): 1 dado de 6 caras por trampa (3 por dos seguidas…); solo falla si sale un 1.');
@@ -1387,7 +1428,8 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
       tira.textContent = f(frases, 'tirada_mesa', 'Tirada hecha en la mesa');
     } else {
       const nDados = numero(paso.dados_n, dados.length);
-      tira.textContent = nDados > 1
+      if (paso.prueba === 'puerta') tira.textContent = nDados > 1 ? f(frases, 'tira_puerta', 'Tira {n} dados rojos', { n: nDados }) : f(frases, 'tira_puerta_uno', 'Tira 1 dado rojo');
+      else tira.textContent = nDados > 1
         ? f(frases, 'tira_prueba_trampa', 'Tira {n} dados de 6 caras', { n: nDados })
         : f(frases, 'tira_prueba_trampa_uno', 'Tira 1 dado de 6 caras');
     }
@@ -1413,7 +1455,9 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
       'data-exito': paso.exito ? 'true' : 'false',
     });
     let textoVeredicto = '';
-    if (paso.prueba === 'salto') {
+    if (paso.prueba === 'puerta') {
+      textoVeredicto = veredictoDePuerta(paso, frases);
+    } else if (paso.prueba === 'salto') {
       textoVeredicto = paso.exito
         ? f(frases, 'veredicto_salto_exito', '¡Saltas la trampa y aterrizas en {destino}!', { destino: seguro(paso.destino, 'el destino') })
         : f(frases, 'veredicto_salto_fallo', '¡Fallas! Pierdes 1 punto de vida y te quedas delante de la trampa.');
@@ -1426,7 +1470,7 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     mesa.append(veredicto);
     // 13/12/2026: ilustración del resultado (trampa.resultado_<salto|desactivar>_<exito|fallo> en graficos.json);
     // si no existe esa imagen, no se pinta nada.
-    const claveRes = `trampa.resultado_${paso.prueba === 'salto' ? 'salto' : 'desactivar'}_${paso.exito ? 'exito' : 'fallo'}`;
+    const claveRes = `trampa.resultado_${['salto', 'puerta'].includes(paso.prueba) ? paso.prueba : 'desactivar'}_${paso.exito ? 'exito' : 'fallo'}`;
     let urlRes = null; try { urlRes = opciones.urlGrafico?.(claveRes); } catch (_) {}
     if (urlRes) mesa.append(el(doc, 'img', 'escena-resultado-img', { src: urlRes, alt: '', 'data-escena': 'imagen-resultado' }));
   }
