@@ -2093,6 +2093,7 @@
     "titulo": "El corazón del bastión",
     "texto": "Ante un trono de piedra se reúne la guardia del complejo. Un Guerrero del Terror empuña una espada de filo encantado mientras da órdenes a orcos y goblins.",
     "mesa": "Recordad anotar las bajas de cada héroe (10 oro por goblin, 20 por orco, 30 por abominación y 50 por Guerrero del Terror).",
+    "mesa_hace": "app",
     "imagen": "escena.general.batalla",
     "efectos": []
    },
@@ -2106,6 +2107,7 @@
     "titulo": "La hoja mágica",
     "texto": "El capitán cae sobre las losas y su arma tintinea con un fulgor azulado. Es Azote de Orcos, una espada forjada para partir las filas pieles verdes.",
     "mesa": "Azote de Orcos es para el héroe que dio el golpe definitivo: ya la lleva en su equipo. El Mago no puede usarla: si fue él, pasa al héroe más cercano.",
+    "mesa_hace": "app",
     "imagen": "escena.general.tesoro",
     "efectos": [
      {
@@ -2153,6 +2155,7 @@
     "titulo": "La efigie silenciosa",
     "texto": "En esta cámara apartada reposa un cofre solitario vigilado por una imponente gárgola de granito inmóvil, como esculpida siglos atrás.",
     "mesa": "La estatua parece inerte e invulnerable mientras no actúe.",
+    "mesa_hace": "app",
     "imagen": "escena.general.mazmorra",
     "efectos": []
    },
@@ -2165,7 +2168,7 @@
       "G12",
       "F13"
      ],
-     "salvo_tras": "m11_gargola_burlada",
+     "salvo_tras": "m11_cofre_sin_tesoro",
      "si": {
       "sin_buscar_trampas": true
      }
@@ -2174,6 +2177,7 @@
     "titulo": "¡La piedra cobra vida!",
     "texto": "Al forzar el arcón, la roca cruje y dos ojos de brasa se encienden en la estatua: ¡el cofre era el señuelo que despierta a la gárgola!",
     "mesa": "La gárgola despierta y ataca de inmediato en su primer impulso.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.original.gargola",
     "efectos": [
      {
@@ -2186,10 +2190,6 @@
       "cantidad": 1,
       "en": "F13",
       "atacan": true
-     },
-     {
-      "tipo": "tesoro",
-      "oro": 0
      }
     ]
    },
@@ -2202,7 +2202,7 @@
       "G12",
       "F13"
      ],
-     "salvo_tras": "m11_gargola_despierta",
+     "salvo_tras": "m11_cofre_sin_tesoro",
      "si": {
       "sin_buscar_trampas": false
      }
@@ -2212,6 +2212,23 @@
     "texto": "Como habíais buscado trampas en la sala, dais con el resorte del arcón a tiempo: la gárgola que lo vigila no llega a despertar.",
     "mesa": null,
     "imagen": "escena.general.mazmorra",
+    "efectos": []
+   },
+   {
+    "id": "m11_cofre_sin_tesoro",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "F11",
+      "G12",
+      "F13"
+     ]
+    },
+    "repite": false,
+    "titulo": null,
+    "texto": "",
+    "mesa": null,
+    "imagen": null,
     "efectos": [
      {
       "tipo": "tesoro",

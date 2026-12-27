@@ -2125,6 +2125,7 @@
     "titulo": "Frasco tras los legajos",
     "texto": "Entre viejos tomos empapados por la humedad de la biblioteca descubrís un pequeño frasco de líquido cristalino.",
     "mesa": "Esta Poción de Defensa otorga 2 dados de defensa adicionales una sola vez.",
+    "mesa_hace": "app",
     "imagen": "escena.general.tesoro",
     "efectos": [
      {

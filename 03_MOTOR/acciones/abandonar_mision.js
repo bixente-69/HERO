@@ -1,4 +1,4 @@
-import { enDestinoDeSalida, heroeEnJuego } from '../nucleo/escalera.js';
+import { enCasillaDeSalida, enEscalera, heroeEnJuego } from '../nucleo/escalera.js';
 import { terminarMision, comprobarFin } from '../nucleo/fin.js';
 import { resolverRescate } from '../nucleo/muerte.js';
 import { finalizarAtaque } from '../nucleo/combate.js';
@@ -34,7 +34,8 @@ export function aplicar(ctx, accion) {
   const haySalida = ctx.estado.tablero?.escalera || ctx.estado.tablero?.salida;
   if (haySalida) {
     const enJuego = (ctx.estado.figuras ?? []).filter(heroeEnJuego);
-    const todosEnEscalera = enJuego.every((h) => h.fuera === 'espera' || enDestinoDeSalida(ctx.estado, h));
+    // La retirada vale también con la puerta de salida sellada: si no, no habría forma de dejar la misión (27/12/2026).
+    const todosEnEscalera = enJuego.every((h) => h.fuera === 'espera' || enEscalera(ctx.estado, h) || enCasillaDeSalida(ctx.estado, h));
     if (!todosEnEscalera) {
       ctx.rechazar('fuera_de_alcance');
     }

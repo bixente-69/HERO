@@ -9,12 +9,13 @@ import { ataquesDeFicha } from '../../06_PERSONAJES/calculo/ataque_ficha.js';
 import { esHuecoDeArma, huecoDe } from '../../05_NUCLEO/src/huecos.js';
 import { bordePuerta } from '../../03_MOTOR/geometria/geometria.js';
 import { paqueteParaMotor } from './catalogo.js';
-import { completarMisionVieja } from './mision_vieja.js';
+import { completarMisionVieja, ponerMarcasDeAvisos } from './mision_vieja.js';
 import { describirPendiente, respuestaTirada, respuestaEleccion } from './pendientes.js';
 import { grupoDeAccion } from './grupos.js';
 import { modeloMapa, casillasDePieza, dadosDeCarga } from './mapa.js';
 import { construirModeloTurno } from './turno.js';
 import { enemigosEnDiagonal } from './diagonal.js';
+import { partirAntesDeTirar, quitarYaContado } from './antes_de_tirar.js';
 import { construirGuion } from './guion.js';
 import { armarFigurasSinArma, armarPersonajeSinArma } from './arma_inicial.js';
 import { completarTransporte, transporteDePaquete } from './transporte.js';
@@ -83,6 +84,7 @@ export function crearControlador(deps = {}) {
   let pasosEscena = [];
   let escenaActual = null;
   let bufferEventos = [];
+  let sucesoContado = null; // el suceso cuya historia ya se enseñó antes de pedir sus dados (antes_de_tirar.js)
   // «Todo en pantalla»: mapa de cada paso (id del paso → mapa) y mapa de cuando empezaron los sucesos sin contar.
   let mapasDePaso = new Map();
   let mapaAntesDeSucesos = null;
@@ -311,6 +313,7 @@ export function crearControlador(deps = {}) {
     mapasDePaso = new Map();
     mapaAntesDeSucesos = null;
     bufferEventos = [];
+    sucesoContado = null;
     cierreZargonAutomatico = false;
   }
 
@@ -918,6 +921,7 @@ export function crearControlador(deps = {}) {
       if (paqMision && !cambios.includes('mazo')) {
         cambios.push(...completarMisionVieja(partidaActual.estado, paq, partidaActual.registro));
       }
+      ponerMarcasDeAvisos(partidaActual.estado_inicial, paqMision ?? paq); // para que «Deshacer» no las pierda
       if (cambios.length > 0) {
         partidaActual.estado_inicial = structuredClone(partidaActual.estado);
         partidaActual.base = partidaActual.registro?.length ?? 0;
@@ -1010,6 +1014,17 @@ export function crearControlador(deps = {}) {
 
     if (bus) {
       emitirBus('estado_cambiado', structuredClone(partidaActual.estado));
+    }
+
+    // 27/12/2026: se cerró con los dados de un suceso pedidos: se vuelve a enseñar su escena, luego los dados y luego solo el resultado.
+    if (escenasHabilitadas && partidaActual.estado?.pendiente?.para === 'suceso') {
+      const partes = partirAntesDeTirar([], partidaActual.estado);
+      sucesoContado = partes.contado;
+      const [paso] = construirGuion(partes.antes, lectorEscena());
+      if (paso) {
+        contadorPasos += 1;
+        escenaActual = { ...paso, id: `p${contadorPasos}`, indice: 1, total: 1 };
+      }
     }
 
     return structuredClone(partidaActual.estado);
@@ -1233,8 +1248,13 @@ export function crearControlador(deps = {}) {
       const eventosJuntos = [...eventos, ...eventosMirada];
       const esDeshacerORehacer = accion?.tipo === 'deshacer' || esRehacer;
       if (escenasHabilitadas) {
-        if (esDeshacerORehacer) bufferEventos = []; // §2: deshacer/rehacer vacían el buffer sin crear pasos
-        else bufferEventos.push(...eventosJuntos);
+        if (esDeshacerORehacer) { bufferEventos = []; sucesoContado = null; } // §2: deshacer/rehacer vacían el buffer sin crear pasos
+        else {
+          bufferEventos.push(...eventosJuntos);
+          const visto = quitarYaContado(bufferEventos, sucesoContado);
+          bufferEventos = visto.eventos;
+          sucesoContado = visto.contado;
+        }
       }
 
       if (opts.silencioso) {
@@ -1242,9 +1262,18 @@ export function crearControlador(deps = {}) {
       }
 
       // §2: con dados pedidos a la mesa el buffer se conserva; en cualquier otro caso se construye el guion de lo acumulado.
-      if (escenasHabilitadas && !esDeshacerORehacer && partidaActual.estado?.pendiente?.tipo !== 'tirada') {
+      // 27/12/2026: si antes de esos dados ha pasado algo de la historia, eso sí se enseña ya: primero la escena, luego la tirada.
+      const esperaDados = partidaActual.estado?.pendiente?.tipo === 'tirada';
+      let trasLosDados = [];
+      if (escenasHabilitadas && !esDeshacerORehacer && esperaDados) {
+        const partes = partirAntesDeTirar(bufferEventos, partidaActual.estado, sucesoContado);
+        bufferEventos = partes.antes;
+        trasLosDados = partes.despues;
+        sucesoContado = partes.contado;
+      } else if (!esperaDados) sucesoContado = null;
+      if (escenasHabilitadas && !esDeshacerORehacer && (!esperaDados || bufferEventos.length > 0)) {
         // R19: mientras se pregunta por el Tónico, el ataque a medias se guarda para contarlo entero después; lo de antes sí se cuenta ya.
-        let porContar = [];
+        let porContar = trasLosDados;
         if (partidaActual.estado?.pendiente?.para === 'tonico_reflejos') {
           const corte = bufferEventos.findLastIndex((e) => e?.tipo === 'ataque_declarado');
           if (corte >= 0) porContar = bufferEventos.splice(corte);
@@ -1275,7 +1304,7 @@ export function crearControlador(deps = {}) {
         // lo que queda por contar (Tónico) parte del tablero con lo ya contado
         if (mapaAntesDeSucesos && porContar.length > 0) mapaAntesDeSucesos = mapaTrasSucesos(mapaAntesDeSucesos, bufferEventos);
         bufferEventos = porContar;
-      }
+      } else if (esperaDados && escenasHabilitadas && !esDeshacerORehacer) bufferEventos = trasLosDados;
 
       if (bus) {
         const eventosParaBus = partidaActual.practica === true
@@ -2266,6 +2295,36 @@ export function crearControlador(deps = {}) {
     return objetivos.length > 0 ? { actor, arma, objetivos } : null;
   }
 
+  /** ¿Hay que preguntar al héroe del turno si sale por la puerta de salida? */
+  function preguntaDeSalida() {
+    const est = partidaActual?.estado;
+    const p = est ? motor.preguntaDeSalida?.(est) : null;
+    if (!p) return null;
+    const figura = (est.figuras ?? []).find((f) => f?.id === p.heroe);
+    const nom = figura?.nombre || (figura?.ref ? nombre(figura.ref) : null) || p.heroe;
+    const secundariosPendientes = (est.mision?.secundarios ?? []).filter((s) => s?.cumplido !== true).length;
+    const quedanOtros = (est.figuras ?? []).some((f) => f && f.id !== p.heroe
+      && (typeof motor.heroeEnJuego === 'function' ? motor.heroeEnJuego(f) : f.bando === 'heroe' && f.vivo !== false && f.fuera !== 'salio'));
+    const ronda = est.turno?.ronda ?? 1;
+    return {
+      heroe: p.heroe,
+      cobra: p.cobra,
+      nombre: nom,
+      secundariosPendientes,
+      quedanOtros,
+      clave: `${partidaActual.id}|${ronda}|${p.heroe}`,
+    };
+  }
+
+  /** ¿La puerta con este id tiene la misma casilla y borde que la salida de la misión? */
+  function esPuertaDeSalida(id) {
+    const est = partidaActual?.estado;
+    const salida = est?.tablero?.salida;
+    if (!salida?.pos || id == null) return false;
+    const puerta = (est.tablero?.puertas ?? []).find((p) => p && String(p.id) === String(id));
+    return Boolean(puerta && puerta.pos === salida.pos && puerta.borde === salida.borde);
+  }
+
   function armasDelHeroe(actor) {
     if (!partidaActual?.estado) return [];
     const act = actor ?? actorActivo();
@@ -2615,6 +2674,8 @@ export function crearControlador(deps = {}) {
     analisisAtaque,
     armasDelHeroe,
     segundoGolpe,
+    preguntaDeSalida,
+    esPuertaDeSalida,
     repartoDeMagia,
     heroesConMagiaGuardada,
     usosHechizo,

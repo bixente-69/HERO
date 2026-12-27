@@ -66,6 +66,7 @@
       "titulo": "El Filo del Espíritu",
       "texto": "Entrasteis sin la espada, pero ella os aguarda: clavada entre las losas de la escalera brilla el Filo del Espíritu. Sin él, nadie puede vencer al Señor de los Brujos.",
       "mesa": "Solo sale si nadie del grupo trae la espada. La guarda el primer héroe que pueda empuñarla (el Mago no puede); equipadla antes de llegar al trono.",
+      "mesa_hace": "app",
       "imagen": "escena.original.filo",
       "efectos": [
         {
@@ -119,6 +120,7 @@
       "titulo": "El salón del trono",
       "texto": "Llamas verdes bañan la inmensa cámara de arcos negros. Rodeado de momias, el Señor de los Brujos se yergue junto a su trono. Solo el Filo del Espíritu puede poner fin a su reinado.",
       "mesa": "Solo el Filo del Espíritu puede dañarlo (Mov 10, Atq 5, Def 6, Cuerpo 4, Mente 6). Conoce Invocar Muertos Vivientes, Bola en Llamas, Dominación, Tempestad y dos usos de Miedo.",
+      "mesa_hace": "app",
       "imagen": "escena.original.trono",
       "efectos": [
         {
@@ -139,6 +141,7 @@
       "titulo": "El fin del Señor de los Brujos",
       "texto": "Al caer herido por el Filo del Espíritu, el villano se deshace en una nube fétida de humo negro. Entre las losas tintinea su Anillo de Hechizos y el Rey os aclama como Campeones.",
       "mesa": "Quienes sobrevivan a esta batalla son nombrados Campeones por el Rey y ganan el Anillo de Hechizos: al terminar elegís quién se lo queda.",
+      "mesa_hace": "app",
       "imagen": "escena.original.senor_brujos",
       "efectos": []
     }

@@ -112,6 +112,7 @@
       "titulo": "Gas tóxico y Elixir de Vida",
       "texto": "Un chasquido libera una nube verdosa y asfixiante al abrir el cofre oculto. Entre la bruma, el héroe alcanza un frasco cristalino: el Elixir de Vida.",
       "mesa": "Si antes habéis buscado trampas en la sala, la app no quita puntos de cuerpo.",
+      "mesa_hace": "app",
       "imagen": "escena.general.trampa",
       "efectos": [
         {

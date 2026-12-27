@@ -953,7 +953,12 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
       const mesa = el(doc, 'aside', 'momento-mesa', { 'data-zona': 'momento-mesa' });
       const etiqueta = el(doc, 'strong', 'momento-mesa-titulo'); etiqueta.textContent = opciones.sinTablero ? 'Tened en cuenta' : 'En la mesa';
       const instruccion = el(doc, 'span', 'momento-mesa-texto'); instruccion.textContent = seguro(paso.mesa);
-      mesa.append(etiqueta, instruccion); contenido.append(mesa);
+      // Quién aplica lo que dice el aviso (27/12/2026). Sin marca, lo aplican los jugadores.
+      const hace = String(paso.mesa_hace ?? '').startsWith('app') ? 'app' : 'vosotros';
+      const quien = el(doc, 'span', `momento-mesa-quien es-${hace}`, { 'data-quien': hace });
+      quien.textContent = hace === 'vosotros' ? 'Os toca a vosotros'
+        : paso.mesa_hace === 'app_y_figuras' && !opciones.sinTablero ? 'Ya lo hace la app; vosotros, solo las figuras' : 'Ya lo hace la app';
+      mesa.append(etiqueta, quien, instruccion); contenido.append(mesa);
     }
     // Pregunta de la historia (cargar o dejar el oro): dos botones en vez de «Continuar»; Espacio e Intro no eligen por nadie.
     if (paso.eleccion?.opciones?.length && callbacks.onElegir) {
@@ -1306,6 +1311,28 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     mesa.append(crearPanelHechizo(doc, paso, opciones));
   }
 
+  // 27/12/2026: sin tablero la escena del ataque se cierra sola; sus dados siguen a la vista en la defensa, también los que fallaron
+  if (paso.tipo === 'defensa' && opciones.sinTablero && paso.dados_ataque?.length > 0) {
+    const previo = el(doc, 'div', 'escena-ataque-previo', { 'data-escena': 'ataque-previo' });
+    const n = paso.dados_ataque.length;
+    const texto = el(doc, 'span', 'ataque-previo-texto');
+    texto.textContent = f(frases, 'ataque_previo', 'Ataque de {nombre}: {dados}, {golpes}', {
+      nombre: seguro(paso.atacante?.nombre, 'quien ataca'),
+      dados: n === 1 ? '1 dado' : `${n} dados`,
+      golpes: numero(paso.golpes) === 1 ? '1 golpe' : `${numero(paso.golpes)} golpes`,
+    });
+    const fila = el(doc, 'span', 'ataque-previo-dados');
+    for (const x of paso.dados_ataque) {
+      const nodo = dado(doc, x, opciones);
+      nodo.removeAttribute('data-dado'); // no son los dados que se están tirando ahora
+      nodo.classList.add('dado-previo');
+      if (x?.resultado !== 'calavera') nodo.classList.add('dado-previo-falla');
+      fila.append(nodo);
+    }
+    previo.append(texto, fila);
+    mesa.append(previo);
+  }
+
   // 4. Tiradas y dados (en ataque o defensa)
   if (paso.tipo === 'ataque' || paso.tipo === 'defensa') {
     const n = numero(paso.dados_n, dados.length);
@@ -1488,7 +1515,7 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
   const programarDados = opciones.programar || ((fn, ms) => setTimeout(fn, ms));
   const iniciarDados = () => { if (anima) {
     Object.assign(tiempos, opciones.animacion); // «Solo pantalla»: la velocidad pudo cambiar durante el aviso
-    const nodosDados = mesa.querySelectorAll ? Array.from(mesa.querySelectorAll('.escena-dado')) : [];
+    const nodosDados = mesa.querySelectorAll ? Array.from(mesa.querySelectorAll('.escena-dado')).filter((n) => !n.classList.contains('dado-previo')) : [];
     programarDados(() => {
       for (const n of nodosDados) {
         n.classList.remove('rodando');

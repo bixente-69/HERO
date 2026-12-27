@@ -371,6 +371,7 @@
   background: rgba(0, 0, 0, .68);
 }
 
+[data-jugar="raiz"] [data-zona="pregunta-salida"],
 [data-jugar="raiz"] [data-zona="segundo-golpe"],
 [data-jugar="raiz"] [data-zona="dialogo-guardar"] {
   width: min(100%, 480px);
@@ -396,6 +397,7 @@
   font-weight: 700;
 }
 
+[data-jugar="raiz"] [data-zona="pregunta-salida"],
 [data-jugar="raiz"] [data-zona="segundo-golpe"] { text-align: center; }
 
 [data-jugar="raiz"] [data-zona="segundo-golpe"] img {
@@ -404,12 +406,14 @@
   object-fit: contain;
 }
 
+[data-jugar="raiz"] [data-zona="pregunta-salida"] [data-accion="salida-puerta-salir"],
 [data-jugar="raiz"] [data-zona="segundo-golpe"] [data-accion="segundo-golpe-atacar"] {
   background: var(--j-boton);
   color: #fff;
   font-weight: 700;
 }
 
+[data-jugar="raiz"] [data-zona="pregunta-salida"] button,
 [data-jugar="raiz"] [data-zona="segundo-golpe"] button,
 [data-jugar="raiz"] [data-zona="dialogo-guardar"] button {
   width: 100%;

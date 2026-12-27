@@ -588,6 +588,7 @@
     "titulo": "Kedrick Gilbane",
     "texto": "Frente a las llamas bajas de su trono se yergue el legendario caballero de la muerte, ceñido con la sombría Corona de las Sombras y rodeado de magia negra.",
     "mesa": "Kedrick Gilbane (7 mov, 5 atk, 5 def, 4 PC, 4 Mente) domina Tormenta de Fuego, Dominación, Miedo y Nube de Terror.",
+    "mesa_hace": "app",
     "imagen": "escena.cripta.kedrick",
     "efectos": []
    },

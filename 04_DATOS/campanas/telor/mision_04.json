@@ -1965,6 +1965,7 @@
     "titulo": "Osamentas monstruosas",
     "texto": "Los esqueletos que custodian esta estancia tienen cráneos anchos y huesos descomunales: fueron abominaciones retorcidas por la magia de Melar y resisten mucho más que un muerto común.",
     "mesa": "Cada esqueleto de abominación cuenta con 3 Puntos de Cuerpo.",
+    "mesa_hace": "app",
     "imagen": "escena.general.batalla",
     "efectos": []
    },

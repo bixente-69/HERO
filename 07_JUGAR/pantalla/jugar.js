@@ -5,7 +5,7 @@
  * Sin dependencias, sin node:, sin innerHTML, sin querySelector.
  */
 
-import { t, etiquetaAccion, textoMotivo, textoPendiente, segunTablero, usarPuertasDelBorde, textoAvisoFinSinPrincipal } from './textos.js';
+import { t, etiquetaAccion, textoMotivo, textoPendiente, segunTablero, usarPuertasDelBorde, textoAvisoFinSinPrincipal, textoSalidaConfirmacion } from './textos.js';
 import { dibujarZonaDados, dibujarZonaEleccion } from './dados_vista.js';
 import { dibujarZonaMapa, parseCoord } from './mapa_vista.js';
 import { dibujarZonaHoja } from './hoja_vista.js';
@@ -17,7 +17,7 @@ import { crearRespaldoFigura, rectanguloDeEnfoque } from './mapa_vista.js';
 import { frasesActuales } from './textos.js';
 import { dibujarEscena } from './escena_vista.js';
 import { ajustesDeModo, seJuegaSoloEnPantalla } from '../controlador/solo_pantalla.js';
-import { RITMO, crearZargonVivo, pasoEsperaToque, pasoSobreElMapa } from './zargon_vivo.js';
+import { crearZargonVivo, pasoEsperaToque, pasoSobreElMapa } from './zargon_vivo.js';
 import { dibujarHojaElegir, prepararDatosAtaque } from './hoja_elegir_vista.js';
 import { construirModeloMagia, dibujarPreparacionMagia, dibujarOrdenMesa, reordenar } from './preparacion_vista.js';
 import { dibujarQuienJuega } from './quien_juega_vista.js';
@@ -744,6 +744,9 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
   // 26/12/2026: aviso del segundo golpe del Azote de Orcos. Sale una vez por golpe; con «Ahora no» se puede dar luego desde «Acción».
   let segundoGolpeAvisado = false;
   let segundoGolpeALaVista = false;
+  let salidaAvisada = null;
+  let salidaPedida = false;
+  let salidaALaVista = false;
 
   function dibujarSegundoGolpe() {
     const golpe = controlador?.segundoGolpe?.() ?? null;
@@ -807,6 +810,75 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     luego.textContent = t('segundo_golpe_luego', {}, 'Ahora no');
     luego.addEventListener('click', () => { segundoGolpeAvisado = true; render(); });
     dlg.append(titulo, texto, quienes, atacar, luego);
+    fondo.append(dlg);
+    return fondo;
+  }
+
+  function dibujarPreguntaSalida(sit) {
+    const pregunta = controlador?.preguntaDeSalida?.() ?? null;
+    if (!pregunta) {
+      salidaPedida = false;
+      return null;
+    }
+    if (
+      dialogoGuardar
+      || modoUso
+      || hojaEquipar
+      || confirmandoSalir
+      || confirmandoAbandonar
+      || (modoSeleccion && modoSeleccion.plantilla?.tipo !== 'mover')
+      || sit?.fase !== 'heroes'
+    ) {
+      return null;
+    }
+    if (!salidaPedida && !(pregunta.cobra && salidaAvisada !== pregunta.clave)) {
+      return null;
+    }
+    const { cobra, nombre, secundariosPendientes, quedanOtros, clave } = pregunta;
+    const textoTitulo = t('salida_puerta_titulo', { nombre }, `¿Sale ${nombre} por la puerta?`);
+    const fondo = doc.createElement('div');
+    fondo.className = 'dialogo-guardar-fondo';
+    const dlg = doc.createElement('div');
+    dlg.setAttribute('data-zona', 'pregunta-salida');
+    dlg.setAttribute('role', 'dialog');
+    dlg.setAttribute('aria-modal', 'true');
+    dlg.setAttribute('aria-label', textoTitulo);
+    const titulo = doc.createElement('h2');
+    titulo.textContent = textoTitulo;
+    const texto = doc.createElement('p');
+    texto.textContent = textoSalidaConfirmacion({ nombre, principalCumplido: cobra, secundariosPendientes });
+    dlg.append(titulo, texto);
+    if (quedanOtros) {
+      const otros = doc.createElement('p');
+      otros.textContent = t(
+        'salida_puerta_quedan',
+        { nombre },
+        `Los demás siguen jugando. Si ${nombre} se queda ahí, nadie más puede salir: es una sola casilla.`
+      );
+      dlg.append(otros);
+    }
+    const salir = doc.createElement('button');
+    salir.setAttribute('data-accion', 'salida-puerta-salir');
+    if (cobra) salir.setAttribute('data-tecla', 'intro');
+    salir.textContent = t('salida_puerta_salir', {}, 'Salir por la puerta');
+    salir.addEventListener('click', () => {
+      salidaAvisada = clave;
+      salidaPedida = false;
+      modoSeleccion = null;
+      menuTurno = 'cerrado';
+      categoriaMenu = null;
+      ejecutarAccion(() => controlador.salirDeLaPartida());
+    });
+    const luego = doc.createElement('button');
+    luego.setAttribute('data-accion', 'salida-puerta-luego');
+    luego.setAttribute('data-tecla', 'esc');
+    luego.textContent = t('salida_puerta_luego', {}, 'Ahora no');
+    luego.addEventListener('click', () => {
+      salidaAvisada = clave;
+      salidaPedida = false;
+      render();
+    });
+    dlg.append(salir, luego);
     fondo.append(dlg);
     return fondo;
   }
@@ -980,6 +1052,12 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
         e.preventDefault?.();
         segundoGolpeAvisado = true;
         render();
+      } else if (salidaALaVista) {
+        e.preventDefault?.();
+        const clave = controlador?.preguntaDeSalida?.()?.clave ?? null;
+        if (clave != null) salidaAvisada = clave;
+        salidaPedida = false;
+        render();
       } else if (menuTurno !== 'cerrado') {
         e.preventDefault?.();
         menuTurno = 'cerrado';
@@ -1008,6 +1086,8 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     modoUso = null;
     repartoOroElegido = 'cada_uno';
     adaptarElegido = true;
+    salidaAvisada = null;
+    salidaPedida = false;
     if (typeof controlador?.cerrarPartida === 'function') controlador.cerrarPartida();
     vista = { celda: 'todo', scrollLeft: 0, scrollTop: 0, centrarEn: null, leyenda: false };
     reveladasPrevias = null;
@@ -3011,7 +3091,11 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     fragmentos.push(franjaUltimo);
 
     // 3. Zona de acción (solo UNA de estas a la vez según situacion())
-    if (sit.pendiente?.tipo === 'tirada') {
+    // 27/12/2026: con una escena delante, los dados esperan: taparían la historia y su «Continuar» (y no se aceptan hasta pasarla).
+    const escenaDelante = typeof controlador?.escena === 'function' && Boolean(controlador.escena());
+    if (sit.pendiente?.tipo === 'tirada' && escenaDelante) {
+      // nada: salen al pasar la escena
+    } else if (sit.pendiente?.tipo === 'tirada') {
       const nomActorTirada = resolverNombreActor(sit.pendiente.actor, controlador);
       const zonaDados = dibujarZonaDados(doc, {
         sit,
@@ -4230,6 +4314,19 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
         if (modoSeleccion && modoSeleccion.plantilla?.tipo !== 'mover') {
           return;
         }
+        if (controlador?.esPuertaDeSalida?.(id) && !controlador.selloDePuertaAlLado?.(id)) {
+          if (controlador.preguntaDeSalida?.()) {
+            salidaPedida = true;
+            render();
+            return;
+          }
+          avisoLocal = {
+            tipo: 'info',
+            texto: t('salida_puerta_lejos', {}, 'Para salir por esta puerta, lleva al héroe a la casilla que tiene delante.'),
+          };
+          render();
+          return;
+        }
         const posibles = typeof controlador?.acciones === 'function' ? controlador.acciones() : { lista: [] };
         const item = (posibles.lista ?? []).find(
           // Campo misión 2 (29/11/2026): una puerta SECRETA ya descubierta también se abre tocándola (antes solo las normales: «la encuentro y no me deja pasar»)
@@ -4461,6 +4558,12 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
       for (const fragmento of fragmentos) fragmento.setAttribute?.('inert', '');
       fragmentos.push(avisoGolpe);
     }
+    const avisoSalida = (pasoEscena || avisoGolpe) ? null : dibujarPreguntaSalida(sit);
+    salidaALaVista = avisoSalida != null;
+    if (avisoSalida) {
+      for (const fragmento of fragmentos) fragmento.setAttribute?.('inert', '');
+      fragmentos.push(avisoSalida);
+    }
     const sobreElMapa = Boolean(mapaVivo) && pasoSobreElMapa(pasoEscena);
     if (escenaViva && escenaViva.id !== pasoEscena?.id) { pararRelojesEscena(); escenaViva = null; } // los dados de la escena que se va
     if (pasoEscena && !sobreElMapa) {
@@ -4470,7 +4573,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
           && !quedaPregunta; // si después hay que responder algo, el turno no se acaba aún
         const escenaVista = mapaVivo && escenaViva?.id === pasoEscena.id ? escenaViva.nodo : dibujarEscena(doc, pasoEscena, {
           ...opciones,
-          ...(sit.todo_en_pantalla ? { sinTablero: true, tiradaMovimientoMs: RITMO.tiradaMovimiento, programar: programarTirada } : {}),
+          ...(sit.todo_en_pantalla ? { sinTablero: true, tiradaMovimientoMs: zargonVivo.tiradaMovimientoMs(), programar: programarTirada } : {}),
           ...(mapaVivo ? { animacion: zargonVivo.animacion(), alTiro: (nodo, acabar) => zargonVivo.apuntar(pasoEscena, nodo, acabar) } : {}),
           ...(esUltimaDeZargon ? { etiquetaContinuar: t('zargon_siguiente_turno', {}, 'Siguiente turno') } : {}),
           entradaDe: (ref) => controlador.entrada(ref),

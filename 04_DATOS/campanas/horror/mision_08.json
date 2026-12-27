@@ -2488,6 +2488,7 @@
     "titulo": "¡Aguja tóxica en el cofre!",
     "texto": "Una púa envenenada hiere con dureza al abrir el arcón, pero dentro aguardan doscientas monedas de oro y dos pociones curativas.",
     "mesa": "Repartid las 200 monedas de oro entre los héroes supervivientes.",
+    "mesa_hace": "app",
     "imagen": "escena.general.trampa",
     "efectos": [
      {
@@ -2574,6 +2575,7 @@
     "titulo": "El Cetro de la Majestad Glacial",
     "texto": "En la esquina nordeste de la cámara, el Cetro de la Majestad Glacial brilla con destellos azul pálido incrustado en una pared de hielo vivo.",
     "mesa": "Para destruirlo, un héroe tiene que llegar a una de las casillas pegadas a esa esquina.",
+    "mesa_hace": "app",
     "imagen": "escena.horror.cetro",
     "efectos": []
    },
@@ -2590,6 +2592,7 @@
     "titulo": "Golpe al Cetro Glacial",
     "texto": "Descargas un golpe tras otro contra el Cetro hasta que una grieta de luz lo recorre entero. ¡Estalla en mil esquirlas de hielo que barren toda la sala!",
     "mesa": "El Cetro queda destruido. Todos los héroes que estén en la sala pierden 2 puntos de cuerpo. Ahora buscad la puerta de salida.",
+    "mesa_hace": "app",
     "imagen": "escena.horror.cetro",
     "efectos": [
      {
@@ -2614,6 +2617,7 @@
     "titulo": "¡Algo sale del hielo!",
     "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
     "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.monstruos_hielo",
     "efectos": [
      {
@@ -2636,6 +2640,7 @@
     "titulo": "¡Algo sale del hielo!",
     "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
     "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.monstruos_hielo",
     "efectos": [
      {
@@ -2658,6 +2663,7 @@
     "titulo": "¡Algo sale del hielo!",
     "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
     "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.monstruos_hielo",
     "efectos": [
      {
@@ -2680,6 +2686,7 @@
     "titulo": "Túnel de hielo",
     "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
     "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.tunel_hielo",
     "efectos": [
      {
@@ -2700,6 +2707,7 @@
     "titulo": "Túnel de hielo",
     "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
     "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.tunel_hielo",
     "efectos": [
      {
@@ -2720,6 +2728,7 @@
     "titulo": "Túnel de hielo",
     "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
     "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.tunel_hielo",
     "efectos": [
      {
@@ -2740,6 +2749,7 @@
     "titulo": "Túnel de hielo",
     "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
     "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.tunel_hielo",
     "efectos": [
      {
@@ -2760,6 +2770,7 @@
     "titulo": "Túnel de hielo",
     "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
     "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.tunel_hielo",
     "efectos": [
      {
@@ -2780,6 +2791,7 @@
     "titulo": "Túnel de hielo",
     "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
     "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.tunel_hielo",
     "efectos": [
      {
@@ -2871,6 +2883,7 @@
     "titulo": "Bóveda de hielo",
     "texto": "Esta sala helada te roba el calor del cuerpo.",
     "mesa": "Cada vez que un héroe termina su turno aquí dentro, el juego tira un dado y puede quitarle 1 punto de cuerpo. A los monstruos no les afecta.",
+    "mesa_hace": "app",
     "imagen": "escena.horror.suelo_boveda",
     "efectos": [
      {

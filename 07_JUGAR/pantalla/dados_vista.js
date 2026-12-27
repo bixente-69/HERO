@@ -30,6 +30,14 @@ export function dibujarZonaDados(doc, {
   titulo.textContent = textoPendiente(sit?.pendiente?.texto ?? sit?.pendiente?.para);
   cont.append(titulo);
 
+  if (sit?.pendiente?.suceso) {
+    const pSuceso = doc.createElement('p');
+    pSuceso.className = 'ayuda-dados suceso-dados';
+    pSuceso.setAttribute('data-zona', 'suceso-dados');
+    pSuceso.textContent = `«${sit.pendiente.suceso}»`;
+    cont.append(pSuceso);
+  }
+
   // Texto de ayuda con quién tira y cuántos dados
   const ayuda = doc.createElement('p');
   ayuda.className = 'ayuda-dados';

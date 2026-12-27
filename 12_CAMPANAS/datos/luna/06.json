@@ -170,6 +170,7 @@
       "titulo": "Ritual en la penumbra",
       "texto": "Cuatro figuras encapuchadas cantan en círculo entre susurros. De pronto, el suelo se abre y dos espectros emergen ante vosotros.",
       "mesa": "Colocad los dos espectros en el tablero.",
+      "mesa_hace": "app_y_figuras",
       "solo_mesa": true,
       "imagen": "escena.luna.sectarios",
       "efectos": [
@@ -269,6 +270,7 @@
       "titulo": "Polvo bajo la luz lunar",
       "texto": "El héroe entra en la cámara secreta portando un Amuleto Lunar. Al instante, la momia que la vigilaba se deshace en polvo.",
       "mesa": "Retirad la momia del tablero.",
+      "mesa_hace": "app_y_figuras",
       "solo_mesa": true,
       "imagen": "escena.luna.amuleto",
       "efectos": [
@@ -314,6 +316,7 @@
       "titulo": "Pasadizo bajo la estatua",
       "texto": "Al buscar puertas secretas, la estatua gira sobre sí misma y revela una trampilla. Baja hacia un pasadizo que comunica con otra sala del complejo.",
       "mesa": "Poned una ficha de trampilla en F17 y otra en U18.",
+      "mesa_hace": "app_y_figuras",
       "solo_mesa": true,
       "imagen": "escena.maga.trampillas",
       "efectos": [
@@ -443,6 +446,7 @@
       "titulo": "La Garra de Cuervo",
       "texto": "Sobre la tumba descansa una daga legendaria: la Garra de Cuervo. Al cogerla, dos espectros brotan de la piedra y atacan en el acto.",
       "mesa": "Colocad los dos espectros junto a quien ha cogido la daga.",
+      "mesa_hace": "app_y_figuras",
       "solo_mesa": true,
       "imagen": "escena.general.batalla",
       "efectos": [

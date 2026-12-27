@@ -2100,6 +2100,7 @@
     "titulo": "Aguja y frasco púrpura",
     "texto": "Una aguja envenenada hiere a quien abre el cofre. En su interior solo hay un frasco sellado con un líquido violáceo imposible de identificar.",
     "mesa": "Nadie sabe qué hace el frasco hasta que alguien se lo bebe.",
+    "mesa_hace": "app",
     "imagen": "escena.general.trampa",
     "efectos": [
      {

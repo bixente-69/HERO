@@ -115,6 +115,7 @@
       "titulo": "Panel suelto en el muro",
       "texto": "Una losa mal encajada deja entrever una estrecha gatera que horada la roca. Quien se arrastre por la marca del suelo saldrá al otro extremo de las ruinas.",
       "mesa": "Pisar la casilla del pasaje (D17) traslada al héroe al otro lado de la ciudad hundida.",
+      "mesa_hace": "app",
       "imagen": "escena.general.mazmorra",
       "efectos": []
     },

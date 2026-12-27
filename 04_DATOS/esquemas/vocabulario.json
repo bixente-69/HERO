@@ -87,6 +87,7 @@
         "salto",
         "desactivacion",
         "trampa_dados",
+        "suceso",
         "destino_tras_trampa",
         "salvar_heroe",
         "objetivo",
@@ -1632,7 +1633,7 @@
         },
         "momento": {
             "descripcion": "Momento de la historia resuelto por el motor.",
-            "campos": {"id!": "id_local", "titulo!": "cadena?", "texto!": "cadena", "mesa!": "cadena?", "solo_mesa": "bool", "imagen!": "cadena?", "imagen_final": "cadena", "efectos!": "[objeto]", "dados!": "[cualquiera]"}
+            "campos": {"id!": "id_local", "titulo!": "cadena?", "texto!": "cadena", "mesa!": "cadena?", "solo_mesa": "bool", "mesa_hace": "app|app_y_figuras", "imagen!": "cadena?", "imagen_final": "cadena", "efectos!": "[objeto]", "dados!": "[cualquiera]"}
         },
         "avance": {
             "descripcion": "Un peligro de la historia avanza por su camino.",
@@ -1990,7 +1991,7 @@
             }
         },
         "botin_cogido": {
-            "descripcion": "Un héroe acepta cargar con el botín que ofrece la misión (el oro de Ollar). «aviso»: la regla que se aplica a mano si los dados se tiran en la mesa.",
+            "descripcion": "Un héroe acepta cargar con el botín que ofrece la misión (el oro de Ollar).",
             "campos": {
                 "actor!": "id_local",
                 "botin!": "id_local",
@@ -2025,7 +2026,7 @@
             }
         },
         "botin_pasado": {
-            "descripcion": "El botín cambia de manos: quien lo lleva se lo da a un héroe contiguo. «aviso»: la regla que se aplica a mano si los dados se tiran en la mesa.",
+            "descripcion": "El botín cambia de manos: quien lo lleva se lo da a un héroe contiguo.",
             "campos": {
                 "de!": "id_local",
                 "a!": "id_local",

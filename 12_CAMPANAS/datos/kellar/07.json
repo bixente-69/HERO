@@ -113,6 +113,7 @@
       "titulo": "¡El último fragmento del mapa!",
       "texto": "Dentro del cofre reposa la cuarta pieza de piedra tallada. Al juntarla con las anteriores, el trazo del Risco de Grin cobra sentido al fin.",
       "mesa": "Llevad la pieza final hasta la salida.",
+      "mesa_hace": "app",
       "imagen": "escena.kellar.mapa",
       "efectos": []
     },

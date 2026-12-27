@@ -2157,6 +2157,7 @@
     "titulo": "Techo resquebrajado",
     "texto": "Un crujido sordo recorre la bóveda del pasadizo detrás de vosotros. El bloque suspendido sobre el corredor aguarda el paso del último compañero para desplomarse.",
     "mesa": "La app lo hace sola: el bloque cae cuando haya pasado el último héroe.",
+    "mesa_hace": "app",
     "imagen": "escena.original.bloque",
     "efectos": []
    },
@@ -2245,6 +2246,7 @@
     "titulo": "¡El Señor de los Brujos despierta!",
     "texto": "Al pisar la cripta rompéis el sello arcano de su prisión. Entre humo verdoso se alza el Señor de los Brujos: ningún acero ni conjuro común puede herirlo; solo el Filo del Espíritu lo daña. ¡Huid!",
     "mesa": "Avanza 1 casilla por turno y ataca con 2 dados.",
+    "mesa_hace": "app",
     "imagen": "escena.original.senor_brujos",
     "efectos": [
      {

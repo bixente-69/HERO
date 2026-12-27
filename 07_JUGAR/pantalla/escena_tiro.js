@@ -1,5 +1,6 @@
 // R23: aviso visual previo a una tirada a distancia difícil.
-export const DURACION_AVISO_MS = 3500;
+// 3500 ms anteriores + 2000 ms para leer el texto con todo quieto (petición de campo, 27/12/2026).
+export const DURACION_AVISO_MS = 5500;
 const memorias = new WeakMap();
 
 /** Con `opciones.alTiro(nodo, acabar)` («Solo pantalla») el tiempo lo lleva quien llama: así valen Pausa, Saltar y la velocidad. */

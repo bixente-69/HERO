@@ -875,6 +875,7 @@
     "titulo": "Cerrojo explosivo y botín",
     "texto": "Un chispazo del cerrojo hiere al abrir el cofre, pero en su interior brillan cuatrocientas monedas de oro y dos pociones curativas.",
     "mesa": "Repartid las 400 monedas de oro entre los héroes supervivientes.",
+    "mesa_hace": "app",
     "imagen": "escena.general.tesoro",
     "efectos": [
      {
@@ -948,6 +949,7 @@
     "titulo": "¡Algo sale del hielo!",
     "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
     "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.monstruos_hielo",
     "efectos": [
      {
@@ -970,6 +972,7 @@
     "titulo": "¡Algo sale del hielo!",
     "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
     "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.monstruos_hielo",
     "efectos": [
      {
@@ -992,6 +995,7 @@
     "titulo": "¡Algo sale del hielo!",
     "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
     "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.monstruos_hielo",
     "efectos": [
      {
@@ -1014,6 +1018,7 @@
     "titulo": "Túnel de hielo",
     "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
     "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.tunel_hielo",
     "efectos": [
      {
@@ -1034,6 +1039,7 @@
     "titulo": "Túnel de hielo",
     "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
     "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.tunel_hielo",
     "efectos": [
      {

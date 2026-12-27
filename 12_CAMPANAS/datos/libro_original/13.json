@@ -74,6 +74,7 @@
       "titulo": "Bóvedas que se desmoronan",
       "texto": "Los pilares agrietados del santuario crujen sobre vuestras cabezas. Cada paso por las galerías en ruinas puede desprender cascotes del techo.",
       "mesa": "No pongáis fichas de bloqueo: los derrumbes no cierran el paso. Quien pise uno tira 1 dado rojo (lo pide la app): con 4, 5 o 6 pierde 1 punto corporal; con el Yelmo puesto, solo con 6. No afectan a los monstruos.",
+      "mesa_hace": "app",
       "imagen": "escena.original.bloque",
       "efectos": []
     },

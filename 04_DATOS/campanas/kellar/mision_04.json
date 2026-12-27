@@ -2264,6 +2264,7 @@
     "titulo": "Dardo oculto y losa de Grin",
     "texto": "Al abrir el cofre salta un resorte con una aguja envenenada desde la cerradura. Dentro, envuelta en cuero reseco, yace la primera pieza del mapa de piedra.",
     "mesa": "El héroe carga con el fragmento: llevadlo hasta la salida.",
+    "mesa_hace": "app",
     "imagen": "escena.kellar.mapa",
     "efectos": [
      {

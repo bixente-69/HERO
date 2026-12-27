@@ -2454,12 +2454,15 @@ to {
   }
 }
 .momento-mesa {
-  display:flex; gap:12px; align-items:flex-start; max-width:38rem; margin:18px auto 0;
+  display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; max-width:38rem; margin:18px auto 0;
   padding:14px 16px; text-align:left; border:1px solid rgba(231,189,101,.62); border-radius:12px;
   background:rgba(28,20,12,.84); box-shadow:inset 0 0 20px rgba(0,0,0,.4);
 }
 .momento-mesa-titulo { flex:none; color:#e7bd65; text-transform:uppercase; font:800 12px/1.5 system-ui,sans-serif; }
-.momento-mesa-texto { font:15px/1.45 system-ui,sans-serif; }
+.momento-mesa-quien { padding:2px 10px; border-radius:999px; font:700 12px/1.5 system-ui,sans-serif; }
+.momento-mesa-quien.es-app { color:#d5f0c8; background:rgba(66,122,58,.5); border:1px solid rgba(150,210,130,.6); }
+.momento-mesa-quien.es-vosotros { color:#ffe2b0; background:rgba(150,82,20,.5); border:1px solid rgba(240,170,90,.65); }
+.momento-mesa-texto { flex:1 1 100%; font:15px/1.45 system-ui,sans-serif; }
 .momento-continuar {
   min-width:min(260px,100%); min-height:52px; margin-top:22px; border:1px solid #ffe09a;
   border-radius:9px; color:#211407; background:linear-gradient(#f7d986,#bd8128);
@@ -2580,7 +2583,7 @@ to {
   .tiro-dado::before { transform:rotate(-45deg) scaleY(1); }
   .tiro-dado::after { transform:rotate(45deg) scaleY(1); }
 }
-@media (max-width:375px) { .momento-contenido{padding-left:16px;padding-right:16px}.momento-mesa{display:block}.momento-mesa-titulo{display:block;margin-bottom:5px} }
+@media (max-width:375px) { .momento-contenido{padding-left:16px;padding-right:16px}.momento-mesa{padding:12px 13px} }
 
 /* 13/12/2026 · ENTREGA (Dar objeto): ilustración arriba en su fila, y entre las dos cartas el objeto cruza de una a otra */
 .escena-interaccion[data-momento="dar"] .escena-mesa { display: flex !important; flex-direction: column; align-items: center; gap: 10px; }
@@ -2760,3 +2763,35 @@ to {
   .escena-rafaga .rafaga-panel .rafaga-dados .escena-dado { width:46px; height:46px; }
   .escena-rafaga .rafaga-panel .rafaga-boton { min-width:0; width:100%; min-height:44px; }
 }
+
+/* 27/12/2026 · «Solo pantalla»: los dados del ataque, a la vista mientras se tira la defensa */
+.escena-mesa .escena-ataque-previo {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:4px 10px;
+  max-width:100%;
+  padding:4px 10px;
+  border:1px solid rgba(214,168,74,.6);
+  border-radius:10px;
+  background:rgba(40,28,14,.72);
+  color:#ffe9bd;
+  font:700 14px/1.3 system-ui,sans-serif;
+}
+.escena-mesa .ataque-previo-dados { display:flex; flex-wrap:wrap; justify-content:center; gap:4px; }
+[data-zona="escena"] .escena-mesa .escena-dado.dado-previo { width:32px; height:32px; min-width:0; min-height:0; animation:none; }
+[data-zona="escena"] .escena-mesa .escena-dado.dado-previo-falla { opacity:.45; }
+/* La fila del ataque ocupa sitio: se quita el recuento en fichas, que repite la frase de debajo («4 golpes · 2 parados · 2 de daño») */
+[data-zona="escena"] .escena-mesa:has(.escena-ataque-previo) .escena-emparejado-cuentas { display:none; }
+/* Con tres golpes o más, los emparejamientos van más bajos para que el daño final no quede tapado por la barra */
+[data-zona="escena"] .escena-mesa:has(.escena-ataque-previo):has(.escena-duelo:nth-child(3)) .escena-duelo {
+  padding-top:2px;
+  padding-bottom:2px;
+}
+[data-zona="escena"] .escena-mesa:has(.escena-ataque-previo):has(.escena-duelo:nth-child(3)) [data-escena="duelo"] .duelo-dado.escena-dado,
+[data-zona="escena"] .escena-mesa:has(.escena-ataque-previo):has(.escena-duelo:nth-child(3)) [data-escena="duelo"] .duelo-vacio {
+  width:36px !important;
+  height:36px !important;
+}
+[data-zona="escena"] .escena-mesa:has(.escena-ataque-previo):has(.escena-duelo:nth-child(3)) .escena-duelos-grid { gap:4px; }

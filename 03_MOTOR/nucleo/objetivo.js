@@ -1,5 +1,5 @@
 import { casillasDePieza, parseCasilla } from './coordenadas.js';
-import { enDestinoDeSalida } from './escalera.js';
+import { enDestinoDeSalida, selloDeSalida } from './escalera.js';
 import { esAliadoDeMision } from './turno.js';
 import { progresoDeTransporte } from './carga.js';
 
@@ -41,6 +41,7 @@ function casillasDestino(estado, objetivo) {
 function aliadoEnDestino(estado, objetivo, aliado = aliadoVisible(estado)) {
   if (!aliado) return false;
   const destino = new Set(casillasDestino(estado, objetivo));
+  if (selloDeSalida(estado)) destino.delete(estado.tablero.salida.pos); // 27/12/2026: por la puerta sellada tampoco sale el aliado
   return casillasDePieza(aliado).some((casilla) => destino.has(casilla));
 }
 

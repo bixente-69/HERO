@@ -2047,6 +2047,7 @@
     "titulo": "Segunda pieza de Grin",
     "texto": "Entre viejos emblemas reales en el interior del cofre recogéis la segunda losa tallada del mapa secreto. ¡Ahora corred hacia la puerta de salida!",
     "mesa": "Llevad la segunda losa hasta la salida.",
+    "mesa_hace": "app",
     "imagen": "escena.kellar.mapa",
     "efectos": []
    }

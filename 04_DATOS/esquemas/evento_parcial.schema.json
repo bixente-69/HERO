@@ -2909,6 +2909,12 @@
     "solo_mesa": {
      "type": "boolean"
     },
+    "mesa_hace": {
+     "enum": [
+      "app",
+      "app_y_figuras"
+     ]
+    },
     "imagen": {
      "anyOf": [
       {

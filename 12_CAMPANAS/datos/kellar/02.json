@@ -128,6 +128,7 @@
       "titulo": "Armería secreta de los enanos",
       "texto": "Tras el muro oculto descubrís un armero intacto. Entre viejos estandartes descansan dos dagas mágicas arrojadizas de filo plateado.",
       "mesa": "Las dos dagas pueden repartirse entre dos héroes.",
+      "mesa_hace": "app",
       "imagen": "escena.general.tesoro",
       "efectos": [
         {

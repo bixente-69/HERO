@@ -7,7 +7,7 @@ import {
   DocumentoInvalido,
   AccionSinEventos,
 } from './errores.js';
-import { normalizarEstado, entradaCatalogo } from './estado.js';
+import { normalizarEstado, entradaCatalogo, clonar } from './estado.js';
 import { comprobarPartidaTerminada, comprobarPendiente } from './comprobaciones.js';
 import { tirar, pedirTirada } from './tiradas.js';
 import { TIPOS_ACCION, MANEJADORES, RESOLUTORES, tandaDe } from '../acciones/index.js';
@@ -20,10 +20,11 @@ import { aplicarDanoVinculo } from './vinculo.js';
 import { MOTIVO_DOMINADO, accionBloqueadaPorDominio, caducar, gastarGuardados, refsGuardadosDeAtravesar } from './estados.js';
 import { alEmitirEvento } from './rotura_estados.js';
 import { esAliadoDeMision, ACCIONES_DEL_ALIADO_DE_MISION } from './turno.js';
-import { evaluarMomentos, evaluarMomentosDeFin } from './momentos.js';
+import { evaluarMomentos, evaluarMomentosDeFin, liberarSellos } from './momentos.js';
 import { preguntarAnillo } from './anillo_hechizos.js';
 import { resolutores as DE_SUCESOS, resolverInmediatas } from './inmediatas.js';
 import { MOTIVO_BOTIN, accionBloqueadaPorBotin } from './botin.js';
+import { FaltanDados } from './dados_suceso.js';
 import { fotoEquipo, fotoPuesto, ponerLoRecibido, repartirInutilizables } from './reparto.js';
 
 // Poción de Calidez, «inmediatamente después»: lo que el héroe puede hacer entre el daño de hielo y beberla.
@@ -37,7 +38,7 @@ export function registrarResolutor(para, fn) {
 }
 
 export function obtenerResolutor(para) {
-  return resolutores.get(para) ?? RESOLUTORES[para] ?? DE_SUCESOS[para] ?? null;
+  return resolutores.get(para) ?? RESOLUTORES[para] ?? DE_SUCESOS[para] ?? (para === 'suceso' ? () => {} : null); // los dados de un suceso los usa `reanudar`
 }
 
 // Registro de ganchos del ciclo de vida del motor
@@ -92,6 +93,64 @@ registrarGancho('despuesDeCorregir', (ctx, sobre) => {
  * Nunca modifica los documentos de entrada.
  */
 export function aplicar(estado, accion) {
+  const suspendido = estado?.pendiente?.contexto?.suspendido;
+  if (!suspendido) return aplicarEntera(estado, accion);
+  if (accion?.tipo === 'aportar_tirada' || accion?.tipo === 'ajustar_dados') return reanudar(estado, accion, suspendido);
+  // Una corrección a mano se perdería al repetir la acción suspendida: primero la tirada.
+  if (accion?.tipo === 'corregir') {
+    return { estado: normalizarEstado(estado), eventos: [{ tipo: 'accion_rechazada', accion: accion.tipo, actor: accion.actor, motivo: 'pendiente_sin_resolver', detalle: 'Hay una tirada pendiente de resolver' }] };
+  }
+  return aplicarEntera(estado, accion);
+}
+
+/**
+ * Un suceso esperaba unos dados de la mesa (nucleo/dados_suceso.js): se comprueban y la acción suspendida se repite entera, desde como
+ * estaba la partida antes de ella, con esos dados. Solo se cuenta lo que faltaba por contar.
+ */
+function reanudar(estado, accion, suspendido) {
+  // 1. La acción de ahora, sola: comprueba los dados de la mesa o, si se pasa a «tira la app», los tira.
+  const ahora = aplicarEntera(estado, accion, { soloAccion: true });
+  const tirada = ahora.eventos.find((e) => e.tipo === 'tirada');
+  if (!tirada) return ahora; // rechazada, o ya estaba en ese modo
+  const conLaApp = accion.tipo === 'ajustar_dados';
+  const dadosDados = [...suspendido.dadosDados, { dados: tirada.dados, contador: ahora.estado.rng.contador }];
+  // 2. La acción suspendida, con todos los dados que ya se han dado.
+  const antes = { ...clonar(suspendido.estado), datos: estado.datos };
+  const res = aplicarEntera(antes, suspendido.accion, { dadosDados, dadosAuto: conLaApp });
+  if (res.eventos[0]?.tipo === 'accion_rechazada') throw new Error(`La acción suspendida fue rechazada al reanudarla: ${res.eventos[0].motivo}`);
+  const eventos = [...ahora.eventos, ...res.eventos.slice(suspendido.contados)];
+  if (!conLaApp) return { estado: res.estado, eventos };
+  // 3. Se había pasado a «tira la app»: desde aquí vale para todo, también para otra tirada que haya quedado abierta.
+  if (res.estado.pendiente?.tipo === 'tirada') {
+    const resto = aplicar(res.estado, accion);
+    return { estado: resto.estado, eventos: [...eventos, ...resto.eventos.filter((e) => e.tipo !== 'ajuste_cambiado')] };
+  }
+  res.estado.ajustes.dados_heroes = 'app';
+  return { estado: res.estado, eventos };
+}
+
+/** Deja la acción a medias, a la espera de los dados: se ve lo que ya ha pasado y se guarda desde dónde repetirla. */
+function suspender(ctx, estado, accion, opciones, { actor, dados, suceso }) {
+  const { datos, ...antes } = normalizarEstado(estado);
+  const yaDados = opciones.dadosDados ?? [];
+  const contados = ctx.eventos.length;
+  ctx.estado.pendiente = null;
+  // Directo a la lista: en mitad de un suceso, `ctx.emitir` está desviado.
+  pedirTirada({ estado: ctx.estado, emitir: (ev) => ctx.eventos.push(ev) }, {
+    actor,
+    para: 'suceso',
+    dados,
+    contexto: {
+      ...(suceso?.id ? { momento: suceso.id } : {}),
+      ...(suceso?.titulo ? { titulo: suceso.titulo } : {}),
+      ...(suceso?.texto && !suceso.id ? { texto: suceso.texto } : {}), // el de un momento de la misión ya está en la misión
+      suspendido: { estado: antes, accion: clonar(accion), contados, dadosDados: clonar(yaDados) },
+    },
+  });
+  return { estado: normalizarEstado(ctx.estado), eventos: ctx.eventos };
+}
+
+function aplicarEntera(estado, accion, opciones = {}) {
   // 1. Validar forma de documento de estado
   if (!estado || typeof estado !== 'object' || Array.isArray(estado)) {
     throw new DocumentoInvalido('El estado debe ser un objeto');
@@ -147,6 +206,9 @@ export function aplicar(estado, accion) {
       return estadoTrabajo.datos.geometria;
     },
     ganchos,
+    // Los dados de un suceso que los jugadores ya han dado, por orden, y si los que falten los tira la app.
+    dadosDados: [...(opciones.dadosDados ?? [])],
+    dadosAuto: opciones.dadosAuto === true,
   };
   ctx.evaluarMomentos = () => evaluarMomentos(ctx);
   // Los efectos la piden por aquí: si efectos.js importara trampas.js, los módulos se cargarían en círculo.
@@ -202,6 +264,7 @@ export function aplicar(estado, accion) {
         comprobarFin(ctx);
         evaluarMomentos(ctx); aplicarDanoVinculo(ctx); // un suceso que esperaba a este rescate (la oferta del oro de Ollar) sale ya, no en la acción siguiente
         if (resolverInmediatas(ctx)) aplicarDanoVinculo(ctx);
+        liberarSellos(ctx);
         comprobarFin(ctx);
         if (
           misionAntes === 'en_curso'
@@ -234,6 +297,7 @@ export function aplicar(estado, accion) {
     const puestoAntes = fotoPuesto(estadoTrabajo);
     const pendienteAntes = estadoTrabajo.pendiente;
     manejador.aplicar(ctx, accion);
+    if (opciones.soloAccion) return { estado: normalizarEstado(estadoTrabajo), eventos };
     if (estadoTrabajo.pendiente !== pendienteAntes) seguirTrasDerrumbe(ctx, pendienteAntes);
     aplicarDanoVinculo(ctx);
     if (
@@ -256,6 +320,7 @@ export function aplicar(estado, accion) {
     repartirInutilizables(ctx, equipoAntes, accion);
     // 23/12/2026 (R14): lo que recibe se pone solo si su hueco está libre.
     ponerLoRecibido(ctx, equipoAntes, puestoAntes, accion);
+    liberarSellos(ctx); // 27/12/2026: el guardián que cae por un suceso de esta misma acción también deja libre su puerta
     comprobarFin(ctx);
     // 23/12/2026: si el golpe que entrega un artefacto acaba también la misión, el recuento final ya estaba hecho sin él.
     if (misionAntes === 'en_curso' && estadoTrabajo.fin && !estadoTrabajo.fin.cerrada) {
@@ -271,6 +336,7 @@ export function aplicar(estado, accion) {
     // R20: con la misión ya empezada y sus sucesos del comienzo contados, quien lleva el Anillo de Hechizos dice cuál guarda.
     if (accion.tipo === 'iniciar_mision' && !estadoTrabajo.pendiente) preguntarAnillo(ctx);
   } catch (err) {
+    if (err instanceof FaltanDados) return suspender(ctx, estado, accion, opciones, err.peticion);
     if (err instanceof Rechazo) {
       const evRechazo = {
         tipo: 'accion_rechazada',

@@ -482,6 +482,7 @@
     "titulo": "Sangre sobre la mesa",
     "texto": "El gnomo se desploma ante vuestros ojos mientras un goblin huye con el mapa hacia las calles tomadas. Desenfundáis las armas al instante: debéis alcanzar la escalera de vuestro refugio secreto.",
     "mesa": "La ubicación del escondite (sala de la escalera, con sus dos puertas cerradas) ya es conocida por el grupo.",
+    "mesa_hace": "app",
     "imagen": "escena.cripta.gnomo",
     "efectos": []
    },

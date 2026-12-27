@@ -18,8 +18,26 @@ export function enEscalera(estado, figura) {
   return ocupadas.length > 0 && ocupadas.every((casilla) => casillas.has(casilla));
 }
 
-export function enSalida(estado, figura) {
+/** La puerta del borde por la que se sale (`tablero.salida`), o null. */
+export function puertaDeSalida(estado) {
+  const salida = estado?.tablero?.salida;
+  if (!salida) return null;
+  return (estado.tablero.puertas ?? []).find((p) => p && p.pos === salida.pos && p.borde === salida.borde) ?? null;
+}
+
+/** El sello que cierra ahora la puerta de salida (hay que vencer antes a su guardián), o null. */
+export function selloDeSalida(estado) {
+  return puertaDeSalida(estado)?.sello ?? null;
+}
+
+/** Está en la casilla de la puerta de salida, sellada o no: solo para la retirada (`abandonar_mision`) y para dar el motivo. */
+export function enCasillaDeSalida(estado, figura) {
   return figura?.pos != null && estado?.tablero?.salida?.pos === figura.pos;
+}
+
+/** Está en la puerta de salida y se puede salir por ella: con la puerta sellada no cuenta, ni para salir ni para ganar (27/12/2026). */
+export function enSalida(estado, figura) {
+  return enCasillaDeSalida(estado, figura) && !selloDeSalida(estado);
 }
 
 export function enDestinoDeSalida(estado, figura) {

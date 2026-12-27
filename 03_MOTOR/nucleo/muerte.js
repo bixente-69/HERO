@@ -142,6 +142,7 @@ function contarCuraSinUsar(ctx, figura, cura, causa) {
     titulo: 'La cura en la mano',
     texto: `Buscando tesoros gastaste tu turno\n${culpable}\nMás te valía haberte recuperado:\nllevabas la cura y no la has usado.`,
     mesa: `{heroe} muere. ${cura.nombre} no se puede lanzar: ya gastó su acción buscando tesoro.${aviso ? ` ${aviso}` : ''}`,
+    mesa_hace: 'app',
     imagen: IMAGEN_CURA_SIN_USAR,
     efectos: [],
     dados: [],

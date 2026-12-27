@@ -2121,6 +2121,7 @@
     "titulo": "Botica olvidada",
     "texto": "Ocultos tras los soportes de armas encontráis dos viales de cristal intactos. Su cálido brillo carmesí promete aliviar las heridas del combate.",
     "mesa": "Cada Poción curativa restaura hasta 4 Puntos de Cuerpo perdidos.",
+    "mesa_hace": "app",
     "imagen": "escena.general.tesoro",
     "efectos": [
      {

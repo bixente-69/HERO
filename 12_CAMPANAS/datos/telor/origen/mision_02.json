@@ -409,6 +409,7 @@
     "titulo": "¡Os han descubierto!",
     "texto": "Un estruendo metálico y decenas de botas retumban tras vosotros. Entre alaridos agudos de goblins y rugidos de orcos, las puertas de los corredores se abren de par en par. ¡Corred hacia la escalera!",
     "mesa": "Desde este momento, cada turno de Zargon despliega refuerzos en la entrada oeste.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.telor.m02",
     "efectos": [
      {
@@ -437,6 +438,7 @@
     "titulo": "¡Más perseguidores!",
     "texto": "Dos goblins y un orco irrumpen en tropel desde el pasaje exterior para cortar vuestra retirada.",
     "mesa": "En tablero físico, coloca 2 goblins y 1 orco en el área B tras la puerta de entrada; pueden atacar la casilla de entrada.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.general.batalla",
     "efectos": [
      {

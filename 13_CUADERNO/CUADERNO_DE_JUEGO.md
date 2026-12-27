@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-26 · app 0.41.7 -->
+<!-- cuaderno: actualizado 2026-12-27 · app 0.41.14 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,13 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **27/12/2026 · versión 0.41.14** · **Las tiradas de los héroes, a la vista**: en «Solo pantalla», los dados que tira un héroe (atacar, defenderse, moverse, saltar o desactivar una trampa…) se quedan quietos al menos 3 segundos, y 2 con ×2. Además, mientras se tira la defensa siguen a la vista los dados del ataque, también los que fallaron, sean de un héroe o de un monstruo. El turno de Zargon va igual de rápido. No cambia ninguna regla y vale en partidas ya empezadas.
+- **27/12/2026 · versión 0.41.13** · **El registro cuenta lo que pasa**: (1) Si al buscar trampas o puertas secretas en una sala salta un suceso, el registro dice que el héroe **descubre algo**. Si no ve ninguna trampa, dice que la sala queda revisada; es la misma frase en todas las salas, así que no delata nada. (2) Ya no sale la línea «Historia:» vacía. (3) *Libro original* 11: cuando un héroe abre el cofre de la gárgola, los demás ya **roban su carta de tesoro** al buscar en esa sala. Lo primero y lo segundo valen también en partidas ya empezadas; lo del cofre, solo en partidas nuevas o al reiniciar la misión.
+- **27/12/2026 · versión 0.41.12** · **Con la puerta sellada no se sale**: en cuatro misiones (Cripta 5 y 10, Kellar 10 y Tormento 6) la puerta de salida está sellada hasta vencer a su guardián. Antes se podía salir igual, y hasta ganar. Ahora hay que vencerlo primero. En cuanto cae, la puerta queda libre. Abandonar la misión desde esa casilla sigue siendo posible. Vale en las tres formas de jugar y en partidas ya empezadas.
+- **27/12/2026 · versión 0.41.11** · **El motor, igual en las tres formas de jugar**: (1) **Oro de Ollar** (misión 10): quien lo lleva no ataca ni se defiende tampoco si tiráis los dados vosotros. (2) **Tablero y tiro yo**: los dados de los sucesos que afectan a un héroe os los pide la app; primero la escena, luego los dados y después el resultado. (3) Cada aviso **«En la mesa»** dice «Ya lo hace la app» u «Os toca a vosotros». **Partidas ya empezadas**: siguen valiendo; en algunas no se podrá deshacer lo jugado antes de actualizar.
+- **27/12/2026 · versión 0.41.10** · **La puerta de salida pregunta**: antes, al tocarla, la app decía «La puerta está lejos» y salir solo estaba en «…». Ahora, con el objetivo cumplido, pregunta si sale ese héroe. Con «Ahora no» sigue jugando y puede tocar la puerta cuando quiera. Funciona en las tres formas de jugar y en partidas ya empezadas.
+- **27/12/2026 · versión 0.41.9** · **La Torre de Kellar, misión 1 (R24)**: si antes habéis **buscado trampas en la sala**, la gárgola ya no despierta. La app os cuenta que habéis descubierto el mecanismo del cofre, y al abrirlo, lo que habría pasado. Si nadie las ha buscado, la gárgola cobra vida y **ataca al momento**. Vale en las partidas nuevas; las ya empezadas guardan su copia de la misión.
+- **27/12/2026 · versión 0.41.8** · **Tiro difícil, con más tiempo para leer**: el aviso de «un dado menos» se queda quieto **2 segundos más** antes de tirar los dados. Si ya lo has leído, tócalo y sigue.
 - **26/12/2026 · versión 0.41.7** · **Tres misiones más en «Solo pantalla»**: *Luna* 6, *Luna* 7 y *Tormento* 7. La app aplica sola sus reglas (la estatua, los espejos, las trampillas, las momias que sorprenden, el orden de las gemas…), también jugando con tablero. Quedan 21 **«En construcción»**.
 - **26/12/2026 · versión 0.41.7** · **Cofres con trampa (R24)**: si antes habéis buscado trampas en la sala, el cofre se abre sin daño. Vale también en el *Libro original* 5, 9 y 11. Y si un espejo o una trampilla lleva a un héroe a otra parte, el mapa va con él. Las misiones cambian en las partidas nuevas; las ya empezadas guardan su copia.
 - **26/12/2026 · versión 0.41.6** · **«Solo pantalla»: jugar sin tablero.** Al empezar una partida hay una tercera forma de jugar: la app tira los dados, mueve las figuras y juega sola el turno de Zargon, que se ve andar por el mapa. 24 misiones salen **«En construcción»** para este modo y siguen necesitando el tablero. Con tablero no cambia nada, y las partidas ya empezadas siguen igual.
@@ -82,7 +89,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 - **La app hace de Zargon**: lleva el mapa con niebla, los monstruos, las trampas, los tesoros, los sucesos de la misión y el turno de los monstruos.
 - **En la mesa** ponéis las miniaturas y movéis las figuras como dice la app. Los dados los puede tirar la app o los tiráis vosotros y los apuntáis (en **Ajustes**; se puede cambiar a mitad de partida).
 - **Tres formas de jugar**, que se eligen al empezar en «¿Cómo vais a jugar?»: **Tablero y tiro yo** (miniaturas y dados en la mesa), **Tablero y tira la app** (miniaturas en la mesa, dados en la app) y **Solo pantalla** (sin tablero ni dados).
-- **Solo pantalla**: el turno de Zargon avanza solo. Las figuras andan por el mapa y cada ataque se cierra a los pocos segundos. Abajo hay una barra con **Pausa**, **Saltar** y **×1/×2**. Se sigue esperando un toque cuando cae un héroe, en las escenas de la historia y en la Ráfaga Arcana. Con tablero nada avanza solo.
+- **Solo pantalla**: el turno de Zargon avanza solo. Las figuras andan por el mapa y cada ataque se cierra a los pocos segundos. Los dados de los héroes se quedan quietos al menos 3 segundos (2 con ×2). Abajo hay una barra con **Pausa**, **Saltar** y **×1/×2**. Se sigue esperando un toque cuando cae un héroe, en las escenas de la historia y en la Ráfaga Arcana. Con tablero nada avanza solo.
 - **«En construcción»**: 21 misiones tienen reglas que la app todavía no aplica sola, así que no se pueden empezar en «Solo pantalla»: *Cripta* 2 y 5; *Luna* 2, 4, 5 y 9; *Maga* 2, 4, 5, 6, 7 y 10; *Retorno* 5, 6 y 10; *Telor* 4, 9 y 12; *Tormento* 3, 5 y 11. Con tablero se juegan como siempre.
 - **El héroe es del jugador**: su hoja está en «Mis héroes» y en una campaña se lleva el mismo héroe de una misión a otra. El equipo que lleva puesto se aplica solo a sus tiradas.
 - **Monstruos y personajes de la historia** los mueve la app. Los que os acompañan (por ejemplo, alguien a quien hay que escoltar) son **aliados**: los monstruos pueden atacarlos.
@@ -121,7 +128,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
   - **Solo puedes moverte**: andar, saltar una trampa que ya se ve, abrir puertas y cruzar umbrales. No atacas, no lanzas ningún hechizo ni usas habilidades, no buscas, no desactivas trampas, no bebes pociones, no usas ni cambias objetos y no descansas.
   - **Si caes a 0 de Cuerpo** con el oro encima, puedes salvarte como cualquiera, con tu poción o tu hechizo de curar. Es la única excepción, y si te salvas sigues llevando el oro.
   - **Te defiendes con 0 dados**: te entran todas las calaveras.
-  - Si tiráis los dados en la mesa, la app os avisa y esta regla la aplicáis vosotros.
+  - Vale igual tiréis los dados vosotros o la app.
   - **Pasar el oro** es gratis (botón «…», en tu turno): se lo das a un compañero que esté justo al lado, no en diagonal y sin pared en medio. Desde ese momento es él quien solo puede moverse, y tú vuelves a poder hacerlo todo.
   - **Soltar el oro** es gratis (botón «…», en tu turno). Si lo sueltas o mueres, vuelve a la mina y se ofrece a quien entre.
   - **Se gana** matando a todos los monstruos y volviendo a la escalera, como siempre, **o** volviendo a la escalera todos los héroes vivos con el oro encima. Volver sin el oro y con monstruos vivos no gana.
@@ -135,7 +142,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 - Se busca en la habitación o el tramo de pasillo donde estás.
 - El tesoro solo está en habitaciones, y **cada héroe lo busca una vez por habitación**.
 - Si buscas tesoro en un cofre o mueble con trampa **sin haber buscado trampas antes**, la trampa salta y se acaba tu turno.
-- **Cofres con trampa de una misión (R24)**: basta con que alguien haya buscado trampas en esa sala; entonces el cofre se abre sin daño. Una **llave** vale si la lleva cualquiera del grupo; un **amuleto** solo le sirve a quien lo lleva.
+- **Cofres con trampa de una misión (R24)**: basta con que alguien haya buscado trampas en esa sala; entonces el cofre se abre sin daño y sin despertar a la gárgola que lo vigila (*Libro original* 11 y *La Torre de Kellar* 1). En el *Libro original* 11 el cofre está vacío: quien lo abre no encuentra nada, y los demás roban su carta como en cualquier sala. Una **llave** vale si la lleva cualquiera del grupo; un **amuleto** solo le sirve a quien lo lleva.
 
 ## Muebles
 <!-- para: deshero -->
@@ -166,7 +173,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 - **Armas lanzadas (R13)**: se tiran los dados de la carta del arma: **Daga 1, Hacha Enana 2, Hacha de mano vikinga 1, Lanza 2**, la lance quien la lance. El arma se pierde al lanzarla.
 - **Galaden (R13)**: 2 dados con el arco. De cerca, los del arma que use (Espada Corta 2, Daga 1); la app cambia sola a esa arma si el enemigo está pegado.
 - **A distancia**: arco, armas arrojadizas, hechizos de ataque. Necesitas **ver** al objetivo: una línea recta sin paredes, puertas cerradas ni muebles altos por medio. Un **compañero** en medio corta el tiro. Un **enemigo** en medio, no: es un tiro difícil. A los hechizos los corta cualquier figura.
-- **Tiro difícil (R23)**: con un arma a distancia o lanzada tiras **1 dado menos** si hay **otro enemigo por delante** en la línea del tiro, o si del objetivo **solo asoma medio cuerpo** tras una esquina o un mueble alto. Si pasan las dos cosas, sigue siendo 1 dado, y siempre tiras al menos 1. La hoja de atacar te lo dice antes de disparar. No afecta a los hechizos, a la Ráfaga Arcana ni al cuerpo a cuerpo.
+- **Tiro difícil (R23)**: con un arma a distancia o lanzada tiras **1 dado menos** si hay **otro enemigo por delante** en la línea del tiro, o si del objetivo **solo asoma medio cuerpo** tras una esquina o un mueble alto. Si pasan las dos cosas, sigue siendo 1 dado, y siempre tiras al menos 1. La hoja de atacar te lo dice antes de disparar, y el aviso con el punto de mira dura unos 5 segundos (tócalo para seguir antes). No afecta a los hechizos, a la Ráfaga Arcana ni al cuerpo a cuerpo.
 - **Rozando la punta de una esquina** (la línea pasa justo por el pico de una pared): desde ahí se ve medio cuerpo del enemigo. Se puede **lanzar un hechizo**, pero **no disparar** (la app te dirá que es casi imposible).
 - **Dados de combate**: el que ataca tira sus dados; cada **calavera** es un golpe. El que defiende tira los suyos: el héroe para con **escudo blanco**, el monstruo con **escudo negro**. **Daño = calaveras − escudos** (mínimo 0).
 - **Tus dados** son los que salen en tu carta y en tu hoja: **ya incluyen el arma y la armadura que llevas puestas**. Un arma no se suma a otra: cuenta la que usas en ese ataque, la de cerca o la de distancia (R14).
@@ -262,6 +269,7 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
   - no queda ningún monstruo descubierto vivo en todo el tablero.
 - Sale **solo ese héroe** y cobra; los demás pueden seguir buscando tesoros o abriendo salas. Quien sale no vuelve a entrar.
 - Si el botón «Salir de la partida» no aparece, no se puede salir desde ahí. La app no explica por qué: puede haber una trampa escondida. En la escalera o la salida se puede salir siempre.
+- **La puerta de salida**: en las misiones que acaban en una puerta del borde, se sale desde la casilla de delante. Con el objetivo cumplido, la app pregunta «¿Sale …?». Solo cabe un héroe: salen de uno en uno y quien se queda ahí tapa la salida. Cuando llega el último que queda, la misión acaba sola. «Ahora no» aplaza la pregunta hasta su turno siguiente. Si tocas la puerta, lo pregunta en el acto. Sin cumplir el objetivo también se puede salir, pero sin recompensa. Si la puerta está sellada, no se puede salir ni ganar por ella hasta vencer a su guardián: la app explica por qué. Abandonar la misión desde esa casilla sí se puede.
 - No vale en las misiones de **huir**, ni en las que llegan enemigos sin parar, ni en **Barak Tor** (misión 12).
 - **Las cosas del caído (R21)**: el cuerpo se queda en su casilla, marcado con una calavera. Un héroe que esté en una casilla **contigua** (no en diagonal) o en la misma puede usar **Buscar tesoro** para recogerlo todo de una vez. Gasta su acción, no saca carta de tesoro y vale **con monstruos a la vista**. Lo que cabe en un hueco libre se lo pone; lo que su clase no puede usar pasa al héroe más cercano que sí pueda. Los monstruos no se llevan nada.
 - **Si se pierde el Filo del Espíritu (R17)**: al empezar **Retorno a Barak Tor** sin él, aparece en la escalera y lo guarda el primer héroe que pueda empuñarlo. El Mago no puede.
@@ -296,7 +304,8 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 ## Lo que la app aún no hace
 <!-- para: ambos -->
 
-- Algunas reglas especiales de misiones se resuelven **en la mesa**: la app lo avisa con «En la mesa».
+- Algunas reglas especiales de misiones se resuelven **en la mesa**: la app lo avisa con «En la mesa» y dice quién lo aplica: **«Ya lo hace la app»** (no tenéis que apuntar nada; si añade «vosotros, solo las figuras», moved las miniaturas) u **«Os toca a vosotros»**.
+- **Tablero y tiro yo**: cuando un suceso de la misión hace tirar dados a un héroe (una trampilla, un río helado, un umbral), la app enseña primero la escena, os los pide como cualquier otra tirada y después cuenta lo que ha salido. Si un monstruo aparece y ataca en el acto, también se ve antes de pediros la defensa. Los de Zargon y sus monstruos los tira la app.
 - **Trabados en combate** (no poder escapar fácil de un monstruo pegado): está guardado como idea, **sin hacer**. La app sigue el reglamento.
 - **Duda abierta de R1**: si los monstruos que disparan o lanzan hechizos de Terror siguen la misma regla de muebles altos y bajos.
 - **Herodes** entero.

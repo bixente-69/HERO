@@ -2360,6 +2360,7 @@
     "titulo": "Cofre del rincón norte",
     "texto": "El cofre guarda doscientas cincuenta monedas de oro junto a un vial rojo de poción curativa.",
     "mesa": "Repartid las 250 monedas de oro entre los héroes vivos.",
+    "mesa_hace": "app",
     "imagen": "escena.general.tesoro",
     "efectos": [
      {
@@ -2386,6 +2387,7 @@
     "titulo": "Ballesta y gema preciosa",
     "texto": "Sobre la lápida descansan una ballesta bien engrasada y una gema azulada tallada que vale trescientas monedas de oro.",
     "mesa": "Repartid el valor de la gema (300 monedas de oro) entre los héroes supervivientes.",
+    "mesa_hace": "app",
     "imagen": "escena.general.mazmorra",
     "efectos": [
      {
@@ -2565,6 +2567,7 @@
     "titulo": "¡Algo sale del hielo!",
     "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
     "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.monstruos_hielo",
     "efectos": [
      {
@@ -2587,6 +2590,7 @@
     "titulo": "¡Algo sale del hielo!",
     "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
     "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.monstruos_hielo",
     "efectos": [
      {
@@ -2609,6 +2613,7 @@
     "titulo": "¡Algo sale del hielo!",
     "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
     "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.monstruos_hielo",
     "efectos": [
      {

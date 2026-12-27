@@ -117,6 +117,7 @@
       "titulo": "El sabio espectral",
       "texto": "Al reconocer el Azote de Orcos, revela que Nelath investiga en las Torres de los Elementos.",
       "mesa": "Entrega la llave de cobre. El sabio no combate.",
+      "mesa_hace": "app",
       "imagen": "escena.tormento.sabio_espectro",
       "efectos": [
         {

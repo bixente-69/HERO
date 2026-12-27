@@ -2085,6 +2085,7 @@
     "titulo": "Cargando el tesoro real",
     "texto": "Alzáis uno de los pesados cofres sellados. Cada arcón guarda 250 monedas y joyas de la corona, pero su enorme peso frena el paso.",
     "mesa": "Un héroe solo puede llevar un cofre a la vez y tira 1 dado rojo de movimiento mientras lo transporta. El oro de estos cofres pertenece al rey.",
+    "mesa_hace": "app",
     "imagen": "escena.original.cofres",
     "efectos": []
    },

@@ -2,13 +2,12 @@
  * 03_MOTOR/nucleo/botin.js — botín pesado que la misión ofrece cargar al entrar en una sala (19/12/2026, regla de la casa R10:
  * el oro de la veta de Ollar, M10). Todo sale de los datos de la misión, nada está cableado:
  *   momento = { cuando: { tipo: 'ofrecer_botin', casillas: ['P5'], sala: true }, repite: true,
- *               efectos: [{ tipo: 'ofrecer_botin', botin: { id, nombre, marca, sin_accion, defensa_dados, opcion_cargar, opcion_dejar, aviso_mesa } }] }
+ *               efectos: [{ tipo: 'ofrecer_botin', botin: { id, nombre, marca, sin_accion, defensa_dados, opcion_cargar, opcion_dejar } }] }
  *   objetivo.alternativa = { tipo: 'salir_con_botin', botin: id }: también se gana si todos los héroes vivos están en la salida y uno lo lleva.
  * - Hay UNA carga para todo el grupo: se ofrece una vez por entrada a cada héroe que entra, mientras nadie la lleve.
  * - La lleva `figura.botin`. No es oro de la hoja ni tesoro hallado. Al soltarla (o al morir) vuelve a la sala y se ofrece de nuevo.
  * - Quien la lleva solo se mueve (y abre puertas), la suelta o se la pasa a un héroe contiguo; defiende con `defensa_dados`. Lo demás se
- *   rechaza en el núcleo (`accionBloqueadaPorBotin`). El motor lo aplica solo si la app tira los dados (`ajustes.dados_heroes === 'app'`,
- *   el modo de ESE momento). Al soltarla o pasarla vuelve a poder hacerlo todo en el acto.
+ *   rechaza en el núcleo (`accionBloqueadaPorBotin`), tire quien tire los dados (27/12/2026). Al soltarla o pasarla vuelve a poder hacerlo todo en el acto.
  * Distinto de `figura.carga` (nucleo/carga.js), que es un mueble que el objetivo manda sacar.
  */
 import { enDestinoDeSalida } from './escalera.js';
@@ -22,10 +21,6 @@ const ACCIONES_BLOQUEADAS = new Set([
 ]);
 const SIN_CONTACTO = new Set(['fuera_del_tablero', 'no_adyacente', 'puerta_cerrada', 'pared']);
 
-function dadosEnLaApp(estado) {
-  return (estado?.ajustes?.dados_heroes ?? 'mesa') === 'app';
-}
-
 /** `sin_ataque` es como lo llamaba la 0.35.0: las partidas guardadas con ella siguen la regla de ahora. */
 function quitaAcciones(botin) {
   return botin?.sin_accion === true || botin?.sin_ataque === true;
@@ -33,7 +28,7 @@ function quitaAcciones(botin) {
 
 /** ¿La carga deja a esta figura sin acciones ahora mismo (solo moverse)? */
 export function botinImpideActuar(estado, figura) {
-  return quitaAcciones(figura?.botin) && dadosEnLaApp(estado);
+  return quitaAcciones(figura?.botin);
 }
 
 /** ¿Esta acción concreta está prohibida por la carga? */
@@ -44,7 +39,7 @@ export function accionBloqueadaPorBotin(estado, figura, tipo) {
 /** Dados de defensa que deja la carga (0 con el oro de Ollar) o null si no cambia nada. */
 export function defensaConBotin(estado, figura) {
   const n = figura?.botin?.defensa_dados;
-  return Number.isInteger(n) && n >= 0 && dadosEnLaApp(estado) ? n : null;
+  return Number.isInteger(n) && n >= 0 ? n : null;
 }
 
 /** La carga que ofrece un momento de la misión, o null. */
@@ -119,16 +114,7 @@ export function resolverBotin(ctx, { pendiente, accion }) {
   const reg = registro(ctx.estado, botin.id);
   reg.cogido = true;
   reg.cola = [];
-  ctx.emitir({ tipo: 'botin_cogido', actor: heroe.id, botin: botin.id, nombre: botin.nombre, ...avisoDeMesa(ctx.estado, botin.id) });
-}
-
-/** Con los dados en la mesa la regla la aplican los jugadores: se les recuerda a quien coge la carga y a quien la recibe. */
-function avisoDeMesa(estado, id) {
-  if (dadosEnLaApp(estado)) return {};
-  const momento = (estado.mision?.momentos ?? []).find((m) => botinDeMomento(m)?.id === id);
-  const aviso = botinDeMomento(momento)?.aviso_mesa;
-  if (!aviso) return {};
-  return { aviso, ...(momento.imagen ? { imagen: momento.imagen } : {}) };
+  ctx.emitir({ tipo: 'botin_cogido', actor: heroe.id, botin: botin.id, nombre: botin.nombre });
 }
 
 /** Héroes vivos a los que el portador puede pasar la carga: los que tiene pegados (no en diagonal), sin pared ni puerta cerrada en medio. */
@@ -145,7 +131,7 @@ export function pasarBotin(ctx, de, a) {
   a.botin = de.botin;
   delete de.botin;
   const { id, nombre } = a.botin;
-  ctx.emitir({ tipo: 'botin_pasado', de: de.id, a: a.id, botin: id, nombre, ...avisoDeMesa(ctx.estado, id) });
+  ctx.emitir({ tipo: 'botin_pasado', de: de.id, a: a.id, botin: id, nombre });
 }
 
 /** La carga vuelve a su sala: la suelta quien la lleva, o se le cae al morir. */

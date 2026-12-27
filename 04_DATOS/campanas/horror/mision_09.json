@@ -2493,6 +2493,7 @@
     "titulo": "¡La Llave de Cristal!",
     "texto": "Pese a la aguja envenenada que salta al forzar la cerradura, en el cofre relucen una poción curativa y la Llave de Cristal tallada en hielo puro.",
     "mesa": "Anotad la Llave de Cristal y regresad todos a la escalera de caracol.",
+    "mesa_hace": "app",
     "imagen": "escena.horror.llave_cristal",
     "efectos": [
      {
@@ -2526,6 +2527,7 @@
     "titulo": "¡Algo sale del hielo!",
     "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
     "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.monstruos_hielo",
     "efectos": [
      {
@@ -2548,6 +2550,7 @@
     "titulo": "¡Algo sale del hielo!",
     "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
     "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.monstruos_hielo",
     "efectos": [
      {
@@ -2570,6 +2573,7 @@
     "titulo": "¡Algo sale del hielo!",
     "texto": "El suelo cruje bajo tus pies y una garra rompe la escarcha. ¡Había enemigos escondidos esperando a que alguien pisara aquí!",
     "mesa": "Pon junto al héroe las figuras que acaban de aparecer. El héroe se queda donde está.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.monstruos_hielo",
     "efectos": [
      {
@@ -2592,6 +2596,7 @@
     "titulo": "Túnel de hielo",
     "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
     "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.tunel_hielo",
     "efectos": [
      {
@@ -2612,6 +2617,7 @@
     "titulo": "Túnel de hielo",
     "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
     "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.tunel_hielo",
     "efectos": [
      {
@@ -2632,6 +2638,7 @@
     "titulo": "Túnel de hielo",
     "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
     "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.tunel_hielo",
     "efectos": [
      {
@@ -2652,6 +2659,7 @@
     "titulo": "Túnel de hielo",
     "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
     "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.tunel_hielo",
     "efectos": [
      {
@@ -2672,6 +2680,7 @@
     "titulo": "Túnel de hielo",
     "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
     "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.tunel_hielo",
     "efectos": [
      {
@@ -2692,6 +2701,7 @@
     "titulo": "Túnel de hielo",
     "texto": "El agujero te traga y resbalas por un pasadizo azul hasta salir por la otra boca del túnel. Tu turno termina aquí.",
     "mesa": "Mueve la figura a la casilla donde la pone la app, junto a la otra boca del túnel.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.horror.tunel_hielo",
     "efectos": [
      {

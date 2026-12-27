@@ -71,6 +71,7 @@
       "titulo": "Uniformes podridos",
       "texto": "Los guerreros del Terror que patrullan aquí son muertos vivientes con uniformes podridos: luchan con un dado de defensa menos.",
       "mesa": "La app ya lo resta.",
+      "mesa_hace": "app",
       "solo_mesa": true,
       "imagen": "escena.tormento.m07",
       "efectos": [
@@ -96,6 +97,7 @@
       "titulo": "Emboscada en la sala",
       "texto": "El héroe avanza sin mirar dónde pisa y una momia brota de su escondite para echársele encima.",
       "mesa": "Colocad una momia donde indica la pantalla.",
+      "mesa_hace": "app_y_figuras",
       "solo_mesa": true,
       "imagen": "escena.general.batalla",
       "efectos": [
@@ -122,6 +124,7 @@
       "titulo": "Momia al descubierto",
       "texto": "Al buscar trampas descubrís a tiempo una momia oculta entre las sombras. ¡Esta vez ya no os coge por sorpresa!",
       "mesa": "Colocad una momia donde indica la pantalla.",
+      "mesa_hace": "app_y_figuras",
       "solo_mesa": true,
       "imagen": "escena.general.mazmorra",
       "efectos": [
@@ -149,6 +152,7 @@
       "titulo": "Emboscada en la sala",
       "texto": "El héroe avanza sin mirar dónde pisa y una momia brota de su escondite para echársele encima.",
       "mesa": "Colocad una momia donde indica la pantalla.",
+      "mesa_hace": "app_y_figuras",
       "solo_mesa": true,
       "imagen": "escena.general.batalla",
       "efectos": [
@@ -175,6 +179,7 @@
       "titulo": "Momia al descubierto",
       "texto": "Al buscar trampas descubrís a tiempo una momia oculta entre las sombras. ¡Esta vez ya no os coge por sorpresa!",
       "mesa": "Colocad una momia donde indica la pantalla.",
+      "mesa_hace": "app_y_figuras",
       "solo_mesa": true,
       "imagen": "escena.general.mazmorra",
       "efectos": [

@@ -9,7 +9,7 @@ import { casillasVisibles } from '../geometria/vision.js';
 import { revelar } from '../geometria/niebla.js';
 import { esAliadoDeMision } from '../nucleo/turno.js';
 import { consumirAccion } from '../nucleo/turno.js';
-import { tirarDadoMovimiento } from '../nucleo/rng.js';
+import { tirarDeSuceso } from '../nucleo/dados_suceso.js';
 
 export const tipo = 'abrir_puerta';
 export const tanda = 'A3a';
@@ -112,7 +112,7 @@ export function aplicarApertura(ctx, accion, secreta) {
 
   if (puerta.prueba) {
     const cantidad = (puerta.prueba.dados_rojos ?? 2) + (puerta.prueba.dados_por_heroe?.[figura.ref ?? figura.id] ?? 0);
-    const dados = Array.from({ length: cantidad }, () => tirarDadoMovimiento(ctx.estado.rng).resultado);
+    const dados = tirarDeSuceso(ctx, figura, 'movimiento', cantidad, { titulo: puerta.prueba.cifra === 'mente' ? 'La puerta pide una prueba de Mente' : 'La puerta pide una prueba de Cuerpo' });
     const cifra = puerta.prueba.cifra === 'mente' ? (figura.pm_inicial ?? figura.pm_max ?? figura.pm) : (figura.pc_inicial ?? figura.pc_max ?? figura.pc);
     const resultado = dados.reduce((a, b) => a + b, 0) <= cifra;
     consumirAccion(ctx, 'abrir_puerta');

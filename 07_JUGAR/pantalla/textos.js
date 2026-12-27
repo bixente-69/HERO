@@ -218,12 +218,26 @@ export function frase(evento, resolverNombre) {
   if (tipo === 'heroe_sale') return `${nombre} sale de la partida ${evento?.cobra ? 'y cobra su parte' : 'sin recompensa'}`;
   if (tipo === 'mision_terminada' && evento?.motivo === 'todos_salieron') return 'Todos los héroes han salido de la partida';
   // 10/12/2026: una búsqueda sin hallazgos lo dice claro y explica el alcance (sala entera o tramo de pasillo visto).
+  // 27/12/2026: en sala, diferencia si descubre algo o si es trampas (texto neutro) o puertas secretas.
   if (tipo === 'busqueda_realizada' && Array.isArray(evento?.hallazgos) && evento.hallazgos.length === 0
-    && (evento.que === 'puertas_secretas' || evento.que === 'trampas')) {
+    && (evento.que === 'puertas_secretas' || evento.que === 'puertas secretas' || evento.que === 'trampas')) {
     const que = evento.que === 'trampas' ? 'trampas' : 'puertas secretas';
-    return evento.zona
-      ? `${nombre} busca ${que} por toda la sala y no encuentra ninguna.`
-      : `${nombre} busca ${que} en el tramo de pasillo que ve desde su casilla y no encuentra ninguna.`;
+    if (!evento.zona) {
+      return `${nombre} busca ${que} en el tramo de pasillo que ve desde su casilla y no encuentra ninguna.`;
+    }
+    if (evento.descubre_algo) {
+      return `${nombre} busca ${que} por toda la sala y descubre algo.`;
+    }
+    if (que === 'trampas') {
+      return `${nombre} busca trampas por toda la sala y no ve ninguna. La sala queda revisada.`;
+    }
+    return `${nombre} busca puertas secretas por toda la sala y no encuentra ninguna.`;
+  }
+  // 27/12/2026: momento sin título pero con texto muestra Historia: {texto}; sin ambos queda vacío.
+  if (tipo === 'momento') {
+    const titulo = typeof evento?.titulo === 'string' ? evento.titulo.trim() : '';
+    const texto = typeof evento?.texto === 'string' ? evento.texto.trim() : '';
+    if (!titulo) return texto ? `Historia: ${texto}` : '';
   }
   const plantillaRaw = FRASES.eventos?.[tipo];
   if (!plantillaRaw) {

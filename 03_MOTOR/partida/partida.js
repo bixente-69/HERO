@@ -15,7 +15,9 @@ function fueRechazada(eventos) {
 // una búsqueda antigua en la sala de los arcones cogería uno que entonces no se cogió: esas partidas se rebasan.
 // 3 (R21, 26/12/2026): las cosas de un héroe caído ya no se recogen con `recoger`: esa acción, en un registro viejo, se rechazaría.
 // 4 (R23, 26/12/2026): un disparo antiguo a través de un enemigo o a medio cuerpo, al repetirse, tiraría un dado menos: esas partidas se rebasan.
-export const COMPAT_REPETICION = 4;
+// 5 (27/12/2026): con «Tablero y tiro yo» un suceso pide sus dados y quien lleva el oro de Ollar solo se mueve: un registro viejo no se repite igual.
+// 6 (27/12/2026): por la puerta de salida sellada no se sale ni se gana; quien ya salió así en una partida guardada no podría repetirse.
+export const COMPAT_REPETICION = 6;
 
 export function crearPartida(estado, ids = {}) {
   const inicial = normalizarEstado(estado);

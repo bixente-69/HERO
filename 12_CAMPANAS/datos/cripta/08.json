@@ -214,6 +214,7 @@
       "titulo": "La momia del herrero",
       "texto": "Entre las estanterías centrales vigila un antiguo maestro forjador enano, alzado ahora como una formidable momia cubierta de placas funerarias.",
       "mesa": "La Momia Enana combate con 5 de movimiento, 4 de ataque, 5 de defensa y 4 Puntos de Cuerpo.",
+      "mesa_hace": "app",
       "imagen": "escena.general.jefe",
       "efectos": []
     },

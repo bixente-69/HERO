@@ -126,6 +126,7 @@
       "titulo": "Dardo oculto y dagas mágicas",
       "texto": "Un dardo brota de la pared al abrir el arcón, aunque Kehli logra desarmar el mecanismo si es ella quien registra. Dentro brillan dos Dagas Mágicas Arrojadizas.",
       "mesa": "Las dos Dagas Mágicas Arrojadizas pueden repartirse entre dos héroes.",
+      "mesa_hace": "app",
       "imagen": "escena.retorno.trampa",
       "efectos": [
         {

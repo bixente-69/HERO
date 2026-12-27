@@ -2175,6 +2175,23 @@
     "titulo": "El centinela de piedra",
     "texto": "Junto a la biblioteca enana se alza una gárgola esculpida en granito gris, con las alas plegadas y los ojos clavados sobre un cofre sellado.",
     "mesa": "La gárgola permanece inerte e invulnerable mientras no sea activada.",
+    "mesa_hace": "app",
+    "imagen": "escena.general.mazmorra",
+    "efectos": []
+   },
+   {
+    "id": "m01_mecanismo_cofre",
+    "cuando": {
+     "tipo": "buscar_trampas_en",
+     "casillas": [
+      "U9"
+     ],
+     "salvo_tras": "m01_oro_gargola"
+    },
+    "repite": false,
+    "titulo": "Mecanismo oculto inutilizado",
+    "texto": "Al buscar trampas en la sala, descubrís un mecanismo escondido en el cofre, unido a la estatua de la gárgola. Lo inutilizáis con cuidado. Ya podéis abrir el cofre sin peligro.",
+    "mesa": null,
     "imagen": "escena.general.mazmorra",
     "efectos": []
    },
@@ -2184,12 +2201,17 @@
      "tipo": "buscar_tesoro_en",
      "casillas": [
       "U9"
-     ]
+     ],
+     "salvo_tras": "m01_oro_gargola",
+     "si": {
+      "sin_buscar_trampas": true
+     }
     },
     "repite": false,
     "titulo": "¡La piedra cobra vida!",
-    "texto": "Apenas rozáis el cierre del cofre, la gárgola estremece sus alas de granito, ruge con furia y se abalanza sobre vosotros. Entre el botín relucen doscientas monedas de oro.",
-    "mesa": "Quitad la estatua del tablero y poned en su sitio la miniatura de la gárgola.",
+    "texto": "Nadie había buscado trampas en la sala. Al tocar el cierre del cofre, la piedra cruje: la gárgola cobra vida y ataca al momento. Dentro del cofre hay doscientas monedas de oro, que os repartís.",
+    "mesa": "Quitad la estatua del tablero y poned en su sitio la miniatura de la gárgola. Ataca al momento a quien ha abierto el cofre.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.kellar.guardian",
     "efectos": [
      {
@@ -2201,8 +2223,45 @@
       "kind": "gargola",
       "cantidad": 1,
       "en": "T8",
-      "tope": 1
-     },
+      "tope": 1,
+      "atacan": true
+     }
+    ],
+    "solo_mesa": true
+   },
+   {
+    "id": "m01_gargola_burlada",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "U9"
+     ],
+     "salvo_tras": "m01_oro_gargola",
+     "si": {
+      "sin_buscar_trampas": false
+     }
+    },
+    "repite": false,
+    "titulo": "La estatua permanece inmóvil",
+    "texto": "Abrís el cofre tras haber descubierto e inutilizado el mecanismo. La estatua no se mueve. Sin esa precaución, la gárgola habría cobrado vida y os habría atacado al momento. Dentro hay doscientas monedas de oro, que os repartís.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": []
+   },
+   {
+    "id": "m01_oro_gargola",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "U9"
+     ]
+    },
+    "repite": false,
+    "titulo": null,
+    "texto": "",
+    "mesa": null,
+    "imagen": null,
+    "efectos": [
      {
       "tipo": "tesoro",
       "oro": 200,
@@ -2469,9 +2528,9 @@
   "notas": {
    "A": "Al abrir este arcón no aparece botín alguno: ha sido desvalijado hace tiempo.",
    "B": "Tres pasadizos secretos están vinculados a la hechicería de Zargon y permanecen ocultos a cualquier búsqueda ordinaria; se abren de improviso para lanzar una emboscada por ambos flancos.",
-   "C": "Una gárgola permanece inmóvil como si fuera simple piedra tallada frente a un cofre con doscientas monedas de oro. Si alguien registra el tesoro sin inutilizar antes el mecanismo oculto, la estatua cobra vida para atacar."
+   "C": "La gárgola parece simple piedra tallada frente a un cofre con doscientas monedas de oro. Si alguien busca tesoro en la sala sin que antes se hayan buscado trampas en ella, cobra vida y ataca al momento. Si se buscaron antes, el mecanismo queda descubierto y la estatua no despierta."
   },
-  "reglas_especiales": "Las tres puertas secretas mágicas se abren por sorpresa al avanzar hacia el sector oriental y la gárgola vigila su cofre como una estatua inerte hasta que alguien busca tesoro en su sala.",
+  "reglas_especiales": "Las tres puertas secretas mágicas se abren por sorpresa al avanzar hacia el sector oriental. La gárgola vigila su cofre como estatua inerte y despierta si alguien busca tesoro en su sala sin que antes se hayan buscado trampas en ella; basta con que las haya buscado cualquier héroe.",
   "cierre": "Tras sortear las emboscadas y cruzar el dintel de madera, los cuatro aventureros dejan atrás las primeras galerías y se internan hacia los Salones de los Guerreros."
  },
  "catalogo": {
@@ -6451,7 +6510,6 @@
   ]
  },
  "avisos": [
-  "La trampa del cofre de la gárgola no se puede desactivar en la app: la gárgola despierta al buscar tesoro en su sala.",
   "entradas sin miniatura (clave miniatura omitida): estatua_gargola"
  ],
  "procedencia": {

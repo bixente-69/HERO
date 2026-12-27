@@ -611,6 +611,7 @@
     "titulo": "Restos de los antiguos magos",
     "texto": "Los esqueletos que patrullan las cámaras septentrionales conservan restos de túnicas arcanas y resisten los golpes bajo un influjo oscuro.",
     "mesa": "Cada esqueleto de gran mago tiene 2 Puntos de Cuerpo.",
+    "mesa_hace": "app",
     "imagen": "escena.general.mazmorra",
     "efectos": []
    }

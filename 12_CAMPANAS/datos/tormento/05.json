@@ -153,6 +153,7 @@
       "titulo": "Armas del cautiverio",
       "texto": "Bajo el potro aparecen una hoja extraordinaria y una ballesta.",
       "mesa": "Usad Filo del Fantasma como equivalente catalogado de la Hoja Fantasma.",
+      "mesa_hace": "app",
       "imagen": "escena.general.tesoro",
       "efectos": [
         {

@@ -427,6 +427,8 @@ export function completarMisionVieja(estado, paqueteActual, registro = []) {
 
   if (ponerCifrasDeLaMision(estado, paqueteActual)) cambios.push('cifras');
 
+  ponerMarcasDeAvisos(estado, paqueteActual); // solo un letrero: no es un cambio de reglas y no corta «Deshacer»
+
   const mazo = estado.mazos?.tesoro;
   const vacio = !mazo || ((mazo.robo ?? []).length === 0 && (mazo.descarte ?? []).length === 0);
   if (vacio && !seRoboAlgunaCarta(registro)) {
@@ -438,4 +440,15 @@ export function completarMisionVieja(estado, paqueteActual, registro = []) {
     }
   } else if (mazo && !estado.fin && completarCartas(mazo, cartasDeLaMision(paqueteActual, estado))) cambios.push('cartas');
   return cambios;
+}
+
+/** 27/12/2026: cada aviso «En la mesa» dice quién lo aplica. Solo si el suceso guardado hace lo mismo que el de ahora. */
+export function ponerMarcasDeAvisos(estado, paqueteActual) {
+  const momentos = paqueteActual?.plan?.momentos;
+  if (!Array.isArray(estado?.mision?.momentos) || !Array.isArray(momentos)) return;
+  const igual = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  for (const viejo of estado.mision.momentos) {
+    const nuevo = momentos.find((m) => m?.id === viejo?.id);
+    if (nuevo?.mesa_hace && !viejo.mesa_hace && ['mesa', 'cuando', 'efectos'].every((k) => igual(nuevo[k], viejo[k]))) viejo.mesa_hace = nuevo.mesa_hace;
+  }
 }

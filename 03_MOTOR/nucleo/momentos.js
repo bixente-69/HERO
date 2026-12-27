@@ -4,7 +4,7 @@ import { estaRevelada } from '../geometria/niebla.js';
 import { ORDEN_DIRECCIONES, casillasDePieza, parseCasilla, vecina } from './coordenadas.js';
 import { abrirPuertaADistancia, abrirSecretaHallada } from '../acciones/abrir_puerta.js';
 import { mirarDesde } from '../acciones/mirar.js';
-import { sacarNumero, tirarDadoCombate, tirarDadoMovimiento } from './rng.js';
+import { sacarNumero, tirarDadoMovimiento } from './rng.js';
 import { tratarDanoRecibido } from './muerte.js';
 import { anotarOroHallado, anotarObjetoHallado } from './hallazgos.js';
 import { devolverEquipo, requisarEquipo } from './equipo.js';
@@ -16,6 +16,7 @@ import { botinCogido, heroeParaOfrecer, ofrecerBotin } from './botin.js';
 import { casillaLibreEnEscalera } from './escalera.js';
 import { casillasLibresCercanas } from './casillas_libres.js';
 import { ajustarRecienLlegado, aplicarAjuste } from './ajustes_monstruos.js';
+import { tirarDeSuceso } from './dados_suceso.js';
 
 function salaDeMision(geometria, casilla) {
   const p = parseCasilla(casilla);
@@ -298,6 +299,8 @@ function objetivosDano(ctx, efecto, disparador) {
   return actor ? [actor] : [];
 }
 
+const sucesoEnCurso = (ctx) => (ctx.estado.mision?.momentos ?? []).find((m) => m?.id === ctx._momentoEnCurso) ?? null;
+
 /** ¿El suceso en curso es una Bóveda de hielo o un Río helado, los dos que nombra la carta de la Poción de Calidez? */
 function esDeHielo(ctx) {
   const momento = (ctx.estado.mision?.momentos ?? []).find((m) => m?.id === ctx._momentoEnCurso);
@@ -308,7 +311,7 @@ function aplicarDano(ctx, efecto, disparador, dadosTodos) {
   const hechos = [];
   for (const figura of objetivosDano(ctx, efecto, disparador)) {
     const dados = efecto.puntos == null
-      ? Array.from({ length: efecto.dados ?? 0 }, () => tirarDadoCombate(ctx.estado.rng).resultado)
+      ? tirarDeSuceso(ctx, figura, 'combate', efecto.dados ?? 0, sucesoEnCurso(ctx))
       : [];
     dadosTodos.push(...dados);
     const dano = efecto.puntos == null ? dados.filter((d) => d === 'calavera').length : Math.max(0, efecto.puntos);
@@ -410,7 +413,7 @@ function moverALibreCercana(ctx, figura, cerca) {
 function volverATirar(ctx, ocupante, azar, origen, dados) {
   if (ocupante.vivo === false || !ocupante.pos) return;
   for (let intento = 0; intento < 20; intento++) {
-    const tirada = Array.from({ length: azar.dados_rojos ?? 1 }, () => tirarDadoMovimiento(ctx.estado.rng).resultado);
+    const tirada = tirarDeSuceso(ctx, ocupante, 'movimiento', azar.dados_rojos ?? 1, sucesoEnCurso(ctx));
     dados.push(...tirada);
     const total = tirada.reduce((s, n) => s + n, 0);
     const tramo = (azar.tabla ?? []).find((t) => total >= t.de && total <= t.a);
@@ -621,7 +624,7 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
     return aplicarTesoro(ctx, efecto, disparador);
   }
   if (efecto.tipo === 'azar') {
-    const tirada = Array.from({ length: efecto.dados_rojos ?? 1 }, () => tirarDadoMovimiento(ctx.estado.rng).resultado);
+    const tirada = tirarDeSuceso(ctx, ctx.estado.figuras?.find((f) => f.id === disparador), 'movimiento', efecto.dados_rojos ?? 1, sucesoEnCurso(ctx));
     dados.push(...tirada);
     const total = tirada.reduce((s, n) => s + n, 0);
     const tramo = (efecto.tabla ?? []).find((t) => total >= t.de && total <= t.a);
@@ -719,14 +722,17 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
   if (efecto.tipo === 'avance') {
     if (!Array.isArray(ctx.estado.mision.avances)) ctx.estado.mision.avances = [];
     const id = `avance_${ctx.estado.mision.avances.length + 1}`;
-    ctx.estado.mision.avances.push({ id, camino: structuredClone(efecto.camino ?? []), indice: 0, dados_rojos: efecto.dados_rojos ?? 2, dados: efecto.dados ?? 5, golpeados: [] });
+    ctx.estado.mision.avances.push({ id, camino: structuredClone(efecto.camino ?? []), indice: 0, dados_rojos: efecto.dados_rojos ?? 2, dados: efecto.dados ?? 5, golpeados: [], titulo: sucesoEnCurso(ctx)?.titulo ?? null });
     return [{ tipo: 'avance', id }];
   }
   return [];
 }
 
-function liberarSellos(ctx) {
+/** Quita el sello de las puertas cuyo guardián ya ha caído. */
+export function liberarSellos(ctx) {
   const muertos = new Set((ctx.eventos ?? []).filter((e) => e.tipo === 'figura_muerta').map((e) => ctx.estado.figuras.find((f) => f.id === e.figura)?.pos_inicial));
+  // 27/12/2026: también el guardián que ya consta como vencido sin ese suceso (corregido a mano): que nadie quede sin salida.
+  for (const f of ctx.estado.figuras ?? []) if (f?.bando === 'monstruo' && f.vivo === false && f.pos_inicial) muertos.add(f.pos_inicial);
   for (const p of ctx.estado.tablero?.puertas ?? []) {
     if (p.sello?.hasta?.startsWith('derrotar:') && muertos.has(p.sello.hasta.slice(9))) {
       delete p.sello;
@@ -747,7 +753,7 @@ function avanzarPeligros(ctx) {
     const golpeados = [];
     for (const h of ctx.estado.figuras ?? []) {
       if (h?.bando !== 'heroe' || h.vivo === false || !alcanzadas.has(h.pos) || avance.golpeados.includes(h.id)) continue;
-      const dados = Array.from({ length: avance.dados }, () => tirarDadoCombate(ctx.estado.rng).resultado);
+      const dados = tirarDeSuceso(ctx, h, 'combate', avance.dados, { titulo: avance.titulo ?? 'La gran bola de piedra', texto: `La gran bola os alcanza: {heroe:${h.id}} está en su camino.` });
       const dano = dados.filter((d) => d === 'calavera').length; const antes = h.pc ?? 0;
       const suyo = repartirVinculo(ctx, h, dano);
       h.pc = Math.max(0, antes - suyo); avance.golpeados.push(h.id); golpeados.push({ heroe: h.id, dados, dano });
@@ -864,7 +870,8 @@ function evaluarLista(ctx, lista) {
         ctx.estado.mision.momentos_heroes = { ...mapa, [momento.id]: [...(mapa[momento.id] ?? []), disparador] };
       } else if (!ctx.estado.mision.momentos_hechos.includes(momento.id)) ctx.estado.mision.momentos_hechos.push(momento.id);
       const texto = [momento.texto ?? '', ...textosAzar].filter(Boolean).join('\n\n');
-      emitirReal({ tipo: 'momento', id: momento.id, titulo: momento.titulo ?? null, texto, mesa: momento.mesa ?? null, ...(momento.solo_mesa === true ? { solo_mesa: true } : {}), imagen: momento.imagen ?? null,
+      emitirReal({ tipo: 'momento', id: momento.id, titulo: momento.titulo ?? null, texto, mesa: momento.mesa ?? null, ...(momento.solo_mesa === true ? { solo_mesa: true } : {}),
+        ...(momento.mesa && momento.mesa_hace ? { mesa_hace: momento.mesa_hace } : {}), imagen: momento.imagen ?? null,
         ...(momento.imagen_final ? { imagen_final: momento.imagen_final } : {}), efectos, dados });
       for (const e of eventosEfecto) emitirReal(e);
       ocurrio = true;

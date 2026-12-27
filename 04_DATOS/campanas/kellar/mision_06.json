@@ -2274,6 +2274,7 @@
     "titulo": "Botín y mapa en la ciudadela",
     "texto": "Dentro del cofre yace la tercera pieza tallada de la losa de Grin junto a un pergamino arcaico y una daga encantada.",
     "mesa": "Llevad la tercera pieza hasta la salida.",
+    "mesa_hace": "app",
     "imagen": "escena.kellar.mapa",
     "efectos": [
      {

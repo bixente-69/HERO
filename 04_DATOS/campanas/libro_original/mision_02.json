@@ -2040,6 +2040,7 @@
     "titulo": "¡Sir Ragnar hallado!",
     "texto": "Tras la puerta de la celda encontráis al caballero del rey, magullado pero firme. Desatáis sus cadenas y le ayudáis a ponerse en pie para emprender la huida.",
     "mesa": "Sir Ragnar tiene 2 puntos de cuerpo, se defiende con 2 dados y no ataca. Lo mueve quien abrió su celda: la app le da su turno y tira 1 dado rojo para moverlo.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.original.ragnar",
     "efectos": [
      {
@@ -2065,6 +2066,7 @@
     "titulo": "¡Alarma general!",
     "texto": "Un cuerno de guerra retumba por toda la prisión y despierta a la guarnición entera. De golpe, todas las puertas de las mazmorras se abren de par en par.",
     "mesa": "Todas las puertas de la prisión quedan abiertas y sus estancias activas.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.original.alarma",
     "efectos": [
      {

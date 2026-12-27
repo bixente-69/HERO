@@ -127,6 +127,7 @@
       "titulo": "El guardián de Fellmarg",
       "texto": "Entre el polvo sepulcral se incorpora una momia de porte marcial. En vida fue un paladín formidable, y ni siquiera la muerte ha apagado su furia protectora.",
       "mesa": "Esta momia guardiana ataca con 4 dados de combate en lugar de 3.",
+      "mesa_hace": "app",
       "imagen": "escena.original.momia",
       "efectos": []
     },

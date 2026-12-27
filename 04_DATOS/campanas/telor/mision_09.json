@@ -2349,6 +2349,7 @@
     "titulo": "Guardianes de la antecámara",
     "texto": "Esqueletos de antiguos grandes magos vigilan los pasajes hacia el recinto de pruebas.",
     "mesa": "Cada esqueleto de gran mago cuenta con 2 Puntos de Cuerpo.",
+    "mesa_hace": "app",
     "imagen": "escena.general.batalla",
     "efectos": []
    }

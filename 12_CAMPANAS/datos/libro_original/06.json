@@ -61,6 +61,7 @@
       "titulo": "¡Sin armas ni hechizos!",
       "texto": "Despertáis encerrados en las mazmorras de Grak tras forzar el cerrojo con un hueso de rata. Todo vuestro equipo ha sido confiscado.",
       "mesa": "Hasta recuperar vuestro equipo en la sala del armario (A), atacáis con 1 dado, defendéis con 2 y no podéis usar objetos, pociones ni hechizos.",
+      "mesa_hace": "app",
       "imagen": "escena.original.m06",
       "efectos": [
         {
@@ -83,6 +84,7 @@
       "titulo": "Celda desierta",
       "texto": "Entre la paja húmeda y los grilletes rotos de vuestra celda no hay nada que pueda serviros para escapar.",
       "mesa": "Ya no se puede volver a buscar tesoros en la celda.",
+      "mesa_hace": "app",
       "imagen": "escena.general.mazmorra",
       "efectos": [
         {
@@ -114,6 +116,7 @@
       "titulo": "¡Equipo recuperado!",
       "texto": "Abrís el recio armario de madera y encontráis vuestras armas, escudos, pociones y libros de magia amontonados en su interior.",
       "mesa": "Los héroes que están en esta sala recuperan su equipo. Los demás lo recuperarán en cuanto entren en ella.",
+      "mesa_hace": "app",
       "imagen": "escena.original.armario",
       "efectos": [
         {
@@ -191,6 +194,7 @@
       "titulo": "¡Cae el hechicero Grak!",
       "texto": "Grak se derrumba sobre las losas y su bastón rueda por el suelo. Sobre su armadura aún brilla la Capa de Archimago, un trofeo preciado para Syrus.",
       "mesa": "La Capa de Archimago solo la puede llevar el Mago: si no fue él quien derrotó a Grak, se le entrega sola.",
+      "mesa_hace": "app",
       "imagen": "escena.general.batalla",
       "efectos": [
         {

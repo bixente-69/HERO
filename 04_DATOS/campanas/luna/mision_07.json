@@ -2266,6 +2266,7 @@
     "titulo": "Bajo la luna violeta",
     "texto": "El resplandor de la luna violeta llena de furia a todos los monstruos, que ganan un dado de ataque más cada uno.",
     "mesa": "La app ya suma el dado.",
+    "mesa_hace": "app",
     "solo_mesa": true,
     "imagen": "escena.luna.luna",
     "efectos": [
@@ -2593,6 +2594,7 @@
     "titulo": "Al otro lado del espejo",
     "texto": "La superficie del espejo se vuelve líquida y el héroe que porta un Amuleto Lunar lo atraviesa hacia un reflejo oscuro del templo.",
     "mesa": "Desde ahora, los espectros también pueden cruzar los espejos.",
+    "mesa_hace": "app_y_figuras",
     "imagen": "escena.luna.portal",
     "efectos": [
      {

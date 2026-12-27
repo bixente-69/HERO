@@ -95,7 +95,8 @@ export function construirGuion(eventos, lector, opciones = {}) {
         const caido = String(ev.id ?? '').startsWith('cura_sin_usar_') ? (lector.figura(ev.id.slice('cura_sin_usar_'.length))?.nombre || 'El héroe') : null;
         poner(i, -1, {
           tipo: 'momento', momento_id: ev.id ?? '', titulo: conNombres(ev.titulo),
-          texto: conNombres(ev.texto ?? ''), mesa: caido ? (ev.mesa ?? '').replace('{heroe}', () => caido) : (ev.mesa == null ? null : conNombres(ev.mesa)), ...(ev.solo_mesa === true ? { solo_mesa: true } : {}), imagen: ev.imagen ?? null,
+          texto: conNombres(ev.texto ?? ''), mesa: caido ? (ev.mesa ?? '').replace('{heroe}', () => caido) : (ev.mesa == null ? null : conNombres(ev.mesa)), ...(ev.solo_mesa === true ? { solo_mesa: true } : {}),
+          ...(ev.mesa_hace ? { mesa_hace: ev.mesa_hace } : {}), imagen: ev.imagen ?? null,
           ...(ev.imagen_final ? { imagen_final: ev.imagen_final } : {}),
           ...eleccionDeMomento(ev, lector),
           efectos: Array.isArray(ev.efectos) ? structuredClone(ev.efectos) : [],
@@ -121,18 +122,6 @@ export function construirGuion(eventos, lector, opciones = {}) {
         if (!titulo) break;
         grupo += 1;
         poner(i, -1, { tipo: 'momento', momento_id: ev.nota, titulo, texto: ev.texto, mesa: null, imagen: null, efectos: [], dados: [] });
-        break;
-      }
-      // M10 (19/12/2026): al cargar el oro (o recibirlo) con los dados en la mesa, un aviso: la regla la aplican los jugadores.
-      case 'botin_cogido':
-      case 'botin_pasado': {
-        if (!ev.aviso) break;
-        grupo += 1;
-        poner(i, -1, {
-          tipo: 'momento', momento_id: 'botin_aviso',
-          titulo: `${lector.figura(ev.a ?? ev.actor)?.nombre ?? 'El héroe'} carga con ${ev.nombre ?? 'el botín'}`,
-          texto: 'Desde ahora va con las manos llenas.', mesa: ev.aviso, imagen: ev.imagen ?? null, efectos: [], dados: [],
-        });
         break;
       }
       // C1: forzar una puerta atrancada y la gran bola que rueda se cuentan como un momento de la historia.
@@ -495,6 +484,7 @@ export function construirGuion(eventos, lector, opciones = {}) {
             defensor: combatiente(ev.objetivo, antes, despues),
             arma: ev.arma ?? null,
             modalidad: ev.modalidad,
+            dados_ataque: dadosAtaque.map((d) => ({ ...d })), // 27/12/2026: para ver también con qué se atacó
             dados_n: dadosDefensa.length,
             dados: dadosDefensa,
             golpes: resuelto.golpes,
@@ -535,6 +525,7 @@ export function construirGuion(eventos, lector, opciones = {}) {
             defensor: combatiente(e.objetivo, antesOtro, danoOtro ? danoOtro.pc_despues : antesOtro),
             arma: ev.arma ?? null,
             modalidad: ev.modalidad,
+            dados_ataque: dadosAtaque.map((d) => ({ ...d })),
             dados_n: dadosOtra.length,
             dados: dadosOtra,
             golpes: e.golpes,

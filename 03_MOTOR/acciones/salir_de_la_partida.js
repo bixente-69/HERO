@@ -1,5 +1,5 @@
 import { figuraPorId } from '../nucleo/estado.js';
-import { enDestinoDeSalida } from '../nucleo/escalera.js';
+import { enCasillaDeSalida, enDestinoDeSalida, selloDeSalida } from '../nucleo/escalera.js';
 import { puedeSalirDirecto } from '../nucleo/salida_directa.js';
 import { terminarTurnoHeroe } from '../nucleo/turno.js';
 
@@ -18,7 +18,12 @@ export function aplicar(ctx, accion) {
   if (figura.bando !== 'heroe') ctx.rechazar('no_permitido_a_figura');
   if (figura.vivo === false) ctx.rechazar('figura_muerta');
   // 23/12/2026 (R11): desde la escalera o la salida, siempre; desde lejos, con el objetivo cumplido y un camino sin peligro.
-  if (!enDestinoDeSalida(ctx.estado, figura) && !puedeSalirDirecto(ctx.estado, figura)) ctx.rechazar('fuera_de_alcance');
+  if (!enDestinoDeSalida(ctx.estado, figura) && !puedeSalirDirecto(ctx.estado, figura)) {
+    // 27/12/2026: ante la puerta sellada se dice por qué (hay que vencer antes a su guardián).
+    const sello = enCasillaDeSalida(ctx.estado, figura) ? selloDeSalida(ctx.estado) : null;
+    if (sello) ctx.rechazar('puerta_sellada', sello.motivo);
+    ctx.rechazar('fuera_de_alcance');
+  }
 
   const cobra = ctx.estado.mision?.objetivo?.cumplido === true;
   figura.fuera = 'salio';

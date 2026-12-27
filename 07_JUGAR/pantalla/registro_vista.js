@@ -66,6 +66,22 @@ export function esMiradaAutomatica(registro, i) {
   return ACCIONES_MIRADA_AUTOMATICA.includes(tipoAnterior);
 }
 
+function tieneTexto(valor) {
+  return typeof valor === 'string' && valor.trim() !== '';
+}
+
+function esBusquedaSalaVacia(ev) {
+  return ev?.tipo === 'busqueda_realizada'
+    && Array.isArray(ev?.hallazgos) && ev.hallazgos.length === 0
+    && Boolean(ev?.zona)
+    && (ev.que === 'trampas' || ev.que === 'puertas_secretas' || ev.que === 'puertas secretas');
+}
+
+function esMomentoConTitulo(ev) {
+  const tipo = ev?.tipo ?? ev?.evento;
+  return tipo === 'momento' && tieneTexto(ev?.titulo);
+}
+
 /**
  * Comprueba si un evento es visible para el jugador.
  * Omite eventos ocultos (según la lista ocultos de frases.json) y eventos desconocidos.
@@ -76,6 +92,9 @@ export function esEventoVisible(ev) {
   if (!ev) return false;
   const tipo = ev.tipo ?? ev.evento ?? (typeof ev === 'string' ? ev : null);
   if (!tipo || typeof tipo !== 'string') return false;
+
+  // 27/12/2026: un momento sin título ni texto no es visible ni deja línea o bloque.
+  if (tipo === 'momento' && !tieneTexto(ev.titulo) && !tieneTexto(ev.texto)) return false;
 
   const frases = frasesActuales();
   const ocultos = Array.isArray(frases?.ocultos) ? frases.ocultos : [];
@@ -94,7 +113,13 @@ function procesarRegistroParaVista(registro) {
     const entrada = registro[i];
     if (!entrada) continue;
 
-    const eventosDibujables = (entrada.eventos ?? []).filter((ev) => esEventoVisible(ev));
+    const visibles = (entrada.eventos ?? []).filter((ev) => esEventoVisible(ev));
+    // 27/12/2026: si en la misma entrada sigue un momento con título, la búsqueda en sala marca copia con descubre_algo.
+    const eventosDibujables = visibles.map((ev, j) => (
+      esBusquedaSalaVacia(ev) && visibles.slice(j + 1).some(esMomentoConTitulo)
+        ? { ...ev, descubre_algo: true }
+        : ev
+    ));
 
     if (esMiradaAutomatica(registro, i)) {
       if (resultado.length > 0) {
