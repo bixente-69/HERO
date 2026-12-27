@@ -2438,7 +2438,7 @@ to {
 .momento-velo { position:relative; min-height:100dvh; display:flex; align-items:flex-end; background:linear-gradient(to bottom,transparent 20%,rgba(8,5,3,.12) 48%,rgba(8,5,3,.92) 78%,#080503 100%); }
 .momento-contenido { width:min(820px,100%); margin:0 auto; padding:clamp(110px,28vh,260px) clamp(20px,6vw,64px) max(24px,env(safe-area-inset-bottom)); text-align:center; box-sizing:border-box; }
 .momento-ceja { margin:0 0 8px; color:#e7bd65; text-transform:uppercase; letter-spacing:.2em; font:700 12px/1.2 system-ui,sans-serif; }
-.momento-titulo { margin:0; color:#ffe09a; font:700 clamp(32px,8vw,64px)/1.02 Georgia,serif; text-shadow:0 3px 14px #000; }
+.momento-historia .momento-titulo { margin:0; color:#ffe09a; font:700 clamp(32px,8vw,64px)/1.02 Georgia,serif; text-shadow:0 3px 14px #000; }
 .momento-texto { margin:16px auto 0; max-width:42rem; font:clamp(17px,3.8vw,22px)/1.55 Georgia,serif; text-wrap:balance; }
 .momento-historia[data-momento^="cura_sin_usar_"] .momento-texto { white-space:pre-line; }
 /* En el móvil de pie la imagen se encoge para que se vean la calavera, el papel y la mano; abajo se funde con el fondo. */
@@ -2446,6 +2446,11 @@ to {
   .momento-historia[data-momento^="cura_sin_usar_"] .momento-imagen {
     background-size:auto 64%; background-position:58% top; background-repeat:no-repeat;
     -webkit-mask-image:linear-gradient(#000 42%,transparent 63%); mask-image:linear-gradient(#000 42%,transparent 63%);
+  }
+  /* R21: aquí, la calavera y el cartel. */
+  .momento-historia[data-momento^="heroe_caido_"] .momento-imagen {
+    background-size:auto 54%; background-position:74% top; background-repeat:no-repeat;
+    -webkit-mask-image:linear-gradient(#000 38%,transparent 53%); mask-image:linear-gradient(#000 38%,transparent 53%);
   }
 }
 .momento-mesa {
@@ -2471,10 +2476,109 @@ to {
 .momento-continuar:focus-visible { outline:3px solid #fff; outline-offset:3px; }
 @media (orientation:landscape) and (max-height:520px) {
   .momento-contenido { padding-top:clamp(16px,14vh,64px); padding-bottom:16px; }
-  .momento-titulo { font-size:28px; }
+  .momento-historia .momento-titulo { font-size:28px; }
   .momento-texto { margin-top:8px; font-size:15px; line-height:1.35; }
   .momento-pregunta { margin-top:8px; font-size:16px; }
   .momento-opciones { margin-top:8px; }
+}
+
+/* R23 tiro difícil */
+.tiro-dificil {
+  position:absolute; inset:0; z-index:40; display:grid; place-items:center; overflow:hidden;
+  background:#0b0806; color:#f3e7cf; cursor:pointer;
+}
+.tiro-lienzo {
+  position:relative; width:min(100%,1080px,150dvh); aspect-ratio:3/2; overflow:hidden;
+  background-color:#17120e; background-position:center; background-size:cover;
+}
+.tiro-mira {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+.tiro-lienzo[data-caso="enemigo_delante"] .tiro-punteria {
+  transform:translate(903px,210px);
+  animation:tiro-busca-enemigo 2.2s ease-in-out forwards;
+  animation-delay:calc(0s + var(--tiro-llevado, 0ms));
+}
+.tiro-lienzo[data-caso="medio_cuerpo"] .tiro-punteria {
+  transform:translate(799px,241px);
+  animation:tiro-busca-medio 2.2s ease-in-out forwards;
+  animation-delay:calc(0s + var(--tiro-llevado, 0ms));
+}
+.tiro-mira-pulso {
+  animation:tiro-pulso .45s 2.2s ease-out;
+  animation-delay:calc(2.2s + var(--tiro-llevado, 0ms));
+}
+.tiro-texto {
+  position:absolute; left:50%; bottom:2.5%; width:min(92%,900px); transform:translateX(-50%);
+  box-sizing:border-box; padding:12px 18px; border:1px solid #9a6d32; border-radius:10px;
+  background:rgba(12,8,5,.9); color:#f3e7cf; text-align:center;
+}
+[data-zona="escena"] .tiro-titulo { margin:0 0 5px; color:#f3e7cf !important; font:700 max(20px,2.1cqw)/1.15 Georgia,serif; }
+.tiro-explicacion { margin:0; color:#f3e7cf; font-size:max(16px,1.45cqw); line-height:1.25; }
+.tiro-penalizacion { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:7px; color:#ffd27c; font-size:max(16px,1.5cqw); }
+.tiro-dado { position:relative; display:inline-grid; width:48px; height:48px; }
+.tiro-dado .escena-dado { width:48px; height:48px; }
+.tiro-dado::after {
+  content:""; position:absolute; inset:-5px 20px; border-radius:3px; background:#d82727;
+  transform:rotate(45deg) scaleY(0); animation:tiro-tacha .25s 2.4s ease-out forwards;
+  animation-delay:calc(2.4s + var(--tiro-llevado, 0ms));
+  box-shadow:0 0 2px #fff;
+}
+.tiro-dado::before {
+  content:""; position:absolute; z-index:1; inset:-5px 20px; border-radius:3px; background:#d82727;
+  transform:rotate(-45deg) scaleY(0); animation:tiro-tacha-inversa .25s 2.4s ease-out forwards;
+  animation-delay:calc(2.4s + var(--tiro-llevado, 0ms));
+}
+.tiro-pista { display:block; margin-top:6px; color:#d8cab3; font-size:14px; }
+@keyframes tiro-busca-enemigo {
+  0%{transform:translate(500px,240px)}
+  22%{transform:translate(1109px,275px)}
+  44%{transform:translate(701px,255px)}
+  64%{transform:translate(1010px,250px)}
+  82%{transform:translate(850px,225px)}
+  100%{transform:translate(903px,210px)}
+}
+@keyframes tiro-busca-medio {
+  0%{transform:translate(480px,320px)}
+  22%{transform:translate(1010px,300px)}
+  44%{transform:translate(620px,310px)}
+  64%{transform:translate(900px,280px)}
+  82%{transform:translate(740px,290px)}
+  100%{transform:translate(799px,241px)}
+}
+@keyframes tiro-pulso {
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.25);filter:drop-shadow(0 0 12px #fff) drop-shadow(0 0 20px #d82727)}
+}
+@keyframes tiro-tacha { to{transform:rotate(45deg) scaleY(1)} }
+@keyframes tiro-tacha-inversa { to{transform:rotate(-45deg) scaleY(1)} }
+.tiro-dificil[data-movimiento="reducido"] .tiro-punteria,
+.tiro-dificil[data-movimiento="reducido"] .tiro-mira-pulso { animation:none; }
+.tiro-dificil[data-movimiento="reducido"] .tiro-dado::before { animation:none; transform:rotate(-45deg) scaleY(1); }
+.tiro-dificil[data-movimiento="reducido"] .tiro-dado::after { animation:none; transform:rotate(45deg) scaleY(1); }
+@media (orientation:portrait) {
+  .tiro-dificil { align-content:center; overflow-y:auto; }
+  .tiro-lienzo { width:100%; max-height:none; flex:none; }
+  .tiro-texto { position:static; width:100%; transform:none; border-width:1px 0 0; border-radius:0; padding:12px 14px; }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  .tiro-lienzo { width:min(100%,150dvh); max-height:100%; }
+  .tiro-texto {
+    bottom:0; width:min(96%,820px); padding:6px 14px; border-radius:8px 8px 0 0;
+    display:grid; grid-template-columns:1fr auto; column-gap:14px; row-gap:2px; align-items:center;
+    text-align:left;
+  }
+  [data-zona="escena"] .tiro-titulo { grid-column:1; margin:0; font-size:20px; line-height:1.15; }
+  .tiro-explicacion { grid-column:1; font-size:16px; line-height:1.2; }
+  .tiro-penalizacion { grid-column:2; grid-row:1 / span 3; margin-top:0; gap:8px; font-size:16px; }
+  .tiro-pista { grid-column:1; margin:0; font-size:14px; line-height:1.15; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .tiro-dificil *,
+  .tiro-dificil .tiro-dado::before,
+  .tiro-dificil .tiro-dado::after { animation:none !important; transition:none !important; }
+  .tiro-dado::before { transform:rotate(-45deg) scaleY(1); }
+  .tiro-dado::after { transform:rotate(45deg) scaleY(1); }
 }
 @media (max-width:375px) { .momento-contenido{padding-left:16px;padding-right:16px}.momento-mesa{display:block}.momento-mesa-titulo{display:block;margin-bottom:5px} }
 

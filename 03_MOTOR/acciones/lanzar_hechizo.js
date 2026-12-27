@@ -13,6 +13,7 @@ import { estaInactiva } from '../nucleo/estados.js';
 import { casillasPasoBrumoso, pasoBrumosoDe } from '../nucleo/objetos_nuevos.js';
 import {
   PM_POR_HECHIZO,
+  comoTerror,
   excluidoPorHechizo,
   hechizoDeFigura,
   lineaDeVisionHechizo,
@@ -96,7 +97,7 @@ export function aplicar(ctx, accion) {
   }
 
   const config = resuelta?.objetivos ?? entrada.objetivos ?? {};
-  const tipoObj = config.tipo ?? entrada.objetivo ?? 'heroe_o_monstruo';
+  const tipoObj = comoTerror(lanzador, accion.hechizo) ? 'heroe' : (config.tipo ?? entrada.objetivo ?? 'heroe_o_monstruo');
   const alcance = config.alcance ?? entrada.alcance ?? 'linea_de_vision';
   const esProyectil = (resuelta?.efectos ?? []).some((e) => e.tipo === 'proyectil');
   const requiereObjetivos = !(esGenio && modoEfectivo === 'puerta')

@@ -10,6 +10,7 @@ import { anotarOroHallado } from './hallazgos.js';
 import { hechizoDeFigura } from './hechizos.js';
 import { estadoCon } from './objetos_nuevos.js';
 import { quitarEstado } from './estados.js';
+import { avisoDeRecoger, contarHeroeCaido } from './caidos.js';
 
 /**
  * Calcula los candidatos de rescate para una figura de héroe a 0 PC:
@@ -133,13 +134,14 @@ export function curaSinUsar(ctx, figura) {
 
 function contarCuraSinUsar(ctx, figura, cura, causa) {
   // El motor no sabe cómo se llama el personaje: {heroe} lo rellena el guion (07_JUGAR/controlador/guion.js).
+  const aviso = avisoDeRecoger(ctx, figura); // una sola escena: también dice cómo recoger sus cosas
   const culpable = causa === 'trampa' ? 'y hallaste en la trampa un final taciturno.' : 'y un monstruo te dio un final taciturno.';
   ctx.emitir({
     tipo: 'momento',
     id: `cura_sin_usar_${figura.id}`,
     titulo: 'La cura en la mano',
     texto: `Buscando tesoros gastaste tu turno\n${culpable}\nMás te valía haberte recuperado:\nllevabas la cura y no la has usado.`,
-    mesa: `{heroe} muere. ${cura.nombre} no se puede lanzar: ya gastó su acción buscando tesoro.`,
+    mesa: `{heroe} muere. ${cura.nombre} no se puede lanzar: ya gastó su acción buscando tesoro.${aviso ? ` ${aviso}` : ''}`,
     imagen: IMAGEN_CURA_SIN_USAR,
     efectos: [],
     dados: [],
@@ -157,7 +159,7 @@ function contarCuraSinUsar(ctx, figura, cura, causa) {
  * - evento figura_muerta { figura, bando, causa, posesiones }
  * - Si es su turno de héroe -> terminarTurnoHeroe(ctx, figura, 'muerte')
  */
-export function morir(ctx, figura, causa) {
+export function morir(ctx, figura, causa, { escena = true } = {}) {
   figura.vivo = false;
   // Campo misión 4: la pieza que llevaba (arcón) se queda en su casilla para que otro la coja.
   soltarAlMorir(ctx, figura);
@@ -188,6 +190,7 @@ export function morir(ctx, figura, causa) {
     causa: causa ?? 'desconocido',
     posesiones: [...posesiones],
   });
+  if (escena && figura.bando === 'heroe') contarHeroeCaido(ctx, figura);
 
   const turno = ctx.estado?.turno;
   if (turno?.fase === 'heroes' && turno?.actor === figura.id) {
@@ -276,7 +279,7 @@ export function tratarDanoRecibido(ctx, figura, info = {}) {
     const candidatos = candidatosRescate(ctx, figura);
     if (candidatos.length === 0) {
       const cura = curaSinUsar(ctx, figura);
-      morir(ctx, figura, causa);
+      morir(ctx, figura, causa, { escena: !cura });
       if (cura) contarCuraSinUsar(ctx, figura, cura, causa);
       return;
     }

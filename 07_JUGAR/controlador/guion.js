@@ -48,7 +48,7 @@ function eleccionDeMomento(ev, lector) {
  * @param {{figura:(id:string)=>object|null, nombreHechizo?:(id:string)=>string}} lector lectura del estado FINAL
  * @returns {Array<object>} pasos, en el orden en que deben enseñarse
  */
-export function construirGuion(eventos, lector) {
+export function construirGuion(eventos, lector, opciones = {}) {
   if (!Array.isArray(eventos) || !lector || typeof lector.figura !== 'function') return [];
   const EV = eventos.filter((e) => e && typeof e === 'object' && typeof e.tipo === 'string');
   const n = EV.length;
@@ -81,6 +81,8 @@ export function construirGuion(eventos, lector) {
       defensa_dados: f?.defensa_dados ?? null,
     };
   };
+  // El motor no sabe cómo se llama cada personaje: escribe {heroe:id} y aquí se pone su nombre (R21, 26/12/2026).
+  const conNombres = (texto) => String(texto).replace(/\{heroe:([^}]+)\}/g, (_, id) => lector.figura(id)?.nombre || 'El héroe');
   const poner = (pos, orden, paso) => salida.push({ pos, orden, paso: { ...paso, grupo } });
 
   for (let i = 0; i < n; i++) {
@@ -92,8 +94,8 @@ export function construirGuion(eventos, lector) {
         // «La cura en la mano» (25/12/2026): el aviso vale para cualquier héroe; aquí se pone el nombre del que ha muerto.
         const caido = String(ev.id ?? '').startsWith('cura_sin_usar_') ? (lector.figura(ev.id.slice('cura_sin_usar_'.length))?.nombre || 'El héroe') : null;
         poner(i, -1, {
-          tipo: 'momento', momento_id: ev.id ?? '', titulo: ev.titulo,
-          texto: ev.texto ?? '', mesa: caido ? (ev.mesa ?? '').replace('{heroe}', () => caido) : (ev.mesa ?? null), imagen: ev.imagen ?? null,
+          tipo: 'momento', momento_id: ev.id ?? '', titulo: conNombres(ev.titulo),
+          texto: conNombres(ev.texto ?? ''), mesa: caido ? (ev.mesa ?? '').replace('{heroe}', () => caido) : (ev.mesa == null ? null : conNombres(ev.mesa)), ...(ev.solo_mesa === true ? { solo_mesa: true } : {}), imagen: ev.imagen ?? null,
           ...(ev.imagen_final ? { imagen_final: ev.imagen_final } : {}),
           ...eleccionDeMomento(ev, lector),
           efectos: Array.isArray(ev.efectos) ? structuredClone(ev.efectos) : [],
@@ -245,7 +247,8 @@ export function construirGuion(eventos, lector) {
       case 'movimiento_realizado': {
         const f = lector.figura(ev.actor);
         // Los héroes se mueven tocando (sin paso), salvo el dominado: lo mueve Zargon y se enseña como un monstruo.
-        if (!f || (f.bando !== 'monstruo' && activado !== ev.actor)) break;
+        // `conHeroes`: sin tablero en la mesa, también se ve andar al héroe.
+        if (!f || (f.bando !== 'monstruo' && activado !== ev.actor && !opciones.conHeroes)) break;
         const pcA = pcEn(ev.actor, i);
         poner(i, 0, {
           tipo: 'movimiento',
@@ -446,6 +449,7 @@ export function construirGuion(eventos, lector) {
 
         const penalizaciones = [];
         for (let k = i - 1; k >= 0 && EV[k].tipo === 'penalizacion_aplicada'; k--) penalizaciones.unshift(EV[k]);
+        const tiroDificil = penalizaciones.find((p) => p.motivo === 'tiro_dificil' && p.figura === ev.actor);
 
         let tirAtaque = null;
         let tirDefensa = null;
@@ -477,6 +481,8 @@ export function construirGuion(eventos, lector) {
           golpes: resuelto.golpes,
           origen_dados: tirAtaque?.origen ?? 'app',
           penalizaciones: penalizaciones.map((p) => ({ ...p })),
+          // R23 (26/12/2026): solo aparece en el paso cuando el ataque sufre la penalización de tiro difícil.
+          ...(tiroDificil ? { tiro_dificil: { causas: Array.isArray(tiroDificil.causas) ? [...tiroDificil.causas] : [] } } : {}),
         }]);
 
         if (resuelto.golpes > 0) {
@@ -717,5 +723,6 @@ export function construirGuion(eventos, lector) {
   }
 
   salida.sort((a, b) => (a.pos - b.pos) || (a.orden - b.orden));
-  return salida.map((s) => s.paso);
+  // `suceso`: a qué altura de los sucesos está cada paso (lo usa el mapa que avanza jugada a jugada, mapa_vivo.js).
+  return salida.map((s) => (opciones.conSuceso ? { ...s.paso, suceso: s.pos } : s.paso));
 }

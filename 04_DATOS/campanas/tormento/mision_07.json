@@ -2072,42 +2072,149 @@
      "tipo": "inicio"
     },
     "repite": false,
-    "titulo": "Un templo que se defendió solo",
-    "texto": "Los muertos llevan uniformes de las tropas de Zargon, vencidas por los espíritus del lugar.",
-    "mesa": "Los guerreros del Terror no muertos tiran un dado menos de Defensa.",
+    "titulo": "Uniformes podridos",
+    "texto": "Los guerreros del Terror que patrullan aquí son muertos vivientes con uniformes podridos: luchan con un dado de defensa menos.",
+    "mesa": "La app ya lo resta.",
+    "solo_mesa": true,
     "imagen": "escena.tormento.m07",
-    "efectos": []
+    "efectos": [
+     {
+      "tipo": "ajustar_figuras",
+      "ref": "guerrero_terror",
+      "defensa": -1
+     }
+    ]
    },
    {
-    "id": "m07_sorpresa",
+    "id": "m07_momia1",
     "cuando": {
-     "tipo": "llegar",
+     "tipo": "andar_en",
      "casillas": [
-      "H8",
-      "D12"
-     ]
+      "H8"
+     ],
+     "mas_de": 3,
+     "sin_buscar_trampas": true,
+     "salvo_tras": "m07_momia1_vista"
     },
     "repite": false,
-    "titulo": "Vendajes en movimiento",
-    "texto": "Una momia surge antes de que podáis medir la sala.",
-    "mesa": "Si alguien recorrió más de 3 casillas en esta sala sin buscar trampas, la momia actúa inmediatamente.",
+    "titulo": "Emboscada en la sala",
+    "texto": "El héroe avanza sin mirar dónde pisa y una momia brota de su escondite para echársele encima.",
+    "mesa": "Colocad una momia donde indica la pantalla.",
+    "solo_mesa": true,
     "imagen": "escena.general.batalla",
-    "efectos": []
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "momia",
+      "cantidad": 1,
+      "en": "G5",
+      "tope": 8,
+      "actuan": true
+     }
+    ]
+   },
+   {
+    "id": "m07_momia1_vista",
+    "cuando": {
+     "tipo": "buscar_trampas_en",
+     "casillas": [
+      "H8"
+     ],
+     "salvo_tras": "m07_momia1"
+    },
+    "repite": false,
+    "titulo": "Momia al descubierto",
+    "texto": "Al buscar trampas descubrís a tiempo una momia oculta entre las sombras. ¡Esta vez ya no os coge por sorpresa!",
+    "mesa": "Colocad una momia donde indica la pantalla.",
+    "solo_mesa": true,
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "momia",
+      "cantidad": 1,
+      "en": "G5",
+      "tope": 8
+     }
+    ]
+   },
+   {
+    "id": "m07_momia2",
+    "cuando": {
+     "tipo": "andar_en",
+     "casillas": [
+      "D12"
+     ],
+     "mas_de": 3,
+     "sin_buscar_trampas": true,
+     "salvo_tras": "m07_momia2_vista"
+    },
+    "repite": false,
+    "titulo": "Emboscada en la sala",
+    "texto": "El héroe avanza sin mirar dónde pisa y una momia brota de su escondite para echársele encima.",
+    "mesa": "Colocad una momia donde indica la pantalla.",
+    "solo_mesa": true,
+    "imagen": "escena.general.batalla",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "momia",
+      "cantidad": 1,
+      "en": "D14",
+      "tope": 8,
+      "actuan": true
+     }
+    ]
+   },
+   {
+    "id": "m07_momia2_vista",
+    "cuando": {
+     "tipo": "buscar_trampas_en",
+     "casillas": [
+      "D12"
+     ],
+     "salvo_tras": "m07_momia2"
+    },
+    "repite": false,
+    "titulo": "Momia al descubierto",
+    "texto": "Al buscar trampas descubrís a tiempo una momia oculta entre las sombras. ¡Esta vez ya no os coge por sorpresa!",
+    "mesa": "Colocad una momia donde indica la pantalla.",
+    "solo_mesa": true,
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "momia",
+      "cantidad": 1,
+      "en": "D14",
+      "tope": 8
+     }
+    ]
    },
    {
     "id": "m07_pergaminos",
     "cuando": {
      "tipo": "buscar_tesoro_en",
      "casillas": [
-      "G3"
+      "G15"
      ]
     },
     "repite": false,
-    "titulo": "Escritorio anegado",
-    "texto": "Dos pergaminos aún conservan fuego y tempestad.",
-    "mesa": "Entrega físicamente los pergaminos de Tempestad y Fuego de la Ira.",
+    "titulo": "Pergaminos en el escritorio",
+    "texto": "En el escritorio encontráis dos pergaminos secos por milagro: Tempestad y Fuego de la Ira.",
+    "mesa": null,
     "imagen": "escena.general.tesoro",
-    "efectos": []
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "hechizo_pergamino_tempestad",
+       "hechizo_pergamino_fuego_de_la_ira"
+      ]
+     }
+    ]
    },
    {
     "id": "m07_ataud",
@@ -2115,12 +2222,168 @@
      "tipo": "llegar",
      "casillas": [
       "L10"
+     ],
+     "sala": true
+    },
+    "repite": false,
+    "titulo": "El ataúd del sol grabado",
+    "texto": "Veis tres cofres y un ataúd grabado con nubes, con tres bandas de metal bajo un sol. Las bandas van numeradas del 1 al 3 y cada una tiene un hueco redondo del tamaño de un puño.",
+    "mesa": null,
+    "imagen": "escena.tormento.ataud_gemas",
+    "efectos": []
+   },
+   {
+    "id": "m07_gemas",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "L10"
      ]
     },
     "repite": false,
-    "titulo": "El ataúd de las tres bandas",
-    "texto": "Tres huecos esperan gemas de colores bajo un sol grabado.",
-    "mesa": "Buscad los tres cofres y colocad rubí, esmeralda y amatista en orden rojo, verde, violeta. Un orden erróneo causa 2 de Cuerpo a cada héroe.",
+    "titulo": "Tres gemas en los cofres",
+    "texto": "Al registrar los tres cofres encontráis un rubí, una amatista de color violeta y una esmeralda.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [],
+      "mudo": true
+     },
+     {
+      "tipo": "puzle",
+      "id": "gemas",
+      "piezas": [
+       {
+        "id": "amatista",
+        "etiqueta": "Amatista"
+       },
+       {
+        "id": "rubi",
+        "etiqueta": "Rubí"
+       },
+       {
+        "id": "esmeralda",
+        "etiqueta": "Esmeralda"
+       }
+      ],
+      "orden": [
+       "rubi",
+       "esmeralda",
+       "amatista"
+      ],
+      "pregunta": "Una gema en cada banda del ataúd: primera, segunda y tercera."
+     }
+    ]
+   },
+   {
+    "id": "m07_junto_ataud",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "L8",
+      "L9",
+      "L10",
+      "O8",
+      "O9",
+      "O10",
+      "M11",
+      "N11"
+     ],
+     "tras": "m07_gemas",
+     "salvo_tras": "m07_bien"
+    },
+    "repite": true,
+    "titulo": null,
+    "texto": "",
+    "mesa": null,
+    "imagen": null,
+    "efectos": [
+     {
+      "tipo": "puzle",
+      "id": "gemas",
+      "piezas": [
+       {
+        "id": "amatista",
+        "etiqueta": "Amatista"
+       },
+       {
+        "id": "rubi",
+        "etiqueta": "Rubí"
+       },
+       {
+        "id": "esmeralda",
+        "etiqueta": "Esmeralda"
+       }
+      ],
+      "orden": [
+       "rubi",
+       "esmeralda",
+       "amatista"
+      ],
+      "pregunta": "Una gema en cada banda del ataúd: primera, segunda y tercera."
+     }
+    ]
+   },
+   {
+    "id": "m07_mal",
+    "cuando": {
+     "tipo": "puzle",
+     "id": "gemas",
+     "resultado": "fallo"
+    },
+    "repite": true,
+    "titulo": "Orden equivocado",
+    "texto": "Las gemas no iban en ese orden. Al instante, una descarga de rayos y truenos golpea a todos los héroes.",
+    "mesa": null,
+    "imagen": "escena.general.trampa",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 2,
+      "cifra": "cuerpo",
+      "a": "todos"
+     },
+     {
+      "tipo": "puzle",
+      "id": "gemas",
+      "piezas": [
+       {
+        "id": "amatista",
+        "etiqueta": "Amatista"
+       },
+       {
+        "id": "rubi",
+        "etiqueta": "Rubí"
+       },
+       {
+        "id": "esmeralda",
+        "etiqueta": "Esmeralda"
+       }
+      ],
+      "orden": [
+       "rubi",
+       "esmeralda",
+       "amatista"
+      ],
+      "pregunta": "Una gema en cada banda del ataúd: primera, segunda y tercera."
+     }
+    ]
+   },
+   {
+    "id": "m07_bien",
+    "cuando": {
+     "tipo": "puzle",
+     "id": "gemas",
+     "resultado": "acierto"
+    },
+    "repite": false,
+    "titulo": "El despertar del guerrero",
+    "texto": "Las tres gemas encajan con un chasquido y el sol del ataúd se ilumina. Ante vosotros se alza el espíritu de un guerrero orco.",
+    "mesa": null,
     "imagen": "escena.tormento.ataud_gemas",
     "efectos": [
      {
@@ -2134,9 +2397,9 @@
      "tipo": "objetivo_cumplido"
     },
     "repite": false,
-    "titulo": "El guardián os juzga dignos",
-    "texto": "El espíritu concede al grupo aliento bajo el agua y ofrece el Azote de Orcos.",
-    "mesa": "Conceded el artefacto si nadie lo posee. Las tres gemas valen juntas 200 monedas.",
+    "titulo": "La bendición del espíritu",
+    "texto": "El espíritu os juzga dignos y os otorga el don de respirar bajo el agua. Además, os deja las gemas (200 monedas) y os ofrece su espada, Azote de Orcos.",
+    "mesa": null,
     "imagen": "escena.tormento.ataud_gemas",
     "efectos": [
      {
@@ -2145,7 +2408,8 @@
       "repartir": false,
       "objetos": [
        "azote_orcos"
-      ]
+      ],
+      "si_falta": true
      }
     ]
    }
@@ -3899,6 +4163,120 @@
      "h": 1,
      "recorte": null
     }
+   },
+   "hechizo_pergamino_fuego_de_la_ira": {
+    "id": "hechizo_pergamino_fuego_de_la_ira",
+    "nombre": "Fuego de la Ira",
+    "alias": [
+     "Pergamino de Hechizo: Fuego de la Ira"
+    ],
+    "grupo": "fuego",
+    "tipo": "heroico",
+    "origen": "heroquest",
+    "expansion": "retorno_senor_de_los_brujos",
+    "soporte": "pergamino",
+    "efecto": "Este Hechizo puede lanzarse sobre cualquier Monstruo, envolviéndolo en llamas. Causará 1 Punto de Daño Corporal, a menos que el Monstruo inmediatamente saque un 5 o un 6 con 1 Dado Rojo. El Pergamino se desintegra después de utilizarse.",
+    "alcance": "linea_de_vision",
+    "objetivo": "monstruo",
+    "usos": 1,
+    "usos_por": "pergamino",
+    "lanzadores": [],
+    "permite_atravesar": {
+     "paredes": false,
+     "mobiliario": false,
+     "monstruos": false
+    },
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "requiere_linea_de_vision": true,
+    "dano_pc": 1,
+    "duracion": "instantaneo",
+    "resistencia": "El monstruo evita el daño si saca un 5 o un 6 con 1 dado rojo.",
+    "variante_de": "hechizo_fuego_de_la_ira",
+    "notas": "Pergamino de un solo uso: el texto es el del hechizo base con la coletilla de que el pergamino se desintegra. El texto del pergamino puede diferir en detalles del de la carta base (p. ej. Valentía: «En los siguientes turnos»). Reimpreso en La Torre de Kellar (03.2 Cartas, p. 1) con el mismo efecto que el pergamino de El Retorno del Señor de los Brujos; no se duplica la entrada (aparece_en).",
+    "fuente": "El Retorno del Señor de los Brujos - Cartas (HEROQUEST/MATERIAL OFICIAL/EL RETORNO DEL SEÑOR DE LOS BRUJOS/06.2 ... Cartas.pdf, Cartas HQ sMigol 2022)",
+    "estado_texto": "literal_pdf",
+    "miniatura": "miniaturas/hechizo_pergamino_fuego_de_la_ira.png",
+    "miniatura_estado": "adaptada",
+    "lanzador_texto": "Cualquier héroe que tenga el pergamino (sin necesidad de ser lanzador de hechizos)",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/hechizos/arte_hechizo_fuego_de_la_ira.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null,
+     "etiqueta": "P"
+    },
+    "aparece_en": [
+     "camp_hq_cripta_oscuridad_perpetua",
+     "camp_hq_profecia_de_telor",
+     "camp_hq_tormento_reina_espiritus",
+     "camp_hq_torre_de_kellar",
+     "cripta_m02_la_fuga",
+     "kellar_m06_la_gran_ciudadela",
+     "tormento_m07_el_templo_ahogado"
+    ]
+   },
+   "hechizo_pergamino_tempestad": {
+    "id": "hechizo_pergamino_tempestad",
+    "nombre": "Tempestad",
+    "alias": [
+     "Pergamino de Hechizo: Tempestad"
+    ],
+    "grupo": "aire",
+    "tipo": "heroico",
+    "origen": "heroquest",
+    "expansion": "torre_de_kellar",
+    "soporte": "pergamino",
+    "efecto": "Este Hechizo crea una pequeña Tempestad que rodea a un Monstruo de tu elección. Ese Monstruo pierde su siguiente turno. El Pergamino se desintegra después de utilizarse.",
+    "alcance": "linea_de_vision",
+    "objetivo": "monstruo",
+    "requiere_linea_de_vision": true,
+    "duracion": "siguiente_turno",
+    "usos": 1,
+    "usos_por": "pergamino",
+    "lanzadores": [],
+    "lanzador_texto": "Cualquier héroe que tenga el pergamino (sin necesidad de ser lanzador de hechizos)",
+    "permite_atravesar": {
+     "paredes": false,
+     "mobiliario": false,
+     "monstruos": false
+    },
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "variante_de": "hechizo_tempestad",
+    "notas": "Pergamino de Kellar: el texto es el del hechizo base con la coletilla de que el pergamino se desintegra. Un solo uso.",
+    "fuente": "La Torre de Kellar - Cartas (HEROQUEST/MATERIAL OFICIAL/La Torre de Kellar/03.2 - La Torre De Kellar - Cartas.pdf, Cartas HQ sMigol 2022), p. 1",
+    "estado_texto": "literal_pdf",
+    "miniatura": "miniaturas/hechizo_pergamino_tempestad.png",
+    "miniatura_estado": "adaptada",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/hechizos/arte_hechizo_tempestad.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null,
+     "etiqueta": "P"
+    },
+    "aparece_en": [
+     "camp_hq_cripta_oscuridad_perpetua",
+     "camp_hq_profecia_de_telor",
+     "camp_hq_tormento_reina_espiritus",
+     "camp_hq_torre_de_kellar",
+     "cripta_m03_el_pantano_de_las_penas",
+     "cripta_m06_la_tumba_del_odio",
+     "kellar_m06_la_gran_ciudadela",
+     "telor_m09_salones_de_los_grandes_magos",
+     "tormento_m07_el_templo_ahogado"
+    ]
    },
    "hechizo_piel_de_roca": {
     "id": "hechizo_piel_de_roca",
@@ -6309,6 +6687,8 @@
   "hechizo_imagen_doble": "miniaturas/hechizo_imagen_doble.png",
   "hechizo_madera_torcida": "miniaturas/hechizo_madera_torcida.png",
   "hechizo_niebla": "miniaturas/hechizo_niebla.png",
+  "hechizo_pergamino_fuego_de_la_ira": "miniaturas/hechizo_pergamino_fuego_de_la_ira.png",
+  "hechizo_pergamino_tempestad": "miniaturas/hechizo_pergamino_tempestad.png",
   "hechizo_piel_de_roca": "miniaturas/hechizo_piel_de_roca.png",
   "hechizo_rafaga": "miniaturas/hechizo_rafaga.png",
   "hechizo_regresion": "miniaturas/hechizo_regresion.png",
@@ -6399,7 +6779,7 @@
   ]
  },
  "avisos": [
-  "El motor no evalúa el orden elegido en el puzle ni puede conceder respiración acuática; los jugadores resuelven el enigma y marcan el objetivo al acertar."
+  "C14: el mapa de la app tiene ahí una casilla bloqueada; en el libro es la segunda momia escondida. Aparece en D14."
  ],
  "procedencia": {
   "generado": "2026-11-27",

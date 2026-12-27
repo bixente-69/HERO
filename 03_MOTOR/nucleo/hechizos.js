@@ -168,6 +168,11 @@ export function excluidoPorHechizo(estado, restricciones, figura, lanzadorId = n
   });
 }
 
+/** 26/12/2026 (Luna M6): a unos monstruos la misión les deja un hechizo de héroe (`como_terror`): lo lanzan como los de Terror, a los héroes. */
+export function comoTerror(figura, id) {
+  return figura?.bando === 'monstruo' && (figura.hechizos ?? []).some((h) => h?.como_terror === true && (h.ref ?? h.id) === id);
+}
+
 export function candidatosHechizo(estado, figura, id) {
   if (!estado || !figura || !id) return [];
   const catalogo = estado.datos?.catalogo ?? {};
@@ -177,7 +182,7 @@ export function candidatosHechizo(estado, figura, id) {
 
   const restricciones = catalogo.efectos_motor?.[id] ?? entrada;
   const config = resuelta?.objetivos ?? entrada.objetivos ?? {};
-  const tipoObj = config.tipo ?? entrada.objetivo ?? 'heroe_o_monstruo';
+  const tipoObj = comoTerror(figura, id) ? 'heroe' : (config.tipo ?? entrada.objetivo ?? 'heroe_o_monstruo');
   const alcance = config.alcance ?? entrada.alcance ?? 'linea_de_vision';
   const incluyeLanzador = config.incluye_lanzador ?? entrada.incluye_lanzador ?? (tipoObj !== 'monstruo');
 

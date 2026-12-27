@@ -46,14 +46,7 @@
     "cierre": "Cargados de amuletos, los héroes dejan atrás el templo mientras la luna violeta domina el cielo."
   },
   "resumen": "Saqueo contrarreloj de un templo maldito con reliquias lunares y portales espejo.",
-  "pendientes": [
-    "El dado adicional de ataque de todos los monstruos se aplica en mesa; no existe efecto para modificar estadísticas.",
-    "Las salas B usan una carta de tesoro y entregan el amuleto de forma distinta según peligro, tesoro o monstruo errante; el motor no inspecciona el tipo de carta.",
-    "Las salas D y F afectan solo a héroes sin amuleto y una vez por héroe; la condición de inventario se comprueba en mesa.",
-    "En E se obtiene amuleto y poción al azar; la poción se entrega en mesa.",
-    "Los portales requieren amuleto y, tras el primer cruce, permiten pasar a espectros; ambas condiciones se controlan en mesa.",
-    "En G el recipiente es una ilusión y el cofre está vacío; se narra al registrar la sala."
-  ],
+  "pendientes": [],
   "fuente": {
     "pdf": "11.1 - Luna Del Terror - Libro de Misiones.pdf",
     "paginas": "27"
@@ -71,11 +64,19 @@
         "tipo": "inicio"
       },
       "repite": false,
-      "titulo": "La Luna del Terror",
-      "texto": "La luz violeta fortalece a cada enemigo del templo.",
-      "mesa": "Todos los monstruos lanzan un dado de ataque adicional durante esta misión.",
+      "titulo": "Bajo la luna violeta",
+      "texto": "El resplandor de la luna violeta llena de furia a todos los monstruos, que ganan un dado de ataque más cada uno.",
+      "mesa": "La app ya suma el dado.",
+      "solo_mesa": true,
       "imagen": "escena.luna.luna",
-      "efectos": []
+      "efectos": [
+        {
+          "tipo": "ajustar_figuras",
+          "todos": true,
+          "ataque": 1,
+          "futuros": true
+        }
+      ]
     },
     {
       "id": "m07_amuleto_a",
@@ -102,6 +103,110 @@
       ]
     },
     {
+      "id": "m07_amuleto_b1",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "O4"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hallazgo entre los restos",
+      "texto": "Rebuscando entre los restos de la sala, encontráis también un Amuleto Lunar.",
+      "mesa": null,
+      "imagen": "escena.luna.amuleto",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "objetos": [
+            "amuletos_lunares"
+          ],
+          "junto_a_carta": true
+        }
+      ]
+    },
+    {
+      "id": "m07_amuleto_b2",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "T8"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hallazgo entre los restos",
+      "texto": "Rebuscando entre los restos de la sala, encontráis también un Amuleto Lunar.",
+      "mesa": null,
+      "imagen": "escena.luna.amuleto",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "objetos": [
+            "amuletos_lunares"
+          ],
+          "junto_a_carta": true
+        }
+      ]
+    },
+    {
+      "id": "m07_amuleto_b3",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "R11"
+        ]
+      },
+      "repite": false,
+      "titulo": "Hallazgo entre los restos",
+      "texto": "Rebuscando entre los restos de la sala, encontráis también un Amuleto Lunar.",
+      "mesa": null,
+      "imagen": "escena.luna.amuleto",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "objetos": [
+            "amuletos_lunares"
+          ],
+          "junto_a_carta": true
+        }
+      ]
+    },
+    {
+      "id": "m07_amuleto_e",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "S4"
+        ]
+      },
+      "repite": false,
+      "titulo": "Junto al banco del alquimista",
+      "texto": "Junto al banco del alquimista descubrís un Amuleto Lunar y una poción listos para llevar.",
+      "mesa": null,
+      "imagen": "escena.luna.amuleto",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [
+            "amuletos_lunares"
+          ],
+          "pociones_azar": 1,
+          "pociones": [
+            "pocion_curacion_luna",
+            "pocion_curacion_menor_luna",
+            "pocion_defensa_luna",
+            "pocion_fuerza_luna",
+            "pocion_heroica_luna",
+            "pocion_piel_congelada_luna",
+            "pocion_restablecimiento_luna",
+            "pocion_velocidad_luna"
+          ]
+        }
+      ]
+    },
+    {
       "id": "m07_escamas",
       "cuando": {
         "tipo": "buscar_tesoro_en",
@@ -110,11 +215,21 @@
         ]
       },
       "repite": false,
-      "titulo": "El cofre de la luna",
-      "texto": "Bajo el emblema lunar descansan las Escamas de Elethorn.",
-      "mesa": "Si quien abre no posee un Amuleto Lunar, pierde 2 puntos de Cuerpo; la trampa no se detecta ni desarma.",
+      "titulo": "Escamas de Elethorn",
+      "texto": "Abrís un cofre marcado con el emblema de la luna. En su interior os aguarda una armadura élfica: las Escamas de Elethorn.",
+      "mesa": null,
       "imagen": "escena.luna.cofre",
       "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 2,
+          "cifra": "cuerpo",
+          "a": "heroe",
+          "si": {
+            "sin_objeto": "amuletos_lunares",
+            "de": "heroe"
+          }
+        },
         {
           "tipo": "tesoro",
           "oro": 0,
@@ -131,14 +246,33 @@
         "tipo": "llegar",
         "casillas": [
           "M10"
-        ]
+        ],
+        "sala": true,
+        "cada_heroe": true,
+        "si": {
+          "sin_objeto": "amuletos_lunares",
+          "de": "heroe"
+        }
       },
       "repite": false,
-      "titulo": "La mirada de piedra",
-      "texto": "La estatua vierte una oleada de terror sobre quien entra sin protección lunar.",
-      "mesa": "La primera vez que cada héroe sin Amuleto Lunar entre aquí, la estatua le lanza un Hechizo de Terror.",
+      "titulo": "Mirada de terror",
+      "texto": "Los ojos de la estatua se encienden de pronto y lanzan un hechizo de terror sobre quien ha entrado sin Amuleto Lunar.",
+      "mesa": null,
       "imagen": "escena.general.trampa",
-      "efectos": []
+      "efectos": [
+        {
+          "tipo": "hechizo",
+          "hechizos": [
+            "hechizo_miedo",
+            "hechizo_dormir_terror",
+            "hechizo_tempestad_terror",
+            "hechizo_bola_en_llamas",
+            "hechizo_dominacion"
+          ],
+          "desde": "N10",
+          "nombre": "La estatua"
+        }
+      ]
     },
     {
       "id": "m07_sombra_f",
@@ -146,12 +280,18 @@
         "tipo": "llegar",
         "casillas": [
           "X8"
-        ]
+        ],
+        "sala": true,
+        "cada_heroe": true,
+        "si": {
+          "sin_objeto": "amuletos_lunares",
+          "de": "heroe"
+        }
       },
       "repite": false,
-      "titulo": "Oscuridad cortante",
-      "texto": "La grieta opuesta apenas ilumina esta cámara helada.",
-      "mesa": "Solo tira si este héroe entra por primera vez y no lleva Amuleto Lunar.",
+      "titulo": "Mordisco en la penumbra",
+      "texto": "La sala está casi a oscuras. Quien entra sin un Amuleto Lunar siente cómo la propia oscuridad le muerde.",
+      "mesa": null,
       "imagen": "escena.general.trampa",
       "efectos": [
         {
@@ -190,9 +330,9 @@
         ]
       },
       "repite": false,
-      "titulo": "Luz entre las ruinas",
-      "texto": "Un Amuleto Lunar y un frasco intacto brillan en la estancia.",
-      "mesa": "Entrega además una poción al azar.",
+      "titulo": "Destellos entre las ruinas",
+      "texto": "Entre las ruinas de la estancia veis brillar un Amuleto Lunar junto a un frasco intacto.",
+      "mesa": null,
       "imagen": "escena.general.tesoro",
       "efectos": [
         {
@@ -201,7 +341,40 @@
           "repartir": false,
           "objetos": [
             "amuletos_lunares"
+          ],
+          "pociones_azar": 1,
+          "pociones": [
+            "pocion_curacion_luna",
+            "pocion_curacion_menor_luna",
+            "pocion_defensa_luna",
+            "pocion_fuerza_luna",
+            "pocion_heroica_luna",
+            "pocion_piel_congelada_luna",
+            "pocion_restablecimiento_luna",
+            "pocion_velocidad_luna"
           ]
+        }
+      ]
+    },
+    {
+      "id": "m07_ilusion",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "K5"
+        ]
+      },
+      "repite": false,
+      "titulo": "Una vasija ilusoria",
+      "texto": "La vasija luminosa de la biblioteca era solo una ilusión y se desvanece ante vosotros. Al abrir el cofre, comprobáis que está vacío.",
+      "mesa": null,
+      "imagen": "escena.luna.reflejo",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": []
         }
       ]
     },
@@ -210,38 +383,76 @@
       "cuando": {
         "tipo": "llegar",
         "casillas": [
-          "K5"
-        ]
+          "K2"
+        ],
+        "si": {
+          "con_objeto": "amuletos_lunares",
+          "de": "heroe"
+        }
       },
       "repite": true,
-      "titulo": "El espejo se vuelve líquido",
-      "texto": "El reflejo se abre hacia una versión oscura e invertida del templo.",
-      "mesa": "Solo puede cruzar quien lleve un Amuleto Lunar. Para volver, pisad el otro espejo: está justo encima de donde aparecéis.",
+      "titulo": "Al otro lado del espejo",
+      "texto": "La superficie del espejo se vuelve líquida y el héroe que porta un Amuleto Lunar lo atraviesa hacia un reflejo oscuro del templo.",
+      "mesa": "Desde ahora, los espectros también pueden cruzar los espejos.",
       "imagen": "escena.luna.portal",
       "efectos": [
         {
           "tipo": "teletransporte",
-          "a": "K15"
+          "a": "K17"
+        },
+        {
+          "tipo": "portal_monstruos",
+          "refs": [
+            "espectro"
+          ],
+          "entre": [
+            "K2",
+            "K18"
+          ]
         }
       ]
+    },
+    {
+      "id": "m07_portal_cerrado",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "K2"
+        ],
+        "cada_heroe": true,
+        "si": {
+          "sin_objeto": "amuletos_lunares",
+          "de": "heroe"
+        }
+      },
+      "repite": false,
+      "titulo": "El espejo permanece sólido",
+      "texto": "El espejo solo devuelve la imagen del héroe. Sin un Amuleto Lunar es imposible atravesar este umbral.",
+      "mesa": null,
+      "imagen": "escena.luna.portal",
+      "efectos": []
     },
     {
       "id": "m07_portal_vuelta",
       "cuando": {
         "tipo": "llegar",
         "casillas": [
-          "K14"
-        ]
+          "K18"
+        ],
+        "si": {
+          "con_objeto": "amuletos_lunares",
+          "de": "heroe"
+        }
       },
       "repite": true,
-      "titulo": "El otro espejo",
-      "texto": "En el templo oscuro brilla un segundo espejo. Al cruzarlo volvéis al mundo de siempre.",
-      "mesa": "Los espectros también pueden usarlo.",
+      "titulo": "Regreso por el espejo",
+      "texto": "El héroe vuelve a cruzar el espejo y regresa al templo.",
+      "mesa": null,
       "imagen": "escena.luna.portal",
       "efectos": [
         {
           "tipo": "teletransporte",
-          "a": "K6"
+          "a": "K3"
         }
       ]
     },
@@ -255,8 +466,8 @@
       },
       "repite": false,
       "titulo": "Cenizas de Fénix",
-      "texto": "En la biblioteca del reflejo espera una urna cálida junto a una poción.",
-      "mesa": "Entrega también una poción al azar.",
+      "texto": "En la biblioteca del reflejo encontráis una urna aún tibia con las Cenizas de Fénix y una poción.",
+      "mesa": null,
       "imagen": "escena.general.tesoro",
       "efectos": [
         {
@@ -265,7 +476,58 @@
           "repartir": false,
           "objetos": [
             "cenizas_fenix"
+          ],
+          "pociones_azar": 1,
+          "pociones": [
+            "pocion_curacion_luna",
+            "pocion_curacion_menor_luna",
+            "pocion_defensa_luna",
+            "pocion_fuerza_luna",
+            "pocion_heroica_luna",
+            "pocion_piel_congelada_luna",
+            "pocion_restablecimiento_luna",
+            "pocion_velocidad_luna"
           ]
+        }
+      ]
+    },
+    {
+      "id": "m07_trampilla_norte",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "Q12"
+        ]
+      },
+      "repite": true,
+      "titulo": "Tablas que ceden",
+      "texto": "Las tablas ceden bajo el peso del héroe, que termina saliendo por la otra trampilla.",
+      "mesa": null,
+      "imagen": "escena.maga.trampillas",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "U15"
+        }
+      ]
+    },
+    {
+      "id": "m07_trampilla_sur",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "U15"
+        ]
+      },
+      "repite": true,
+      "titulo": "Tablas que ceden",
+      "texto": "Las tablas ceden bajo el peso del héroe, que termina saliendo por la otra trampilla.",
+      "mesa": null,
+      "imagen": "escena.maga.trampillas",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "Q12"
         }
       ]
     }
@@ -278,5 +540,23 @@
     "pasillo": [
       "escena.luna.suelo_pasillo"
     ]
-  }
+  },
+  "catalogo_extra": [
+    "hechizo_miedo",
+    "hechizo_dormir_terror",
+    "hechizo_tempestad_terror",
+    "hechizo_bola_en_llamas",
+    "hechizo_dominacion",
+    "amuletos_lunares",
+    "cenizas_fenix",
+    "escamas_elethorn",
+    "pocion_curacion_luna",
+    "pocion_curacion_menor_luna",
+    "pocion_defensa_luna",
+    "pocion_fuerza_luna",
+    "pocion_heroica_luna",
+    "pocion_piel_congelada_luna",
+    "pocion_restablecimiento_luna",
+    "pocion_velocidad_luna"
+  ]
 }

@@ -346,6 +346,12 @@ export function modeloMapa(motor, estado, opciones = {}) {
       };
     });
 
+  // 6b. Héroes caídos que aún tienen sus cosas encima (R21): se marca su casilla para saber adónde ir a por ellas.
+  const caidos = (estado?.figuras ?? [])
+    .filter((f) => f?.bando === 'heroe' && f.vivo === false && f.pos != null
+      && ((f.equipo ?? []).length > 0 || (f.posesiones ?? []).length > 0 || (f.oro ?? 0) > 0))
+    .map((f) => ({ id: f.id, pos: f.pos }));
+
   // 7. Muebles (solo revelado)
   const muebles = (estado?.tablero?.muebles ?? [])
     .filter((m) => Boolean(m?.revelado) || enVistas(m))
@@ -428,6 +434,7 @@ export function modeloMapa(motor, estado, opciones = {}) {
     muros,
     puertas,
     figuras,
+    caidos,
     muebles,
     trampas,
     escalera: escaleraObj,

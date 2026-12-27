@@ -85,6 +85,7 @@
     "carga_soltada",
     "botin_cogido",
     "botin_rechazado",
+    "puzle_resuelto",
     "botin_soltado",
     "botin_pasado",
     "carga_entregada",
@@ -1253,6 +1254,21 @@
    },
    "then": {
     "$ref": "#/$defs/botin_rechazado"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "tipo": {
+      "const": "puzle_resuelto"
+     }
+    },
+    "required": [
+     "tipo"
+    ]
+   },
+   "then": {
+    "$ref": "#/$defs/puzle_resuelto"
    }
   },
   {
@@ -2890,6 +2906,9 @@
       }
      ]
     },
+    "solo_mesa": {
+     "type": "boolean"
+    },
     "imagen": {
      "anyOf": [
       {
@@ -3820,8 +3839,18 @@
       "foso",
       "hechizo",
       "efecto",
-      "botin"
+      "botin",
+      "tiro_dificil"
      ]
+    },
+    "causas": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "enemigo_delante",
+       "medio_cuerpo"
+      ]
+     }
     },
     "minimo": {
      "type": "integer",
@@ -4203,6 +4232,34 @@
     },
     "nombre": {
      "$ref": "comun.schema.json#/$defs/texto"
+    },
+    "nota": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
+  "puzle_resuelto": {
+   "type": "object",
+   "required": [
+    "tipo"
+   ],
+   "properties": {
+    "tipo": {
+     "const": "puzle_resuelto"
+    },
+    "puzle": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "heroe": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
+    "resultado": {
+     "enum": [
+      "acierto",
+      "fallo",
+      "dejado"
+     ]
     },
     "nota": {
      "type": "string"

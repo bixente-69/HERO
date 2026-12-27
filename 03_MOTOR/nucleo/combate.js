@@ -3,6 +3,7 @@ import { clonar, figuraPorId } from './estado.js';
 import { tirarOPedir } from './turno.js';
 import { puedePasar } from '../geometria/geometria.js';
 import { casillasDelSegmento, lineaDeVision } from '../geometria/vision.js';
+import { fraccionVisible } from '../geometria/area_visible.js';
 import { tratarDanoRecibido } from './muerte.js';
 import { repartirVinculo } from './vinculo.js';
 import { ofrecerTonico } from './tonico.js';
@@ -347,6 +348,69 @@ export function evaluarAlcanceAtaque(
     && !obstaculoAdicionalEnSegmento(estado, desde, hacia, atacante)
   ));
   return { ok: false, motivo: medioCuerpo ? 'medio_cuerpo_tras_esquina' : 'sin_linea_de_vision', modalidad };
+}
+
+// R23 (26/12/2026): umbral de área visible del objetivo para considerar medio cuerpo o menos.
+const UMBRAL_MEDIO_CUERPO = 0.60;
+
+function sonEnemigos(a, b) {
+  if (esHeroeOAliado(a)) return b?.bando === 'monstruo';
+  if (a?.bando === 'monstruo') return esHeroeOAliado(b);
+  return false;
+}
+
+function enemigoEnSegmento(estado, desde, hacia, atacante, objetivo) {
+  const interiores = casillasDelSegmento(desde, hacia)
+    .filter((casilla) => casilla !== desde && casilla !== hacia);
+  const figuras = estado?.figuras ?? [];
+  return interiores.some((casilla) => {
+    if (piezaOcupaCasilla(atacante, casilla) || piezaOcupaCasilla(objetivo, casilla)) return false;
+    return figuras.some((figura) => (
+      figura
+      && figura !== atacante
+      && figura !== objetivo
+      && (atacante?.id == null || figura.id !== atacante.id)
+      && (objetivo?.id == null || figura.id !== objetivo.id)
+      && figura.vivo !== false
+      && figura.oculto !== true
+      && Boolean(figura.pos)
+      && sonEnemigos(atacante, figura)
+      && piezaOcupaCasilla(figura, casilla)
+    ));
+  });
+}
+
+/**
+ * R23 (26/12/2026): evalúa si un tiro a distancia o arrojado tiene penalización (-1 dado) por enemigo delante o medio cuerpo.
+ * Devuelve { resta: 0|1, causas: [] } usando la pareja válida más favorable.
+ */
+export function dificultadDeTiro(estado, atacante, objetivo, entradaArma) {
+  if (!estado || !atacante || !objetivo) return { resta: 0, causas: [] };
+  const perfil = perfilArma(entradaArma);
+  let parejas = paresDeCasillas(atacante, objetivo);
+  if (perfil.alcanceMax != null) {
+    parejas = parejas.filter(({ desde, hacia }) => (
+      distanciaEntre(desde, hacia) <= perfil.alcanceMax
+    ));
+  }
+
+  let mejorCausas = null;
+  for (const { desde, hacia } of parejas) {
+    if (!lineaDeVision(estado, desde, hacia, { ignorarFiguras: true }).visible) continue;
+    if (obstaculoAdicionalEnSegmento(estado, desde, hacia, atacante)) continue;
+
+    const causas = [];
+    if (enemigoEnSegmento(estado, desde, hacia, atacante, objetivo)) causas.push('enemigo_delante');
+    if (fraccionVisible(estado, desde, hacia) <= UMBRAL_MEDIO_CUERPO) causas.push('medio_cuerpo');
+
+    if (mejorCausas === null || causas.length < mejorCausas.length) {
+      mejorCausas = causas;
+      if (mejorCausas.length === 0) break;
+    }
+  }
+
+  if (mejorCausas === null || mejorCausas.length === 0) return { resta: 0, causas: [] };
+  return { resta: 1, causas: mejorCausas };
 }
 
 function contar(dados, resultado) {

@@ -8,6 +8,7 @@ import { casillasDePieza, parseCasilla, nombreCasilla } from './coordenadas.js';
 import { infoGeometria, puedePasar } from '../geometria/geometria.js';
 import { casillasDeEscalera } from './escalera.js';
 import { morir } from './muerte.js';
+import { avisoDeRecoger } from './caidos.js';
 
 export const REF_ENCERRADO = 'encerrado';
 export const TURNOS_PARA_SALIR = 3;
@@ -145,12 +146,12 @@ export function comprobarEncierro(ctx, figura) {
       id: `hambre_${figura.id}`,
       titulo: 'Muerto de hambre',
       texto: 'Sin agua, sin comida y sin salida, las fuerzas se apagan entre la piedra. Solo las arañas velarán sus huesos.',
-      mesa: 'El héroe muere de hambre: retirad su figura.',
+      mesa: ['El héroe muere de hambre: tumbad su figura.', avisoDeRecoger(ctx, { ...figura, vivo: false })].filter(Boolean).join(' '),
       imagen: IMAGEN_HAMBRE,
       efectos: [],
       dados: [],
     });
-    morir(ctx, figura, 'hambre');
+    morir(ctx, figura, 'hambre', { escena: false });
     return true;
   }
 

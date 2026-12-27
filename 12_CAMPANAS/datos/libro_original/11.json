@@ -166,12 +166,16 @@
           "F11",
           "G12",
           "F13"
-        ]
+        ],
+        "salvo_tras": "m11_gargola_burlada",
+        "si": {
+          "sin_buscar_trampas": true
+        }
       },
       "repite": false,
       "titulo": "¡La piedra cobra vida!",
       "texto": "Al forzar el arcón, la roca cruje y dos ojos de brasa se encienden en la estatua: ¡el cofre era el señuelo que despierta a la gárgola!",
-      "mesa": "La gárgola despierta y ataca de inmediato en su primer impulso. Si ya habíais desactivado la trampa del cofre antes de abrirlo, descubrís el resorte sin sufrir su emboscada.",
+      "mesa": "La gárgola despierta y ataca de inmediato en su primer impulso.",
       "imagen": "escena.original.gargola",
       "efectos": [
         {
@@ -182,8 +186,35 @@
           "tipo": "refuerzos",
           "kind": "gargola",
           "cantidad": 1,
-          "en": "F13"
+          "en": "F13",
+          "atacan": true
         },
+        {
+          "tipo": "tesoro",
+          "oro": 0
+        }
+      ]
+    },
+    {
+      "id": "m11_gargola_burlada",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "F11",
+          "G12",
+          "F13"
+        ],
+        "salvo_tras": "m11_gargola_despierta",
+        "si": {
+          "sin_buscar_trampas": false
+        }
+      },
+      "repite": false,
+      "titulo": "El resorte del cofre",
+      "texto": "Como habíais buscado trampas en la sala, dais con el resorte del arcón a tiempo: la gárgola que lo vigila no llega a despertar.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
+      "efectos": [
         {
           "tipo": "tesoro",
           "oro": 0

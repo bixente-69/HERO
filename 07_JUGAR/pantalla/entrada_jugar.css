@@ -544,6 +544,20 @@
   content: "✓ ";
 }
 
+/* «Solo pantalla» en una misión que todavía necesita el tablero. */
+[data-jugar="raiz"] .control-segmentado .btn-segmento[disabled] {
+  background: transparent;
+  border-style: dashed;
+  cursor: not-allowed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 4px;
+  line-height: 1.2;
+}
+.modo-en-construccion { font-size: 12px; font-weight: 600; }
+
 /* Pestañas de «¿Quién juega?»: la elegida, rellena y con barra del color del botón. */
 [data-jugar="raiz"] button[data-pestana][aria-selected="true"] {
   background: var(--e-cinta);

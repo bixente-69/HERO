@@ -371,6 +371,7 @@
   background: rgba(0, 0, 0, .68);
 }
 
+[data-jugar="raiz"] [data-zona="segundo-golpe"],
 [data-jugar="raiz"] [data-zona="dialogo-guardar"] {
   width: min(100%, 480px);
   max-height: calc(100dvh - 24px);
@@ -395,6 +396,21 @@
   font-weight: 700;
 }
 
+[data-jugar="raiz"] [data-zona="segundo-golpe"] { text-align: center; }
+
+[data-jugar="raiz"] [data-zona="segundo-golpe"] img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+}
+
+[data-jugar="raiz"] [data-zona="segundo-golpe"] [data-accion="segundo-golpe-atacar"] {
+  background: var(--j-boton);
+  color: #fff;
+  font-weight: 700;
+}
+
+[data-jugar="raiz"] [data-zona="segundo-golpe"] button,
 [data-jugar="raiz"] [data-zona="dialogo-guardar"] button {
   width: 100%;
   margin-top: .5rem;
@@ -1356,3 +1372,29 @@
   margin: 0.4rem 0;
 }
 
+/* R23 (26/12/2026): aviso informativo de tiro difícil en la tarjeta del objetivo */
+[data-jugar="raiz"] .hoja-elegir-objetivo-item.con-aviso-dados {
+  height: auto;
+  min-height: 56px;
+  align-items: flex-start;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+[data-jugar="raiz"] [data-aviso-dados="true"],
+[data-jugar="raiz"] .objetivo-aviso-dados {
+  display: block;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: #78350f;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-jugar="raiz"] .objetivo-tarjeta:not([data-seleccionada="true"]) [data-aviso-dados="true"],
+  [data-jugar="raiz"] .objetivo-tarjeta:not([data-seleccionada="true"]) .objetivo-aviso-dados {
+    color: #fcd34d;
+  }
+}

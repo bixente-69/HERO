@@ -86,6 +86,14 @@ function esFoso(estado, trampa) {
     && !/bloquead/i.test(String(entrada?.queda_en_tablero ?? ''));
 }
 
+/** Trampilla con un pasadizo que aún lleva a otra casilla (Luna M6 y M7, Maga M1): se puede volver a pisar aunque ya se haya abierto. */
+export function esPasadizo(estado, trampa) {
+  const hechos = estado?.mision?.momentos_hechos ?? [];
+  return trampa?.ref === 'trampa_trampillas' && (estado?.mision?.momentos ?? []).some((m) => m?.cuando?.tipo === 'llegar'
+    && (m.cuando.casillas ?? []).includes(trampa.pos) && (m.efectos ?? []).some((e) => e?.tipo === 'teletransporte')
+    && (m.repite === true || !hechos.includes(m.id)) && (!m.cuando.tras || hechos.includes(m.cuando.tras)));
+}
+
 /** Casillas de foso a la vista que un monstruo debe rodear. */
 export function casillasFosoParaMonstruos(estado) {
   const fosos = new Set();
@@ -505,7 +513,7 @@ export function casillasAlcanzables(estado, idFigura, opciones = {}) {
       // Destino posible (no ocupado por compañero ni roca); se guarda el mejor por casilla al sacarlo de la cola.
       let item = null;
       // 15/12/2026 (decisión 160): en un foso ya abierto no se para nadie; solo se cruza saltando.
-      const fosoAbierto = Boolean(trampa) && (trampa.activada === true || trampa.ficha === true) && esFoso(estado, trampa);
+      const fosoAbierto = Boolean(trampa) && (trampa.activada === true || trampa.ficha === true) && esFoso(estado, trampa) && !esPasadizo(estado, trampa);
       if (!ocup && !roca.has(sig) && !fosoAbierto) {
         item = { pos: sig, coste: nuevoCoste, ruta: nuevaRuta };
         if (trampa) item.trampa = trampa.id;

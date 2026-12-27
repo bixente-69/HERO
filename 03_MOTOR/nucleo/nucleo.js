@@ -22,6 +22,7 @@ import { alEmitirEvento } from './rotura_estados.js';
 import { esAliadoDeMision, ACCIONES_DEL_ALIADO_DE_MISION } from './turno.js';
 import { evaluarMomentos, evaluarMomentosDeFin } from './momentos.js';
 import { preguntarAnillo } from './anillo_hechizos.js';
+import { resolutores as DE_SUCESOS, resolverInmediatas } from './inmediatas.js';
 import { MOTIVO_BOTIN, accionBloqueadaPorBotin } from './botin.js';
 import { fotoEquipo, fotoPuesto, ponerLoRecibido, repartirInutilizables } from './reparto.js';
 
@@ -36,7 +37,7 @@ export function registrarResolutor(para, fn) {
 }
 
 export function obtenerResolutor(para) {
-  return resolutores.get(para) ?? RESOLUTORES[para] ?? null;
+  return resolutores.get(para) ?? RESOLUTORES[para] ?? DE_SUCESOS[para] ?? null;
 }
 
 // Registro de ganchos del ciclo de vida del motor
@@ -200,6 +201,7 @@ export function aplicar(estado, accion) {
         aplicarDanoVinculo(ctx);
         comprobarFin(ctx);
         evaluarMomentos(ctx); aplicarDanoVinculo(ctx); // un suceso que esperaba a este rescate (la oferta del oro de Ollar) sale ya, no en la acción siguiente
+        if (resolverInmediatas(ctx)) aplicarDanoVinculo(ctx);
         comprobarFin(ctx);
         if (
           misionAntes === 'en_curso'
@@ -249,6 +251,7 @@ export function aplicar(estado, accion) {
     comprobarFin(ctx);
     evaluarMomentos(ctx);
     aplicarDanoVinculo(ctx); // el daño de un suceso también se reparte ya
+    if (resolverInmediatas(ctx)) aplicarDanoVinculo(ctx); // 26/12/2026: lo que el suceso provoca en el acto (sorpresas, estatua, puzle)
     // 16/12/2026: lo que un héroe acaba de conseguir y su clase no puede usar pasa al héroe más cercano que sí pueda.
     repartirInutilizables(ctx, equipoAntes, accion);
     // 23/12/2026 (R14): lo que recibe se pone solo si su hueco está libre.

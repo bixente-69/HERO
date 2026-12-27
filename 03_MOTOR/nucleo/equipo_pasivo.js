@@ -37,7 +37,7 @@ export function dadosContraObjetivo(estado, armaRef, objetivo, dados) {
   return resultado;
 }
 
-/** Tipo de enemigo contra el que el arma ataca dos veces («Azote de Orcos»: orcos), o null. */
+/** Tipo de enemigo que dice la carta para atacar dos veces («Azote de Orcos»: orcos), o null. */
 function tipoDeDobleAtaque(estado, armaRef) {
   const efectos = armaRef ? buscarEnCatalogo(estado?.datos?.catalogo ?? {}, armaRef)?.efectos : null;
   for (const e of Array.isArray(efectos) ? efectos : []) {
@@ -47,15 +47,19 @@ function tipoDeDobleAtaque(estado, armaRef) {
   return null;
 }
 
+// 26/12/2026 (regla de la casa, amplía R12): la carta del Azote solo dice «Orco», pero también vale contra los goblins. Va aquí y no en
+// el catálogo para que sirva en las partidas ya empezadas, que llevan guardada su copia de la carta.
+const TAMBIEN_DOBLE_ATAQUE = { orcos: ['goblins'] };
+
 /** ¿Este ataque da derecho a repetir (o es el que se repite)? El arma ataca dos veces contra ese enemigo. */
 export function atacaDosVeces(estado, armaRef, objetivo) {
   const tipo = objetivo?.bando === 'monstruo' ? tipoDeDobleAtaque(estado, armaRef) : null;
-  return tipo != null && esDeTipo(estado, objetivo, tipo);
+  return tipo != null && [tipo, ...(TAMBIEN_DOBLE_ATAQUE[tipo] ?? [])].some((t) => esDeTipo(estado, objetivo, t));
 }
 
 /**
  * R12 (23/12/2026): segundo ataque del turno con «Azote de Orcos». Devuelve el arma con la que toca repetir, o null. El primero tuvo
- * que ser con ella y contra un orco (`turno.doble_ataque`), y no vale moverse entre los dos: la acción no se parte.
+ * que ser con ella y contra un orco o goblin (`turno.doble_ataque`), y no vale moverse entre los dos: la acción no se parte.
  */
 export function armaDelSegundoAtaque(estado, figura) {
   const turno = estado?.turno;

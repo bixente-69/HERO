@@ -359,6 +359,7 @@
 
 [data-jugar="raiz"] .elemento-mapa.escalera,
 [data-jugar="raiz"] .elemento-mapa.trampa,
+[data-jugar="raiz"] .elemento-mapa.caido,
 [data-jugar="raiz"] .elemento-mapa.bloqueada,
 [data-jugar="raiz"] .elemento-mapa.mueble,
 [data-jugar="raiz"] .elemento-mapa.escalera *,
@@ -1627,6 +1628,31 @@
 [data-jugar="raiz"] .elemento-mapa.trampa.desactivada {
   opacity: 0.5;
   filter: grayscale(1);
+}
+
+/* 26/12/2026 (R21) · Aquí cayó un héroe y sus cosas siguen en el suelo */
+[data-jugar="raiz"] .elemento-mapa.caido {
+  width: 78%;
+  height: 78%;
+  align-self: center;
+  justify-self: center;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+  color: #fff4d6;
+  background: #3b1d12;
+  border: 2px solid #e7bd65;
+  border-radius: 50%;
+}
+[data-jugar="raiz"] .caido-simbolo { font-size: 70cqmin; line-height: 1; }
+[data-jugar="raiz"] .elemento-mapa.caido.bajo-figura {
+  width: 46%;
+  height: 46%;
+  align-self: end;
+  justify-self: start;
+  z-index: 5;
 }
 
 /* 13/12/2026 · Dar objeto: el compañero sobre el que está el ratón brilla en el tablero */

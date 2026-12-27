@@ -27,6 +27,7 @@ import { armasPuestas, conArmaEnMano } from './equipo.js';
 import { casillasDeLaTirada, dadosDeMovimiento } from '../acciones/tirar_movimiento.js';
 import { tirarParaRomper } from './rotura_estados.js';
 import { aplicarDanoVinculo } from './vinculo.js';
+import { irAlPortal } from './portales.js';
 
 let enActivacionSincrona = false;
 
@@ -398,7 +399,15 @@ export function activarMonstruo(ctx, id, opciones = {}) {
   }
 
   // Sin plan ni hechizo disponible: aplicar IA (§5)
-  const planIa = planDeMonstruo(ctx.estado, id);
+  // 26/12/2026: sin camino andando, quien puede cruzar un espejo de la misión va hacia él; al otro lado sigue con lo que le quede.
+  const portal = irAlPortal(ctx, monstruo, M);
+  if (portal && !portal.cruza) {
+    ctx.estado.turno.actor = 'zargon';
+    return { suspendido: false };
+  }
+  const planIa = planDeMonstruo(portal
+    ? { ...ctx.estado, figuras: ctx.estado.figuras.map((f) => (f.id === id ? { ...f, movimiento: portal.restante } : f)) }
+    : ctx.estado, id);
   if (planIa.motivo) {
     ctx.emitir({
       tipo: 'monstruo_inactivo',

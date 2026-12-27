@@ -10,7 +10,7 @@ import { entradaCatalogo, figuraPorId } from './estado.js';
 import { infoGeometria, puedePasar } from '../geometria/geometria.js';
 import { casillasAlcanzables, casillasFosoParaMonstruos } from '../geometria/movimiento.js';
 import { resolverEntrada } from './efectos.js';
-import { lineaDeVisionHechizo, puedeLanzar, objetivosValidos } from './hechizos.js';
+import { comoTerror, lineaDeVisionHechizo, puedeLanzar, objetivosValidos } from './hechizos.js';
 import { estaDominada, refsGuardadosDeAtravesar } from './estados.js';
 import { umbralesDe, umbralEntre } from '../geometria/umbral.js';
 
@@ -366,7 +366,7 @@ export function elegirHechizoTerror(estado, monstruo) {
     const entrada = resuelta?.entrada ?? entradaCatalogo(estado, ref);
     if (!entrada) continue;
 
-    const esTerror = entrada.tipo === 'terror';
+    const esTerror = entrada.tipo === 'terror' || comoTerror(fig, ref);
     if (!esTerror) continue;
 
     const puede = puedeLanzar(estado, fig, ref);

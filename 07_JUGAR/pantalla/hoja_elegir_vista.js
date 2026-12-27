@@ -75,6 +75,24 @@ export function traducirModalidad(modalidad) {
   return modalidad ? String(modalidad).replace(/_/g, ' ') : '';
 }
 
+// R23 (26/12/2026): aviso informativo cuando un tiro a distancia pierde 1 dado.
+function textoTiroDificil(dificultad) {
+  if (dificultad?.resta !== 1) return '';
+  const causas = Array.isArray(dificultad.causas) ? dificultad.causas : [];
+  const enemigoDelante = causas.includes('enemigo_delante');
+  const medioCuerpo = causas.includes('medio_cuerpo');
+  if (enemigoDelante && medioCuerpo) {
+    return t('tiro_dificil_ambos', {}, 'Un dado menos: hay un enemigo delante y solo asoma medio cuerpo');
+  }
+  if (enemigoDelante) {
+    return t('tiro_dificil_enemigo_delante', {}, 'Un dado menos: hay un enemigo delante');
+  }
+  if (medioCuerpo) {
+    return t('tiro_dificil_medio_cuerpo', {}, 'Un dado menos: solo asoma medio cuerpo');
+  }
+  return '';
+}
+
 /**
  * Parte (a) de la arquitectura genérica de A8m-E4:
  * Prepara los datos concretos de usos (armas) y objetivos alcanzables (desde analisisAtaque)
@@ -204,6 +222,7 @@ export function prepararDatosAtaque(controlador, actorId, plantilla = {}) {
     const textoDist = dist != null ? `${dist} cas.` : '';
     const textoDados = dadosMod ? `${dadosMod} ${dadosMod === 1 ? 'dado' : 'dados'}` : '';
     const detalle = [textoDist, textoDados].filter(Boolean).join(' · ');
+    const aviso = textoTiroDificil(o.dificultad);
 
     return {
       id: o.id,
@@ -211,6 +230,7 @@ export function prepararDatosAtaque(controlador, actorId, plantilla = {}) {
       detalle,
       miniatura: minObj,
       modalidad: o.modalidad || null,
+      ...(aviso ? { aviso, avisoDados: aviso } : {}),
     };
   });
 
@@ -590,6 +610,20 @@ export function dibujarHojaElegir(doc, opciones = {}) {
       }
 
       infoObj.append(filaSup);
+
+      // Aviso informativo de dados (R23): no marca el objetivo como inútil ni cambia el botón de confirmar.
+      const textoAvisoDados = obj.util !== false
+        ? String(obj.avisoDados ?? obj.aviso ?? '').trim()
+        : '';
+      if (textoAvisoDados) {
+        btnObj.classList.add('con-aviso-dados');
+        const spanAvisoDados = doc.createElement('span');
+        spanAvisoDados.className = 'objetivo-aviso-dados';
+        spanAvisoDados.setAttribute('data-aviso-dados', 'true');
+        spanAvisoDados.textContent = textoAvisoDados;
+        infoObj.append(spanAvisoDados);
+      }
+
       btnObj.append(infoObj);
 
       btnObj.addEventListener('click', () => {

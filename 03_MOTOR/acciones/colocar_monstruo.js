@@ -7,6 +7,7 @@ import {
 } from '../nucleo/coordenadas.js';
 import { hechizosDeMonstruo } from '../nueva_partida.js';
 import { infoGeometria, puedePasar, salaDe } from '../geometria/geometria.js';
+import { ajustarRecienLlegado } from '../nucleo/ajustes_monstruos.js';
 
 export const tipo = 'colocar_monstruo';
 export const tanda = 'A3c';
@@ -275,6 +276,8 @@ export function aplicar(ctx, accion) {
     if (hechizos.length > 0) monstruo.hechizos = hechizos;
     ctx.estado.figuras.push(monstruo);
   }
+
+  ajustarRecienLlegado(ctx.estado, monstruo);
 
   const aparicion = {
     tipo: 'monstruo_aparece',

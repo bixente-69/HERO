@@ -16,6 +16,8 @@ import { formatearPartida, traducirFase, tituloDeMision, humanizarId, titulosAct
 import { crearRespaldoFigura, rectanguloDeEnfoque } from './mapa_vista.js';
 import { frasesActuales } from './textos.js';
 import { dibujarEscena } from './escena_vista.js';
+import { ajustesDeModo, seJuegaSoloEnPantalla } from '../controlador/solo_pantalla.js';
+import { RITMO, crearZargonVivo, pasoEsperaToque, pasoSobreElMapa } from './zargon_vivo.js';
 import { dibujarHojaElegir, prepararDatosAtaque } from './hoja_elegir_vista.js';
 import { construirModeloMagia, dibujarPreparacionMagia, dibujarOrdenMesa, reordenar } from './preparacion_vista.js';
 import { dibujarQuienJuega } from './quien_juega_vista.js';
@@ -182,6 +184,17 @@ function dibujarAvatarHeroe(doc, heroe, opciones) {
   return img;
 }
 
+/** Cómo se juega: con el tablero en la mesa (tirando los jugadores o la app) o solo en la pantalla. */
+const OPCIONES_DE_MODO = [['mesa', 'Tablero y tiro yo'], ['app', 'Tablero y tira la app'], ['pantalla', 'Solo pantalla']];
+
+/** ¿El mismo héroe aparece a más de una casilla de donde estaba? */
+export function haSaltado(antes, ahora) {
+  if (!antes?.pos || !ahora?.pos || antes.id !== ahora.id) return false;
+  const xy = (p) => [p.charCodeAt(0), Number(p.slice(1))];
+  const [[x1, y1], [x2, y2]] = [xy(antes.pos), xy(ahora.pos)];
+  return Math.max(Math.abs(x1 - x2), Math.abs(y1 - y2)) > 1;
+}
+
 /**
  * Monta la pantalla de Jugar en el nodo raíz dado.
  * @param {object} raiz - Nodo contenedor DOM mínimo.
@@ -262,6 +275,13 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
       linkEscena.setAttribute('href', new URL('./escena.css', import.meta.url).href);
       head.append(linkEscena);
     }
+    if (doc.head && !doc.head.querySelector?.('link[data-zargon-vivo]')) {
+      const linkVivo = doc.createElement('link');
+      linkVivo.setAttribute('rel', 'stylesheet');
+      linkVivo.setAttribute('data-zargon-vivo', '');
+      linkVivo.setAttribute('href', new URL('./zargon_vivo.css', import.meta.url).href);
+      doc.head.append(linkVivo);
+    }
     if (!existeCartaGeneradaEstilo) {
       const linkCarta = doc.createElement('link');
       linkCarta.setAttribute('rel', 'stylesheet');
@@ -305,6 +325,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
   let reveladasPrevias = null;
   let centradoInicialAplicado = false;
   let seguirHeroeEn = null;
+  let ultimosSitios = []; // dónde se pintó la última vez a cada héroe
 
   let modoSeleccion = null; // null | { plantilla, parametro, seleccionMultiple: [] }
   let modoUso = null; // null | { tipo, actor, uso, objetivo }
@@ -709,6 +730,87 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
   let registroPlegado = true;
   let heroeEnfocadoOrden = null;
 
+  function plantillaDeAtaque(item, actor) {
+    const plantilla = { ...item };
+    delete plantilla.modalidad;
+    const datosAtaque = prepararDatosAtaque(controlador, actor, plantilla);
+    // 13/12/2026: «desarmado» es solo la ficha de la hoja; al motor no se le pasa arma (si no, lo rechaza).
+    if (!plantilla.arma && datosAtaque.usoElegido && datosAtaque.usoElegido !== 'desarmado') {
+      plantilla.arma = datosAtaque.usoElegido;
+    }
+    return plantilla;
+  }
+
+  // 26/12/2026: aviso del segundo golpe del Azote de Orcos. Sale una vez por golpe; con «Ahora no» se puede dar luego desde «Acción».
+  let segundoGolpeAvisado = false;
+  let segundoGolpeALaVista = false;
+
+  function dibujarSegundoGolpe() {
+    const golpe = controlador?.segundoGolpe?.() ?? null;
+    if (!golpe) {
+      // Dado, deshecho o turno acabado: el próximo vuelve a avisar. Una tirada o pregunta que no sea de combate (beber, mover…) no
+      // cuenta: tras un «Ahora no» el aviso no debe salir otra vez.
+      const pendiente = controlador?.estado?.()?.pendiente;
+      if (pendiente == null || pendiente.dados?.combate) segundoGolpeAvisado = false;
+    }
+    if (!golpe || segundoGolpeAvisado || dialogoGuardar || modoSeleccion || modoUso) return null;
+    const arma = controlador.entrada?.(golpe.arma);
+    const nombreArma = arma?.nombre ?? golpe.arma;
+    const fondo = doc.createElement('div');
+    fondo.className = 'dialogo-guardar-fondo';
+    const dlg = doc.createElement('div');
+    dlg.setAttribute('data-zona', 'segundo-golpe');
+    dlg.setAttribute('role', 'dialog');
+    dlg.setAttribute('aria-modal', 'true');
+    dlg.setAttribute('aria-label', nombreArma);
+    let url = null;
+    try { url = arma?.miniatura ? opciones?.urlMiniatura?.(arma.miniatura) : null; } catch (_) { /* sin dibujo */ }
+    if (url) {
+      const dibujo = doc.createElement('img');
+      dibujo.setAttribute('src', url);
+      dibujo.setAttribute('alt', '');
+      dlg.append(dibujo);
+    }
+    const titulo = doc.createElement('h2');
+    titulo.textContent = t('segundo_golpe_titulo', { arma: nombreArma }, `Portas el ${nombreArma}`);
+    const texto = doc.createElement('p');
+    texto.textContent = t('segundo_golpe_texto', {}, 'Puedes atacar una segunda vez a un orco o goblin adyacente, al mismo o a otro. Si te mueves antes, lo pierdes.');
+    const quienes = doc.createElement('p');
+    quienes.setAttribute('data-valor', 'objetivos');
+    const cuenta = new Map();
+    for (const id of golpe.objetivos) {
+      const nombre = resolverNombreActor(id, controlador) || id;
+      cuenta.set(nombre, (cuenta.get(nombre) ?? 0) + 1);
+    }
+    const lista = [...cuenta].map(([nombre, n]) => (n > 1 ? `${nombre} ×${n}` : nombre)).join(', ');
+    quienes.textContent = t('segundo_golpe_objetivos', { lista }, `A tu alcance: ${lista}`);
+    const atacar = doc.createElement('button');
+    atacar.setAttribute('data-accion', 'segundo-golpe-atacar');
+    atacar.setAttribute('data-tecla', 'intro');
+    atacar.textContent = t('segundo_golpe_atacar', {}, 'Atacar');
+    atacar.addEventListener('click', () => {
+      segundoGolpeAvisado = true;
+      const item = (controlador.acciones(golpe.actor)?.lista ?? []).find((a) => a.tipo === 'atacar' && a.habilitada !== false);
+      if (item?.parametro) {
+        pestanaVentana = 'turno'; // la hoja para elegir enemigo va en esa pestaña
+        menuTurno = 'cerrado';
+        categoriaMenu = null;
+        modoSeleccion = {
+          plantilla: plantillaDeAtaque(item, golpe.actor), parametro: item.parametro, seleccionMultiple: [], origen: 'parametro', destinoPrevio: null,
+        };
+      }
+      render();
+    });
+    const luego = doc.createElement('button');
+    luego.setAttribute('data-accion', 'segundo-golpe-luego');
+    luego.setAttribute('data-tecla', 'esc');
+    luego.textContent = t('segundo_golpe_luego', {}, 'Ahora no');
+    luego.addEventListener('click', () => { segundoGolpeAvisado = true; render(); });
+    dlg.append(titulo, texto, quienes, atacar, luego);
+    fondo.append(dlg);
+    return fondo;
+  }
+
   function confirmarAtaqueActual(objId) {
     const modo = modoSeleccion;
     if (modo?.plantilla?.tipo !== 'atacar') return;
@@ -873,6 +975,10 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
       if (dialogoGuardar) {
         e.preventDefault?.();
         dialogoGuardar = null;
+        render();
+      } else if (segundoGolpeALaVista) {
+        e.preventDefault?.();
+        segundoGolpeAvisado = true;
         render();
       } else if (menuTurno !== 'cerrado') {
         e.preventDefault?.();
@@ -1426,6 +1532,35 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     }
   }
 
+  // «Todo en pantalla»: el turno de Zargon se juega solo. Tras deshacer no arranca hasta que se pulse (si no, no se podría volver atrás).
+  const zargonVivo = crearZargonVivo({
+    doc, t, coordenada: parseCoord, programar: opciones.programar ?? ((fn, ms) => setTimeout(fn, ms)), cancelar: opciones.cancelar ?? ((id) => clearTimeout(id)),
+  });
+  let zargonRetenido = false;
+  function seguirEscenaViva(id) {
+    if (!montada || controlador.escena()?.id !== id) return;
+    Promise.resolve(controlador.continuarEscena()).catch((err) => console.error('[DesHero] no se pudo seguir el turno de Zargon:', err));
+  }
+  function arrancarZargonVivo() {
+    if (!montada || zargonRetenido) return;
+    ejecutarAccion(async () => {
+      try {
+        const r = await controlador.turnoDeZargon();
+        if (r?.aceptada === false) zargonRetenido = true;
+        return r;
+      } catch (err) { zargonRetenido = true; throw err; }
+    });
+  }
+  let escenaViva = null; // la escena que ya está en pantalla: un repintado no la vuelve a crear
+  const relojesEscena = new Set(); // los de la tirada de movimiento y la Ráfaga: al salir de la partida se paran todos
+  const pararRelojesEscena = () => { for (const id of relojesEscena) (opciones.cancelar ?? clearTimeout)(id); relojesEscena.clear(); };
+  const programarTirada = (fn, ms) => {
+    let id = null;
+    id = (opciones.programar ?? setTimeout)(() => { relojesEscena.delete(id); fn(); }, ms);
+    relojesEscena.add(id);
+    return id;
+  };
+
   // Suscripción al controlador
   let desuscribir = null;
   if (typeof controlador?.suscribir === 'function') {
@@ -1436,6 +1571,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
       if (notif?.tipo === 'rechazo') {
         avisoLocal = { tipo: 'error', texto: textoMotivo(notif.rechazo, notif.detalle) };
       } else if (notif?.tipo === 'cambio') {
+        zargonRetenido = Boolean(notif.repeticion);
         if (!notif.repeticion) {
           const eventosObjetivo = (notif.eventos ?? []).filter((ev) => ev?.tipo === 'objetivo_avanzado' || ev?.tipo === 'objetivo_cumplido');
           const eventoEntrada = (notif.eventos ?? []).find((ev) => ev?.tipo === 'heroe_entra' || ev?.tipo === 'heroe_sin_sitio');
@@ -1844,28 +1980,11 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
 
       const rotulo = doc.createElement('strong');
       rotulo.className = 'rotulo-dados';
-      rotulo.textContent = '¿Quién tira los dados?';
+      rotulo.textContent = '¿Cómo vais a jugar?';
 
-      const segmentos = doc.createElement('div');
-      segmentos.className = 'control-segmentado';
-      segmentos.setAttribute('data-campo', 'modo-dados');
-      segmentos.setAttribute('role', 'radiogroup');
-      segmentos.setAttribute('aria-label', 'Quién tira los dados');
-      for (const [valor, texto] of [['mesa', 'Yo, en la mesa'], ['app', 'La app']]) {
-        const boton = doc.createElement('button');
-        boton.setAttribute('data-valor', valor);
-        boton.setAttribute('role', 'radio');
-        boton.className = `btn-segmento${modoDadosElegido === valor ? ' activo' : ''}`;
-        boton.setAttribute('aria-checked', modoDadosElegido === valor ? 'true' : 'false');
-        boton.textContent = texto;
-        boton.addEventListener('click', () => {
-          modoDadosElegido = valor;
-          render();
-        });
-        segmentos.append(boton);
-      }
+      const segmentos = dibujarSelectorDeModo();
 
-      activo.append(avatares, nombres, rotulo, segmentos);
+      activo.append(avatares, nombres, rotulo, ...segmentos);
 
       if (!campanaDatos) {
         const btnPractica = doc.createElement('button');
@@ -1924,26 +2043,9 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     }
     const rotulo = doc.createElement('strong');
     rotulo.className = 'rotulo-dados';
-    rotulo.textContent = '¿Quién tira los dados?';
-    const segmentos = doc.createElement('div');
-    segmentos.className = 'control-segmentado';
-    segmentos.setAttribute('data-campo', 'modo-dados');
-    segmentos.setAttribute('role', 'radiogroup');
-    segmentos.setAttribute('aria-label', 'Quién tira los dados');
-    for (const [valor, texto] of [['mesa', 'Yo, en la mesa'], ['app', 'La app']]) {
-      const boton = doc.createElement('button');
-      boton.setAttribute('data-valor', valor);
-      boton.setAttribute('role', 'radio');
-      boton.className = `btn-segmento${modoDadosElegido === valor ? ' activo' : ''}`;
-      boton.setAttribute('aria-checked', modoDadosElegido === valor ? 'true' : 'false');
-      boton.textContent = texto;
-      boton.addEventListener('click', () => {
-        modoDadosElegido = valor;
-        render();
-      });
-      segmentos.append(boton);
-    }
-    activo.append(avatares, nombres, rotulo, segmentos);
+    rotulo.textContent = '¿Cómo vais a jugar?';
+    const segmentos = dibujarSelectorDeModo();
+    activo.append(avatares, nombres, rotulo, ...segmentos);
 
     paso.append(activo);
     return paso;
@@ -2016,6 +2118,50 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     }
   }
 
+  const idMisionElegida = () => (campanaDatos?.paquete ?? paqueteImportado ?? paqueteCargado)?.id ?? paqueteElegidoId;
+
+  /** «Solo pantalla» elegido para otra misión no vale en una «En construcción»: ahí se empieza con el tablero y la app tira. */
+  const modoParaEmpezar = () => (modoDadosElegido === 'pantalla' && !seJuegaSoloEnPantalla(idMisionElegida()) ? 'app' : modoDadosElegido);
+
+  /** «¿Cómo vais a jugar?»: los botones y, si la misión aún necesita el tablero, el aviso. */
+  function dibujarSelectorDeModo() {
+    const elegido = modoParaEmpezar();
+    const enConstruccion = !seJuegaSoloEnPantalla(idMisionElegida());
+    const segmentos = doc.createElement('div');
+    segmentos.className = 'control-segmentado';
+    segmentos.setAttribute('data-campo', 'modo-dados');
+    segmentos.setAttribute('role', 'radiogroup');
+    segmentos.setAttribute('aria-label', 'Cómo vais a jugar');
+    for (const [valor, texto] of OPCIONES_DE_MODO) {
+      const boton = doc.createElement('button');
+      boton.setAttribute('data-valor', valor);
+      boton.setAttribute('role', 'radio');
+      boton.className = `btn-segmento${elegido === valor ? ' activo' : ''}`;
+      boton.setAttribute('aria-checked', elegido === valor ? 'true' : 'false');
+      boton.textContent = texto;
+      if (valor === 'pantalla' && enConstruccion) {
+        boton.disabled = true;
+        boton.setAttribute('disabled', '');
+        const nota = doc.createElement('small');
+        nota.className = 'modo-en-construccion';
+        nota.textContent = 'En construcción';
+        boton.append(nota);
+      } else {
+        boton.addEventListener('click', () => {
+          modoDadosElegido = valor;
+          render();
+        });
+      }
+      segmentos.append(boton);
+    }
+    if (!enConstruccion) return [segmentos];
+    const aviso = doc.createElement('p');
+    aviso.className = 'practica-aviso';
+    aviso.setAttribute('data-zona', 'aviso-solo-pantalla');
+    aviso.textContent = 'Esta misión todavía necesita el tablero: tiene reglas que la app aún no aplica sola.';
+    return [segmentos, aviso];
+  }
+
   async function empezarPartidaElegidaSinCerrojo(tieneMision, misiones) {
     let mision = campanaDatos?.paquete || paqueteImportado || paqueteCargado;
     if (!mision && paqueteElegidoId) mision = await opciones?.cargarPaquete?.(paqueteElegidoId);
@@ -2045,7 +2191,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
           if (typeof j.jugador === 'string' && j.jugador.trim()) item.jugador = j.jugador.trim();
           return item;
         }),
-        ajustes: { dados_heroes: modoDadosElegido },
+        ajustes: ajustesDeModo(modoParaEmpezar()),
         adaptar: Boolean(adaptarElegido),
       };
       if (campanaDatos) {
@@ -2076,7 +2222,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
       ejecutarAccion(async () => {
         const payloadNueva = {
           paquete: mision,
-          ajustes: { dados_heroes: modoDadosElegido },
+          ajustes: ajustesDeModo(modoParaEmpezar()),
           adaptar: Boolean(adaptarElegido),
         };
         if (campanaDatos) {
@@ -2568,7 +2714,15 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
       raiz.removeAttribute('data-seleccion');
     }
 
-    const sit = typeof controlador?.situacion === 'function' ? controlador.situacion() : {};
+    let sit = typeof controlador?.situacion === 'function' ? controlador.situacion() : {};
+    // El motor ya ha acabado el turno: mientras se ve, la pantalla no adelanta ni el final de la partida ni las preguntas.
+    const mapaVivo = pasoEscena?.en_vivo ? (controlador.mapaDeEscena?.() ?? null) : null;
+    const quedaPregunta = sit?.pendiente != null;
+    const vivoDeZargon = Boolean(mapaVivo) && pasoEscena.en_vivo === 'zargon';
+    if (vivoDeZargon) sit = { ...sit, fase: 'zargon', fin: null, pendiente: null, turno: { ...(sit.turno ?? {}), actor: pasoEscena.atacante?.id ?? null } };
+    else if (mapaVivo) sit = { ...sit, fase: 'heroes', fin: null, pendiente: null };
+    const esperaZargonVivo = !pasoEscena && sit.todo_en_pantalla === true && sit.fase === 'zargon' && !sit.pendiente && !sit.fin && !zargonRetenido;
+    if (vivoDeZargon || esperaZargonVivo) raiz.setAttribute('data-zargon-vivo', 'true'); else raiz.removeAttribute('data-zargon-vivo');
     if (sit.fase !== 'preparacion') {
       seleccionMagia = {};
     }
@@ -2700,11 +2854,16 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
       ? t('dados_la_app', {}, 'Dados: la app')
       : t('dados_en_la_mesa', {}, 'Dados: en la mesa');
     const ahoraDesc = modoActualDados === 'app' ? 'la app' : 'en la mesa';
-    btnModoDados.textContent = textoModo;
+    btnModoDados.textContent = sit.todo_en_pantalla ? t('modo_solo_pantalla', {}, 'Solo pantalla') : textoModo;
     btnModoDados.setAttribute(
       'aria-label',
       t('cambiar_modo_dados_aria', { ahora: ahoraDesc }, `Cambiar el modo de dados (ahora: ${ahoraDesc})`)
     );
+    if (sit.todo_en_pantalla) {
+      btnModoDados.disabled = true;
+      btnModoDados.setAttribute('disabled', '');
+      btnModoDados.setAttribute('aria-label', t('modo_solo_pantalla_aria', {}, 'Se juega solo en la pantalla, sin tablero'));
+    }
     btnModoDados.addEventListener('click', () => {
       const siguienteModo = modoActualDados === 'app' ? 'mesa' : 'app';
       ejecutarAccion(async () => {
@@ -3293,7 +3452,9 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
       const pExplica = doc.createElement('p');
       pExplica.setAttribute('data-zona', 'explica-preparacion');
       pExplica.className = 'explica-preparacion';
-      pExplica.textContent = t('explica_preparacion', {}, 'Cuando tengas el tablero montado en la mesa y los héroes listos, pulsa «Iniciar misión»: los héroes entran por la escalera y empieza el primer turno.');
+      pExplica.textContent = controlador?.todoEnPantalla?.()
+        ? t('explica_preparacion_pantalla', {}, 'Con los héroes listos, pulsa «Iniciar misión»: entran por la escalera y empieza el primer turno.')
+        : t('explica_preparacion', {}, 'Cuando tengas el tablero montado en la mesa y los héroes listos, pulsa «Iniciar misión»: los héroes entran por la escalera y empieza el primer turno.');
       zonaPrep.append(pExplica);
 
       const textoMisionPrep = paqActual?.texto ?? (typeof controlador?.texto === 'function' ? controlador.texto() : null);
@@ -3587,16 +3748,8 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
               return;
             }
             if (item.parametro) {
-              const plantilla = { ...item };
-              if (item.tipo === 'atacar') {
-                delete plantilla.modalidad;
-                const actId = item.actor || sit.turno?.actor || sit.actor;
-                const datosAtaque = prepararDatosAtaque(controlador, actId, plantilla);
-                // 13/12/2026: «desarmado» es solo la ficha de la hoja; al motor no se le pasa arma (si no, lo rechaza).
-                if (!plantilla.arma && datosAtaque.usoElegido && datosAtaque.usoElegido !== 'desarmado') {
-                  plantilla.arma = datosAtaque.usoElegido;
-                }
-              }
+              const plantilla = item.tipo === 'atacar'
+                ? plantillaDeAtaque(item, item.actor || sit.turno?.actor || sit.actor) : { ...item };
               modoSeleccion = {
                 plantilla,
                 parametro: item.parametro,
@@ -3799,7 +3952,11 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     }
 
     // 4. Mapa (data-zona="mapa")
-    const mapaModelo = typeof controlador?.mapa === 'function' ? controlador.mapa() : null;
+    const mapaModelo = mapaVivo ?? (typeof controlador?.mapa === 'function' ? controlador.mapa() : null);
+    if (mapaVivo && zargonVivo.esNuevo(pasoEscena)) {
+      if (pasoEscena.tipo === 'movimiento') seguirHeroeEn = pasoEscena.hasta;
+      else if (pasoEscena.tipo === 'objetivo') seguirHeroeEn = mapaVivo.figuras.find((f) => f.id === pasoEscena.atacante?.id)?.pos ?? null;
+    }
     const actorActivo = sit.turno?.actor ?? sit.actor;
 
     let posActiva = null;
@@ -3811,6 +3968,12 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
       const primerHeroe = mapaModelo.figuras.find((f) => (f.bando === 'heroe' || f.bando === 'aliado') && f.pos);
       if (primerHeroe?.pos) posActiva = primerHeroe.pos;
     }
+
+    // un espejo o una trampilla saca al héroe lejos de la casilla tocada: el mapa va con él, aunque el turno ya sea de otro
+    const sitios = (mapaModelo?.figuras ?? []).filter((f) => f.bando === 'heroe').map((f) => ({ id: f.id, pos: f.pos ?? null }));
+    const salto = sitios.find((s) => haSaltado(ultimosSitios.find((u) => u.id === s.id), s));
+    if (centradoInicialAplicado && salto) seguirHeroeEn = salto.pos;
+    ultimosSitios = sitios;
 
     if (!centradoInicialAplicado && posActiva) {
       vista.celda = 48;
@@ -3865,7 +4028,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
         }
       } catch (_) { /* sin marcas en el mapa: la lista de la hoja sigue valiendo */ }
     }
-    const modoMapa = pasoEscena?.tipo === 'movimiento'
+    const modoMapa = pasoEscena?.tipo === 'movimiento' && !mapaVivo
       ? {
           plantilla: { tipo: 'mover' },
           parametro: { opciones: [{ pos: pasoEscena.hasta, ruta: pasoEscena.ruta ?? [], coste: pasoEscena.gastadas ?? 0 }] },
@@ -4287,18 +4450,28 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
           tamVentana = tam;
         },
       });
-      fragmentos.push(ventanaJuego);
+      if (!vivoDeZargon && !esperaZargonVivo) fragmentos.push(ventanaJuego);
     }
 
     const dialogo = dibujarDialogoGuardar();
     if (dialogo) fragmentos.push(dialogo);
-    if (pasoEscena) {
+    const avisoGolpe = pasoEscena ? null : dibujarSegundoGolpe(); // primero se ve entera la tirada del golpe anterior
+    segundoGolpeALaVista = avisoGolpe != null;
+    if (avisoGolpe) {
+      for (const fragmento of fragmentos) fragmento.setAttribute?.('inert', '');
+      fragmentos.push(avisoGolpe);
+    }
+    const sobreElMapa = Boolean(mapaVivo) && pasoSobreElMapa(pasoEscena);
+    if (escenaViva && escenaViva.id !== pasoEscena?.id) { pararRelojesEscena(); escenaViva = null; } // los dados de la escena que se va
+    if (pasoEscena && !sobreElMapa) {
       try {
         const esUltimaDeZargon = pasoEscena.indice != null && pasoEscena.indice === pasoEscena.total
           && typeof controlador?.cierreZargonPendiente === 'function' && controlador.cierreZargonPendiente()
-          && sit?.pendiente == null; // si después hay que responder algo, el turno no se acaba aún
-        const escenaVista = dibujarEscena(doc, pasoEscena, {
+          && !quedaPregunta; // si después hay que responder algo, el turno no se acaba aún
+        const escenaVista = mapaVivo && escenaViva?.id === pasoEscena.id ? escenaViva.nodo : dibujarEscena(doc, pasoEscena, {
           ...opciones,
+          ...(sit.todo_en_pantalla ? { sinTablero: true, tiradaMovimientoMs: RITMO.tiradaMovimiento, programar: programarTirada } : {}),
+          ...(mapaVivo ? { animacion: zargonVivo.animacion(), alTiro: (nodo, acabar) => zargonVivo.apuntar(pasoEscena, nodo, acabar) } : {}),
           ...(esUltimaDeZargon ? { etiquetaContinuar: t('zargon_siguiente_turno', {}, 'Siguiente turno') } : {}),
           entradaDe: (ref) => controlador.entrada(ref),
           hojaDe: (id) => controlador.hoja(id),
@@ -4330,13 +4503,33 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
         if (pasoEscena.tipo !== 'movimiento') {
           for (const fragmento of fragmentos) fragmento.setAttribute?.('inert', '');
         }
+        if (mapaVivo && !pasoEsperaToque(pasoEscena)) escenaVista.setAttribute('data-en-vivo', 'true');
+        escenaViva = mapaVivo ? { id: pasoEscena.id, nodo: escenaVista } : null;
         fragmentos.push(escenaVista);
       } catch (_) {
         avisoLocal = { tipo: 'error', texto: 'No se pudo mostrar esta parte de la jugada. Seguimos con la siguiente.' };
         Promise.resolve(controlador?.continuarEscena?.()).then(() => { if (montada) render(); }).catch(() => { if (montada) render(); });
       }
     }
+    if (mapaVivo && !pasoEsperaToque(pasoEscena) && pasoEscena.tipo !== 'tirada_movimiento') {
+      if (sobreElMapa) for (const fragmento of fragmentos) fragmento.setAttribute?.('inert', '');
+      const quien = pasoEscena.atacante?.nombre ?? pasoEscena.actor?.nombre ?? (vivoDeZargon ? 'Zargon' : pasoEscena.defensor?.nombre ?? '');
+      const n = pasoEscena.ruta?.length ?? 0;
+      const mensaje = pasoEscena.tipo === 'movimiento' ? (n === 1 ? `${quien}: 1 casilla` : `${quien}: ${n} casillas`)
+        : pasoEscena.tipo === 'inactivo' ? `${quien}: sin acción`
+        : pasoEscena.tipo === 'objetivo' ? `${quien}: a por ${pasoEscena.defensor?.nombre ?? 'un héroe'}`
+        : pasoEscena.defensor && pasoEscena.defensor.nombre !== quien ? `${quien} contra ${pasoEscena.defensor.nombre}` : quien;
+      if (vivoDeZargon || !sobreElMapa) fragmentos.push(zargonVivo.dibujarBarra(mensaje));
+    } else if (esperaZargonVivo) {
+      fragmentos.push(zargonVivo.dibujarBarra(sit.zargon?.resumen?.tipo === 'terminar_turno' && !controlador.cierreZargonPendiente?.()
+        && !(controlador.estado?.()?.turno?.monstruos_activados?.length > 0)
+        ? t('zargon_sin_monstruos_a_la_vista', {}, 'No hay ningún monstruo a la vista: Zargon no hace nada este turno.')
+        : t('zargon_titulo', {}, 'Turno de Zargon')));
+    }
     raiz.replaceChildren(...fragmentos);
+    if (mapaVivo) zargonVivo.ensenar(pasoEscena, raiz, () => seguirEscenaViva(pasoEscena.id));
+    else if (esperaZargonVivo) zargonVivo.anunciar(`${sit.ronda}`, arrancarZargonVivo);
+    else zargonVivo.parar();
     const idHeroeConFoco = heroeEnfocadoOrden || doc?.activeElement?.getAttribute?.('data-orden-heroe');
     if (idHeroeConFoco) {
       const idParaEnfocar = idHeroeConFoco;
@@ -4400,6 +4593,8 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
   // Función de desmontaje
   function desmontar() {
     montada = false;
+    zargonVivo.parar();
+    pararRelojesEscena();
     hojaEquipar?.cerrar();
     if (typeof bajaVolver === 'function') bajaVolver();
     if (typeof bajaRetener === 'function') bajaRetener();
@@ -4431,6 +4626,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     raiz.removeAttribute('data-seleccion');
     raiz.removeAttribute('data-con-barra');
     raiz.removeAttribute('data-mesa');
+    raiz.removeAttribute('data-zargon-vivo');
     if (enPantallaCompleta()) alternarPantallaNavegador();
   }
 

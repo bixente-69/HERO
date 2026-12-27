@@ -1,6 +1,7 @@
 import { frasesActuales, segunTablero, t } from './textos.js';
 import { dibujarCartaEscena } from './carta_escena.js';
 import { dibujarRafaga } from './escena_rafaga.js';
+import { crearTiroDificil } from './escena_tiro.js';
 
 export const ICONOS_DADO = Object.freeze({
   calavera: '<svg viewBox="0 0 48 48" role="img" aria-label="calavera"><path fill="#1c1812" d="M24 5c-10 0-16 6.5-16 15 0 5.2 2.6 8.6 6 10.6V38h6v-3.5h2V38h4v-3.5h2V38h6v-7.4c3.4-2 6-5.4 6-10.6C40 11.5 34 5 24 5z"/><circle cx="17" cy="21" r="4.4" fill="#fffdf6"/><circle cx="31" cy="21" r="4.4" fill="#fffdf6"/><path fill="#fffdf6" d="M24 25l-3 6h6z"/></svg>',
@@ -948,9 +949,9 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     const titulo = el(doc, 'h2', 'momento-titulo', { id: 'momento-titulo' }); titulo.textContent = seguro(paso.titulo, 'Un giro inesperado');
     const texto = el(doc, 'p', 'momento-texto'); texto.textContent = seguro(paso.texto);
     contenido.append(ceja, titulo, texto);
-    if (paso.mesa) {
+    if (paso.mesa && !(opciones.sinTablero && paso.solo_mesa)) { // «poned las fichas»: sin tablero no hace falta decirlo
       const mesa = el(doc, 'aside', 'momento-mesa', { 'data-zona': 'momento-mesa' });
-      const etiqueta = el(doc, 'strong', 'momento-mesa-titulo'); etiqueta.textContent = 'En la mesa';
+      const etiqueta = el(doc, 'strong', 'momento-mesa-titulo'); etiqueta.textContent = opciones.sinTablero ? 'Tened en cuenta' : 'En la mesa';
       const instruccion = el(doc, 'span', 'momento-mesa-texto'); instruccion.textContent = seguro(paso.mesa);
       mesa.append(etiqueta, instruccion); contenido.append(mesa);
     }
@@ -1031,7 +1032,7 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     const nacida = ahora();
     raiz.addEventListener('click', () => { if (ahora() - nacida >= 500) continuar(); });
     doc.addEventListener?.('keydown', alTeclado);
-    temporizador = programar(continuar, reduce ? 2500 : 3000);
+    temporizador = programar(continuar, opciones.tiradaMovimientoMs ?? (reduce ? 2500 : 3000));
     return raiz;
   }
   const tiempos = { rodarMs: 900, pcMs: 600, ...(opciones.animacion || {}) };
@@ -1483,19 +1484,33 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     boton.disabled = false;
     boton.removeAttribute('disabled');
   };
-  if (anima) {
+  // El aviso comparte el reloj inyectable con la tirada para que ambas fases sean una sola secuencia.
+  const programarDados = opciones.programar || ((fn, ms) => setTimeout(fn, ms));
+  const iniciarDados = () => { if (anima) {
+    Object.assign(tiempos, opciones.animacion); // «Solo pantalla»: la velocidad pudo cambiar durante el aviso
     const nodosDados = mesa.querySelectorAll ? Array.from(mesa.querySelectorAll('.escena-dado')) : [];
-    setTimeout(() => {
+    programarDados(() => {
       for (const n of nodosDados) {
         n.classList.remove('rodando');
         n.classList.add('cae');
       }
       const ms = cambiaPc ? Math.max(0, numero(tiempos.pcMs)) : 0;
-      ms ? setTimeout(terminar, ms) : terminar();
+      ms ? programarDados(terminar, ms) : terminar();
     }, Math.max(0, numero(tiempos.rodarMs)));
   } else {
     terminar();
-  }
+  } };
+  const tiro = paso.tipo === 'ataque' && paso.tiro_dificil ? crearTiroDificil(doc, paso, opciones, {
+    el, dado, crearSvg: crearNodoSvg,
+    frase: (clave, defecto) => f(frases, clave, defecto),
+  }, () => {
+    if (tiro?.remove) tiro.remove();
+    else if (tiro?.parentNode) tiro.parentNode.replaceChildren(...tiro.parentNode.children.filter((n) => n !== tiro));
+    iniciarDados();
+  }) : null;
+  if (tiro) {
+    boton.disabled = true; boton.setAttribute('disabled', ''); raiz.append(tiro);
+  } else iniciarDados();
   return raiz;
 }
 

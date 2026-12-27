@@ -1,6 +1,6 @@
 # Cuaderno de juego de HERO
 
-<!-- cuaderno: actualizado 2026-12-26 · app 0.41.0 -->
+<!-- cuaderno: actualizado 2026-12-26 · app 0.41.7 -->
 
 Aquí está **cómo se juega** con HERO y **qué reglas valen ahora mismo**: las del reglamento y las que hemos cambiado nosotros (las «reglas de la casa», con su número R1, R2…). Cada vez que cambia una regla, cambia este cuaderno. Lo nuevo sale arriba, en «Novedades».
 
@@ -9,6 +9,14 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 ## Novedades
 <!-- para: ambos -->
 
+- **26/12/2026 · versión 0.41.7** · **Tres misiones más en «Solo pantalla»**: *Luna* 6, *Luna* 7 y *Tormento* 7. La app aplica sola sus reglas (la estatua, los espejos, las trampillas, las momias que sorprenden, el orden de las gemas…), también jugando con tablero. Quedan 21 **«En construcción»**.
+- **26/12/2026 · versión 0.41.7** · **Cofres con trampa (R24)**: si antes habéis buscado trampas en la sala, el cofre se abre sin daño. Vale también en el *Libro original* 5, 9 y 11. Y si un espejo o una trampilla lleva a un héroe a otra parte, el mapa va con él. Las misiones cambian en las partidas nuevas; las ya empezadas guardan su copia.
+- **26/12/2026 · versión 0.41.6** · **«Solo pantalla»: jugar sin tablero.** Al empezar una partida hay una tercera forma de jugar: la app tira los dados, mueve las figuras y juega sola el turno de Zargon, que se ve andar por el mapa. 24 misiones salen **«En construcción»** para este modo y siguen necesitando el tablero. Con tablero no cambia nada, y las partidas ya empezadas siguen igual.
+- **26/12/2026 · versión 0.41.5** · **Tiro difícil (R23)**: disparar a un enemigo que tiene **otro enemigo delante**, o al que **solo se le ve medio cuerpo**, quita **1 dado** de ataque. La hoja de atacar lo avisa antes, y una animación con el punto de mira explica por qué. En partidas ya empezadas vale desde el siguiente disparo.
+- **26/12/2026 · versión 0.41.4** · **Azote de Orcos (R12)**: el segundo golpe vale también contra goblins, al mismo enemigo o a otro que tengas al lado, y sale un aviso para darlo. Si eliges «Ahora no», puedes darlo luego desde «Acción».
+- **26/12/2026 · versión 0.41.3** · **Al caer a 0**: los botones para salvarse dicen el nombre de la cura («Lanzar Cura Corporal», «Beber Poción curativa»). Antes salía un texto interno del juego. La regla no cambia.
+- **26/12/2026 · versión 0.41.2** · **Espada de Rey**: Vaerix y Galaden tampoco pueden usarla en la misión. Su carta la prohíbe a los personajes mágicos, y la hoja de equipo ya no les dejaba.
+- **26/12/2026 · versión 0.41.1** · **Las cosas de un héroe caído (R21)**: al morir sale una escena con lo que deja, y su cuerpo queda en el mapa con una calavera. Se recogen con **Buscar tesoro** desde una casilla **contigua**: gasta la acción y vale con monstruos a la vista. Antes era gratis y desde cualquier punto de la habitación. Vale también en partidas ya empezadas.
 - **26/12/2026 · versión 0.41.0** · **Tienda con las cartas contadas (R22)**: si marcáis la casilla en la tienda del pueblo, solo se vende lo que tengáis en cartas. Lo que un héroe compra deja de estar a la venta, y vuelve cuando lo gasta, lo vende o muere con ello. Viene apagado; se elige en cada campaña.
 - **26/12/2026 · versión 0.41.0** · **Los cinco pergaminos del Alquimista ahora son hechizos que se aprenden (R22)**: solo los héroes que ya usan hechizos, para siempre, una vez por misión. Cambian de precio y cuestan Mente según su nivel. Los que ya teníais comprados siguen siendo de un solo uso.
 - **26/12/2026 · versión 0.41.0** · **Escudo vikingo**: Vaerix y Galaden ya no pueden usarlo. Su carta lo prohíbe a los personajes mágicos. Y el **Martillo Sagrado**, que es solo para ellos, ya les funciona también en la misión.
@@ -73,6 +81,9 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 
 - **La app hace de Zargon**: lleva el mapa con niebla, los monstruos, las trampas, los tesoros, los sucesos de la misión y el turno de los monstruos.
 - **En la mesa** ponéis las miniaturas y movéis las figuras como dice la app. Los dados los puede tirar la app o los tiráis vosotros y los apuntáis (en **Ajustes**; se puede cambiar a mitad de partida).
+- **Tres formas de jugar**, que se eligen al empezar en «¿Cómo vais a jugar?»: **Tablero y tiro yo** (miniaturas y dados en la mesa), **Tablero y tira la app** (miniaturas en la mesa, dados en la app) y **Solo pantalla** (sin tablero ni dados).
+- **Solo pantalla**: el turno de Zargon avanza solo. Las figuras andan por el mapa y cada ataque se cierra a los pocos segundos. Abajo hay una barra con **Pausa**, **Saltar** y **×1/×2**. Se sigue esperando un toque cuando cae un héroe, en las escenas de la historia y en la Ráfaga Arcana. Con tablero nada avanza solo.
+- **«En construcción»**: 21 misiones tienen reglas que la app todavía no aplica sola, así que no se pueden empezar en «Solo pantalla»: *Cripta* 2 y 5; *Luna* 2, 4, 5 y 9; *Maga* 2, 4, 5, 6, 7 y 10; *Retorno* 5, 6 y 10; *Telor* 4, 9 y 12; *Tormento* 3, 5 y 11. Con tablero se juegan como siempre.
 - **El héroe es del jugador**: su hoja está en «Mis héroes» y en una campaña se lleva el mismo héroe de una misión a otra. El equipo que lleva puesto se aplica solo a sus tiradas.
 - **Monstruos y personajes de la historia** los mueve la app. Los que os acompañan (por ejemplo, alguien a quien hay que escoltar) son **aliados**: los monstruos pueden atacarlos.
 - **Figuras sin límite (R4)**: si la misión pide otro orco, sale otro orco aunque en la caja no queden. En la mesa poned la miniatura que más se parezca; manda la carta de la app.
@@ -83,7 +94,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 1. **Juegan los héroes**, uno detrás de otro.
 2. Cada héroe **se mueve y hace una acción**, o **hace la acción y luego se mueve**. No vale moverse un poco, actuar y seguir moviéndose (la única excepción es el Hacha de mano vikinga: se lanza a mitad del movimiento y luego sigues).
 3. **Acciones** (solo una por turno): atacar · lanzar un hechizo · buscar tesoro · buscar puertas secretas · buscar trampas · desactivar una trampa. En DesHero también: **usar una habilidad** que gaste acción, **usar un pergamino** (cuenta como lanzar un hechizo) y **descansar**.
-4. **Gratis** (no gastan acción): abrir una puerta, mirar, **beber una poción**, recoger cosas y dar un objeto. En la app están en el botón **«…»**.
+4. **Gratis** (no gastan acción): abrir una puerta, mirar, **beber una poción**, recoger cosas del suelo y dar un objeto. En la app están en el botón **«…»**.
 5. Cuando han jugado todos los héroes, **juega Zargon**: cada monstruo se mueve y ataca o lanza un hechizo.
 
 **Descansar** (regla de DesHero): gastas el turno entero sin moverte ni actuar y recuperas **1 PM** (punto de mente). Nunca pasas de tu máximo.
@@ -124,6 +135,7 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 - Se busca en la habitación o el tramo de pasillo donde estás.
 - El tesoro solo está en habitaciones, y **cada héroe lo busca una vez por habitación**.
 - Si buscas tesoro en un cofre o mueble con trampa **sin haber buscado trampas antes**, la trampa salta y se acaba tu turno.
+- **Cofres con trampa de una misión (R24)**: basta con que alguien haya buscado trampas en esa sala; entonces el cofre se abre sin daño. Una **llave** vale si la lleva cualquiera del grupo; un **amuleto** solo le sirve a quien lo lleva.
 
 ## Muebles
 <!-- para: deshero -->
@@ -153,7 +165,8 @@ Si en una partida la app hace algo distinto de lo que pone aquí, apúntalo y av
 - **Cuerpo a cuerpo**: contra un enemigo pegado a ti. En diagonal solo con armas que lo permitan (Espada larga, Bastón, Catalizador arcano…) y si se ve el enemigo: en una esquina con pared basta con ver medio enemigo; si la esquina está cerrada por los dos lados, o hay una pared recta en medio, no (R8).
 - **Armas lanzadas (R13)**: se tiran los dados de la carta del arma: **Daga 1, Hacha Enana 2, Hacha de mano vikinga 1, Lanza 2**, la lance quien la lance. El arma se pierde al lanzarla.
 - **Galaden (R13)**: 2 dados con el arco. De cerca, los del arma que use (Espada Corta 2, Daga 1); la app cambia sola a esa arma si el enemigo está pegado.
-- **A distancia**: arco, armas arrojadizas, hechizos de ataque. Necesitas **ver** al objetivo: una línea recta sin paredes, puertas cerradas, figuras ni muebles altos por medio.
+- **A distancia**: arco, armas arrojadizas, hechizos de ataque. Necesitas **ver** al objetivo: una línea recta sin paredes, puertas cerradas ni muebles altos por medio. Un **compañero** en medio corta el tiro. Un **enemigo** en medio, no: es un tiro difícil. A los hechizos los corta cualquier figura.
+- **Tiro difícil (R23)**: con un arma a distancia o lanzada tiras **1 dado menos** si hay **otro enemigo por delante** en la línea del tiro, o si del objetivo **solo asoma medio cuerpo** tras una esquina o un mueble alto. Si pasan las dos cosas, sigue siendo 1 dado, y siempre tiras al menos 1. La hoja de atacar te lo dice antes de disparar. No afecta a los hechizos, a la Ráfaga Arcana ni al cuerpo a cuerpo.
 - **Rozando la punta de una esquina** (la línea pasa justo por el pico de una pared): desde ahí se ve medio cuerpo del enemigo. Se puede **lanzar un hechizo**, pero **no disparar** (la app te dirá que es casi imposible).
 - **Dados de combate**: el que ataca tira sus dados; cada **calavera** es un golpe. El que defiende tira los suyos: el héroe para con **escudo blanco**, el monstruo con **escudo negro**. **Daño = calaveras − escudos** (mínimo 0).
 - **Tus dados** son los que salen en tu carta y en tu hoja: **ya incluyen el arma y la armadura que llevas puestas**. Un arma no se suma a otra: cuenta la que usas en ese ataque, la de cerca o la de distancia (R14).
@@ -219,7 +232,7 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 - **Artefactos de ataque y defensa (R7)**: los que suben los dados ahora **sí cuentan en partida**.
 - **Armas contra un tipo de enemigo (R7)**: si un arma da más dados contra cierto enemigo, la app los suma al atacarle.
 - **Artefactos de los jefes (R12)**: el arma u objeto de un jefe es para el héroe que da el **golpe final**. Si su clase no puede usarlo, pasa solo al héroe más cercano que sí pueda.
-- **Azote de Orcos (R12)**: 2 dados, no la usa el Mago. Si atacas con ella a un **orco**, puedes atacar **otra vez** en el mismo turno, a ese o a otro orco que tengas al lado, sin moverte entre los dos golpes. El botón «Acción» dice «Ataca otra vez».
+- **Azote de Orcos (R12)**: 2 dados, no la usa el Mago. Si atacas con ella a un **orco o goblin**, puedes atacar **otra vez** en el mismo turno, a ese o a otro orco o goblin que tengas al lado, sin moverte entre los dos golpes. La carta solo dice orcos; los goblins son regla de la casa. Tras el primer golpe sale un aviso; si eliges «Ahora no», puedes darlo luego desde «Acción».
 - **Casillas extra (R7)**: las raquetas y los brazales que dan movimiento lo suman siempre que los lleves. Las pociones que dan casillas, solo al beberlas.
 - **Catalizador arcano (R7)**: el arma de Vaerix. **2 dados cuerpo a cuerpo**, también en diagonal. No dispara: su ataque a distancia es la Ráfaga Arcana.
 - **Varita de Celeridad (R7)**: con ella puedes lanzar **un segundo hechizo, distinto del primero, en el mismo turno**. Basta con llevarla. Cada hechizo cuesta sus puntos de Mente, y si la acción la gastas en otra cosa (atacar, buscar…) no hay hechizo extra.
@@ -250,7 +263,7 @@ Las cifras de cada héroe (PC, PM, dados, movimiento) son las de su carta: míra
 - Sale **solo ese héroe** y cobra; los demás pueden seguir buscando tesoros o abriendo salas. Quien sale no vuelve a entrar.
 - Si el botón «Salir de la partida» no aparece, no se puede salir desde ahí. La app no explica por qué: puede haber una trampa escondida. En la escalera o la salida se puede salir siempre.
 - No vale en las misiones de **huir**, ni en las que llegan enemigos sin parar, ni en **Barak Tor** (misión 12).
-- **Las cosas del caído (R17)**: gratis, en su turno, un héroe que esté en la misma habitación puede recogerlas, aunque haya monstruos a la vista. Si no queda allí ningún héroe vivo y actúa un monstruo, se las queda él.
+- **Las cosas del caído (R21)**: el cuerpo se queda en su casilla, marcado con una calavera. Un héroe que esté en una casilla **contigua** (no en diagonal) o en la misma puede usar **Buscar tesoro** para recogerlo todo de una vez. Gasta su acción, no saca carta de tesoro y vale **con monstruos a la vista**. Lo que cabe en un hueco libre se lo pone; lo que su clase no puede usar pasa al héroe más cercano que sí pueda. Los monstruos no se llevan nada.
 - **Si se pierde el Filo del Espíritu (R17)**: al empezar **Retorno a Barak Tor** sin él, aparece en la escalera y lo guarda el primer héroe que pueda empuñarlo. El Mago no puede.
 - Un héroe muerto queda fuera de esa misión. En la siguiente se puede seguir con un héroe nuevo.
 - **Campañas**: cada misión empieza con el héroe como acabó la anterior. Entre misiones se pasa por el **pueblo**, donde se compra equipo con el oro ganado. En la Armería y la Choza decides qué lleva **puesto** y qué va **en la mochila** (lo puesto es lo que usará en la misión siguiente); en la Taberna puedes pasar objetos de un héroe a otro.

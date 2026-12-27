@@ -1,0 +1,78 @@
+/* «Todo en pantalla»: barra del turno de Zargon (pausa, saltar, velocidad). Va por encima de las cartas del ataque. */
+[data-zona="zargon-vivo"] {
+  position: fixed;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 200020;
+  box-sizing: border-box;
+  width: min(calc(100vw - 16px), 560px);
+  min-height: 60px;
+  padding: 7px 8px 7px 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #f8ecd2;
+  background: #241a10;
+  border: 1px solid #8a6a35;
+  border-radius: 12px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .55);
+  font: 16px/1.25 system-ui, "Segoe UI", sans-serif;
+}
+[data-zona="zargon-vivo"] p { flex: 1; min-width: 0; margin: 0; font-weight: 600; text-wrap: balance; }
+[data-zona="zargon-vivo"] .zv-botones { flex: none; display: flex; gap: 6px; }
+[data-zona="zargon-vivo"] button {
+  min-width: 46px;
+  min-height: 44px;
+  padding: 4px 11px;
+  color: #f8ecd2;
+  background: #3a2a18;
+  border: 1px solid #8a6a35;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+[data-zona="zargon-vivo"] [data-accion="pausa-zargon"] { min-width: 72px; }
+[data-zona="zargon-vivo"] button:hover { background: #4d3820; }
+[data-zona="zargon-vivo"] button:focus-visible { outline: 3px solid #f0c766; outline-offset: 1px; }
+[data-zona="zargon-vivo"][data-parado="true"] [data-accion="pausa-zargon"] { color: #241a10; background: #f0c766; }
+
+/* el tablero deja libre la franja de la barra: ninguna ficha anda por debajo */
+[data-jugar="raiz"][data-zargon-vivo="true"] .mapa-visor { height: calc(100% - 84px); flex: none; }
+/* lo que contaría el final antes de verlo, o no se puede usar mientras se mira */
+[data-jugar="raiz"][data-zargon-vivo="true"] .franja-ultimo,
+[data-jugar="raiz"][data-zargon-vivo="true"] [data-zona="franja-ultimo"],
+[data-jugar="raiz"][data-zargon-vivo="true"] [data-accion="deshacer"],
+[data-jugar="raiz"][data-zargon-vivo="true"] [data-accion="rehacer"],
+[data-jugar="raiz"][data-zargon-vivo="true"] [data-zona="modo-dados"] { visibility: hidden; }
+
+/* las cartas dejan sitio a la barra y no enseñan su «Continuar» ni la cuenta de pasos */
+[data-zona="escena"][data-en-vivo="true"] { padding-bottom: 84px; }
+[data-zona="escena"][data-en-vivo="true"] .escena-pie,
+[data-zona="escena"][data-en-vivo="true"] .escena-progreso { display: none; }
+/* el aviso del tiro difícil no baja hasta la barra */
+[data-zona="escena"][data-en-vivo="true"] .tiro-dificil { bottom: 84px; }
+[data-jugar="raiz"] .elemento-mapa.figura[data-andando="true"] { z-index: 30; animation: none; }
+/* en el móvil no se puede bajar a mirar los dados en dos segundos: se quita lo que no cambia para que todo quepa de una vez */
+@media (orientation: portrait), (max-width: 699px) {
+  [data-zona="escena"][data-en-vivo="true"] .escena-banner-arma,
+  [data-zona="escena"][data-en-vivo="true"] .escena-trayectoria,
+  [data-zona="escena"][data-en-vivo="true"] .escena-cifras { display: none; }
+  /* las parejas de dados, de dos en dos: con cinco golpes en fila de a uno, el daño quedaba debajo de la barra */
+  [data-zona="escena"][data-en-vivo="true"] .escena-duelos-grid { gap: 5px; margin: 2px 0; }
+  [data-zona="escena"][data-en-vivo="true"] [data-escena="duelo"] { gap: 4px; padding: 3px 5px; }
+  [data-zona="escena"][data-en-vivo="true"] [data-escena="duelo"] .duelo-dado.escena-dado,
+  [data-zona="escena"][data-en-vivo="true"] .duelo-vacio { width: 34px; height: 34px; }
+  [data-zona="escena"][data-en-vivo="true"] .duelo-efecto-superpuesto .escena-efecto { width: 34px; height: 34px; }
+  [data-zona="escena"][data-en-vivo="true"] .duelo-flecha { font-size: 14px; }
+  [data-zona="escena"][data-en-vivo="true"] .duelo-etiqueta { font-size: 11px; padding: 2px 5px; }
+  [data-zona="escena"][data-en-vivo="true"] .escena-carta { width: min(100%, calc(29vh * 5 / 7)); }
+  [data-zona="zargon-vivo"] { font-size: 15px; padding-left: 10px; gap: 7px; }
+  [data-zona="zargon-vivo"] button { padding: 4px 8px; }
+  [data-zona="zargon-vivo"] [data-accion="pausa-zargon"] { min-width: 62px; }
+}
+/* sin botón que lo frene, el resultado no se adelanta a los dados */
+[data-zona="escena"][data-en-vivo="true"][data-escena-estado="animando"] .escena-dados:has(.rodando) ~ * { visibility: hidden; }
+/* sin tablero no hay otro modo al que cambiar: la pastilla solo informa */
+[data-jugar="raiz"] [data-zona="modo-dados"][disabled]::after { content: none; }

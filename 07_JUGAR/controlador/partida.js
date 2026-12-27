@@ -24,6 +24,7 @@ import { ponerReglasAlDia } from './reglas_al_dia.js';
 import { esDibujoPropio } from '../../05_NUCLEO/src/imagenes_propias.js';
 import { premiosPorEntregar, resultadoParaCampana } from './campana.js';
 import { magiaGuardada } from './magia_guardada.js';
+import { mapaTrasSucesos } from './mapa_vivo.js';
 import { suelosVisibles, losetasVisibles, fondoDeEscena, FONDOS_GENERALES } from './suelos.js';
 import {
   crearSobre,
@@ -82,6 +83,9 @@ export function crearControlador(deps = {}) {
   let pasosEscena = [];
   let escenaActual = null;
   let bufferEventos = [];
+  // «Todo en pantalla»: mapa de cada paso (id del paso → mapa) y mapa de cuando empezaron los sucesos sin contar.
+  let mapasDePaso = new Map();
+  let mapaAntesDeSucesos = null;
   let contadorPasos = 0;
   // A8p (22/11/2026): «Turno de Zargon» con UN clic. Mientras es true, al acabar de moverse y atacar todos los monstruos (y de verse sus
   // escenas, que siguen pidiendo «Continuar» tras cada acción porque hay un tablero y figuras de verdad que mover) el turno de Zargon
@@ -177,6 +181,13 @@ export function crearControlador(deps = {}) {
   const cacheSobres = new Map();
   
   function escena() { return escenaActual ? structuredClone(escenaActual) : null; }
+  /** Sin tablero en la mesa: la partida se ve y se juega entera en la pantalla (y los dados los tira la app). */
+  function todoEnPantalla() {
+    const ajustes = partidaActual?.estado?.ajustes;
+    return ajustes?.tablero === 'pantalla' && ajustes?.dados_heroes === 'app';
+  }
+  /** El tablero tal como va en la escena que se enseña, o null si se juega con tablero. */
+  function mapaDeEscena() { return escenaActual ? (mapasDePaso.get(escenaActual.id) ?? null) : null; }
   function hayEscena() { return escenaActual != null; }
   function escenasRestantes() { return pasosEscena.length + (escenaActual ? 1 : 0); }
   
@@ -186,6 +197,7 @@ export function crearControlador(deps = {}) {
       escenaActual = pasosEscena.shift();
     } else {
       escenaActual = null;
+      mapasDePaso = new Map();
     }
     notificarSuscriptores({ tipo: 'escena', escena: escena() });
     const resultado = { ok: true, quedan: escenasRestantes() };
@@ -296,6 +308,8 @@ export function crearControlador(deps = {}) {
   function vaciarEscenas() {
     pasosEscena = [];
     escenaActual = null;
+    mapasDePaso = new Map();
+    mapaAntesDeSucesos = null;
     bufferEventos = [];
     cierreZargonAutomatico = false;
   }
@@ -1126,6 +1140,10 @@ export function crearControlador(deps = {}) {
       if (accion?.tipo === 'iniciar_mision' && accion.orden == null && ordenMesaElegido) {
         accionAEjecutar = { ...accion, orden: [...ordenMesaElegido] };
       }
+      const faseAntes = partidaActual.estado?.turno?.fase;
+      const enVivo = escenasHabilitadas && todoEnPantalla() && (faseAntes === 'zargon' || faseAntes === 'heroes');
+      if (!enVivo) mapaAntesDeSucesos = null;
+      else if (!mapaAntesDeSucesos || bufferEventos.length === 0) mapaAntesDeSucesos = modeloMapa(motor, partidaActual.estado);
       const res = typeof opts.rngAntes === 'number'
         ? motor.aplicarEnPartida(partidaActual, accionAEjecutar, { rng_antes: opts.rngAntes })
         : motor.aplicarEnPartida(partidaActual, accionAEjecutar);
@@ -1232,11 +1250,16 @@ export function crearControlador(deps = {}) {
           if (corte >= 0) porContar = bufferEventos.splice(corte);
         }
         try {
-          const nuevosPasos = construirGuion(bufferEventos, lectorEscena());
+          const nuevosPasos = construirGuion(bufferEventos, lectorEscena(), { conSuceso: Boolean(mapaAntesDeSucesos), conHeroes: Boolean(mapaAntesDeSucesos) });
           if (Array.isArray(nuevosPasos) && nuevosPasos.length > 0) {
+            const mapaFinal = mapaAntesDeSucesos ? modeloMapa(motor, partidaActual.estado) : null;
             nuevosPasos.forEach((paso, k) => {
               contadorPasos += 1;
               paso.id = `p${contadorPasos}`;
+              if (mapaAntesDeSucesos) {
+                mapasDePaso.set(paso.id, mapaTrasSucesos(mapaAntesDeSucesos, bufferEventos.slice(0, paso.suceso), mapaFinal));
+                paso.en_vivo = faseAntes;
+              }
               paso.indice = k + 1;
               paso.total = nuevosPasos.length;
             });
@@ -1249,6 +1272,8 @@ export function crearControlador(deps = {}) {
         } catch (err) {
           diagnosticosLista.push({ mensaje: 'error_guion', detalle: String(err?.message ?? err) });
         }
+        // lo que queda por contar (Tónico) parte del tablero con lo ya contado
+        if (mapaAntesDeSucesos && porContar.length > 0) mapaAntesDeSucesos = mapaTrasSucesos(mapaAntesDeSucesos, bufferEventos);
         bufferEventos = porContar;
       }
 
@@ -1461,6 +1486,15 @@ export function crearControlador(deps = {}) {
       const n = (v, uno, varios) => `${v} ${v === 1 ? uno : varios}`;
       pendiente.aviso = `${quien} saca ${n(golpes ?? 0, 'calavera', 'calaveras')} y tu tirada de defensa ${escudos > 0 ? `para ${escudos}` : 'no para ninguna'}.`;
     }
+    if (pendiente?.para === 'salvar_heroe') {
+      // El motor solo da el identificador («hechizo:…», «pocion:…», «morir»): aquí se pone lo que lee el jugador.
+      for (const opcion of pendiente.opciones) {
+        const [clase, ref] = String(opcion.id).split(/:(.*)/s);
+        if (opcion.id === 'morir') opcion.etiqueta ??= 'No usar nada: muere';
+        else if (clase === 'pocion') opcion.etiqueta ??= `Beber ${entrada(ref)?.nombre ?? 'la poción'}`;
+        else if (clase === 'hechizo') opcion.etiqueta ??= `Lanzar ${entrada(ref)?.nombre ?? 'el hechizo de curar'}`;
+      }
+    }
     const modo_dados = est.ajustes?.dados_heroes ?? 'mesa';
 
     let zargon = null;
@@ -1623,6 +1657,7 @@ export function crearControlador(deps = {}) {
       zargon,
       fin,
       modo_dados,
+      todo_en_pantalla: todoEnPantalla(),
       puede_deshacer: puedeDeshacer(),
       puede_rehacer: puedeRehacer(),
     };
@@ -2219,6 +2254,18 @@ export function crearControlador(deps = {}) {
     return motor.analisisAtaque(partidaActual.estado, { ...opts, actor });
   }
 
+  /** 26/12/2026: segundo golpe del Azote de Orcos por dar y a quién puede ir ({ actor, arma, objetivos }), o null si no lo hay. */
+  function segundoGolpe() {
+    const est = partidaActual?.estado;
+    if (!est || est.pendiente != null || est.turno?.ataque_adicional) return null;
+    const actor = est.turno?.actor;
+    const arma = motor.armaDelSegundoAtaque?.(est, (est.figuras ?? []).find((f) => f.id === actor)) ?? null;
+    if (arma == null) return null;
+    const plantilla = motor.accionesPosibles(est, actor).find((a) => a.tipo === 'atacar');
+    const objetivos = plantilla ? motor.objetivosValidos(est, plantilla) : [];
+    return objetivos.length > 0 ? { actor, arma, objetivos } : null;
+  }
+
   function armasDelHeroe(actor) {
     if (!partidaActual?.estado) return [];
     const act = actor ?? actorActivo();
@@ -2500,6 +2547,8 @@ export function crearControlador(deps = {}) {
     _motor: motor,
     escena,
     hayEscena,
+    mapaDeEscena,
+    todoEnPantalla,
     escenasRestantes,
     continuarEscena,
     nueva,
@@ -2565,6 +2614,7 @@ export function crearControlador(deps = {}) {
     esBloqueCaido,
     analisisAtaque,
     armasDelHeroe,
+    segundoGolpe,
     repartoDeMagia,
     heroesConMagiaGuardada,
     usosHechizo,

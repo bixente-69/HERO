@@ -2263,11 +2263,19 @@
      "tipo": "inicio"
     },
     "repite": false,
-    "titulo": "La Luna del Terror",
-    "texto": "La luz violeta fortalece a cada enemigo del templo.",
-    "mesa": "Todos los monstruos lanzan un dado de ataque adicional durante esta misión.",
+    "titulo": "Bajo la luna violeta",
+    "texto": "El resplandor de la luna violeta llena de furia a todos los monstruos, que ganan un dado de ataque más cada uno.",
+    "mesa": "La app ya suma el dado.",
+    "solo_mesa": true,
     "imagen": "escena.luna.luna",
-    "efectos": []
+    "efectos": [
+     {
+      "tipo": "ajustar_figuras",
+      "todos": true,
+      "ataque": 1,
+      "futuros": true
+     }
+    ]
    },
    {
     "id": "m07_amuleto_a",
@@ -2294,6 +2302,110 @@
     ]
    },
    {
+    "id": "m07_amuleto_b1",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "O4"
+     ]
+    },
+    "repite": false,
+    "titulo": "Hallazgo entre los restos",
+    "texto": "Rebuscando entre los restos de la sala, encontráis también un Amuleto Lunar.",
+    "mesa": null,
+    "imagen": "escena.luna.amuleto",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "objetos": [
+       "amuletos_lunares"
+      ],
+      "junto_a_carta": true
+     }
+    ]
+   },
+   {
+    "id": "m07_amuleto_b2",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "T8"
+     ]
+    },
+    "repite": false,
+    "titulo": "Hallazgo entre los restos",
+    "texto": "Rebuscando entre los restos de la sala, encontráis también un Amuleto Lunar.",
+    "mesa": null,
+    "imagen": "escena.luna.amuleto",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "objetos": [
+       "amuletos_lunares"
+      ],
+      "junto_a_carta": true
+     }
+    ]
+   },
+   {
+    "id": "m07_amuleto_b3",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "R11"
+     ]
+    },
+    "repite": false,
+    "titulo": "Hallazgo entre los restos",
+    "texto": "Rebuscando entre los restos de la sala, encontráis también un Amuleto Lunar.",
+    "mesa": null,
+    "imagen": "escena.luna.amuleto",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "objetos": [
+       "amuletos_lunares"
+      ],
+      "junto_a_carta": true
+     }
+    ]
+   },
+   {
+    "id": "m07_amuleto_e",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "S4"
+     ]
+    },
+    "repite": false,
+    "titulo": "Junto al banco del alquimista",
+    "texto": "Junto al banco del alquimista descubrís un Amuleto Lunar y una poción listos para llevar.",
+    "mesa": null,
+    "imagen": "escena.luna.amuleto",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "amuletos_lunares"
+      ],
+      "pociones_azar": 1,
+      "pociones": [
+       "pocion_curacion_luna",
+       "pocion_curacion_menor_luna",
+       "pocion_defensa_luna",
+       "pocion_fuerza_luna",
+       "pocion_heroica_luna",
+       "pocion_piel_congelada_luna",
+       "pocion_restablecimiento_luna",
+       "pocion_velocidad_luna"
+      ]
+     }
+    ]
+   },
+   {
     "id": "m07_escamas",
     "cuando": {
      "tipo": "buscar_tesoro_en",
@@ -2302,11 +2414,21 @@
      ]
     },
     "repite": false,
-    "titulo": "El cofre de la luna",
-    "texto": "Bajo el emblema lunar descansan las Escamas de Elethorn.",
-    "mesa": "Si quien abre no posee un Amuleto Lunar, pierde 2 puntos de Cuerpo; la trampa no se detecta ni desarma.",
+    "titulo": "Escamas de Elethorn",
+    "texto": "Abrís un cofre marcado con el emblema de la luna. En su interior os aguarda una armadura élfica: las Escamas de Elethorn.",
+    "mesa": null,
     "imagen": "escena.luna.cofre",
     "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 2,
+      "cifra": "cuerpo",
+      "a": "heroe",
+      "si": {
+       "sin_objeto": "amuletos_lunares",
+       "de": "heroe"
+      }
+     },
      {
       "tipo": "tesoro",
       "oro": 0,
@@ -2323,14 +2445,33 @@
      "tipo": "llegar",
      "casillas": [
       "M10"
-     ]
+     ],
+     "sala": true,
+     "cada_heroe": true,
+     "si": {
+      "sin_objeto": "amuletos_lunares",
+      "de": "heroe"
+     }
     },
     "repite": false,
-    "titulo": "La mirada de piedra",
-    "texto": "La estatua vierte una oleada de terror sobre quien entra sin protección lunar.",
-    "mesa": "La primera vez que cada héroe sin Amuleto Lunar entre aquí, la estatua le lanza un Hechizo de Terror.",
+    "titulo": "Mirada de terror",
+    "texto": "Los ojos de la estatua se encienden de pronto y lanzan un hechizo de terror sobre quien ha entrado sin Amuleto Lunar.",
+    "mesa": null,
     "imagen": "escena.general.trampa",
-    "efectos": []
+    "efectos": [
+     {
+      "tipo": "hechizo",
+      "hechizos": [
+       "hechizo_miedo",
+       "hechizo_dormir_terror",
+       "hechizo_tempestad_terror",
+       "hechizo_bola_en_llamas",
+       "hechizo_dominacion"
+      ],
+      "desde": "N10",
+      "nombre": "La estatua"
+     }
+    ]
    },
    {
     "id": "m07_sombra_f",
@@ -2338,12 +2479,18 @@
      "tipo": "llegar",
      "casillas": [
       "X8"
-     ]
+     ],
+     "sala": true,
+     "cada_heroe": true,
+     "si": {
+      "sin_objeto": "amuletos_lunares",
+      "de": "heroe"
+     }
     },
     "repite": false,
-    "titulo": "Oscuridad cortante",
-    "texto": "La grieta opuesta apenas ilumina esta cámara helada.",
-    "mesa": "Solo tira si este héroe entra por primera vez y no lleva Amuleto Lunar.",
+    "titulo": "Mordisco en la penumbra",
+    "texto": "La sala está casi a oscuras. Quien entra sin un Amuleto Lunar siente cómo la propia oscuridad le muerde.",
+    "mesa": null,
     "imagen": "escena.general.trampa",
     "efectos": [
      {
@@ -2382,9 +2529,9 @@
      ]
     },
     "repite": false,
-    "titulo": "Luz entre las ruinas",
-    "texto": "Un Amuleto Lunar y un frasco intacto brillan en la estancia.",
-    "mesa": "Entrega además una poción al azar.",
+    "titulo": "Destellos entre las ruinas",
+    "texto": "Entre las ruinas de la estancia veis brillar un Amuleto Lunar junto a un frasco intacto.",
+    "mesa": null,
     "imagen": "escena.general.tesoro",
     "efectos": [
      {
@@ -2393,7 +2540,40 @@
       "repartir": false,
       "objetos": [
        "amuletos_lunares"
+      ],
+      "pociones_azar": 1,
+      "pociones": [
+       "pocion_curacion_luna",
+       "pocion_curacion_menor_luna",
+       "pocion_defensa_luna",
+       "pocion_fuerza_luna",
+       "pocion_heroica_luna",
+       "pocion_piel_congelada_luna",
+       "pocion_restablecimiento_luna",
+       "pocion_velocidad_luna"
       ]
+     }
+    ]
+   },
+   {
+    "id": "m07_ilusion",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "K5"
+     ]
+    },
+    "repite": false,
+    "titulo": "Una vasija ilusoria",
+    "texto": "La vasija luminosa de la biblioteca era solo una ilusión y se desvanece ante vosotros. Al abrir el cofre, comprobáis que está vacío.",
+    "mesa": null,
+    "imagen": "escena.luna.reflejo",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": []
      }
     ]
    },
@@ -2402,38 +2582,76 @@
     "cuando": {
      "tipo": "llegar",
      "casillas": [
-      "K5"
-     ]
+      "K2"
+     ],
+     "si": {
+      "con_objeto": "amuletos_lunares",
+      "de": "heroe"
+     }
     },
     "repite": true,
-    "titulo": "El espejo se vuelve líquido",
-    "texto": "El reflejo se abre hacia una versión oscura e invertida del templo.",
-    "mesa": "Solo puede cruzar quien lleve un Amuleto Lunar. Para volver, pisad el otro espejo: está justo encima de donde aparecéis.",
+    "titulo": "Al otro lado del espejo",
+    "texto": "La superficie del espejo se vuelve líquida y el héroe que porta un Amuleto Lunar lo atraviesa hacia un reflejo oscuro del templo.",
+    "mesa": "Desde ahora, los espectros también pueden cruzar los espejos.",
     "imagen": "escena.luna.portal",
     "efectos": [
      {
       "tipo": "teletransporte",
-      "a": "K15"
+      "a": "K17"
+     },
+     {
+      "tipo": "portal_monstruos",
+      "refs": [
+       "espectro"
+      ],
+      "entre": [
+       "K2",
+       "K18"
+      ]
      }
     ]
+   },
+   {
+    "id": "m07_portal_cerrado",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "K2"
+     ],
+     "cada_heroe": true,
+     "si": {
+      "sin_objeto": "amuletos_lunares",
+      "de": "heroe"
+     }
+    },
+    "repite": false,
+    "titulo": "El espejo permanece sólido",
+    "texto": "El espejo solo devuelve la imagen del héroe. Sin un Amuleto Lunar es imposible atravesar este umbral.",
+    "mesa": null,
+    "imagen": "escena.luna.portal",
+    "efectos": []
    },
    {
     "id": "m07_portal_vuelta",
     "cuando": {
      "tipo": "llegar",
      "casillas": [
-      "K14"
-     ]
+      "K18"
+     ],
+     "si": {
+      "con_objeto": "amuletos_lunares",
+      "de": "heroe"
+     }
     },
     "repite": true,
-    "titulo": "El otro espejo",
-    "texto": "En el templo oscuro brilla un segundo espejo. Al cruzarlo volvéis al mundo de siempre.",
-    "mesa": "Los espectros también pueden usarlo.",
+    "titulo": "Regreso por el espejo",
+    "texto": "El héroe vuelve a cruzar el espejo y regresa al templo.",
+    "mesa": null,
     "imagen": "escena.luna.portal",
     "efectos": [
      {
       "tipo": "teletransporte",
-      "a": "K6"
+      "a": "K3"
      }
     ]
    },
@@ -2447,8 +2665,8 @@
     },
     "repite": false,
     "titulo": "Cenizas de Fénix",
-    "texto": "En la biblioteca del reflejo espera una urna cálida junto a una poción.",
-    "mesa": "Entrega también una poción al azar.",
+    "texto": "En la biblioteca del reflejo encontráis una urna aún tibia con las Cenizas de Fénix y una poción.",
+    "mesa": null,
     "imagen": "escena.general.tesoro",
     "efectos": [
      {
@@ -2457,7 +2675,58 @@
       "repartir": false,
       "objetos": [
        "cenizas_fenix"
+      ],
+      "pociones_azar": 1,
+      "pociones": [
+       "pocion_curacion_luna",
+       "pocion_curacion_menor_luna",
+       "pocion_defensa_luna",
+       "pocion_fuerza_luna",
+       "pocion_heroica_luna",
+       "pocion_piel_congelada_luna",
+       "pocion_restablecimiento_luna",
+       "pocion_velocidad_luna"
       ]
+     }
+    ]
+   },
+   {
+    "id": "m07_trampilla_norte",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "Q12"
+     ]
+    },
+    "repite": true,
+    "titulo": "Tablas que ceden",
+    "texto": "Las tablas ceden bajo el peso del héroe, que termina saliendo por la otra trampilla.",
+    "mesa": null,
+    "imagen": "escena.maga.trampillas",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "U15"
+     }
+    ]
+   },
+   {
+    "id": "m07_trampilla_sur",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "U15"
+     ]
+    },
+    "repite": true,
+    "titulo": "Tablas que ceden",
+    "texto": "Las tablas ceden bajo el peso del héroe, que termina saliendo por la otra trampilla.",
+    "mesa": null,
+    "imagen": "escena.maga.trampillas",
+    "efectos": [
+     {
+      "tipo": "teletransporte",
+      "a": "Q12"
      }
     ]
    }
@@ -3573,6 +3842,431 @@
      "fuente": "Ilustración generada por IA (Codex, 23/11/2026) en el estilo de las ilustraciones del usuario"
     }
    },
+   "pocion_curacion_luna": {
+    "origen": "heroquest",
+    "w": null,
+    "h": null,
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/pocion_curacion_luna.png",
+    "miniatura_estado": "adaptada",
+    "tienda": "alquimista",
+    "ambito_venta": "campana",
+    "campanas": [
+     "luna"
+    ],
+    "coste_oro": 500,
+    "ataque_dados": null,
+    "defensa_dados": null,
+    "expansion": "luna_del_terror",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "pocion_curacion_luna",
+    "nombre": "Poción de Curación (Luna del Terror)",
+    "texto_carta": "Un elixir azul que emite un brillante resplándor y cuyo sabor evoca tu hogar.\nBebe esta Poción para tirar 1 Dado Rojo y recuperar ese número de Puntos Corporales (no puede ser mayor que el total de tus Puntos Corporales)",
+    "nombre_en_carta": "Poción de Curación",
+    "etiqueta_carta": null,
+    "ambientacion": "Un elixir azul que emite un brillante resplándor y cuyo sabor evoca tu hogar.",
+    "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p02», transcrita por agy",
+    "fiabilidad": "transcripcion_ia",
+    "pagina_pdf": 2,
+    "notas_transcripcion": "En la carta impresa dice «resplándor» con tilde en la a, y la frase entre paréntesis no lleva punto final.",
+    "categoria": "pocion",
+    "uso": "una_vez",
+    "momento": "cualquier_momento",
+    "efectos": [
+     "cura_cuerpo",
+     "consumible"
+    ],
+    "bonus": {
+     "pc_curados": "1 Dado Rojo"
+    },
+    "tiradas": [
+     "dado_rojo"
+    ],
+    "cantidad": null,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_pocion_curacion_luna.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "aparece_en": [
+     "camp_hq_junglas_de_delthrak",
+     "junglas_m01_bienvenidos_a_la_jungla",
+     "junglas_m06_las_camaras_de_kadum_thrak",
+     "junglas_m08_el_templo_en_ruinas",
+     "junglas_m09_la_necropolis",
+     "junglas_m15_camino_c_el_puente"
+    ]
+   },
+   "pocion_curacion_menor_luna": {
+    "origen": "heroquest",
+    "w": null,
+    "h": null,
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/pocion_curacion_menor_luna.png",
+    "miniatura_estado": "adaptada",
+    "tienda": "alquimista",
+    "ambito_venta": "campana",
+    "campanas": [
+     "luna"
+    ],
+    "coste_oro": 200,
+    "ataque_dados": null,
+    "defensa_dados": null,
+    "expansion": "luna_del_terror",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "pocion_curacion_menor_luna",
+    "nombre": "Poción de Curación Menor (Luna del Terror)",
+    "texto_carta": "Un elixir azul que emite un leve resplandor y cuyo sabor evoca tu hogar.\nBebe esta Poción para recuperar un máximo de 2 Puntos Corporales.",
+    "nombre_en_carta": "Poción de Curación Menor",
+    "etiqueta_carta": null,
+    "ambientacion": "Un elixir azul que emite un leve resplandor y cuyo sabor evoca tu hogar.",
+    "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p02», transcrita por agy",
+    "fiabilidad": "transcripcion_ia",
+    "pagina_pdf": 2,
+    "notas_transcripcion": null,
+    "categoria": "pocion",
+    "uso": "una_vez",
+    "momento": "cualquier_momento",
+    "efectos": [
+     "cura_cuerpo",
+     "consumible"
+    ],
+    "bonus": {
+     "pc_curados": 2
+    },
+    "cantidad": null,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_pocion_curacion_menor_luna.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "pocion_defensa_luna": {
+    "origen": "heroquest",
+    "w": null,
+    "h": null,
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/pocion_defensa_luna.png",
+    "miniatura_estado": "adaptada",
+    "tienda": null,
+    "coste_oro": null,
+    "ataque_dados": null,
+    "defensa_dados": null,
+    "expansion": "luna_del_terror",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "pocion_defensa_luna",
+    "nombre": "Poción de Defensa (Luna del Terror)",
+    "texto_carta": "Al fin y al cabo, la principal baza ofensiva de un Héroe es una buena defensa.\nBebe esta Poción para tirar 2 Dados adicionales la próxima vez que tires Dados de Defensa.",
+    "nombre_en_carta": "Poción de Defensa",
+    "etiqueta_carta": "Elaborada",
+    "ambientacion": "Al fin y al cabo, la principal baza ofensiva de un Héroe es una buena defensa.",
+    "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p01», transcrita por agy",
+    "fiabilidad": "transcripcion_ia",
+    "pagina_pdf": 1,
+    "notas_transcripcion": null,
+    "categoria": "pocion",
+    "elaborada": true,
+    "uso": "una_vez",
+    "momento": "cualquier_momento",
+    "efectos": [
+     "dados_defensa_extra",
+     "consumible"
+    ],
+    "bonus": {
+     "dados_defensa_extra": 2
+    },
+    "cantidad": null,
+    "se_elabora_con": [
+     "flor_misteriosa_luna"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_pocion_defensa_luna.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "pocion_fuerza_luna": {
+    "origen": "heroquest",
+    "w": null,
+    "h": null,
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/pocion_fuerza_luna.png",
+    "miniatura_estado": "adaptada",
+    "tienda": null,
+    "coste_oro": null,
+    "ataque_dados": null,
+    "defensa_dados": null,
+    "expansion": "luna_del_terror",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "pocion_fuerza_luna",
+    "nombre": "Poción de Fuerza (Luna del Terror)",
+    "texto_carta": "Que tu próximo golpe sea certero.\nBebe esta Poción para tirar 2 Dados adicionales la próxima vez que tires Dados de Ataque.",
+    "nombre_en_carta": "Poción de Fuerza",
+    "etiqueta_carta": "Elaborada",
+    "ambientacion": "Que tu próximo golpe sea certero.",
+    "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p02», transcrita por agy",
+    "fiabilidad": "transcripcion_ia",
+    "pagina_pdf": 2,
+    "notas_transcripcion": null,
+    "categoria": "pocion",
+    "elaborada": true,
+    "uso": "una_vez",
+    "momento": "cualquier_momento",
+    "efectos": [
+     "dados_ataque_extra",
+     "consumible"
+    ],
+    "bonus": {
+     "dados_ataque_extra": 2
+    },
+    "cantidad": null,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_pocion_fuerza_luna.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "pocion_heroica_luna": {
+    "origen": "heroquest",
+    "w": null,
+    "h": null,
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/pocion_heroica_luna.png",
+    "miniatura_estado": "adaptada",
+    "tienda": null,
+    "coste_oro": null,
+    "ataque_dados": null,
+    "defensa_dados": null,
+    "expansion": "luna_del_terror",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "pocion_heroica_luna",
+    "nombre": "Poción Heroica (Luna del Terror)",
+    "texto_carta": "Refuerza tu espíritu de combate, valiente Héroe.\nBebe esta Poción antes de atacar para hacer dos ataques con Arma en vez de uno.",
+    "nombre_en_carta": "Poción Heroica",
+    "etiqueta_carta": "Elaborada",
+    "ambientacion": "Refuerza tu espíritu de combate, valiente Héroe.",
+    "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p01», transcrita por agy",
+    "fiabilidad": "transcripcion_ia",
+    "pagina_pdf": 1,
+    "notas_transcripcion": null,
+    "categoria": "pocion",
+    "elaborada": true,
+    "uso": "una_vez",
+    "momento": "antes_de_atacar",
+    "efectos": [
+     "dos_ataques_con_arma",
+     "consumible"
+    ],
+    "cantidad": null,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_pocion_heroica_luna.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "pocion_piel_congelada_luna": {
+    "origen": "heroquest",
+    "w": null,
+    "h": null,
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/pocion_piel_congelada_luna.png",
+    "miniatura_estado": "adaptada",
+    "tienda": "alquimista",
+    "ambito_venta": "campana",
+    "campanas": [
+     "luna"
+    ],
+    "coste_oro": 300,
+    "ataque_dados": null,
+    "defensa_dados": null,
+    "expansion": "luna_del_terror",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "pocion_piel_congelada_luna",
+    "nombre": "Poción de Piel Congelada (Luna del Terror)",
+    "texto_carta": "Este frasco de un azul pálido tiene un tacto gélido.\nBebe esta Poción para tirar 2 Dados adicionales cuando tires Dados de Defensa.\nLos efectos de esta Poción terminan en el momento en que deje de haber Monstruos en tu Línea de Visión.",
+    "nombre_en_carta": "Poción de Piel Congelada",
+    "etiqueta_carta": null,
+    "ambientacion": "Este frasco de un azul pálido tiene un tacto gélido.",
+    "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p01», transcrita por agy",
+    "fiabilidad": "transcripcion_ia",
+    "pagina_pdf": 1,
+    "notas_transcripcion": null,
+    "categoria": "pocion",
+    "uso": "una_vez",
+    "momento": "cualquier_momento",
+    "efectos": [
+     "dados_defensa_extra",
+     "consumible"
+    ],
+    "bonus": {
+     "dados_defensa_extra": 2
+    },
+    "duracion": "hasta_que_no_haya_monstruos_en_linea_de_vision",
+    "cantidad": null,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_pocion_piel_congelada_luna.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "aparece_en": [
+     "camp_hq_horror_congelado"
+    ]
+   },
+   "pocion_restablecimiento_luna": {
+    "origen": "heroquest",
+    "w": null,
+    "h": null,
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/pocion_restablecimiento_luna.png",
+    "miniatura_estado": "adaptada",
+    "tienda": "alquimista",
+    "ambito_venta": "campana",
+    "campanas": [
+     "luna"
+    ],
+    "coste_oro": 300,
+    "ataque_dados": null,
+    "defensa_dados": null,
+    "expansion": "luna_del_terror",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "pocion_restablecimiento_luna",
+    "nombre": "Poción de Restablecimiento (Luna del Terror)",
+    "texto_carta": "Su aroma a lavanda resulta abrumador.\nBebe esta Poción para recuperar 1 Punto Corporal y 1 Punto Mental.",
+    "nombre_en_carta": "Poción de Restablecimiento",
+    "etiqueta_carta": null,
+    "ambientacion": "Su aroma a lavanda resulta abrumador.",
+    "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p02», transcrita por agy",
+    "fiabilidad": "transcripcion_ia",
+    "pagina_pdf": 2,
+    "notas_transcripcion": null,
+    "categoria": "pocion",
+    "uso": "una_vez",
+    "momento": "cualquier_momento",
+    "efectos": [
+     "cura_cuerpo",
+     "cura_mente",
+     "consumible"
+    ],
+    "bonus": {
+     "pc": 1,
+     "pm": 1
+    },
+    "cantidad": null,
+    "se_elabora_con": [
+     "planta_sagrada_luna"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_pocion_restablecimiento_luna.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "aparece_en": [
+     "camp_hq_cripta_oscuridad_perpetua",
+     "camp_hq_profecia_de_telor",
+     "camp_hq_tormento_reina_espiritus",
+     "cripta_m07_salas_de_la_perdicion",
+     "tormento_m08_las_catacumbas_inundadas",
+     "tormento_m09_el_exilio_del_sabio"
+    ]
+   },
+   "pocion_velocidad_luna": {
+    "origen": "heroquest",
+    "w": null,
+    "h": null,
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/pocion_velocidad_luna.png",
+    "miniatura_estado": "adaptada",
+    "tienda": "alquimista",
+    "ambito_venta": "campana",
+    "campanas": [
+     "luna"
+    ],
+    "coste_oro": 200,
+    "ataque_dados": null,
+    "defensa_dados": null,
+    "expansion": "luna_del_terror",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "pocion_velocidad_luna",
+    "nombre": "Poción de Velocidad (Luna del Terror)",
+    "texto_carta": "Una tintura plateada efervescente.\nBebe esta Poción para tirar el doble de Dados de Movimiento durante tu próximo movimiento. No puedes usar más de una de estas Pociones por turno.",
+    "nombre_en_carta": "Poción de Velocidad",
+    "etiqueta_carta": null,
+    "ambientacion": "Una tintura plateada efervescente.",
+    "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_alquimia_tesoro_p02», transcrita por agy",
+    "fiabilidad": "transcripcion_ia",
+    "pagina_pdf": 2,
+    "notas_transcripcion": null,
+    "categoria": "pocion",
+    "uso": "una_vez",
+    "momento": "cualquier_momento",
+    "efectos": [
+     "doble_dados_movimiento",
+     "consumible"
+    ],
+    "limite_por_turno": 1,
+    "cantidad": null,
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_pocion_velocidad_luna.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
    "tunica": {
     "origen": "propia",
     "w": null,
@@ -3827,6 +4521,57 @@
      "guardia_magico",
      "zoryana"
     ]
+   },
+   "hechizo_bola_en_llamas": {
+    "id": "hechizo_bola_en_llamas",
+    "nombre": "Bola en Llamas",
+    "alias": [
+     "Bola en Llamas"
+    ],
+    "grupo": "terror",
+    "tipo": "terror",
+    "origen": "heroquest",
+    "expansion": "caja_base",
+    "soporte": "carta",
+    "efecto": "Este Hechizo puede lanzarse sobre cualquier Héroe, envolviéndolo en una Bola en Llamas. Provoca un Daño de 2 Puntos Corporales. El Héroe tira 2 Dados Rojos. Por cada 5 o 6 que saque, el Daño se reduce 1 Punto.",
+    "alcance": "linea_de_vision",
+    "objetivo": "heroe",
+    "usos": 1,
+    "usos_por": "mision",
+    "lanzadores": [],
+    "lanzador_texto": "Zargon, a través de los monstruos a los que se otorgue en las Notas de la Misión",
+    "permite_atravesar": {
+     "paredes": false,
+     "mobiliario": false,
+     "monstruos": false
+    },
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "requiere_linea_de_vision": true,
+    "dano_pc": 2,
+    "duracion": "instantaneo",
+    "resistencia": "El héroe tira 2 dados rojos; por cada 5 o 6 el daño se reduce 1 punto.",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf), p. 9",
+    "estado_texto": "literal_pdf",
+    "miniatura": "miniaturas/hechizo_bola_en_llamas.png",
+    "miniatura_estado": "adaptada",
+    "lanzado_por": [
+     "balur",
+     "senor_de_los_brujos",
+     "delzarron",
+     "tirrit"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/hechizos/arte_hechizo_bola_en_llamas.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
    },
    "hechizo_canalizar_el_terror": {
     "id": "hechizo_canalizar_el_terror",
@@ -4091,6 +4836,60 @@
      "recorte": null
     }
    },
+   "hechizo_dominacion": {
+    "id": "hechizo_dominacion",
+    "nombre": "Dominación",
+    "alias": [
+     "Dominación",
+     "Orden imperiosa"
+    ],
+    "grupo": "terror",
+    "tipo": "terror",
+    "origen": "heroquest",
+    "expansion": "caja_base",
+    "soporte": "carta",
+    "efecto": "Este Hechizo pone a cualquier Héroe bajo el control de Zargon. El Hechizo puede romperse de inmediato o en un turno posterior. El Héroe tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe. Sin embargo, hasta que el Hechizo se rompa, Zargon, en su turno, puede mover al Héroe como un Monstruo y atacar a otros Héroes.",
+    "alcance": "linea_de_vision",
+    "objetivo": "heroe",
+    "usos": 1,
+    "usos_por": "mision",
+    "lanzadores": [],
+    "lanzador_texto": "Zargon, a través de los monstruos a los que se otorgue en las Notas de la Misión",
+    "permite_atravesar": {
+     "paredes": false,
+     "mobiliario": false,
+     "monstruos": false
+    },
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "requiere_linea_de_vision": true,
+    "duracion": "hasta_romperse",
+    "resistencia": "El héroe tira 1 dado rojo por cada Punto Mental; con un 6 rompe el hechizo.",
+    "notas": "Mientras dure, Zargon mueve al héroe como un monstruo y puede hacerle atacar a otros héroes. «Orden imperiosa» = Dominación: en La Maga del Espejo (misiones 6 y 8) Tormuk y una gárgola «conocen» este hechizo del Terror con ese nombre, que no tiene carta en el mazo de la Maga ni en el PDF sMigol. Decidido por el usuario (14/10/2026): se deja como alias de Dominación (Command en la edición inglesa); si algún día aparece una carta propia, se separa.",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf), p. 9",
+    "estado_texto": "literal_pdf",
+    "miniatura": "miniaturas/hechizo_dominacion.png",
+    "miniatura_estado": "adaptada",
+    "lanzado_por": [
+     "senor_de_los_brujos",
+     "senor_de_los_brujos_retorno",
+     "mano_de_bruja"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/hechizos/arte_hechizo_dominacion.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "aparece_en": [
+     "despertar_m09_el_sonido_del_cuerno_de_los_forjados"
+    ]
+   },
    "hechizo_dormir": {
     "id": "hechizo_dormir",
     "nombre": "Dormir",
@@ -4154,6 +4953,55 @@
     "miniatura_receta": {
      "herramienta": "crear_miniatura.py",
      "imagen": "imagenes/hechizos/arte_hechizo_dormir.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
+   },
+   "hechizo_dormir_terror": {
+    "id": "hechizo_dormir_terror",
+    "nombre": "Dormir",
+    "alias": [
+     "Dormir"
+    ],
+    "grupo": "terror",
+    "tipo": "terror",
+    "origen": "heroquest",
+    "expansion": "caja_base",
+    "soporte": "carta",
+    "efecto": "Este Hechizo dormirá a un Héroe en un sueño profundo para que no pueda moverse, atacar o defenderse. El Hechizo puede romperse de inmediato o en un turno posterior. El Héroe tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si se saca un 6, el Hechizo se rompe.",
+    "alcance": "linea_de_vision",
+    "objetivo": "heroe",
+    "usos": 1,
+    "usos_por": "mision",
+    "lanzadores": [],
+    "lanzador_texto": "Zargon, a través de los monstruos a los que se otorgue en las Notas de la Misión",
+    "permite_atravesar": {
+     "paredes": false,
+     "mobiliario": false,
+     "monstruos": false
+    },
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "requiere_linea_de_vision": true,
+    "duracion": "hasta_romperse",
+    "resistencia": "El héroe tira 1 dado rojo por cada Punto Mental; con un 6 el hechizo se rompe.",
+    "notas": "No confundir con el Dormir heroico (hechizo_dormir), que afecta a un monstruo.",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf), p. 7",
+    "estado_texto": "literal_pdf",
+    "miniatura": "miniaturas/hechizo_dormir_terror.png",
+    "miniatura_estado": "adaptada",
+    "lanzado_por": [
+     "grak",
+     "kessandria"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/hechizos/arte_hechizo_dormir_terror.png",
      "estilo": "elemento",
      "w": 1,
      "h": 1,
@@ -4604,6 +5452,63 @@
      "recorte": null
     }
    },
+   "hechizo_miedo": {
+    "id": "hechizo_miedo",
+    "nombre": "Miedo",
+    "alias": [
+     "Miedo"
+    ],
+    "grupo": "terror",
+    "tipo": "terror",
+    "origen": "heroquest",
+    "expansion": "caja_base",
+    "soporte": "carta",
+    "efecto": "Este Hechizo hace que un Héroe entre en pánico y solo pueda utilizar un Dado de Combate para atacar. El Hechizo puede romperse en el siguiente turno. El Héroe tira 1 Dado Rojo por cada uno de sus Puntos Mentales. Si saca un 6, el Hechizo se rompe.",
+    "alcance": "linea_de_vision",
+    "objetivo": "heroe",
+    "usos": 1,
+    "usos_por": "mision",
+    "lanzadores": [],
+    "lanzador_texto": "Zargon, a través de los monstruos a los que se otorgue en las Notas de la Misión",
+    "permite_atravesar": {
+     "paredes": false,
+     "mobiliario": false,
+     "monstruos": false
+    },
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "requiere_linea_de_vision": true,
+    "duracion": "hasta_romperse",
+    "resistencia": "El héroe tira 1 dado rojo por cada Punto Mental; con un 6 el hechizo se rompe (solo puede romperse en el siguiente turno).",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf), p. 9",
+    "estado_texto": "literal_pdf",
+    "miniatura": "miniaturas/hechizo_miedo.png",
+    "miniatura_estado": "adaptada",
+    "lanzado_por": [
+     "grak",
+     "balur",
+     "senor_de_los_brujos",
+     "aparicion_terror",
+     "kessandria",
+     "senor_de_los_brujos_retorno",
+     "magrian"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/hechizos/arte_hechizo_miedo.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "aparece_en": [
+     "junglas_m04_los_tumulos_de_la_maldicion",
+     "junglas_m12_camino_a_el_desgarro_de_la_maldicion"
+    ]
+   },
    "hechizo_niebla": {
     "id": "hechizo_niebla",
     "nombre": "Niebla",
@@ -5016,6 +5921,65 @@
      "guardia_magico"
     ]
    },
+   "hechizo_tempestad_terror": {
+    "id": "hechizo_tempestad_terror",
+    "nombre": "Tempestad",
+    "alias": [
+     "Tempestad"
+    ],
+    "grupo": "terror",
+    "tipo": "terror",
+    "origen": "heroquest",
+    "expansion": "caja_base",
+    "soporte": "carta",
+    "efecto": "Este Hechizo crea una pequeña Tempestad que rodea a un Héroe de tu elección. Ese Héroe pierde su siguiente turno.",
+    "alcance": "linea_de_vision",
+    "objetivo": "heroe",
+    "usos": 1,
+    "usos_por": "mision",
+    "lanzadores": [],
+    "lanzador_texto": "Zargon, a través de los monstruos a los que se otorgue en las Notas de la Misión",
+    "permite_atravesar": {
+     "paredes": false,
+     "mobiliario": false,
+     "monstruos": false
+    },
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "requiere_linea_de_vision": true,
+    "duracion": "siguiente_turno",
+    "notas": "No confundir con la Tempestad heroica (hechizo_tempestad), que afecta a un monstruo.",
+    "fuente": "Cartas HQ 1.0 sMigol 2022 (HEROQUEST/MATERIAL OFICIAL/JUEGO BASE/01.2 - Heroquest - Cartas (1).pdf), p. 7",
+    "estado_texto": "literal_pdf",
+    "miniatura": "miniaturas/hechizo_tempestad_terror.png",
+    "miniatura_estado": "adaptada",
+    "lanzado_por": [
+     "grak",
+     "balur",
+     "senor_de_los_brujos",
+     "guardia_magico",
+     "kessandria",
+     "senor_de_los_brujos_retorno",
+     "jracksfot"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/hechizos/arte_hechizo_tempestad_terror.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    },
+    "aparece_en": [
+     "despertar_m05_los_horrores_de_la_sincroforma",
+     "despertar_m06_el_anillo_de_retorno",
+     "despertar_m09_el_sonido_del_cuerno_de_los_forjados",
+     "despertar_m10_el_poder_de_la_sincroforma"
+    ]
+   },
    "hechizo_valentia": {
     "id": "hechizo_valentia",
     "nombre": "Valentía",
@@ -5126,6 +6090,56 @@
       "paginas": "p7"
      }
     ]
+   },
+   "amuletos_lunares": {
+    "id": "amuletos_lunares",
+    "nombre": "Amuletos Lunares",
+    "categoria": "elemento",
+    "subtipo": "ficha_de_historia",
+    "w": null,
+    "h": null,
+    "cantidad": null,
+    "en_caja_base": false,
+    "origen": "heroquest",
+    "expansion": "luna_del_terror",
+    "colocable_en_mapa": false,
+    "miniatura_estado": "pendiente",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "descripcion": "Sagradas reliquias en forma de ficha que los héroes van acumulando para repeler la magia del Terror y alimentar los rituales de viaje entre mundos.",
+    "efecto_historia": "Tienen múltiples efectos de juego: en M06 destruyen instantáneamente a la Momia en la habitación D; en M07 evitan perder 2 Puntos Corporales al abrir el cofre C, impiden el ataque de Hechizo de Terror de la estatua D, protegen del daño de la grieta F (tirada 1d6, 1-4 pierde 1 PC) y permiten cruzar los Portales Espejo; en M09 se transforman en Lunarium en un Banco de Alquimista (1 acción por amuleto) para permitir cruzar a la Torre Arcana.",
+    "texto_carta": null,
+    "donde_se_encuentra": "Misión 6 (Ithraeon entrega uno al inicio; otro en cofre B), Misión 7 (estatua A, búsquedas de tesoros B, E y F) y Misión 9 (búsqueda de tesoros en habitaciones E).",
+    "cifras": {
+     "dano_evitado_cofre_pc": 2,
+     "dano_evitado_grieta_pc": 1
+    },
+    "aparece_en": [
+     "camp_hq_luna_del_terror",
+     "luna_m06_los_tuneles_de_la_cuadrilla_secreta",
+     "luna_m07_el_templo_elfico_de_la_luna",
+     "luna_m09_el_palacio_real_os_espera"
+    ],
+    "usos_en_historias": [
+     {
+      "nombre": "Amuletos Lunares",
+      "mision": "M06, M07, M08, M09",
+      "que_es": "Sagradas reliquias en forma de ficha que los héroes van acumulando para repeler la magia del Terror y alimentar los rituales de viaje entre mundos.",
+      "efecto": "Tienen múltiples efectos de juego: en M06 destruyen instantáneamente a la Momia en la habitación D; en M07 evitan perder 2 Puntos Corporales al abrir el cofre C, impiden el ataque de Hechizo de Terror de la estatua D, protegen del daño de la grieta F (tirada 1d6, 1-4 pierde 1 PC) y permiten cruzar los Portales Espejo; en M09 se transforman en Lunarium en un Banco de Alquimista (1 acción por amuleto) para permitir cruzar a la Torre Arcana.",
+      "donde": "Misión 6 (Ithraeon entrega uno al inicio; otro en cofre B), Misión 7 (estatua A, búsquedas de tesoros B, E y F) y Misión 9 (búsqueda de tesoros en habitaciones E).",
+      "cifras": {
+       "dano_evitado_cofre_pc": 2,
+       "dano_evitado_grieta_pc": 1
+      },
+      "paginas": "p03, p13, p14, p15, p16"
+     }
+    ],
+    "fuente": "Lectura por IA (agy) del libro de la historia; ver usos_en_historias",
+    "fiabilidad": "lectura_ia_libro",
+    "notas": "Fichas de cartón acumulables según la página 4 (p03). Son el recurso clave de la segunda mitad de la campaña."
    },
    "antigua_reliquia_enana": {
     "id": "antigua_reliquia_enana",
@@ -5375,6 +6389,54 @@
     "bloquea_paso": true,
     "bloquea_proyectiles": true,
     "regla_casa": "Muro adicional (reglamento, p. 12): nadie la atraviesa; por coherencia con R1 también frena los proyectiles."
+   },
+   "cenizas_fenix": {
+    "categoria": "tesoro",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": false,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/cenizas_fenix.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "cenizas_fenix",
+    "nombre": "Cenizas de Fénix",
+    "texto_carta": "Lo único que queda del legendario Fénix.\nPuedes usar este Artefacto una vez por Misión cuando los Puntos Corporales de cualquier Héroe queden reducidos a 0 para que, en lugar de ello, queden reducidos a 1.\nTras hacerlo, tira 1 Dado Rojo inmediatamente. Si sacas 5 o 6 pierdes este Artefacto. Si sacas otro resultado, lo conservas.\nPuedes usarlo como Reactivo para elaborar 5 Pociones de Curación o 1 Elixir de Vida.",
+    "nombre_en_carta": "Cenizas de Fénix",
+    "etiqueta_carta": "Artefacto",
+    "ambientacion": "Lo único que queda del legendario Fénix.",
+    "expansion": "luna_del_terror",
+    "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_artefacto_p01», transcrita por agy",
+    "fiabilidad": "transcripcion_ia",
+    "pagina_pdf": 1,
+    "notas_transcripcion": null,
+    "subtipo": "artefacto",
+    "slot": "objeto",
+    "uso": "una_vez_por_mision",
+    "efectos": [
+     "evita_la_muerte",
+     "reactivo"
+    ],
+    "elabora": [
+     "pocion_curacion_luna",
+     "elixir_vida"
+    ],
+    "elabora_nota": "Como Reactivo elabora 5 Pociones de Curación o 1 Elixir de Vida.",
+    "perdida": "se pierde con 5 o 6 en 1 Dado Rojo tras usarlo",
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_cenizas_fenix.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
    },
    "chimenea": {
     "id": "chimenea",
@@ -5629,6 +6691,57 @@
      "Escalera de Caracol",
      "Ficha de Escalera de Caracol"
     ]
+   },
+   "escamas_elethorn": {
+    "categoria": "tesoro",
+    "w": null,
+    "h": null,
+    "cantidad": 1,
+    "en_caja_base": false,
+    "origen": "heroquest",
+    "colocable_en_mapa": false,
+    "miniatura": "miniaturas/escamas_elethorn.png",
+    "miniatura_estado": "adaptada",
+    "sistemas": [
+     "deshero",
+     "herodes",
+     "heroquest"
+    ],
+    "id": "escamas_elethorn",
+    "nombre": "Escamas de Elethorn",
+    "texto_carta": "Una armadura resplandeciente, elaborada por los mejores artesanos Élficos.\nArmadura: Esta Armadura encantada te otorga 1 Dado de Defensa adicional. Cuando intentes resistir los efectos de un Hechizo del Terror mientras lleves esta Armadura, tira un Dado adicional.\nEste artefacto puede combinarse con el Yelmo, el Escudo o la Capa de Mago.",
+    "nombre_en_carta": "Escamas de Elethorn",
+    "etiqueta_carta": "Armadura",
+    "ambientacion": "Una armadura resplandeciente, elaborada por los mejores artesanos Élficos.",
+    "expansion": "luna_del_terror",
+    "fuente": "La Luna del Terror (HEROQUEST/MATERIAL OFICIAL/LA LUNA DEL TERROR), hoja de cartas «luna_artefacto_p01», transcrita por agy",
+    "fiabilidad": "transcripcion_ia",
+    "pagina_pdf": 1,
+    "notas_transcripcion": null,
+    "subtipo": "artefacto",
+    "slot": "armadura",
+    "pieza": "cuerpo",
+    "uso": "permanente",
+    "bonus": {
+     "defensa_dados": 1
+    },
+    "efectos": [
+     "defensa_extra",
+     "dado_extra_contra_hechizos_de_terror"
+    ],
+    "combinable_con": [
+     "yelmo",
+     "escudo",
+     "capa_archimago"
+    ],
+    "miniatura_receta": {
+     "herramienta": "crear_miniatura.py",
+     "imagen": "imagenes/equipo/arte_escamas_elethorn.png",
+     "estilo": "elemento",
+     "w": 1,
+     "h": 1,
+     "recorte": null
+    }
    },
    "estante_armas": {
     "id": "estante_armas",
@@ -7347,10 +8460,12 @@
   "carta_alquimia_veneno": "miniaturas/carta_alquimia_veneno.png",
   "casilla_bloqueada": "miniaturas/casilla_bloqueada.png",
   "casilla_doble_bloqueada": "miniaturas/casilla_doble_bloqueada.png",
+  "cenizas_fenix": "miniaturas/cenizas_fenix.png",
   "chimenea": "miniaturas/chimenea.png",
   "cofre": "miniaturas/cofre.png",
   "corazon_esmeralda_delthrak": "miniaturas/corazon_esmeralda_delthrak.png",
   "escalera": "miniaturas/escalera.png",
+  "escamas_elethorn": "miniaturas/escamas_elethorn.png",
   "escudo": "miniaturas/escudo.png",
   "espada_corta": "miniaturas/espada_corta.png",
   "espada_larga": "miniaturas/espada_larga.png",
@@ -7366,11 +8481,14 @@
   "hechizo_a_traves_de_la_roca": "miniaturas/hechizo_a_traves_de_la_roca.png",
   "hechizo_agua_milagrosa": "miniaturas/hechizo_agua_milagrosa.png",
   "hechizo_bola_de_fuego": "miniaturas/hechizo_bola_de_fuego.png",
+  "hechizo_bola_en_llamas": "miniaturas/hechizo_bola_en_llamas.png",
   "hechizo_canalizar_el_terror": "miniaturas/hechizo_canalizar_el_terror.png",
   "hechizo_cura_corporal": "miniaturas/hechizo_cura_corporal.png",
   "hechizo_desaparecer": "miniaturas/hechizo_desaparecer.png",
   "hechizo_detener_el_tiempo": "miniaturas/hechizo_detener_el_tiempo.png",
+  "hechizo_dominacion": "miniaturas/hechizo_dominacion.png",
   "hechizo_dormir": "miniaturas/hechizo_dormir.png",
+  "hechizo_dormir_terror": "miniaturas/hechizo_dormir_terror.png",
   "hechizo_frenar": "miniaturas/hechizo_frenar.png",
   "hechizo_fuego_de_la_ira": "miniaturas/hechizo_fuego_de_la_ira.png",
   "hechizo_fuego_hipnotico": "miniaturas/hechizo_fuego_hipnotico.png",
@@ -7378,18 +8496,28 @@
   "hechizo_imagen_doble": "miniaturas/hechizo_imagen_doble.png",
   "hechizo_luces_del_terror": "miniaturas/hechizo_luces_del_terror.png",
   "hechizo_madera_torcida": "miniaturas/hechizo_madera_torcida.png",
+  "hechizo_miedo": "miniaturas/hechizo_miedo.png",
   "hechizo_niebla": "miniaturas/hechizo_niebla.png",
   "hechizo_piel_de_roca": "miniaturas/hechizo_piel_de_roca.png",
   "hechizo_rafaga": "miniaturas/hechizo_rafaga.png",
   "hechizo_regresion": "miniaturas/hechizo_regresion.png",
   "hechizo_sueno_profundo": "miniaturas/hechizo_sueno_profundo.png",
   "hechizo_tempestad": "miniaturas/hechizo_tempestad.png",
+  "hechizo_tempestad_terror": "miniaturas/hechizo_tempestad_terror.png",
   "hechizo_valentia": "miniaturas/hechizo_valentia.png",
   "kehli": "miniaturas/kehli.png",
   "kit_herramientas": "miniaturas/kit_herramientas.png",
   "martillo_guerra": "miniaturas/martillo_guerra.png",
   "mesa_hechicero": "miniaturas/mesa_hechicero.png",
+  "pocion_curacion_luna": "miniaturas/pocion_curacion_luna.png",
+  "pocion_curacion_menor_luna": "miniaturas/pocion_curacion_menor_luna.png",
   "pocion_curativa": "miniaturas/pocion_curativa.png",
+  "pocion_defensa_luna": "miniaturas/pocion_defensa_luna.png",
+  "pocion_fuerza_luna": "miniaturas/pocion_fuerza_luna.png",
+  "pocion_heroica_luna": "miniaturas/pocion_heroica_luna.png",
+  "pocion_piel_congelada_luna": "miniaturas/pocion_piel_congelada_luna.png",
+  "pocion_restablecimiento_luna": "miniaturas/pocion_restablecimiento_luna.png",
+  "pocion_velocidad_luna": "miniaturas/pocion_velocidad_luna.png",
   "puerta": "miniaturas/puerta.png",
   "puerta_secreta": "miniaturas/puerta_secreta.png",
   "sectario_terror": "miniaturas/sectario_terror.png",
@@ -7471,14 +8599,7 @@
    }
   ]
  },
- "avisos": [
-  "El dado adicional de ataque de todos los monstruos se aplica en mesa; no existe efecto para modificar estadísticas.",
-  "Las salas B usan una carta de tesoro y entregan el amuleto de forma distinta según peligro, tesoro o monstruo errante; el motor no inspecciona el tipo de carta.",
-  "Las salas D y F afectan solo a héroes sin amuleto y una vez por héroe; la condición de inventario se comprueba en mesa.",
-  "En E se obtiene amuleto y poción al azar; la poción se entrega en mesa.",
-  "Los portales requieren amuleto y, tras el primer cruce, permiten pasar a espectros; ambas condiciones se controlan en mesa.",
-  "En G el recipiente es una ilusión y el cofre está vacío; se narra al registrar la sala."
- ],
+ "avisos": [],
  "procedencia": {
   "generado": "2026-11-27",
   "motor": 1,

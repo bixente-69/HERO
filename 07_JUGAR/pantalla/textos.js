@@ -16,6 +16,9 @@ const INTERFAZ_DEFECTO = {
   bloque_aviso_zargon: 'No lo abras delante de los jugadores',
   bloque_reglas_especiales: 'Reglas especiales',
   bloque_cierre: 'Cierre',
+  tiro_dificil_enemigo_delante: 'Un dado menos: hay un enemigo delante',
+  tiro_dificil_medio_cuerpo: 'Un dado menos: solo asoma medio cuerpo',
+  tiro_dificil_ambos: 'Un dado menos: hay un enemigo delante y solo asoma medio cuerpo',
 };
 
 let FRASES = {

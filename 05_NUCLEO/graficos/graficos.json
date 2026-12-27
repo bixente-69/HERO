@@ -929,8 +929,20 @@
           "archivo": "general_hambre.jpg",
           "estado": "listo"
         },
+        "escena.general.heroe_caido": {
+          "archivo": "general_heroe_caido.jpg",
+          "estado": "listo"
+        },
         "escena.general.cura_sin_usar": {
           "archivo": "general_cura_sin_usar.jpg",
+          "estado": "listo"
+        },
+        "escena.general.tiro_enemigos_delante": {
+          "archivo": "general_tiro_enemigos_delante.jpg",
+          "estado": "listo"
+        },
+        "escena.general.tiro_tras_esquina": {
+          "archivo": "general_tiro_tras_esquina.jpg",
           "estado": "listo"
         },
         "escena.rafaga_arcana": {

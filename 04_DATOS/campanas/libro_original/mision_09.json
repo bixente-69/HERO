@@ -2036,13 +2036,15 @@
     "repite": false,
     "titulo": "Gas tóxico y Elixir de Vida",
     "texto": "Un chasquido libera una nube verdosa y asfixiante al abrir el cofre oculto. Entre la bruma, el héroe alcanza un frasco cristalino: el Elixir de Vida.",
-    "mesa": "Si ya habíais buscado y neutralizado trampas en la sala antes de abrir el cofre, el grupo puede acordar ignorar el daño del gas.",
+    "mesa": "Si antes habéis buscado trampas en la sala, la app no quita puntos de cuerpo.",
     "imagen": "escena.general.trampa",
     "efectos": [
      {
       "tipo": "dano",
       "puntos": 3,
-      "a": "heroe"
+      "a": "heroe",
+      "trampa_cofre": true,
+      "texto_evitada": "Habíais buscado trampas en la sala: el gas sale sin alcanzar a nadie."
      },
      {
       "tipo": "tesoro",
@@ -2050,7 +2052,8 @@
        "elixir_vida"
       ]
      }
-    ]
+    ],
+    "solo_mesa": true
    },
    {
     "id": "m09_escalera_vista",

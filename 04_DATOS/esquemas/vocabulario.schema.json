@@ -88,7 +88,8 @@
     "despertar",
     "anillo_hechizos",
     "botin",
-    "tonico_reflejos"
+    "tonico_reflejos",
+    "puzle_orden"
    ]
   },
   "tipo_accion": {
@@ -213,6 +214,7 @@
     "carga_soltada",
     "botin_cogido",
     "botin_rechazado",
+    "puzle_resuelto",
     "botin_soltado",
     "botin_pasado",
     "carga_entregada",

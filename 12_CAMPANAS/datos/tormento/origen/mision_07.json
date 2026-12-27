@@ -483,42 +483,149 @@
      "tipo": "inicio"
     },
     "repite": false,
-    "titulo": "Un templo que se defendió solo",
-    "texto": "Los muertos llevan uniformes de las tropas de Zargon, vencidas por los espíritus del lugar.",
-    "mesa": "Los guerreros del Terror no muertos tiran un dado menos de Defensa.",
+    "titulo": "Uniformes podridos",
+    "texto": "Los guerreros del Terror que patrullan aquí son muertos vivientes con uniformes podridos: luchan con un dado de defensa menos.",
+    "mesa": "La app ya lo resta.",
+    "solo_mesa": true,
     "imagen": "escena.tormento.m07",
-    "efectos": []
+    "efectos": [
+     {
+      "tipo": "ajustar_figuras",
+      "ref": "guerrero_terror",
+      "defensa": -1
+     }
+    ]
    },
    {
-    "id": "m07_sorpresa",
+    "id": "m07_momia1",
     "cuando": {
-     "tipo": "llegar",
+     "tipo": "andar_en",
      "casillas": [
-      "H8",
-      "D12"
-     ]
+      "H8"
+     ],
+     "mas_de": 3,
+     "sin_buscar_trampas": true,
+     "salvo_tras": "m07_momia1_vista"
     },
     "repite": false,
-    "titulo": "Vendajes en movimiento",
-    "texto": "Una momia surge antes de que podáis medir la sala.",
-    "mesa": "Si alguien recorrió más de 3 casillas en esta sala sin buscar trampas, la momia actúa inmediatamente.",
+    "titulo": "Emboscada en la sala",
+    "texto": "El héroe avanza sin mirar dónde pisa y una momia brota de su escondite para echársele encima.",
+    "mesa": "Colocad una momia donde indica la pantalla.",
+    "solo_mesa": true,
     "imagen": "escena.general.batalla",
-    "efectos": []
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "momia",
+      "cantidad": 1,
+      "en": "G5",
+      "tope": 8,
+      "actuan": true
+     }
+    ]
+   },
+   {
+    "id": "m07_momia1_vista",
+    "cuando": {
+     "tipo": "buscar_trampas_en",
+     "casillas": [
+      "H8"
+     ],
+     "salvo_tras": "m07_momia1"
+    },
+    "repite": false,
+    "titulo": "Momia al descubierto",
+    "texto": "Al buscar trampas descubrís a tiempo una momia oculta entre las sombras. ¡Esta vez ya no os coge por sorpresa!",
+    "mesa": "Colocad una momia donde indica la pantalla.",
+    "solo_mesa": true,
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "momia",
+      "cantidad": 1,
+      "en": "G5",
+      "tope": 8
+     }
+    ]
+   },
+   {
+    "id": "m07_momia2",
+    "cuando": {
+     "tipo": "andar_en",
+     "casillas": [
+      "D12"
+     ],
+     "mas_de": 3,
+     "sin_buscar_trampas": true,
+     "salvo_tras": "m07_momia2_vista"
+    },
+    "repite": false,
+    "titulo": "Emboscada en la sala",
+    "texto": "El héroe avanza sin mirar dónde pisa y una momia brota de su escondite para echársele encima.",
+    "mesa": "Colocad una momia donde indica la pantalla.",
+    "solo_mesa": true,
+    "imagen": "escena.general.batalla",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "momia",
+      "cantidad": 1,
+      "en": "D14",
+      "tope": 8,
+      "actuan": true
+     }
+    ]
+   },
+   {
+    "id": "m07_momia2_vista",
+    "cuando": {
+     "tipo": "buscar_trampas_en",
+     "casillas": [
+      "D12"
+     ],
+     "salvo_tras": "m07_momia2"
+    },
+    "repite": false,
+    "titulo": "Momia al descubierto",
+    "texto": "Al buscar trampas descubrís a tiempo una momia oculta entre las sombras. ¡Esta vez ya no os coge por sorpresa!",
+    "mesa": "Colocad una momia donde indica la pantalla.",
+    "solo_mesa": true,
+    "imagen": "escena.general.mazmorra",
+    "efectos": [
+     {
+      "tipo": "refuerzos",
+      "kind": "momia",
+      "cantidad": 1,
+      "en": "D14",
+      "tope": 8
+     }
+    ]
    },
    {
     "id": "m07_pergaminos",
     "cuando": {
      "tipo": "buscar_tesoro_en",
      "casillas": [
-      "G3"
+      "G15"
      ]
     },
     "repite": false,
-    "titulo": "Escritorio anegado",
-    "texto": "Dos pergaminos aún conservan fuego y tempestad.",
-    "mesa": "Entrega físicamente los pergaminos de Tempestad y Fuego de la Ira.",
+    "titulo": "Pergaminos en el escritorio",
+    "texto": "En el escritorio encontráis dos pergaminos secos por milagro: Tempestad y Fuego de la Ira.",
+    "mesa": null,
     "imagen": "escena.general.tesoro",
-    "efectos": []
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [
+       "hechizo_pergamino_tempestad",
+       "hechizo_pergamino_fuego_de_la_ira"
+      ]
+     }
+    ]
    },
    {
     "id": "m07_ataud",
@@ -526,12 +633,168 @@
      "tipo": "llegar",
      "casillas": [
       "L10"
+     ],
+     "sala": true
+    },
+    "repite": false,
+    "titulo": "El ataúd del sol grabado",
+    "texto": "Veis tres cofres y un ataúd grabado con nubes, con tres bandas de metal bajo un sol. Las bandas van numeradas del 1 al 3 y cada una tiene un hueco redondo del tamaño de un puño.",
+    "mesa": null,
+    "imagen": "escena.tormento.ataud_gemas",
+    "efectos": []
+   },
+   {
+    "id": "m07_gemas",
+    "cuando": {
+     "tipo": "buscar_tesoro_en",
+     "casillas": [
+      "L10"
      ]
     },
     "repite": false,
-    "titulo": "El ataúd de las tres bandas",
-    "texto": "Tres huecos esperan gemas de colores bajo un sol grabado.",
-    "mesa": "Buscad los tres cofres y colocad rubí, esmeralda y amatista en orden rojo, verde, violeta. Un orden erróneo causa 2 de Cuerpo a cada héroe.",
+    "titulo": "Tres gemas en los cofres",
+    "texto": "Al registrar los tres cofres encontráis un rubí, una amatista de color violeta y una esmeralda.",
+    "mesa": null,
+    "imagen": "escena.general.tesoro",
+    "efectos": [
+     {
+      "tipo": "tesoro",
+      "oro": 0,
+      "repartir": false,
+      "objetos": [],
+      "mudo": true
+     },
+     {
+      "tipo": "puzle",
+      "id": "gemas",
+      "piezas": [
+       {
+        "id": "amatista",
+        "etiqueta": "Amatista"
+       },
+       {
+        "id": "rubi",
+        "etiqueta": "Rubí"
+       },
+       {
+        "id": "esmeralda",
+        "etiqueta": "Esmeralda"
+       }
+      ],
+      "orden": [
+       "rubi",
+       "esmeralda",
+       "amatista"
+      ],
+      "pregunta": "Una gema en cada banda del ataúd: primera, segunda y tercera."
+     }
+    ]
+   },
+   {
+    "id": "m07_junto_ataud",
+    "cuando": {
+     "tipo": "llegar",
+     "casillas": [
+      "L8",
+      "L9",
+      "L10",
+      "O8",
+      "O9",
+      "O10",
+      "M11",
+      "N11"
+     ],
+     "tras": "m07_gemas",
+     "salvo_tras": "m07_bien"
+    },
+    "repite": true,
+    "titulo": null,
+    "texto": "",
+    "mesa": null,
+    "imagen": null,
+    "efectos": [
+     {
+      "tipo": "puzle",
+      "id": "gemas",
+      "piezas": [
+       {
+        "id": "amatista",
+        "etiqueta": "Amatista"
+       },
+       {
+        "id": "rubi",
+        "etiqueta": "Rubí"
+       },
+       {
+        "id": "esmeralda",
+        "etiqueta": "Esmeralda"
+       }
+      ],
+      "orden": [
+       "rubi",
+       "esmeralda",
+       "amatista"
+      ],
+      "pregunta": "Una gema en cada banda del ataúd: primera, segunda y tercera."
+     }
+    ]
+   },
+   {
+    "id": "m07_mal",
+    "cuando": {
+     "tipo": "puzle",
+     "id": "gemas",
+     "resultado": "fallo"
+    },
+    "repite": true,
+    "titulo": "Orden equivocado",
+    "texto": "Las gemas no iban en ese orden. Al instante, una descarga de rayos y truenos golpea a todos los héroes.",
+    "mesa": null,
+    "imagen": "escena.general.trampa",
+    "efectos": [
+     {
+      "tipo": "dano",
+      "puntos": 2,
+      "cifra": "cuerpo",
+      "a": "todos"
+     },
+     {
+      "tipo": "puzle",
+      "id": "gemas",
+      "piezas": [
+       {
+        "id": "amatista",
+        "etiqueta": "Amatista"
+       },
+       {
+        "id": "rubi",
+        "etiqueta": "Rubí"
+       },
+       {
+        "id": "esmeralda",
+        "etiqueta": "Esmeralda"
+       }
+      ],
+      "orden": [
+       "rubi",
+       "esmeralda",
+       "amatista"
+      ],
+      "pregunta": "Una gema en cada banda del ataúd: primera, segunda y tercera."
+     }
+    ]
+   },
+   {
+    "id": "m07_bien",
+    "cuando": {
+     "tipo": "puzle",
+     "id": "gemas",
+     "resultado": "acierto"
+    },
+    "repite": false,
+    "titulo": "El despertar del guerrero",
+    "texto": "Las tres gemas encajan con un chasquido y el sol del ataúd se ilumina. Ante vosotros se alza el espíritu de un guerrero orco.",
+    "mesa": null,
     "imagen": "escena.tormento.ataud_gemas",
     "efectos": [
      {
@@ -545,9 +808,9 @@
      "tipo": "objetivo_cumplido"
     },
     "repite": false,
-    "titulo": "El guardián os juzga dignos",
-    "texto": "El espíritu concede al grupo aliento bajo el agua y ofrece el Azote de Orcos.",
-    "mesa": "Conceded el artefacto si nadie lo posee. Las tres gemas valen juntas 200 monedas.",
+    "titulo": "La bendición del espíritu",
+    "texto": "El espíritu os juzga dignos y os otorga el don de respirar bajo el agua. Además, os deja las gemas (200 monedas) y os ofrece su espada, Azote de Orcos.",
+    "mesa": null,
     "imagen": "escena.tormento.ataud_gemas",
     "efectos": [
      {
@@ -556,7 +819,8 @@
       "repartir": false,
       "objetos": [
        "azote_orcos"
-      ]
+      ],
+      "si_falta": true
      }
     ]
    }
@@ -593,7 +857,7 @@
   "cierre": "La bendición permite respirar bajo el agua en la siguiente misión."
  },
  "avisos": [
-  "El motor no evalúa el orden elegido en el puzle ni puede conceder respiración acuática; los jugadores resuelven el enigma y marcan el objetivo al acertar."
+  "C14: el mapa de la app tiene ahí una casilla bloqueada; en el libro es la segunda momia escondida. Aparece en D14."
  ],
  "procedencia": {
   "generado": "2026-11-27",
@@ -606,5 +870,9 @@
    "pdf": "El Tormento de la Reina de los Espíritus",
    "paginas": "Página 10"
   }
- }
+ },
+ "catalogo_extra": [
+  "hechizo_pergamino_tempestad",
+  "hechizo_pergamino_fuego_de_la_ira"
+ ]
 }

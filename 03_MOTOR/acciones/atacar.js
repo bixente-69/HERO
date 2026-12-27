@@ -19,6 +19,7 @@ import {
   dadosEfectivos,
   dadosAtaquePorModalidad,
   dadosDeEstados,
+  dificultadDeTiro,
   evaluarAlcanceAtaque,
   perfilArma,
   iniciarAtaque,
@@ -136,7 +137,7 @@ export function aplicar(ctx, accion) {
     delete ctx.estado.turno.ataque_adicional;
   }
 
-  // R12 (23/12/2026): «Azote de Orcos» ataca dos veces contra un orco; el segundo ataque va con la misma arma y no gasta otra acción.
+  // R12 (23/12/2026): «Azote de Orcos» ataca dos veces contra orcos y goblins; el segundo ataque va con la misma arma y no gasta otra acción.
   const armaSegundo = esAtaqueEspecial ? null : armaDelSegundoAtaque(ctx.estado, atacante);
   const segundoLibre = !esAtaqueEspecial && segundoAtaqueLibre(ctx.estado, atacante); // Poción Heroica
   if (!esAtaqueEspecial && !segundoLibre && ctx.estado.turno.accion_usada) {
@@ -218,9 +219,18 @@ export function aplicar(ctx, accion) {
   const dadosAparte = dadosDelArma > 0
     ? dadosDeAceite(ctx.estado, atacante, arma, alcance.modalidad, origen) + (marca ? sumaDeEstados(ctx.estado, { estados: [marca] }, 'marca_ataque') : 0)
     : 0;
-  const dadosAtaque = dadosDelArma == null ? dadosDelArma : dadosDelArma + dadosAparte;
+  let dadosAtaque = dadosDelArma == null ? dadosDelArma : dadosDelArma + dadosAparte;
   if (dadosAtaque == null || dadosAtaque <= 0) {
     ctx.rechazar('no_permitido_a_figura', 'sin cifra de ataque');
+  }
+  // R23 (26/12/2026): un disparo o lanzamiento difícil resta 1 dado (mínimo 1) tras sumar todo lo demás.
+  let causasTiroDificil = null;
+  if (alcance.modalidad === 'distancia') {
+    const dificultad = dificultadDeTiro(ctx.estado, atacante, objetivo, entradaArma);
+    if (dificultad.resta > 0 && dadosAtaque > 1) {
+      dadosAtaque = Math.max(1, dadosAtaque - dificultad.resta);
+      causasTiroDificil = dificultad.causas;
+    }
   }
   const dadosDefensa = dadosEfectivos(ctx, objetivo, 'defensa');
   if (dadosDefensa == null) {
@@ -249,6 +259,18 @@ export function aplicar(ctx, accion) {
     } else if (esHeroeOAliado(atacante) && atacaDosVeces(ctx.estado, arma, objetivo)) {
       ctx.estado.turno.doble_ataque = { actor: atacante.id, arma, casillas: ctx.estado.turno.movimiento?.casillas_gastadas ?? 0 };
     }
+  }
+
+  if (causasTiroDificil) {
+    ctx.emitir({
+      tipo: 'penalizacion_aplicada',
+      figura: atacante.id,
+      que: 'ataque_dados',
+      delta: -1,
+      motivo: 'tiro_dificil',
+      causas: causasTiroDificil,
+      minimo: 1,
+    });
   }
 
   return iniciarAtaque(ctx, atacante, objetivo, {
@@ -418,8 +440,19 @@ function analisisConArma(estado, atacante, arma, origen = 'normal') {
     }
     const camino = alcance.ok && alcance.modalidad === 'distancia'
       ? casillasDelSegmento(alcance.desde, alcance.hacia) : [];
-    return { id: objetivo.id, ok: Boolean(alcance.ok), modalidad: alcance.modalidad ?? null,
-      motivo: alcance.ok ? null : motivo, desde: alcance.desde ?? atacante.pos, hacia: alcance.hacia ?? objetivo.pos, camino };
+    const resultado = {
+      id: objetivo.id, ok: Boolean(alcance.ok), modalidad: alcance.modalidad ?? null,
+      motivo: alcance.ok ? null : motivo, desde: alcance.desde ?? atacante.pos, hacia: alcance.hacia ?? objetivo.pos, camino,
+    };
+    // R23 (26/12/2026): los objetivos válidos a distancia muestran dificultad y dados reales tras el ajuste.
+    if (alcance.ok && alcance.modalidad === 'distancia') {
+      const dif = dificultadDeTiro(estado, atacante, objetivo, entrada);
+      const baseDados = dados.distancia ?? dados.arrojada;
+      const resta = dif.resta > 0 && typeof baseDados === 'number' && baseDados > 1 ? dif.resta : 0;
+      resultado.dificultad = { resta, causas: dif.causas };
+      if (typeof baseDados === 'number') resultado.dados = Math.max(1, baseDados - resta);
+    }
+    return resultado;
   }).sort((a, b) => a.id.localeCompare(b.id));
   return { actor: atacante.id, arma: arma ?? null, modalidades, dados, objetivos: objetivosLista };
 }

@@ -1887,3 +1887,24 @@
 .equipar-partida > div { padding: 10px; }
 .equipar-partida .eh { margin: 0; }
 @media (max-width: 600px) { .equipar-partida { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; } .equipar-partida > div { padding: 6px; } }
+
+/* 26/12/2026: contraste de objetivos y detalles de usos en desplegable */
+[data-jugar="raiz"] .objetivo-tarjeta[data-seleccionada="true"] .objetivo-nombre,
+[data-jugar="raiz"] .objetivo-tarjeta.seleccionada .objetivo-nombre {
+  color: #1f2937;
+}
+
+[data-jugar="raiz"] .objetivo-tarjeta[data-seleccionada="true"] .objetivo-dist-dados,
+[data-jugar="raiz"] .objetivo-tarjeta.seleccionada .objetivo-dist-dados {
+  color: #475569;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-jugar="raiz"] .objetivo-tarjeta:not([data-seleccionada="true"]):not(.seleccionada) .objetivo-dist-dados {
+    color: #cbd5e1;
+  }
+
+  [data-jugar="raiz"] .hoja-elegir-lista-usos .hoja-elegir-uso-item .uso-detalle {
+    color: #cbd5e1;
+  }
+}

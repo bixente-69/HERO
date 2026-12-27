@@ -17,7 +17,7 @@ import {
   gastarMovimiento,
   tirarOPedir,
 } from '../nucleo/turno.js';
-import { casillasAlcanzables, esDerrumbe, evaluarRuta, tramosDeSalto, trampaALaVista, trampaEnEspera, trampaSaltable, PASA_SALTO, todosLosDadosPasan } from '../geometria/movimiento.js';
+import { casillasAlcanzables, esDerrumbe, esPasadizo, evaluarRuta, tramosDeSalto, trampaALaVista, trampaEnEspera, trampaSaltable, PASA_SALTO, todosLosDadosPasan } from '../geometria/movimiento.js';
 import { elementoPorRef } from '../nucleo/estado.js';
 import {
   caducar,
@@ -47,7 +47,7 @@ function terminaEnFosoAbierto(ctx, figura, ruta) {
   const destino = ruta[ruta.length - 1];
   return (ctx.estado.tablero?.trampas ?? []).some((trampa) => {
     if (trampa?.pos !== destino || trampa.desactivada === true
-      || (trampa.activada !== true && trampa.ficha !== true)) return false;
+      || (trampa.activada !== true && trampa.ficha !== true) || esPasadizo(ctx.estado, trampa)) return false;
     const entrada = ctx.catalogo(trampa.ref);
     return entrada?.ficha_fisica === true
       && !/bloquead/i.test(String(entrada?.queda_en_tablero ?? ''));

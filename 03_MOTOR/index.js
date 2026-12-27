@@ -17,6 +17,7 @@ export { crearPartida, aplicarEnPartida, deshacer, repetir, verificarRepeticion,
 export { ejecutarCaso } from './arnes/ejecutar_caso.js';
 export { accionesPosibles, objetivosValidos, proponerZargon, resumenMision } from './acciones/consultas.js';
 export { analisisAtaque, armasDelHeroe } from './acciones/atacar.js';
+export { armaDelSegundoAtaque } from './nucleo/equipo_pasivo.js';
 export { repartoDeMagia, magiaDeHeroe, hechizosDeFigura, HECHIZOS_POR_GRUPO } from './nucleo/reparto_magia.js';
 export { analisisHabilidad, analisisHechizo, usosDeHabilidad, usosDeHechizo } from './nucleo/analisis_uso.js';
 export { esAliadoDeMision, ACCIONES_DEL_ALIADO_DE_MISION, ordenEfectivo, siguienteElegible } from './nucleo/turno.js';

@@ -2155,21 +2155,24 @@
     "repite": false,
     "titulo": "¡Gas tóxico en el cofre!",
     "texto": "Una nube acre estalla al levantar la tapa y quema el pecho de quien busca. Cuando se disipa el humo, recogéis 144 monedas de oro; no queda nada más.",
-    "mesa": "Si ya habíais desactivado la trampa de gas en mesa, ignorad la pérdida de 2 puntos de cuerpo.",
+    "mesa": "Si antes habéis buscado trampas en la sala, la app no quita puntos de cuerpo.",
     "imagen": "escena.general.trampa",
     "efectos": [
      {
       "tipo": "dano",
       "puntos": 2,
       "cifra": "cuerpo",
-      "a": "heroe"
+      "a": "heroe",
+      "trampa_cofre": true,
+      "texto_evitada": "Habíais buscado trampas en la sala: el gas sale sin alcanzar a nadie."
      },
      {
       "tipo": "tesoro",
       "oro": 144,
       "objetos": []
      }
-    ]
+    ],
+    "solo_mesa": true
    },
    {
     "id": "m05_llave_melar_e",

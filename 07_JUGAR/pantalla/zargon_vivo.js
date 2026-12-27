@@ -1,0 +1,208 @@
+// zargon_vivo.js — «Todo en pantalla»: el turno de Zargon se juega solo. Las fichas andan por el tablero y los ataques se cierran
+// a los pocos segundos. Aquí van el ritmo, la barra (pausa, saltar, velocidad) y el paseo de la ficha; qué pasa lo decide el motor.
+
+import { DURACION_AVISO_MS } from './escena_tiro.js';
+
+export const VELOCIDADES = Object.freeze({ normal: 1, rapida: 0.5 });
+export const RITMO = Object.freeze({
+  anuncio: 1100, objetivo: 450, casilla: 240, trasMover: 300, inactivo: 1300,
+  rodar: 900, bajarVida: 600, ataque: 800, ataqueFallado: 1600, defensa: 1500, hechizo: 2200, leer: 3600, otro: 2200,
+  tiro: DURACION_AVISO_MS, // el aviso del tiro difícil: va antes de los dados y no les quita tiempo
+  casillaHeroe: 170, trasMoverHeroe: 120, tiradaMovimiento: 2200,
+});
+
+/** ¿Este paso espera a que alguien lo cierre? Las escenas de la historia y la caída de un héroe. */
+export function pasoEsperaToque(paso) {
+  if (!paso) return false;
+  if (paso.tipo === 'momento' || paso.tipo === 'rafaga') return true;
+  const cae = paso.muere || paso.a_cero;
+  return Boolean(cae) && paso.defensor?.bando !== 'monstruo';
+}
+
+/** Lo que dura un paso a velocidad normal, en milisegundos. null = espera un toque (o se cierra él solo, como la tirada de movimiento). */
+export function duracionDePaso(paso, ritmo = RITMO) {
+  if (!paso || pasoEsperaToque(paso) || paso.tipo === 'tirada_movimiento') return null;
+  const dados = paso.dados?.length > 0 ? ritmo.rodar : 0;
+  switch (paso.tipo) {
+    case 'objetivo': return ritmo.objetivo;
+    case 'inactivo': return ritmo.inactivo;
+    case 'movimiento': return paso.en_vivo === 'heroes'
+      ? (paso.ruta?.length ?? 0) * ritmo.casillaHeroe + ritmo.trasMoverHeroe
+      : (paso.ruta?.length ?? 0) * ritmo.casilla + ritmo.trasMover;
+    case 'interaccion': case 'trampa': return dados + ritmo.leer; // traen texto: hay que poder leerlo
+    case 'ataque': return dados + (paso.golpes > 0 ? ritmo.ataque : ritmo.ataqueFallado);
+    case 'defensa': return dados + ritmo.bajarVida + ritmo.defensa;
+    case 'hechizo': return ritmo.rodar + ritmo.bajarVida + ritmo.hechizo;
+    default: return dados + ritmo.bajarVida + ritmo.otro;
+  }
+}
+
+/** ¿Se enseña sobre el tablero (sin las cartas enfrentadas)? */
+export const pasoSobreElMapa = (paso) => ['objetivo', 'movimiento', 'inactivo'].includes(paso?.tipo);
+
+/** Un reloj que se puede parar y seguir donde iba. Un solo encargo a la vez, con su clave: repetir la clave no lo reinicia. */
+export function crearReloj({ programar = setTimeout, cancelar = clearTimeout, ahora = () => Date.now() } = {}) {
+  let clave = null; let queda = 0; let desde = 0; let id = null; let fn = null; let parado = false;
+  const armar = () => {
+    desde = ahora();
+    id = programar(() => { id = null; const f = fn; fn = null; f?.(); }, Math.max(0, queda));
+  };
+  const desarmar = () => { if (id != null) { cancelar(id); id = null; queda -= ahora() - desde; } };
+  return {
+    /** Devuelve true si el encargo es nuevo. */
+    encargar(nuevaClave, ms, accion) {
+      if (clave === nuevaClave) return false;
+      desarmar(); clave = nuevaClave; queda = ms; fn = accion;
+      if (!parado) armar();
+      return true;
+    },
+    parar() { if (!parado) { parado = true; desarmar(); } },
+    seguir() { if (parado) { parado = false; if (fn) armar(); } },
+    /** Cambia lo que falta (al cambiar la velocidad a mitad de un paso). */
+    escalar(factor, minimo = 0) { if (!fn) return; const andando = id != null; desarmar(); queda = Math.max(queda * factor, Math.min(queda, minimo)); if (andando) armar(); },
+    /** Lo hace ya, aunque esté en pausa. */
+    ya() { if (!fn) return; desarmar(); const f = fn; fn = null; f(); },
+    vaciar(seguir = true) { desarmar(); clave = null; fn = null; if (seguir) parado = false; },
+    get clave() { return clave; },
+    get parado() { return parado; },
+    get falta() { return Math.max(0, id != null ? queda - (ahora() - desde) : queda); },
+  };
+}
+
+/** Los puntos del paseo, en píxeles desde la casilla de salida. */
+export function puntosDelPaseo(ruta, desde, lado, coordenada) {
+  const o = coordenada(desde);
+  if (!o || !(lado > 0)) return [];
+  const puntos = [[0, 0]];
+  for (const pos of ruta ?? []) {
+    const c = coordenada(pos);
+    if (c) puntos.push([(c.col - o.col) * lado, (c.fila - o.fila) * lado]);
+  }
+  return puntos;
+}
+
+export function crearZargonVivo({ doc, t, coordenada, programar, cancelar, ahora = () => Date.now() }) {
+  const reloj = crearReloj({ programar, cancelar, ahora });
+  let velocidad = 'normal';
+  let paseo = null; // { clave, animacion, inicio de la animación }
+  let tiro = null; // el aviso del tiro difícil que está en pantalla: { paso, nodo, acabar }
+  let dadosHasta = 0; // cuándo se paran los dados que están rodando
+  let barra = null;
+  let btnPausa = null; let btnVel = null; let texto = null; let btnSaltar = null;
+  const factor = () => VELOCIDADES[velocidad];
+
+  const boton = (accion, fn) => {
+    const b = doc.createElement('button');
+    b.setAttribute('type', 'button'); b.setAttribute('data-accion', accion);
+    b.addEventListener('click', (ev) => { ev?.stopPropagation?.(); fn(); });
+    return b;
+  };
+  function rotular() {
+    if (!barra) return;
+    btnPausa.textContent = reloj.parado ? t('zv_reanudar', {}, 'Seguir') : t('zv_pausa', {}, 'Pausa');
+    btnPausa.setAttribute('aria-pressed', String(reloj.parado));
+    btnVel.textContent = velocidad === 'normal' ? '×1' : '×2';
+    btnVel.setAttribute('aria-label', velocidad === 'normal' ? t('zv_normal', {}, 'Velocidad normal. Pulsa para ir más rápido') : t('zv_rapida', {}, 'Velocidad rápida. Pulsa para ir normal'));
+    barra.setAttribute('data-parado', String(reloj.parado));
+  }
+  /** El dibujo del tiro va al paso del reloj: se para, corre más o sigue por donde iba tras un repintado. */
+  function acompasarTiro() {
+    if (!tiro) return;
+    const llevado = RITMO.tiro - reloj.falta / factor();
+    for (const a of tiro.nodo.getAnimations?.({ subtree: true }) ?? []) {
+      a.playbackRate = 1 / factor();
+      if (reloj.parado) a.pause(); else if (a.playState === 'paused') a.play();
+      a.currentTime = llevado;
+    }
+  }
+  function alternarPausa() {
+    if (reloj.parado) { reloj.seguir(); paseo?.animacion?.play?.(); } else { reloj.parar(); paseo?.animacion?.pause?.(); }
+    acompasarTiro();
+    rotular();
+  }
+  function alternarVelocidad() {
+    const antes = factor();
+    velocidad = velocidad === 'normal' ? 'rapida' : 'normal';
+    // los dados que ya ruedan no corren más: el paso no se cierra hasta un poco después de que se paren
+    reloj.escalar(factor() / antes, dadosHasta > ahora() ? dadosHasta - ahora() + 400 : 0);
+    if (paseo?.animacion) paseo.animacion.playbackRate = (paseo.animacion.playbackRate || 1) * (antes / factor());
+    acompasarTiro();
+    rotular();
+  }
+  /** La barra es siempre el mismo nodo: un repintado no le quita el foco a quien va a pulsar «Pausa». */
+  function dibujarBarra(mensaje) {
+    if (!barra) {
+      barra = doc.createElement('div');
+      barra.setAttribute('data-zona', 'zargon-vivo');
+      barra.setAttribute('role', 'dialog');
+      barra.setAttribute('aria-label', t('zargon_titulo', {}, 'Turno de Zargon'));
+      texto = doc.createElement('p'); texto.setAttribute('role', 'status');
+      const fila = doc.createElement('div'); fila.className = 'zv-botones';
+      btnPausa = boton('pausa-zargon', alternarPausa);
+      btnSaltar = boton('continuar-escena', () => reloj.ya());
+      btnSaltar.textContent = t('zv_saltar', {}, 'Saltar');
+      btnVel = boton('velocidad-zargon', alternarVelocidad);
+      fila.append(btnPausa, btnSaltar, btnVel);
+      barra.append(texto, fila);
+    }
+    if (texto.textContent !== mensaje) texto.textContent = mensaje;
+    rotular();
+    return barra;
+  }
+
+  /** Pone la ficha a andar. Si la pantalla se repinta a mitad, sigue por donde iba. */
+  function pasear(paso, raiz, clave) {
+    const ficha = Array.from(raiz.querySelectorAll?.('[data-figura]') ?? []).find((n) => n.getAttribute('data-figura') === String(paso.atacante?.id));
+    const casilla = raiz.querySelector?.('.mapa-celda');
+    if (!ficha?.animate || !casilla) return;
+    const puntos = puntosDelPaseo(paso.ruta, paso.desde, casilla.getBoundingClientRect().width, coordenada);
+    if (puntos.length < 2) return;
+    const previa = paseo?.clave === clave ? Number(paseo.animacion?.currentTime ?? 0) : 0;
+    const ritmo = paseo?.clave === clave ? paseo.animacion?.playbackRate : 1 / factor();
+    paseo?.animacion?.cancel?.();
+    ficha.setAttribute('data-andando', 'true');
+    const animacion = ficha.animate(puntos.map(([x, y]) => ({ transform: `translate(${x}px, ${y}px) scale(1.08)` })),
+      { duration: (puntos.length - 1) * (paso.en_vivo === 'heroes' ? RITMO.casillaHeroe : RITMO.casilla), easing: 'linear', fill: 'forwards' });
+    animacion.playbackRate = ritmo || 1;
+    animacion.currentTime = previa;
+    if (reloj.parado) animacion.pause();
+    paseo = { clave, animacion };
+  }
+
+  return {
+    dibujarBarra,
+    /** El paso empieza con el aviso del tiro difícil. `acabar` lo quita y echa los dados. */
+    apuntar(paso, nodo, acabar) {
+      tiro = { paso: paso.id, nodo, acabar };
+      nodo.addEventListener('click', () => { if (tiro?.nodo === nodo) reloj.ya(); }); // tocar el aviso es lo mismo que «Saltar»
+    },
+    /** Encarga el cierre del paso; devuelve true la primera vez que se enseña. */
+    ensenar(paso, raiz, alAcabar) {
+      const clave = `paso:${paso.id}`;
+      const ms = duracionDePaso(paso);
+      const esNuevo = reloj.clave !== clave;
+      if (paso.en_vivo === 'heroes' && paso.tipo === 'movimiento') reloj.seguir();
+      if (paso.tipo === 'movimiento') pasear(paso, raiz, clave);
+      const contarPaso = () => {
+        if (ms != null) {
+          const encargado = reloj.encargar(clave, ms * factor(), alAcabar);
+          if (encargado) dadosHasta = paso.dados?.length > 0 ? ahora() + RITMO.rodar * factor() : 0;
+          return encargado;
+        }
+        if (esNuevo) reloj.vaciar(false);
+        return esNuevo;
+      };
+      if (tiro && tiro.paso !== paso.id) tiro = null;
+      if (!tiro) return contarPaso();
+      const { acabar } = tiro;
+      const nuevo = reloj.encargar(`tiro:${paso.id}`, RITMO.tiro * factor(), () => { tiro = null; acabar(); contarPaso(); });
+      acompasarTiro();
+      return nuevo;
+    },
+    anunciar(clave, alAcabar, ms = RITMO.anuncio) { return reloj.encargar(`anuncio:${clave}`, ms * factor(), alAcabar); },
+    /** ¿Es la primera vez que se dibuja este paso? (para no volver a tirar los dados en un repintado) */
+    esNuevo: (paso) => ![`paso:${paso.id}`, `tiro:${paso.id}`].includes(reloj.clave),
+    animacion: () => ({ get rodarMs() { return RITMO.rodar * factor(); }, get pcMs() { return RITMO.bajarVida * factor(); } }),
+    parar() { reloj.vaciar(); tiro = null; paseo?.animacion?.cancel?.(); paseo = null; },
+  };
+}

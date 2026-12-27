@@ -61,6 +61,7 @@ export function describirPendiente(estado) {
       para: p.para,
       actor: p.actor,
       opciones,
+      ...(p.contexto?.pregunta ? { aviso: p.contexto.pregunta } : {}),
     };
   }
 

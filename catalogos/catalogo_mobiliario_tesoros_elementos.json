@@ -3573,7 +3573,7 @@
    },
    "clases_excluidas": [
     "mago",
-    "personajes magicos"
+    "personajes_magicos"
    ],
    "efectos": [
     "cambia_orden_de_turno"

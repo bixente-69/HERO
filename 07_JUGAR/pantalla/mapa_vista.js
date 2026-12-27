@@ -1327,6 +1327,27 @@ export function dibujarZonaMapa(doc, {
     rejilla.append(elTrampa);
   }
 
+  // 6.4 Cuerpos de héroes caídos con sus cosas (R21). Con una figura encima, distintivo en la esquina, como los fosos.
+  for (const c of mapa.caidos ?? []) {
+    const coord = parseCoord(c.pos);
+    if (!coord) continue;
+    const elCaido = doc.createElement('div');
+    elCaido.setAttribute('data-caido', String(c.id));
+    elCaido.className = 'elemento-mapa caido';
+    if ((mapa.figuras ?? []).some((f) => f && f.pos === c.pos)) elCaido.classList.add('bajo-figura');
+    elCaido.setAttribute('style', `grid-column: ${coord.col}; grid-row: ${coord.fila};`);
+    const nombre = controlador?.figura?.(c.id)?.nombre ?? 'un héroe';
+    elCaido.setAttribute('role', 'img');
+    elCaido.setAttribute('aria-label', t('caido_en_mapa', { nombre }, `Las cosas de ${nombre}`));
+    elCaido.setAttribute('title', t('caido_en_mapa', { nombre }, `Las cosas de ${nombre}`));
+    const calavera = doc.createElement('span');
+    calavera.className = 'caido-simbolo';
+    calavera.setAttribute('aria-hidden', 'true');
+    calavera.textContent = '☠';
+    elCaido.append(calavera);
+    rejilla.append(elCaido);
+  }
+
   // 6.5 Casillas bloqueadas (reveladas y no roca)
   for (const b of mapa.bloqueadas ?? []) {
     const coord = parseCoord(b.pos);

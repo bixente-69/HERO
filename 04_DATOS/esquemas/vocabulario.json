@@ -97,7 +97,8 @@
         "despertar",
         "anillo_hechizos",
         "botin",
-        "tonico_reflejos"
+        "tonico_reflejos",
+        "puzle_orden"
     ],
     "transversales": [
         "accion_rechazada",
@@ -450,20 +451,22 @@
             ]
         },
         "buscar_tesoro": {
-            "descripcion": "Busca tesoro en la habitación donde está el héroe (una vez por héroe y habitación, sin monstruos a la vista).",
+            "descripcion": "Busca tesoro en la habitación donde está el héroe (una vez por héroe y habitación, sin monstruos a la vista). Con `de`, recoge las cosas de ese héroe caído, desde su casilla o una contigua (R21): sin carta y aunque haya monstruos a la vista.",
             "actores": [
                 "heroe",
                 "aliado"
             ],
             "campos": {
-                "declarada": "bool"
+                "declarada": "bool",
+                "de": "id_local"
             },
             "emite": [
                 "busqueda_realizada",
                 "sala_explorada",
                 "tesoro_encontrado",
                 "artefacto_identificado",
-                "carga_cogida"
+                "carga_cogida",
+                "objeto_recogido"
             ],
             "alias_a1": [
                 "buscar_tesoro",
@@ -643,7 +646,7 @@
             "alias_a1": []
         },
         "recoger": {
-            "descripcion": "Recoge un objeto del suelo o las pertenencias de un héroe muerto (gratis).",
+            "descripcion": "Recoge un objeto del suelo (gratis). Las cosas de un héroe caído, con `buscar_tesoro` (R21); aquí `de` se rechaza.",
             "actores": [
                 "heroe",
                 "aliado"
@@ -1629,7 +1632,7 @@
         },
         "momento": {
             "descripcion": "Momento de la historia resuelto por el motor.",
-            "campos": {"id!": "id_local", "titulo!": "cadena?", "texto!": "cadena", "mesa!": "cadena?", "imagen!": "cadena?", "imagen_final": "cadena", "efectos!": "[objeto]", "dados!": "[cualquiera]"}
+            "campos": {"id!": "id_local", "titulo!": "cadena?", "texto!": "cadena", "mesa!": "cadena?", "solo_mesa": "bool", "imagen!": "cadena?", "imagen_final": "cadena", "efectos!": "[objeto]", "dados!": "[cualquiera]"}
         },
         "avance": {
             "descripcion": "Un peligro de la historia avanza por su camino.",
@@ -1887,7 +1890,8 @@
                 "figura!": "id_local",
                 "que!": "ataque_dados|defensa_dados",
                 "delta!": "entero",
-                "motivo!": "foso|hechizo|efecto|botin",
+                "motivo!": "foso|hechizo|efecto|botin|tiro_dificil",
+                "causas": "[enemigo_delante|medio_cuerpo]",
                 "minimo": "natural"
             }
         },
@@ -2001,6 +2005,14 @@
                 "actor!": "id_local",
                 "botin!": "id_local",
                 "nombre": "texto"
+            }
+        },
+        "puzle_resuelto": {
+            "descripcion": "Un héroe contesta a un puzle de la misión (el orden de las gemas de Tormento 7).",
+            "campos": {
+                "puzle!": "id_local",
+                "heroe!": "id_local",
+                "resultado!": "acierto|fallo|dejado"
             }
         },
         "botin_soltado": {

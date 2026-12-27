@@ -4,7 +4,7 @@ import { estaRevelada } from '../geometria/niebla.js';
 import { ORDEN_DIRECCIONES, casillasDePieza, parseCasilla, vecina } from './coordenadas.js';
 import { abrirPuertaADistancia, abrirSecretaHallada } from '../acciones/abrir_puerta.js';
 import { mirarDesde } from '../acciones/mirar.js';
-import { tirarDadoCombate, tirarDadoMovimiento } from './rng.js';
+import { sacarNumero, tirarDadoCombate, tirarDadoMovimiento } from './rng.js';
 import { tratarDanoRecibido } from './muerte.js';
 import { anotarOroHallado, anotarObjetoHallado } from './hallazgos.js';
 import { devolverEquipo, requisarEquipo } from './equipo.js';
@@ -15,12 +15,41 @@ import { perfilTrampa } from './trampas.js';
 import { botinCogido, heroeParaOfrecer, ofrecerBotin } from './botin.js';
 import { casillaLibreEnEscalera } from './escalera.js';
 import { casillasLibresCercanas } from './casillas_libres.js';
+import { ajustarRecienLlegado, aplicarAjuste } from './ajustes_monstruos.js';
 
 function salaDeMision(geometria, casilla) {
   const p = parseCasilla(casilla);
   const explicita = p && (geometria?.rooms ?? []).find((r) => p.c >= (r.c1 ?? r.x1) && p.c <= (r.c2 ?? r.x2)
     && p.r >= (r.r1 ?? r.y1) && p.r <= (r.r2 ?? r.y2));
   return explicita?.id ?? salaDe(geometria, casilla);
+}
+
+export { ajustarRecienLlegado };
+
+export function llevaObjeto(figura, ref) {
+  if (!figura || !ref) return false;
+  const refDe = (item) => (typeof item === 'string' ? item : (item?.ref ?? item?.id));
+  return figura.arma === ref || (figura.equipo ?? []).some((item) => refDe(item) === ref);
+}
+
+export function cumpleSi(estado, si, heroeId) {
+  if (!si) return true;
+  const heroes = (estado.figuras ?? []).filter((f) => f?.bando === 'heroe' && f.vivo !== false);
+  const portadores = si.de === 'grupo' ? heroes : heroes.filter((f) => f.id === heroeId);
+  if (si.con_objeto && !portadores.some((f) => llevaObjeto(f, si.con_objeto))) return false;
+  if (si.sin_objeto && portadores.some((f) => llevaObjeto(f, si.sin_objeto))) return false;
+  if (typeof si.sin_buscar_trampas === 'boolean') { // regla del cofre con trampa: basta con haber buscado en la sala
+    const quien = (estado.figuras ?? []).find((f) => f?.id === heroeId);
+    const sala = quien?.pos ? salaDe(estado.datos?.geometria, quien.pos) : null;
+    const buscadas = sala != null && (estado.mision?.trampas_buscadas_en ?? []).includes(sala);
+    if (buscadas === si.sin_buscar_trampas) return false;
+  }
+  if (si.si_vivos) {
+    const casillas = si.si_vivos.casillas ?? [];
+    const n = (estado.figuras ?? []).filter((f) => f?.bando === 'monstruo' && f.vivo !== false && casillas.includes(f.pos_inicial)).length;
+    if (n < (si.si_vivos.minimo ?? 0)) return false;
+  }
+  return true;
 }
 
 function puertaPorDescriptor(estado, descriptor) {
@@ -109,9 +138,13 @@ function disparadorDe(ctx, momento) {
   if (momento.cuando?.tipo === 'inicio' && momento.cuando.si_falta_objeto) return heroeQueRecibe(ctx.estado, momento.cuando.si_falta_objeto);
   if (momento.cuando?.tipo === 'ofrecer_botin') return heroeParaOfrecer(ctx.estado, momento, heroesDentro(ctx.estado, momento));
   if (momento.cuando?.tipo === 'llegar') {
-    const nuevos = recienLlegados(ctx.estado, momento);
+    const apuntados = momento.cuando.cada_heroe === true ? (ctx.estado.mision?.momentos_heroes?.[momento.id] ?? []) : [];
+    const nuevos = recienLlegados(ctx.estado, momento).filter((id) => !apuntados.includes(id) && cumpleSi(ctx.estado, momento.cuando.si, id));
     return nuevos.includes(ctx.accion?.actor) ? ctx.accion.actor : (nuevos[0] ?? ctx.accion?.actor);
   }
+  if (momento.cuando?.tipo === 'andar_en') return ctx._disparadorAndar ?? ctx.accion?.actor;
+  if (momento.cuando?.tipo === 'puzle') return ctx.eventos.find((e) => e.tipo === 'puzle_resuelto'
+    && e.puzle === momento.cuando.id && e.resultado === momento.cuando.resultado)?.heroe;
   if (momento.cuando?.tipo === 'fin_turno_en') {
     const casillas = momento.cuando.casillas ?? [];
     const e = ctx.eventos.find((x) => x.tipo === 'turno_heroe_terminado'
@@ -144,7 +177,36 @@ export function monstruosDerrotados(estado) {
   return [...ids].every((id) => !porId.has(id) || porId.get(id)?.vivo === false);
 }
 
-function seCumple(ctx, momento, eventos) {
+function busquedaEnSala(ctx, cuando, que, eventos) {
+  const evento = eventos.find((e) => e.tipo === 'busqueda_realizada' && e.que === que);
+  if (!evento) return false;
+  const actor = ctx.estado.figuras?.find((f) => f.id === (evento.actor ?? ctx.accion?.actor));
+  const sala = actor?.pos ? salaDeMision(ctx.estado.datos?.geometria, actor.pos) : null;
+  return sala != null && (cuando.casillas ?? []).some((c) => salaDeMision(ctx.estado.datos?.geometria, c) === sala);
+}
+
+function contarPasosEn(ctx, momento, eventos) {
+  const cuando = momento.cuando;
+  const salas = new Set((cuando.casillas ?? []).map((c) => salaDeMision(ctx.estado.datos?.geometria, c)).filter((s) => s != null));
+  ctx._pasosEnContados = ctx._pasosEnContados ?? new Set();
+  for (const [indice, e] of eventos.entries()) {
+    if (e.tipo !== 'movimiento_realizado' || !e.actor) continue;
+    const clave = `${momento.id}:${indice}`;
+    if (ctx._pasosEnContados.has(clave)) continue;
+    const pasosNuevos = (e.ruta ?? []).filter((c) => salas.has(salaDeMision(ctx.estado.datos?.geometria, c))).length;
+    if (!pasosNuevos) continue;
+    if (cuando.sin_buscar_trampas === true && [...salas].some((s) => (ctx.estado.mision?.trampas_buscadas_en ?? []).includes(s))) continue;
+    ctx._pasosEnContados.add(clave);
+    const ronda = ctx.estado.turno?.ronda ?? 1;
+    const previo = ctx.estado.mision?.pasos_en?.[momento.id];
+    const pasos = previo?.heroe === e.actor && previo.ronda === ronda ? previo.pasos + pasosNuevos : pasosNuevos;
+    ctx.estado.mision.pasos_en = { ...(ctx.estado.mision.pasos_en ?? {}), [momento.id]: { heroe: e.actor, ronda, pasos } };
+    if (pasos > (cuando.mas_de ?? 0)) { ctx._disparadorAndar = e.actor; return true; }
+  }
+  return false;
+}
+
+function seCumpleBase(ctx, momento, eventos) {
   const cuando = momento.cuando ?? {};
   const hechos = ctx.estado.mision?.momentos_hechos ?? [];
   if (cuando.tras && !hechos.includes(cuando.tras)) return false;
@@ -176,6 +238,10 @@ function seCumple(ctx, momento, eventos) {
       const sala = actor?.pos ? salaDe(ctx.estado.datos.geometria, actor.pos) : null;
       return sala != null && (cuando.casillas ?? []).some((c) => salaDe(ctx.estado.datos.geometria, c) === sala);
     }
+    case 'buscar_trampas_en': return busquedaEnSala(ctx, cuando, 'trampas', eventos);
+    case 'buscar_secretas_en': return busquedaEnSala(ctx, cuando, 'puertas_secretas', eventos);
+    case 'andar_en': return contarPasosEn(ctx, momento, eventos);
+    case 'puzle': return eventos.some((e) => e.tipo === 'puzle_resuelto' && e.puzle === cuando.id && e.resultado === cuando.resultado);
     case 'objetivo_cumplido': return eventos.some((e) => e.tipo === 'objetivo_cumplido' && e.rol === 'principal');
     // 20/12/2026 (M10): cae el último monstruo. Se mira el tablero, no los sucesos de esta acción: así sale también al continuar una
     // partida guardada en la que ya estaban todos muertos. Con la misión ya ganada o perdida no sale.
@@ -190,6 +256,16 @@ function seCumple(ctx, momento, eventos) {
   }
 }
 
+function seCumple(ctx, momento, eventos) {
+  if (!seCumpleBase(ctx, momento, eventos)) return false;
+  if (momento.cuando?.si && momento.cuando.tipo === 'llegar') {
+    const candidatos = recienLlegados(ctx.estado, momento);
+    if (candidatos.length) return candidatos.some((id) => cumpleSi(ctx.estado, momento.cuando.si, id));
+    return momento.cuando.al_pasar === true && cumpleSi(ctx.estado, momento.cuando.si, ctx.accion?.actor);
+  }
+  return cumpleSi(ctx.estado, momento.cuando?.si, disparadorDe(ctx, momento));
+}
+
 export function tesoroDeMomentoPendiente(estado, figura) {
   if (!figura?.pos) return null;
   const sala = salaDe(estado.datos?.geometria, figura.pos);
@@ -199,13 +275,14 @@ export function tesoroDeMomentoPendiente(estado, figura) {
     momento?.cuando?.tipo === 'buscar_tesoro_en'
     && !hechos.includes(momento.id)
     && (momento.cuando.casillas ?? []).some((c) => salaDe(estado.datos.geometria, c) === sala)
-    && (momento.efectos ?? []).some((e) => e?.tipo === 'tesoro')
+    && (momento.efectos ?? []).some((e) => e?.tipo === 'tesoro' && e.junto_a_carta !== true)
   ) ?? null;
 }
 
 function objetivosDano(ctx, efecto, disparador) {
   const heroes = (ctx.estado.figuras ?? []).filter((f) => f?.bando === 'heroe' && f.vivo !== false && f.pos && !(efecto.excepto ?? []).includes(f.ref ?? f.id));
   const actor = heroes.find((h) => h.id === disparador);
+  if (efecto.a === 'todos') return heroes;
   if (efecto.a === 'heroe') return actor ? [actor] : [];
   if (efecto.a === 'sala') {
     const sala = actor?.pos ? salaDe(ctx.estado.datos.geometria, actor.pos) : null;
@@ -277,7 +354,13 @@ function aplicarTesoro(ctx, efecto, disparador) {
     }
   }
   const objetos = [];
-  for (const ref of efecto.objetos ?? []) {
+  const objetosFijos = efecto.objetos ?? [];
+  const elegidos = [...objetosFijos];
+  for (let i = 0; i < (efecto.pociones_azar ?? 0) && (efecto.pociones ?? []).length; i++) {
+    elegidos.push(efecto.pociones[Math.floor(sacarNumero(ctx.estado.rng) * efecto.pociones.length)]);
+  }
+  for (const [indice, ref] of elegidos.entries()) {
+    if (indice < objetosFijos.length && efecto.si_falta === true && vivos.some((f) => llevaObjeto(f, ref))) continue;
     buscador.equipo = buscador.equipo ?? [];
     buscador.equipo.push({ ref });
     anotarObjetoHallado(buscador, ref);
@@ -382,6 +465,7 @@ function llevarAEscalera(ctx, efecto, disparador) {
 }
 
 function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
+  if (!cumpleSi(ctx.estado, efecto.si, disparador)) return [];
   if (efecto.tipo === 'requisar_equipo') {
     const ids = [];
     for (const figura of ctx.estado.figuras ?? []) {
@@ -507,10 +591,13 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
     // A1 (M07): todos los monstruos de un tipo ganan (o pierden) dados, como los Guerreros del Terror de piedra.
     const ids = [];
     for (const f of ctx.estado.figuras ?? []) {
-      if (f?.bando !== 'monstruo' || f.ref !== efecto.ref) continue;
-      if (typeof efecto.defensa === 'number') f.defensa_dados = (f.defensa_dados ?? 0) + efecto.defensa;
-      if (typeof efecto.ataque === 'number') f.ataque_dados = (f.ataque_dados ?? 0) + efecto.ataque;
+      if (!aplicarAjuste(f, efecto)) continue;
       ids.push(f.id);
+    }
+    if (efecto.futuros === true) {
+      ctx.estado.mision.ajustes_monstruos = ctx.estado.mision.ajustes_monstruos ?? [];
+      ctx.estado.mision.ajustes_monstruos.push({ ...(efecto.ref ? { ref: efecto.ref } : {}), ...(efecto.todos === true ? { todos: true } : {}),
+        ...(typeof efecto.ataque === 'number' ? { ataque: efecto.ataque } : {}), ...(typeof efecto.defensa === 'number' ? { defensa: efecto.defensa } : {}) });
     }
     return ids.length ? [{ tipo: 'ajustar_figuras', figuras: ids }] : [];
   }
@@ -519,7 +606,20 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
     ctx.estado.mision.pago_por_baja = structuredClone(efecto.tarifas ?? {});
     return [{ tipo: 'pago_por_baja' }];
   }
-  if (efecto.tipo === 'tesoro') return aplicarTesoro(ctx, efecto, disparador);
+  if (efecto.tipo === 'tesoro') {
+    const errante = efecto.junto_a_carta === true
+      ? (ctx.eventos ?? []).find((e) => e.tipo === 'monstruo_aparece' && e.motivo === 'errante') : null;
+    if (errante) {
+      ctx.estado.mision.tesoros_en_espera = ctx.estado.mision.tesoros_en_espera ?? [];
+      const objetos = [...(efecto.objetos ?? [])];
+      for (let i = 0; i < (efecto.pociones_azar ?? 0) && (efecto.pociones ?? []).length; i++) {
+        objetos.push(efecto.pociones[Math.floor(sacarNumero(ctx.estado.rng) * efecto.pociones.length)]);
+      }
+      ctx.estado.mision.tesoros_en_espera.push({ monstruo: errante.monstruo, objetos, momento: ctx._momentoEnCurso });
+      return [{ tipo: 'tesoro_en_espera', monstruo: errante.monstruo }];
+    }
+    return aplicarTesoro(ctx, efecto, disparador);
+  }
   if (efecto.tipo === 'azar') {
     const tirada = Array.from({ length: efecto.dados_rojos ?? 1 }, () => tirarDadoMovimiento(ctx.estado.rng).resultado);
     dados.push(...tirada);
@@ -577,9 +677,44 @@ function aplicarEfecto(ctx, efecto, disparador, dados, textosAzar = []) {
       let k = 1; while (ctx.estado.figuras.some((f) => f.id === `ref_${efecto.kind}_${k}`)) k++;
       const f = { id: `ref_${efecto.kind}_${k}`, bando: 'monstruo', ref: efecto.kind, pos: libres[i], pos_inicial: libres[i], vivo: true, oculto: false, refuerzo: true,
         pc: stats.cuerpo, pm: stats.mente, ataque_dados: stats.ataque, defensa_dados: stats.defensa, movimiento: stats.movimiento };
+      ajustarRecienLlegado(ctx.estado, f);
       ctx.estado.figuras.push(f); ids.push(f.id); ctx.emitir({ tipo: 'monstruo_aparece', monstruo: f.id, ref: f.ref, pos: f.pos, motivo: 'refuerzo' });
+      ctx.estado.mision.inmediatas = ctx.estado.mision.inmediatas ?? [];
+      if (efecto.atacan === true) ctx.estado.mision.inmediatas.push({ tipo: 'atacar', figura: f.id, heroe: disparador });
+      if (efecto.actuan === true) ctx.estado.mision.inmediatas.push({ tipo: 'activar', figura: f.id, heroe: disparador });
     }
     return ids.length ? [{ tipo: 'refuerzos', figuras: ids }] : [];
+  }
+  if (efecto.tipo === 'retirar_figura') {
+    const f = (ctx.estado.figuras ?? []).find((x) => x?.bando === 'monstruo' && x.vivo !== false && x.pos_inicial === efecto.figura);
+    if (!f) return [];
+    f.pc = 0; tratarDanoRecibido(ctx, f, { origen: 'momento' });
+    return [{ tipo: 'retirar_figura', figura: f.id }];
+  }
+  if (efecto.tipo === 'hechizo') {
+    ctx.estado.mision.inmediatas = ctx.estado.mision.inmediatas ?? [];
+    ctx.estado.mision.inmediatas.push({ tipo: 'hechizo', hechizos: structuredClone(efecto.hechizos ?? []), desde: efecto.desde, nombre: efecto.nombre, heroe: disparador });
+    return [{ tipo: 'hechizo', heroe: disparador }];
+  }
+  if (efecto.tipo === 'puzle') {
+    ctx.estado.mision.inmediatas = ctx.estado.mision.inmediatas ?? [];
+    if (!ctx.estado.mision.inmediatas.some((x) => x.tipo === 'puzle' && x.id === efecto.id)) {
+      ctx.estado.mision.inmediatas.push({ tipo: 'puzle', id: efecto.id, piezas: structuredClone(efecto.piezas ?? []), orden: structuredClone(efecto.orden ?? []), pregunta: efecto.pregunta, heroe: disparador });
+    }
+    return [{ tipo: 'puzle', id: efecto.id }];
+  }
+  if (efecto.tipo === 'portal_monstruos') {
+    ctx.estado.mision.portales = ctx.estado.mision.portales ?? [];
+    const portal = { refs: structuredClone(efecto.refs ?? []), entre: structuredClone(efecto.entre ?? []) };
+    if (!ctx.estado.mision.portales.some((p) => JSON.stringify(p) === JSON.stringify(portal))) ctx.estado.mision.portales.push(portal);
+    return [{ tipo: 'portal_monstruos' }];
+  }
+  if (efecto.tipo === 'poner_trampa') {
+    ctx.estado.tablero.trampas = ctx.estado.tablero.trampas ?? [];
+    for (const pos of efecto.casillas ?? []) if (!ctx.estado.tablero.trampas.some((t) => t.pos === pos)) {
+      ctx.estado.tablero.trampas.push({ id: `tr_m_${pos}`, ref: efecto.ref, pos, descubierta: true, activada: true, desactivada: false });
+    }
+    return [{ tipo: 'poner_trampa' }];
   }
   if (efecto.tipo === 'avance') {
     if (!Array.isArray(ctx.estado.mision.avances)) ctx.estado.mision.avances = [];
@@ -666,6 +801,21 @@ function despejarPuertas(ctx) {
   }
 }
 
+function entregarTesorosEnEspera(ctx) {
+  const esperas = ctx.estado.mision?.tesoros_en_espera;
+  if (!Array.isArray(esperas) || !esperas.length) return;
+  const muertos = new Set((ctx.eventos ?? []).filter((e) => e.tipo === 'figura_muerta').map((e) => e.figura));
+  for (let i = esperas.length - 1; i >= 0; i--) {
+    const espera = esperas[i];
+    if (!muertos.has(espera.monstruo)) continue;
+    const vivos = (ctx.estado.figuras ?? []).filter((f) => f?.bando === 'heroe' && f.vivo !== false && f.pos);
+    const candidatos = [ctx._matadores?.[espera.monstruo], ctx.accion?.actor, ctx.estado.turno?.actor, ...(ctx.estado.turno?.orden ?? [])];
+    const heroe = candidatos.find((id) => vivos.some((f) => f.id === id));
+    if (heroe) aplicarTesoro(ctx, { tipo: 'tesoro', objetos: espera.objetos }, heroe);
+    esperas.splice(i, 1);
+  }
+}
+
 /** Sucesos del final cuando la misión acaba después de evaluar los demás (o en un rescate): no repite los ya ocurridos. */
 export function evaluarMomentosDeFin(ctx) {
   evaluarLista(ctx, (ctx.estado.mision?.momentos ?? []).filter((m) => m?.cuando?.tipo === 'fin_mision'));
@@ -674,6 +824,7 @@ export function evaluarMomentosDeFin(ctx) {
 export function evaluarMomentos(ctx) {
   liberarSellos(ctx);
   avanzarPeligros(ctx);
+  entregarTesorosEnEspera(ctx);
   const lista = ctx.estado.mision?.momentos ?? [];
   if (!lista.length) { despejarPuertas(ctx); return; }
   apuntarPasaron(ctx);
@@ -692,10 +843,12 @@ function evaluarLista(ctx, lista) {
     let ocurrio = false;
     for (const momento of lista) {
       if (ctx._momentosEnEstaAccion.has(momento.id)) continue;
-      const repetible = momento.repite === true && ['turno_zargon', 'fin_turno_en', 'llegar', 'puerta', 'ofrecer_botin'].includes(momento.cuando?.tipo);
-      if (!repetible && ctx.estado.mision.momentos_hechos.includes(momento.id)) continue;
+      const porHeroe = momento.cuando?.tipo === 'llegar' && momento.cuando.cada_heroe === true;
+      const repetible = momento.repite === true && ['turno_zargon', 'fin_turno_en', 'llegar', 'puerta', 'ofrecer_botin', 'puzle'].includes(momento.cuando?.tipo);
+      if (!porHeroe && !repetible && ctx.estado.mision.momentos_hechos.includes(momento.id)) continue;
       if (!seCumple(ctx, momento, ctx.eventos)) continue;
       const disparador = disparadorDe(ctx, momento);
+      if (porHeroe && (ctx.estado.mision.momentos_heroes?.[momento.id] ?? []).includes(disparador)) continue;
       ctx._focoMomento = momento.cuando?.si_vivo ?? null;
       ctx._momentoEnCurso = momento.id;
       if (momento.cuando?.tipo === 'llegar') recordarDentro(ctx.estado, momento);
@@ -706,9 +859,12 @@ function evaluarLista(ctx, lista) {
       ctx.emitir = emitirReal;
       ctx._momentosEnEstaAccion.add(momento.id);
       if (momento.solo_si_efecto === true && efectos.length === 0) continue;
-      if (!ctx.estado.mision.momentos_hechos.includes(momento.id)) ctx.estado.mision.momentos_hechos.push(momento.id);
+      if (porHeroe) {
+        const mapa = ctx.estado.mision.momentos_heroes ?? {};
+        ctx.estado.mision.momentos_heroes = { ...mapa, [momento.id]: [...(mapa[momento.id] ?? []), disparador] };
+      } else if (!ctx.estado.mision.momentos_hechos.includes(momento.id)) ctx.estado.mision.momentos_hechos.push(momento.id);
       const texto = [momento.texto ?? '', ...textosAzar].filter(Boolean).join('\n\n');
-      emitirReal({ tipo: 'momento', id: momento.id, titulo: momento.titulo ?? null, texto, mesa: momento.mesa ?? null, imagen: momento.imagen ?? null,
+      emitirReal({ tipo: 'momento', id: momento.id, titulo: momento.titulo ?? null, texto, mesa: momento.mesa ?? null, ...(momento.solo_mesa === true ? { solo_mesa: true } : {}), imagen: momento.imagen ?? null,
         ...(momento.imagen_final ? { imagen_final: momento.imagen_final } : {}), efectos, dados });
       for (const e of eventosEfecto) emitirReal(e);
       ocurrio = true;

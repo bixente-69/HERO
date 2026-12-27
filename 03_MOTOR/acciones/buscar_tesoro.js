@@ -22,6 +22,7 @@ import {
 } from '../nucleo/tesoro.js';
 import { activarTrampa } from '../nucleo/trampas.js';
 import { cogerPieza, piezaParaCoger } from '../nucleo/carga.js';
+import { caidosAlAlcance, recogerDelCaido } from '../nucleo/caidos.js';
 import { monstruosALaVista } from '../nucleo/zona.js';
 import { salaDe } from '../geometria/geometria.js';
 import { tesoroDeMomentoPendiente } from '../nucleo/momentos.js';
@@ -47,6 +48,16 @@ export function aplicar(ctx, accion) {
   const figura = obtenerFiguraActor(ctx);
   comprobarBando(ctx, figura, ['heroe', 'aliado']);
   comprobarTurnoDeFigura(ctx, figura);
+
+  // R21 (26/12/2026): con `de`, busca en el cuerpo de un héroe caído que tenga al lado. Ni carta, ni sala registrada, ni importa quién mire.
+  if (accion.de != null) {
+    if (ctx.estado.turno.accion_usada) ctx.rechazar('accion_ya_usada');
+    const caido = caidosAlAlcance(ctx.estado, figura).find((f) => f.id === accion.de);
+    if (!caido) ctx.rechazar('objetivo_invalido');
+    consumirAccion(ctx, tipo);
+    recogerDelCaido(ctx, figura, caido);
+    return;
+  }
 
   if (busquedaProhibida(ctx.estado, figura, 'tesoro')) ctx.rechazar('busqueda_prohibida');
 
@@ -151,8 +162,9 @@ export function plantillas(estado, actor) {
   ) {
     return [];
   }
-  if (busquedaProhibida(estado, figura, 'tesoro')) return [];
-  return [{ tipo, actor, declarada: true }];
+  const cuerpos = caidosAlAlcance(estado, figura).map((f) => ({ tipo, actor, declarada: true, de: f.id }));
+  if (busquedaProhibida(estado, figura, 'tesoro')) return cuerpos;
+  return [{ tipo, actor, declarada: true }, ...cuerpos];
 }
 
 export function objetivos(estado, accion) {

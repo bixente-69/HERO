@@ -98,6 +98,8 @@ export function construirTextoAccion(item, controlador) {
   } else if ((item.tipo === 'usar_objeto' || item.tipo === 'equipar' || item.tipo === 'dar_objeto') && item.objeto) {
     const nom = resolverNombreActor(item.objeto, controlador);
     texto += ` (${nom || String(item.objeto).replace(/_/g, ' ')})`;
+  } else if (item.tipo === 'buscar_tesoro' && item.de) {
+    texto = t('recoger_de_caido', { nombre: resolverNombreActor(item.de, controlador) }, 'Recoger las cosas del héroe caído');
   } else if (item.tipo === 'beber_pocion' && item.pocion) {
     // 25/12/2026: con dos pociones los botones salían iguales y no se sabía cuál era cada una.
     const nom = resolverNombreActor(item.pocion, controlador);
@@ -949,7 +951,7 @@ export function dibujarZonaTurno(doc, params = {}) {
 
       // A3h: Control segmentado modo dados en el menú Gratis (⋯)
       if (menu === 'gratis') {
-        const controlDados = crearControlModoDados(doc, controlador, callbacks, params?.modoDados);
+        const controlDados = controlador?.todoEnPantalla?.() ? null : crearControlModoDados(doc, controlador, callbacks, params?.modoDados);
         if (controlDados) grid.append(controlDados);
       }
 
@@ -1012,7 +1014,8 @@ export function dibujarZonaTurno(doc, params = {}) {
 
         const spanTxt = doc.createElement('span');
         spanTxt.className = 'baldosa-etiqueta';
-        spanTxt.textContent = construirTextoAccion(item, controlador);
+        // R21: junto a un héroe caído, «Buscar tesoro» pregunta dónde: en la sala o entre sus cosas.
+        spanTxt.textContent = item.tipo === 'buscar_tesoro' && !item.de ? t('buscar_en_la_sala', {}, 'Buscar en la sala') : construirTextoAccion(item, controlador);
         divCuerpo.append(spanTxt);
         // R19: sin su texto no se sabía qué hacía cada frasco antes de gastarlo
         const textoObjeto = item.tipo === 'usar_objeto' ? textoDeObjeto(item.objeto, controlador) : '';

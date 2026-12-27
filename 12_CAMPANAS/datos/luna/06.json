@@ -21,7 +21,56 @@
   },
   "salida": null,
   "transporte": null,
-  "cambios_mapa": [],
+  "cambios_mapa": [
+    {
+      "cambiar_monstruo": {
+        "at": "F5",
+        "kind": "esqueleto",
+        "hechizos": [
+          {
+            "ref": "hechizo_fuego_de_la_ira",
+            "como_terror": true
+          }
+        ]
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "H5",
+        "kind": "esqueleto",
+        "hechizos": [
+          {
+            "ref": "hechizo_fuego_de_la_ira",
+            "como_terror": true
+          }
+        ]
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "F9",
+        "kind": "esqueleto",
+        "hechizos": [
+          {
+            "ref": "hechizo_fuego_de_la_ira",
+            "como_terror": true
+          }
+        ]
+      }
+    },
+    {
+      "cambiar_monstruo": {
+        "at": "H9",
+        "kind": "esqueleto",
+        "hechizos": [
+          {
+            "ref": "hechizo_fuego_de_la_ira",
+            "como_terror": true
+          }
+        ]
+      }
+    }
+  ],
   "recompensa": {
     "oro": 0,
     "objetos": [],
@@ -47,11 +96,7 @@
   "resumen": "Exploración de túneles secretos, invocadores, trampas y reliquias únicas.",
   "pendientes": [
     "La pista opcional de Ithraeon cuesta reputación; pagos y pistas no se automatizan.",
-    "La invocación requiere al menos dos sectarios y se repite al inicio de cada turno enemigo; el efecto solo comprueba uno, por lo que la mesa debe cancelar si queda menos de dos.",
-    "Los cofres B y E tienen trampas o un pergamino sin id específico; se resuelve y anota en mesa.",
-    "En C, buscar puertas secretas revela la pista del retrato; se narra en mesa.",
-    "La cámara D exige A través de la Roca y su salida secreta mueve una estatua y conecta trampillas; el acceso y montaje se resuelven en mesa.",
-    "Los esqueletos de G pueden usar Fuego de la Ira una vez; el motor no cambia conjuros por monstruo."
+    "La invocación del círculo (nota A) ocurre una sola vez; el libro no aclara si se repite en cada turno de Zargon."
   ],
   "fuente": {
     "pdf": "11.1 - Luna Del Terror - Libro de Misiones.pdf",
@@ -89,16 +134,43 @@
       ]
     },
     {
+      "id": "m06_circulo",
+      "cuando": {
+        "tipo": "descubrir",
+        "casillas": [
+          "K15"
+        ]
+      },
+      "repite": false,
+      "titulo": null,
+      "texto": "",
+      "mesa": null,
+      "imagen": null,
+      "efectos": []
+    },
+    {
       "id": "m06_invocacion",
       "cuando": {
         "tipo": "turno_zargon",
         "desde_ronda": 1,
-        "si_vivo": "K14"
+        "tras": "m06_circulo",
+        "si": {
+          "si_vivos": {
+            "casillas": [
+              "K14",
+              "J15",
+              "L15",
+              "K16"
+            ],
+            "minimo": 2
+          }
+        }
       },
       "repite": false,
-      "titulo": "El círculo responde",
-      "texto": "Los sectarios elevan sus voces y dos siluetas espectrales atraviesan el suelo.",
-      "mesa": "Solo ocurre si continúan al menos dos sectarios en la sala; si queda uno, ignorad este momento.",
+      "titulo": "Ritual en la penumbra",
+      "texto": "Cuatro figuras encapuchadas cantan en círculo entre susurros. De pronto, el suelo se abre y dos espectros emergen ante vosotros.",
+      "mesa": "Colocad los dos espectros en el tablero.",
+      "solo_mesa": true,
       "imagen": "escena.luna.sectarios",
       "efectos": [
         {
@@ -106,7 +178,7 @@
           "kind": "espectro",
           "cantidad": 2,
           "en": "K15",
-          "tope": 2
+          "tope": 8
         }
       ]
     },
@@ -119,11 +191,19 @@
         ]
       },
       "repite": false,
-      "titulo": "Reliquias protegidas",
-      "texto": "La flecha de la estatua guarda un escudo y otro Amuleto Lunar.",
-      "mesa": "Si la trampa no fue detectada y desactivada, el héroe que abre sufre 3 puntos de daño.",
+      "titulo": "El cofre y la estatua",
+      "texto": "Una estatua apunta con una flecha a quien levanta la tapa del cofre. En su interior descansan un escudo y un Amuleto Lunar.",
+      "mesa": null,
       "imagen": "escena.luna.amuleto",
       "efectos": [
+        {
+          "tipo": "dano",
+          "puntos": 3,
+          "cifra": "cuerpo",
+          "a": "heroe",
+          "trampa_cofre": true,
+          "texto_evitada": "Habíais buscado trampas en la sala: la flecha de la estatua no hiere a nadie."
+        },
         {
           "tipo": "tesoro",
           "oro": 0,
@@ -136,19 +216,67 @@
       ]
     },
     {
+      "id": "m06_retrato",
+      "cuando": {
+        "tipo": "buscar_secretas_en",
+        "casillas": [
+          "C16"
+        ]
+      },
+      "repite": false,
+      "titulo": "La mirada del retrato",
+      "texto": "Al buscar puertas secretas, notáis que el retrato de la chimenea mira fijamente a la pared junto a la biblioteca. Parece indicar una cámara al otro lado.",
+      "mesa": null,
+      "imagen": "escena.luna.reina",
+      "efectos": []
+    },
+    {
       "id": "m06_camara_d",
       "cuando": {
         "tipo": "llegar",
         "casillas": [
           "F15"
-        ]
+        ],
+        "sala": true
       },
       "repite": false,
-      "titulo": "Tras la piedra",
-      "texto": "La bendición lunar reduce a polvo a la momia y revela una estatua cubierta por un manto oscuro.",
-      "mesa": "Solo se accede usando A través de la Roca. Si quien entra porta un Amuleto Lunar, retira la momia.",
-      "imagen": "escena.luna.amuleto",
+      "titulo": "La estatua del manto negro",
+      "texto": "El héroe entra en la cámara secreta. En el centro de la estancia se alza una misteriosa estatua cubierta con un manto negro.",
+      "mesa": null,
+      "imagen": "escena.general.mazmorra",
       "efectos": []
+    },
+    {
+      "id": "m06_momia_polvo",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "F15"
+        ],
+        "sala": true,
+        "si": {
+          "con_objeto": "amuletos_lunares",
+          "de": "heroe",
+          "si_vivos": {
+            "casillas": [
+              "G16"
+            ],
+            "minimo": 1
+          }
+        }
+      },
+      "repite": false,
+      "titulo": "Polvo bajo la luz lunar",
+      "texto": "El héroe entra en la cámara secreta portando un Amuleto Lunar. Al instante, la momia que la vigilaba se deshace en polvo.",
+      "mesa": "Retirad la momia del tablero.",
+      "solo_mesa": true,
+      "imagen": "escena.luna.amuleto",
+      "efectos": [
+        {
+          "tipo": "retirar_figura",
+          "figura": "G16"
+        }
+      ]
     },
     {
       "id": "m06_manto",
@@ -161,7 +289,7 @@
       "repite": false,
       "titulo": "Manto de las Sombras",
       "texto": "El tejido negro cae de la estatua sin una mota de polvo.",
-      "mesa": "Esta cámara secreta solo se alcanza con el hechizo A través de la Roca.",
+      "mesa": null,
       "imagen": "escena.luna.cofre",
       "efectos": [
         {
@@ -175,6 +303,78 @@
       ]
     },
     {
+      "id": "m06_trampilla",
+      "cuando": {
+        "tipo": "buscar_secretas_en",
+        "casillas": [
+          "F15"
+        ]
+      },
+      "repite": false,
+      "titulo": "Pasadizo bajo la estatua",
+      "texto": "Al buscar puertas secretas, la estatua gira sobre sí misma y revela una trampilla. Baja hacia un pasadizo que comunica con otra sala del complejo.",
+      "mesa": "Poned una ficha de trampilla en F17 y otra en U18.",
+      "solo_mesa": true,
+      "imagen": "escena.maga.trampillas",
+      "efectos": [
+        {
+          "tipo": "mover_mueble",
+          "at": "F17",
+          "a": "F18"
+        },
+        {
+          "tipo": "poner_trampa",
+          "ref": "trampa_trampillas",
+          "casillas": [
+            "F17",
+            "U18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_baja",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "F17"
+        ],
+        "tras": "m06_trampilla"
+      },
+      "repite": true,
+      "titulo": "Descenso por la trampilla",
+      "texto": "El héroe baja por la trampilla oculta bajo la estatua y emerge en la sala del cofre.",
+      "mesa": null,
+      "imagen": "escena.maga.trampillas",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "U18"
+        }
+      ]
+    },
+    {
+      "id": "m06_sube",
+      "cuando": {
+        "tipo": "llegar",
+        "casillas": [
+          "U18"
+        ],
+        "tras": "m06_trampilla"
+      },
+      "repite": true,
+      "titulo": "De vuelta junto a la estatua",
+      "texto": "El héroe cruza la trampilla desde abajo y vuelve a salir justo al lado de la estatua del manto.",
+      "mesa": null,
+      "imagen": "escena.maga.trampillas",
+      "efectos": [
+        {
+          "tipo": "teletransporte",
+          "a": "F17"
+        }
+      ]
+    },
+    {
       "id": "m06_cofre_e",
       "cuando": {
         "tipo": "buscar_tesoro_en",
@@ -183,16 +383,51 @@
         ]
       },
       "repite": false,
-      "titulo": "Reserva del círculo",
-      "texto": "El cofre guarda oro y un escrito mágico para atravesar la piedra.",
-      "mesa": "Anota también el pergamino que permite atravesar una pared rocosa.",
+      "titulo": "Tesoro tras la roca",
+      "texto": "Abrís el cofre y halláis 500 monedas de oro relucientes junto a un pergamino para atravesar la piedra.",
+      "mesa": null,
       "imagen": "escena.general.tesoro",
       "efectos": [
         {
           "tipo": "tesoro",
           "oro": 500,
           "repartir": false,
-          "objetos": []
+          "objetos": [
+            "hechizo_pergamino_luna_a_traves_de_la_roca"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06_alquimista",
+      "cuando": {
+        "tipo": "buscar_tesoro_en",
+        "casillas": [
+          "K5"
+        ]
+      },
+      "repite": false,
+      "titulo": "La mesa del alquimista",
+      "texto": "Sobre la mesa del alquimista encontráis dos frascos intactos llenos de pociones.",
+      "mesa": null,
+      "imagen": "escena.general.tesoro",
+      "efectos": [
+        {
+          "tipo": "tesoro",
+          "oro": 0,
+          "repartir": false,
+          "objetos": [],
+          "pociones_azar": 2,
+          "pociones": [
+            "pocion_curacion_luna",
+            "pocion_curacion_menor_luna",
+            "pocion_defensa_luna",
+            "pocion_fuerza_luna",
+            "pocion_heroica_luna",
+            "pocion_piel_congelada_luna",
+            "pocion_restablecimiento_luna",
+            "pocion_velocidad_luna"
+          ]
         }
       ]
     },
@@ -206,9 +441,10 @@
       },
       "repite": false,
       "titulo": "La Garra de Cuervo",
-      "texto": "Una daga legendaria reposa sobre la tumba, envuelta en seda.",
-      "mesa": null,
-      "imagen": "escena.general.tesoro",
+      "texto": "Sobre la tumba descansa una daga legendaria: la Garra de Cuervo. Al cogerla, dos espectros brotan de la piedra y atacan en el acto.",
+      "mesa": "Colocad los dos espectros junto a quien ha cogido la daga.",
+      "solo_mesa": true,
+      "imagen": "escena.general.batalla",
       "efectos": [
         {
           "tipo": "tesoro",
@@ -217,29 +453,14 @@
           "objetos": [
             "garra_cuervo"
           ]
-        }
-      ]
-    },
-    {
-      "id": "m06_espectros_g",
-      "cuando": {
-        "tipo": "buscar_tesoro_en",
-        "casillas": [
-          "G7"
-        ]
-      },
-      "repite": false,
-      "titulo": "Guardianes de la Garra",
-      "texto": "Al levantar la daga, dos espectros brotan junto a la tumba.",
-      "mesa": null,
-      "imagen": "escena.general.batalla",
-      "efectos": [
+        },
         {
           "tipo": "refuerzos",
           "kind": "espectro",
           "cantidad": 2,
           "en": "G7",
-          "tope": 2
+          "tope": 8,
+          "atacan": true
         }
       ]
     }
@@ -252,5 +473,20 @@
     "pasillo": [
       "escena.luna.suelo_pasillo"
     ]
-  }
+  },
+  "catalogo_extra": [
+    "trampa_trampillas",
+    "hechizo_pergamino_luna_a_traves_de_la_roca",
+    "amuletos_lunares",
+    "manto_sombras",
+    "garra_cuervo",
+    "pocion_curacion_luna",
+    "pocion_curacion_menor_luna",
+    "pocion_defensa_luna",
+    "pocion_fuerza_luna",
+    "pocion_heroica_luna",
+    "pocion_piel_congelada_luna",
+    "pocion_restablecimiento_luna",
+    "pocion_velocidad_luna"
+  ]
 }

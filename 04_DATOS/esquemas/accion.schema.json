@@ -1065,6 +1065,9 @@
     "declarada": {
      "type": "boolean"
     },
+    "de": {
+     "$ref": "comun.schema.json#/$defs/id_local"
+    },
     "nota": {
      "type": "string"
     }
