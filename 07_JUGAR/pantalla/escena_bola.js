@@ -3,7 +3,9 @@
 // Los datos llegan ya resueltos en `paso.bola` (../controlador/guion.js): aquí no se decide nada, solo se cuenta.
 // Todo se pinta a partir del tiempo transcurrido: si la pantalla se repinta a mitad, sigue por donde iba.
 
-const DADOS_MS = 2300; const CASILLA_MS = 270; const GOLPE_MS = 2600; const CHOQUE_MS = 2900; const CAIDA_MS = 3600;
+const DADOS_MS = 3600; const CASILLA_MS = 420; const GOLPE_MS = 4600; const CHOQUE_MS = 2900; const CAIDA_MS = 3600;
+// 28/12/2026: héroe a héroe. La bola se para delante, se ve a quién alcanza, caen sus dados, se leen y solo entonces llega el golpe.
+const TIRA_MS = 900; const LEE_MS = 1500; export const PEGA_MS = 2700;
 const SUELTA_MS = 900; const IMPACTO_MS = 1560; // la bola cede en la bóveda, se suelta y toca suelo
 const memorias = new WeakMap();
 const tope = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -29,7 +31,7 @@ export function cronologia(bola) {
   rodar(a);
   if (bola.terminado) { tramos.push({ tipo: 'choque', t0: t, t1: t + CHOQUE_MS, de: a, a }); t += CHOQUE_MS; }
   const ruedas = tramos.filter((x) => x.tipo === 'rueda');
-  if (ruedas.length) { ruedas[0].arranca = true; if (!bola.terminado) ruedas.at(-1).frena = true; }
+  for (const r of ruedas) { r.arranca = true; r.frena = tramos[tramos.indexOf(r) + 1]?.tipo !== 'choque'; } // sale despacio y frena ante cada héroe
   return { tramos, total: t };
 }
 
@@ -79,8 +81,9 @@ export function dibujarBola(doc, paso, opciones = {}, callbacks = {}, ayudas = {
     const fila = el(doc, 'div', 'bola-rojos');
     for (const d of bola.dados ?? []) fila.append(ayudas.dadoRojo(doc, d, false, opciones));
     const suma = (bola.dados ?? []).reduce((a, b) => a + b, 0);
-    const cuenta = el(doc, 'p', 'bola-suma'); cuenta.textContent = `${suma} ${suma === 1 ? 'casilla' : 'casillas'}`;
-    tirada.append(fila, cuenta);
+    const aviso = el(doc, 'p', 'bola-aviso'); aviso.textContent = (bola.camino ?? []).indexOf(bola.desde) === 0 ? 'La bola sigue donde cayó. Ahora echa a rodar.' : 'La bola sigue rodando.';
+    const cuenta = el(doc, 'p', 'bola-suma', { style: `--bola-ritmo:${factor}` }); cuenta.textContent = `${suma} ${suma === 1 ? 'casilla' : 'casillas'}`;
+    tirada.append(aviso, fila, cuenta);
   }
   // Un golpe por héroe: su nombre, sus dados de combate y lo que pierde.
   const golpes = el(doc, 'div', 'bola-golpes', { 'data-bola-zona': 'golpes' });
@@ -93,7 +96,15 @@ export function dibujarBola(doc, paso, opciones = {}, callbacks = {}, ayudas = {
     for (const d of g.dados ?? []) dados.append(ayudas.dado(doc, typeof d === 'string' ? { resultado: d } : d, opciones));
     const dano = el(doc, 'p', `bola-dano${g.dano > 0 ? '' : ' nada'}`);
     dano.textContent = g.dano > 0 ? `−${g.dano} de Cuerpo${g.pc_despues === 0 ? ' · cae a 0' : ''}` : 'Sin daño';
-    caja.append(cara, nombre, dados, dano); golpes.append(caja);
+    // Su Cuerpo se ve entero hasta que la bola le da.
+    const vida = el(doc, 'p', 'bola-vida'); const n = g.pc_antes != null && g.pc_despues != null;
+    if (n) {
+      const antes = el(doc, 'span', 'antes'); antes.textContent = `Cuerpo ${g.pc_antes}`;
+      const despues = el(doc, 'span', 'despues'); despues.textContent = g.dano > 0 ? `Cuerpo ${g.pc_antes} → ${g.pc_despues}` : `Cuerpo ${g.pc_antes}`;
+      vida.append(antes, despues);
+    }
+    const regla = el(doc, 'p', 'bola-regla'); regla.textContent = 'No hay defensa: cada calavera le quita 1 de Cuerpo.';
+    caja.append(cara, nombre, vida, dados, dano, regla); golpes.append(caja);
     return caja;
   });
 
@@ -114,6 +125,7 @@ export function dibujarBola(doc, paso, opciones = {}, callbacks = {}, ayudas = {
   // En la caída, la bola va aparte del escenario; sin lienzo o sin esas imágenes queda la ilustración entera.
   const porCapas = bola.fase === 'cae' && pintor && urls.vacia && urls.suelta;
   const primero = fondo(porCapas ? 'escena.kellar.bola_vacia' : paso.imagen, `bola-fondo-uno${porCapas ? ' por-capas' : ''}`); marco.prepend(primero);
+  if (bola.fase === 'rueda' && pintor && urls.pasillo) raiz.classList.add('con-pasillo'); // la bola se ve desde el principio, parada donde está
   if (bola.fase === 'rueda' && pintor && urls.vacia) primero.after(fondo('escena.kellar.bola_vacia', 'bola-fondo-sala'));
   marco.append(lienzo, destello);
   let fase = null; let hecho = false;
@@ -128,13 +140,14 @@ export function dibujarBola(doc, paso, opciones = {}, callbacks = {}, ayudas = {
     }
     if (nueva === 'golpe') {
       const dt = t - tramo.t0; const c = fichas[tramo.golpe];
-      c.classList.toggle('tirados', dt > 500); c.classList.toggle('resuelto', dt > 1300);
+      c.classList.toggle('tirados', dt > TIRA_MS); c.classList.toggle('leido', dt > LEE_MS); c.classList.toggle('resuelto', dt > PEGA_MS);
     }
     raiz.classList.toggle('muro', nueva === 'choque' && t - tramo.t0 > 1700); // la nube se abre y se ve cómo ha quedado
-    const temblor = fin ? 0 : fuerzaTemblor(tramo, t);
+    const temblor = fin ? 0 : fuerzaTemblor(tramo, t, bola);
     const golpeteo = temblor ? [(azar(Math.floor(t / 28)) - 0.5) * temblor, (azar(Math.floor(t / 28) + 9) - 0.5) * temblor] : [0, 0];
     if (pintor) pintor.tiembla = golpeteo; else marco.style.transform = temblor ? `translate(${golpeteo[0]}px,${golpeteo[1]}px)` : '';
-    destello.style.opacity = tramo && ['golpe', 'choque'].includes(nueva) ? String(tope((nueva === 'choque' ? 0.85 : 0.5) - (t - tramo.t0) / 480, 0, 1))
+    const da = nueva === 'golpe' && bola.golpeados[tramo.golpe].dano > 0 && t - tramo.t0 >= PEGA_MS;
+    destello.style.opacity = nueva === 'choque' ? String(tope(0.85 - (t - tramo.t0) / 480, 0, 1)) : da ? String(tope(0.5 - (t - tramo.t0 - PEGA_MS) / 480, 0, 1))
       : nueva === 'caida' ? String(tope(0.5 - Math.abs(t - IMPACTO_MS - 30) / 260, 0, 0.5)) : '0';
     pintor?.(fin ? crono.total : t, fin);
   }
@@ -161,11 +174,11 @@ export function dibujarBola(doc, paso, opciones = {}, callbacks = {}, ayudas = {
   return raiz;
 }
 
-function fuerzaTemblor(tramo, t) {
+function fuerzaTemblor(tramo, t, bola) {
   if (!tramo) return 0;
   const dt = t - tramo.t0;
   if (tramo.tipo === 'choque') return 26 * Math.exp(-dt / 420);
-  if (tramo.tipo === 'golpe') return 14 * Math.exp(-dt / 160);
+  if (tramo.tipo === 'golpe') return dt < PEGA_MS || !(bola.golpeados[tramo.golpe].dano > 0) ? 0 : 16 * Math.exp(-(dt - PEGA_MS) / 180);
   if (tramo.tipo === 'caida') return dt < IMPACTO_MS ? 1 + 4 * tope(dt / SUELTA_MS, 0, 1) : 34 * Math.exp(-(dt - IMPACTO_MS) / 300);
   return tramo.tipo === 'rueda' ? 5 : 0;
 }
@@ -376,11 +389,13 @@ function crearPintor(doc, lienzo, bola, crono, urls, retratos) {
   function heroes(X, mundo, suelo, radio, t, fin, rodando, ancho) {
     (bola.golpeados ?? []).forEach((g, i) => {
       const k = camino.indexOf(g.casilla); const dibujo = figuras[i]; if (k < 0 || !lista(dibujo) || fin) return;
-      const golpe = crono.tramos.find((s) => s.golpe === i); const e = t - golpe.t0; if (t > golpe.t1) return;
+      const golpe = crono.tramos.find((s) => s.golpe === i); const e = t - golpe.t0 - PEGA_MS; if (t > golpe.t1) return;
+      const herido = g.dano > 0; // sin daño, da un salto y la deja pasar
       const h = radio * 1.02; const w = h * dibujo.naturalWidth / dibujo.naturalHeight; const q = tope(e / 620, 0, 1);
       const paso = e < 0 && rodando ? Math.abs(Math.sin(t / 95)) * radio * 0.08 : 0; const x0 = X(mundo(k)); const x = x0 + q * Math.min(radio * 0.85, Math.max(0, ancho - h * 0.56 - x0));
       ctx.save(); ctx.globalAlpha = tope((golpe.t1 - t) / 260, 0, 1); sombraSuelo(x, suelo + 3, w * 0.6, w * 0.13, 0.7);
-      ctx.translate(x, suelo + 3 - h / 2 - paso - Math.sin(q * Math.PI) * radio * 0.95 + q * h * 0.05); ctx.rotate(q * 1.5 + (e < 0 && rodando ? 0.09 : 0)); ctx.drawImage(dibujo, -w / 2, -h / 2, w, h); ctx.restore();
+      ctx.translate(x, suelo + 3 - h / 2 - paso - Math.sin(q * Math.PI) * radio * 0.95 + q * h * 0.05); ctx.rotate((herido ? q * 1.5 : 0) + (e < 0 && rodando ? 0.09 : 0)); ctx.drawImage(dibujo, -w / 2, -h / 2, w, h); ctx.restore();
+      if (!herido) return;
       if (e >= 0 && e < 260) luz(x - radio * 0.3, suelo - h * 0.5, radio * (0.5 + e / 300), 0.8 * (1 - e / 260), '255,220,150');
       if (e >= 0 && e < 1100) for (let j = 0; j < 6; j += 1) polvo(X(mundo(k)) + (azar(j + i) - 0.4) * radio * 1.6 * (e / 700), suelo - radio * 0.2 * azar(j + 4), radio * (0.25 + e / 2200), 0.6 * (1 - e / 1100), j);
     });

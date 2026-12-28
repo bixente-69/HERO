@@ -215,6 +215,7 @@ function ponerDerrumbes(estado, paquete) {
 /**
  * 27/12/2026 (Kellar 3): las partidas ya empezadas reciben las trampas que salen de una en una y la bola que tapa la última casilla. Si la
  * bola ya se estrelló, esa partida sigue con el pasillo abierto: no se cierra de repente detrás de nadie.
+ * 28/12/2026 (regla de la casa): cae en la primera casilla del pasillo. Vale si aún no ha caído; la que ya rueda sigue donde estaba.
  */
 function ponerBolaYSerie(estado, paquete) {
   let n = 0;
@@ -225,6 +226,10 @@ function ponerBolaYSerie(estado, paquete) {
     if (!tapona(nuevo)) continue;
     const viejo = (estado.mision?.momentos ?? []).find((m) => m?.id === nuevo.id);
     const efecto = (viejo?.efectos ?? []).find((e) => e?.tipo === 'avance');
+    const hecho = (estado.mision?.momentos_hechos ?? []).includes(nuevo.id);
+    // Solo se alarga por delante: al continuar se pasa también la copia vieja de la misión, y esa no debe deshacer el cambio.
+    const de = String(efecto?.camino); const a = String(tapona(nuevo).camino);
+    if (efecto && !hecho && a !== de && a.endsWith(`,${de}`)) { efecto.camino = [...tapona(nuevo).camino]; n += 1; }
     if (!efecto || efecto.tapona) continue;
     efecto.tapona = true; n += 1;
     // Ahora cae cuando el último héroe ha pasado, no cuando llega el primero. Si aún no había caído, nadie ha pasado de la mitad del pasillo.

@@ -21,7 +21,7 @@ import {
   dibujarHistorial,
   dibujarAcciones
 } from './secciones_vista.js';
-import { textoAtaquePersonaje } from '../calculo/ataque_ficha.js';
+import { ataqueGuardadoAlDia, textoAtaquePersonaje } from '../calculo/ataque_ficha.js';
 
 function buscarEn(nodo, attr, val) {
   if (!nodo) return null;
@@ -490,7 +490,7 @@ export function montarHoja(raiz, { controlador, ctx, urlImagen, ficheros } = {})
       const pcVal = actuales.pc ?? activo.pc ?? 0, pcMaxVal = actuales.pc_max ?? base.pc_max ?? activo.pc_max ?? 0;
       const pmVal = actuales.pm ?? activo.pm ?? 0, pmMaxVal = actuales.pm_max ?? base.pm_max ?? activo.pm_max ?? 0;
       const oroVal = activo.oro ?? actuales.oro ?? 0;
-      const atqVal = actuales.ataque_dados ?? base.ataque_dados ?? activo.ataque_dados ?? 0;
+      const atqVal = ataqueGuardadoAlDia(activo, catalogo) ?? actuales.ataque_dados ?? base.ataque_dados ?? activo.ataque_dados ?? 0;
       const atqTexto = textoAtaquePersonaje(activo, catalogo);
       const defVal = actuales.defensa_dados ?? base.defensa_dados ?? activo.defensa_dados ?? 0;
       const movVal = actuales.movimiento_dados ?? base.movimiento_dados ?? activo.movimiento_dados ?? 0;

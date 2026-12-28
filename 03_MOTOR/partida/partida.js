@@ -19,7 +19,9 @@ function fueRechazada(eventos) {
 // 6 (27/12/2026): por la puerta de salida sellada no se sale ni se gana; quien ya salió así en una partida guardada no podría repetirse.
 // 7 (R25, 27/12/2026): un héroe sin arma tira 1 dado; un ataque antiguo sin arma, al repetirse, tiraría menos: esas partidas se rebasan.
 // 8 (27/12/2026): la puerta de salida de Kellar 9 hay que abrirla con una tirada; quien ya salió por ella sin tirar no podría repetirse.
-export const COMPAT_REPETICION = 8;
+// 9 (28/12/2026): los sucesos del turno de Zargon saltan una sola vez por turno (la bola de Kellar 3 rodaba tres veces); un registro viejo no se repite igual.
+// 10 (28/12/2026): el Monje sin arma tira 2 dados y no 1; un ataque antiguo suyo sin arma, al repetirse, tiraría uno más.
+export const COMPAT_REPETICION = 10;
 
 export function crearPartida(estado, ids = {}) {
   const inicial = normalizarEstado(estado);

@@ -6,7 +6,7 @@
 import * as motorPorDefecto from '../../03_MOTOR/index.js';
 import * as personajesPorDefecto from '../../06_PERSONAJES/index.js';
 import { ataquesDeFicha } from '../../06_PERSONAJES/calculo/ataque_ficha.js';
-import { esHuecoDeArma, huecoDe } from '../../05_NUCLEO/src/huecos.js';
+import { esHuecoDeArma, huecoDe, nombreSinArma } from '../../05_NUCLEO/src/huecos.js';
 import { bordePuerta } from '../../03_MOTOR/geometria/geometria.js';
 import { paqueteParaMotor } from './catalogo.js';
 import { completarMisionVieja, ponerMarcasDeAvisos } from './mision_vieja.js';
@@ -87,6 +87,7 @@ export function crearControlador(deps = {}) {
   let sucesoContado = null; // el suceso cuya historia ya se enseñó antes de pedir sus dados (antes_de_tirar.js)
   // «Todo en pantalla»: mapa de cada paso (id del paso → mapa) y mapa de cuando empezaron los sucesos sin contar.
   let mapasDePaso = new Map();
+  let registroAntesDeEscenas = null; // cuántas líneas tenía el registro antes de la jugada que se está contando
   let mapaAntesDeSucesos = null;
   let contadorPasos = 0;
   // A8p (22/11/2026): «Turno de Zargon» con UN clic. Mientras es true, al acabar de moverse y atacar todos los monstruos (y de verse sus
@@ -126,6 +127,7 @@ export function crearControlador(deps = {}) {
           pm_max: f.pm_max ?? null,
           ataque_dados: f.ataque_dados ?? stats.ataque ?? null,
           defensa_dados: f.defensa_dados ?? stats.defensa ?? null,
+          nombre_sin_arma: f.requisado ? null : nombreSinArma(f.habilidades),
         };
       },
       // 13/12/2026: nombre de cualquier ficha del catálogo (p. ej. el objeto de una entrega)
@@ -189,8 +191,13 @@ export function crearControlador(deps = {}) {
     const ajustes = partidaActual?.estado?.ajustes;
     return ajustes?.tablero === 'pantalla' && ajustes?.dados_heroes === 'app';
   }
-  /** El tablero tal como va en la escena que se enseña, o null si se juega con tablero. */
+  /** El tablero tal como va en la escena que se enseña. Con tablero, solo en el turno de Zargon; si no, null. */
   function mapaDeEscena() { return escenaActual ? (mapasDePaso.get(escenaActual.id) ?? null) : null; }
+  /** El registro sin lo que aún no se ha visto: no cuenta el golpe antes que la escena. */
+  function registroVisto() {
+    const todo = registro();
+    return mapaDeEscena() && registroAntesDeEscenas != null ? todo.slice(0, registroAntesDeEscenas) : todo;
+  }
   function hayEscena() { return escenaActual != null; }
   function escenasRestantes() { return pasosEscena.length + (escenaActual ? 1 : 0); }
   
@@ -201,6 +208,7 @@ export function crearControlador(deps = {}) {
     } else {
       escenaActual = null;
       mapasDePaso = new Map();
+      registroAntesDeEscenas = null;
     }
     notificarSuscriptores({ tipo: 'escena', escena: escena() });
     const resultado = { ok: true, quedan: escenasRestantes() };
@@ -313,6 +321,7 @@ export function crearControlador(deps = {}) {
     escenaActual = null;
     mapasDePaso = new Map();
     mapaAntesDeSucesos = null;
+    registroAntesDeEscenas = null;
     bufferEventos = [];
     sucesoContado = null;
     cierreZargonAutomatico = false;
@@ -1166,7 +1175,10 @@ export function crearControlador(deps = {}) {
       }
       const faseAntes = partidaActual.estado?.turno?.fase;
       const enVivo = escenasHabilitadas && todoEnPantalla() && (faseAntes === 'zargon' || faseAntes === 'heroes');
-      if (!enVivo) mapaAntesDeSucesos = null;
+      // 28/12/2026: también con tablero se guarda cómo estaba todo antes, para que el turno de Zargon se vea paso a paso.
+      const conMapa = escenasHabilitadas && (faseAntes === 'zargon' || faseAntes === 'heroes');
+      if (registroAntesDeEscenas == null || (!escenaActual && bufferEventos.length === 0)) registroAntesDeEscenas = partidaActual.registro?.length ?? null;
+      if (!conMapa) mapaAntesDeSucesos = null;
       else if (!mapaAntesDeSucesos || bufferEventos.length === 0) mapaAntesDeSucesos = modeloMapa(motor, partidaActual.estado);
       const res = typeof opts.rngAntes === 'number'
         ? motor.aplicarEnPartida(partidaActual, accionAEjecutar, { rng_antes: opts.rngAntes })
@@ -1288,7 +1300,7 @@ export function crearControlador(deps = {}) {
           if (corte >= 0) porContar = bufferEventos.splice(corte);
         }
         try {
-          const nuevosPasos = construirGuion(bufferEventos, lectorEscena(), { conSuceso: Boolean(mapaAntesDeSucesos), conHeroes: Boolean(mapaAntesDeSucesos) });
+          const nuevosPasos = construirGuion(bufferEventos, lectorEscena(), { conSuceso: Boolean(mapaAntesDeSucesos), conHeroes: Boolean(mapaAntesDeSucesos) && enVivo });
           if (Array.isArray(nuevosPasos) && nuevosPasos.length > 0) {
             const mapaFinal = mapaAntesDeSucesos ? modeloMapa(motor, partidaActual.estado) : null;
             nuevosPasos.forEach((paso, k) => {
@@ -1296,8 +1308,9 @@ export function crearControlador(deps = {}) {
               paso.id = `p${contadorPasos}`;
               if (mapaAntesDeSucesos) {
                 mapasDePaso.set(paso.id, mapaTrasSucesos(mapaAntesDeSucesos, bufferEventos.slice(0, paso.suceso), mapaFinal));
-                paso.en_vivo = faseAntes;
+                if (enVivo) paso.en_vivo = faseAntes;
               }
+              if (!enVivo) delete paso.suceso;
               paso.indice = k + 1;
               paso.total = nuevosPasos.length;
             });
@@ -2080,7 +2093,7 @@ export function crearControlador(deps = {}) {
     const base = { ...f.base, ...(f.ataque_por_modalidad ? { ataque_por_modalidad: f.ataque_por_modalidad } : {}) };
     const equipo = (f.equipo ?? []).map((it) => (typeof it === 'string' ? { ref: it } : it));
     try {
-      return ataquesDeFicha({ heroe_base: f.ref, equipo, caracteristicas: { base, ajustes: { ataque_dados: f.base.ajuste_ataque } } },
+      return ataquesDeFicha({ heroe_base: f.ref, equipo, habilidades: f.habilidades, caracteristicas: { base, ajustes: { ataque_dados: f.base.ajuste_ataque } } },
         partidaActual.estado.datos?.catalogo ?? {});
     } catch (_) { return null; }
   }
@@ -2339,6 +2352,12 @@ export function crearControlador(deps = {}) {
     if (!salida?.pos || id == null) return false;
     const puerta = (est.tablero?.puertas ?? []).find((p) => p && String(p.id) === String(id));
     return Boolean(puerta && puerta.pos === salida.pos && puerta.borde === salida.borde);
+  }
+
+  /** Cómo se llama el ataque sin arma de este héroe (el Monje, «Artes marciales»), o null si no tiene nombre propio. */
+  function nombreDeSinArma(actor) {
+    const f = partidaActual?.estado ? motor.figuraPorId(partidaActual.estado, actor) : null;
+    return f && !f.requisado ? nombreSinArma(f.habilidades) : null;
   }
 
   function armasDelHeroe(actor) {
@@ -2623,6 +2642,7 @@ export function crearControlador(deps = {}) {
     escena,
     hayEscena,
     mapaDeEscena,
+    registroVisto,
     todoEnPantalla,
     escenasRestantes,
     continuarEscena,
@@ -2689,6 +2709,7 @@ export function crearControlador(deps = {}) {
     esBloqueCaido,
     analisisAtaque,
     armasDelHeroe,
+    nombreDeSinArma,
     segundoGolpe,
     preguntaDeSalida,
     abrirPuertaDeSalida,

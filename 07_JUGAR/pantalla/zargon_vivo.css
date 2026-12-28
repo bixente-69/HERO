@@ -72,7 +72,29 @@
   [data-zona="zargon-vivo"] button { padding: 4px 8px; }
   [data-zona="zargon-vivo"] [data-accion="pausa-zargon"] { min-width: 62px; }
 }
-/* sin botón que lo frene, el resultado no se adelanta a los dados */
-[data-zona="escena"][data-en-vivo="true"][data-escena-estado="animando"] .escena-dados:has(.rodando) ~ * { visibility: hidden; }
+/* con el móvil tumbado pasa lo mismo: el daño quedaba cortado por debajo */
+@media (orientation: landscape) and (max-height: 520px) {
+  [data-zona="escena"][data-en-vivo="true"] :is(.escena-banner-arma, .escena-trayectoria, .escena-arma-modalidad, .escena-vs) { display: none; }
+  [data-zona="escena"][data-en-vivo="true"] .escena-titulo { font-size: 18px; margin: 0; }
+  [data-zona="escena"][data-en-vivo="true"] .escena-ataque-previo { padding: 2px 6px; margin: 0; }
+  [data-zona="escena"][data-en-vivo="true"] .escena-emparejado-cuentas { display: none; }
+  [data-zona="escena"][data-en-vivo="true"] .escena-duelos-grid { gap: 3px; margin: 0; }
+  [data-zona="escena"][data-en-vivo="true"] [data-escena="duelo"] { gap: 3px; padding: 1px 4px; }
+  [data-zona="escena"][data-en-vivo="true"] :is([data-escena="duelo"] .duelo-dado.escena-dado, .duelo-vacio, .duelo-efecto-superpuesto .escena-efecto) { width: 24px; height: 24px; }
+  [data-zona="escena"][data-en-vivo="true"] .duelo-etiqueta { font-size: 10px; padding: 1px 4px; }
+  [data-zona="escena"][data-en-vivo="true"] .escena-resultado { font-size: 15px !important; }
+}
+/* el resultado no se adelanta a los dados, en ninguna de las tres formas de jugar */
+[data-zona="escena"][data-dados-vistos="false"] .escena-dados ~ *,
+[data-zona="escena"][data-dados-vistos="false"] :is(.escena-numero-flotante, .trayectoria-impacto-final) { visibility: hidden !important; animation: none !important; }
+[data-zona="escena"][data-dados-vistos="false"] .escena-dados ~ * * { visibility: hidden !important; animation: none !important; }
+[data-zona="escena"][data-dados-vistos="false"]:is([data-animacion="prueba_trampa"], [data-animacion="trampa"]) .escena-carta { animation: none !important; box-shadow: none; }
+/* mientras ruedan y mientras se leen, el dado no dice todavía si acierta o falla: ni halo, ni apagado, ni marca */
+[data-zona="escena"] .escena-dado.rodando,
+[data-zona="escena"][data-dados-vistos="false"] .escena-dado:not(.dado-previo) { box-shadow: none !important; filter: none !important; opacity: 1 !important; outline: none; }
+[data-zona="escena"][data-dados-vistos="false"] .escena-dado:not(.dado-previo):not(.rodando) { transform: none; }
+[data-zona="escena"][data-dados-vistos="false"] .dado-rojo-check { visibility: hidden; }
+[data-zona="escena"][data-escena-tipo="ataque"][data-dados-vistos="true"] :is([data-escena="impacto"], .trayectoria-impacto-final) { animation-delay: .1s; }
+[data-zona="escena"]:is([data-escena-tipo="resistencia"],[data-escena-tipo="trampa"]) .escena-numero-flotante { animation-delay: 0s; }
 /* sin tablero no hay otro modo al que cambiar: la pastilla solo informa */
 [data-jugar="raiz"] [data-zona="modo-dados"][disabled]::after { content: none; }

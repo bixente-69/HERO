@@ -3,10 +3,12 @@
 
 import { DURACION_AVISO_MS } from './escena_tiro.js';
 
+// 28/12/2026 (regla de la casa): los dados se quedan `quietos` a la vista antes de que salga su resultado.
+
 export const VELOCIDADES = Object.freeze({ normal: 1, rapida: 0.5 });
 export const RITMO = Object.freeze({
   anuncio: 1100, objetivo: 450, casilla: 240, trasMover: 300, inactivo: 1300,
-  rodar: 900, bajarVida: 600, ataque: 800, ataqueFallado: 1600, defensa: 1500, hechizo: 2200, leer: 3600, otro: 2200,
+  rodar: 900, quietos: 1000, bajarVida: 600, ataque: 800, ataqueFallado: 1200, defensa: 1500, hechizo: 2200, leer: 3600, otro: 2200,
   tiro: DURACION_AVISO_MS, // el aviso del tiro difícil: va antes de los dados y no les quita tiempo
   casillaHeroe: 170, trasMoverHeroe: 120, rodarMovimiento: 600,
   // 27/12/2026: lo que como poco se quedan quietos los dados que tira un héroe, a ×1 y a ×2 (en la partida no daba tiempo a verlos)
@@ -34,7 +36,7 @@ export function pasoEsperaToque(paso) {
 /** Lo que dura un paso a velocidad normal, en milisegundos. null = espera un toque (o se cierra él solo, como la tirada de movimiento). */
 export function duracionDePaso(paso, ritmo = RITMO) {
   if (!paso || pasoEsperaToque(paso) || paso.tipo === 'tirada_movimiento') return null;
-  const dados = paso.dados?.length > 0 ? ritmo.rodar : 0;
+  const dados = paso.dados?.length > 0 ? ritmo.rodar + ritmo.quietos : 0;
   switch (paso.tipo) {
     case 'objetivo': return ritmo.objetivo;
     case 'inactivo': return ritmo.inactivo;
@@ -56,6 +58,8 @@ export function duracionReal(paso, velocidad = 'normal', ritmo = RITMO) {
   const f = VELOCIDADES[velocidad];
   return tiraHeroe(paso) ? Math.max(ms * f, ritmo.rodar * f + ritmo.quietosHeroe[velocidad]) : ms * f;
 }
+
+const bajaVida = (paso) => paso.defensor?.pc_antes != null && paso.defensor.pc_antes !== paso.defensor.pc_despues;
 
 /** ¿Se enseña sobre el tablero (sin las cartas enfrentadas)? */
 export const pasoSobreElMapa = (paso) => ['objetivo', 'movimiento', 'inactivo'].includes(paso?.tipo);
@@ -111,7 +115,7 @@ export function crearZargonVivo({ doc, t, coordenada, programar, cancelar, ahora
   let tiro = null; // el aviso del tiro difícil que está en pantalla: { paso, nodo, acabar }
   let tirada = null; // el paso que se cuenta ahora, si los dados son de un héroe
   let vistoDeMas = 0; // en pausa, lo que ya se han visto quietos esos dados por encima de lo que toca a la velocidad de ahora
-  let dadosHasta = 0; // cuándo se paran los dados que están rodando
+  let dadosHasta = 0; // cuándo acaba la escena de contar los dados: se paran, se leen y baja la vida
   let barra = null;
   let btnPausa = null; let btnVel = null; let texto = null; let btnSaltar = null;
   const factor = () => VELOCIDADES[velocidad];
@@ -220,7 +224,7 @@ export function crearZargonVivo({ doc, t, coordenada, programar, cancelar, ahora
         if (ms != null) {
           // la velocidad pudo cambiar durante el aviso del tiro difícil
           const encargado = reloj.encargar(clave, duracionReal(paso, velocidad), alAcabar);
-          if (encargado) { dadosHasta = paso.dados?.length > 0 ? ahora() + RITMO.rodar * factor() : 0; tirada = tiraHeroe(paso) ? paso : null; vistoDeMas = 0; }
+          if (encargado) { dadosHasta = paso.dados?.length > 0 ? ahora() + (RITMO.rodar + RITMO.quietos + (bajaVida(paso) ? RITMO.bajarVida : 0)) * factor() : 0; tirada = tiraHeroe(paso) ? paso : null; vistoDeMas = 0; }
           return encargado;
         }
         if (esNuevo) reloj.vaciar(false);
@@ -238,7 +242,7 @@ export function crearZargonVivo({ doc, t, coordenada, programar, cancelar, ahora
     /** ¿Es la primera vez que se dibuja este paso? (para no volver a tirar los dados en un repintado) */
     esNuevo: (paso) => ![`paso:${paso.id}`, `tiro:${paso.id}`].includes(reloj.clave),
     tiradaMovimientoMs: () => duracionTiradaMovimiento(velocidad),
-    animacion: () => ({ get rodarMs() { return RITMO.rodar * factor(); }, get pcMs() { return RITMO.bajarVida * factor(); } }),
+    animacion: () => ({ get rodarMs() { return RITMO.rodar * factor(); }, get quietosMs() { return RITMO.quietos * factor(); }, get pcMs() { return RITMO.bajarVida * factor(); } }),
     parar() { reloj.vaciar(); tiro = null; tirada = null; dadosHasta = 0; paseo?.animacion?.cancel?.(); paseo = null; },
   };
 }

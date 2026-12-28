@@ -8,6 +8,20 @@ export const SITIOS_ANILLO = Object.freeze(['anillo1', 'anillo2']);
 
 /** R25 (27/12/2026): dados de ataque de un héroe sin ningún arma en la mano. Los usan igual la ficha y el motor. */
 export const DADOS_SIN_ARMA = 1;
+// 28/12/2026: habilidades de pelear sin arma: los dados de más y el nombre que ve el jugador (carta del Monje: «Cuando ataca sin arma, tira
+// un Dado de Ataque adicional»). Por dentro sigue siendo un ataque sin arma.
+const PELEAR_SIN_ARMA = Object.freeze({ combate_sin_armas: { dados: 1, nombre: 'Artes marciales' } });
+const refsDe = (habilidades) => new Set((Array.isArray(habilidades) ? habilidades : []).map((h) => (typeof h === 'string' ? h : h?.ref)));
+/** Dados de un héroe sin arma según sus habilidades (lista de ids o de `{ ref }`): 1, más lo que den ellas. */
+export function dadosSinArma(habilidades) {
+  const refs = refsDe(habilidades);
+  return Object.entries(PELEAR_SIN_ARMA).reduce((suma, [ref, { dados }]) => suma + (refs.has(ref) ? dados : 0), DADOS_SIN_ARMA);
+}
+/** Cómo se llama su ataque sin arma («Artes marciales»), o null si no tiene nombre propio. */
+export function nombreSinArma(habilidades) {
+  const refs = refsDe(habilidades);
+  return Object.entries(PELEAR_SIN_ARMA).find(([ref]) => refs.has(ref))?.[1].nombre ?? null;
+}
 
 const DE_PIEZA = {
   casco: 'cabeza', yelmo: 'cabeza', cabeza: 'cabeza', amuleto: 'cuello', cuello: 'cuello', hombros: 'hombros', hombreras: 'hombros',

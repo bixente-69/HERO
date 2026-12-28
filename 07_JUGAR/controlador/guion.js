@@ -14,6 +14,7 @@ const FRONTERA_TRAMPA = new Set(['trampa_activada', 'movimiento_realizado', 'sal
 
 const esFronteraDeHechizo = (e) => FRONTERA_HECHIZO.has(e.tipo) || String(e.tipo).startsWith('turno_');
 const esFronteraPruebaTrampa = (e) => e.tipo === 'movimiento_realizado' || e.tipo === 'ataque_declarado' || e.tipo === 'hechizo_lanzado' || e.tipo === 'monstruo_activado' || e.tipo === 'fase_cambiada' || String(e.tipo).startsWith('turno_');
+const esInicioDeRodada = (e) => e?.tipo === 'turno_zargon_iniciado' || e?.tipo === 'avance';
 const esCambioPc = (e) => CAMBIO_PC.has(e.tipo);
 // R19: daño que llega por un Vínculo protector y punto que salva la Guarda de la muerte. No son del golpe que se está contando: van en su propia escena.
 const esDelVinculo = (e) => e?.tipo === 'dano_infligido' && e.fuente === 'pergamino_vinculo_protector';
@@ -160,9 +161,15 @@ export function construirGuion(eventos, lector, opciones = {}) {
         const rueda = (ev.dados ?? []).reduce((a, b) => a + b, 0);
         const golpes = (ev.golpeados ?? []).map((g) => {
           const nombre = lector.figura(g.heroe)?.nombre ?? 'Un héroe';
-          return g.dano > 0 ? `${nombre} pierde ${g.dano} de Cuerpo.` : `${nombre} se aparta a tiempo.`;
+          return g.dano > 0 ? `${nombre} pierde ${g.dano} de Cuerpo.` : `${nombre} sale sin daño.`;
         });
         grupo += 1;
+        // 28/12/2026: el motor apunta los daños antes que la rodada. La escena va delante de ellos (y del aviso de quien cae): primero se ve
+        // venir la bola y después lo que hace. También el mapa que acompaña a la escena es el de antes de los golpes.
+        let antesDeGolpes = i;
+        while (antesDeGolpes > 0 && !esInicioDeRodada(EV[antesDeGolpes - 1])) antesDeGolpes -= 1;
+        const pos = EV.findIndex((e, k) => k >= antesDeGolpes && k < i && e.tipo === 'dano_infligido' && e.fuente === 'avance');
+        const puesto = pos < 0 ? i : pos;
         // 27/12/2026 (Kellar 3): la bola que tapa el pasillo tiene su escena animada y se queda en la última casilla.
         const rodante = lector.avance?.(ev.id);
         if (rodante?.tapona) {
@@ -176,7 +183,7 @@ export function construirGuion(eventos, lector, opciones = {}) {
             return `la casilla libre de al lado, ${rodante.camino?.includes(e.hasta) ? 'en el pasillo por el que venía la bola' : 'pasada la esquina'}`;
           };
           const apartes = aparta.map((e) => `${lector.figura(e.figura)?.nombre ?? 'Una figura'} se aparta a ${sitio(e)}.`);
-          poner(i, -1, {
+          poner(puesto, -1, {
             tipo: 'momento', momento_id: 'avance', titulo: ev.terminado ? 'La gran bola se estrella' : 'La gran bola sigue rodando',
             texto: [avanza < rueda ? `Los dados dan ${rueda}, pero solo ${avanza === 1 ? 'queda 1 casilla' : `quedan ${avanza} casillas`} de corredor.` : `Rueda ${rueda} casillas por el corredor.`, ...golpes, ...apartes, ...(ev.terminado ? ['Choca contra el muro y cierra el paso.'] : [])].join(' '),
             mesa: ev.terminado
@@ -190,7 +197,7 @@ export function construirGuion(eventos, lector, opciones = {}) {
           });
           break;
         }
-        poner(i, -1, {
+        poner(puesto, -1, {
           tipo: 'momento', momento_id: 'avance',
           titulo: ev.terminado ? 'La gran bola se estrella' : 'La gran bola sigue rodando',
           texto: [`Rueda ${rueda} casillas por el corredor.`, ...golpes].join(' '),
@@ -500,6 +507,11 @@ export function construirGuion(eventos, lector, opciones = {}) {
         }
         const dano = cola.find((e) => e.tipo === 'dano_infligido' && e.figura === ev.objetivo && e.origen === 'ataque');
 
+        // 28/12/2026: el ataque sin arma del Monje se llama «Artes marciales».
+        const nombreArma = (ev.arma == null || ev.arma === 'desarmado') && !['distancia', 'arrojada'].includes(ev.modalidad)
+          ? lector.figura(ev.actor)?.nombre_sin_arma ?? null : null;
+        const conNombre = nombreArma ? { nombre_arma: nombreArma } : {};
+
         const pcAtacante = pcEn(ev.actor, i);
         const pcDefensorAntes = pcEn(ev.objetivo, i);
         normales.push([1, {
@@ -507,6 +519,7 @@ export function construirGuion(eventos, lector, opciones = {}) {
           atacante: combatiente(ev.actor, pcAtacante, pcAtacante),
           defensor: combatiente(ev.objetivo, pcDefensorAntes, pcDefensorAntes),
           arma: ev.arma ?? null,
+          ...conNombre,
           modalidad: ev.modalidad,
           dados_n: dadosAtaque.length,
           dados: dadosAtaque,
@@ -526,6 +539,7 @@ export function construirGuion(eventos, lector, opciones = {}) {
             atacante: combatiente(ev.actor, pcAtacante, pcAtacante),
             defensor: combatiente(ev.objetivo, antes, despues),
             arma: ev.arma ?? null,
+            ...conNombre,
             modalidad: ev.modalidad,
             dados_ataque: dadosAtaque.map((d) => ({ ...d })), // 27/12/2026: para ver también con qué se atacó
             dados_n: dadosDefensa.length,
@@ -567,6 +581,7 @@ export function construirGuion(eventos, lector, opciones = {}) {
             atacante: combatiente(ev.actor, pcAtacante, pcAtacante),
             defensor: combatiente(e.objetivo, antesOtro, danoOtro ? danoOtro.pc_despues : antesOtro),
             arma: ev.arma ?? null,
+            ...conNombre,
             modalidad: ev.modalidad,
             dados_ataque: dadosAtaque.map((d) => ({ ...d })),
             dados_n: dadosOtra.length,
@@ -728,6 +743,7 @@ export function construirGuion(eventos, lector, opciones = {}) {
       case 'dano_infligido':
       case 'pc_recuperados': {
         if (consumido.has(i)) break;
+        if (ev.tipo === 'dano_infligido' && ev.fuente === 'avance') break; // lo enseña la escena de la bola
         const esDano = ev.tipo === 'dano_infligido' && (ORIGEN_DANO_SUELTO.has(ev.origen) || esDelVinculo(ev));
         const esCura = ev.tipo === 'pc_recuperados' && (ORIGEN_CURA_SUELTA.has(ev.origen) || esDeLaGuarda(EV, i));
         if (!esDano && !esCura) break;

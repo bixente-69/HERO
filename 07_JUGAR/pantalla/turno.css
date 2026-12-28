@@ -1622,6 +1622,11 @@
     color: var(--j-texto, #f3f4f6);
   }
 
+  /* al tocarla el fondo pasaba a casi blanco y el nombre, blanco, no se leía */
+  [data-jugar="raiz"] details.hoja-elegir-desplegable > summary:hover {
+    background-color: #334155;
+  }
+
   [data-jugar="raiz"] .hoja-elegir-desplegable-cabecera .uso-nombre {
     color: #f3f4f6;
   }

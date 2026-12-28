@@ -1,5 +1,5 @@
 import {
-  DADOS_SIN_ARMA, cabeSinQuitarNada, chocan, dadosDeCercaQueDa, esHuecoDeArma, huecoDe, piezasPuestas, ponerEnHueco, ponerEquipoAlDia, puntosQueDa,
+  cabeSinQuitarNada, chocan, dadosDeCercaQueDa, dadosSinArma, esHuecoDeArma, huecoDe, piezasPuestas, ponerEnHueco, ponerEquipoAlDia, puntosQueDa,
   quitarDeHueco, refDePieza,
 } from '../../05_NUCLEO/src/huecos.js';
 
@@ -280,10 +280,10 @@ export function empunarArma(ctx, figura, ref) {
  * Dados del arma en manos de la figura, sin escudos ni ajustes. «Tu Fuerza de Ataque depende de tu Arma de Ataque» (reglas, campo
  * misión 2): la cifra del arma es el TOTAL y no se suma a la carta. La inicial del héroe ya está contada en su carta (Brynn 4 con su
  * Espada Larga). Con un arma sin cifra (el Arco de Galaden) manda la carta, que puede traer una cifra de lejos y otra de cerca.
- * R25 (27/12/2026): un héroe sin arma tira 1 dado, sea quien sea; aliados y mercenarios siguen con los de su carta.
+ * R25 (27/12/2026): un héroe sin arma tira 1 dado (el Monje, 2: `combate_sin_armas`, 28/12/2026); aliados y mercenarios siguen con los de su carta.
  */
 function dadosDelArma(catalogo, figura, ref) {
-  if (!ref && figura?.bando === 'heroe') return DADOS_SIN_ARMA;
+  if (!ref && figura?.bando === 'heroe') return dadosSinArma(figura.habilidades);
   const entrada = ref ? buscarEnCatalogo(catalogo, ref) : null;
   const cifra = valorAtaqueEntrada(entrada);
   const deCarta = figura?.base?.ataque_dados ?? figura?.base?.ataque ?? 0;
@@ -432,7 +432,7 @@ export function ponerArtefactosAlDia(estado) {
 
 /**
  * R25 (27/12/2026): partidas guardadas con un héroe sin arma en la mano. Si lleva alguna puesta, la coge; si no, pasa de los dados de su
- * carta a 1. Solo toca la cifra que daba el motor viejo: una corregida a mano se respeta. Devuelve los ids cambiados.
+ * carta a 1 (el Monje, a 2). Solo toca la cifra que daba el motor viejo: una corregida a mano se respeta. Devuelve los ids cambiados.
  */
 export function ponerSinArmaAlDia(estado) {
   const catalogo = estado?.datos?.catalogo ?? {};

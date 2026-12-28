@@ -2,7 +2,7 @@
 // R13 (23/12/2026): la ficha enseña las dos cifras, a distancia y de cerca. R14 (23/12/2026): cada una sale del arma puesta en su
 // hueco, con las partes que la forman, y son los dados que se tiran en la partida (03_MOTOR/nucleo/equipo.js, `dadosDeEquipo`).
 
-import { DADOS_SIN_ARMA, dadosDeCercaQueDa, esDeUsoPermanente, esHuecoDeArma, huecoDe, piezasPuestas } from '../../05_NUCLEO/src/huecos.js';
+import { dadosDeCercaQueDa, dadosSinArma, esDeUsoPermanente, esHuecoDeArma, huecoDe, nombreSinArma, piezasPuestas } from '../../05_NUCLEO/src/huecos.js';
 import { esEntero } from '../logica/util.js';
 import { buscarEntrada } from './catalogo.js';
 
@@ -67,7 +67,7 @@ export function efectosEquipo(personaje, catalogo) {
 /**
  * Ataque de la ficha, por alcance: { cerca: { base, total, partes: [{ texto, valor }] }, lejos: lo mismo o null }.
  * `lejos` es null si no lleva puesta un arma de distancia (un arma de cerca que se puede lanzar no cuenta aquí).
- * Siempre base + suma de partes = total, y total = los dados que se tiran. Sin arma de cerca, 1 dado (R25).
+ * Siempre base + suma de partes = total, y total = los dados que se tiran. Sin arma de cerca, 1 dado; el Monje, 2 (R25).
  */
 export function ataquesDeFicha(personaje, catalogo) {
   const { objetos } = efectosEquipo(personaje, catalogo);
@@ -75,11 +75,11 @@ export function ataquesDeFicha(personaje, catalogo) {
   const para = (hueco) => {
     const arma = objetos.find((o) => o.hueco === hueco) ?? null;
     if (hueco === 'lejos' && !arma) return null;
-    const conArma = arma ? dadosDelArma(personaje, arma.entrada, hueco) : DADOS_SIN_ARMA;
+    const conArma = arma ? dadosDelArma(personaje, arma.entrada, hueco) : dadosSinArma(personaje?.habilidades);
     const base = cartaPara(personaje, hueco) ?? conArma;
     const partes = [];
     let total = conArma;
-    if (conArma !== base) partes.push({ texto: arma ? arma.entrada.nombre ?? arma.ref : 'Sin arma', valor: conArma - base });
+    if (conArma !== base) partes.push({ texto: arma ? arma.entrada.nombre ?? arma.ref : nombreSinArma(personaje?.habilidades) ?? 'Sin arma', valor: conArma - base });
     // Un escudo pesado solo lastra armas de 2 dados o más (carta del Escudo Vikingo).
     if (conArma >= 2) {
       for (const { ref, entrada, hueco: h } of objetos) {
@@ -101,6 +101,19 @@ export function ataquesDeFicha(personaje, catalogo) {
     return { base, total, partes };
   };
   return { cerca: para('cerca'), lejos: para('lejos') };
+}
+
+/**
+ * La cifra única de ataque de una hoja guardada. Sin arma en la mano se cuenta de nuevo (28/12/2026): una hoja guardada antes de un cambio
+ * de reglas (R25; el Monje, 2) traería la de antes, que era la de su carta. Cualquier otra cifra, con arma o sin catálogo, se respeta.
+ */
+export function ataqueGuardadoAlDia(personaje, catalogo) {
+  const guardada = personaje?.caracteristicas?.actuales?.ataque_dados;
+  const { ajustes = {} } = personaje?.caracteristicas ?? {};
+  const deAntes = Math.max(0, (cartaPara(personaje, 'cerca') ?? 0) + (esEntero(ajustes.ataque_dados) ? ajustes.ataque_dados : 0));
+  if (!esEntero(guardada) || guardada !== deAntes) return guardada;
+  if (Object.keys(catalogo?.equipo ?? {}).length === 0 || efectosEquipo(personaje, catalogo).mejorArma) return guardada;
+  return ataquesDeFicha(personaje, catalogo).cerca.total;
 }
 
 /** Texto del ataque para la ficha («3 a distancia · 2 cuerpo a cuerpo»), o null si sin arma de distancia basta con el número. */

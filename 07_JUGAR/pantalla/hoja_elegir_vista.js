@@ -130,8 +130,12 @@ export function prepararDatosAtaque(controlador, actorId, plantilla = {}) {
         return false;
       }
     };
+    // El Monje: antes pelear sin arma que sacar otra de la mochila (mismo orden que el motor)
+    const enOrden = usables.some((a) => a.ref === 'desarmado')
+      ? [...usables].sort((a, b) => (Boolean(b.puesta) - Boolean(a.puesta)) || ((b.ref === 'desarmado') - (a.ref === 'desarmado')))
+      : usables;
     const alternativa = activaUsable && !tieneObjetivo(activaUsable.ref)
-      ? usables.find((a) => a.ref !== activaUsable.ref && tieneObjetivo(a.ref))
+      ? enOrden.find((a) => a.ref !== activaUsable.ref && tieneObjetivo(a.ref))
       : null;
     if (alternativa) {
       armaElegida = alternativa.ref;
@@ -150,7 +154,8 @@ export function prepararDatosAtaque(controlador, actorId, plantilla = {}) {
   const modalidadElegida = null;
 
   const usos = armasHeroe.map((arma) => {
-    const nomArma = resolverNombreActor(arma.ref, controlador);
+    const nomSinArma = arma.ref === 'desarmado' ? controlador?.nombreDeSinArma?.(actorId) ?? null : null;
+    const nomArma = nomSinArma ?? resolverNombreActor(arma.ref, controlador);
     const modsArma = (Array.isArray(arma.modalidades) && arma.modalidades.length > 0)
       ? arma.modalidades
       : ['cuerpo_a_cuerpo'];
@@ -176,6 +181,7 @@ export function prepararDatosAtaque(controlador, actorId, plantilla = {}) {
       modalidades: modsArma,
       dados: arma.dados ?? {},
       activa: Boolean(arma.activa),
+      sinMano: nomSinArma != null, // «Artes marciales» no se lleva en la mano
       habilitado: arma.usable !== false,
       motivo: arma.motivo ? textoMotivo(arma.motivo) : null,
     };
@@ -188,7 +194,7 @@ export function prepararDatosAtaque(controlador, actorId, plantilla = {}) {
       // (antes se pedía el análisis del arma «desarmado», salía sin objetivos y el Bárbaro sin espada no podía atacar)
       analisisAtq = controlador.analisisAtaque({
         actor: actorId,
-        arma: armaElegida === 'desarmado' ? null : armaElegida,
+        arma: armaElegida === 'desarmado' && !armasHeroe.some((a) => a.ref !== 'desarmado') ? null : armaElegida,
       });
     } catch (_) {}
   }
@@ -316,7 +322,7 @@ export function dibujarHojaElegir(doc, opciones = {}) {
       }
     }
 
-    if (u.activa) {
+    if (u.activa && !u.sinMano) {
       const marcaEnMano = doc.createElement('span');
       marcaEnMano.className = 'arma-marca-en-mano';
       marcaEnMano.setAttribute('data-valor', 'en-mano');
@@ -459,7 +465,7 @@ export function dibujarHojaElegir(doc, opciones = {}) {
         itemUso.classList.add('activa', 'seleccionado');
       }
 
-      if (u.activa) {
+      if (u.activa && !u.sinMano) {
         const marcaEnMano = doc.createElement('span');
         marcaEnMano.className = 'arma-marca-en-mano';
         marcaEnMano.setAttribute('data-valor', 'en-mano');

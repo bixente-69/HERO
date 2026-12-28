@@ -120,7 +120,8 @@ function ponerInert(ctx, si, visor) {
 
 export function dibujarCartaEscena(doc, figura = {}, rol, activo, opciones = {}, ctx = {}) {
   const entrada = llamar(opciones.entradaDe, figura.ref) || {};
-  const cifras = modeloCifras(figura, entrada, llamar(opciones.hojaDe, figura.id));
+  // Hasta que se ve el golpe, la carta entera enseña el Cuerpo de antes (28/12/2026: el corazón se adelantaba a los dados).
+  const cifras = modeloCifras(ctx.mostrarAntes ? { ...figura, pc_despues: figura.pc_antes ?? figura.pc_despues } : figura, entrada, llamar(opciones.hojaDe, figura.id));
   const resalte = ctx.tipo === 'ataque' && rol === 'atacante' ? 'ataque' : ctx.tipo === 'defensa' && rol === 'defensor' ? 'defensa' : null;
   const antes = numero(figura.pc_antes ?? figura.pc_despues ?? figura.pc) ?? 0;
   const despues = numero(figura.pc_despues ?? figura.pc_antes ?? figura.pc) ?? antes;

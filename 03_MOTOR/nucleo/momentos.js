@@ -227,7 +227,7 @@ function seCumpleBase(ctx, momento, eventos) {
     case 'coger_pieza': return eventos.some((e) => e.tipo === 'carga_cogida' && (!cuando.pieza || e.ref === cuando.pieza));
     case 'derrotar': return eventos.some((e) => e.tipo === 'figura_muerta' && (ctx.estado.figuras ?? []).find((f) => f.id === e.figura)?.pos_inicial === cuando.en);
     case 'turno_zargon': {
-      const inicio = eventos.some((e) => e.tipo === 'turno_zargon_iniciado');
+      const inicio = empiezaZargon(ctx, eventos);
       const ronda = ctx.estado.turno?.ronda ?? 1;
       const vivo = !cuando.si_vivo || (ctx.estado.figuras ?? []).some((f) => f.pos_inicial === cuando.si_vivo && f.vivo !== false);
       return inicio && ronda >= (cuando.desde_ronda ?? 1) && vivo;
@@ -789,8 +789,17 @@ function taponarConLaBola(ctx, avance) {
   return apartados;
 }
 
+/**
+ * ¿Empieza ahora el turno de Zargon? Lo que pasa «en cada turno de Zargon» salta una sola vez, al acabar el último héroe. Cuando sus
+ * monstruos se ponen en marcha (`ejecutar_zargon`) se vuelve a anunciar el mismo turno, y eso no cuenta (28/12/2026: la bola de Kellar 3
+ * rodaba tres veces seguidas y el ataque mental de Kellar 9 salía dos).
+ */
+function empiezaZargon(ctx, eventos = ctx.eventos) {
+  return ctx.accion?.tipo !== 'ejecutar_zargon' && (eventos ?? []).some((e) => e.tipo === 'turno_zargon_iniciado');
+}
+
 function avanzarPeligros(ctx) {
-  if (!(ctx.eventos ?? []).some((e) => e.tipo === 'turno_zargon_iniciado')) return;
+  if (!empiezaZargon(ctx)) return;
   for (const avance of ctx.estado.mision?.avances ?? []) {
     if (avance.terminado) continue;
     const tirada = Array.from({ length: avance.dados_rojos }, () => tirarDadoMovimiento(ctx.estado.rng).resultado);

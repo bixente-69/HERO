@@ -253,6 +253,9 @@ function inyectarSvg(doc, contenedor, svgString) {
   }
 }
 
+/** Lo que se quedan los dados quietos y a la vista antes de que salga su resultado. */
+export const QUIETOS_MS = 1000;
+
 function dado(doc, info, opciones = {}) {
   const cara = CARAS.includes(info?.resultado) ? info.resultado : 'calavera';
   const n = el(doc, 'div', 'escena-dado', { 'data-dado': '', 'data-resultado': cara, 'aria-label': ETIQUETAS[cara], role: 'img' });
@@ -456,13 +459,13 @@ export function nodoModalidad(doc, modalidad, opciones = {}) {
 }
 
 export function nodoArma(doc, paso, opciones = {}) {
-  if (!paso?.arma) return null;
+  if (!paso?.arma && !paso?.nombre_arma) return null;
   let entrada = null;
   try { entrada = typeof opciones.entradaDe === 'function' ? opciones.entradaDe(paso.arma) : null; } catch (_) {}
   const nombre = paso.nombre_arma || entrada?.nombre || String(paso.arma).replace(/_/g, ' ');
   const cont = el(doc, 'span', 'escena-arma', {
     'data-escena': 'arma',
-    'data-arma': String(paso.arma),
+    'data-arma': String(paso.arma ?? ''),
   });
   cont.textContent = nombre;
   return cont;
@@ -937,6 +940,15 @@ function bajarVida(def) {
   if (!def || def.antes === def.despues) return;
   def.pc.setAttribute('data-pc', def.despues);
   def.pc.textContent = `PC ${def.despues}/${def.max}`;
+  // el corazón de la carta (dibujada o en la fila de cifras) baja a la vez que la barra
+  const alDia = (nodo) => {
+    if (['pc', 'cuerpo'].includes(nodo?.getAttribute?.('data-cifra'))) {
+      const numero = Array.from(nodo.children ?? []).find((n) => /cg-numero|escena-cifra-valor/.test(String(n.className ?? '')));
+      nodo.setAttribute('data-valor', def.despues);
+      if (numero) numero.textContent = String(numero.textContent).replace(/^\d+/u, String(def.despues));
+    } else for (const hijo of nodo?.children ?? []) alDia(hijo);
+  };
+  alDia(def.c); alDia(def.visor);
   def.barra.setAttribute('aria-valuenow', def.despues);
   def.relleno.setAttribute('style', `width:${Math.max(0, Math.min(100, 100 * def.despues / def.max))}%`);
   def.c.classList.add('golpeada');
@@ -1079,14 +1091,22 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     temporizador = programar(continuar, opciones.tiradaMovimientoMs ?? (reduce ? 2500 : 3000));
     return raiz;
   }
-  const tiempos = { rodarMs: 900, pcMs: 600, ...(opciones.animacion || {}) };
+  // 28/12/2026 (regla de la casa): los dados ruedan, se quedan quietos `quietosMs` para poder leerlos y solo después sale el resultado.
+  const leerTiempos = () => {
+    const t = { rodarMs: 900, pcMs: 600, ...(opciones.animacion || {}) };
+    if (t.quietosMs == null) t.quietosMs = numero(t.rodarMs) > 0 ? QUIETOS_MS : 0;
+    return t;
+  };
+  const tiempos = leerTiempos();
   const dados = Array.isArray(paso.dados) ? paso.dados : [];
   let reduce = false; try { reduce = Boolean(doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches); } catch (_) {}
   const cambiaPc = ['defensa', 'hechizo', 'efecto', 'resistencia', 'trampa'].includes(paso.tipo);
   const anima = !reduce && ((dados.length > 0 && numero(tiempos.rodarMs) > 0) || (cambiaPc && numero(tiempos.pcMs) > 0) || (paso.tipo === 'hechizo' && numero(tiempos.hechizoMs ?? tiempos.rodarMs) > 0));
+  // con «menos movimiento» los dados no ruedan, pero el resultado también espera
+  const espera = dados.length > 0 && numero(tiempos.quietosMs) > 0;
   const raiz = el(doc, 'section', `escena escena-${paso.tipo}`, {
-    'data-zona': 'escena', 'data-escena-tipo': paso.tipo, 'data-escena-indice': numero(paso.indice, 1), 'data-escena-total': numero(paso.total, 1),
-    'data-escena-estado': anima ? 'animando' : 'quieto', 'data-modal': mov ? 'false' : 'true', role: mov ? 'region' : 'dialog', 'aria-modal': mov ? 'false' : 'true', 'aria-labelledby': 'escena-titulo',
+    'data-dados-vistos': espera ? 'false' : 'true', 'data-zona': 'escena', 'data-escena-tipo': paso.tipo, 'data-escena-indice': numero(paso.indice, 1), 'data-escena-total': numero(paso.total, 1),
+    'data-escena-estado': anima || espera ? 'animando' : 'quieto', 'data-modal': mov ? 'false' : 'true', role: mov ? 'region' : 'dialog', 'aria-modal': mov ? 'false' : 'true', 'aria-labelledby': 'escena-titulo',
   });
   if (['hechizo', 'resistencia', 'prueba_trampa', 'trampa'].includes(paso.tipo)) {
     raiz.setAttribute('data-animacion', paso.tipo);
@@ -1161,7 +1181,7 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
     }
     const figuraDef = paso.defensor || paso.objetivos?.[0];
     if (figuraDef) {
-      def = dibujarCartaEscena(doc, figuraDef, 'defensor', ['defensa', 'efecto', 'resistencia', 'trampa'].includes(paso.tipo), opciones, { ...contexto, mostrarAntes: anima && cambiaPc });
+      def = dibujarCartaEscena(doc, figuraDef, 'defensor', ['defensa', 'efecto', 'resistencia', 'trampa'].includes(paso.tipo), opciones, { ...contexto, mostrarAntes: (anima || espera) && cambiaPc });
       cartas.append(def.c);
       visores.push(def.visor);
     }
@@ -1537,8 +1557,8 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
   const pie = el(doc, 'div', 'escena-pie');
   const boton = el(doc, 'button', 'escena-continuar', { type: 'button', 'data-accion': 'continuar-escena' });
   boton.textContent = opciones.etiquetaContinuar || f(frases, 'continuar', 'Continuar'); // A8p: «Siguiente turno» en la última escena del turno de Zargon
-  boton.disabled = anima;
-  if (anima) boton.setAttribute('disabled', '');
+  boton.disabled = anima || espera;
+  if (boton.disabled) boton.setAttribute('disabled', '');
   let pulsado = false;
   boton.addEventListener('click', () => {
     if (boton.disabled || pulsado) return;
@@ -1557,17 +1577,21 @@ export function dibujarEscena(doc, paso, opciones = {}, callbacks = {}) {
   };
   // El aviso comparte el reloj inyectable con la tirada para que ambas fases sean una sola secuencia.
   const programarDados = opciones.programar || ((fn, ms) => setTimeout(fn, ms));
-  const iniciarDados = () => { if (anima) {
-    Object.assign(tiempos, opciones.animacion); // «Solo pantalla»: la velocidad pudo cambiar durante el aviso
+  const iniciarDados = () => { if (anima || espera) {
+    Object.assign(tiempos, leerTiempos()); // «Solo pantalla»: la velocidad pudo cambiar durante el aviso
     const nodosDados = mesa.querySelectorAll ? Array.from(mesa.querySelectorAll('.escena-dado')).filter((n) => !n.classList.contains('dado-previo')) : [];
     programarDados(() => {
       for (const n of nodosDados) {
         n.classList.remove('rodando');
         n.classList.add('cae');
       }
-      const ms = cambiaPc ? Math.max(0, numero(tiempos.pcMs)) : 0;
-      ms ? programarDados(terminar, ms) : terminar();
-    }, Math.max(0, numero(tiempos.rodarMs)));
+      const resultado = () => {
+        raiz.setAttribute('data-dados-vistos', 'true');
+        const ms = cambiaPc && (!reduce || espera) ? Math.max(0, numero(tiempos.pcMs)) : 0;
+        ms ? programarDados(terminar, ms) : terminar();
+      };
+      espera ? programarDados(resultado, Math.max(0, numero(tiempos.quietosMs))) : resultado();
+    }, reduce ? 0 : Math.max(0, numero(tiempos.rodarMs)));
   } else {
     terminar();
   } };

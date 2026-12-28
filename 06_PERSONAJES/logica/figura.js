@@ -3,12 +3,13 @@ import { validarPersonaje } from './validacion.js';
 import { buscarEntrada } from '../calculo/catalogo.js';
 import { puntosQueDa } from '../../05_NUCLEO/src/huecos.js';
 import { efectosEquipo } from '../calculo/recalcular.js';
+import { ataqueGuardadoAlDia } from '../calculo/ataque_ficha.js';
 import { ponerHuecosAlDia } from './al_dia.js';
 
 /**
  * Convierte un personaje guardado en la figura inicial del estado de partida (§7).
  * Lanza Error si el personaje está muerto o no valida.
- * Usa las cifras guardadas en `caracteristicas.actuales` (no recalcula).
+ * Usa las cifras guardadas en `caracteristicas.actuales` (no recalcula), salvo los dados de ataque sin arma.
  *
  * @param {object} personaje - Hoja del personaje.
  * @param {string} idFigura - Identificador de la figura en el tablero.
@@ -87,6 +88,8 @@ export function aFiguraInicial(personaje, idFigura, catalogo) {
       figura[k] = actuales[k];
     }
   }
+
+  if (esEntero(figura.ataque_dados)) figura.ataque_dados = ataqueGuardadoAlDia(personaje, catalogo);
 
   const porModalidad = actuales.ataque_por_modalidad ?? baseOrigen.ataque_por_modalidad;
   if (porModalidad && typeof porModalidad === 'object') figura.ataque_por_modalidad = { ...porModalidad };

@@ -1,3 +1,4 @@
+import { nombreSinArma } from '../../05_NUCLEO/src/huecos.js';
 import { armaDelSegundoAtaque, atacaDosVeces, dadosContraObjetivo, estadoDeDosAtaques, segundoAtaqueLibre } from '../nucleo/equipo_pasivo.js';
 import {
   comprobarBando,
@@ -460,7 +461,8 @@ function analisisConArma(estado, atacante, arma, origen = 'normal') {
 export function analisisAtaque(estado, { actor, arma, origen } = {}) {
   const atacante = figuraPorId(estado, actor);
   if (!atacante) return { actor, arma: arma ?? null, modalidades: [], dados: {}, objetivos: [] };
-  return analisisConArma(estado, atacante, arma ?? atacante.arma ?? null, origen);
+  // «desarmado» = pegar sin arma aunque lleve una en la mano; sin decir arma, la de la mano
+  return analisisConArma(estado, atacante, arma === 'desarmado' ? null : arma ?? atacante.arma ?? null, origen);
 }
 
 export function armasDelHeroe(estado, actor) {
@@ -479,11 +481,19 @@ export function armasDelHeroe(estado, actor) {
     if (entrada?.de_serie === true && entrada?.equipo_inicial_de?.includes(heroe.ref)) refs.add(ref);
   }
   const puestas = itemsEquipados(heroe);
-  return [...refs].sort().map((ref) => {
+  const lista = [...refs].sort().map((ref) => {
     const analisis = analisisConArma(estado, heroe, ref);
     const puede = puedeUsar(estado, heroe, ref);
     return { ref, activa: heroe.arma === ref, puesta: puestas.includes(ref), usable: puede.ok, motivo: puede.ok ? null : 'arma_no_permitida', modalidades: analisis.modalidades, dados: analisis.dados };
   });
+  // R25 (28/12/2026): quien sabe pelear sin armas (el Monje) puede elegirlo siempre, lleve lo que lleve. El segundo golpe de un arma va con esa arma.
+  const adicional = estado.turno?.ataque_adicional;
+  const obligada = (adicional?.actor === heroe.id && adicional.arma != null) || armaDelSegundoAtaque(estado, heroe) != null;
+  if (heroe.bando === 'heroe' && !obligada && nombreSinArma(heroe.habilidades) != null) {
+    const { modalidades, dados } = analisisConArma(estado, heroe, null);
+    lista.push({ ref: 'desarmado', activa: !heroe.arma, puesta: false, usable: true, motivo: null, modalidades, dados });
+  }
+  return lista;
 }
 export function objetivos(estado, accionOActor) {
   // `objetivosValidos(estado, actor, tipo)` pasa el id del actor; las pantallas pueden pasar una acción parcial (con modalidad, arma u origen)
@@ -588,7 +598,8 @@ export function armaAlternativaConObjetivos(estado, actor) {
   const heroe = figuraPorId(estado, actor);
   if (!heroe || !esHeroeOAliado(heroe)) return null;
   const mejor = (a) => Math.max(0, ...Object.values(a.dados).filter(Number.isFinite));
-  for (const a of armasDelHeroe(estado, actor).sort((x, y) => (y.puesta - x.puesta) || (mejor(y) - mejor(x)))) {
+  for (const a of armasDelHeroe(estado, actor).sort((x, y) => (y.puesta - x.puesta)
+    || ((y.ref === 'desarmado') - (x.ref === 'desarmado')) || (mejor(y) - mejor(x)))) {
     if (!a.usable || a.ref === heroe.arma) continue;
     if (objetivos(estado, { actor, arma: a.ref }).length > 0) return a.ref;
   }

@@ -734,8 +734,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     const plantilla = { ...item };
     delete plantilla.modalidad;
     const datosAtaque = prepararDatosAtaque(controlador, actor, plantilla);
-    // 13/12/2026: «desarmado» es solo la ficha de la hoja; al motor no se le pasa arma (si no, lo rechaza).
-    if (!plantilla.arma && datosAtaque.usoElegido && datosAtaque.usoElegido !== 'desarmado') {
+    if (!plantilla.arma && datosAtaque.usoElegido) {
       plantilla.arma = datosAtaque.usoElegido;
     }
     return plantilla;
@@ -2808,8 +2807,18 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     const mapaVivo = pasoEscena?.en_vivo ? (controlador.mapaDeEscena?.() ?? null) : null;
     const quedaPregunta = sit?.pendiente != null;
     const vivoDeZargon = Boolean(mapaVivo) && pasoEscena.en_vivo === 'zargon';
+    // 28/12/2026: con tablero, el turno de Zargon también se cuenta sobre el mapa de ese momento, no sobre el del final.
+    const mapaDelPaso = mapaVivo ?? (pasoEscena ? (controlador.mapaDeEscena?.() ?? null) : null);
+    const cuerpoVisto = (h) => { const f = mapaDelPaso?.figuras?.find((x) => x.id === h?.id); return f && f.pc != null && f.pc !== h.pc ? { ...h, pc: f.pc, vivo: true } : h; };
+    // La hoja del héroe tampoco se adelanta: su Cuerpo es el que tiene en la escena que se enseña.
+    const controladorVisto = !mapaDelPaso ? controlador : Object.assign(Object.create(controlador), {
+      heroes: () => controlador.heroes().map(cuerpoVisto),
+      hoja: (id) => { const h = controlador.hoja?.(id); return h ? cuerpoVisto(h) : h; },
+      figura: (id) => { const f = controlador.figura?.(id); return f ? cuerpoVisto(f) : f; },
+    });
     if (vivoDeZargon) sit = { ...sit, fase: 'zargon', fin: null, pendiente: null, turno: { ...(sit.turno ?? {}), actor: pasoEscena.atacante?.id ?? null } };
     else if (mapaVivo) sit = { ...sit, fase: 'heroes', fin: null, pendiente: null };
+    else if (mapaDelPaso) sit = { ...sit, fin: null, fase: sit.fase === 'terminada' ? 'heroes' : sit.fase };
     const esperaZargonVivo = !pasoEscena && sit.todo_en_pantalla === true && sit.fase === 'zargon' && !sit.pendiente && !sit.fin && !zargonRetenido;
     if (vivoDeZargon || esperaZargonVivo) raiz.setAttribute('data-zargon-vivo', 'true'); else raiz.removeAttribute('data-zargon-vivo');
     if (sit.fase !== 'preparacion') {
@@ -3057,7 +3066,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     fragmentos.push(elAviso);
 
     // Franja de último suceso (data-zona="franja-ultimo", H34)
-    const regEventosOrig = typeof controlador?.registro === 'function' ? controlador.registro() : [];
+    const regEventosOrig = typeof controlador?.registro === 'function' ? (controlador.registroVisto?.() ?? controlador.registro()) : [];
     const regEventos = (regEventosOrig ?? []).map((entrada) => {
       if (!entrada?.eventos) return entrada;
       const eventosLimpios = entrada.eventos.map((ev) => {
@@ -3994,16 +4003,15 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
           onSeleccionarArma: (armaRef) => {
             const modo = modoSeleccion;
             if (modo?.plantilla?.tipo === 'atacar') {
-              // Campo misión 2: «desarmado» no es un arma: se ataca con los dados de la carta y la acción va sin arma
-              if (armaRef === 'desarmado') delete modo.plantilla.arma;
-              else modo.plantilla.arma = armaRef;
+              // «desarmado» (el Monje, «Artes marciales») se dice tal cual: sin decirlo, se atacaría con el arma de la mano
+              modo.plantilla.arma = armaRef;
               delete modo.plantilla.modalidad;
               delete modo.plantilla.objetivo;
               if (typeof controlador?.analisisAtaque === 'function') {
                 const actId = modo.plantilla.actor || sit.turno?.actor || sit.actor;
                 const analisis = controlador.analisisAtaque({
                   actor: actId,
-                  arma: armaRef === 'desarmado' ? null : armaRef,
+                  arma: armaRef,
                 });
                 const validos = (analisis?.objetivos ?? []).filter((o) => o.ok).map((o) => o.id);
                 if (modo.parametro) {
@@ -4045,7 +4053,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     }
 
     // 4. Mapa (data-zona="mapa")
-    const mapaModelo = mapaVivo ?? (typeof controlador?.mapa === 'function' ? controlador.mapa() : null);
+    const mapaModelo = mapaDelPaso ?? (typeof controlador?.mapa === 'function' ? controlador.mapa() : null);
     if (mapaVivo && zargonVivo.esNuevo(pasoEscena)) {
       if (pasoEscena.tipo === 'movimiento') seguirHeroeEn = pasoEscena.hasta;
       else if (pasoEscena.tipo === 'objetivo') seguirHeroeEn = mapaVivo.figuras.find((f) => f.id === pasoEscena.atacante?.id)?.pos ?? null;
@@ -4431,7 +4439,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
     fragmentos.push(zonaReg);
 
     // 6. Hoja del héroe o aliado activo (data-zona="hoja")
-    const heroesLista = typeof controlador?.heroes === 'function' ? controlador.heroes() : [];
+    const heroesLista = typeof controladorVisto?.heroes === 'function' ? controladorVisto.heroes() : [];
     const aliadosMesaHoja = typeof controlador?.aliadosDeMesa === 'function' ? controlador.aliadosDeMesa() : [];
     const actorActivoHoja = sit.turno?.actor ?? sit.actor;
     const esAliadoActivo = actorActivoHoja && aliadosMesaHoja.some((a) => a.id === actorActivoHoja);
@@ -4456,7 +4464,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
 
     const zonaHoja = dibujarZonaHoja(doc, {
       heroeId: heroeIdHoja,
-      controlador,
+      controlador: controladorVisto,
       sit,
       desplegablesAbiertos,
       cartaAbierta,
@@ -4580,7 +4588,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
         const esUltimaDeZargon = pasoEscena.indice != null && pasoEscena.indice === pasoEscena.total
           && typeof controlador?.cierreZargonPendiente === 'function' && controlador.cierreZargonPendiente()
           && !quedaPregunta; // si después hay que responder algo, el turno no se acaba aún
-        const escenaVista = mapaVivo && escenaViva?.id === pasoEscena.id ? escenaViva.nodo : dibujarEscena(doc, pasoEscena, {
+        const escenaVista = pasoEscena.id != null && escenaViva?.id === pasoEscena.id ? escenaViva.nodo : dibujarEscena(doc, pasoEscena, {
           ...opciones,
           ...(sit.todo_en_pantalla ? { sinTablero: true, tiradaMovimientoMs: zargonVivo.tiradaMovimientoMs(), programar: programarTirada } : {}),
           ...(mapaVivo ? { animacion: zargonVivo.animacion(), alTiro: (nodo, acabar) => zargonVivo.apuntar(pasoEscena, nodo, acabar) } : {}),
@@ -4616,7 +4624,7 @@ export function montarJugar(raiz, { controlador, ctx, opciones = {} } = {}) {
           for (const fragmento of fragmentos) fragmento.setAttribute?.('inert', '');
         }
         if (mapaVivo && !pasoEsperaToque(pasoEscena)) escenaVista.setAttribute('data-en-vivo', 'true');
-        escenaViva = mapaVivo ? { id: pasoEscena.id, nodo: escenaVista } : null;
+        escenaViva = mapaVivo || (pasoEscena.dados?.length > 0 && pasoEscena.tipo !== 'tirada_movimiento') ? { id: pasoEscena.id, nodo: escenaVista } : null; // sin volver a tirar los dados
         fragmentos.push(escenaVista);
       } catch (_) {
         avisoLocal = { tipo: 'error', texto: 'No se pudo mostrar esta parte de la jugada. Seguimos con la siguiente.' };
